@@ -18,8 +18,6 @@ Full API Reference of CARTO use [Grunt](http://gruntjs.com/) tasks for developme
 * [Ruby](https://www.ruby-lang.org/)
 * [Node.js](https://nodejs.org)
 * [Grunt](http://gruntjs.com/)
-* [Bower](http://bower.io/)
-* [gulp.js](http://gulpjs.com)
 
 
 1. Install [XCode Command Line Tools](https://developer.apple.com/xcode/downloads/)  
@@ -35,7 +33,7 @@ Full API Reference of CARTO use [Grunt](http://gruntjs.com/) tasks for developme
   * `gem install bundler`
 1. Set Ruby version to 2.3.0  
   * `echo '2.3.0' > .ruby-version`
-1. Install [RubyGems](https://rubygems.org/) dependencies ([Jekyll](http://jekyllrb.com/)(http://jekyllrb.com/))  
+1. Install [RubyGems](https://rubygems.org/) dependencies which include [Jekyll](http://jekyllrb.com/)(http://jekyllrb.com/)
   * `bundle install`
 1. Install the [Grunt CLI](http://gruntjs.com/)  
   * `npm install -g grunt-cli`
