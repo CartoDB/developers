@@ -1,0 +1,9 @@
+.DS_Store
+_site
+.tmp
+.sass-cache
+_app/.jekyll-metadata
+node_modules
+_app/_includes/autodoc/*
+_app/_includes/hangaralpha/*
+_app/_data/hangaralpha/*

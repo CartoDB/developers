@@ -12,7 +12,7 @@ cd full-api-reference
 ```
 
 
-Full API Reference of CARTO use [Grunt](http://gruntjs.com/) tasks for development. You'll need Ruby and a Node.js version `>= 0.10.0` installed, as well as [Bundler](http://bundler.io/).
+Full API Reference of CARTO uses [Grunt](http://gruntjs.com/) tasks for development. You'll need Ruby and a Node.js version `>= 0.10.0` installed, as well as [Bundler](http://bundler.io/).
 
 
 * [Ruby](https://www.ruby-lang.org/)

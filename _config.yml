@@ -1,0 +1,29 @@
+# Welcome to Full API Reference!
+
+# Site settings
+source: '_app'
+destination: '_site/full-api-reference'
+title: 'Full API Reference — CARTO'
+description: >
+  Full API Reference - CARTO
+baseurl: "/full-api-reference"
+url: "https://carto.com"
+
+# Build settings
+markdown: kramdown
+encoding: utf-8
+highlighter: rouge
+
+gems:
+  - jekyll-redirect-from
+  - jekyll-paginate
+  - jekyll-gist
+
+
+carto-baseurl: "https://carto.com"
+developers-baseurl: "https://carto.com/docs"
+academy-baseurl: "https://carto.com/academy"
+github-baseurl: "https://github.com/CartoDB/cartodb"
+twitter-baseurl: "https://twitter.com/CARTO"
+facebook-baseurl: "https://www.facebook.com/CartoDB"
+linkedin-baseurl: "https://www.linkedin.com/company/carto"
