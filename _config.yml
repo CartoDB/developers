@@ -1,12 +1,12 @@
-# Welcome to Full API Reference!
+# Welcome to Full Reference API
 
 # Site settings
 source: '_app'
-destination: '_site/full-api-reference'
-title: 'Full API Reference — CARTO'
+destination: '_site/full-reference-api'
+title: 'Full Reference API — CARTO'
 description: >
-  Full API Reference - CARTO
-baseurl: "/full-api-reference"
+  Full Reference API - CARTO
+baseurl: "/full-reference-api"
 url: "https://carto.com"
 
 # Build settings

@@ -10,7 +10,7 @@ module.exports = function (grunt) {
     app: '_app',
     tmp: '.tmp',
     dist: '_site',
-    baseurl: '/full-api-reference'
+    baseurl: '/full-reference-api'
   }
 
   // var mozjpeg = require('imagemin-mozjpeg')
