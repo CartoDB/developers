@@ -1,0 +1,18 @@
+{% for item in site.data.sidebar %}
+	<ul class="u-tspace--8">
+		<a class="title is-small is-bold" href="{{ item.url }}">{{ item.title }}</a>
+		{% for list_item in item.sys %}
+		  <li class="u-tspace--8"> 
+		  	<ul>
+		  		<a class="text is-small is-txtBaseGrey" href="{{ list_item.url }}">{{ list_item.title }}</a>
+		  	  
+		  	  {% for list_subitem in list_item.sys %}
+		      <li class="u-lspace--12 u-vspace--8">
+		        <a class="text is-small is-txtBaseGrey" href="{{ list_subitem.url }}">{{ list_subitem.title}}</a>
+		      </li>
+		      {% endfor %}
+		  	</ul>
+		  </li>
+		{% endfor %}
+	</ul>
+{% endfor %}

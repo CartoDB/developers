@@ -1,0 +1,51 @@
+/* content */
+
+.content {
+	padding: 40px 24px;
+}
+
+.content {
+  h2, h3, h4, p {
+    margin-right: 50%;
+  }
+  h2 {
+    font-family: $font-family-titles;
+    font-size: 32px;
+    color:$base-grey;
+    letter-spacing: 0;
+    line-height: 48px;
+  }
+
+  h3 {
+    font-family: $font-family-titles;
+    font-size: 20px;
+    color:$base-grey;
+    letter-spacing: 0;
+    line-height: 32px;
+    margin-top: 24px;
+    padding: 24px 0;
+    border-top: 1px solid $softgrey;
+    font-weight: 600;
+  }
+
+  h4 {
+    /* CartoDBLayer allows: */
+		font-family: $font-family-titles;
+		font-size: 16px;
+		color:$base-grey;
+		letter-spacing: 0;
+		line-height: 24px;
+		padding: 32px 0;
+		font-weight: 600;
+  }
+
+  p {
+    /* Clears the layer. It: */
+		font-family: $font-family-base;
+		font-size: 16px;
+		color:$base-grey;
+		letter-spacing: 0;
+		line-height: 24px;
+  }
+
+}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+
+  {% include head.html %}
+
+  <body class="">
+
+    {% include navbar.html %}
+
+<!--     <div class="grid container"> -->
+        {{ content }}
+<!--     </div>
+ -->
+    {% include hangaralpha/footer.html %}
+    
+    <!-- build:js(.tmp/js) {{ site.baseurl }}/js/vendor.js -->
+    <script src="{{site.baseurl}}/js/vendor/jquery.min.js"></script>
+    <script src="{{site.baseurl}}/js/vendor/jquery-ui.min.js"></script>
+    <script src="{{site.baseurl}}/js/vendor/underscore-min.js"></script>
+    <script src="{{site.baseurl}}/js/vendor/backbone-min.js"></script>
+    <!-- endbuild -->
+
+    <!-- build:js(.tmp/js) {{ site.baseurl }}/js/main.js -->
+    <script src="{{ site.baseurl }}/js/main.js"></script>
+    <!-- endbuild -->
+
+    <!-- build:js(.tmp/js) {{ site.baseurl }}/js/hangaralpha.js -->
+    <script src="{{ site.baseurl }}/js/hangaralpha/main.js"></script>
+    <script src="{{ site.baseurl }}/js/hangaralpha/components/card.js"></script>
+    <script src="{{ site.baseurl }}/js/hangaralpha/components/dropdown.js"></script>
+    <script src="{{ site.baseurl }}/js/hangaralpha/components/navbar.js"></script>
+    <script src="{{ site.baseurl }}/js/hangaralpha/components/navbar_fixed.js"></script>
+    <script src="{{ site.baseurl }}/js/hangaralpha/components/dialog.js"></script>
+    <!-- endbuild -->
+    
+  </body>
+
+</html>

@@ -1,0 +1,83 @@
+<h2 id="layers">Layers</h2>
+
+<h4 id="cartodblayerallowsyoutomanagetiledlayersfromcartoandmanagesublayers">CartoDBLayer allows you to manage tiled layers from CARTO, and manage sublayers.</h4>
+
+<h3 id="layerclear">layer.clear()</h3>
+
+<p>Clears the layer. It should be invoked after removing the layer from the map.</p>
+
+<h3 id="layerhide">layer.hide()</h3>
+
+<p>Hides the layer from the map.</p>
+
+<h3 id="layershow">layer.show()</h3>
+
+<p>Shows the layer in the map if it was previously added.</p>
+
+<h3 id="layertoggle">layer.toggle()</h3>
+
+<p>Toggles the visibility of the layer and returns a boolean that indicates the new status (true if the layer is shown, false if it is hidden)</p>
+
+<h3 id="layersetopacity_opacity_">layer.setOpacity(<em>opacity</em>)</h3>
+
+<p>Changes the opacity of the layer.</p>
+
+<h4 id="arguments">Arguments</h4>
+
+    <table>
+		  <thead>
+		    <tr>
+		      <th>Name</th>
+		      <th>Description</th>
+		    </tr>
+		  </thead>
+		  <tbody>
+		    <tr>
+		      <td>opacity</td>
+		      <td>value in range [0, 1]</td>
+		    </tr>
+		  </tbody>
+	  </table>
+
+
+<div class="u-flex">
+<div class="content-block">
+	<h3 id="layergetsublayer_layerindex_">layer.getSubLayer(<em>layerIndex</em>)</h3>
+	<p>Gets a previously created sublayer. And exception is raised if no sublayer exists.</p>
+	<h4 id="arguments">Arguments</h4>
+
+    <table>
+		  <thead>
+		    <tr>
+		      <th>Name</th>
+		      <th>Description</th>
+		    </tr>
+		  </thead>
+		  <tbody>
+		    <tr>
+		      <td>layerIndex</td>
+		      <td>0 based index of the sublayer to get. Should be within [0, getSubLayerCount())</td>
+		    </tr>
+		  </tbody>
+	  </table>
+
+</div>
+<div class="console-block">
+
+	<h4 id="returns">Returns</h4>
+	<div class="u-iFlex">
+<p>A </p>{% highlight javascript %}SubLayer{% endhighlight %} <p>object.</p>
+</div>
+<div>
+<h4 id="example">Example</h4>
+
+{% highlight javascript %}
+layer.getSubLayer(1).hide();
+
+var sublayer = layer.getSubLayer(0);
+
+sublayer.setSQL('SELECT * FROM table_name limit 10');
+{% endhighlight %}
+</div>
+</div>
+</div>

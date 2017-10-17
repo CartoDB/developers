@@ -1,0 +1,35 @@
+/* Console */
+
+.console {
+  background-color: #2E3C43;
+  width: 41.6%;
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  padding: 40px 24px;
+}
+
+.content-block {
+  width: 50%;
+}
+
+.console-block {
+  width: calc(50% - 24px);
+  z-index: 100;
+  padding: 24px;
+  h4, p {
+    font-family: $font-family-code;
+    color: $white;
+    margin-right: 0;
+  }
+}
+
+.console--lang {
+  position: absolute;
+  top: 69px;
+  right: 0;
+  width: 41.6%;
+}
+
+

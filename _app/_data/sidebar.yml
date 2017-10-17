@@ -1,0 +1,43 @@
+- item: mapsapi
+  title: Maps API
+  url: "#mapsapi"
+  sys:
+  - title: Title1 mapsapi
+    url: /url1/
+  - title: Title2 mapsapi
+    url: /url2/
+  - title: Title3 mapsapi
+    url: /url3/
+- item: cartocss
+  title: Carto CSS
+  url: "#cartocss"
+  sys:
+  - title: Title1 cartoCSS
+    url: /url1/
+  - title: Title2 cartoCSS
+    url: /url2/
+  - title: Title3 cartoCSS
+    url: /url3/
+- item: cartojs
+  title: CARTO.js
+  url: "#cartojs"
+  sys:
+  - title: Layers
+    url: "#layers"
+    sys:
+      - title: layer.clear()
+        url: "#layerclear"
+      - title: layer.hide()
+        url: "#layerhide"
+      - title: layer.show()
+        url: "#layershow"
+      - title: layer.toggle()
+        url: "#layershow"
+      - title: layer.setOpacity(opacity)
+        url: "#layersetopacity_opacity_"
+      - title: layer.getSubLayer(layerIndex)
+        url: "#layergetsublayer_layerindex_"
+  - title: SubLayer Base
+    url: "#sublayerbase"
+  - title: SubLayer
+    url: "#sublayer"
