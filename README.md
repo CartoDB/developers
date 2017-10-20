@@ -57,4 +57,3 @@ grunt serve
 ```
 
 A tab in your browser will open, go to [http://localhost:9000/full-reference-api/](http://localhost:9000/full-reference-api), it will track changes to rebuild and reload your browser so you can see your modifications.
-
