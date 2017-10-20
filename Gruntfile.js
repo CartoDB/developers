@@ -471,7 +471,7 @@ module.exports = function (grunt) {
         'babel:dist',
         'sass:dist',
         // 'imagemin',
-        'svgmin'
+        // 'svgmin'
       ],
       watchTest: {
         tasks: [
