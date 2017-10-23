@@ -4,21 +4,21 @@ layout: default
 
 
 <div class="grid grid-wrapper">
-<!-- SIDEBAR -->
-	<div class="grid-cell grid-cell--col2 sidebar">
-		{% include sidebar.html %}
-	</div>
 
+  <!-- SIDEBAR -->
+  <div class="grid-cell grid-cell--col2 sidebar">
+    {% include sidebar.html %}
+  </div>
 
-<!-- CONTENT -->
-	<div class="grid-cell grid-cell--col10 content">
-    {% include cartojs.html %}
-	</div>
+  <!-- CONTENT -->
+  <div class="grid-cell grid-cell--col10 content">
+    {% capture intro %}{% include intro.md %}{% endcapture %}
+    {{ intro | markdownify }}
+  </div>
 
-
-<!-- CONSOLE -->
-	<div class="console"></div>
-
+  <!-- CONSOLE -->
+  <div class="console">
+  </div>
 </div>
 
 
