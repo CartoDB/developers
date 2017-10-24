@@ -5,16 +5,32 @@
 }
 
 .content {
-  h2, h3, h4, p {
-    margin-right: 50%;
-  }
+
   h2 {
-    font-family: $font-family-titles;
-    font-size: 32px;
-    color:$base-grey;
-    letter-spacing: 0;
-    line-height: 48px;
+    @include title();
+    @include is-subheader();
+    margin-bottom: 8px;
   }
+
+  p {
+    @include text();
+    @include is-body();
+    margin-bottom: 34px;
+    color: $base-grey;
+  }
+
+//TO BE REFACTORED
+
+  h2, h3, h4, p {
+    margin-right: calc(50% + 24px);
+  }
+  // h2 {
+  //   font-family: $font-family-titles;
+  //   font-size: 32px;
+  //   color:$base-grey;
+  //   letter-spacing: 0;
+  //   line-height: 48px;
+  // }
 
   h3 {
     font-family: $font-family-titles;
@@ -39,13 +55,13 @@
 		font-weight: 600;
   }
 
-  p {
-    /* Clears the layer. It: */
-		font-family: $font-family-base;
-		font-size: 16px;
-		color:$base-grey;
-		letter-spacing: 0;
-		line-height: 24px;
-  }
+  // p {
+  //   /* Clears the layer. It: */
+		// font-family: $font-family-base;
+		// font-size: 16px;
+		// color:$base-grey;
+		// letter-spacing: 0;
+		// line-height: 24px;
+  // }
 
 }
