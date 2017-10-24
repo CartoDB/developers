@@ -16,6 +16,8 @@ layout: default
     {{ intro | markdownify }}
     {% capture auth %}{% include auth.md %}{% endcapture %}
     {{ auth | markdownify }}
+
+    {% include cartojs.html %}
   </div>
 
   <!-- CONSOLE -->
