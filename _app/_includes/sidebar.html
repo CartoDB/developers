@@ -16,3 +16,14 @@
 		{% endfor %}
 	</ul>
 {% endfor %}
+
+	<ul class="u-tspace--8">
+		<a class="title is-small is-bold" href="#contentfromjsdocs">Content from JSDOCS</a>
+		{% for list_item in site.data.jsdocs_v0 %}
+		  <li class="u-tspace--8"> 
+		  	<ul>
+		  		<a class="text is-small is-txtBaseGrey" href="#{{ list_item.name }}">{{ list_item.name }}</a>
+		  	</ul>
+		 </li>
+		{% endfor %}
+	</ul>
