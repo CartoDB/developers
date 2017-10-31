@@ -7,3 +7,11 @@ We support cross-origin resource sharing. This allows you to interact securely w
 We send information on new additions and changes to Engine's APIs and language libraries to the API announce mailing list. Be sure to subscribe to staty informed.
 
 The requests in the right sidebar are written to work as is. When you are logged in, the sample requests are performed using your API key, linked to your account. Only you can see these account-specific values.
+
+## APIs libraries
+Official libraries for the different CARTO APIs are available in different languages.
+
+## APIs Endpoints
+{% highlight javascript %}
+https://carto.com/sql/api/
+{% endhighlight %}
