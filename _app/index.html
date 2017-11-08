@@ -17,14 +17,14 @@ layout: default
     {% capture auth %}{% include auth.md %}{% endcapture %}
     {{ auth | markdownify }}
 
-    {% include cartojs.html %}
-
     {% include content.html %}
   </div>
 
   <!-- CONSOLE -->
-  <div class="console">
+  <div class="console" id="console">
+
   </div>
+</div>
 </div>
 
 

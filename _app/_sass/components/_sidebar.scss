@@ -4,3 +4,8 @@
   background: $softgrey;
   padding: 40px 16px;
 }
+
+
+.list--level1, .list--level2, .list--level3 {
+   @include ellipsis();
+}
