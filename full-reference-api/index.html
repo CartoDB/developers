@@ -1,0 +1,6045 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Full Reference API — CARTO</title>
+  <meta name="description" content="Full Reference API - CARTO
+">
+
+  <!-- build:css(.tmp) /full-reference-api/css/main.css -->
+  <link rel="stylesheet" href="/full-reference-api/css/main.css">
+  <!-- endbuild -->
+  <link rel="canonical" href="https://carto.com/full-reference-api/">
+  <link rel="alternate" type="application/rss+xml" title="Full Reference API — CARTO" href="https://carto.com/full-reference-api/feed.xml">
+
+  <meta property="og:title" content="Full Reference API — CARTO"/>
+  <meta property="og:description" content="Full Reference API - CARTO
+">
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="/full-reference-api/"/>
+<!--   <meta property="og:image" content="/full-reference-api/img/carto-icon.png"/> -->
+  <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700' rel='stylesheet' type='text/css'>
+  <link href='https://fonts.googleapis.com/css?family=Montserrat:400,500,600,700' rel='stylesheet' type='text/css'>
+  <link href='https://fonts.googleapis.com/css?family=Overpass+Mono:300,400,600,700' rel='stylesheet' type='text/css'>
+</head>
+
+
+  <body class="">
+
+  <header class="Header HeaderDocs js-Header">
+
+    <nav class="grid NavbarDocs js-NavbarDocs">
+  <div class="grid-cell grid-cell--col2 NavbarDocs-Logo">
+    <svg width="92px" height="36px" viewBox="0 0 92 36" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+    <g id="Logo-Scale-Negative" transform="translate(-162.000000, -282.000000)" fill="#FFFFFF">
+      <g id="logo_carto_n_36" transform="translate(162.000000, 282.000000)">
+        <path d="M74,36 C83.9411255,36 92,27.9411255 92,18 C92,8.0588745 83.9411255,0 74,0 C64.0588745,0 56,8.0588745 56,18 C56,27.9411255 64.0588745,36 74,36 Z" id="halo" fill-opacity="0.200000018"></path>
+        <path d="M6.25280899,23.981602 C8.76747566,23.981602 10.220757,22.882802 11.2984713,21.390402 L8.9144367,19.684802 C8.22861851,20.521202 7.52647133,21.078802 6.33445401,21.078802 C4.73421159,21.078802 3.60751029,19.734002 3.60751029,18.012002 L3.60751029,17.979202 C3.60751029,16.306402 4.73421159,14.928802 6.33445401,14.928802 C7.4284973,14.928802 8.1796315,15.470002 8.83279168,16.273602 L11.2168263,14.420402 C10.204428,13.026402 8.70215964,12.042402 6.36711202,12.042402 C2.9053631,12.042402 0.358038428,14.666402 0.358038428,18.012002 L0.358038428,18.044802 C0.358038428,21.472402 2.98700813,23.981602 6.25280899,23.981602 L6.25280899,23.981602 Z M16.732047,23.752002 L20.0468349,23.752002 L20.8632851,21.685602 L25.2884453,21.685602 L26.1048955,23.752002 L29.5013284,23.752002 L24.6352851,12.190002 L21.5817613,12.190002 L16.732047,23.752002 Z M21.7940384,19.209202 L23.0840297,15.962002 L24.357692,19.209202 L21.7940384,19.209202 Z M35.6697093,23.752002 L38.8375361,23.752002 L38.8375361,20.275202 L40.2418305,20.275202 L42.5442201,23.752002 L46.1855881,23.752002 L43.4586443,19.750402 C44.8792677,19.143602 45.810021,17.979202 45.810021,16.208002 L45.810021,16.175202 C45.810021,15.043602 45.4671119,14.174402 44.7976227,13.502002 C44.0301595,12.731202 42.8218132,12.272002 41.0746097,12.272002 L35.6697093,12.272002 L35.6697093,23.752002 Z M38.8375361,17.782402 L38.8375361,15.010802 L40.9276487,15.010802 C41.9727049,15.010802 42.6421941,15.470002 42.6421941,16.388402 L42.6421941,16.421202 C42.6421941,17.257602 42.005363,17.782402 40.9439777,17.782402 L38.8375361,17.782402 Z M55.2605317,23.752002 L58.4283585,23.752002 L58.4283585,15.060002 L61.8574495,15.060002 L61.8574495,12.272002 L51.8477698,12.272002 L51.8477698,15.060002 L55.2605317,15.060002 L55.2605317,23.752002 Z M74,24 C77.3137085,24 80,21.3137085 80,18 C80,14.6862915 77.3137085,12 74,12 C70.6862915,12 68,14.6862915 68,18 C68,21.3137085 70.6862915,24 74,24 Z" id="logotype"></path>
+      </g>
+    </g>
+  </g>
+</svg>
+
+  </div>
+  <div class="grid-cell grid-cell--col10 NavbarDocs-breadcrumb">
+    <ul class="Navbar-list NavbarDocs-list">
+      <li class="Navbar-item NavbarDocs-item">
+        <a href="/learn/" class="NavbarDocs-link text is-regular is-small is-txtWhite is-bold">
+          <span>Learn</span>
+        </a>
+      </li>
+      <li class="Navbar-item NavbarDocs-item Dropdown">
+        <a href="#" class="NavbarDocs-link text is-regular is-small is-txtWhite is-bold">
+          API Reference
+          <svg class="NavbarDocs-icon" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+            <polygon id="Chevron" fill="#FFFFFF" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon>
+          </svg>
+        </a>
+
+        <ul class="Dropdown-inner">
+          
+            <li class="Dropdown-item"><a href="/builder/" class="Dropdown-link text is-small u-linkBlue ">Builder</a></li>
+          
+            <li class="Dropdown-item"><a href="/engine/" class="Dropdown-link text is-small u-linkBlue ">Engine</a></li>
+          
+            <li class="Dropdown-item"><a href="/engine/mobile/" class="Dropdown-link text is-small u-linkBlue ">Mobile SDK</a></li>
+          
+            <li class="Dropdown-item"><a href="/location-data-services/" class="Dropdown-link text is-small u-linkBlue ">Location Data Services</a></li>
+          
+            <li class="Dropdown-item"><a href="/data-observatory/" class="Dropdown-link text is-small u-linkBlue ">Data Observatory</a></li>
+          
+            <li class="Dropdown-item"><a href="/integrations/" class="Dropdown-link text is-small u-linkBlue ">Integrations</a></li>
+          
+            <li class="Dropdown-item"><a href="/pricing/" class="Dropdown-link text is-small u-linkBlue ">Pricing</a></li>
+          
+        </ul>
+      </li>
+    </ul>
+  </div>
+</nav>
+  </header>
+
+    <div class="grid grid-wrapper">
+
+  <!-- SIDEBAR -->
+  <div class="grid-cell grid-cell--col2 sidebar">
+    
+	<ul class="list--level1 u-tspace--8">
+		<a class="title is-small is-bold" href="#intro">API Reference</a>
+		
+	</ul>
+
+	<ul class="list--level1 u-tspace--8">
+		<a class="title is-small is-bold" href="#authentication">Authentication</a>
+		
+	</ul>
+
+	<ul class="list--level1 u-tspace--8">
+		<a class="title is-small is-bold" href="#errors">Errors</a>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="error_handling">Handling errors</a>
+		  	  
+		  	  
+		  	</ul>
+		  </li>
+		
+	</ul>
+
+	<ul class="list--level1 u-tspace--8">
+		<a class="title is-small is-bold" href="#requests">Requests</a>
+		
+	</ul>
+
+	<ul class="list--level1 u-tspace--8">
+		<a class="title is-small is-bold" href="#statuses">HTTP Statuses</a>
+		
+	</ul>
+
+	<ul class="list--level1 u-tspace--8">
+		<a class="title is-small is-bold" href="#meta">Metadata</a>
+		
+	</ul>
+
+	<ul class="list--level1 u-tspace--8">
+		<a class="title is-small is-bold" href="#rate_limit">Rate Limits</a>
+		
+	</ul>
+
+	<ul class="list--level1 u-tspace--8">
+		<a class="title is-small is-bold" href="#pagination">Pagination</a>
+		
+	</ul>
+
+	<ul class="list--level1 u-tspace--8">
+		<a class="title is-small is-bold" href="#request_ids">Request IDs</a>
+		
+	</ul>
+
+	<ul class="list--level1 u-tspace--8">
+		<a class="title is-small is-bold" href="#versioning">Versioning</a>
+		
+	</ul>
+
+
+	<ul class="list--level1 u-tspace--8">
+		<a class="title is-small is-bold" href="#contentfromjsdocs">Content from JSDOCS</a>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#getNodes">getNodes</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#getNodesCollection">getNodesCollection</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#equals">equals</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#analyse">analyse</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#_getAnalysisAttributesFromAnalysisDefinition">_getAnalysisAttributesFromAnalysisDefinition</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#createAnalysisForLayer">createAnalysisForLayer</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#getUniqueAnalysisNodes">getUniqueAnalysisNodes</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#getAnalysisList">getAnalysisList</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#execute">execute</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#table">table</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#setQuery">setQuery</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#getQuery">getQuery</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#_createInternalModel">_createInternalModel</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#status">status</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#Base">Base</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#Category">Category</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#Formula">Formula</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#Base">Base</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#BoundingBoxLeaflet">BoundingBoxLeaflet</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#Base">Base</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#events">events</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#Base">Base</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#Dataset">Dataset</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#SQL">SQL</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#Base">Base</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#CartoCSS">CartoCSS</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#carto">carto</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#on">on</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#addLayer">addLayer</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#addLayers">addLayers</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#removeLayer">removeLayer</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#getLayers">getLayers</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#addDataview">addDataview</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#addDataviews">addDataviews</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#removeDataview">removeDataview</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#getDataviews">getDataviews</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#getLeafletLayer">getLeafletLayer</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#_checkLayer">_checkLayer</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#operation">operation</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#getStatus">getStatus</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#isLoading">isLoading</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#isLoaded">isLoaded</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#hasError">hasError</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#enable">enable</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#disable">disable</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#isEnabled">isEnabled</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#setColumn">setColumn</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#getColumn">getColumn</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#addFilter">addFilter</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#removeFilter">removeFilter</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#hasFilter">hasFilter</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#_initialize">_initialize</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#getId">getId</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#getId">getId</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#$getInternalModel">$getInternalModel</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#$getInternalModel">$getInternalModel</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#$getEngine">$getEngine</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#$nextId">$nextId</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#$nextId">$nextId</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#$generateId">$generateId</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#$generateId">$generateId</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#setLimit">setLimit</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#getLimit">getLimit</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#setOperation">setOperation</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#getOperation">getOperation</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#setOperationColumn">setOperationColumn</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#getOperationColumn">getOperationColumn</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#getData">getData</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#CategoryData">CategoryData</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#CategoryItem">CategoryItem</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#setOperation">setOperation</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#getOperation">getOperation</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#getData">getData</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#FormulaData">FormulaData</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#carto.dataview">carto.dataview</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#SUCCESS">SUCCESS</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#ERROR">ERROR</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#carto.filter">carto.filter</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#carto.layer">carto.layer</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#Layer">Layer</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#_getInteractivityFields">_getInteractivityFields</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#LatLng">LatLng</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#carto.Leaflet">carto.Leaflet</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#carto.layer.Layer.FeatureEvent">carto.layer.Layer.FeatureEvent</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#_createInternalModel">_createInternalModel</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#carto.source">carto.source</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#carto.style">carto.style</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#Config">Config</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#Model">Model</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#fetch">fetch</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#setIdAttribute">setIdAttribute</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#retrigger">retrigger</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#retrigger">retrigger</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#save">save</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#html">html</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#Template">Template</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#render">render</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#render">render</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#endsWith">endsWith</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#View">View</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#clean">clean</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#getTemplate">getTemplate</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#killEvent">killEvent</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#cleanTooltips">cleanTooltips</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#extendEvents">extendEvents</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#runChecker">runChecker</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#category-dataview-model">category-dataview-model</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#categories-collection">categories-collection</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#category-item-model">category-item-model</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#category-model-range">category-model-range</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#search-model">search-model</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#dataview-model-base">dataview-model-base</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#_getDataviewSpecificURLParams">_getDataviewSpecificURLParams</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#_onFilterChanged">_onFilterChanged</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#dataviews-factory">dataviews-factory</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#histogram-data-model">histogram-data-model</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#Engine">Engine</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#Engine#Engine:RELOAD_ERROR">Engine#Engine:RELOAD_ERROR</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#Engine#Engine:RELOAD_SUCCESS">Engine#Engine:RELOAD_SUCCESS</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#Engine#Engine:RELOAD_STARTED">Engine#Engine:RELOAD_STARTED</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#leaflet-bounding-box-adapter">leaflet-bounding-box-adapter</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#map-model-bounding-box-adapter">map-model-bounding-box-adapter</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#MAPZEN">MAPZEN</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#NOKIA">NOKIA</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#YAHOO">YAHOO</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#_newPoint">_newPoint</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#GMapsLayerView">GMapsLayerView</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#MapViewFactory">MapViewFactory</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#_setModelProperty">_setModelProperty</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#_bindModel">_bindModel</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#_unbindModel">_unbindModel</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#setOptions">setOptions</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#getViewBounds">getViewBounds</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#getLayerTemplate">getLayerTemplate</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#hasSource">hasSource</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#hasSource">hasSource</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#hasSource">hasSource</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#getSourceId">getSourceId</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#_assignIndexes">_assignIndexes</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#PlainLayer">PlainLayer</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#TorqueLayer">TorqueLayer</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#WMSLayer">WMSLayer</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#TorqueLayerViewBase">TorqueLayerViewBase</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#attribution-view">attribution-view</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#Infowindow">Infowindow</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#_compileTemplate">_compileTemplate</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#_containsCover">_containsCover</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#_isValidURL">_isValidURL</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#toggle">toggle</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#_closeInfowindow">_closeInfowindow</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#show">show</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#isHidden">isHidden</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#hide">hide</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#_update">_update</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#_animateIn">_animateIn</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#_animateOut">_animateOut</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#adjustPan">adjustPan</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#_updatePosition">_updatePosition</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#showInfowindow">showInfowindow</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#limits-view">limits-view</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#Search">Search</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#TilesLoader">TilesLoader</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#zoom-view">zoom-view</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#FullScreen">FullScreen</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#backbone-abort-sync">backbone-abort-sync</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#get-object-value">get-object-value</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#InfowindowManager">InfowindowManager</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#MapCursorManager">MapCursorManager</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#MapModelEventsManager">MapModelEventsManager</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#TooltipManager">TooltipManager</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#Vis">Vis</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#getLayers">getLayers</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#getLayer">getLayer</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#getEngine">getEngine</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#_isAnalysisLinkedToLayer">_isAnalysisLinkedToLayer</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#instantiateMap">instantiateMap</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#_createAnalysisNodes">_createAnalysisNodes</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#ModelUpdater">ModelUpdater</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#WindshaftClient">WindshaftClient</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#category">category</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#serialize">serialize</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#serialize">serialize</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#serialize">serialize</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#serialize">serialize</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#_generateUniqueAnalysisList">_generateUniqueAnalysisList</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#_isAnalysisPartOfOtherAnalyses">_isAnalysisPartOfOtherAnalyses</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#RequestTracker">RequestTracker</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#Request">Request</a>
+		  	</ul>
+		 </li>
+		
+		  <li class="u-tspace--8"> 
+		  	<ul class="list--level2">
+		  		<a class="text is-small is-txtBaseGrey" href="#Response">Response</a>
+		  	</ul>
+		 </li>
+		
+	</ul>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="grid-cell grid-cell--col10 content">
+    
+    <h2 id="api-reference">API Reference</h2>
+
+<p>Engine APIs are organized around REST. They have predictable, resource-oriented URLs, and uses HTTP response codes to indicate API errores and statuses. We use built-in HTTP features, like HTTP authentication and HTTP verbs, which are understood by-off-the-shelf HTTP clients.</p>
+
+<p>We support cross-origin resource sharing. This allows you to interact securely with our API from a client-side web application. JSON is returned by all API responses, including errors.</p>
+
+<p>We send information on new additions and changes to Engine’s APIs and language libraries to the API announce mailing list. Be sure to subscribe to staty informed.</p>
+
+<p>The requests in the right sidebar are written to work as is. When you are logged in, the sample requests are performed using your API key, linked to your account. Only you can see these account-specific values.</p>
+
+<h2 id="apis-libraries">APIs libraries</h2>
+<p>Official libraries for the different CARTO APIs are available in different languages.</p>
+
+<h2 id="apis-endpoints">APIs Endpoints</h2>
+<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><span class="nx">https</span><span class="err">:</span><span class="c1">//carto.com/sql/api/</span></code></pre></figure>
+
+    
+    <h2 id="authentication">Authentication</h2>
+
+<p>Authenticate your account when using the API by including your secret API in the request. You can manage your API keys in the Dashboard.</p>
+
+<p>Your API keys carry many privileges, so be sure to keep them secret. Do not share your secret API keys publicily accessible areas such GitHub, client-side code, and so forth.</p>
+
+<p>To use your API key…</p>
+
+<p>All API requests must be made over HTTPS. Calls made over plain HTTP will fail. API requests without authentication will also fail.</p>
+
+
+    <h2 id="contentfromjsdocs">Content from JSDOCS</h2>
+
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="getNodes">
+	  getNodes
+	  
+		  
+	  
+	</h3>
+  <p>Return an Array with the complete node list for this analysis.</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="getNodesCollection">
+	  getNodesCollection
+	  
+		  
+	  
+	</h3>
+  <p>Return a Collection with the complete node list for this analysis.</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="equals">
+	  equals
+	  
+		  
+		    (<span class="params">analysisModel</span>)
+		  
+	  
+	</h3>
+  <p>Compare two analysisModels.</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="analyse">
+	  analyse
+	  
+		  
+		    (<span class="params">analysisDefinition</span>)
+		  
+	  
+	</h3>
+  <p>Recursively generates a graph of analyses and returns the "root" node.
+For each node definition in the analysisDefinition:</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="_getAnalysisAttributesFromAnalysisDefinition">
+	  _getAnalysisAttributesFromAnalysisDefinition
+	  
+		  
+		    (<span class="params">analysisDefinition</span>)
+		  
+	  
+	</h3>
+  <p>This function is used to iterate over the analysis graph.
+It uses the camshaft reference to extract those parameters which are analysis nodes. And call analyse on them.</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="createAnalysisForLayer">
+	  createAnalysisForLayer
+	  
+		  
+		    (<span class="params">layerId</span>)
+		  
+	  
+	</h3>
+  <p>Create a source analysis
+This function is used because some legacy viz.json files contains layers without </p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="getUniqueAnalysisNodes">
+	  getUniqueAnalysisNodes
+	  
+		  
+		    (<span class="params">layersCollection</span>)
+		  
+	  
+	</h3>
+  <p>Return all the analysis nodes without duplicates.
+The analyses are obtained from the layers and dataviews collections.</p>
+
+
+
+</div><!-- End contentblock -->
+
+	<div class="console-block">
+	  <div class="title--example" id="example">Sample code</div>
+	  <figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	    <span class="nx">We</span> <span class="nx">have</span> <span class="nx">the</span> <span class="nx">following</span> <span class="nx">analyses</span><span class="err">:</span>  <span class="p">(</span><span class="nx">a0</span><span class="o">-&gt;</span><span class="nx">a1</span><span class="o">-&gt;</span><span class="nx">a2</span><span class="p">),</span> <span class="p">(</span><span class="nx">b0</span><span class="o">-&gt;</span><span class="nx">a2</span><span class="p">)</span>
+<span class="nx">This</span> <span class="nx">method</span> <span class="nx">will</span> <span class="nx">give</span> <span class="nx">us</span><span class="err">:</span> <span class="p">(</span><span class="nx">a0</span><span class="o">-&gt;</span><span class="nx">a1</span><span class="o">-&gt;</span><span class="nx">a2</span><span class="p">),</span> <span class="p">(</span><span class="nx">a1</span><span class="o">-&gt;</span><span class="nx">a2</span><span class="p">),</span> <span class="p">(</span><span class="nx">a2</span><span class="p">),</span> <span class="p">(</span><span class="nx">b0</span><span class="o">-&gt;</span><span class="nx">a2</span><span class="p">)</span>
+	  </code></pre></figure>
+	</div>
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="getAnalysisList">
+	  getAnalysisList
+	  
+		  
+		    (<span class="params">layersCollection</span>)
+		  
+	  
+	</h3>
+  <p>Return a list with all the analyses contained in the given collections.</p>
+
+
+
+</div><!-- End contentblock -->
+
+	<div class="console-block">
+	  <div class="title--example" id="example">Sample code</div>
+	  <figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	    <span class="nx">We</span> <span class="nx">have</span> <span class="nx">the</span> <span class="nx">following</span> <span class="nx">analyses</span><span class="err">:</span>  <span class="p">(</span><span class="nx">a0</span><span class="o">-&gt;</span><span class="nx">a1</span><span class="o">-&gt;</span><span class="nx">a2</span><span class="p">),</span> <span class="p">(</span><span class="nx">b0</span><span class="o">-&gt;</span><span class="nx">a2</span><span class="p">)</span>
+<span class="nx">This</span> <span class="nx">method</span> <span class="nx">will</span> <span class="nx">give</span> <span class="nx">us</span><span class="err">:</span> <span class="p">(</span><span class="nx">a0</span><span class="o">-&gt;</span><span class="nx">a1</span><span class="o">-&gt;</span><span class="nx">a2</span><span class="p">),</span> <span class="p">(</span><span class="nx">b0</span><span class="o">-&gt;</span><span class="nx">a2</span><span class="p">)</span>
+	  </code></pre></figure>
+	</div>
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="execute">
+	  execute
+	  
+		  
+		    (<span class="params">sql</span>)
+		  
+	  
+	</h3>
+  <p>var sql = new SQL('cartodb_username');
+sql.execute("select * from {{ table }} where id = {{ id }}", {
+   table: 'test',
+   id: '1'
+})</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="table">
+	  table
+	  
+		  
+		    (<span class="params">name</span>)
+		  
+	  
+	</h3>
+  <p>var people_under_10 = sql
+   .table('test')
+   .columns(</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="setQuery">
+	  setQuery
+	  
+		  
+		    (<span class="params">query</span>)
+		  
+	  
+	</h3>
+  <p>Store the query internally and if in the internal model when exists.</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="getQuery">
+	  getQuery
+	  
+		  
+	  
+	</h3>
+  <p>Get the query being used in this SQL source.</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="_createInternalModel">
+	  _createInternalModel
+	  
+		  
+		    (<span class="params">engine</span>)
+		  
+	  
+	</h3>
+  <p>Creates a new internal model with the given engine
+and the attributes initialized in the constructor.</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="status">
+	  status
+	  
+	</h3>
+  <p>Enum for dataview status values.</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="Base">
+	  Base
+	  
+	</h3>
+  <p>Base dataview object</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="Category">
+	  Category
+	  
+	</h3>
+  <p>Category dataview object</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="Formula">
+	  Formula
+	  
+	</h3>
+  <p>Formula dataview object</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="Base">
+	  Base
+	  
+	</h3>
+  <p>Base filter object</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="BoundingBoxLeaflet">
+	  BoundingBoxLeaflet
+	  
+	</h3>
+  <p>Bounding box filter for Leaflet maps</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="Base">
+	  Base
+	  
+	</h3>
+  <p>Base layer object</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="events">
+	  events
+	  
+	</h3>
+  <p>Enum for event types.</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="Base">
+	  Base
+	  
+	</h3>
+  <p>Base source object</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="Dataset">
+	  Dataset
+	  
+	</h3>
+  <p>A Dataset that can be used as the data source for layers and dataviews.</p>
+
+
+
+</div><!-- End contentblock -->
+
+	<div class="console-block">
+	  <div class="title--example" id="example">Sample code</div>
+	  <figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	    <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">source</span><span class="p">.</span><span class="nx">Dataset</span><span class="p">(</span><span class="s1">'european_cities'</span><span class="p">);</span>
+	  </code></pre></figure>
+	</div>
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="SQL">
+	  SQL
+	  
+	</h3>
+  <p>A SQL Query that can be used as the data source for layers and dataviews.</p>
+
+
+
+</div><!-- End contentblock -->
+
+	<div class="console-block">
+	  <div class="title--example" id="example">Sample code</div>
+	  <figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	    <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">source</span><span class="p">.</span><span class="nx">SQL</span><span class="p">(</span><span class="s1">'SELECT * FROM european_cities'</span><span class="p">);</span>
+	  </code></pre></figure>
+	</div>
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="Base">
+	  Base
+	  
+	</h3>
+  <p>Base style object</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="CartoCSS">
+	  CartoCSS
+	  
+	</h3>
+  <p></p>
+
+
+
+</div><!-- End contentblock -->
+
+	<div class="console-block">
+	  <div class="title--example" id="example">Sample code</div>
+	  <figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	    <span class="kd">var</span> <span class="nx">style</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">CartoCSS</span><span class="p">(</span><span class="err">`</span>
+  <span class="err">#</span><span class="nx">layer</span> <span class="p">{</span>
+    <span class="nx">marker</span><span class="o">-</span><span class="nx">fill</span><span class="err">:</span> <span class="err">#</span><span class="nx">FABADA</span><span class="p">;</span>
+    <span class="nx">marker</span><span class="o">-</span><span class="nx">width</span><span class="err">:</span> <span class="mi">10</span><span class="p">;</span>
+  <span class="p">}</span>
+<span class="err">`</span><span class="p">);</span>
+	  </code></pre></figure>
+	</div>
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="carto">
+	  carto
+	  
+	</h3>
+  <p>Carto.js</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="on">
+	  on
+	  
+		  
+		    (<span class="params">event</span>)
+		  
+	  
+	</h3>
+  <p>Bind a callback function to an event. The callback will be invoked whenever the event is fired.</p>
+
+
+
+</div><!-- End contentblock -->
+
+	<div class="console-block">
+	  <div class="title--example" id="example">Sample code</div>
+	  <figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	    <span class="c1">// Define a callback to be executed once the map is reloaded.</span>
+<span class="kd">function</span> <span class="nx">onReload</span><span class="p">(</span><span class="nx">event</span><span class="p">)</span> <span class="p">{</span>
+ <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">event</span><span class="p">);</span> <span class="c1">// "reload-success"</span>
+<span class="p">}</span>
+
+<span class="c1">// Attach the callback to the RELOAD_SUCCESS event.</span>
+<span class="nx">client</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="nx">carto</span><span class="p">.</span><span class="nx">events</span><span class="p">.</span><span class="nx">SUCCESS</span><span class="p">,</span> <span class="nx">onReload</span><span class="p">);</span>
+	  </code></pre></figure>
+	</div>
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="addLayer">
+	  addLayer
+	  
+		  
+		    (<span class="params">layer</span>)
+		  
+	  
+	</h3>
+  <p>Add a layer to the client.</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="addLayers">
+	  addLayers
+	  
+		  
+		    (<span class="params">layers</span>)
+		  
+	  
+	</h3>
+  <p>Add a layer array to the client.</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="removeLayer">
+	  removeLayer
+	  
+		  
+		    (<span class="params">layer</span>)
+		  
+	  
+	</h3>
+  <p>Remove a layer from the client</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="getLayers">
+	  getLayers
+	  
+		  
+	  
+	</h3>
+  <p>Get all the layers from the client</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="addDataview">
+	  addDataview
+	  
+		  
+		    (<span class="params">dataview</span>)
+		  
+	  
+	</h3>
+  <p>Add a dataview to the client.</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="addDataviews">
+	  addDataviews
+	  
+		  
+		    (<span class="params">dataviews</span>)
+		  
+	  
+	</h3>
+  <p>Add a dataview array to the client.</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="removeDataview">
+	  removeDataview
+	  
+		  
+		    (<span class="params">dataview</span>)
+		  
+	  
+	</h3>
+  <p>Remove a dataview from the client</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="getDataviews">
+	  getDataviews
+	  
+		  
+	  
+	</h3>
+  <p>Get all the dataviews from the client</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="getLeafletLayer">
+	  getLeafletLayer
+	  
+		  
+	  
+	</h3>
+  <p>...</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="_checkLayer">
+	  _checkLayer
+	  
+		  
+		    (<span class="params">object</span>)
+		  
+	  
+	</h3>
+  <p>Utility function to reduce duplicated code.
+Check if an object inherits from LayerBase.</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="operation">
+	  operation
+	  
+	</h3>
+  <p>Constants module for dataviews</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="getStatus">
+	  getStatus
+	  
+		  
+	  
+	</h3>
+  <p>Return the current dataview status</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="isLoading">
+	  isLoading
+	  
+		  
+	  
+	</h3>
+  <p>Return true is the current status is loading</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="isLoaded">
+	  isLoaded
+	  
+		  
+	  
+	</h3>
+  <p>Return true is the current status is loaded</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="hasError">
+	  hasError
+	  
+		  
+	  
+	</h3>
+  <p>Return true is the current status is error</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="enable">
+	  enable
+	  
+		  
+	  
+	</h3>
+  <p>Enable the dataview. When enabled, a dataview fetches new data
+when the map changes (changing map configuration or changing map
+bounding box).</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="disable">
+	  disable
+	  
+		  
+	  
+	</h3>
+  <p>Disable the dataview. This stops the dataview from fetching new
+data when there is a map change (like changing map configuration or changing map
+bounding box).</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="isEnabled">
+	  isEnabled
+	  
+		  
+	  
+	</h3>
+  <p>Return true if the dataview is enabled</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="setColumn">
+	  setColumn
+	  
+		  
+		    (<span class="params">column</span>)
+		  
+	  
+	</h3>
+  <p>Set the dataview column</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="getColumn">
+	  getColumn
+	  
+		  
+	  
+	</h3>
+  <p>Return the current dataview column</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="addFilter">
+	  addFilter
+	  
+		  
+		    (<span class="params">filter</span>)
+		  
+	  
+	</h3>
+  <p>Add a filter</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="removeFilter">
+	  removeFilter
+	  
+		  
+		    (<span class="params">filter</span>)
+		  
+	  
+	</h3>
+  <p>Remove a filter</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="hasFilter">
+	  hasFilter
+	  
+		  
+		    (<span class="params">filter</span>)
+		  
+	  
+	</h3>
+  <p>Return true if the filter is added</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="_initialize">
+	  _initialize
+	  
+		  
+		    (<span class="params">source</span>)
+		  
+	  
+	</h3>
+  <p>Initialize dataview</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="getId">
+	  getId
+	  
+		  
+	  
+	</h3>
+  <p>Return a unique autogenerated id.</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="getId">
+	  getId
+	  
+		  
+	  
+	</h3>
+  <p>Return a unique autogenerated id.</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="$getInternalModel">
+	  $getInternalModel
+	  
+		  
+	  
+	</h3>
+  <p>Return the real carto.js model used by the layer.</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="$getInternalModel">
+	  $getInternalModel
+	  
+		  
+	  
+	</h3>
+  <p>Return the real carto.js model used by the source.</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="$getEngine">
+	  $getEngine
+	  
+		  
+		    (<span class="params">engine</span>)
+		  
+	  
+	</h3>
+  <p>Return the engine form the source internal model</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="$nextId">
+	  $nextId
+	  
+	</h3>
+  <p>The instance id will be autogenerated by incrementing this variable.</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="$nextId">
+	  $nextId
+	  
+	</h3>
+  <p>The instance id will be autogenerated by incrementing this variable.</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="$generateId">
+	  $generateId
+	  
+		  
+	  
+	</h3>
+  <p>Static funciton used internally to autogenerate source ids.</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="$generateId">
+	  $generateId
+	  
+		  
+	  
+	</h3>
+  <p>Static funciton used internally to autogenerate source ids.</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="setLimit">
+	  setLimit
+	  
+		  
+		    (<span class="params">limit</span>)
+		  
+	  
+	</h3>
+  <p>Set the dataview limit</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="getLimit">
+	  getLimit
+	  
+		  
+	  
+	</h3>
+  <p>Return the current dataview limit</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="setOperation">
+	  setOperation
+	  
+		  
+		    (<span class="params">operation</span>)
+		  
+	  
+	</h3>
+  <p>Set the dataview operation</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="getOperation">
+	  getOperation
+	  
+		  
+	  
+	</h3>
+  <p>Return the current dataview operation</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="setOperationColumn">
+	  setOperationColumn
+	  
+		  
+		    (<span class="params">operationColumn</span>)
+		  
+	  
+	</h3>
+  <p>Set the dataview operationColumn</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="getOperationColumn">
+	  getOperationColumn
+	  
+		  
+	  
+	</h3>
+  <p>Return the current dataview operationColumn</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="getData">
+	  getData
+	  
+		  
+	  
+	</h3>
+  <p>Return the resulting data</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="CategoryData">
+	  CategoryData
+	  
+	</h3>
+  <p></p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="CategoryItem">
+	  CategoryItem
+	  
+	</h3>
+  <p></p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="setOperation">
+	  setOperation
+	  
+		  
+		    (<span class="params">operation</span>)
+		  
+	  
+	</h3>
+  <p>Set the dataview operation</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="getOperation">
+	  getOperation
+	  
+		  
+	  
+	</h3>
+  <p>Return the current dataview operation</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="getData">
+	  getData
+	  
+		  
+	  
+	</h3>
+  <p>Return the resulting data</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="FormulaData">
+	  FormulaData
+	  
+	</h3>
+  <p></p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="carto.dataview">
+	  carto.dataview
+	  
+	</h3>
+  <p></p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="SUCCESS">
+	  SUCCESS
+	  
+	</h3>
+  <p>Reload started event, fired every time the reload process is completed succesfully.</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="ERROR">
+	  ERROR
+	  
+	</h3>
+  <p>Reload started event, fired every time the reload process has some error.</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="carto.filter">
+	  carto.filter
+	  
+	</h3>
+  <p></p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="carto.layer">
+	  carto.layer
+	  
+	</h3>
+  <p></p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="Layer">
+	  Layer
+	  
+	</h3>
+  <p>Represent a layer Object.</p>
+
+
+
+</div><!-- End contentblock -->
+
+	<div class="console-block">
+	  <div class="title--example" id="example">Sample code</div>
+	  <figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	    <span class="c1">// no options</span>
+<span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">layer</span><span class="p">.</span><span class="nx">Layer</span><span class="p">(</span><span class="nx">citiesSource</span><span class="p">,</span> <span class="nx">citiesStyle</span><span class="p">);</span>
+	  </code></pre></figure>
+	</div>
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="_getInteractivityFields">
+	  _getInteractivityFields
+	  
+		  
+		    (<span class="params">columns</span>)
+		  
+	  
+	</h3>
+  <p>Transform the columns array into the format expected by the CartoDBLayer.</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="LatLng">
+	  LatLng
+	  
+	</h3>
+  <p></p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="carto.Leaflet">
+	  carto.Leaflet
+	  
+	</h3>
+  <p></p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="carto.layer.Layer.FeatureEvent">
+	  carto.layer.Layer.FeatureEvent
+	  
+	</h3>
+  <p>Events triggered by </p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="_createInternalModel">
+	  _createInternalModel
+	  
+		  
+		    (<span class="params">engine</span>)
+		  
+	  
+	</h3>
+  <p>Creates a new internal model with the given engine
+and the attributes initialized in the constructor.</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="carto.source">
+	  carto.source
+	  
+	</h3>
+  <p></p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="carto.style">
+	  carto.style
+	  
+	</h3>
+  <p></p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="Config">
+	  Config
+	  
+	</h3>
+  <p>global configuration</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="Model">
+	  Model
+	  
+	</h3>
+  <p>Base Model for all CartoDB model.
+DO NOT USE Backbone.Model directly</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="fetch">
+	  fetch
+	  
+		  
+		    (<span class="params">args</span>)
+		  
+	  
+	</h3>
+  <p>We are redefining fetch to be able to trigger an event when the ajax call ends, no matter if there's
+a change in the data or not. Why don't backbone does this by default? ahh, my friend, who knows.</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="setIdAttribute">
+	  setIdAttribute
+	  
+		  
+		    (<span class="params">attr</span>)
+		  
+	  
+	</h3>
+  <p>Changes the attribute used as Id</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="retrigger">
+	  retrigger
+	  
+		  
+		    (<span class="params">ev</span>)
+		  
+	  
+	</h3>
+  <p>Listen for an event on another object and triggers on itself, with the same name or a new one</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="retrigger">
+	  retrigger
+	  
+		  
+		    (<span class="params">ev</span>)
+		  
+	  
+	</h3>
+  <p>Listen for an event on another object and triggers on itself, with the same name or a new one</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="save">
+	  save
+	  
+		  
+		    (<span class="params">opt1</span>)
+		  
+	  
+	</h3>
+  <p>We need to override backbone save method to be able to introduce new kind of triggers that
+for some reason are not present in the original library. Because you know, it would be nice
+to be able to differenciate "a model has been updated" of "a model is being saved".
+TODO: remove jquery from here</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="html">
+	  html
+	  
+		  
+		    (<span class="params">inputHtml</span>)
+		  
+	  
+	</h3>
+  <p>Sanitize inputHtml of unsafe HTML tags & attributes</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="Template">
+	  Template
+	  
+	</h3>
+  <p>template system
+usage:
+var tmpl = new Template({
+template: "hi, my name is {{ name }}",
+type: 'mustache' // undescore by default
+});
+console.log(tmpl.render({name: 'rambo'})));
+// prints "hi, my name is rambo"</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="render">
+	  render
+	  
+		  
+		    (<span class="params">vars</span>)
+		  
+	  
+	</h3>
+  <p>renders the template with specified vars</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="render">
+	  render
+	  
+		  
+	  
+	</h3>
+  <p>Render infowindow content</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="endsWith">
+	  endsWith
+	  
+		  
+		    (<span class="params">str</span>)
+		  
+	  
+	</h3>
+  <p>Returns true if the string ends with provided suffix</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="View">
+	  View
+	  
+	</h3>
+  <p>Base View for all CartoDB views.
+DO NOT USE Backbone.View directly</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="clean">
+	  clean
+	  
+		  
+	  
+	</h3>
+  <p>this method clean removes the view
+and clean and events associated. Call it when
+the view is not going to be used anymore</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="getTemplate">
+	  getTemplate
+	  
+		  
+		    (<span class="params">tmpl</span>)
+		  
+	  
+	</h3>
+  <p>utility methods</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="killEvent">
+	  killEvent
+	  
+		  
+		    (<span class="params">event</span>)
+		  
+	  
+	</h3>
+  <p>Captures an event and prevents the default behaviour and stops it from bubbling</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="cleanTooltips">
+	  cleanTooltips
+	  
+		  
+	  
+	</h3>
+  <p>Remove all the tipsy tooltips from the document</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="extendEvents">
+	  extendEvents
+	  
+		  
+		    (<span class="params">newEvents</span>)
+		  
+	  
+	</h3>
+  <p>when a view with events is inherit and you want to add more events
+this helper can be used:
+var MyView = new core.View({
+ events: View.extendEvents({
+     'click': 'fn'
+ })
+});</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="runChecker">
+	  runChecker
+	  
+		  
+	  
+	</h3>
+  <p>search for views in a view and check if they are added as subviews</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="category-dataview-model">
+	  category-dataview-model
+	  
+	</h3>
+  <p>Category dataview model</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="categories-collection">
+	  categories-collection
+	  
+	</h3>
+  <p>Data categories collection</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="category-item-model">
+	  category-item-model
+	  
+	</h3>
+  <p>Model for a category</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="category-model-range">
+	  category-model-range
+	  
+	</h3>
+  <p>This model is used for getting the total amount of values
+ from the category.</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="search-model">
+	  search-model
+	  
+	</h3>
+  <p>Category search model</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="dataview-model-base">
+	  dataview-model-base
+	  
+	</h3>
+  <p>Default dataview model</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="_getDataviewSpecificURLParams">
+	  _getDataviewSpecificURLParams
+	  
+		  
+	  
+	</h3>
+  <p>Subclasses might override this method to define extra params that will be appended
+to the dataview's URL.</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="_onFilterChanged">
+	  _onFilterChanged
+	  
+		  
+		    (<span class="params">filter</span>)
+		  
+	  
+	</h3>
+  <p></p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="dataviews-factory">
+	  dataviews-factory
+	  
+	</h3>
+  <p>Factory to create dataviews.
+Takes care of adding and wiring up lifeceycle to other related objects (e.g. dataviews collection, layers etc.)</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="histogram-data-model">
+	  histogram-data-model
+	  
+	</h3>
+  <p>This model is used for getting the total amount of data
+ from the histogram widget (without any filter).</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="Engine">
+	  Engine
+	  
+	</h3>
+  <p>Creates a new Engine.
+An engine is the core of a carto app.</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="Engine#Engine:RELOAD_ERROR">
+	  Engine#Engine:RELOAD_ERROR
+	  
+	</h3>
+  <p>Reload success event, fired every time the reload function fails.</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="Engine#Engine:RELOAD_SUCCESS">
+	  Engine#Engine:RELOAD_SUCCESS
+	  
+	</h3>
+  <p>Reload success event, fired every time the reload function succeed.</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="Engine#Engine:RELOAD_STARTED">
+	  Engine#Engine:RELOAD_STARTED
+	  
+	</h3>
+  <p>Reload started event, fired every time the reload process starts.</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="leaflet-bounding-box-adapter">
+	  leaflet-bounding-box-adapter
+	  
+	</h3>
+  <p>Adapt the Leaflet map to offer unique:</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="map-model-bounding-box-adapter">
+	  map-model-bounding-box-adapter
+	  
+	</h3>
+  <p>Adapt the mapModel to offer unique:</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="MAPZEN">
+	  MAPZEN
+	  
+	</h3>
+  <p>geocoders for different services</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="NOKIA">
+	  NOKIA
+	  
+	</h3>
+  <p>geocoders for different services</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="YAHOO">
+	  YAHOO
+	  
+	</h3>
+  <p>geocoders for different services</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="_newPoint">
+	  _newPoint
+	  
+		  
+		    (<span class="params">x</span>)
+		  
+	  
+	</h3>
+  <p>Creates an instance of a googleMaps Point</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="GMapsLayerView">
+	  GMapsLayerView
+	  
+		  
+		    (<span class="params">layerModel</span>)
+		  
+	  
+	</h3>
+  <p>base layer for all google maps layers</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="MapViewFactory">
+	  MapViewFactory
+	  
+	</h3>
+  <p>Create a map view.</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="_setModelProperty">
+	  _setModelProperty
+	  
+		  
+		    (<span class="params">prop</span>)
+		  
+	  
+	</h3>
+  <p>set model property but unbind changes first in order to not create an infinite loop</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="_bindModel">
+	  _bindModel
+	  
+		  
+	  
+	</h3>
+  <p>bind model properties</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="_unbindModel">
+	  _unbindModel
+	  
+		  
+	  
+	</h3>
+  <p>unbind model properties</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="setOptions">
+	  setOptions
+	  
+		  
+		    (<span class="params">options</span>)
+		  
+	  
+	</h3>
+  <p>Change multiple options at the same time</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="getViewBounds">
+	  getViewBounds
+	  
+		  
+	  
+	</h3>
+  <p>return getViewbounds if it is set</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="getLayerTemplate">
+	  getLayerTemplate
+	  
+		  
+	  
+	</h3>
+  <p>gets the url of the template of the tile layer</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="hasSource">
+	  hasSource
+	  
+		  
+		    (<span class="params">analysisModel</span>)
+		  
+	  
+	</h3>
+  <p>Check if an analysis node is the layer's source.
+Only torque and cartodb layers have a source otherwise return false.</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="hasSource">
+	  hasSource
+	  
+		  
+		    (<span class="params">analysisNode</span>)
+		  
+	  
+	</h3>
+  <p>Check if an analysis node is the layer's source.
+Only torque and cartodb layers have a source otherwise return false.</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="hasSource">
+	  hasSource
+	  
+		  
+		    (<span class="params">analysisModel</span>)
+		  
+	  
+	</h3>
+  <p>Check if an analysis node is the layer's source.
+Only torque and cartodb layers have a source otherwise return false.</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="getSourceId">
+	  getSourceId
+	  
+		  
+	  
+	</h3>
+  <p>Only torque and cartodb layers have a source.</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="_assignIndexes">
+	  _assignIndexes
+	  
+		  
+		    (<span class="params">model</span>)
+		  
+	  
+	</h3>
+  <p>each time a layer is added or removed
+the index should be recalculated</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="PlainLayer">
+	  PlainLayer
+	  
+	</h3>
+  <p>this layer allows to put a plain color or image as layer (instead of tiles)</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="TorqueLayer">
+	  TorqueLayer
+	  
+	</h3>
+  <p>Model for a Torque Layer</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="WMSLayer">
+	  WMSLayer
+	  
+	</h3>
+  <p>WMS layer support</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="TorqueLayerViewBase">
+	  TorqueLayerViewBase
+	  
+	</h3>
+  <p>Implementation of all common logic of a torque-layer view.
+All the methods and attributes here need to be consistent across all implementing models.</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="attribution-view">
+	  attribution-view
+	  
+	</h3>
+  <p>Attribution overlay</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="Infowindow">
+	  Infowindow
+	  
+	</h3>
+  <p>Usage:
+var infowindow = new Infowindow({
+  model: infowindowModel,
+  mapView: mapView
+});</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="_compileTemplate">
+	  _compileTemplate
+	  
+		  
+	  
+	</h3>
+  <p>Compile template of the infowindow</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="_containsCover">
+	  _containsCover
+	  
+		  
+	  
+	</h3>
+  <p>Does header contain cover?</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="_isValidURL">
+	  _isValidURL
+	  
+		  
+		    (<span class="params">url</span>)
+		  
+	  
+	</h3>
+  <p>Return true if the provided URL is valid</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="toggle">
+	  toggle
+	  
+		  
+	  
+	</h3>
+  <p>Toggle infowindow visibility</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="_closeInfowindow">
+	  _closeInfowindow
+	  
+		  
+		    (<span class="params">ev</span>)
+		  
+	  
+	</h3>
+  <p>Close infowindow</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="show">
+	  show
+	  
+		  
+		    (<span class="params">adjustPan</span>)
+		  
+	  
+	</h3>
+  <p>Show infowindow (update, pan, etc)</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="isHidden">
+	  isHidden
+	  
+		  
+	  
+	</h3>
+  <p>Get infowindow visibility</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="hide">
+	  hide
+	  
+		  
+		    (<span class="params">force</span>)
+		  
+	  
+	</h3>
+  <p>Set infowindow to hidden</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="_update">
+	  _update
+	  
+		  
+		    (<span class="params">adjustPan</span>)
+		  
+	  
+	</h3>
+  <p>Update infowindow</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="_animateIn">
+	  _animateIn
+	  
+		  
+		    (<span class="params">delay</span>)
+		  
+	  
+	</h3>
+  <p>Animate infowindow to show up</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="_animateOut">
+	  _animateOut
+	  
+		  
+	  
+	</h3>
+  <p>Animate infowindow to disappear</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="adjustPan">
+	  adjustPan
+	  
+		  
+	  
+	</h3>
+  <p>Adjust pan to show correctly the infowindow</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="_updatePosition">
+	  _updatePosition
+	  
+		  
+	  
+	</h3>
+  <p>Update the position (private)</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="showInfowindow">
+	  showInfowindow
+	  
+		  
+	  
+	</h3>
+  <p>Set visibility infowindow</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="limits-view">
+	  limits-view
+	  
+	</h3>
+  <p>Limits overlay</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="Search">
+	  Search
+	  
+	</h3>
+  <p>UI component to place the map in the
+ location found by the geocoder.</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="TilesLoader">
+	  TilesLoader
+	  
+	</h3>
+  <p>Show or hide tiles loader</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="zoom-view">
+	  zoom-view
+	  
+	</h3>
+  <p>View to control the zoom of the map.</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="FullScreen">
+	  FullScreen
+	  
+	</h3>
+  <p>FullScreen widget:</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="backbone-abort-sync">
+	  backbone-abort-sync
+	  
+		  
+		    (<span class="params">method</span>)
+		  
+	  
+	</h3>
+  <p>Abort ongoing request if it exists</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="get-object-value">
+	  get-object-value
+	  
+		  
+		    (<span class="params">object</span>)
+		  
+	  
+	</h3>
+  <p>Gets the value at path of object. If the resolved value is undefined, the defaultValue is returned in its place.</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="InfowindowManager">
+	  InfowindowManager
+	  
+		  
+		    (<span class="params">deps</span>)
+		  
+	  
+	</h3>
+  <p>Manages the infowindows for a map. It listens to events triggered by a
+CartoDBLayerGroupView and updates models accordingly</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="MapCursorManager">
+	  MapCursorManager
+	  
+		  
+		    (<span class="params">deps</span>)
+		  
+	  
+	</h3>
+  <p>Changes the mouse pointer based on feature events and status
+of map's interactivity.</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="MapModelEventsManager">
+	  MapModelEventsManager
+	  
+		  
+		    (<span class="params">deps</span>)
+		  
+	  
+	</h3>
+  <p>Listens to feature events and "forwards" them to the map model
+when map's feature interactivity is enabled.</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="TooltipManager">
+	  TooltipManager
+	  
+		  
+		    (<span class="params">deps</span>)
+		  
+	  
+	</h3>
+  <p>Manages the tooltips for a map. It listens to events triggered by a
+CartoDBLayerGroupView and updates models accordingly</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="Vis">
+	  Vis
+	  
+	</h3>
+  <p>Visualization creation</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="getLayers">
+	  getLayers
+	  
+		  
+	  
+	</h3>
+  <p></p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="getLayer">
+	  getLayer
+	  
+		  
+		    (<span class="params">index</span>)
+		  
+	  
+	</h3>
+  <p></p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="getEngine">
+	  getEngine
+	  
+		  
+	  
+	</h3>
+  <p>Return the engine for this visModel</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="_isAnalysisLinkedToLayer">
+	  _isAnalysisLinkedToLayer
+	  
+		  
+		    (<span class="params">analysisModel</span>)
+		  
+	  
+	</h3>
+  <p>Check if an analysis is the source of any layer.</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="instantiateMap">
+	  instantiateMap
+	  
+		  
+		    (<span class="params">options</span>)
+		  
+	  
+	</h3>
+  <p>Force a map instantiation.
+Only expected to be called once if {skipMapInstantiation} flag is set to true when vis is created.</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="_createAnalysisNodes">
+	  _createAnalysisNodes
+	  
+		  
+		    (<span class="params">analysesDefinition</span>)
+		  
+	  
+	</h3>
+  <p>"Load" existing analyses from the viz.json. This will generate
+the analyses graphs and index analysis nodes in the
+collection of analysis</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="ModelUpdater">
+	  ModelUpdater
+	  
+		  
+		    (<span class="params">deps</span>)
+		  
+	  
+	</h3>
+  <p>This class exposes a method that knows how to set/update the metadata on internal
+CartoDB.js models that are linked to a "resource" in the Maps API.</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="WindshaftClient">
+	  WindshaftClient
+	  
+		  
+		    (<span class="params">settings</span>)
+		  
+	  
+	</h3>
+  <p>Windshaft client. It provides a method to create instances of maps in Windshaft.</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="category">
+	  category
+	  
+	</h3>
+  <p>Filter used by the category dataview</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="serialize">
+	  serialize
+	  
+		  
+		    (<span class="params">layersCollection</span>)
+		  
+	  
+	</h3>
+  <p>Return a payload with the serialization of all the analyses in the
+layersCollection and the dataviewsCollection.</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="serialize">
+	  serialize
+	  
+		  
+		    (<span class="params">layersCollection</span>)
+		  
+	  
+	</h3>
+  <p>Transform a map visualization into a json payload compatible with the windshaft API.</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="serialize">
+	  serialize
+	  
+		  
+		    (<span class="params">layersCollection</span>)
+		  
+	  
+	</h3>
+  <p>Generate a json payload from a layer collection of a map</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="serialize">
+	  serialize
+	  
+		  
+		    (<span class="params">layersCollection</span>)
+		  
+	  
+	</h3>
+  <p>Transform a map visualization into a json payload compatible with the windshaft API.</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="_generateUniqueAnalysisList">
+	  _generateUniqueAnalysisList
+	  
+		  
+		    (<span class="params">analysisList</span>)
+		  
+	  
+	</h3>
+  <p>Return an analysis list without duplicated or nested analyses</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="_isAnalysisPartOfOtherAnalyses">
+	  _isAnalysisPartOfOtherAnalyses
+	  
+		  
+		    (<span class="params">analysis</span>)
+		  
+	  
+	</h3>
+  <p>Check if an analysis is referenced by other anylisis in the given
+analysis collection.</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="RequestTracker">
+	  RequestTracker
+	  
+		  
+		    (<span class="params">maxNumberOfRequests</span>)
+		  
+	  
+	</h3>
+  <p>Keeps track of subsequent equal requests to the Maps API</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="Request">
+	  Request
+	  
+		  
+		    (<span class="params">payload</span>)
+		  
+	  
+	</h3>
+  <p>Simple value object that holds everything need to instantiate a map using the Maps API</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+<div class="u-flex">
+
+<div class="content-block">
+	<h3 id="Response">
+	  Response
+	  
+	</h3>
+  <p>Wrapper over a server response to a map instantiation giving some utility methods.</p>
+
+
+
+</div><!-- End contentblock -->
+
+
+
+
+
+
+
+</div>
+
+  </div>
+
+  <!-- CONSOLE -->
+  <div class="console" id="console">
+
+  </div>
+</div>
+</div>
+
+
+
+
+
+    <footer class="Footer-container">
+  <div class="grid Footer mobile--flex container">
+    <div class="grid-cell grid-cell--col12 u-vspace--8">
+      <p class="title is-small">Products</p>
+    </div>
+    <ul class="grid-cell grid-cell--col6">
+      
+        <li class="FooterElement"><a href="/builder/" class="FooterLink js-Action--Footerlinks text is-small">Builder</a></li>
+      
+        <li class="FooterElement"><a href="/engine/" class="FooterLink js-Action--Footerlinks text is-small">Engine</a></li>
+      
+        <li class="FooterElement"><a href="/engine/mobile/" class="FooterLink js-Action--Footerlinks text is-small">Mobile</a></li>
+      
+        <li class="FooterElement"><a href="/location-data-services/" class="FooterLink js-Action--Footerlinks text is-small">Location Data Services</a></li>
+      
+    </ul>
+    <ul class="grid-cell grid-cell--col6">
+      
+        <li class="FooterElement"><a href="/data-observatory/" class="FooterLink js-Action--Footerlinks text is-small">Data Observatory</a></li>
+      
+        <li class="FooterElement"><a href="/integrations/" class="FooterLink js-Action--Footerlinks text is-small">Integrations</a></li>
+      
+        <li class="FooterElement"><a href="/attribution/" class="FooterLink js-Action--Footerlinks text is-small">Attributions</a></li>
+      
+        <li class="FooterElement"><a href="/pricing/" class="FooterLink js-Action--Footerlinks text is-small">Pricing</a></li>
+      
+    </ul>
+
+
+    <div class="grid-cell grid-cell--col12 u-tspace--32 u-vspace--8">
+      <p class="title is-small">Resources</p>
+    </div>
+    <ul class="grid-cell grid-cell--col6">
+      
+        <li class="FooterElement"><a href="/webinars/" class="FooterLink js-Action--Footerlinks text is-small">Webinars</a></li>
+      
+        <li class="FooterElement"><a href="/resources/" class="FooterLink js-Action--Footerlinks text is-small">Case Studies</a></li>
+      
+        <li class="FooterElement"><a href="/blog/" class="FooterLink js-Action--Footerlinks text is-small">Blog</a></li>
+      
+        <li class="FooterElement"><a href="/learn/guides" class="FooterLink js-Action--Footerlinks text is-small">Learn</a></li>
+      
+    </ul>
+    <ul class="grid-cell grid-cell--col6">
+      
+        <li class="FooterElement"><a href="/docs/" class="FooterLink js-Action--Footerlinks text is-small">Documentation</a></li>
+      
+        <li class="FooterElement"><a href="/brand/" class="FooterLink js-Action--Footerlinks text is-small">Brand</a></li>
+      
+        <li class="FooterElement"><a href="https://github.com/CartoDB/cartodb" title="Source Code" class="FooterLink">Source Code</a></li>
+    </ul>
+
+
+    <div class="grid-cell grid-cell--col12 u-tspace--32 u-vspace--8 ">
+      <p class="title is-small">About us</p>
+    </div>
+    <ul class="grid-cell grid-cell--col6">
+      
+        <li class="FooterElement"><a href="/team/" class="FooterLink js-Action--Footerlinks text is-small">Team</a></li>
+      
+        <li class="FooterElement"><a href="/careers/" class="FooterLink js-Action--Footerlinks text is-small">Careers</a></li>
+      
+        <li class="FooterElement"><a href="/press/" class="FooterLink js-Action--Footerlinks text is-small">Press</a></li>
+      
+        <li class="FooterElement"><a href="/partners/" class="FooterLink js-Action--Footerlinks text is-small">Partners</a></li>
+      
+    </ul>
+    <ul class="grid-cell grid-cell--col6">
+      
+        <li class="FooterElement"><a href="/contributions/" class="FooterLink js-Action--Footerlinks text is-small">Contributions</a></li>
+      
+        <li class="FooterElement"><a href="/request-live-demo/" class="FooterLink js-Action--Footerlinks text is-small">Request a Live Demo</a></li>
+      
+        <li class="FooterElement"><a href="/legal/" class="FooterLink js-Action--Footerlinks text is-small">Terms of Service</a></li>
+      
+        <li class="FooterElement"><a href="/privacy/" class="FooterLink js-Action--Footerlinks text is-small">Privacy Policy</a></li>
+      
+    </ul>
+  </div>
+
+  <div class="grid Footer desktop--flex u-inner">
+    <div class="Footer-logo grid-cell grid-cell--col6 grid-cell--col3--tablet">
+      <svg width="82px" height="32px" viewBox="388 665 82 32" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <g id="logo" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" transform="translate(388.000000, 665.000000)">
+    <path d="M66,32 C74.836556,32 82,24.836556 82,16 C82,7.163444 74.836556,0 66,0 C57.163444,0 50,7.163444 50,16 C50,24.836556 57.163444,32 66,32 Z" id="Symbol" fill-opacity="0.100000001" fill="#162945"></path>
+    <path d="M5.7551281,21.4831351 C7.99692789,21.4831351 9.29251349,20.4759018 10.2532848,19.1078685 L8.12794217,17.5444018 C7.51654222,18.3111018 6.89058514,18.8222351 5.8279138,18.8222351 C4.40131393,18.8222351 3.39687117,17.5895018 3.39687117,16.0110018 L3.39687117,15.9809351 C3.39687117,14.4475351 4.40131393,13.1847351 5.8279138,13.1847351 C6.80324229,13.1847351 7.4728708,13.6808351 8.05515646,14.4174685 L10.1804991,12.7187018 C9.27795635,11.4408685 7.93869933,10.5388685 5.85702809,10.5388685 C2.77091408,10.5388685 0.5,12.9442018 0.5,16.0110018 L0.5,16.0410685 C0.5,19.1830351 2.84369979,21.4831351 5.7551281,21.4831351 L5.7551281,21.4831351 Z M15.0972624,21.2726685 L18.0523621,21.2726685 L18.7802192,19.3784685 L22.7252045,19.3784685 L23.4530616,21.2726685 L26.4809471,21.2726685 L22.1429189,10.6741685 L19.4207334,10.6741685 L15.0972624,21.2726685 Z M19.6099763,17.1084351 L20.7599904,14.1318351 L21.8954475,17.1084351 L19.6099763,17.1084351 Z M31.979996,21.2726685 L34.8040814,21.2726685 L34.8040814,18.0856018 L36.0559956,18.0856018 L38.1085526,21.2726685 L41.3547951,21.2726685 L38.9237525,17.6045351 C40.1902238,17.0483018 41.0199809,15.9809351 41.0199809,14.3573351 L41.0199809,14.3272685 C41.0199809,13.2899685 40.7142809,12.4932018 40.1174381,11.8768351 C39.4332524,11.1702685 38.356024,10.7493351 36.7984098,10.7493351 L31.979996,10.7493351 L31.979996,21.2726685 Z M34.8040814,15.8005351 L34.8040814,13.2599018 L36.6673956,13.2599018 C37.5990526,13.2599018 38.1958954,13.6808351 38.1958954,14.5227018 L38.1958954,14.5527685 C38.1958954,15.3194685 37.6281669,15.8005351 36.6819527,15.8005351 L34.8040814,15.8005351 Z M49.4450152,21.2726685 L52.2691007,21.2726685 L52.2691007,13.3050018 L55.3261004,13.3050018 L55.3261004,10.7493351 L46.4025727,10.7493351 L46.4025727,13.3050018 L49.4450152,13.3050018 L49.4450152,21.2726685 Z M66,21.5 C69.0375661,21.5 71.5,19.0375661 71.5,16 C71.5,12.9624339 69.0375661,10.5 66,10.5 C62.9624339,10.5 60.5,12.9624339 60.5,16 C60.5,19.0375661 62.9624339,21.5 66,21.5 Z" id="Logotype" fill="#162945"></path>
+  </g>
+</svg>
+    </div>
+
+    <ul class="grid-cell grid-cell--col2 grid-cell--col3--tablet">
+      <li class="FooterElement title is-small">Products</li>
+      
+      <li class="FooterElement"><a href="/builder/" class="FooterLink js-Action--Footerlinks text is-small">Builder</a></li>
+      
+      <li class="FooterElement"><a href="/engine/" class="FooterLink js-Action--Footerlinks text is-small">Engine</a></li>
+      
+      <li class="FooterElement"><a href="/engine/mobile/" class="FooterLink js-Action--Footerlinks text is-small">Mobile</a></li>
+      
+      <li class="FooterElement"><a href="/location-data-services/" class="FooterLink js-Action--Footerlinks text is-small">Location Data Services</a></li>
+      
+      <li class="FooterElement"><a href="/data-observatory/" class="FooterLink js-Action--Footerlinks text is-small">Data Observatory</a></li>
+      
+      <li class="FooterElement"><a href="/integrations/" class="FooterLink js-Action--Footerlinks text is-small">Integrations</a></li>
+      
+      <li class="FooterElement"><a href="/attribution/" class="FooterLink js-Action--Footerlinks text is-small">Attributions</a></li>
+      
+      <li class="FooterElement"><a href="/pricing/" class="FooterLink js-Action--Footerlinks text is-small">Pricing</a></li>
+      
+    </ul>
+
+    <ul class="grid-cell grid-cell--col2 grid-cell--col3--tablet">
+      <li class="FooterElement title is-small">Resources</li>
+      
+      <li class="FooterElement"><a href="/webinars/" class="FooterLink js-Action--Footerlinks text is-small">Webinars</a></li>
+      
+      <li class="FooterElement"><a href="/resources/" class="FooterLink js-Action--Footerlinks text is-small">Case Studies</a></li>
+      
+      <li class="FooterElement"><a href="/blog/" class="FooterLink js-Action--Footerlinks text is-small">Blog</a></li>
+      
+      <li class="FooterElement"><a href="/learn/guides" class="FooterLink js-Action--Footerlinks text is-small">Learn</a></li>
+      
+      <li class="FooterElement"><a href="/docs/" class="FooterLink js-Action--Footerlinks text is-small">Documentation</a></li>
+      
+      <li class="FooterElement"><a href="/brand/" class="FooterLink js-Action--Footerlinks text is-small">Brand</a></li>
+      
+      <li class="FooterElement"><a href="https://github.com/CartoDB/cartodb" title="Source Code" class="FooterLink">Source Code</a></li>
+    </ul>
+
+    <ul class="grid-cell grid-cell--col2 grid-cell--col3--tablet">
+      <li class="FooterElement title is-small">About us</li>
+      
+        <li class="FooterElement"><a href="/team/" class="FooterLink js-Action--Footerlinks text is-small ">Team</a></li>
+      
+        <li class="FooterElement"><a href="/careers/" class="FooterLink js-Action--Footerlinks text is-small ">Careers</a></li>
+      
+        <li class="FooterElement"><a href="/press/" class="FooterLink js-Action--Footerlinks text is-small ">Press</a></li>
+      
+        <li class="FooterElement"><a href="/partners/" class="FooterLink js-Action--Footerlinks text is-small ">Partners</a></li>
+      
+        <li class="FooterElement"><a href="/contributions/" class="FooterLink js-Action--Footerlinks text is-small ">Contributions</a></li>
+      
+        <li class="FooterElement"><a href="/request-live-demo/" class="FooterLink js-Action--Footerlinks text is-small ">Request a Live Demo</a></li>
+      
+        <li class="FooterElement"><a href="/legal/" class="FooterLink js-Action--Footerlinks text is-small ">Terms of Service</a></li>
+      
+        <li class="FooterElement"><a href="/privacy/" class="FooterLink js-Action--Footerlinks text is-small ">Privacy Policy</a></li>
+      
+    </ul>
+  </div>
+
+  <div class="Footer-social grid u-inner">
+    <div class="grid-cell grid-cell--col6 grid-cell--col3--tablet grid-cell--col6--mobile">
+      <p class="text is-small desktop">© CARTO 2017</p>
+
+      <a href="/" class="mobile">
+        <svg width="64px" height="26px" viewBox="0 0 64 26" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+    <g id="Logo" fill="#2E3C43">
+      <path d="M51.4782609,25.0434783 C58.3938264,25.0434783 64,19.4373047 64,12.5217391 C64,5.60617357 58.3938264,0 51.4782609,0 C44.5626953,0 38.9565217,5.60617357 38.9565217,12.5217391 C38.9565217,19.4373047 44.5626953,25.0434783 51.4782609,25.0434783 Z" id="Halo" opacity="0.1"></path>
+      <path d="M4.10070996,16.6828535 C5.85004329,16.6828535 6.86102165,15.9184709 7.61073593,14.8802796 L5.95227706,13.6937753 C5.47518615,14.2756187 4.98673593,14.6635144 4.15750649,14.6635144 C3.04429437,14.6635144 2.26050216,13.7280014 2.26050216,12.5300883 L2.26050216,12.5072709 C2.26050216,11.343584 3.04429437,10.3852535 4.15750649,10.3852535 C4.91858009,10.3852535 5.44110823,10.7617405 5.89548052,11.3207666 L7.55393939,10.031584 C6.84966234,9.06184484 5.80460606,8.3773231 4.18022511,8.3773231 C1.77205195,8.3773231 0,10.2027144 0,12.5300883 L0,12.5529057 C0,14.9373231 1.82884848,16.6828535 4.10070996,16.6828535 L4.10070996,16.6828535 Z M11.3906147,16.5231318 L13.6965541,16.5231318 L14.2645194,15.0856361 L17.3428917,15.0856361 L17.9108571,16.5231318 L20.273593,16.5231318 L16.8885194,8.48000136 L14.764329,8.48000136 L11.3906147,16.5231318 Z M14.9119999,13.3629231 L15.8093852,11.1040014 L16.6954112,13.3629231 L14.9119999,13.3629231 Z M24.5646406,16.5231318 L26.7683462,16.5231318 L26.7683462,14.1044883 L27.7452466,14.1044883 L29.346909,16.5231318 L31.8800345,16.5231318 L29.9830302,13.7394101 C30.9712899,13.3172883 31.6187705,12.5072709 31.6187705,11.2751318 L31.6187705,11.2523144 C31.6187705,10.4651144 31.380225,9.86045353 30.9144934,9.39269701 C30.380606,8.85648832 29.5400172,8.53704484 28.3245713,8.53704484 L24.5646406,8.53704484 L24.5646406,16.5231318 Z M26.7683462,12.3703666 L26.7683462,10.442297 L28.2223376,10.442297 C28.9493332,10.442297 29.4150648,10.7617405 29.4150648,11.4006274 L29.4150648,11.4234448 C29.4150648,12.0052883 28.9720518,12.3703666 28.2336969,12.3703666 L26.7683462,12.3703666 Z M38.1930388,16.5231318 L38.1930388,10.4765231 L35.8189436,10.4765231 L35.8189436,8.53704484 L42.782199,8.53704484 L42.782199,10.4765231 L40.3967444,10.4765231 L40.3967444,16.5231318 L38.1930388,16.5231318 Z M51.2291907,16.6956522 C48.9240021,16.6956522 47.0552776,14.8269277 47.0552776,12.5217391 C47.0552776,10.2165506 48.9240021,8.34782609 51.2291907,8.34782609 C53.5343792,8.34782609 55.4031037,10.2165506 55.4031037,12.5217391 C55.4031037,14.8269277 53.5343792,16.6956522 51.2291907,16.6956522 Z"></path>
+    </g>
+  </g>
+</svg>
+      </a>
+
+    </div>
+    <div class="grid-cell grid-cell--col6 grid-cell--col9--tablet grid-cell--col6--mobile">
+
+      <!-- Facebook -->
+      <a href="https://www.facebook.com/CartoDB" target="_blank" rel="nofollow" class="Footer-icon u-rspace--16">
+        <svg width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+    <path d="M15.1169495,0 L0.88311046,0 C0.395244536,0 0,0.395243055 0,0.883047202 L0,15.1169528 C0,15.604637 0.395244536,16 0.88311046,16 L8.54610649,16 L8.54610649,9.80398211 L6.46101621,9.80398211 L6.46101621,7.38924067 L8.54610649,7.38924067 L8.54610649,5.60845879 C8.54610649,3.54184058 9.80827523,2.4165399 11.6518905,2.4165399 C12.534941,2.4165399 13.2938968,2.48230384 13.515169,2.51167879 L13.515169,4.67139763 L12.2364543,4.67199712 C11.2338653,4.67199712 11.03975,5.14841098 11.03975,5.84753498 L11.03975,7.38924067 L13.4308805,7.38924067 L13.1195048,9.80398211 L11.03975,9.80398211 L11.03975,16 L15.1169495,16 C15.6046356,16 16,15.604637 16,15.1169528 L16,0.883047202 C16,0.395243055 15.6046356,0 15.1169495,0" id="Facebook" fill="#2E3C43"></path>
+  </g>
+</svg>
+      </a>
+
+
+      <!-- Twitter -->
+      <a href="https://twitter.com/CARTO" target="_blank" rel="nofollow" class="Footer-icon u-rspace--16">
+        <svg width="16px" height="13px" viewBox="0 0 16 13" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+    <path d="M0,11.3482487 C0.256805296,11.3780914 0.518116976,11.3933585 0.783057171,11.3933585 C2.32096273,11.3933585 3.7363766,10.8767565 4.85981199,10.0101072 C3.42338783,9.98400922 2.21111233,9.04978171 1.79342331,7.76596783 C1.99381104,7.80370334 2.19946596,7.82392496 2.41097333,7.82392496 C2.71038443,7.82392496 3.00037309,7.78446111 3.27584769,7.71060321 C1.77411025,7.41378894 0.64265701,6.10773704 0.64265701,4.54208788 C0.64265701,4.52849157 0.64265701,4.51495288 0.642891108,4.50147179 C1.08551154,4.74349756 1.591631,4.88885128 2.12976334,4.90561622 C1.24897034,4.32616011 0.669402685,3.33708648 0.669402685,2.21602499 C0.669402685,1.62383674 0.83128132,1.06875028 1.11383738,0.591496908 C2.73285782,2.54648435 5.15161491,3.83294836 7.87979078,3.96770157 C7.8238414,3.73120651 7.79475475,3.48457183 7.79475475,3.23131183 C7.79475475,1.44679671 9.26453784,0 11.0774498,0 C12.0215663,0 12.8746772,0.392449297 13.4734994,1.02047187 C14.2212078,0.875521429 14.9237353,0.606591112 15.5579648,0.236322228 C15.3128644,0.990859581 14.7924065,1.6241248 14.1146348,2.02406359 C14.7786532,1.94594244 15.4113025,1.77224388 16,1.51523913 C15.5598961,2.16325289 15.0033286,2.73239655 14.3620176,3.18798801 C14.3683383,3.32654358 14.3714986,3.46590572 14.3714986,3.6060168 C14.3714986,7.87612095 11.0697831,12.8 5.0319324,12.8 C3.17817038,12.8 1.45269395,12.2650776 0,11.3482487 Z" id="Twitter" fill="#2E3C43"></path>
+  </g>
+</svg>
+      </a>
+
+      <!-- Linkedin -->
+      <a href="https://www.linkedin.com/company/carto" target="_blank" rel="nofollow" class="Footer-icon u-rspace--16">
+        <svg width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+    <path d="M6.11489139e-15,14.8538596 L0,14.8538596 L0,1.14614038 C0,0.513101458 0.52935165,0 1.18237072,0 L14.8176293,0 C15.4706268,0 16,0.513101458 16,1.14614038 L16,14.8538596 C16,15.4866847 15.4706268,16 14.8176293,16 L1.18237072,16 C0.52935165,16 6.11489139e-15,15.4866847 6.11489139e-15,14.8538596 Z M4.8500952,2.60634161 L4.8500952,2.60634161 L2.4334384,2.60634161 L2.4334384,9.83123772 L4.8500952,9.83123772 L4.8500952,2.60634161 Z M3.64175604,10.8176753 L3.64171301,10.8176753 L3.62600716,10.8176753 C2.81500446,10.8176753 2.29057972,11.3724662 2.29057972,12.0657946 C2.29057972,12.7747298 2.83107607,13.3141277 3.65774158,13.3141277 C4.48449316,13.3141277 4.99331964,12.7747298 5.00902548,12.0657946 C5.00902548,11.3724662 4.48449316,10.8176753 3.64175604,10.8176753 Z M6.18730838,2.60634161 L6.18737293,2.60634161 C6.18737293,2.60634161 6.21908583,9.15330242 6.18737293,9.83123772 L8.60400822,9.83123772 L8.60400822,8.78344179 L8.58787207,8.78344179 C8.90586172,9.27666056 9.47820007,10.000775 10.7819146,10.000775 C12.3718844,10.000775 13.5641304,8.96815831 13.5641304,6.74899451 L13.5641304,2.60634161 L11.1476888,2.60634161 L11.1476888,6.47149214 C11.1476888,7.44275044 10.7978786,8.10529269 9.92340709,8.10529269 C9.25580094,8.10529269 8.85816328,7.65846684 8.6834626,7.22703403 C8.61964952,7.07267601 8.60394367,6.85695961 8.60394367,6.64102941 L8.60394367,2.60634161 L6.18730838,2.60634161 Z" id="Linkedin" fill="#2E3C43" transform="translate(8.000000, 8.000000) scale(1, -1) translate(-8.000000, -8.000000) "></path>
+  </g>
+</svg>
+      </a>
+      
+    </div>
+  </div>
+</footer>
+    
+    <!-- build:js(.tmp/full-reference-api/js) /full-reference-api/js/vendor.js -->
+    <script src="/full-reference-api/js/vendor/jquery.min.js"></script>
+    <script src="/full-reference-api/js/vendor/jquery-ui.min.js"></script>
+    <script src="/full-reference-api/js/vendor/underscore-min.js"></script>
+    <script src="/full-reference-api/js/vendor/backbone-min.js"></script>
+    <!-- endbuild -->
+
+    <!-- build:js(.tmp/full-reference-api/js) /full-reference-api/js/main.js -->
+    <script src="/full-reference-api/js/main.js"></script>
+    <!-- endbuild -->
+
+    <!-- build:js(.tmp/full-reference-api/js) /full-reference-api/js/hangaralpha.js -->
+    <script src="/full-reference-api/js/hangaralpha/main.js"></script>
+    <script src="/full-reference-api/js/hangaralpha/components/card.js"></script>
+    <script src="/full-reference-api/js/hangaralpha/components/dropdown.js"></script>
+    <script src="/full-reference-api/js/hangaralpha/components/navbar.js"></script>
+    <script src="/full-reference-api/js/hangaralpha/components/navbar_fixed.js"></script>
+    <script src="/full-reference-api/js/hangaralpha/components/dialog.js"></script>
+    <!-- endbuild -->
+    
+  </body>
+
+</html>
