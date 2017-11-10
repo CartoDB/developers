@@ -1,0 +1,29 @@
+---
+layout: full-reference-api
+permalink: "/docs/"
+---
+
+
+<div class="grid grid-wrapper">
+
+  <!-- SIDEBAR -->
+  <div class="grid-cell grid-cell--col2 sidebar">
+    {% include sidebar.html %}
+  </div>
+
+  <!-- CONTENT -->
+  <div class="grid-cell grid-cell--col10 content">
+    {% capture intro %}{% include intro.md %}{% endcapture %}
+    {{ intro | markdownify }}
+    {% capture auth %}{% include auth.md %}{% endcapture %}
+    {{ auth | markdownify }}
+
+    {% include content.html %}
+  </div>
+
+  <!-- CONSOLE -->
+  <div class="console" id="console">
+
+  </div>
+</div>
+</div>
