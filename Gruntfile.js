@@ -50,6 +50,9 @@ module.exports = function (grunt) {
     },
 
     shell: {
+      ghp: {
+        command: 'npm install'
+      },
       test: {
         command: 'bundle exec jekyll build --config _config.yml,_config-test.yml'
       },
@@ -507,7 +510,15 @@ module.exports = function (grunt) {
           extDot: 'last'
         }]
       }
+    },
+
+    'gh-pages': {
+      options: {
+        base: '<%= config.dist %>/full-reference-api'
+      },
+      src: ['**']
     }
+
   })
 
   grunt.registerTask('beforeTest', [
@@ -613,5 +624,23 @@ module.exports = function (grunt) {
     'build',
     'test:dist'
   ])
+
+  grunt.registerTask('ghpages', [
+    'shell:ghp',
+    'clean:dist',
+    'copy:hangar',
+    'copy:dist',
+    'sass:inline',
+    'shell:production',
+    'useminPrepare',
+    'concurrent:dist',
+    'postcss',
+    'concat',
+    'cssmin',
+    'uglify',
+    'usemin',
+    'build',
+    'gh-pages'
+    ])
 
 }

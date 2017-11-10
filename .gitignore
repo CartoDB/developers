@@ -2,6 +2,7 @@
 _site
 .tmp
 .sass-cache
+.grunt
 _app/.jekyll-metadata
 node_modules
 _app/_includes/autodoc/*
