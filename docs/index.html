@@ -27,14 +27,13 @@
 
 
   <body class="">
-
-
-
-      <header class="Header HeaderDocs js-Header">
-
-    <nav class="grid NavbarDocs js-NavbarDocs">
-  <div class="grid-cell grid-cell--col2 NavbarDocs-Logo">
-    <svg width="92px" height="36px" viewBox="0 0 92 36" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+   <header class="header is-bgDocsPurple js-Header">
+  <nav class="Navbar js-Navbar js-Navbar--fixed">
+  <div class="Navbar-inner container">
+    <div class="Navbar-header">
+      <a class="Logo js-Navbar-logo u-rspace--40" href="/">
+        <div class="Logo--negative">
+          <svg width="92px" height="36px" viewBox="0 0 92 36" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
   <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
     <g id="Logo-Scale-Negative" transform="translate(-162.000000, -282.000000)" fill="#FFFFFF">
       <g id="logo_carto_n_36" transform="translate(162.000000, 282.000000)">
@@ -45,525 +44,408 @@
   </g>
 </svg>
 
-  </div>
-  <div class="grid-cell grid-cell--col10 NavbarDocs-breadcrumb">
-    <ul class="Navbar-list NavbarDocs-list">
-      <li class="Navbar-item NavbarDocs-item">
-        <a href="/full-reference-api/" class="NavbarDocs-link text is-regular is-small is-txtWhite is-bold">
-          <span>Documentation</span>
-        </a>
-      </li>
-      <li class="Navbar-item NavbarDocs-item Dropdown">
-        <a href="#" class="NavbarDocs-link text is-regular is-small is-txtWhite is-bold">
-          API Reference
-          <svg class="NavbarDocs-icon" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-            <polygon id="Chevron" fill="#FFFFFF" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon>
-          </svg>
-        </a>
+        </div>
+      </a>
+    </div>
 
-        <ul class="Dropdown-inner">
-          
-            <li class="Dropdown-item"><a href="/builder/" class="Dropdown-link text is-small u-linkBlue ">Builder</a></li>
-          
-            <li class="Dropdown-item"><a href="/engine/" class="Dropdown-link text is-small u-linkBlue ">Engine</a></li>
-          
-            <li class="Dropdown-item"><a href="/engine/mobile/" class="Dropdown-link text is-small u-linkBlue ">Mobile SDK</a></li>
-          
-            <li class="Dropdown-item"><a href="/location-data-services/" class="Dropdown-link text is-small u-linkBlue ">Location Data Services</a></li>
-          
-            <li class="Dropdown-item"><a href="/data-observatory/" class="Dropdown-link text is-small u-linkBlue ">Data Observatory</a></li>
-          
-            <li class="Dropdown-item"><a href="/integrations/" class="Dropdown-link text is-small u-linkBlue ">Integrations</a></li>
-          
-            <li class="Dropdown-item"><a href="/pricing/" class="Dropdown-link text is-small u-linkBlue ">Pricing</a></li>
-          
-        </ul>
-      </li>
-    </ul>
+    <div class="Navbar-collapse">
+      <ul class="Navbar-list">
+        <li class="Navbar-item">
+          <a href="/full-reference-api/" class="Navbar-link title is-regular is-small ">
+            Guides
+          </a>
+        </li>
+
+        <li class="Navbar-item">
+          <a href="/full-reference-api/docs/" class="Navbar-link title is-regular is-small  is-bold">
+            Full Reference API
+          </a>
+        </li>
+
+        <li class="Navbar-item">
+          <a href="/full-reference-api/examples/" class="Navbar-link title is-regular is-small ">
+            Examples
+          </a>
+        </li>
+      </ul>
+
+    </div>
   </div>
 </nav>
-  </header>
+
+  <div class="header-inner">
+    <div class="grid container u-noPadding">
+      <div class="grid-cell grid-cell--col11">
+        <h2 class="title is-subtitle is-regular is-txtWhite u-vspace--8 u-tupper">Developer Documentation</h2>
+        <h1 class="title is-display is-txtWhite u-vspace--24">Carto.js V4 Internal Release Documentation</h1>
+        <p class="text is-body is-txtWhite"></p>
+      </div>
+</header>
 
 
-  <div class="grid grid-wrapper">
+
+    <div class="grid grid-wrapper">
 
   <!-- SIDEBAR -->
   <div class="grid-cell grid-cell--col2 sidebar">
-    
-	<ul class="list--level1 u-tspace--8">
-		<a class="title is-small is-bold" href="#intro">API Reference</a>
+    <ul class="list--level1 u-tspace--8">
+	<li class="u-tspace--8"><a class="title is-small is-bold" href="#contentfromjsdocs">Introduction</a></li>
+	<li class="u-tspace--8"><a class="title is-small is-bold" href="#contentfromjsdocs">Content from JSDOCS</a></li>
+	
 		
-	</ul>
 
-	<ul class="list--level1 u-tspace--8">
-		<a class="title is-small is-bold" href="#authentication">Authentication</a>
 		
-	</ul>
+	
+		
 
-	<ul class="list--level1 u-tspace--8">
-		<a class="title is-small is-bold" href="#errors">Errors</a>
 		
-		  <li class="u-tspace--8"> 
+	
+		
+
+		
+	
+		
+
+		
+	
+		
+
+		
+	
+		
+
+		
+	
+		
+
+		
+	
+		
+
+		
+	
+		
+
+		
+	
+		
+
+		
+	
+		
+
+		
+	
+		
+
+		
+	
+		
+
+		
+	
+		
+
+		 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="error_handling">Handling errors</a>
-		  	  
-		  	  
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#status">status</a></li>
 		  	</ul>
-		  </li>
-		
-	</ul>
-
-	<ul class="list--level1 u-tspace--8">
-		<a class="title is-small is-bold" href="#requests">Requests</a>
-		
-	</ul>
-
-	<ul class="list--level1 u-tspace--8">
-		<a class="title is-small is-bold" href="#statuses">HTTP Statuses</a>
-		
-	</ul>
-
-	<ul class="list--level1 u-tspace--8">
-		<a class="title is-small is-bold" href="#meta">Metadata</a>
-		
-	</ul>
-
-	<ul class="list--level1 u-tspace--8">
-		<a class="title is-small is-bold" href="#rate_limit">Rate Limits</a>
-		
-	</ul>
-
-	<ul class="list--level1 u-tspace--8">
-		<a class="title is-small is-bold" href="#pagination">Pagination</a>
-		
-	</ul>
-
-	<ul class="list--level1 u-tspace--8">
-		<a class="title is-small is-bold" href="#request_ids">Request IDs</a>
-		
-	</ul>
-
-	<ul class="list--level1 u-tspace--8">
-		<a class="title is-small is-bold" href="#versioning">Versioning</a>
-		
-	</ul>
-
-
-<ul class="list--level1 u-tspace--8">
-	<a class="title is-small is-bold" href="#contentfromjsdocs">Content from JSDOCS</a>
-	
-		
-
-		
-	
-		
-
-		
-	
-		
-
-		
-	
-		
-
-		
-	
-		
-
-		
-	
-		
-
-		
-	
-		
-
-		
-	
-		
-
-		
-	
-		
-
-		
-	
-		
-
-		
-	
-		
-
-		
-	
-		
-
-		
-	
-		
-
-		
+		 
 	
 		
 
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#status">status</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#Base">Base</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#Base">Base</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#Category">Category</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#Category">Category</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#Formula">Formula</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#Formula">Formula</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#Base">Base</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#Base">Base</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#BoundingBoxLeaflet">BoundingBoxLeaflet</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#BoundingBoxLeaflet">BoundingBoxLeaflet</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#Base">Base</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#Base">Base</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#events">events</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#events">events</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#Base">Base</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#Base">Base</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#Dataset">Dataset</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#Dataset">Dataset</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#SQL">SQL</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#SQL">SQL</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#Base">Base</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#Base">Base</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#CartoCSS">CartoCSS</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#CartoCSS">CartoCSS</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#carto">carto</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#carto">carto</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#on">on</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#on">on</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#addLayer">addLayer</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#addLayer">addLayer</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#addLayers">addLayers</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#addLayers">addLayers</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#removeLayer">removeLayer</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#removeLayer">removeLayer</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#getLayers">getLayers</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#getLayers">getLayers</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#addDataview">addDataview</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#addDataview">addDataview</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#addDataviews">addDataviews</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#addDataviews">addDataviews</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#removeDataview">removeDataview</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#removeDataview">removeDataview</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#getDataviews">getDataviews</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
+		
+	
+		
+
+		
+	
+		
+
+		
+	
+		
+
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#getDataviews">getDataviews</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#getStatus">getStatus</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
-		
-	
-		
-
-		
-	
-		
-
-		
-	
-		
-
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#getStatus">getStatus</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#isLoading">isLoading</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#isLoading">isLoading</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#isLoaded">isLoaded</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#isLoaded">isLoaded</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#hasError">hasError</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#hasError">hasError</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#enable">enable</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#enable">enable</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#disable">disable</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#disable">disable</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#isEnabled">isEnabled</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#isEnabled">isEnabled</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#setColumn">setColumn</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#setColumn">setColumn</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#getColumn">getColumn</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#getColumn">getColumn</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#addFilter">addFilter</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#addFilter">addFilter</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#removeFilter">removeFilter</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#removeFilter">removeFilter</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#hasFilter">hasFilter</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
+		
+	
+		
+
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#hasFilter">hasFilter</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#getId">getId</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
@@ -572,292 +454,230 @@
 	
 		
 
+		
+	
+		
+
+		
+	
+		
+
+		
+	
+		
+
+		
+	
+		
+
+		
+	
+		
+
+		
+	
+		
+
+		
+	
+		
+
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#getId">getId</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#setLimit">setLimit</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
-		
-	
-		
-
-		
-	
-		
-
-		
-	
-		
-
-		
-	
-		
-
-		
-	
-		
-
-		
-	
-		
-
-		
-	
-		
-
-		
-	
-		
-
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#setLimit">setLimit</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#getLimit">getLimit</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#getLimit">getLimit</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#setOperation">setOperation</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#setOperation">setOperation</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#getOperation">getOperation</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#getOperation">getOperation</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#setOperationColumn">setOperationColumn</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#setOperationColumn">setOperationColumn</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#getOperationColumn">getOperationColumn</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#getOperationColumn">getOperationColumn</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#getData">getData</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#getData">getData</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#CategoryData">CategoryData</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#CategoryData">CategoryData</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#CategoryItem">CategoryItem</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#CategoryItem">CategoryItem</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#setOperation">setOperation</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#setOperation">setOperation</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#getOperation">getOperation</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#getOperation">getOperation</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#getData">getData</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#getData">getData</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#FormulaData">FormulaData</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#FormulaData">FormulaData</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#carto.dataview">carto.dataview</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#carto.dataview">carto.dataview</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#SUCCESS">SUCCESS</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#SUCCESS">SUCCESS</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#ERROR">ERROR</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#ERROR">ERROR</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#carto.filter">carto.filter</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#carto.filter">carto.filter</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#carto.layer">carto.layer</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#carto.layer">carto.layer</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#Layer">Layer</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
+		
+	
+		
+
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#Layer">Layer</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#LatLng">LatLng</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
-		
-	
-		
-
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#LatLng">LatLng</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#carto.Leaflet">carto.Leaflet</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#carto.Leaflet">carto.Leaflet</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#carto.layer.Layer.FeatureEvent">carto.layer.Layer.FeatureEvent</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
+		
+	
+		
+
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#carto.layer.Layer.FeatureEvent">carto.layer.Layer.FeatureEvent</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#carto.source">carto.source</a></li>
 		  	</ul>
-		 </li>
 		 
 	
 		
 
-		
-	
-		
-
 		 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#carto.source">carto.source</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#carto.style">carto.style</a></li>
 		  	</ul>
-		 </li>
-		 
-	
-		
-
-		 
-		  <li class="u-tspace--8"> 
-		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#carto.style">carto.style</a>
-		  	</ul>
-		 </li>
 		 
 	
 		
@@ -1273,36 +1093,13 @@
 
   <!-- CONTENT -->
   <div class="grid-cell grid-cell--col10 content">
-    
-    <h2 id="api-reference">API Reference</h2>
+    <h2 id="intro">Introduction</h2>
 
-<p>Engine APIs are organized around REST. They have predictable, resource-oriented URLs, and uses HTTP response codes to indicate API errores and statuses. We use built-in HTTP features, like HTTP authentication and HTTP verbs, which are understood by-off-the-shelf HTTP clients.</p>
-
-<p>We support cross-origin resource sharing. This allows you to interact securely with our API from a client-side web application. JSON is returned by all API responses, including errors.</p>
-
-<p>We send information on new additions and changes to Engine’s APIs and language libraries to the API announce mailing list. Be sure to subscribe to staty informed.</p>
-
-<p>The requests in the right sidebar are written to work as is. When you are logged in, the sample requests are performed using your API key, linked to your account. Only you can see these account-specific values.</p>
-
-<h2 id="apis-libraries">APIs libraries</h2>
-<p>Official libraries for the different CARTO APIs are available in different languages.</p>
-
-<h2 id="apis-endpoints">APIs Endpoints</h2>
-<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><span class="nx">https</span><span class="err">:</span><span class="c1">//carto.com/sql/api/</span></code></pre></figure>
-
-    
-    <h2 id="authentication">Authentication</h2>
-
-<p>Authenticate your account when using the API by including your secret API in the request. You can manage your API keys in the Dashboard.</p>
-
-<p>Your API keys carry many privileges, so be sure to keep them secret. Do not share your secret API keys publicily accessible areas such GitHub, client-side code, and so forth.</p>
-
-<p>To use your API key…</p>
-
-<p>All API requests must be made over HTTPS. Calls made over plain HTTP will fail. API requests without authentication will also fail.</p>
+<p>Intro text</p>
 
 
-    <h2 id="contentfromjsdocs">Content from JSDOCS</h2>
+
+<h2 id="contentfromjsdocs">Content from JSDOCS</h2>
 
 
 
@@ -3496,8 +3293,6 @@ bounding box).</p>
 
   </div>
 </div>
-</div>
-
 
 
     <footer class="Footer-container">
