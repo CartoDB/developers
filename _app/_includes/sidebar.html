@@ -17,13 +17,17 @@
 	</ul>
 {% endfor %}
 
-	<ul class="list--level1 u-tspace--8">
-		<a class="title is-small is-bold" href="#contentfromjsdocs">Content from JSDOCS</a>
-		{% for list_item in site.data.documentation %}
+<ul class="list--level1 u-tspace--8">
+	<a class="title is-small is-bold" href="#contentfromjsdocs">Content from JSDOCS</a>
+	{% for list_item in site.data.documentation %}
+		{% capture api_tag %}{{ list_item.tags | where: 'title', 'api'}}{% endcapture %}
+
+		{% unless api_tag == empty %} 
 		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
 		  		<a class="text is-small is-txtBaseGrey" href="#{{ list_item.name }}">{{ list_item.name }}</a>
 		  	</ul>
 		 </li>
-		{% endfor %}
-	</ul>
+		 {% endunless %}
+	{% endfor %}
+</ul>
