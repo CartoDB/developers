@@ -31,28 +31,28 @@ layout: default
     <div class="grid-cell grid-cell--col4">
       <ul>
         <li>
-          <a class="title is-subtitle is-regular" href="#guide">About this Guide</a>
+          <a class="title is-caption is-regular" href="#guide">About this Guide</a>
         </li>
         <li>
-          <a class="title is-subtitle is-regular" href="#section2">Getting an API Key</a>
+          <a class="title is-caption is-regular" href="#section2">Getting an API Key</a>
         </li>
         <li>
-          <a class="title is-subtitle is-regular" href="#section3">Importing the Datasets</a>
+          <a class="title is-caption is-regular" href="#section3">Importing the Datasets</a>
         </li>
         <li>
-          <a class="title is-subtitle is-regular" href="#section4">Setting up the Leaflet Map</a>
+          <a class="title is-caption is-regular" href="#section4">Setting up the Leaflet Map</a>
         </li>
         <li>
-          <a class="title is-subtitle is-regular" href="#section4">Rendering Data from CARTO</a>
+          <a class="title is-caption is-regular" href="#section4">Rendering Data from CARTO</a>
         </li>
         <li>
-          <a class="title is-subtitle is-regular" href="#section4">Setting up Tooltips</a>
+          <a class="title is-caption is-regular" href="#section4">Setting up Tooltips</a>
         </li>
         <li>
-          <a class="title is-subtitle is-regular" href="#section4">Adding Legends</a>
+          <a class="title is-caption is-regular" href="#section4">Adding Legends</a>
         </li>
         <li>
-          <a class="title is-subtitle is-regular" href="#section4">Creating Widgets</a>
+          <a class="title is-caption is-regular" href="#section4">Creating Widgets</a>
         </li>
       </ul>
     </div>
@@ -65,7 +65,7 @@ layout: default
       <h2 id="getting-started" class="title is-title">Guide</h2>
       <p class="text is-body">Welcome to our CARTO.js 4.0 internal release documentation. As you know CARTO.js is a JavaScript library that interacts with the different CARTO APIs. This library enables you to do a wide range of actions like connecting to your stored visualizations, creating new visualizations, adding custom interaction, and accessing or querying raw data from a web browser. Including CARTO.js, you improve your application by using a lot less code.</p>
 
-      <h3 id="getting-started" class="title is-title">About this Guide</h3>
+      <h3 id="getting-started" class="title is-subtitle">About this Guide</h3>
       <p class="text is-body">In this Guide we are going to create a Leaflet map with data from CARTO. This will allow us to understand the possibilities of new CARTO.js. You will be learning:</p>
       <ul>
         <li class="text is-body">How to display data from your Builder datasets on a map.</li>
@@ -73,16 +73,61 @@ layout: default
         <li class="text is-body">How to filter a dataset and create some widgets.</li>
       </ul>      
 
-      <h3 id="getting-started" class="title is-title">Getting an API Key</h3>
+      <h3 id="getting-started" class="title is-subtitle">Getting an API Key</h3>
       <p class="text is-body">CARTO.js 4.0 requires using an API Key. Browse to your account settings in Builder, and you'll find an API key generated in there. You can use this API Key for this guide, but take into account that it has full permissions. Therefore, we recommend you to generate a more limite one in your real projects.</p>
 
-      <h3 id="getting-started" class="title is-title">Importing the Datasets</h3>
+      <h3 id="getting-started" class="title is-subtitle">Importing the Datasets</h3>
       <p class="text is-body">Before you start working on the map, you need to import a couple of datasets into your Builder account. In this guide we use the following ones:</p>
       <ul>
         <li class="text is-body"><a href="">European countries</a></li>
         <li class="text is-body"><a href="">Populated plafes</a></li>
       </ul>      
       <p class="text is-body">Just download these two datasets using the links above, and import them by drag & dropping them into Builder. That's all.</p>
+
+      <h3 id="getting-started" class="title is-subtitle">Setting up the Leafleft Map</h3>
+      <p class="text is-body">The first step is to load CARTO.js and create a good old Leafleft Map. Thus, just starting with pretty basic code.</p>
+      <code> 
+        <html>
+          <head>
+            <script src="http://cdn.carto.com/carto.js/v4/carto.css"></script>
+            <script src="http://cdn.carto.com/carto.js/v4/carto-leaflet.js"></script>
+          </head>
+          <body>
+            <script>
+              var CENTER = [51.505, -0.09];
+              var ZOOM = 3;
+              var map = L.map('map').setView(CENTER, ZOOM);
+              ...
+              // Write the rest of the code here!
+            </script>
+          </body>
+        </html>
+      </code>
+      <p class="text is-body">CARTO.js 4.0 uses Leaflet 1.1.0 by default. If you want to use a different version, you can just load it in your HTML before you load CARTO.js.</p>
+      <p class="text is-body">Let's now add a couple of TileLayer with the basemap, and some labels that will be displayed on the top. Our basemap is Positron, but you have full control in terms of basemap. Thus, you can use any other basemap from CARTO or from any other provider as well.</p>
+
+      <code> 
+        // base layer
+        L.tileLayer('http://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png', {
+          minZoom: 0,
+          maxZoom: 18,
+          attribution: '&copy; <a href=\"http://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors',
+          subdomains: 'abcd',
+          zIndex: 0
+        }).addTo(map);
+
+        // layer with labels
+        L.tileLayer('http://{s}.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}.png', {
+          minZoom: 0,
+          maxZoom: 18,
+          attribution: '&copy; <a href=\"http://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors',
+          subdomains: 'abcd',
+          zIndex: 2
+        }).addTo(map);
+      </code>
+
+      <h3 id="getting-started" class="title is-title">Rendering Data from CARTO</h3>
+      <p class="text is-body">The first step is to load CARTO.js and create a good old Leafleft Map. Thus, just starting with pretty basic code.</p>
 
     </div>
     <!-- End CONTENT -->
