@@ -86,7 +86,7 @@ layout: default
 
       <h3 id="getting-started" class="title is-subtitle">Setting up the Leafleft Map</h3>
       <p class="text is-body">The first step is to load CARTO.js and create a good old Leafleft Map. Thus, just starting with pretty basic code.</p>
-      <code> 
+      {% highlight javascript %} 
         <html>
           <head>
             <script src="http://cdn.carto.com/carto.js/v4/carto.css"></script>
@@ -102,11 +102,11 @@ layout: default
             </script>
           </body>
         </html>
-      </code>
+      {% endhighlight %}
       <p class="text is-body">CARTO.js 4.0 uses Leaflet 1.1.0 by default. If you want to use a different version, you can just load it in your HTML before you load CARTO.js.</p>
       <p class="text is-body">Let's now add a couple of TileLayer with the basemap, and some labels that will be displayed on the top. Our basemap is Positron, but you have full control in terms of basemap. Thus, you can use any other basemap from CARTO or from any other provider as well.</p>
 
-      <code> 
+      {% highlight javascript %} 
         // base layer
         L.tileLayer('http://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png', {
           minZoom: 0,
@@ -124,7 +124,7 @@ layout: default
           subdomains: 'abcd',
           zIndex: 2
         }).addTo(map);
-      </code>
+      {% endhighlight %}
 
       <h3 id="getting-started" class="title is-title">Rendering Data from CARTO</h3>
       <p class="text is-body">Now it's time to render our own data into the map we've created previously. We first have to prepare the layers and then adding them to the map.</p>
@@ -132,7 +132,7 @@ layout: default
       <h4>Preparing the layers</h4>
       <p class="text is-body">We now want to render the datasets we imported previously on our map. To accomplish this, you'll need to setup a couple of CartoLayer objects.</p>
 
-      <code>
+      {% highlight javascript %}
         var countriesDataset = new carto.source.Dataset('european_countries_e');
         var countriesStyle = new carto.style.CartoCSS([
           '#layer {',
@@ -144,13 +144,13 @@ layout: default
           source: countriesDataset,
           style: countriesStyle
         });
-      </code>
+      {% endhighlight %}
 
       <p class="text is-body">Basically we declare a Dataset as the source for the CartoLayer object. We're styling the layer too, just using a CartoCSS object with some basic styles.</p>
 
       <p class="text is-body">We can continue creating other layers over the same. Let's create for example another one with a custom SQL query.</p>
 
-      <code>
+      {% highlight javascript %}
         var europeanCities = new carto.source.SQL("SELECT * FROM populated_places WHERE continent='Europe'");
         var citiesStyle = new carto.style.CartoCSS([
           '#layer {',
@@ -162,7 +162,7 @@ layout: default
           source: europeanCities,
           style: citiesStyle
         });
-      </code>
+      {% endhighlight %}
 
       <p class="text is-body">In this case, we're using a SQL object with a custom SQL query that only selects european cities.</p>
 
@@ -171,14 +171,14 @@ layout: default
       <h4>Adding the layers to the map</h4>
       <p class="text is-body">Now that we have our layers setup, displaying them on the map is pretty simple. All you needs is the API Key that you generated previously and your Builder username.</p>
 
-      <code> 
+      {% highlight javascript %} 
         L.cartoLayerGroup({
           apiKey: 'YOUR_API_KEY_HERE',
           username: 'rochoa',
           zIndex: 1,
           layers: [ countriesLayer, citiesLayer ]
         }).addTo(map);
-      </code>
+      {% endhighlight %}
 
       <p class="text is-body">This code creates a Leaflet layer that extends from TileLayer and combines both CARTO layers.</p>
 
