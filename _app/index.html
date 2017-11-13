@@ -4,26 +4,41 @@ layout: default
 
 
 <header class="header is-bgDocsPurple js-Header">
-  {% include hangaralpha/navbar.html %}
+  <nav class="Navbar NavbarDocs container">
+    <a class="Logo" href="/">
+      <div class="Logo--negative">
+        {% include hangaralpha/logos/logo_carto_negative.svg %}
+      </div>
+    </a>
+  </nav>
+
   <div class="header-inner">
-    <div class="grid container">
+    <div class="grid container u-noPadding">
       <div class="grid-cell grid-cell--col11">
         <h2 class="title is-subtitle is-regular is-txtWhite u-vspace--8 u-tupper">Developer Documentation</h2>
         <h1 class="title is-display is-txtWhite u-vspace--24">Carto.js V4 Internal Release Documentation</h1>
         <p class="text is-body is-txtWhite"></p>
       </div>
-
-      <!-- Main menu-->
-      <div>
-        <ul>
-          <li><a href"/">Guide</a></li>
-          <li><a href"/docs/">Full Reference API</a></li>
-          <li><a href"/examples/">Examples</a></li> 
-        </ul>
-      </div>
-    </div>
-  </div>
 </header>
+    <nav class="Subnav container">
+      <ul class="Subnav-list u-flex u-tspace--24 u-vspace--24">
+        <li class="Subnav-item u-rspace--40">
+          <a href="/" class="text is-small {% if page.url == '/'%}is-semibold{% endif %}">
+            Guides
+          </a>
+        </li>
+        <li class="Subnav-item u-rspace--40">
+          <a href="/docs/" class="text is-small {% if page.url == '/docs/'%}is-semibold{% endif %}">
+            Full Reference API
+          </a>
+        </li>
+        <li class="Subnav-item u-rspace--40 {% if page.url == '/docs/'%}is-semibold{% endif %}">
+          <a href="/examples/" class="text is-small">
+            Examples
+          </a>
+        </li>
+      </ul>
+    </nav>
 
 <section class="u-tspace--80">
   <div class="grid container">
