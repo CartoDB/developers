@@ -444,7 +444,60 @@
       </code>
 
       <h3 id="getting-started" class="title is-title">Rendering Data from CARTO</h3>
-      <p class="text is-body">The first step is to load CARTO.js and create a good old Leafleft Map. Thus, just starting with pretty basic code.</p>
+      <p class="text is-body">Now it's time to render our own data into the map we've created previously. We first have to prepare the layers and then adding them to the map.</p>
+
+      <h4>Preparing the layers</h4>
+      <p class="text is-body">We now want to render the datasets we imported previously on our map. To accomplish this, you'll need to setup a couple of CartoLayer objects.</p>
+
+      <code>
+        var countriesDataset = new carto.source.Dataset('european_countries_e');
+        var countriesStyle = new carto.style.CartoCSS([
+          '#layer {',
+          '  polygon-fill: #333333',
+          '}'
+        ].join('\n');
+        var countriesLayer = new carto.layer.CartoLayer({
+          id: 'countries',
+          source: countriesDataset,
+          style: countriesStyle
+        });
+      </code>
+
+      <p class="text is-body">Basically we declare a Dataset as the source for the CartoLayer object. We're styling the layer too, just using a CartoCSS object with some basic styles.</p>
+
+      <p class="text is-body">We can continue creating other layers over the same. Let's create for example another one with a custom SQL query.</p>
+
+      <code>
+        var europeanCities = new carto.source.SQL("SELECT * FROM populated_places WHERE continent='Europe'");
+        var citiesStyle = new carto.style.CartoCSS([
+          '#layer {',
+          '  marker-fill: ramp([population], (#ffc6c4, #f4a3a8, #e38191, #cc607d, #ad466c, #8b3058, #672044)',
+          '}'
+        ].join('\n');
+        var citiesLayer = new carto.layer.CartoLayer({
+          id: 'cities',
+          source: europeanCities,
+          style: citiesStyle
+        });
+      </code>
+
+      <p class="text is-body">In this case, we're using a SQL object with a custom SQL query that only selects european cities.</p>
+
+      <p class="text is-body">Notice also that we're using a color ramp in the CartoCSS so that we get different colors based on the population of each of the cities.</p>
+
+      <h4>Adding the layers to the map</h4>
+      <p class="text is-body">Now that we have our layers setup, displaying them on the map is pretty simple. All you needs is the API Key that you generated previously and your Builder username.</p>
+
+      <code> 
+        L.cartoLayerGroup({
+          apiKey: 'YOUR_API_KEY_HERE',
+          username: 'rochoa',
+          zIndex: 1,
+          layers: [ countriesLayer, citiesLayer ]
+        }).addTo(map);
+      </code>
+
+      <p class="text is-body">This code creates a Leaflet layer that extends from TileLayer and combines both CARTO layers.</p>
 
     </div>
     <!-- End CONTENT -->
