@@ -1,33 +1,13 @@
-{% for item in site.data.sidebar %}
-	<ul class="list--level1 u-tspace--8">
-		<a class="title is-small is-bold" href="{{ item.url }}">{{ item.title }}</a>
-		{% for list_item in item.sys %}
-		  <li class="u-tspace--8"> 
-		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="{{ list_item.url }}">{{ list_item.title }}</a>
-		  	  
-		  	  {% for list_subitem in list_item.sys %}
-		      <li class="u-lspace--12 u-vspace--8">
-		        <a class="text is-small is-txtBaseGrey" href="{{ list_subitem.url }}">{{ list_subitem.title}}</a>
-		      </li>
-		      {% endfor %}
-		  	</ul>
-		  </li>
-		{% endfor %}
-	</ul>
-{% endfor %}
-
 <ul class="list--level1 u-tspace--8">
-	<a class="title is-small is-bold" href="#contentfromjsdocs">Content from JSDOCS</a>
+	<li class="u-tspace--8"><a class="title is-small is-bold" href="#contentfromjsdocs">Introduction</a></li>
+	<li class="u-tspace--8"><a class="title is-small is-bold" href="#contentfromjsdocs">Content from JSDOCS</a></li>
 	{% for list_item in site.data.documentation %}
 		{% capture api_tag %}{{ list_item.tags | where: 'title', 'api'}}{% endcapture %}
 
 		{% unless api_tag == empty %} 
-		  <li class="u-tspace--8"> 
 		  	<ul class="list--level2">
-		  		<a class="text is-small is-txtBaseGrey" href="#{{ list_item.name }}">{{ list_item.name }}</a>
+		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#{{ list_item.name }}">{{ list_item.name }}</a></li>
 		  	</ul>
-		 </li>
 		 {% endunless %}
 	{% endfor %}
 </ul>
