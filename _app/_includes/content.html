@@ -1,35 +1,34 @@
 <h2 id="contentfromjsdocs">Content from JSDOCS</h2>
 
+
 {% for item in site.data.documentation %}
 <div class="u-flex">
+	{% capture api_tag %}{{ item.tags | where: 'title', 'api'}}{% endcapture %}
+	
+	{% unless api_tag == empty %} 
+	<div class="content-block">
 
-<div class="content-block">
-	<h3 id="{{ item.name }}">
-	  {{ item.name }}
-	  {% if item.kind contains 'function'%}
-		  {% if item.params.size > 0 %}
-		    (<span class="params">{{ item.params[0].name }}</span>)
+		<h3 id="{{ item.name }}">
+		  {{ item.name }}
+		  {% if item.kind contains 'function'%}
+			  {% if item.params.size > 0 %}
+			    (<span class="params">{{ item.params[0].name }}</span>)
+			  {% endif %}
 		  {% endif %}
-	  {% endif %}
-	</h3>
-  <p>{{ item.description.children[0].children[0].value}}</p>
+		</h3>
+	  <p>{{ item.description.children[0].children[0].value}}</p>
+	</div><!-- End contentblock -->
 
-
-
-</div><!-- End contentblock -->
-{% if item.examples.size > 0 %}
+	{% if item.examples.size > 0 %}
 	<div class="console-block">
-	  <div class="title--example" id="example">Sample code</div>
-	  {% highlight javascript %}
-	    {{ item.examples[0].description }}
-	  {% endhighlight %}
-	</div>
-{% endif %}
+		<div class="title--example" id="example">Sample code</div>
+		{% highlight javascript %}
+		    {{ item.examples[0].description }}
+		  {% endhighlight %}
+		</div>
+	{% endif %}
 
-
-
-
-
+	{% endunless %}
 
 </div>
 {% endfor %}
