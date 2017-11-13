@@ -403,45 +403,45 @@
 
       <h3 id="getting-started" class="title is-subtitle">Setting up the Leafleft Map</h3>
       <p class="text is-body">The first step is to load CARTO.js and create a good old Leafleft Map. Thus, just starting with pretty basic code.</p>
-      <code> 
-        <html>
-          <head>
-            <script src="http://cdn.carto.com/carto.js/v4/carto.css"></script>
-            <script src="http://cdn.carto.com/carto.js/v4/carto-leaflet.js"></script>
-          </head>
-          <body>
-            <script>
-              var CENTER = [51.505, -0.09];
-              var ZOOM = 3;
-              var map = L.map('map').setView(CENTER, ZOOM);
-              ...
-              // Write the rest of the code here!
-            </script>
-          </body>
-        </html>
-      </code>
+      <figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"> 
+        <span class="o">&lt;</span><span class="nx">html</span><span class="o">&gt;</span>
+          <span class="o">&lt;</span><span class="nx">head</span><span class="o">&gt;</span>
+            <span class="o">&lt;</span><span class="nx">script</span> <span class="nx">src</span><span class="o">=</span><span class="s2">"http://cdn.carto.com/carto.js/v4/carto.css"</span><span class="o">&gt;&lt;</span><span class="sr">/script</span><span class="err">&gt;
+</span>            <span class="o">&lt;</span><span class="nx">script</span> <span class="nx">src</span><span class="o">=</span><span class="s2">"http://cdn.carto.com/carto.js/v4/carto-leaflet.js"</span><span class="o">&gt;&lt;</span><span class="sr">/script</span><span class="err">&gt;
+</span>          <span class="o">&lt;</span><span class="sr">/head</span><span class="err">&gt;
+</span>          <span class="o">&lt;</span><span class="nx">body</span><span class="o">&gt;</span>
+            <span class="o">&lt;</span><span class="nx">script</span><span class="o">&gt;</span>
+              <span class="kd">var</span> <span class="nx">CENTER</span> <span class="o">=</span> <span class="p">[</span><span class="mf">51.505</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.09</span><span class="p">];</span>
+              <span class="kd">var</span> <span class="nx">ZOOM</span> <span class="o">=</span> <span class="mi">3</span><span class="p">;</span>
+              <span class="kd">var</span> <span class="nx">map</span> <span class="o">=</span> <span class="nx">L</span><span class="p">.</span><span class="nx">map</span><span class="p">(</span><span class="s1">'map'</span><span class="p">).</span><span class="nx">setView</span><span class="p">(</span><span class="nx">CENTER</span><span class="p">,</span> <span class="nx">ZOOM</span><span class="p">);</span>
+              <span class="p">...</span>
+              <span class="c1">// Write the rest of the code here!</span>
+            <span class="o">&lt;</span><span class="sr">/script</span><span class="err">&gt;
+</span>          <span class="o">&lt;</span><span class="sr">/body</span><span class="err">&gt;
+</span>        <span class="o">&lt;</span><span class="sr">/html</span><span class="err">&gt;
+</span>      </code></pre></figure>
       <p class="text is-body">CARTO.js 4.0 uses Leaflet 1.1.0 by default. If you want to use a different version, you can just load it in your HTML before you load CARTO.js.</p>
       <p class="text is-body">Let's now add a couple of TileLayer with the basemap, and some labels that will be displayed on the top. Our basemap is Positron, but you have full control in terms of basemap. Thus, you can use any other basemap from CARTO or from any other provider as well.</p>
 
-      <code> 
-        // base layer
-        L.tileLayer('http://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png', {
-          minZoom: 0,
-          maxZoom: 18,
-          attribution: '&copy; <a href=\"http://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors',
-          subdomains: 'abcd',
-          zIndex: 0
-        }).addTo(map);
+      <figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"> 
+        <span class="c1">// base layer</span>
+        <span class="nx">L</span><span class="p">.</span><span class="nx">tileLayer</span><span class="p">(</span><span class="s1">'http://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png'</span><span class="p">,</span> <span class="p">{</span>
+          <span class="na">minZoom</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+          <span class="na">maxZoom</span><span class="p">:</span> <span class="mi">18</span><span class="p">,</span>
+          <span class="na">attribution</span><span class="p">:</span> <span class="s1">'&amp;copy; &lt;a href=\"http://www.openstreetmap.org/copyright\"&gt;OpenStreetMap&lt;/a&gt; contributors'</span><span class="p">,</span>
+          <span class="na">subdomains</span><span class="p">:</span> <span class="s1">'abcd'</span><span class="p">,</span>
+          <span class="na">zIndex</span><span class="p">:</span> <span class="mi">0</span>
+        <span class="p">}).</span><span class="nx">addTo</span><span class="p">(</span><span class="nx">map</span><span class="p">);</span>
 
-        // layer with labels
-        L.tileLayer('http://{s}.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}.png', {
-          minZoom: 0,
-          maxZoom: 18,
-          attribution: '&copy; <a href=\"http://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors',
-          subdomains: 'abcd',
-          zIndex: 2
-        }).addTo(map);
-      </code>
+        <span class="c1">// layer with labels</span>
+        <span class="nx">L</span><span class="p">.</span><span class="nx">tileLayer</span><span class="p">(</span><span class="s1">'http://{s}.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}.png'</span><span class="p">,</span> <span class="p">{</span>
+          <span class="na">minZoom</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+          <span class="na">maxZoom</span><span class="p">:</span> <span class="mi">18</span><span class="p">,</span>
+          <span class="na">attribution</span><span class="p">:</span> <span class="s1">'&amp;copy; &lt;a href=\"http://www.openstreetmap.org/copyright\"&gt;OpenStreetMap&lt;/a&gt; contributors'</span><span class="p">,</span>
+          <span class="na">subdomains</span><span class="p">:</span> <span class="s1">'abcd'</span><span class="p">,</span>
+          <span class="na">zIndex</span><span class="p">:</span> <span class="mi">2</span>
+        <span class="p">}).</span><span class="nx">addTo</span><span class="p">(</span><span class="nx">map</span><span class="p">);</span>
+      </code></pre></figure>
 
       <h3 id="getting-started" class="title is-title">Rendering Data from CARTO</h3>
       <p class="text is-body">Now it's time to render our own data into the map we've created previously. We first have to prepare the layers and then adding them to the map.</p>
@@ -449,37 +449,35 @@
       <h4>Preparing the layers</h4>
       <p class="text is-body">We now want to render the datasets we imported previously on our map. To accomplish this, you'll need to setup a couple of CartoLayer objects.</p>
 
-      <code>
-        var countriesDataset = new carto.source.Dataset('european_countries_e');
-        var countriesStyle = new carto.style.CartoCSS([
-          '#layer {',
-          '  polygon-fill: #333333',
-          '}'
-        ].join('\n');
-        var countriesLayer = new carto.layer.CartoLayer({
-          id: 'countries',
-          source: countriesDataset,
-          style: countriesStyle
-        });
-      </code>
+      <figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">        <span class="kd">var</span> <span class="nx">countriesDataset</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">source</span><span class="p">.</span><span class="nx">Dataset</span><span class="p">(</span><span class="s1">'european_countries_e'</span><span class="p">);</span>
+        <span class="kd">var</span> <span class="nx">countriesStyle</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">CartoCSS</span><span class="p">([</span>
+          <span class="s1">'#layer {'</span><span class="p">,</span>
+          <span class="s1">'  polygon-fill: #333333'</span><span class="p">,</span>
+          <span class="s1">'}'</span>
+        <span class="p">].</span><span class="nx">join</span><span class="p">(</span><span class="s1">'\n'</span><span class="p">);</span>
+        <span class="kd">var</span> <span class="nx">countriesLayer</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">layer</span><span class="p">.</span><span class="nx">CartoLayer</span><span class="p">({</span>
+          <span class="na">id</span><span class="p">:</span> <span class="s1">'countries'</span><span class="p">,</span>
+          <span class="na">source</span><span class="p">:</span> <span class="nx">countriesDataset</span><span class="p">,</span>
+          <span class="na">style</span><span class="p">:</span> <span class="nx">countriesStyle</span>
+        <span class="p">});</span>
+      </code></pre></figure>
 
       <p class="text is-body">Basically we declare a Dataset as the source for the CartoLayer object. We're styling the layer too, just using a CartoCSS object with some basic styles.</p>
 
       <p class="text is-body">We can continue creating other layers over the same. Let's create for example another one with a custom SQL query.</p>
 
-      <code>
-        var europeanCities = new carto.source.SQL("SELECT * FROM populated_places WHERE continent='Europe'");
-        var citiesStyle = new carto.style.CartoCSS([
-          '#layer {',
-          '  marker-fill: ramp([population], (#ffc6c4, #f4a3a8, #e38191, #cc607d, #ad466c, #8b3058, #672044)',
-          '}'
-        ].join('\n');
-        var citiesLayer = new carto.layer.CartoLayer({
-          id: 'cities',
-          source: europeanCities,
-          style: citiesStyle
-        });
-      </code>
+      <figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">        <span class="kd">var</span> <span class="nx">europeanCities</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">source</span><span class="p">.</span><span class="nx">SQL</span><span class="p">(</span><span class="s2">"SELECT * FROM populated_places WHERE continent='Europe'"</span><span class="p">);</span>
+        <span class="kd">var</span> <span class="nx">citiesStyle</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">CartoCSS</span><span class="p">([</span>
+          <span class="s1">'#layer {'</span><span class="p">,</span>
+          <span class="s1">'  marker-fill: ramp([population], (#ffc6c4, #f4a3a8, #e38191, #cc607d, #ad466c, #8b3058, #672044)'</span><span class="p">,</span>
+          <span class="s1">'}'</span>
+        <span class="p">].</span><span class="nx">join</span><span class="p">(</span><span class="s1">'\n'</span><span class="p">);</span>
+        <span class="kd">var</span> <span class="nx">citiesLayer</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">layer</span><span class="p">.</span><span class="nx">CartoLayer</span><span class="p">({</span>
+          <span class="na">id</span><span class="p">:</span> <span class="s1">'cities'</span><span class="p">,</span>
+          <span class="na">source</span><span class="p">:</span> <span class="nx">europeanCities</span><span class="p">,</span>
+          <span class="na">style</span><span class="p">:</span> <span class="nx">citiesStyle</span>
+        <span class="p">});</span>
+      </code></pre></figure>
 
       <p class="text is-body">In this case, we're using a SQL object with a custom SQL query that only selects european cities.</p>
 
@@ -488,14 +486,14 @@
       <h4>Adding the layers to the map</h4>
       <p class="text is-body">Now that we have our layers setup, displaying them on the map is pretty simple. All you needs is the API Key that you generated previously and your Builder username.</p>
 
-      <code> 
-        L.cartoLayerGroup({
-          apiKey: 'YOUR_API_KEY_HERE',
-          username: 'rochoa',
-          zIndex: 1,
-          layers: [ countriesLayer, citiesLayer ]
-        }).addTo(map);
-      </code>
+      <figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"> 
+        <span class="nx">L</span><span class="p">.</span><span class="nx">cartoLayerGroup</span><span class="p">({</span>
+          <span class="na">apiKey</span><span class="p">:</span> <span class="s1">'YOUR_API_KEY_HERE'</span><span class="p">,</span>
+          <span class="na">username</span><span class="p">:</span> <span class="s1">'rochoa'</span><span class="p">,</span>
+          <span class="na">zIndex</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+          <span class="na">layers</span><span class="p">:</span> <span class="p">[</span> <span class="nx">countriesLayer</span><span class="p">,</span> <span class="nx">citiesLayer</span> <span class="p">]</span>
+        <span class="p">}).</span><span class="nx">addTo</span><span class="p">(</span><span class="nx">map</span><span class="p">);</span>
+      </code></pre></figure>
 
       <p class="text is-body">This code creates a Leaflet layer that extends from TileLayer and combines both CARTO layers.</p>
 
