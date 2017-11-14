@@ -93,41 +93,41 @@
           <a class="title is-caption is-regular" href="#guide">About this Guide</a>
         </li>
         <li class="u-vspace--16">
-          <a class="title is-caption is-regular" href="#section2">Getting an API Key</a>
+          <a class="title is-caption is-regular" href="#api">Getting an API Key</a>
         </li>
         <li class="u-vspace--16">
-          <a class="title is-caption is-regular" href="#section3">Importing the Datasets</a>
+          <a class="title is-caption is-regular" href="#datasets">Importing the Datasets</a>
         </li>
         <li class="u-vspace--16">
-          <a class="title is-caption is-regular" href="#section4">Setting up the Leaflet Map</a>
+          <a class="title is-caption is-regular" href="#map">Setting up the Leaflet Map</a>
         </li>
         <li class="u-vspace--24">
-          <a class="title is-caption is-regular" href="#section4">Rendering Data</a>
+          <a class="title is-caption is-regular" href="#render">Rendering Data</a>
           <ul class="u-tspace--8 u-lspace--12 guide-list">
-            <li class="u-vspace--8"><a class="title is-small is-regular" href="#section4">Preparing the layers</a></li>
-            <li class="u-vspace--8"><a class="title is-small is-regular" href="#section4">Adding the layers to the map</a></li>
+            <li class="u-vspace--8"><a class="title is-small is-regular" href="#render-preparing-layers">Preparing the layers</a></li>
+            <li class="u-vspace--8"><a class="title is-small is-regular" href="#render-adding-layers">Adding the layers to the map</a></li>
           </ul>
         </li>
         <li class="u-vspace--24">
-          <a class="title is-caption is-regular" href="#section4">Setting up Tooltips</a>
+          <a class="title is-caption is-regular" href="#tooltips">Setting up Tooltips</a>
           <ul class="u-tspace--8 u-lspace--12 guide-list">
-            <li class="u-vspace--8"><a class="title is-small is-regular" href="#section4">Preparing the markup</a></li>
-            <li class="u-vspace--8"><a class="title is-small is-regular" href="#section4">Binding the popup</a></li>
+            <li class="u-vspace--8"><a class="title is-small is-regular" href="#tooltips-markup">Preparing the markup</a></li>
+            <li class="u-vspace--8"><a class="title is-small is-regular" href="#tooltips-binding">Binding the popup</a></li>
           </ul>
         </li>
         <li class="u-vspace--24">
-          <a class="title is-caption is-regular" href="#section4">Adding Legends</a>
+          <a class="title is-caption is-regular" href="#legends">Adding Legends</a>
           <ul class="u-tspace--8 u-lspace--12 guide-list">
-            <li class="u-vspace--8"><a class="title is-small is-regular" href="#section4">Preparing the markup</a></li>
-            <li class="u-vspace--8"><a class="title is-small is-regular" href="#section4">Filling in the legend</a></li>
+            <li class="u-vspace--8"><a class="title is-small is-regular" href="#legends-markup">Preparing the markup</a></li>
+            <li class="u-vspace--8"><a class="title is-small is-regular" href="#legends-filling">Filling in the legend</a></li>
           </ul>
         </li>
         <li class="u-vspace--24">
-          <a class="title is-caption is-regular" href="#section4">Creating Widgets</a>
+          <a class="title is-caption is-regular" href="#widgets">Creating Widgets</a>
           <ul class="u-tspace--8 u-lspace--12 guide-list">
-            <li class="u-vspace--8"><a class="title is-small is-regular" href="#section4">Counting the number of EU countries</a></li>
-            <li class="u-vspace--8"><a class="title is-small is-regular" href="#section4">Calculating total population</a></li>
-            <li class="u-vspace--8"><a class="title is-small is-regular" href="#section4">Filtering countries</a></li>
+            <li class="u-vspace--8"><a class="title is-small is-regular" href="#widgets-countries">Counting the number of EU countries</a></li>
+            <li class="u-vspace--8"><a class="title is-small is-regular" href="#widgets-population">Calculating total population</a></li>
+            <li class="u-vspace--8"><a class="title is-small is-regular" href="#widgets-filters">Filtering countries</a></li>
           </ul>
         </li>
       </ul>
@@ -142,18 +142,18 @@
       <p class="text is-caption u-vspace--24">Welcome to our CARTO.js 4.0 internal release documentation. As you know CARTO.js is a JavaScript library that interacts with the different CARTO APIs. It is part of the Engine ecosystem.</p> 
       <p class="text is-caption u-vspace--24">This library enables you to do a wide range of actions like connecting to your stored visualizations, creating new visualizations, adding custom interaction, and accessing or querying raw data from a web browser. Including CARTO.js, you improve your application by using a lot less code.</p>
 
-      <h3 id="getting-started" class="title is-subheader u-vspace--12 u-tspace--24">About this Guide</h3>
-      <p class="text is-caption u-vspace--24">In this Guide we are going to create a Leaflet map with data from CARTO. This will allow us to understand the possibilities of new CARTO.js. You will be learning:</p>
+      <h3 id="guide" class="title is-subheader u-vspace--12 u-tspace--24">About this Guide</h3>
+      <p class="text is-caption u-vspace--24">In this guide we are going to create a Leaflet map with data from CARTO. This will allow us to understand the possibilities of new CARTO.js. You will be learning:</p>
       <ol class="menu-list u-vspace--24 u-lspace--24">
         <li class="text is-caption">How to display data from your Builder datasets on a map.</li>
         <li class="text is-caption">How to create a custom legend that represents data on the map.</li>
         <li class="text is-caption">How to filter a dataset and create some widgets.</li>
       </ol>      
 
-      <h3 id="getting-started" class="title is-subheader u-vspace--12 u-tspace--24">Getting an API Key</h3>
+      <h3 id="api" class="title is-subheader u-vspace--12 u-tspace--24">Getting an API Key</h3>
       <p class="text is-caption u-vspace--24">CARTO.js 4.0 requires using an API Key. Browse to your account settings in Builder, and you'll find an API key generated in there. You can use this API Key for this guide, but take into account that it has full permissions. Therefore, we recommend you to generate a more limite one in your real projects.</p>
 
-      <h3 id="getting-started" class="title is-subheader u-vspace--12 u-tspace--24">Importing the Datasets</h3>
+      <h3 id="datasets" class="title is-subheader u-vspace--12 u-tspace--24">Importing the Datasets</h3>
       <p class="text is-caption u-vspace--24">Before you start working on the map, you need to import a couple of datasets into your Builder account. In this guide we use the following ones:</p>
       <ul class="guide-list u-vspace--24 u-lspace--24">
         <li class="text is-caption"><a href="">European countries</a></li>
@@ -161,7 +161,7 @@
       </ul>      
       <p class="text is-caption u-vspace--24">Just download these two datasets using the links above, and import them by drag & dropping them into Builder. That's all.</p>
 
-      <h3 id="getting-started" class="title is-subheader u-vspace--12 u-tspace--24">Setting up the Leafleft Map</h3>
+      <h3 id="map" class="title is-subheader u-vspace--12 u-tspace--24">Setting up the Leafleft Map</h3>
       <p class="text is-caption u-vspace--24">The first step is to load CARTO.js and create a good old Leafleft Map. Thus, just starting with pretty basic code.</p>
       <div class="u-vspace--24 u-tspace--24">
       <figure class="highlight"><pre><code class="language-html" data-lang="html">        <span class="nt">&lt;html&gt;</span>
@@ -206,10 +206,10 @@
       </code></pre></figure>
       </div>
 
-      <h3 id="getting-started" class="title is-subheader u-vspace--12 u-tspace--24">Rendering Data</h3>
+      <h3 id="render" class="title is-subheader u-vspace--12 u-tspace--24">Rendering Data</h3>
       <p class="text is-caption u-vspace--24">Now it's time to render our own data into the map we've created previously. We first have to prepare the layers and then adding them to the map.</p>
 
-      <h4 id="getting-started" class="title is-subtitle u-vspace--12">Preparing the layers</h4>
+      <h4 id="render-preparing-layers" class="title is-subtitle u-vspace--12">Preparing the layers</h4>
       <p class="text is-caption u-vspace--24">We now want to render the datasets we imported previously on our map. To accomplish this, you'll need to setup a couple of CartoLayer objects.</p>
 
       <div class="u-vspace--24 u-tspace--24">
@@ -250,7 +250,7 @@
 
       <p class="text is-caption u-vspace--24">Notice also that we're using a color ramp in the CartoCSS so that we get different colors based on the population of each of the cities.</p>
 
-      <h4 id="getting-started" class="title is-subtitle u-vspace--12">Adding the layers to the map</h4>
+      <h4 id="render-adding-layers" class="title is-subtitle u-vspace--12">Adding the layers to the map</h4>
       <p class="text is-caption u-vspace--24">Now that we have our layers setup, displaying them on the map is pretty simple. All you needs is the API Key that you generated previously and your Builder username.</p>
 
       <div class="u-vspace--24 u-tspace--24">
@@ -266,10 +266,10 @@
 
       <p class="text is-caption u-vspace--24">This code creates a Leaflet layer that extends from TileLayer and combines both CARTO layers.</p>
 
-      <h3 id="getting-started" class="title is-subheader u-vspace--12 u-tspace--24">Setting up Tooltips</h3>
+      <h3 id="tooltips" class="title is-subheader u-vspace--12 u-tspace--24">Setting up Tooltips</h3>
       <p class="text is-caption u-vspace--24">We want to display a tooltip with some info about cities as users mouses over them.</p>
 
-      <h4 id="getting-started" class="title is-subtitle u-vspace--12">Preparing the Markup for the Popup</h4>
+      <h4 id="tooltips-markup" class="title is-subtitle u-vspace--12">Preparing the Markup for the Popup</h4>
       <p class="text is-caption u-vspace--24">Let's create some basic markup for the popup.</p>
       <div class="u-vspace--24 u-tspace--24">
       <figure class="highlight"><pre><code class="language-html" data-lang="html">  
@@ -301,7 +301,7 @@
       </code></pre></figure>
       </div>      
 
-      <h4 id="getting-started" class="title is-subtitle u-vspace--12">Binding the Popup to Feature Events</h4>
+      <h4 id="tooltips-binding" class="title is-subtitle u-vspace--12">Binding the Popup to Feature Events</h4>
       <p class="text is-caption u-vspace--24">CARTO layers trigger several events when the user interacts with the map.</p>
       <div class="u-vspace--24 u-tspace--24">
       <figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">  
@@ -323,10 +323,10 @@
       </code></pre></figure>
       </div>
 
-      <h3 id="getting-started" class="title is-subheader u-vspace--12 u-tspace--24">Adding a Legend</h3>
+      <h3 id="legends" class="title is-subheader u-vspace--12 u-tspace--24">Adding a Legend</h3>
       <p class="text is-caption u-vspace--24">As we explained previously, we are using a color ramp that categorises cities into several buckets depending on its population. Wouldn't it be great if we had access to those categories and the color associated to each of them so that we could display that info in a legend?</p>
 
-      <h4 id="getting-started" class="title is-subtitle u-vspace--12">Preparing the Markup for the Legend</h4>
+      <h4 id="legends-markup" class="title is-subtitle u-vspace--12">Preparing the Markup for the Legend</h4>
       <p class="text is-caption u-vspace--24">Let's start defining some templates and an element that will contain the markup for the legend.</p>
 
       <div class="u-vspace--24 u-tspace--24">
@@ -375,7 +375,7 @@
       </code></pre></figure>
       </div>      
 
-      <h4 id="getting-started" class="title is-subtitle u-vspace--12">Filling in the Legend with Style Metadata</h4>
+      <h4 id="legends-filling" class="title is-subtitle u-vspace--12">Filling in the Legend with Style Metadata</h4>
       <p class="text is-caption u-vspace--24">It turns out you can get some metadata from the carto.style.CartoCSS object that we defined earlier. Also, this metadata will change automagically when the source or style of the associated layer changes.</p>
 
       <div class="u-vspace--24 u-tspace--24">
@@ -399,13 +399,13 @@
       </code></pre></figure>
       </div>      
 
-      <h3 id="getting-started" class="title is-subheader u-vspace--12 u-tspace--24">Creating some Widgets</h3>
-      <p class="text is-caption u-vspace--24">Widgets are a powerful CARTO tool to create custom filters, managing data in new and expanding ways. As the last part of this Guide we are now going to create three widgets that show pretty well its power.</p>
+      <h3 id="widgets" class="title is-subheader u-vspace--12 u-tspace--24">Creating some Widgets</h3>
+      <p class="text is-caption u-vspace--24">Widgets are a powerful CARTO tool to create custom filters, managing data in new and expanding ways. As the last part of this guide we are now going to create three widgets that show pretty well its power.</p>
 
-      <h4 id="getting-started" class="title is-subtitle u-vspace--12">Widget that counts the number of european countries</h4>
+      <h4 id="widgets-countries" class="title is-subtitle u-vspace--12">Widget that counts the number of european countries</h4>
       <p class="text is-caption u-vspace--24">This is a very simple widget that basically means three easy steps: markup, dataview, displaying. Let's start step by step.</p>
 
-      <h4 id="getting-started" class="title is-caption u-vspace--12">Preparing the markup for the widget</h4>
+      <h4 id="widgets-countries-markup" class="title is-caption u-vspace--12">Preparing the markup for the widget</h4>
       <p class="text is-caption u-vspace--24">We need some markup that allows us to render data. So, let's create a very simple one.</p>
 
       <div class="u-vspace--24 u-tspace--24">
@@ -419,7 +419,7 @@
       </code></pre></figure>
       </div>
 
-      <h4 id="getting-started" class="title is-caption u-vspace--12">Setting up a Formula Dataview</h4>
+      <h4 id="widgets-countries-dataview" class="title is-caption u-vspace--12">Setting up a Formula Dataview</h4>
       <p class="text is-caption u-vspace--24">Dataviews are the mechanism that CARTO.js provides to access the data of a source in a predefined way. In this case, we'll be using a Formula dataview to count the number of countries.</p>
 
       <div class="u-vspace--24 u-tspace--24">
@@ -434,7 +434,7 @@
 
       <p class="text is-caption u-vspace--24">By default, all dataviews for a given source are synced. Synced dataviews will fetch their data when their source changes. We want this widget to count all countries, and that's why we need to set synced as false here.</p>
 
-      <h4 id="getting-started" class="title is-caption u-vspace--12">Displaying the Widget</h4>
+      <h4 id="widgets-countries-displaying" class="title is-caption u-vspace--12">Displaying the Widget</h4>
       <p class="text is-caption u-vspace--24">We'll define a little helper function that will generate the markup for the widget using the information from the dataview.</p>
 
       <div class="u-vspace--24 u-tspace--24">
@@ -466,10 +466,10 @@
       </code></pre></figure>
       </div>
 
-      <h4 id="getting-started" class="title is-subtitle u-vspace--12">Widget that calculates the total population</h4>
+      <h4 id="widgets-population" class="title is-subtitle u-vspace--12">Widget that calculates the total population</h4>
       <p class="text is-caption u-vspace--24">This is an interesting widget that introduces us to the power of filters. In this case we are going to create a widget that calculates the total population of the countries but within the map bounds. Let's see how it works.</p>
 
-      <h4 id="getting-started" class="title is-caption u-vspace--12">Introducing Filters</h4>
+      <h4 id="widgets-population-filters" class="title is-caption u-vspace--12">Introducing Filters</h4>
       <p class="text is-caption u-vspace--24">As we mentioned earlier, dataviews are the way to access data from a given source. Sometimes, you might want to get all the data from the source, and some others you might want to get a filtered view of the data. Then filters begin to enter the scene.</p>
       <p class="text is-caption u-vspace--24">For this widget, we'll define a dataview that sums the population from all the countries that are visible in the viewport.</p>
 
@@ -500,7 +500,7 @@
       </code></pre></figure>
       </div>
 
-      <h4 id="getting-started" class="title is-caption u-vspace--12">Displaying the Widget</h4>
+      <h4 id="widgets-population-displaying" class="title is-caption u-vspace--12">Displaying the Widget</h4>
       <p class="text is-caption u-vspace--24">We'll reuse some of the work that we did earlier. We'll just need some markup for the widget.</p>
 
       <div class="u-vspace--24 u-tspace--24">
@@ -523,10 +523,10 @@
       </code></pre></figure>
       </div>
 
-      <h4 id="getting-started" class="title is-subtitle u-vspace--12">Widget to Filter Countries</h4>
+      <h4 id="widgets-filters" class="title is-subtitle u-vspace--12">Widget to Filter Countries</h4>
       <p class="text is-caption u-vspace--24">In this last example, we'll use a category filter to filter the countriesDataset programmatically. We're hard-coding the list of countries to demonstrate that filtering can be accomplished without the need of a dataview. You could use a carto.dataview.Category if you need to get a list with the names of the countries.</p>
 
-      <h4 id="getting-started" class="title is-caption u-vspace--12">Preparing the Filter</h4>
+      <h4 id="widgets-filters-preparing" class="title is-caption u-vspace--12">Preparing the Filter</h4>
       <p class="text is-caption u-vspace--24">In this case, we defined a carto.filter.Categories filter that accepts 4 countries initially and add it to countriesDataset. This will filter the map and you should only see those 4 countries. Also, the widget showing the total population should only take into account the population of those 4 countries (as long as they are inside of the map bounds).</p>
 
      <div class="u-vspace--24 u-tspace--24">
@@ -538,7 +538,7 @@
       </code></pre></figure>
       </div>
 
-      <h4 id="getting-started" class="title is-caption u-vspace--12">Rendering the Widget</h4>
+      <h4 id="widgets-filters-rendering" class="title is-caption u-vspace--12">Rendering the Widget</h4>
       <p class="text is-caption u-vspace--24">We now want to render the widget and making it interactive. The following function takes care of rejecting or accepting a country by its name.</p>
 
      <div class="u-vspace--24 u-tspace--24">
