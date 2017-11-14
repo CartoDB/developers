@@ -244,6 +244,81 @@ layout: default
       {% endhighlight %}
       </div>
 
+      <h3 id="getting-started" class="title is-subheader u-vspace--12 u-tspace--24">Adding a Legend</h3>
+      <p class="text is-body u-vspace--24">As we explained previously, we are using a color ramp that categorises cities into several buckets depending on its population. Wouldn't it be great if we had access to those categories and the color associated to each of them so that we could display that info in a legend?</p>
+
+      <h4 id="getting-started" class="title is-subtitle u-vspace--12">Preparing the Markup for the Legend</h4>
+      <p class="text is-body u-vspace--24">Let's start defining some templates and an element that will contain the markup for the legend.</p>
+
+      <div class="u-vspace--24 u-tspace--24">
+      {% highlight html %}  
+        <template id="populationLegendTemplate">
+          <h1>Population</h1>
+          <ul class="js-items"></ul>
+        </template>
+        <template id="populationLegendItemTemplate">
+          <li>
+            <span class="js-color populationLegendItem-color"></span>
+            From <span class="js-min"></span>
+            to <span class="js-max"></span>
+          </li>
+        </template>
+
+        <div id="populationLegend"></div>
+      {% endhighlight %}
+      </div>
+
+      <p class="text is-body u-vspace--24">The following helper function will fill in the templates with the style metadata and will return the HTML for the legend.</p>
+
+      <div class="u-vspace--24 u-tspace--24">
+      {% highlight javascript %}  
+        var getPopulationLegendContent = function (styleMetadata) {
+        var template = document.querySelector('#populationLegendTemplate');
+        var itemsTemplate = document.querySelector('#populationLegendItemTemplate');
+        var itemsTemplateItems = itemsTemplate.querySelector('.js-items');
+        var itemColor = itemsTemplate.querySelector('.js-color');
+        var itemMin = itemsTemplate.querySelector('.js-min');
+        var itemMax = itemsTemplate.querySelector('.js-max');  
+
+        itemsTemplateItems.innerHTML = '';
+        
+        var buckets = styleMetadata.getBuckets();
+        buckets.forEach(function (bucket) {
+          itemMin.innerHTML = bucket.min;
+          itemMax.innerHTML = bucket.max;
+          itemColor.style.background = bucket.color;
+          
+          itemsTemplateItems.append(itemsTemplate.innerHTML);
+        });
+        
+        return template.innerHTML;
+        };
+      {% endhighlight %}
+      </div>      
+
+      <h4 id="getting-started" class="title is-subtitle u-vspace--12">Filling in the Legend with Style Metadata</h4>
+      <p class="text is-body u-vspace--24">It turns out you can get some metadata from the carto.style.CartoCSS object that we defined earlier. Also, this metadata will change automagically when the source or style of the associated layer changes.</p>
+
+      <div class="u-vspace--24 u-tspace--24">
+      {% highlight javascript %}  
+        var legend = document.querySelector('#populationLegend');
+        var legendControl = L.control({position: 'bottomright'});
+        legendControl.onAdd = function (map) {
+          return legend.el;
+        };
+        legendControl.addTo(map);
+
+        // If style has metadata, we can fill in the legend!
+        if (citiesStyle.hasMetadata()) {
+          legend.innerHTML = getPopulationLegendContent(citiesStyle.getMetadata());
+        }
+
+        // We also want the legend to be refreshed when new metadata is available
+        citiesStyle.on('change:metadata', function (styleMetadata) {
+          legend.innerHTML = getPopulationLegendContent(styleMetadata);
+        });
+      {% endhighlight %}
+      </div>      
 
     </div>
     <!-- End CONTENT -->
