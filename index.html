@@ -323,7 +323,81 @@
       </code></pre></figure>
       </div>
 
-      <h3 id="getting-started" class="title is-subheader u-vspace--12 u-tspace--24">Setting up Tooltips</h3>
+      <h3 id="getting-started" class="title is-subheader u-vspace--12 u-tspace--24">Adding a Legend</h3>
+      <p class="text is-body u-vspace--24">As we explained previously, we are using a color ramp that categorises cities into several buckets depending on its population. Wouldn't it be great if we had access to those categories and the color associated to each of them so that we could display that info in a legend?</p>
+
+      <h4 id="getting-started" class="title is-subtitle u-vspace--12">Preparing the Markup for the Legend</h4>
+      <p class="text is-body u-vspace--24">Let's start defining some templates and an element that will contain the markup for the legend.</p>
+
+      <div class="u-vspace--24 u-tspace--24">
+      <figure class="highlight"><pre><code class="language-html" data-lang="html">  
+        <span class="nt">&lt;template</span> <span class="na">id=</span><span class="s">"populationLegendTemplate"</span><span class="nt">&gt;</span>
+          <span class="nt">&lt;h1&gt;</span>Population<span class="nt">&lt;/h1&gt;</span>
+          <span class="nt">&lt;ul</span> <span class="na">class=</span><span class="s">"js-items"</span><span class="nt">&gt;&lt;/ul&gt;</span>
+        <span class="nt">&lt;/template&gt;</span>
+        <span class="nt">&lt;template</span> <span class="na">id=</span><span class="s">"populationLegendItemTemplate"</span><span class="nt">&gt;</span>
+          <span class="nt">&lt;li&gt;</span>
+            <span class="nt">&lt;span</span> <span class="na">class=</span><span class="s">"js-color populationLegendItem-color"</span><span class="nt">&gt;&lt;/span&gt;</span>
+            From <span class="nt">&lt;span</span> <span class="na">class=</span><span class="s">"js-min"</span><span class="nt">&gt;&lt;/span&gt;</span>
+            to <span class="nt">&lt;span</span> <span class="na">class=</span><span class="s">"js-max"</span><span class="nt">&gt;&lt;/span&gt;</span>
+          <span class="nt">&lt;/li&gt;</span>
+        <span class="nt">&lt;/template&gt;</span>
+
+        <span class="nt">&lt;div</span> <span class="na">id=</span><span class="s">"populationLegend"</span><span class="nt">&gt;&lt;/div&gt;</span>
+      </code></pre></figure>
+      </div>
+
+      <p class="text is-body u-vspace--24">The following helper function will fill in the templates with the style metadata and will return the HTML for the legend.</p>
+
+      <div class="u-vspace--24 u-tspace--24">
+      <figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">  
+        <span class="kd">var</span> <span class="nx">getPopulationLegendContent</span> <span class="o">=</span> <span class="kd">function</span> <span class="p">(</span><span class="nx">styleMetadata</span><span class="p">)</span> <span class="p">{</span>
+        <span class="kd">var</span> <span class="nx">template</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">'#populationLegendTemplate'</span><span class="p">);</span>
+        <span class="kd">var</span> <span class="nx">itemsTemplate</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">'#populationLegendItemTemplate'</span><span class="p">);</span>
+        <span class="kd">var</span> <span class="nx">itemsTemplateItems</span> <span class="o">=</span> <span class="nx">itemsTemplate</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">'.js-items'</span><span class="p">);</span>
+        <span class="kd">var</span> <span class="nx">itemColor</span> <span class="o">=</span> <span class="nx">itemsTemplate</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">'.js-color'</span><span class="p">);</span>
+        <span class="kd">var</span> <span class="nx">itemMin</span> <span class="o">=</span> <span class="nx">itemsTemplate</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">'.js-min'</span><span class="p">);</span>
+        <span class="kd">var</span> <span class="nx">itemMax</span> <span class="o">=</span> <span class="nx">itemsTemplate</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">'.js-max'</span><span class="p">);</span>  
+
+        <span class="nx">itemsTemplateItems</span><span class="p">.</span><span class="nx">innerHTML</span> <span class="o">=</span> <span class="s1">''</span><span class="p">;</span>
+        
+        <span class="kd">var</span> <span class="nx">buckets</span> <span class="o">=</span> <span class="nx">styleMetadata</span><span class="p">.</span><span class="nx">getBuckets</span><span class="p">();</span>
+        <span class="nx">buckets</span><span class="p">.</span><span class="nx">forEach</span><span class="p">(</span><span class="kd">function</span> <span class="p">(</span><span class="nx">bucket</span><span class="p">)</span> <span class="p">{</span>
+          <span class="nx">itemMin</span><span class="p">.</span><span class="nx">innerHTML</span> <span class="o">=</span> <span class="nx">bucket</span><span class="p">.</span><span class="nx">min</span><span class="p">;</span>
+          <span class="nx">itemMax</span><span class="p">.</span><span class="nx">innerHTML</span> <span class="o">=</span> <span class="nx">bucket</span><span class="p">.</span><span class="nx">max</span><span class="p">;</span>
+          <span class="nx">itemColor</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">background</span> <span class="o">=</span> <span class="nx">bucket</span><span class="p">.</span><span class="nx">color</span><span class="p">;</span>
+          
+          <span class="nx">itemsTemplateItems</span><span class="p">.</span><span class="nx">append</span><span class="p">(</span><span class="nx">itemsTemplate</span><span class="p">.</span><span class="nx">innerHTML</span><span class="p">);</span>
+        <span class="p">});</span>
+        
+        <span class="k">return</span> <span class="nx">template</span><span class="p">.</span><span class="nx">innerHTML</span><span class="p">;</span>
+        <span class="p">};</span>
+      </code></pre></figure>
+      </div>      
+
+      <h4 id="getting-started" class="title is-subtitle u-vspace--12">Filling in the Legend with Style Metadata</h4>
+      <p class="text is-body u-vspace--24">It turns out you can get some metadata from the carto.style.CartoCSS object that we defined earlier. Also, this metadata will change automagically when the source or style of the associated layer changes.</p>
+
+      <div class="u-vspace--24 u-tspace--24">
+      <figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">  
+        <span class="kd">var</span> <span class="nx">legend</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">'#populationLegend'</span><span class="p">);</span>
+        <span class="kd">var</span> <span class="nx">legendControl</span> <span class="o">=</span> <span class="nx">L</span><span class="p">.</span><span class="nx">control</span><span class="p">({</span><span class="na">position</span><span class="p">:</span> <span class="s1">'bottomright'</span><span class="p">});</span>
+        <span class="nx">legendControl</span><span class="p">.</span><span class="nx">onAdd</span> <span class="o">=</span> <span class="kd">function</span> <span class="p">(</span><span class="nx">map</span><span class="p">)</span> <span class="p">{</span>
+          <span class="k">return</span> <span class="nx">legend</span><span class="p">.</span><span class="nx">el</span><span class="p">;</span>
+        <span class="p">};</span>
+        <span class="nx">legendControl</span><span class="p">.</span><span class="nx">addTo</span><span class="p">(</span><span class="nx">map</span><span class="p">);</span>
+
+        <span class="c1">// If style has metadata, we can fill in the legend!</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nx">citiesStyle</span><span class="p">.</span><span class="nx">hasMetadata</span><span class="p">())</span> <span class="p">{</span>
+          <span class="nx">legend</span><span class="p">.</span><span class="nx">innerHTML</span> <span class="o">=</span> <span class="nx">getPopulationLegendContent</span><span class="p">(</span><span class="nx">citiesStyle</span><span class="p">.</span><span class="nx">getMetadata</span><span class="p">());</span>
+        <span class="p">}</span>
+
+        <span class="c1">// We also want the legend to be refreshed when new metadata is available</span>
+        <span class="nx">citiesStyle</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'change:metadata'</span><span class="p">,</span> <span class="kd">function</span> <span class="p">(</span><span class="nx">styleMetadata</span><span class="p">)</span> <span class="p">{</span>
+          <span class="nx">legend</span><span class="p">.</span><span class="nx">innerHTML</span> <span class="o">=</span> <span class="nx">getPopulationLegendContent</span><span class="p">(</span><span class="nx">styleMetadata</span><span class="p">);</span>
+        <span class="p">});</span>
+      </code></pre></figure>
+      </div>      
 
     </div>
     <!-- End CONTENT -->
