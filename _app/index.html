@@ -387,6 +387,64 @@ layout: default
       {% endhighlight %}
       </div>
 
+      <h4 id="getting-started" class="title is-subtitle u-vspace--12">Widget that calculates the total population</h4>
+      <p class="text is-body u-vspace--24">This is an interesting widget that introduces us to the power of filters. In this case we are going to create a widget that calculates the total population of the countries but within the map bounds. Let's see how it works.</p>
+
+      <h4 id="getting-started" class="title is-caption u-vspace--12">Introducing Filters</h4>
+      <p class="text is-body u-vspace--24">As we mentioned earlier, dataviews are the way to access data from a given source. Sometimes, you might want to get all the data from the source, and some others you might want to get a filtered view of the data. Then filters begin to enter the scene.</p>
+      <p class="text is-body u-vspace--24">For this widget, we'll define a dataview that sums the population from all the countries that are visible in the viewport.</p>
+
+      <div class="u-vspace--24 u-tspace--24">
+      {% highlight javascript %}  
+        var boundsFilter = new carto.filter.Bounds(map);
+
+        var totalPopulation = new carto.dataview.Formula({
+          filters: [ boundsFilter ],
+          operation: carto.operation.SUM,
+          column: 'population'
+        });
+        countriesDataset.addDataview(totalPopulation);
+      {% endhighlight %}
+      </div>
+
+      <p class="text is-body u-vspace--24">Because this dataview has a bounds filter, it will trigger a change:data event whenever the map bounds change (eg: when map is zoomed or panned).</p>
+
+      <p class="text is-body u-vspace--24">If you wanted to disable this filter, you could do one of two things.</p>
+
+      <div class="u-vspace--24 u-tspace--24">
+      {% highlight javascript %}  
+        // 1. Remove it from the source
+        totalPopulation.removeFilter(boundsFilter);
+
+        // 2. Disable it
+        boundsFilter.disable();
+      {% endhighlight %}
+      </div>
+
+      <h4 id="getting-started" class="title is-caption u-vspace--12">Displaying the Widget</h4>
+      <p class="text is-body u-vspace--24">We'll reuse some of the work that we did earlier. We'll just need some markup for the widget.</p>
+
+      <div class="u-vspace--24 u-tspace--24">
+      {% highlight html %}  
+        <div id="totalPopulationWidget"></div>
+      {% endhighlight %}
+      </div>
+
+      <p class="text is-body u-vspace--24">And we'll use the dataview and getFormulaWidgetContent function to fill in the widget initially and every time it gets new data (eg: when the viewport changes).</p>
+
+      <div class="u-vspace--24 u-tspace--24">
+      {% highlight javascript %}  
+        var totalPopulationWidget = document.querySelector('#totalPopulationWidget');
+        if (totalPopulation.hasData() {
+          totalPopulationWidget.innerHTML = getFormulaWidgetContent('Population', totalPopulation);
+        }
+        totalPopulation.on('change:data', function () {
+          totalPopulationWidget.innerHTML = getFormulaWidgetContent('Population', totalPopulation);
+        });
+      {% endhighlight %}
+      </div>
+
+
     </div>
     <!-- End CONTENT -->
   </div>
