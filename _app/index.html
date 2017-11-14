@@ -56,11 +56,11 @@ layout: default
 
     <!-- CONTENT -->
     <div class="grid-cell grid-cell--col8 highlight--dark">
-      <h2 id="getting-started" class="title is-title u-vspace--12 u-tspace--12">Guide</h2>
+      <h2 id="getting-started" class="title is-title u-vspace--12 u-tspace--24">Guide</h2>
       <p class="text is-caption u-vspace--24">Welcome to our CARTO.js 4.0 internal release documentation. As you know CARTO.js is a JavaScript library that interacts with the different CARTO APIs. It is part of the Engine ecosystem.</p> 
       <p class="text is-caption u-vspace--24">This library enables you to do a wide range of actions like connecting to your stored visualizations, creating new visualizations, adding custom interaction, and accessing or querying raw data from a web browser. Including CARTO.js, you improve your application by using a lot less code.</p>
 
-      <h3 id="guide" class="title is-subheader u-vspace--12 u-tspace--24">About this Guide</h3>
+      <h3 id="guide" class="title is-subheader u-vspace--12 u-tspace--36">About this Guide</h3>
       <p class="text is-caption u-vspace--24">In this guide we are going to create a Leaflet map with data from CARTO. This will allow us to understand the possibilities of new CARTO.js. You will be learning:</p>
       <ol class="menu-list u-vspace--24 u-lspace--24">
         <li class="text is-caption">How to display data from your Builder datasets on a map.</li>
@@ -68,10 +68,10 @@ layout: default
         <li class="text is-caption">How to filter a dataset and create some widgets.</li>
       </ol>      
 
-      <h3 id="api" class="title is-subheader u-vspace--12 u-tspace--24">Getting an API Key</h3>
+      <h3 id="api" class="title is-subheader u-vspace--12 u-tspace--36">Getting an API Key</h3>
       <p class="text is-caption u-vspace--24">CARTO.js 4.0 requires using an API Key. Browse to your account settings in Builder, and you'll find an API key generated in there. You can use this API Key for this guide, but take into account that it has full permissions. Therefore, we recommend you to generate a more limite one in your real projects.</p>
 
-      <h3 id="datasets" class="title is-subheader u-vspace--12 u-tspace--24">Importing the Datasets</h3>
+      <h3 id="datasets" class="title is-subheader u-vspace--12 u-tspace--36">Importing the Datasets</h3>
       <p class="text is-caption u-vspace--24">Before you start working on the map, you need to import a couple of datasets into your Builder account. In this guide we use the following ones:</p>
       <ul class="guide-list u-vspace--24 u-lspace--24">
         <li class="text is-caption"><a href="">European countries</a></li>
@@ -79,7 +79,7 @@ layout: default
       </ul>      
       <p class="text is-caption u-vspace--24">Just download these two datasets using the links above, and import them by drag & dropping them into Builder. That's all.</p>
 
-      <h3 id="map" class="title is-subheader u-vspace--12 u-tspace--24">Setting up the Leafleft Map</h3>
+      <h3 id="map" class="title is-subheader u-vspace--12 u-tspace--36">Setting up the Leafleft Map</h3>
       <p class="text is-caption u-vspace--24">The first step is to load CARTO.js and create a good old Leafleft Map. Thus, just starting with pretty basic code.</p>
       <div class="u-vspace--24 u-tspace--24">
       {% highlight html %}
@@ -125,7 +125,7 @@ layout: default
       {% endhighlight %}
       </div>
 
-      <h3 id="render" class="title is-subheader u-vspace--12 u-tspace--24">Rendering Data</h3>
+      <h3 id="render" class="title is-subheader u-vspace--12 u-tspace--36">Rendering Data</h3>
       <p class="text is-caption u-vspace--24">Now it's time to render our own data into the map we've created previously. We first have to prepare the layers and then adding them to the map.</p>
 
       <h4 id="render-preparing-layers" class="title is-subtitle u-vspace--12">Preparing the layers</h4>
@@ -187,7 +187,7 @@ layout: default
 
       <p class="text is-caption u-vspace--24">This code creates a Leaflet layer that extends from TileLayer and combines both CARTO layers.</p>
 
-      <h3 id="tooltips" class="title is-subheader u-vspace--12 u-tspace--24">Setting up Tooltips</h3>
+      <h3 id="tooltips" class="title is-subheader u-vspace--12 u-tspace--36">Setting up Tooltips</h3>
       <p class="text is-caption u-vspace--24">We want to display a tooltip with some info about cities as users mouses over them.</p>
 
       <h4 id="tooltips-markup" class="title is-subtitle u-vspace--12">Preparing the Markup for the Popup</h4>
@@ -244,7 +244,7 @@ layout: default
       {% endhighlight %}
       </div>
 
-      <h3 id="legends" class="title is-subheader u-vspace--12 u-tspace--24">Adding a Legend</h3>
+      <h3 id="legends" class="title is-subheader u-vspace--12 u-tspace--36">Adding a Legend</h3>
       <p class="text is-caption u-vspace--24">As we explained previously, we are using a color ramp that categorises cities into several buckets depending on its population. Wouldn't it be great if we had access to those categories and the color associated to each of them so that we could display that info in a legend?</p>
 
       <h4 id="legends-markup" class="title is-subtitle u-vspace--12">Preparing the Markup for the Legend</h4>
@@ -320,7 +320,7 @@ layout: default
       {% endhighlight %}
       </div>      
 
-      <h3 id="widgets" class="title is-subheader u-vspace--12 u-tspace--24">Creating some Widgets</h3>
+      <h3 id="widgets" class="title is-subheader u-vspace--12 u-tspace--36">Creating some Widgets</h3>
       <p class="text is-caption u-vspace--24">Widgets are a powerful CARTO tool to create custom filters, managing data in new and expanding ways. As the last part of this guide we are now going to create three widgets that show pretty well its power.</p>
 
       <h4 id="widgets-countries" class="title is-subtitle u-vspace--12">Widget that counts the number of european countries</h4>
