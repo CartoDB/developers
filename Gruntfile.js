@@ -558,6 +558,7 @@ module.exports = function (grunt) {
   });
 
   grunt.registerTask('build', [
+    'doc',
     'clean:dist',
     'copy:hangar',
     'copy:dist',
@@ -596,10 +597,7 @@ module.exports = function (grunt) {
 
   grunt.registerTask('ghpages', [
     'shell:npm',
-    'clean:doc',
-    'shell:gitclone',
-    'shell:doc',
-    'clean:postclone',
+    'doc',
     'clean:dist',
     'copy:hangar',
     'copy:dist',
@@ -616,6 +614,7 @@ module.exports = function (grunt) {
     'gh-pages'
     ])
 
+    /* This task clones cartojs repository and generates the json to be used in full-reference-api/docs/ from _data/autodoc */
     grunt.registerTask('doc', [
       'clean:doc',
       'shell:gitclone',
