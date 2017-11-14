@@ -187,6 +187,64 @@ layout: default
 
       <p class="text is-body u-vspace--24">This code creates a Leaflet layer that extends from TileLayer and combines both CARTO layers.</p>
 
+      <h3 id="getting-started" class="title is-subheader u-vspace--12 u-tspace--24">Setting up Tooltips</h3>
+      <p class="text is-body u-vspace--24">We want to display a tooltip with some info about cities as users mouses over them.</p>
+
+      <h4 id="getting-started" class="title is-subtitle u-vspace--12">Preparing the Markup for the Popup</h4>
+      <p class="text is-body u-vspace--24">Let's create some basic markup for the popup.</p>
+      <div class="u-vspace--24 u-tspace--24">
+      {% highlight html %}  
+        <template id="popup">
+          <h1 class="js-name"></h1>
+          <p>Population: <span class="js-population"></span></p>
+        </template>
+      {% endhighlight %}
+      </div>
+
+      <p class="text is-body u-vspace--24">We'll then use a little function that fills in the template with the data that we'll receive in the feature event.</p>
+      <div class="u-vspace--24 u-tspace--24">
+      {% highlight javascript %}  
+        var getPopupContent = function (data) {
+        var template = document.querySelector('#popup');
+        var name = template.querySelector('.js-name');
+        var population = template.querySelector('.js-population');
+        name.innerText = data.name;
+        population.innerText = data.population;
+        return template.innerHTML;
+        };
+      {% endhighlight %}
+      </div>
+
+      <p class="text is-body u-vspace--24">Finally, you can create easily a Popup.</p>
+      <div class="u-vspace--24 u-tspace--24">
+      {% highlight javascript %}  
+        var popup = L.popup({});
+      {% endhighlight %}
+      </div>      
+
+      <h4 id="getting-started" class="title is-subtitle u-vspace--12">Binding the Popup to Feature Events</h4>
+      <p class="text is-body u-vspace--24">CARTO layers trigger several events when the user interacts with the map.</p>
+      <div class="u-vspace--24 u-tspace--24">
+      {% highlight javascript %}  
+        var isPopupOpened = false;
+        cities.on('featureMove', function (mouseEvent) {
+          var latLng = L.latLng(mouseEvent.latlng.lat, mouseEvent.latlng.lng);
+          var content = getPopupContent(mouseEvent.data);
+          popup.setLatLng(latLng).setContent(content);
+          if (!isPopupOpened) {
+            popup.openOn(map);
+            isPopupOpened = true;
+          }
+        });
+
+        cities.on('featureOut', function (mouseEvent) {
+          popup.remove();
+          isPopupOpened = false;
+        });
+      {% endhighlight %}
+      </div>
+
+
     </div>
     <!-- End CONTENT -->
   </div>
