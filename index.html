@@ -523,6 +523,52 @@
       </code></pre></figure>
       </div>
 
+      <h4 id="getting-started" class="title is-subtitle u-vspace--12">Widget to Filter Countries</h4>
+      <p class="text is-body u-vspace--24">In this last example, we'll use a category filter to filter the countriesDataset programmatically. We're hard-coding the list of countries to demonstrate that filtering can be accomplished without the need of a dataview. You could use a carto.dataview.Category if you need to get a list with the names of the countries.</p>
+
+      <h4 id="getting-started" class="title is-caption u-vspace--12">Preparing the Filter</h4>
+      <p class="text is-body u-vspace--24">In this case, we defined a carto.filter.Categories filter that accepts 4 countries initially and add it to countriesDataset. This will filter the map and you should only see those 4 countries. Also, the widget showing the total population should only take into account the population of those 4 countries (as long as they are inside of the map bounds).</p>
+
+     <div class="u-vspace--24 u-tspace--24">
+      <figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">  
+        <span class="kd">var</span> <span class="nx">filterCountriesByName</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">filter</span><span class="p">.</span><span class="nx">Categories</span><span class="p">({</span>
+          <span class="na">accept</span><span class="p">:</span> <span class="p">[</span> <span class="s1">'Spain'</span><span class="p">,</span> <span class="s1">'France'</span><span class="p">,</span> <span class="s1">'Italy'</span><span class="p">,</span> <span class="s1">'Germany'</span> <span class="p">]</span>
+        <span class="p">});</span>
+        <span class="nx">countriesDataset</span><span class="p">.</span><span class="nx">addFilter</span><span class="p">(</span><span class="nx">filterCountriesByName</span><span class="p">);</span>
+      </code></pre></figure>
+      </div>
+
+      <h4 id="getting-started" class="title is-caption u-vspace--12">Rendering the Widget</h4>
+      <p class="text is-body u-vspace--24">We now want to render the widget and making it interactive. The following function takes care of rejecting or accepting a country by its name.</p>
+
+     <div class="u-vspace--24 u-tspace--24">
+      <figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">  
+        <span class="kd">var</span> <span class="nx">toggleCountry</span> <span class="o">=</span> <span class="kd">function</span> <span class="p">(</span><span class="nx">country</span><span class="p">)</span> <span class="p">{</span>
+          <span class="k">if</span> <span class="p">(</span><span class="nx">filterCountriesByName</span><span class="p">.</span><span class="nx">isAccepted</span><span class="p">(</span><span class="nx">country</span><span class="p">))</span> <span class="p">{</span>
+            <span class="nx">filterCountriesByName</span><span class="p">.</span><span class="nx">reject</span><span class="p">(</span><span class="nx">country</span><span class="p">);</span>
+          <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+            <span class="nx">filterCountriesByName</span><span class="p">.</span><span class="nx">accept</span><span class="p">(</span><span class="nx">country</span><span class="p">);</span>
+          <span class="p">}</span>
+        <span class="p">}</span>
+      </code></pre></figure>
+      </div>
+
+      <p class="u-vspace--24 u-tspace--24">The function basically works directly with the category filter to accept or reject a given category.</p>
+
+      <div class="u-vspace--24 u-tspace--24">
+      <figure class="highlight"><pre><code class="language-html" data-lang="html">  
+        <span class="nt">&lt;div</span> <span class="na">id=</span><span class="s">"countriesWidget"</span><span class="nt">&gt;</span>
+          <span class="nt">&lt;h1&gt;</span>Countries<span class="nt">&lt;/h1&gt;</span>
+          <span class="nt">&lt;ul&gt;</span>
+            <span class="nt">&lt;li</span> <span class="na">onClick=</span><span class="s">"toggleCountry('Spain');"</span><span class="nt">&gt;</span>Spain<span class="nt">&lt;/li&gt;</span>
+            <span class="nt">&lt;li</span> <span class="na">onClick=</span><span class="s">"toggleCountry('France');"</span><span class="nt">&gt;</span>France<span class="nt">&lt;/li&gt;</span>
+            <span class="nt">&lt;li</span> <span class="na">onClick=</span><span class="s">"toggleCountry('Italy');"</span><span class="nt">&gt;</span>Italy<span class="nt">&lt;/li&gt;</span>
+            <span class="nt">&lt;li</span> <span class="na">onClick=</span><span class="s">"toggleCountry('Germany');"</span><span class="nt">&gt;</span>Germany<span class="nt">&lt;/li&gt;</span>
+          <span class="nt">&lt;/ul&gt;</span>
+        <span class="nt">&lt;/div&gt;</span>
+      </code></pre></figure>
+      </div>
+
 
     </div>
     <!-- End CONTENT -->
