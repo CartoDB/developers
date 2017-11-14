@@ -57,7 +57,7 @@ module.exports = function (grunt) {
         command: 'git clone git://github.com/CartoDB/cartodb.js.git -b public-api'
       },
       doc: {
-        command: 'documentation build cartodb.js/src/** -f json > _app/_data/autodoc/doc.json'
+        command: 'documentation build cartodb.js/src/** -f json > _app/_data/autodoc.json'
       },
       test: {
         command: 'bundle exec jekyll build --config _config.yml,_config-test.yml'

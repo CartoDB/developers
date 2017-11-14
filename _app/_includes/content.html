@@ -3,7 +3,7 @@
 <p>Intro text</p>
 
 <h2 id="contentfromjsdocs">Content from JSDOCS</h2>
-{% for item in site.data.autodoc.doc %}
+{% for item in site.data.autodoc %}
 <div class="u-flex">
 	{% capture api_tag %}{{ item.tags | where: 'title', 'api'}}{% endcapture %}
 	{% unless api_tag == empty %}
