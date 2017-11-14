@@ -399,6 +399,71 @@
       </code></pre></figure>
       </div>      
 
+      <h3 id="getting-started" class="title is-subheader u-vspace--12 u-tspace--24">Creating some Widgets</h3>
+      <p class="text is-body u-vspace--24">Widgets are a powerful CARTO tool to create custom filters, managing data in new and expanding ways. As the last part of this Guide we are now going to create three widgets that show pretty well its power.</p>
+
+      <h4 id="getting-started" class="title is-subtitle u-vspace--12">Widget that counts the number of european countries</h4>
+      <p class="text is-body u-vspace--24">This is a very simple widget that basically means three easy steps: markup, dataview, displaying. Let's start step by step.</p>
+
+      <h4 id="getting-started" class="title is-caption u-vspace--12">Preparing the markup for the widget</h4>
+      <p class="text is-body u-vspace--24">We need some markup that allows us to render data. So, let's create a very simple one.</p>
+
+      <figure class="highlight"><pre><code class="language-html" data-lang="html">  
+        <span class="nt">&lt;template</span> <span class="na">id=</span><span class="s">"formulaWidgetTemplate"</span><span class="nt">&gt;</span>
+          <span class="nt">&lt;h1</span> <span class="na">class=</span><span class="s">"js-title"</span><span class="nt">&gt;&lt;/h1&gt;</span>
+          <span class="nt">&lt;p</span> <span class="na">class=</span><span class="s">"js-value"</span><span class="nt">&gt;&lt;/p&gt;</span>
+        <span class="nt">&lt;/template&gt;</span>
+
+        <span class="nt">&lt;div</span> <span class="na">id=</span><span class="s">"numberOfCountriesWidget"</span><span class="nt">&gt;&lt;/div&gt;</span>
+      </code></pre></figure>
+
+      <h4 id="getting-started" class="title is-caption u-vspace--12">Setting up a Formula Dataview</h4>
+      <p class="text is-body u-vspace--24">Dataviews are the mechanism that CARTO.js provides to access the data of a source in a predefined way. In this case, we'll be using a Formula dataview to count the number of countries.</p>
+
+      <div class="u-vspace--24 u-tspace--24">
+      <figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">  
+        <span class="kd">var</span> <span class="nx">countriesCount</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">dataview</span><span class="p">.</span><span class="nx">Formula</span><span class="p">({</span>
+        <span class="na">operation</span><span class="p">:</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">operation</span><span class="p">.</span><span class="nx">COUNT</span><span class="p">,</span>
+        <span class="na">synced</span><span class="p">:</span> <span class="kc">false</span>
+        <span class="p">});</span>
+        <span class="nx">countriesDataset</span><span class="p">.</span><span class="nx">addDataview</span><span class="p">(</span><span class="nx">countriesCount</span><span class="p">);</span>
+      </code></pre></figure>
+      </div>      
+
+      <p class="text is-body u-vspace--24">By default, all dataviews for a given source are synced. Synced dataviews will fetch their data when their source changes. We want this widget to count all countries, and that's why we need to set synced as false here.</p>
+
+      <h4 id="getting-started" class="title is-caption u-vspace--12">Displayin the Widget</h4>
+      <p class="text is-body u-vspace--24">We'll define a little helper function that will generate the markup for the widget using the information from the dataview.</p>
+
+      <div class="u-vspace--24 u-tspace--24">
+      <figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">  
+        <span class="kd">var</span> <span class="nx">getFormulaWidgetContent</span> <span class="o">=</span> <span class="kd">function</span> <span class="p">(</span><span class="nx">title</span><span class="p">,</span> <span class="nx">formulaDataview</span><span class="p">)</span> <span class="p">{</span>
+          <span class="kd">var</span> <span class="nx">template</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">'#formulaWidgetTemplate'</span><span class="p">);</span>
+          <span class="kd">var</span> <span class="nx">title</span> <span class="o">=</span> <span class="nx">template</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">'.js-title'</span><span class="p">);</span>
+          <span class="kd">var</span> <span class="nx">value</span> <span class="o">=</span> <span class="nx">template</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">'.js-value'</span><span class="p">);</span>
+          
+          <span class="nx">title</span><span class="p">.</span><span class="nx">innerHTML</span> <span class="o">=</span> <span class="nx">title</span><span class="p">;</span>
+          <span class="nx">value</span><span class="p">.</span><span class="nx">innerHTML</span> <span class="o">=</span>  <span class="nx">formulaDataview</span><span class="p">.</span><span class="nx">getValue</span><span class="p">();</span>
+
+          <span class="k">return</span> <span class="nx">template</span><span class="p">.</span><span class="nx">innerHTML</span><span class="p">;</span>
+        <span class="p">};</span>
+      </code></pre></figure>
+      </div>
+
+      <p class="text is-body u-vspace--24">Finally, we'll fill in the widget if the dataview has data and every time that the data changes.</p>
+
+      <div class="u-vspace--24 u-tspace--24">
+      <figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">  
+        <span class="kd">var</span> <span class="nx">numberOfCountriesWidget</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">'#numberOfCountriesWidget'</span><span class="p">);</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nx">countriesCount</span><span class="p">.</span><span class="nx">hasData</span><span class="p">()</span> <span class="p">{</span>
+          <span class="nx">numberOfCountriesWidget</span><span class="p">.</span><span class="nx">innerHTML</span> <span class="o">=</span> <span class="nx">getFormulaWidgetContent</span><span class="p">(</span><span class="s1">'Countries'</span><span class="p">,</span> <span class="nx">countriesCount</span><span class="p">);</span>
+        <span class="p">}</span>
+        <span class="nx">countriesCount</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'change:data'</span><span class="p">,</span> <span class="kd">function</span> <span class="p">()</span> <span class="p">{</span>
+          <span class="nx">numberOfCountriesWidget</span><span class="p">.</span><span class="nx">innerHTML</span> <span class="o">=</span> <span class="nx">getFormulaWidgetContent</span><span class="p">(</span><span class="s1">'Countries'</span><span class="p">,</span> <span class="nx">countriesCount</span><span class="p">);</span>
+        <span class="p">});</span>
+      </code></pre></figure>
+      </div>
+
     </div>
     <!-- End CONTENT -->
   </div>
