@@ -1,7 +1,7 @@
 <ul class="list--level1 u-tspace--8">
 	<li class="u-tspace--8"><a class="title is-small is-bold" href="#contentfromjsdocs">Introduction</a></li>
 	<li class="u-tspace--8"><a class="title is-small is-bold" href="#contentfromjsdocs">Content from JSDOCS</a></li>
-	{% for list_item in site.data.documentation %}
+	{% for list_item in site.data.autodoc.doc %}
 		{% capture api_tag %}{{ list_item.tags | where: 'title', 'api'}}{% endcapture %}
 
 		{% unless api_tag == empty %} 

@@ -8,3 +8,5 @@ node_modules
 _app/_includes/autodoc/*
 _app/_includes/hangaralpha/*
 _app/_data/hangaralpha/*
+_app/_data/autodoc/*
+cartodb.js/*
