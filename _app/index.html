@@ -444,6 +444,52 @@ layout: default
       {% endhighlight %}
       </div>
 
+      <h4 id="getting-started" class="title is-subtitle u-vspace--12">Widget to Filter Countries</h4>
+      <p class="text is-body u-vspace--24">In this last example, we'll use a category filter to filter the countriesDataset programmatically. We're hard-coding the list of countries to demonstrate that filtering can be accomplished without the need of a dataview. You could use a carto.dataview.Category if you need to get a list with the names of the countries.</p>
+
+      <h4 id="getting-started" class="title is-caption u-vspace--12">Preparing the Filter</h4>
+      <p class="text is-body u-vspace--24">In this case, we defined a carto.filter.Categories filter that accepts 4 countries initially and add it to countriesDataset. This will filter the map and you should only see those 4 countries. Also, the widget showing the total population should only take into account the population of those 4 countries (as long as they are inside of the map bounds).</p>
+
+     <div class="u-vspace--24 u-tspace--24">
+      {% highlight javascript %}  
+        var filterCountriesByName = new carto.filter.Categories({
+          accept: [ 'Spain', 'France', 'Italy', 'Germany' ]
+        });
+        countriesDataset.addFilter(filterCountriesByName);
+      {% endhighlight %}
+      </div>
+
+      <h4 id="getting-started" class="title is-caption u-vspace--12">Rendering the Widget</h4>
+      <p class="text is-body u-vspace--24">We now want to render the widget and making it interactive. The following function takes care of rejecting or accepting a country by its name.</p>
+
+     <div class="u-vspace--24 u-tspace--24">
+      {% highlight javascript %}  
+        var toggleCountry = function (country) {
+          if (filterCountriesByName.isAccepted(country)) {
+            filterCountriesByName.reject(country);
+          } else {
+            filterCountriesByName.accept(country);
+          }
+        }
+      {% endhighlight %}
+      </div>
+
+      <p class="u-vspace--24 u-tspace--24">The function basically works directly with the category filter to accept or reject a given category.</p>
+
+      <div class="u-vspace--24 u-tspace--24">
+      {% highlight html %}  
+        <div id="countriesWidget">
+          <h1>Countries</h1>
+          <ul>
+            <li onClick="toggleCountry('Spain');">Spain</li>
+            <li onClick="toggleCountry('France');">France</li>
+            <li onClick="toggleCountry('Italy');">Italy</li>
+            <li onClick="toggleCountry('Germany');">Germany</li>
+          </ul>
+        </div>
+      {% endhighlight %}
+      </div>
+
 
     </div>
     <!-- End CONTENT -->
