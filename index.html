@@ -126,25 +126,26 @@
 
       <h3 id="getting-started" class="title is-subheader u-vspace--12 u-tspace--12">About this Guide</h3>
       <p class="text is-body u-vspace--24">In this Guide we are going to create a Leaflet map with data from CARTO. This will allow us to understand the possibilities of new CARTO.js. You will be learning:</p>
-      <ul class="guide-list">
+      <ul class="guide-list u-vspace--12 u-lspace--12">
         <li class="text is-body">How to display data from your Builder datasets on a map.</li>
         <li class="text is-body">How to create a custom legend that represents data on the map.</li>
         <li class="text is-body">How to filter a dataset and create some widgets.</li>
       </ul>      
 
       <h3 id="getting-started" class="title is-subheader u-vspace--12 u-tspace--12">Getting an API Key</h3>
-      <p class="text is-body">CARTO.js 4.0 requires using an API Key. Browse to your account settings in Builder, and you'll find an API key generated in there. You can use this API Key for this guide, but take into account that it has full permissions. Therefore, we recommend you to generate a more limite one in your real projects.</p>
+      <p class="text is-body u-vspace--24">CARTO.js 4.0 requires using an API Key. Browse to your account settings in Builder, and you'll find an API key generated in there. You can use this API Key for this guide, but take into account that it has full permissions. Therefore, we recommend you to generate a more limite one in your real projects.</p>
 
       <h3 id="getting-started" class="title is-subheader u-vspace--12 u-tspace--12">Importing the Datasets</h3>
-      <p class="text is-body u-tspace--12 u-vspace--24">Before you start working on the map, you need to import a couple of datasets into your Builder account. In this guide we use the following ones:</p>
-      <ul class="guide-list">
+      <p class="text is-body u-vspace--24">Before you start working on the map, you need to import a couple of datasets into your Builder account. In this guide we use the following ones:</p>
+      <ul class="guide-list u-vspace--12 u-lspace--12">
         <li class="text is-body"><a href="">European countries</a></li>
         <li class="text is-body"><a href="">Populated plafes</a></li>
       </ul>      
-      <p class="text is-body u-tspace--12 u-vspace--24">Just download these two datasets using the links above, and import them by drag & dropping them into Builder. That's all.</p>
+      <p class="text is-body u-vspace--24">Just download these two datasets using the links above, and import them by drag & dropping them into Builder. That's all.</p>
 
       <h3 id="getting-started" class="title is-subheader u-vspace--12 u-tspace--12">Setting up the Leafleft Map</h3>
-      <p class="text is-body u-tspace--12 u-vspace--24">The first step is to load CARTO.js and create a good old Leafleft Map. Thus, just starting with pretty basic code.</p>
+      <p class="text is-body u-vspace--24">The first step is to load CARTO.js and create a good old Leafleft Map. Thus, just starting with pretty basic code.</p>
+      <div class="u-vspace--24 u-tspace--24">
       <figure class="highlight"><pre><code class="language-html" data-lang="html">        <span class="nt">&lt;html&gt;</span>
           <span class="nt">&lt;head&gt;</span>
             <span class="nt">&lt;script </span><span class="na">src=</span><span class="s">"http://cdn.carto.com/carto.js/v4/carto.css"</span><span class="nt">&gt;&lt;/script&gt;</span>
@@ -161,9 +162,11 @@
           <span class="nt">&lt;/body&gt;</span>
         <span class="nt">&lt;/html&gt;</span>
       </code></pre></figure>
-      <p class="text is-body u-tspace--12 u-vspace--12">CARTO.js 4.0 uses Leaflet 1.1.0 by default. If you want to use a different version, you can just load it in your HTML before you load CARTO.js.</p>
-      <p class="text is-body u-tspace--12 u-vspace--24">Let's now add a couple of TileLayer with the basemap, and some labels that will be displayed on the top. Our basemap is Positron, but you have full control in terms of basemap. Thus, you can use any other basemap from CARTO or from any other provider as well.</p>
+      </div>
+      <p class="text is-body u-vspace--24">CARTO.js 4.0 uses Leaflet 1.1.0 by default. If you want to use a different version, you can just load it in your HTML before you load CARTO.js.</p>
+      <p class="text is-body u-vspace--24">Let's now add a couple of TileLayer with the basemap, and some labels that will be displayed on the top. Our basemap is Positron, but you have full control in terms of basemap. Thus, you can use any other basemap from CARTO or from any other provider as well.</p>
 
+      <div class="u-vspace--24 u-tspace--24">
       <figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"> 
         <span class="c1">// base layer</span>
         <span class="nx">L</span><span class="p">.</span><span class="nx">tileLayer</span><span class="p">(</span><span class="s1">'http://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png'</span><span class="p">,</span> <span class="p">{</span>
@@ -183,13 +186,15 @@
           <span class="na">zIndex</span><span class="p">:</span> <span class="mi">2</span>
         <span class="p">}).</span><span class="nx">addTo</span><span class="p">(</span><span class="nx">map</span><span class="p">);</span>
       </code></pre></figure>
+      </div>
 
       <h3 id="getting-started" class="title is-title">Rendering Data from CARTO</h3>
-      <p class="text is-body u-tspace--12 u-vspace--24">Now it's time to render our own data into the map we've created previously. We first have to prepare the layers and then adding them to the map.</p>
+      <p class="text is-body u-vspace--24">Now it's time to render our own data into the map we've created previously. We first have to prepare the layers and then adding them to the map.</p>
 
-      <h4>Preparing the layers</h4>
-      <p class="text is-body u-tspace--12 u-vspace--24">We now want to render the datasets we imported previously on our map. To accomplish this, you'll need to setup a couple of CartoLayer objects.</p>
+      <h3 id="getting-started" class="title is-title">Preparing the layers</h3>
+      <p class="text is-body u-vspace--24">We now want to render the datasets we imported previously on our map. To accomplish this, you'll need to setup a couple of CartoLayer objects.</p>
 
+      <div class="u-vspace--24 u-tspace--24">
       <figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">        <span class="kd">var</span> <span class="nx">countriesDataset</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">source</span><span class="p">.</span><span class="nx">Dataset</span><span class="p">(</span><span class="s1">'european_countries_e'</span><span class="p">);</span>
         <span class="kd">var</span> <span class="nx">countriesStyle</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">CartoCSS</span><span class="p">([</span>
           <span class="s1">'#layer {'</span><span class="p">,</span>
@@ -202,11 +207,13 @@
           <span class="na">style</span><span class="p">:</span> <span class="nx">countriesStyle</span>
         <span class="p">});</span>
       </code></pre></figure>
+      </div>
 
-      <p class="text is-body u-tspace--12 u-vspace--12">Basically we declare a Dataset as the source for the CartoLayer object. We're styling the layer too, just using a CartoCSS object with some basic styles.</p>
+      <p class="text is-body u-vspace--24">Basically we declare a Dataset as the source for the CartoLayer object. We're styling the layer too, just using a CartoCSS object with some basic styles.</p>
 
-      <p class="text is-body u-tspace--12 u-vspace--24">We can continue creating other layers over the same. Let's create for example another one with a custom SQL query.</p>
+      <p class="text is-body u-vspace--24">We can continue creating other layers over the same. Let's create for example another one with a custom SQL query.</p>
 
+      <div class="u-vspace--24 u-tspace--24">
       <figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">        <span class="kd">var</span> <span class="nx">europeanCities</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">source</span><span class="p">.</span><span class="nx">SQL</span><span class="p">(</span><span class="s2">"SELECT * FROM populated_places WHERE continent='Europe'"</span><span class="p">);</span>
         <span class="kd">var</span> <span class="nx">citiesStyle</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">CartoCSS</span><span class="p">([</span>
           <span class="s1">'#layer {'</span><span class="p">,</span>
@@ -219,14 +226,16 @@
           <span class="na">style</span><span class="p">:</span> <span class="nx">citiesStyle</span>
         <span class="p">});</span>
       </code></pre></figure>
+      </div>
 
-      <p class="text is-body u-tspace--12 u-vspace--12">In this case, we're using a SQL object with a custom SQL query that only selects european cities.</p>
+      <p class="text is-body u-vspace--24">In this case, we're using a SQL object with a custom SQL query that only selects european cities.</p>
 
-      <p class="text is-body u-tspace--12 u-vspace--24">Notice also that we're using a color ramp in the CartoCSS so that we get different colors based on the population of each of the cities.</p>
+      <p class="text is-body u-vspace--24">Notice also that we're using a color ramp in the CartoCSS so that we get different colors based on the population of each of the cities.</p>
 
-      <h4>Adding the layers to the map</h4>
-      <p class="text is-body u-tspace--12 u-vspace--24">Now that we have our layers setup, displaying them on the map is pretty simple. All you needs is the API Key that you generated previously and your Builder username.</p>
+      <<h3 id="getting-started" class="title is-title">Adding the layers to the map</h3>
+      <p class="text is-body u-vspace--24">Now that we have our layers setup, displaying them on the map is pretty simple. All you needs is the API Key that you generated previously and your Builder username.</p>
 
+      <div class="u-vspace--24 u-tspace--24">
       <figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"> 
         <span class="nx">L</span><span class="p">.</span><span class="nx">cartoLayerGroup</span><span class="p">({</span>
           <span class="na">apiKey</span><span class="p">:</span> <span class="s1">'YOUR_API_KEY_HERE'</span><span class="p">,</span>
@@ -235,8 +244,9 @@
           <span class="na">layers</span><span class="p">:</span> <span class="p">[</span> <span class="nx">countriesLayer</span><span class="p">,</span> <span class="nx">citiesLayer</span> <span class="p">]</span>
         <span class="p">}).</span><span class="nx">addTo</span><span class="p">(</span><span class="nx">map</span><span class="p">);</span>
       </code></pre></figure>
+      </div>
 
-      <p class="text is-body u-tspace--12 u-vspace--24">This code creates a Leaflet layer that extends from TileLayer and combines both CARTO layers.</p>
+      <p class="text is-body u-vspace--24">This code creates a Leaflet layer that extends from TileLayer and combines both CARTO layers.</p>
 
     </div>
     <!-- End CONTENT -->
