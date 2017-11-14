@@ -50,6 +50,14 @@ Since the documentation for every component of CARTO is distributed among each r
 ```
 
 
+## Retrieve code documentation
+
+Although still as a project in progress, and thus not finished yet, we fetch code documentation from CARTO.js, and we want to do the same for the rest of the projects. You can fetch that documentation by executing the following command:
+
+```
+grunt doc
+```
+
 ### Run locally
 
 ```
