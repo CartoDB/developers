@@ -466,6 +466,64 @@
       </code></pre></figure>
       </div>
 
+      <h4 id="getting-started" class="title is-subtitle u-vspace--12">Widget that calculates the total population</h4>
+      <p class="text is-body u-vspace--24">This is an interesting widget that introduces us to the power of filters. In this case we are going to create a widget that calculates the total population of the countries but within the map bounds. Let's see how it works.</p>
+
+      <h4 id="getting-started" class="title is-caption u-vspace--12">Introducing Filters</h4>
+      <p class="text is-body u-vspace--24">As we mentioned earlier, dataviews are the way to access data from a given source. Sometimes, you might want to get all the data from the source, and some others you might want to get a filtered view of the data. Then filters begin to enter the scene.</p>
+      <p class="text is-body u-vspace--24">For this widget, we'll define a dataview that sums the population from all the countries that are visible in the viewport.</p>
+
+      <div class="u-vspace--24 u-tspace--24">
+      <figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">  
+        <span class="kd">var</span> <span class="nx">boundsFilter</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">filter</span><span class="p">.</span><span class="nx">Bounds</span><span class="p">(</span><span class="nx">map</span><span class="p">);</span>
+
+        <span class="kd">var</span> <span class="nx">totalPopulation</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">dataview</span><span class="p">.</span><span class="nx">Formula</span><span class="p">({</span>
+          <span class="na">filters</span><span class="p">:</span> <span class="p">[</span> <span class="nx">boundsFilter</span> <span class="p">],</span>
+          <span class="na">operation</span><span class="p">:</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">operation</span><span class="p">.</span><span class="nx">SUM</span><span class="p">,</span>
+          <span class="na">column</span><span class="p">:</span> <span class="s1">'population'</span>
+        <span class="p">});</span>
+        <span class="nx">countriesDataset</span><span class="p">.</span><span class="nx">addDataview</span><span class="p">(</span><span class="nx">totalPopulation</span><span class="p">);</span>
+      </code></pre></figure>
+      </div>
+
+      <p class="text is-body u-vspace--24">Because this dataview has a bounds filter, it will trigger a change:data event whenever the map bounds change (eg: when map is zoomed or panned).</p>
+
+      <p class="text is-body u-vspace--24">If you wanted to disable this filter, you could do one of two things.</p>
+
+      <div class="u-vspace--24 u-tspace--24">
+      <figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">  
+        <span class="c1">// 1. Remove it from the source</span>
+        <span class="nx">totalPopulation</span><span class="p">.</span><span class="nx">removeFilter</span><span class="p">(</span><span class="nx">boundsFilter</span><span class="p">);</span>
+
+        <span class="c1">// 2. Disable it</span>
+        <span class="nx">boundsFilter</span><span class="p">.</span><span class="nx">disable</span><span class="p">();</span>
+      </code></pre></figure>
+      </div>
+
+      <h4 id="getting-started" class="title is-caption u-vspace--12">Displaying the Widget</h4>
+      <p class="text is-body u-vspace--24">We'll reuse some of the work that we did earlier. We'll just need some markup for the widget.</p>
+
+      <div class="u-vspace--24 u-tspace--24">
+      <figure class="highlight"><pre><code class="language-html" data-lang="html">  
+        <span class="nt">&lt;div</span> <span class="na">id=</span><span class="s">"totalPopulationWidget"</span><span class="nt">&gt;&lt;/div&gt;</span>
+      </code></pre></figure>
+      </div>
+
+      <p class="text is-body u-vspace--24">And we'll use the dataview and getFormulaWidgetContent function to fill in the widget initially and every time it gets new data (eg: when the viewport changes).</p>
+
+      <div class="u-vspace--24 u-tspace--24">
+      <figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">  
+        <span class="kd">var</span> <span class="nx">totalPopulationWidget</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">'#totalPopulationWidget'</span><span class="p">);</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nx">totalPopulation</span><span class="p">.</span><span class="nx">hasData</span><span class="p">()</span> <span class="p">{</span>
+          <span class="nx">totalPopulationWidget</span><span class="p">.</span><span class="nx">innerHTML</span> <span class="o">=</span> <span class="nx">getFormulaWidgetContent</span><span class="p">(</span><span class="s1">'Population'</span><span class="p">,</span> <span class="nx">totalPopulation</span><span class="p">);</span>
+        <span class="p">}</span>
+        <span class="nx">totalPopulation</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'change:data'</span><span class="p">,</span> <span class="kd">function</span> <span class="p">()</span> <span class="p">{</span>
+          <span class="nx">totalPopulationWidget</span><span class="p">.</span><span class="nx">innerHTML</span> <span class="o">=</span> <span class="nx">getFormulaWidgetContent</span><span class="p">(</span><span class="s1">'Population'</span><span class="p">,</span> <span class="nx">totalPopulation</span><span class="p">);</span>
+        <span class="p">});</span>
+      </code></pre></figure>
+      </div>
+
+
     </div>
     <!-- End CONTENT -->
   </div>
