@@ -1,55 +1,68 @@
 ---
 layout: default
 ---
+
+
+<!-- NOTE: each example page must be generated to be static
+     The following is a dynamic approach to test the desired behavior
+-->
+
+
+<script src="https://code.jquery.com/jquery-3.2.1.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.8.4/prism.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.8.4/themes/prism.css" />
+<script>
+  function renderExample(title, description, example) {
+    $('.example').remove();
+    var $el = $('<div class="example" style="padding-top: 20px">').appendTo($('#map'));
+    $('<h2 class="title is-title">' + title + '</h2>').appendTo($el);
+    $('<p>' + description + '</p>').appendTo($el);
+    $('<iframe src="http://cartodb.github.io/cartodb.js/examples/' + example + '.html" width="100%" height="600" frameBorder="0" style="padding-top: 20px;padding-bottom: 20px;"></iframe>').appendTo($el);
+    $.ajax('http://cartodb.github.io/cartodb.js/examples/' + example + '.html').done(function(resp) {
+      var code = Prism.highlight(resp, Prism.languages.html);
+      var $pre = $('<pre style="border: 1px solid #EEE; max-height: 800px;"></pre>').appendTo($el);
+      var $code = $('<code class="language-html"></code>').appendTo($pre);
+      $code.html(code);
+    });
+  }
+</script>
+<!-- -->
+
+
 <section class="u-tspace--80">
   <div class="grid container">
     <!-- SIDEBAR -->
-    <div class="grid-cell grid-cell--col4">
-      <ul>
-        <li>
-          <a class="title is-subtitle is-regular" href="#example1">Example 1</a>
+    <div class="grid-cell grid-cell--col3">
+      <ul class="u-tspace--48">
+        <li class="u-vspace--16">
+          <a class="title is-caption is-regular"
+             onclick="renderExample('Set Bounds', 'Get a bounding box for a feature from CartoDB and move your map according to that box.', 'bounds');">
+            Set Bounds
+          </a>
         </li>
-        <li>
-          <a class="title is-subtitle is-regular" href="#example1">Example 2</a>
+        <li class="u-vspace--16">
+          <a class="title is-caption is-regular"
+             onclick="renderExample('Query dataview', 'Create a map and render points over by querying a dataview.', 'tutorial-1');">
+            Query Dataview
+          </a>
         </li>
-        <li>
-          <a class="title is-subtitle is-regular" href="#example1">Example 3</a>
-        </li>
-        <li>
-          <a class="title is-subtitle is-regular" href="#example1">Example 4</a>
-        </li>
-        <li>
-          <a class="title is-subtitle is-regular" href="#example1">Example 5</a>
-        </li>
-        <li>
-          <a class="title is-subtitle is-regular" href="#example1">Example 6</a>
-        </li>
-        <li>
-          <a class="title is-subtitle is-regular" href="#example1">Example 7</a>
+        <li class="u-vspace--16">
+          <a class="title is-caption is-regular"
+             onclick="renderExample('Create Popups', 'Create a map, render points and create some popups with data.', 'tutorial-2');">
+            Create Popups
+          </a>
         </li>
       </ul>
     </div>
     <!-- End SIDEBAR -->
 
-
     <!-- CONTENT -->
-    <div class="grid-cell grid-cell--col8">
-      <h2 id="getting-started" class="title is-title">Example 1</h1>
-      <p class="text is-body">Introduction to the example 1.</p>
-          <nav>
-        <input list="examples" type="text" name="url" onchange="loadVizJson(document.querySelector('input').value)">
-        <datalist id="examples">
-            <option value="viz1.json">
-            <option value="001.json">
-            <option value="002.json">
-        </datalist>
-        <button onclick="loadVizJson(document.querySelector('input').value)" type="button">LOAD VIZ</button>
-    </nav>
-    <div id="map"></div>
-    </div>
+    <div id="map" class="grid-cell grid-cell--col9 highlight--dark">
+    <script>
+      $(function() {
+        renderExample('Set Bounds', 'Get a bounding box for a feature from CartoDB and move your map according to that box.', 'bounds');
+      });
+    </script>
     <!-- End CONTENT -->
-  </div>
+    </div>
 </section>
-
-
-
