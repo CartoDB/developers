@@ -1,13 +1,34 @@
 <ul class="list--level1 u-tspace--8">
 	<li class="u-tspace--8"><a class="title is-small is-bold" href="#contentfromjsdocs">Introduction</a></li>
-	<li class="u-tspace--8"><a class="title is-small is-bold" href="#contentfromjsdocs">Content from JSDOCS</a></li>
-	{% for list_item in site.data.autodoc %}
-		{% capture api_tag %}{{ list_item.tags | where: 'title', 'api'}}{% endcapture %}
+	{% for item in site.data.autodoc %}
+		{% capture api_tag %}{{ item.tags | where: 'title', 'api'}}{% endcapture %}
+		{% assign memberof_tag = item.tags | where: 'title', 'memberof' | first %}
 
-		{% unless api_tag == empty %} 
-		  	<ul class="list--level2">
-		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#{{ list_item.name }}">{{ list_item.name }}</a></li>
-		  	</ul>
-		 {% endunless %}
+		{% unless api_tag == empty %}
+		{% if item.kind == 'class' %}
+
+			<li class="u-tspace--8">
+			  	<a class="title is-small is-bold" href="#{% if memberof_tag.description.size > 0 %}{{memberof_tag.description }}{% endif %}{{item.namespace}}">
+			    {% if memberof_tag.description.size > 0 %}
+	            {{memberof_tag.description }}.
+	            {% endif %}
+	            {{item.namespace}}</a>
+	        </li>
+
+		    {% assign methods = site.data.autodoc |  where: 'memberof', item.name %}
+		    {% if methods != empty %}
+	            {% assign methods_sorted = methods |  sort: 'name' %}
+	            <ul class="list--level2 u-tspace--8">
+	            {% for method in methods_sorted %}
+		            {% capture method_api_tag %}{{ method.tags | where: 'title', 'api'}}{% endcapture %}
+		            {% unless method_api_tag == empty %}
+						<li class="u-lspace--4"><a class="title is-small is-regular" href="#{% if memberof_tag.description.size > 0 %}{{memberof_tag.description }}{% endif %}{{item.namespace}}{{method.name}}">{{ method.name }}</a></li>
+		            {% endunless %}
+	            {% endfor %}
+	        	</ul>
+	        {% endif %}
+		{% endif %}
+
+		{% endunless %}
 	{% endfor %}
 </ul>

@@ -12,11 +12,24 @@
     margin-bottom: 8px;
   }
 
-  p {
+  h3 {
+    @include title();
+    @include is-subtitle();
+    margin-bottom: 4px;
+  }
+
+  h6 {
     @include text();
     @include is-body();
     margin-bottom: 34px;
     color: $base-grey;
+  }
+
+  p {
+    @include text();
+    @include is-caption();
+    color: $base-grey;
+    margin-bottom: 34px;
   }
 
 //TO BE REFACTORED
@@ -55,9 +68,19 @@
   background: #F6F2FC;
   border-radius: 4px;
   font-family: $font-family-code;
-  font-size: 16px;
+  font-size: 14px;
   color: $docs-purple;
   letter-spacing: 0;
+}
+
+.params--light {
+  font-family: $font-family-code;
+  font-size: 14px;
+}
+
+.title-code {
+  font-family: $font-family-code;
+  font-size: 16px;
 }
 
 .content-block {

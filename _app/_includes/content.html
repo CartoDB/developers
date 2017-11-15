@@ -2,34 +2,97 @@
 
 <p>Intro text</p>
 
-<h2 id="contentfromjsdocs">Content from JSDOCS</h2>
 {% for item in site.data.autodoc %}
-<div class="u-flex">
+
 	{% capture api_tag %}{{ item.tags | where: 'title', 'api'}}{% endcapture %}
+    {% assign extends_tag = item.tags | where: 'title', 'extends' | first %}
+    {% assign memberof_tag = item.tags | where: 'title', 'memberof' | first %}
+
 	{% unless api_tag == empty %}
-	<div class="content-block">
 
-		<h3 id="{{ item.name }}">
-		  {{ item.name }}
-		  {% if item.kind contains 'function'%}
-			  {% if item.params.size > 0 %}
-			    (<span class="params">{{ item.params[0].name }}</span>)
-			  {% endif %}
-		  {% endif %}
-		</h3>
-	  <p>{{ item.description.children[0].children[0].value}}</p>
-	</div><!-- End contentblock -->
+	  {% if item.kind == 'class' %}
 
-	{% if item.examples.size > 0 %}
-	<div class="console-block">
-		<div class="title--example" id="example">Sample code</div>
-		{% highlight javascript %}
-		    {{ item.examples[0].description }}
-		  {% endhighlight %}
-		</div>
-	{% endif %}
+      <div class="u-flex">
+        <div class="content-block">
+      
+            <!-- NAME -->
+            <h2 id="{% if memberof_tag.description.size > 0 %}{{memberof_tag.description }}{% endif %}{{item.namespace}}">
+            {% if memberof_tag.description.size > 0 %}
+            {{memberof_tag.description }}.
+            {% endif %}
+            {{item.namespace}}
+            </h2>
+
+
+    	    <!-- DESCRIPTION -->
+    		{% for description in item.description.children[0].children%}
+    	    <p>{{ description.value }}</p>
+    	    {% endfor %}
+
+            {% if item.params != empty %}
+            {% include api/params.html params=item.params %}
+            {% endif %}
+
+            <!-- EXTENDS -->
+    	    {% unless extends_tag == empty %}
+    	     {{ extends_tag.name }}
+    	    {% endunless %}
+        </div>
+      </div> 
+
+    	    <!-- METHODS -->
+    	    {% assign methods = site.data.autodoc |  where: 'memberof', item.name %}
+            {% assign methods_sorted = methods |  sort: 'name' %}
+
+            {% for method in methods_sorted %}
+            {% capture method_api_tag %}{{ method.tags | where: 'title', 'api'}}{% endcapture %}
+
+   
+
+            <div class="u-flex">
+            {% unless method_api_tag == empty %}
+            <!-- SINGLE METHOD -->
+            <div class="content-block">
+            <h3 id="{% if memberof_tag.description.size > 0 %}{{memberof_tag.description }}{% endif %}{{item.namespace}}{{method.name}}">{{ method.name }}</h3>
+            {% assign method_desc = site.data.autodoc | where: 'name', method.name | first %}
+
+            <p>{{ method_desc.description.children[0].children[0].value }}</p>
+
+            {% if method.params != empty %}
+              {% include api/params.html params= method.params %}
+            {% endif %}
+            </div>
+
+            {% if method.returns != empty %}
+            
+            <div class="console-block u-tspace--24">
+
+                {% ihighlight javascript %}
+                Returns {{ method.returns[0].description.children[0].children[0].value }}
+                {% endihighlight %}
+                
+                {% ihighlight javascript %}
+                Type {{ method.returns[0].type.name }}
+                {% endihighlight %}
+
+            </div>
+            {% endif %}
+
+            {% endunless %}
+            <!-- End SINGLE METHOD -->
+        </div>
+
+        {% endfor %}
+
+
+    {% endif %}
 
 	{% endunless %}
 
-</div>
+
+
 {% endfor %}
+
+
+
+

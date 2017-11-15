@@ -1,0 +1,24 @@
+<table class="paramsTable">
+    <thead>
+        <tr>
+            <th><h5 class="title is-caption is-regular">Name</h5></th>
+            <th><h5 class="title is-caption is-regular">Description</h5></th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for param in include.params %}
+        <tr>
+            <td class="tdParams"><span class="params">{{ param.name }}</span></td>
+            <td class="tdParams{% if param.properties %} tdParams--noPadding{% endif %}">
+
+                {% if param.properties %}
+                  {% include api/subparams.html subparams=param.properties%}
+                {% else %}
+                   <span class="params--light">{{ param.type.name }}</span>
+                   <p class="text is-caption u-tspace--4">{{ param.description.children[0].children[0].value }}</p>
+                {% endif %}
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>

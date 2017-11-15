@@ -161,7 +161,7 @@ module.exports = function (grunt) {
         files: [{
           dot: true,
           src: [
-            '<%= config.app %>/_data/autodoc/*',
+            '<%= config.app %>/_data/autodoc.json',
             'cartodb.js/'
           ]
         }]

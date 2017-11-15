@@ -21,3 +21,65 @@
 	list-style: decimal;
 	list-style-position: inside;
 }
+
+
+.marker {
+  color: red;
+}
+
+
+
+table.paramsTable {
+  // width: calc(50% - 24px);
+  width: calc(100% - 24px);;
+  text-align: left;
+  border-collapse: collapse;
+}
+
+
+
+table.paramsTable th {
+  border: 1px solid #DDDDDD;
+  padding: 12px;
+}
+
+ table.paramsTable th {
+ 	background-color: $softgrey;
+ }
+
+.tdParams {
+  border: 1px solid #DDDDDD;
+  padding: 12px;
+}
+.tdParams--noPadding {
+ 	padding: 0;
+ 	border: 1px solid #DDDDDD;
+ }
+
+table.subparamsTable {
+  width: 100%;
+  th {
+  	border-top: none;
+  	&:first-child {
+  		border-left: none;
+  	}
+  	 &:last-child {
+  		border-right: none;
+  	}
+  }
+  tr {
+  	td {
+  		&:first-child {
+  		border-left: none;
+  	}
+  	 &:last-child {
+  		border-right: none;
+  	}
+  	}
+  	&:last-child {
+  		td {
+  			border-bottom: none;
+  		}
+  	}
+  }
+}
