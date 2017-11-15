@@ -1,55 +1,92 @@
 ---
 layout: default
 ---
+
+
+<!-- NOTE: each example page must be generated to be static
+     The following is a dynamic approach to test the desired behavior
+-->
+
+
+<script src="https://code.jquery.com/jquery-3.2.1.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.8.4/prism.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.8.4/themes/prism.css" />
+<script>
+  function renderExample(title, description, example) {
+    $('.example').remove();
+    var $el = $('<div class="example" style="padding-top: 20px">').appendTo($('#map'));
+    $('<h2 class="title is-title">' + title + '</h2>').appendTo($el);
+    $('<p>' + description + '</p>').appendTo($el);
+    $('<iframe src="https://cartodb.github.io/cartodb.js/examples/v4/' + example + '.html" width="100%" height="600" frameBorder="0" style="padding-top: 20px;padding-bottom: 20px;"></iframe>').appendTo($el);
+    $.ajax('https://cartodb.github.io/cartodb.js/examples/v4/' + example + '.html').done(function(resp) {
+      var code = Prism.highlight(resp, Prism.languages.html);
+      var $pre = $('<pre style="border: 1px solid #EEE; max-height: 800px;"></pre>').appendTo($el);
+      var $code = $('<code class="language-html"></code>').appendTo($pre);
+      $code.html(code);
+    });
+  }
+</script>
+<!-- -->
+
+
 <section class="u-tspace--80">
   <div class="grid container">
     <!-- SIDEBAR -->
-    <div class="grid-cell grid-cell--col4">
-      <ul>
-        <li>
-          <a class="title is-subtitle is-regular" href="#example1">Example 1</a>
+    <div class="grid-cell grid-cell--col3">
+      <ul class="u-tspace--48">
+        <li class="u-vspace--16">
+          <a class="title is-caption is-regular"
+             onclick="renderExample('Basic', 'Create a map and render data.', 'basic');">
+            Basic
+          </a>
         </li>
-        <li>
-          <a class="title is-subtitle is-regular" href="#example1">Example 2</a>
+        <li class="u-vspace--16">
+          <a class="title is-caption is-regular"
+             onclick="renderExample('Formula Dataview', 'Use a formula dataview filtering over a map.', 'formula-dataview');">
+            Formula Dataview
+          </a>
         </li>
-        <li>
-          <a class="title is-subtitle is-regular" href="#example1">Example 3</a>
+        <li class="u-vspace--16">
+          <a class="title is-caption is-regular"
+             onclick="renderExample('Category Popups', 'Use category dataview with custom data.', 'category-dataview');">
+            Category Popups
+          </a>
         </li>
-        <li>
-          <a class="title is-subtitle is-regular" href="#example1">Example 4</a>
+        <li class="u-vspace--16">
+          <a class="title is-caption is-regular"
+             onclick="renderExample('Histogram Dataview', 'Create a histogram dataview over a map.', 'histogram-dataview');">
+            Histogram Dataview
+          </a>
         </li>
-        <li>
-          <a class="title is-subtitle is-regular" href="#example1">Example 5</a>
+        <li class="u-vspace--16">
+          <a class="title is-caption is-regular"
+             onclick="renderExample('Interactivity', 'Add interactivity over actions on the map. Just hover the points and enjoy.', 'interactivity');">
+            Interactivity
+          </a>
         </li>
-        <li>
-          <a class="title is-subtitle is-regular" href="#example1">Example 6</a>
+        <li class="u-vspace--16">
+          <a class="title is-caption is-regular"
+             onclick="renderExample('Custom Bounding Box', 'Create a custom bounding box filter.', 'bounding-box-filter');">
+            Custom Bounding Box
+          </a>
         </li>
-        <li>
-          <a class="title is-subtitle is-regular" href="#example1">Example 7</a>
+        <li class="u-vspace--16">
+          <a class="title is-caption is-regular"
+             onclick="renderExample('Errors', 'Display and manage errors.', 'errors');">
+            Errors
+          </a>
         </li>
       </ul>
     </div>
     <!-- End SIDEBAR -->
 
-
     <!-- CONTENT -->
-    <div class="grid-cell grid-cell--col8">
-      <h2 id="getting-started" class="title is-title">Example 1</h1>
-      <p class="text is-body">Introduction to the example 1.</p>
-          <nav>
-        <input list="examples" type="text" name="url" onchange="loadVizJson(document.querySelector('input').value)">
-        <datalist id="examples">
-            <option value="viz1.json">
-            <option value="001.json">
-            <option value="002.json">
-        </datalist>
-        <button onclick="loadVizJson(document.querySelector('input').value)" type="button">LOAD VIZ</button>
-    </nav>
-    <div id="map"></div>
-    </div>
+    <div id="map" class="grid-cell grid-cell--col9 highlight--dark">
+    <script>
+      $(function() {
+        renderExample('Basic', 'Create a map and render data.', 'basic');
+      });
+    </script>
     <!-- End CONTENT -->
-  </div>
+    </div>
 </section>
-
-
-
