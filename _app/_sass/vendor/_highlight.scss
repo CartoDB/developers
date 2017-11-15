@@ -200,6 +200,7 @@ pre {
 
 }
 
+/* Customized classes */
 .highlight .nx {
   font-family: $font-family-code;
   font-size: 14px;
@@ -207,4 +208,8 @@ pre {
 
 code {
   display: block;
+}
+
+.highlight .cartoterm {
+  color: $emerald;
 }

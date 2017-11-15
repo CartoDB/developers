@@ -1,0 +1,8 @@
+(
+{% for param in include.item.params %}
+  <span class="params">{{ param.name }}</span>
+  {% unless forloop.last %}
+  ,
+  {% endunless %}
+{% endfor %}
+)
