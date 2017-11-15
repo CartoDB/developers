@@ -598,18 +598,6 @@ module.exports = function (grunt) {
   grunt.registerTask('ghpages', [
     'shell:npm',
     'doc',
-    'clean:dist',
-    'copy:hangar',
-    'copy:dist',
-    'sass:inline',
-    'shell:production',
-    'useminPrepare',
-    'concurrent:dist',
-    'postcss',
-    'concat',
-    'cssmin',
-    'uglify',
-    'usemin',
     'build',
     'gh-pages'
     ])
