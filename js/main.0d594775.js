@@ -1,0 +1,1 @@
+window.addEventListener("hashchange",function(){window.scrollTo(window.scrollX,window.scrollY-70)}),window.addEventListener("scroll",function(){window.scrollY<70&&$(".js-Header .js-Navbar--fixed").removeClass(" Navbar--fixed is-active")});
