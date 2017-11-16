@@ -96,3 +96,17 @@
     width: 100%;
   }
 }
+
+
+.content {
+    .u-flex {
+      &:first-child {
+          .content-block {
+            &:before {
+              border: none;
+              margin-top: 0;
+            }
+        }
+      }
+    }
+}

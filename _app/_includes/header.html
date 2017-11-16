@@ -1,10 +1,13 @@
 <header class="header is-bgDocsPurple js-Header">
   <nav class="Navbar js-Navbar js-Navbar--fixed">
-  <div class="Navbar-inner container">
+  <div class="Navbar-inner {% if page.url == '/'%} container{% else %} u-lspace--16{% endif %}">
     <div class="Navbar-header">
-      <a class="Logo js-Navbar-logo u-rspace--40" href="/full-reference-api/">
+      <a class="Logo js-Navbar-logo u-rspace--40" href="/">
         <div class="Logo--negative">
           {% include hangaralpha/logos/logo_carto_negative.svg %}
+        </div>
+        <div class="Logo--positive">
+          {% include hangaralpha/logos/logo_carto_positive.svg %}
         </div>
       </a>
     </div>
@@ -38,7 +41,7 @@
     </div>
   </div>
 </nav>
-
+  {% if page.url == "/" %}
   <div class="header-inner">
     <div class="grid container u-noPadding">
       <div class="grid-cell grid-cell--col11">
@@ -46,4 +49,7 @@
         <h1 class="title is-display is-txtWhite u-vspace--24">CARTO.js 4.0 Internal Release Documentation</h1>
         <p class="text is-body is-txtWhite"></p>
       </div>
+    </div>
+  </div>
+  {% endif%}
 </header>
