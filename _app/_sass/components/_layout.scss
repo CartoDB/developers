@@ -24,9 +24,17 @@
 
 
 pre {
-  padding: 16px 0 !important;
   white-space: pre !important;
 
+}
+
+.link {
+  margin: 20px 0;
+  padding: 10px 0;
+  display: block;
+  text-align: center;
+  border: 1px solid #1785FB;
+  border-radius: 4px;
 }
 
 .marker {
