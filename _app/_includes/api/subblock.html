@@ -1,0 +1,59 @@
+<!-- METHODS -->
+{% assign methods = site.data.autodoc |  where: 'memberof', include.item.name %}
+{% assign methods_sorted = methods |  sort: 'name' %}
+
+{% for method in methods_sorted %}
+{% capture method_api_tag %}{{ method.tags | where: 'title', 'api'}}{% endcapture %}
+
+<div class="u-flex">
+    <!-- SINGLE METHOD -->
+    {% unless method_api_tag == empty %}
+
+    <div class="content-block">
+        <h3 id="{% if memberof_tag.description.size > 0 %}{{memberof_tag.description }}{% endif %}{{include.item.namespace}}{{method.name}}">
+            {{ method.name }}{% include api/params_inline.html item=method%}
+        </h3>
+
+        {% assign method_desc = site.data.autodoc | where: 'name', method.name | first %}
+        <p>{{ method_desc.description.children[0].children[0].value }}</p>            
+
+        {% include api/params.html params= method.params %}
+    </div>
+
+
+
+    <div class="console-block u-tspace--24">
+        {% if method.returns != empty %}
+            {% ihighlight javascript %}
+            Returns {{ method.returns[0].description.children[0].children[0].value }}
+            {% endihighlight %}
+        
+            {% ihighlight javascript %}
+            Type {{ method.returns[0].type.name }}
+            {% endihighlight %}
+         {% endif %}
+
+            <!-- EXTENDS -->
+        {% if extends_tag.size > 0 %}
+            {% ihighlight javascript %}
+            Extends {{ extends_tag.name }}
+            {% endihighlight %}
+        {% endif %}
+
+
+        {% if method.examples != empty %}
+            {% for example in method.examples %}
+
+            <code class="example-title">Example</code>
+            <code class="example-subtitle">Sample code</code>
+            {% ihighlight javascript %}
+            {{ example.description }}
+            {% endihighlight %}
+            {% endfor %}
+        {% endif %}
+    </div>
+   
+    {% endunless %}
+    <!-- End SINGLE METHOD -->
+</div>
+{% endfor %}

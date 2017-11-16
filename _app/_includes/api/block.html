@@ -1,0 +1,60 @@
+{% capture api_tag %}{{ include.item.tags | where: 'title', 'api'}}{% endcapture %}
+{% assign extends_tag = include.item.tags | where: 'title', 'extends' | first %}
+{% assign memberof_tag = include.item.tags | where: 'title', 'memberof' | first %}
+
+{% unless api_tag == empty %}
+{% if include.item.kind == 'class' %}
+
+<div class="u-flex u-tspace--32">
+    <div class="content-block">
+        <!-- NAME -->
+        <h2 id="{% if memberof_tag.description.size > 0 %}{{memberof_tag.description }}{% endif %}{{include.item.namespace}}">
+        {% if memberof_tag.description.size > 0 %}
+        {{memberof_tag.description }}.{% endif %}
+        {{include.item.namespace}}
+        </h2>
+
+        <!-- DESCRIPTION -->
+        {% for description in include.item.description.children[0].children%}
+        <p>{{ description.value }}</p>
+        {% endfor %}
+
+        <!-- PARAMS -->
+        {% include api/params.html params=include.item.params %}
+    </div>
+
+    <div class="console-block u-tspace--24">
+        {% if include.item.returns != empty %}
+            {% ihighlight javascript %}
+            Returns {{ include.item.returns[0].description.children[0].children[0].value }}
+            {% endihighlight %}
+        
+            {% ihighlight javascript %}
+            Type {{ include.item.returns[0].type.name }}
+            {% endihighlight %}
+         {% endif %}
+
+            <!-- EXTENDS -->
+        {% if extends_tag.size > 0 %}
+            {% ihighlight javascript %}
+            Extends {{ extends_tag.name }}
+            {% endihighlight %}
+        {% endif %}
+
+
+        {% if include.item.examples != empty %}
+        {% for example in include.item.examples %}
+            <code class="example-title">Example</code>
+            <code class="example-subtitle">Sample code</code>
+            {% ihighlight javascript %}
+            {{ example.description }}
+            {% endihighlight %}
+        {% endfor %}
+        {% endif %}
+    </div>
+</div> 
+
+{% include api/subblock.html item=include.item %}
+
+{% endif %}
+{% endunless %}
