@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Full Reference API — CARTO</title>
+  <meta name="description" content="Full Reference API - CARTO
+">
+
+  <link rel="stylesheet" href="/full-reference-api/css/main.2444aef9.css">
+  <link rel="canonical" href="https://carto.com/full-reference-api/faqs/">
+  <link rel="alternate" type="application/rss+xml" title="Full Reference API — CARTO" href="https://carto.com/full-reference-api/feed.xml">
+
+  <meta property="og:title" content="Full Reference API — CARTO"/>
+  <meta property="og:description" content="Full Reference API - CARTO
+">
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="/full-reference-api/"/>
+<!--   <meta property="og:image" content="/full-reference-api/img/carto-icon.png"/> -->
+  <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700' rel='stylesheet' type='text/css'>
+  <link href='https://fonts.googleapis.com/css?family=Montserrat:400,500,600,700' rel='stylesheet' type='text/css'>
+  <link href='https://fonts.googleapis.com/css?family=Overpass+Mono:300,400,600,700' rel='stylesheet' type='text/css'>
+</head>
+
+
+  <body class="">
+   <header class="header is-bgDocsPurple js-Header">
+  <nav class="Navbar js-Navbar js-Navbar--fixed">
+  <div class="Navbar-inner container">
+    <div class="Navbar-header">
+      <a class="Logo js-Navbar-logo u-rspace--40" href="/full-reference-api/">
+        <div class="Logo--negative">
+          <svg width="92px" height="36px" viewBox="0 0 92 36" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+    <g id="Logo-Scale-Negative" transform="translate(-162.000000, -282.000000)" fill="#FFFFFF">
+      <g id="logo_carto_n_36" transform="translate(162.000000, 282.000000)">
+        <path d="M74,36 C83.9411255,36 92,27.9411255 92,18 C92,8.0588745 83.9411255,0 74,0 C64.0588745,0 56,8.0588745 56,18 C56,27.9411255 64.0588745,36 74,36 Z" id="halo" fill-opacity="0.200000018"></path>
+        <path d="M6.25280899,23.981602 C8.76747566,23.981602 10.220757,22.882802 11.2984713,21.390402 L8.9144367,19.684802 C8.22861851,20.521202 7.52647133,21.078802 6.33445401,21.078802 C4.73421159,21.078802 3.60751029,19.734002 3.60751029,18.012002 L3.60751029,17.979202 C3.60751029,16.306402 4.73421159,14.928802 6.33445401,14.928802 C7.4284973,14.928802 8.1796315,15.470002 8.83279168,16.273602 L11.2168263,14.420402 C10.204428,13.026402 8.70215964,12.042402 6.36711202,12.042402 C2.9053631,12.042402 0.358038428,14.666402 0.358038428,18.012002 L0.358038428,18.044802 C0.358038428,21.472402 2.98700813,23.981602 6.25280899,23.981602 L6.25280899,23.981602 Z M16.732047,23.752002 L20.0468349,23.752002 L20.8632851,21.685602 L25.2884453,21.685602 L26.1048955,23.752002 L29.5013284,23.752002 L24.6352851,12.190002 L21.5817613,12.190002 L16.732047,23.752002 Z M21.7940384,19.209202 L23.0840297,15.962002 L24.357692,19.209202 L21.7940384,19.209202 Z M35.6697093,23.752002 L38.8375361,23.752002 L38.8375361,20.275202 L40.2418305,20.275202 L42.5442201,23.752002 L46.1855881,23.752002 L43.4586443,19.750402 C44.8792677,19.143602 45.810021,17.979202 45.810021,16.208002 L45.810021,16.175202 C45.810021,15.043602 45.4671119,14.174402 44.7976227,13.502002 C44.0301595,12.731202 42.8218132,12.272002 41.0746097,12.272002 L35.6697093,12.272002 L35.6697093,23.752002 Z M38.8375361,17.782402 L38.8375361,15.010802 L40.9276487,15.010802 C41.9727049,15.010802 42.6421941,15.470002 42.6421941,16.388402 L42.6421941,16.421202 C42.6421941,17.257602 42.005363,17.782402 40.9439777,17.782402 L38.8375361,17.782402 Z M55.2605317,23.752002 L58.4283585,23.752002 L58.4283585,15.060002 L61.8574495,15.060002 L61.8574495,12.272002 L51.8477698,12.272002 L51.8477698,15.060002 L55.2605317,15.060002 L55.2605317,23.752002 Z M74,24 C77.3137085,24 80,21.3137085 80,18 C80,14.6862915 77.3137085,12 74,12 C70.6862915,12 68,14.6862915 68,18 C68,21.3137085 70.6862915,24 74,24 Z" id="logotype"></path>
+      </g>
+    </g>
+  </g>
+</svg>
+
+        </div>
+      </a>
+    </div>
+
+    <div class="Navbar-collapse">
+      <ul class="Navbar-list">
+        <li class="Navbar-item">
+          <a href="/full-reference-api/" class="Navbar-link title is-regular is-small ">
+            Guide
+          </a>
+        </li>
+
+        <li class="Navbar-item">
+          <a href="/full-reference-api/faqs/" class="Navbar-link title is-regular is-small is-bold">
+            FAQs
+          </a>
+        </li>
+
+        <li class="Navbar-item">
+          <a href="/full-reference-api/docs/" class="Navbar-link title is-regular is-small  ">
+            Full Reference API
+          </a>
+        </li>
+
+        <li class="Navbar-item">
+          <a href="/full-reference-api/examples/" class="Navbar-link title is-regular is-small ">
+            Examples
+          </a>
+        </li>
+        <li class="Navbar-item">
+          <a href="/full-reference-api/changelog/" class="Navbar-link title is-regular is-small ">
+            Changelog
+          </a>
+        </li>
+      </ul>
+
+    </div>
+  </div>
+</nav>
+
+  <div class="header-inner">
+    <div class="grid container u-noPadding">
+      <div class="grid-cell grid-cell--col11">
+        <h2 class="title is-subtitle is-regular is-txtWhite u-vspace--8 u-tupper">Developer Documentation</h2>
+        <h1 class="title is-display is-txtWhite u-vspace--24">CARTO.js 4.0 Internal Release Documentation</h1>
+        <p class="text is-body is-txtWhite"></p>
+      </div>
+</header>
+
+
+
+    <section class="u-tspace--80">
+  <div class="grid container">
+    <!-- SIDEBAR -->
+    <div class="grid-cell grid-cell--col4">
+      <ul class="u-tspace--48">
+        <li class="u-vspace--16">
+          <a class="title is-caption is-regular" href="#api-keys">API Keys</a>
+        </li>
+        <li class="u-vspace--16">
+          <a class="title is-caption is-regular" href="#viz-json">Viz.json</a>
+        </li>
+        <li class="u-vspace--16">
+          <a class="title is-caption is-regular" href="#named-maps">Named Maps</a>
+        </li>
+        <li class="u-vspace--24">
+          <a class="title is-caption is-regular" href="#render"></a>
+          <ul class="u-tspace--8 u-lspace--12 guide-list">
+            <li class="u-vspace--8"><a class="title is-small is-regular" href="#render-preparing-layers">Widgets</a></li>
+            <li class="u-vspace--8"><a class="title is-small is-regular" href="#render-adding-layers">How to use them</a></li>
+          </ul>
+        </li>
+        <li class="u-vspace--24">
+          <a class="title is-caption is-regular" href="#tooltips">Popups</a>
+          <ul class="u-tspace--8 u-lspace--12 guide-list">
+            <li class="u-vspace--8"><a class="title is-small is-regular" href="#tooltips-markup">Preparing the markup</a></li>
+            <li class="u-vspace--8"><a class="title is-small is-regular" href="#tooltips-binding">Binding the popup</a></li>
+          </ul>
+        </li>
+        <li class="u-vspace--24">
+          <a class="title is-caption is-regular" href="#legends">Legends</a>
+          <ul class="u-tspace--8 u-lspace--12 guide-list">
+            <li class="u-vspace--8"><a class="title is-small is-regular" href="#legends-markup">Preparing the markup</a></li>
+            <li class="u-vspace--8"><a class="title is-small is-regular" href="#legends-filling">Filling in the legend</a></li>
+          </ul>
+        </li>
+        <li class="u-vspace--24">
+          <a class="title is-caption is-regular" href="#widgets">Analyses</a>
+          <ul class="u-tspace--8 u-lspace--12 guide-list">
+            <li class="u-vspace--8"><a class="title is-small is-regular" href="#widgets-countries">Counting the number of EU countries</a></li>
+            <li class="u-vspace--8"><a class="title is-small is-regular" href="#widgets-population">Calculating total population</a></li>
+            <li class="u-vspace--8"><a class="title is-small is-regular" href="#widgets-filters">Filtering countries</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+    <!-- End SIDEBAR -->
+
+
+
+    <!-- CONTENT -->
+    <div class="grid-cell grid-cell--col8 highlight--dark">
+      <h2 id="getting-started" class="title is-title u-vspace--12 u-tspace--24">Guide</h2>
+      <p class="text is-caption u-vspace--24">Welcome to our CARTO.js 4.0 internal release documentation. As you know CARTO.js is a JavaScript library that interacts with the different CARTO APIs. It is part of the Engine ecosystem.</p> 
+      <p class="text is-caption u-vspace--24">This library enables you to do a wide range of actions like connecting to your stored visualizations, creating new visualizations, adding custom interaction, and accessing or querying raw data from a web browser. Including CARTO.js, you improve your application by using a lot less code.</p>
+
+      <h3 id="guide" class="title is-subheader u-vspace--12 u-tspace--36">About this Guide</h3>
+      <p class="text is-caption u-vspace--24">In this guide we are going to create a Leaflet map with data from CARTO. This will allow us to understand the possibilities of new CARTO.js. You will be learning:</p>
+      <ol class="menu-list u-vspace--24 u-lspace--24">
+        <li class="text is-caption">How to display data from your Builder datasets on a map.</li>
+        <li class="text is-caption">How to create a custom legend that represents data on the map.</li>
+        <li class="text is-caption">How to filter a dataset and create some widgets.</li>
+      </ol>      
+
+      <p class="text is-caption u-vspace--24">If you feel you need more advanced documentation, just dig into the <a href="/full-reference-api/docs/">full reference API</a> or browse the <a href="/full-reference-api/examples/">examples</a>. You can look at the <a href="/full-reference-api/changelog/">changelog</a> too.</p>
+
+      <h3 id="api" class="title is-subheader u-vspace--12 u-tspace--36">Getting an API Key</h3>
+      <p class="text is-caption u-vspace--24">CARTO.js 4.0 requires using an API Key. Browse to your API keys section into <a href="https://carto.com/login" target="_blank">your CARTO account</a>, and you'll find an API key generated in there. You can use this API Key for this guide, but take into account that it has full permissions. Therefore, we recommend you to generate a more limited one in your real projects.</p>
+
+      <h3 id="datasets" class="title is-subheader u-vspace--12 u-tspace--36">Importing the Datasets</h3>
+      <p class="text is-caption u-vspace--24">Before you start working on the map, you need to import a couple of datasets into your Builder account. In this guide we use the following ones:</p>
+      <ul class="guide-list u-vspace--24 u-lspace--24">
+        <li class="text is-caption"><a href="">European countries</a></li>
+        <li class="text is-caption"><a href="">Populated places</a></li>
+      </ul>      
+      <p class="text is-caption u-vspace--24">Just download these two datasets using the links above, and import them by drag & dropping them into Builder. That's all.</p>
+
+      <h3 id="map" class="title is-subheader u-vspace--12 u-tspace--36">Setting up the Leafleft Map</h3>
+      <p class="text is-caption u-vspace--24">The first step is to load CARTO.js and create a good old Leafleft Map. Thus, just starting with pretty basic code.</p>
+      <div class="u-vspace--24 u-tspace--24">
+      <figure class="highlight"><pre><code class="language-html" data-lang="html">        <span class="nt">&lt;html&gt;</span>
+          <span class="nt">&lt;head&gt;</span>
+            <span class="nt">&lt;script </span><span class="na">src=</span><span class="s">"http://cdn.carto.com/carto.js/v4/carto.css"</span><span class="nt">&gt;&lt;/script&gt;</span>
+            <span class="nt">&lt;script </span><span class="na">src=</span><span class="s">"http://cdn.carto.com/carto.js/v4/carto-leaflet.js"</span><span class="nt">&gt;&lt;/script&gt;</span>
+          <span class="nt">&lt;/head&gt;</span>
+          <span class="nt">&lt;body&gt;</span>
+            <span class="nt">&lt;script&gt;</span>
+              <span class="kd">var</span> <span class="nx">CENTER</span> <span class="o">=</span> <span class="p">[</span><span class="mf">51.505</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.09</span><span class="p">];</span>
+              <span class="kd">var</span> <span class="nx">ZOOM</span> <span class="o">=</span> <span class="mi">3</span><span class="p">;</span>
+              <span class="kd">var</span> <span class="nx">map</span> <span class="o">=</span> <span class="nx">L</span><span class="p">.</span><span class="nx">map</span><span class="p">(</span><span class="s1">'map'</span><span class="p">).</span><span class="nx">setView</span><span class="p">(</span><span class="nx">CENTER</span><span class="p">,</span> <span class="nx">ZOOM</span><span class="p">);</span>
+              <span class="p">...</span>
+              <span class="c1">// Write the rest of the code here!</span>
+            <span class="nt">&lt;/script&gt;</span>
+          <span class="nt">&lt;/body&gt;</span>
+        <span class="nt">&lt;/html&gt;</span>
+      </code></pre></figure>
+      </div>
+      <p class="text is-caption u-vspace--24">CARTO.js 4.0 uses Leaflet 1.1.0 by default. If you want to use a different version, you can just load it in your HTML before you load CARTO.js.</p>
+      <p class="text is-caption u-vspace--24">Let's now add a couple of TileLayer with the basemap, and some labels that will be displayed on the top. Our basemap is Positron, but you have full control in terms of basemap. Thus, you can use any other basemap from CARTO or from any other provider as well.</p>
+
+      <div class="u-vspace--36 u-tspace--24">
+      <figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"> 
+        <span class="c1">// base layer</span>
+        <span class="nx">L</span><span class="p">.</span><span class="nx">tileLayer</span><span class="p">(</span><span class="s1">'http://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png'</span><span class="p">,</span> <span class="p">{</span>
+          <span class="na">minZoom</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+          <span class="na">maxZoom</span><span class="p">:</span> <span class="mi">18</span><span class="p">,</span>
+          <span class="na">attribution</span><span class="p">:</span> <span class="s1">'&amp;copy; &lt;a href=\"http://www.openstreetmap.org/copyright\"&gt;OpenStreetMap&lt;/a&gt; contributors'</span><span class="p">,</span>
+          <span class="na">subdomains</span><span class="p">:</span> <span class="s1">'abcd'</span><span class="p">,</span>
+          <span class="na">zIndex</span><span class="p">:</span> <span class="mi">0</span>
+        <span class="p">}).</span><span class="nx">addTo</span><span class="p">(</span><span class="nx">map</span><span class="p">);</span>
+
+        <span class="c1">// layer with labels</span>
+        <span class="nx">L</span><span class="p">.</span><span class="nx">tileLayer</span><span class="p">(</span><span class="s1">'http://{s}.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}.png'</span><span class="p">,</span> <span class="p">{</span>
+          <span class="na">minZoom</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+          <span class="na">maxZoom</span><span class="p">:</span> <span class="mi">18</span><span class="p">,</span>
+          <span class="na">attribution</span><span class="p">:</span> <span class="s1">'&amp;copy; &lt;a href=\"http://www.openstreetmap.org/copyright\"&gt;OpenStreetMap&lt;/a&gt; contributors'</span><span class="p">,</span>
+          <span class="na">subdomains</span><span class="p">:</span> <span class="s1">'abcd'</span><span class="p">,</span>
+          <span class="na">zIndex</span><span class="p">:</span> <span class="mi">2</span>
+        <span class="p">}).</span><span class="nx">addTo</span><span class="p">(</span><span class="nx">map</span><span class="p">);</span>
+      </code></pre></figure>
+      </div>
+
+      <h3 id="render" class="title is-subheader u-vspace--12 u-tspace--36">Rendering Data</h3>
+      <p class="text is-caption u-vspace--24">Now it's time to render our own data into the map we've created previously. We first have to prepare the layers and then adding them to the map.</p>
+
+      <h4 id="render-preparing-layers" class="title is-subtitle u-vspace--12">Preparing the layers</h4>
+      <p class="text is-caption u-vspace--24">We now want to render the datasets we imported previously on our map. To accomplish this, you'll need to setup a couple of CartoLayer objects.</p>
+
+      <div class="u-vspace--24 u-tspace--24">
+      <figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">        <span class="kd">var</span> <span class="nx">countriesDataset</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">source</span><span class="p">.</span><span class="nx">Dataset</span><span class="p">(</span><span class="s1">'european_countries_e'</span><span class="p">);</span>
+        <span class="kd">var</span> <span class="nx">countriesStyle</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">CartoCSS</span><span class="p">([</span>
+          <span class="s1">'#layer {'</span><span class="p">,</span>
+          <span class="s1">'  polygon-fill: #333333'</span><span class="p">,</span>
+          <span class="s1">'}'</span>
+        <span class="p">].</span><span class="nx">join</span><span class="p">(</span><span class="s1">'\n'</span><span class="p">);</span>
+        <span class="kd">var</span> <span class="nx">countriesLayer</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">layer</span><span class="p">.</span><span class="nx">CartoLayer</span><span class="p">({</span>
+          <span class="na">id</span><span class="p">:</span> <span class="s1">'countries'</span><span class="p">,</span>
+          <span class="na">source</span><span class="p">:</span> <span class="nx">countriesDataset</span><span class="p">,</span>
+          <span class="na">style</span><span class="p">:</span> <span class="nx">countriesStyle</span>
+        <span class="p">});</span>
+      </code></pre></figure>
+      </div>
+
+      <p class="text is-caption u-vspace--24">Basically we declare a Dataset as the source for the CartoLayer object. We're styling the layer too, just using a CartoCSS object with some basic styles.</p>
+
+      <p class="text is-caption u-vspace--24">We can continue creating other layers over the same. Let's create for example another one with a custom SQL query.</p>
+
+      <div class="u-vspace--24 u-tspace--24">
+      <figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">        <span class="kd">var</span> <span class="nx">europeanCities</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">source</span><span class="p">.</span><span class="nx">SQL</span><span class="p">(</span><span class="s2">"SELECT * FROM populated_places WHERE continent='Europe'"</span><span class="p">);</span>
+        <span class="kd">var</span> <span class="nx">citiesStyle</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">CartoCSS</span><span class="p">([</span>
+          <span class="s1">'#layer {'</span><span class="p">,</span>
+          <span class="s1">'  marker-fill: ramp([population], (#ffc6c4, #f4a3a8, #e38191, #cc607d, #ad466c, #8b3058, #672044)'</span><span class="p">,</span>
+          <span class="s1">'}'</span>
+        <span class="p">].</span><span class="nx">join</span><span class="p">(</span><span class="s1">'\n'</span><span class="p">);</span>
+        <span class="kd">var</span> <span class="nx">citiesLayer</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">layer</span><span class="p">.</span><span class="nx">CartoLayer</span><span class="p">({</span>
+          <span class="na">id</span><span class="p">:</span> <span class="s1">'cities'</span><span class="p">,</span>
+          <span class="na">source</span><span class="p">:</span> <span class="nx">europeanCities</span><span class="p">,</span>
+          <span class="na">style</span><span class="p">:</span> <span class="nx">citiesStyle</span>
+        <span class="p">});</span>
+      </code></pre></figure>
+      </div>
+
+      <p class="text is-caption u-vspace--24">In this case, we're using a SQL object with a custom SQL query that only selects european cities.</p>
+
+      <p class="text is-caption u-vspace--24">Notice also that we're using a color ramp in the CartoCSS so that we get different colors based on the population of each of the cities.</p>
+
+      <h4 id="render-adding-layers" class="title is-subtitle u-vspace--12">Adding the layers to the map</h4>
+      <p class="text is-caption u-vspace--24">Now that we have our layers setup, displaying them on the map is pretty simple. All you needs is the API Key that you generated previously and your Builder username.</p>
+
+      <div class="u-vspace--24 u-tspace--24">
+      <figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"> 
+        <span class="nx">L</span><span class="p">.</span><span class="nx">cartoLayerGroup</span><span class="p">({</span>
+          <span class="na">apiKey</span><span class="p">:</span> <span class="s1">'YOUR_API_KEY_HERE'</span><span class="p">,</span>
+          <span class="na">username</span><span class="p">:</span> <span class="s1">'rochoa'</span><span class="p">,</span>
+          <span class="na">zIndex</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+          <span class="na">layers</span><span class="p">:</span> <span class="p">[</span> <span class="nx">countriesLayer</span><span class="p">,</span> <span class="nx">citiesLayer</span> <span class="p">]</span>
+        <span class="p">}).</span><span class="nx">addTo</span><span class="p">(</span><span class="nx">map</span><span class="p">);</span>
+      </code></pre></figure>
+      </div>
+
+      <p class="text is-caption u-vspace--24">This code creates a Leaflet layer that extends from TileLayer and combines both CARTO layers.</p>
+
+      <h3 id="tooltips" class="title is-subheader u-vspace--12 u-tspace--36">Setting up Tooltips</h3>
+      <p class="text is-caption u-vspace--24">We want to display a tooltip with some info about cities as users mouses over them.</p>
+
+      <h4 id="tooltips-markup" class="title is-subtitle u-vspace--12">Preparing the Markup for the Popup</h4>
+      <p class="text is-caption u-vspace--24">Let's create some basic markup for the popup.</p>
+      <div class="u-vspace--24 u-tspace--24">
+      <figure class="highlight"><pre><code class="language-html" data-lang="html">  
+        <span class="nt">&lt;template</span> <span class="na">id=</span><span class="s">"popup"</span><span class="nt">&gt;</span>
+          <span class="nt">&lt;h1</span> <span class="na">class=</span><span class="s">"js-name"</span><span class="nt">&gt;&lt;/h1&gt;</span>
+          <span class="nt">&lt;p&gt;</span>Population: <span class="nt">&lt;span</span> <span class="na">class=</span><span class="s">"js-population"</span><span class="nt">&gt;&lt;/span&gt;&lt;/p&gt;</span>
+        <span class="nt">&lt;/template&gt;</span>
+      </code></pre></figure>
+      </div>
+
+      <p class="text is-caption u-vspace--24">We'll then use a little function that fills in the template with the data that we'll receive in the feature event.</p>
+      <div class="u-vspace--24 u-tspace--24">
+      <figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">  
+        <span class="kd">var</span> <span class="nx">getPopupContent</span> <span class="o">=</span> <span class="kd">function</span> <span class="p">(</span><span class="nx">data</span><span class="p">)</span> <span class="p">{</span>
+        <span class="kd">var</span> <span class="nx">template</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">'#popup'</span><span class="p">);</span>
+        <span class="kd">var</span> <span class="nx">name</span> <span class="o">=</span> <span class="nx">template</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">'.js-name'</span><span class="p">);</span>
+        <span class="kd">var</span> <span class="nx">population</span> <span class="o">=</span> <span class="nx">template</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">'.js-population'</span><span class="p">);</span>
+        <span class="nx">name</span><span class="p">.</span><span class="nx">innerText</span> <span class="o">=</span> <span class="nx">data</span><span class="p">.</span><span class="nx">name</span><span class="p">;</span>
+        <span class="nx">population</span><span class="p">.</span><span class="nx">innerText</span> <span class="o">=</span> <span class="nx">data</span><span class="p">.</span><span class="nx">population</span><span class="p">;</span>
+        <span class="k">return</span> <span class="nx">template</span><span class="p">.</span><span class="nx">innerHTML</span><span class="p">;</span>
+        <span class="p">};</span>
+      </code></pre></figure>
+      </div>
+
+      <p class="text is-caption u-vspace--24">Finally, you can create easily a Popup.</p>
+      <div class="u-vspace--24 u-tspace--24">
+      <figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">  
+        <span class="kd">var</span> <span class="nx">popup</span> <span class="o">=</span> <span class="nx">L</span><span class="p">.</span><span class="nx">popup</span><span class="p">({});</span>
+      </code></pre></figure>
+      </div>      
+
+      <h4 id="tooltips-binding" class="title is-subtitle u-vspace--12">Binding the Popup to Feature Events</h4>
+      <p class="text is-caption u-vspace--24">CARTO layers trigger several events when the user interacts with the map.</p>
+      <div class="u-vspace--24 u-tspace--24">
+      <figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">  
+        <span class="kd">var</span> <span class="nx">isPopupOpened</span> <span class="o">=</span> <span class="kc">false</span><span class="p">;</span>
+        <span class="nx">cities</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'featureMove'</span><span class="p">,</span> <span class="kd">function</span> <span class="p">(</span><span class="nx">mouseEvent</span><span class="p">)</span> <span class="p">{</span>
+          <span class="kd">var</span> <span class="nx">latLng</span> <span class="o">=</span> <span class="nx">L</span><span class="p">.</span><span class="nx">latLng</span><span class="p">(</span><span class="nx">mouseEvent</span><span class="p">.</span><span class="nx">latlng</span><span class="p">.</span><span class="nx">lat</span><span class="p">,</span> <span class="nx">mouseEvent</span><span class="p">.</span><span class="nx">latlng</span><span class="p">.</span><span class="nx">lng</span><span class="p">);</span>
+          <span class="kd">var</span> <span class="nx">content</span> <span class="o">=</span> <span class="nx">getPopupContent</span><span class="p">(</span><span class="nx">mouseEvent</span><span class="p">.</span><span class="nx">data</span><span class="p">);</span>
+          <span class="nx">popup</span><span class="p">.</span><span class="nx">setLatLng</span><span class="p">(</span><span class="nx">latLng</span><span class="p">).</span><span class="nx">setContent</span><span class="p">(</span><span class="nx">content</span><span class="p">);</span>
+          <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="nx">isPopupOpened</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nx">popup</span><span class="p">.</span><span class="nx">openOn</span><span class="p">(</span><span class="nx">map</span><span class="p">);</span>
+            <span class="nx">isPopupOpened</span> <span class="o">=</span> <span class="kc">true</span><span class="p">;</span>
+          <span class="p">}</span>
+        <span class="p">});</span>
+
+        <span class="nx">cities</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'featureOut'</span><span class="p">,</span> <span class="kd">function</span> <span class="p">(</span><span class="nx">mouseEvent</span><span class="p">)</span> <span class="p">{</span>
+          <span class="nx">popup</span><span class="p">.</span><span class="nx">remove</span><span class="p">();</span>
+          <span class="nx">isPopupOpened</span> <span class="o">=</span> <span class="kc">false</span><span class="p">;</span>
+        <span class="p">});</span>
+      </code></pre></figure>
+      </div>
+
+      <h3 id="legends" class="title is-subheader u-vspace--12 u-tspace--36">Adding a Legend</h3>
+      <p class="text is-caption u-vspace--24">As we explained previously, we are using a color ramp that categorises cities into several buckets depending on its population. Wouldn't it be great if we had access to those categories and the color associated to each of them so that we could display that info in a legend?</p>
+
+      <h4 id="legends-markup" class="title is-subtitle u-vspace--12">Preparing the Markup for the Legend</h4>
+      <p class="text is-caption u-vspace--24">Let's start defining some templates and an element that will contain the markup for the legend.</p>
+
+      <div class="u-vspace--24 u-tspace--24">
+      <figure class="highlight"><pre><code class="language-html" data-lang="html">  
+        <span class="nt">&lt;template</span> <span class="na">id=</span><span class="s">"populationLegendTemplate"</span><span class="nt">&gt;</span>
+          <span class="nt">&lt;h1&gt;</span>Population<span class="nt">&lt;/h1&gt;</span>
+          <span class="nt">&lt;ul</span> <span class="na">class=</span><span class="s">"js-items"</span><span class="nt">&gt;&lt;/ul&gt;</span>
+        <span class="nt">&lt;/template&gt;</span>
+        <span class="nt">&lt;template</span> <span class="na">id=</span><span class="s">"populationLegendItemTemplate"</span><span class="nt">&gt;</span>
+          <span class="nt">&lt;li&gt;</span>
+            <span class="nt">&lt;span</span> <span class="na">class=</span><span class="s">"js-color populationLegendItem-color"</span><span class="nt">&gt;&lt;/span&gt;</span>
+            From <span class="nt">&lt;span</span> <span class="na">class=</span><span class="s">"js-min"</span><span class="nt">&gt;&lt;/span&gt;</span>
+            to <span class="nt">&lt;span</span> <span class="na">class=</span><span class="s">"js-max"</span><span class="nt">&gt;&lt;/span&gt;</span>
+          <span class="nt">&lt;/li&gt;</span>
+        <span class="nt">&lt;/template&gt;</span>
+
+        <span class="nt">&lt;div</span> <span class="na">id=</span><span class="s">"populationLegend"</span><span class="nt">&gt;&lt;/div&gt;</span>
+      </code></pre></figure>
+      </div>
+
+      <p class="text is-caption u-vspace--24">The following helper function will fill in the templates with the style metadata and will return the HTML for the legend.</p>
+
+      <div class="u-vspace--24 u-tspace--24">
+      <figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">  
+        <span class="kd">var</span> <span class="nx">getPopulationLegendContent</span> <span class="o">=</span> <span class="kd">function</span> <span class="p">(</span><span class="nx">styleMetadata</span><span class="p">)</span> <span class="p">{</span>
+        <span class="kd">var</span> <span class="nx">template</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">'#populationLegendTemplate'</span><span class="p">);</span>
+        <span class="kd">var</span> <span class="nx">itemsTemplate</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">'#populationLegendItemTemplate'</span><span class="p">);</span>
+        <span class="kd">var</span> <span class="nx">itemsTemplateItems</span> <span class="o">=</span> <span class="nx">itemsTemplate</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">'.js-items'</span><span class="p">);</span>
+        <span class="kd">var</span> <span class="nx">itemColor</span> <span class="o">=</span> <span class="nx">itemsTemplate</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">'.js-color'</span><span class="p">);</span>
+        <span class="kd">var</span> <span class="nx">itemMin</span> <span class="o">=</span> <span class="nx">itemsTemplate</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">'.js-min'</span><span class="p">);</span>
+        <span class="kd">var</span> <span class="nx">itemMax</span> <span class="o">=</span> <span class="nx">itemsTemplate</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">'.js-max'</span><span class="p">);</span>  
+
+        <span class="nx">itemsTemplateItems</span><span class="p">.</span><span class="nx">innerHTML</span> <span class="o">=</span> <span class="s1">''</span><span class="p">;</span>
+        
+        <span class="kd">var</span> <span class="nx">buckets</span> <span class="o">=</span> <span class="nx">styleMetadata</span><span class="p">.</span><span class="nx">getBuckets</span><span class="p">();</span>
+        <span class="nx">buckets</span><span class="p">.</span><span class="nx">forEach</span><span class="p">(</span><span class="kd">function</span> <span class="p">(</span><span class="nx">bucket</span><span class="p">)</span> <span class="p">{</span>
+          <span class="nx">itemMin</span><span class="p">.</span><span class="nx">innerHTML</span> <span class="o">=</span> <span class="nx">bucket</span><span class="p">.</span><span class="nx">min</span><span class="p">;</span>
+          <span class="nx">itemMax</span><span class="p">.</span><span class="nx">innerHTML</span> <span class="o">=</span> <span class="nx">bucket</span><span class="p">.</span><span class="nx">max</span><span class="p">;</span>
+          <span class="nx">itemColor</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">background</span> <span class="o">=</span> <span class="nx">bucket</span><span class="p">.</span><span class="nx">color</span><span class="p">;</span>
+          
+          <span class="nx">itemsTemplateItems</span><span class="p">.</span><span class="nx">append</span><span class="p">(</span><span class="nx">itemsTemplate</span><span class="p">.</span><span class="nx">innerHTML</span><span class="p">);</span>
+        <span class="p">});</span>
+        
+        <span class="k">return</span> <span class="nx">template</span><span class="p">.</span><span class="nx">innerHTML</span><span class="p">;</span>
+        <span class="p">};</span>
+      </code></pre></figure>
+      </div>      
+
+      <h4 id="legends-filling" class="title is-subtitle u-vspace--12">Filling in the Legend with Style Metadata</h4>
+      <p class="text is-caption u-vspace--24">It turns out you can get some metadata from the carto.style.CartoCSS object that we defined earlier. Also, this metadata will change automagically when the source or style of the associated layer changes.</p>
+
+      <div class="u-vspace--24 u-tspace--24">
+      <figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">  
+        <span class="kd">var</span> <span class="nx">legend</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">'#populationLegend'</span><span class="p">);</span>
+        <span class="kd">var</span> <span class="nx">legendControl</span> <span class="o">=</span> <span class="nx">L</span><span class="p">.</span><span class="nx">control</span><span class="p">({</span><span class="na">position</span><span class="p">:</span> <span class="s1">'bottomright'</span><span class="p">});</span>
+        <span class="nx">legendControl</span><span class="p">.</span><span class="nx">onAdd</span> <span class="o">=</span> <span class="kd">function</span> <span class="p">(</span><span class="nx">map</span><span class="p">)</span> <span class="p">{</span>
+          <span class="k">return</span> <span class="nx">legend</span><span class="p">.</span><span class="nx">el</span><span class="p">;</span>
+        <span class="p">};</span>
+        <span class="nx">legendControl</span><span class="p">.</span><span class="nx">addTo</span><span class="p">(</span><span class="nx">map</span><span class="p">);</span>
+
+        <span class="c1">// If style has metadata, we can fill in the legend!</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nx">citiesStyle</span><span class="p">.</span><span class="nx">hasMetadata</span><span class="p">())</span> <span class="p">{</span>
+          <span class="nx">legend</span><span class="p">.</span><span class="nx">innerHTML</span> <span class="o">=</span> <span class="nx">getPopulationLegendContent</span><span class="p">(</span><span class="nx">citiesStyle</span><span class="p">.</span><span class="nx">getMetadata</span><span class="p">());</span>
+        <span class="p">}</span>
+
+        <span class="c1">// We also want the legend to be refreshed when new metadata is available</span>
+        <span class="nx">citiesStyle</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'change:metadata'</span><span class="p">,</span> <span class="kd">function</span> <span class="p">(</span><span class="nx">styleMetadata</span><span class="p">)</span> <span class="p">{</span>
+          <span class="nx">legend</span><span class="p">.</span><span class="nx">innerHTML</span> <span class="o">=</span> <span class="nx">getPopulationLegendContent</span><span class="p">(</span><span class="nx">styleMetadata</span><span class="p">);</span>
+        <span class="p">});</span>
+      </code></pre></figure>
+      </div>      
+
+      <h3 id="widgets" class="title is-subheader u-vspace--12 u-tspace--36">Creating some Widgets</h3>
+      <p class="text is-caption u-vspace--24">Widgets are a powerful CARTO tool to create custom filters, managing data in new and expanding ways. As the last part of this guide we are now going to create three widgets that show pretty well its power.</p>
+
+      <h4 id="widgets-countries" class="title is-subtitle u-vspace--12">Widget that counts the number of european countries</h4>
+      <p class="text is-caption u-vspace--24">This is a very simple widget that basically means three easy steps: markup, dataview, displaying. Let's start step by step.</p>
+
+      <h4 id="widgets-countries-markup" class="title is-caption u-vspace--12">Preparing the markup for the widget</h4>
+      <p class="text is-caption u-vspace--24">We need some markup that allows us to render data. So, let's create a very simple one.</p>
+
+      <div class="u-vspace--24 u-tspace--24">
+      <figure class="highlight"><pre><code class="language-html" data-lang="html">  
+        <span class="nt">&lt;template</span> <span class="na">id=</span><span class="s">"formulaWidgetTemplate"</span><span class="nt">&gt;</span>
+          <span class="nt">&lt;h1</span> <span class="na">class=</span><span class="s">"js-title"</span><span class="nt">&gt;&lt;/h1&gt;</span>
+          <span class="nt">&lt;p</span> <span class="na">class=</span><span class="s">"js-value"</span><span class="nt">&gt;&lt;/p&gt;</span>
+        <span class="nt">&lt;/template&gt;</span>
+
+        <span class="nt">&lt;div</span> <span class="na">id=</span><span class="s">"numberOfCountriesWidget"</span><span class="nt">&gt;&lt;/div&gt;</span>
+      </code></pre></figure>
+      </div>
+
+      <h4 id="widgets-countries-dataview" class="title is-caption u-vspace--12">Setting up a Formula Dataview</h4>
+      <p class="text is-caption u-vspace--24">Dataviews are the mechanism that CARTO.js provides to access the data of a source in a predefined way. In this case, we'll be using a Formula dataview to count the number of countries.</p>
+
+      <div class="u-vspace--24 u-tspace--24">
+      <figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">  
+        <span class="kd">var</span> <span class="nx">countriesCount</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">dataview</span><span class="p">.</span><span class="nx">Formula</span><span class="p">({</span>
+        <span class="na">operation</span><span class="p">:</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">operation</span><span class="p">.</span><span class="nx">COUNT</span><span class="p">,</span>
+        <span class="na">synced</span><span class="p">:</span> <span class="kc">false</span>
+        <span class="p">});</span>
+        <span class="nx">countriesDataset</span><span class="p">.</span><span class="nx">addDataview</span><span class="p">(</span><span class="nx">countriesCount</span><span class="p">);</span>
+      </code></pre></figure>
+      </div>      
+
+      <p class="text is-caption u-vspace--24">By default, all dataviews for a given source are synced. Synced dataviews will fetch their data when their source changes. We want this widget to count all countries, and that's why we need to set synced as false here.</p>
+
+      <h4 id="widgets-countries-displaying" class="title is-caption u-vspace--12">Displaying the Widget</h4>
+      <p class="text is-caption u-vspace--24">We'll define a little helper function that will generate the markup for the widget using the information from the dataview.</p>
+
+      <div class="u-vspace--24 u-tspace--24">
+      <figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">  
+        <span class="kd">var</span> <span class="nx">getFormulaWidgetContent</span> <span class="o">=</span> <span class="kd">function</span> <span class="p">(</span><span class="nx">title</span><span class="p">,</span> <span class="nx">formulaDataview</span><span class="p">)</span> <span class="p">{</span>
+          <span class="kd">var</span> <span class="nx">template</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">'#formulaWidgetTemplate'</span><span class="p">);</span>
+          <span class="kd">var</span> <span class="nx">title</span> <span class="o">=</span> <span class="nx">template</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">'.js-title'</span><span class="p">);</span>
+          <span class="kd">var</span> <span class="nx">value</span> <span class="o">=</span> <span class="nx">template</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">'.js-value'</span><span class="p">);</span>
+          
+          <span class="nx">title</span><span class="p">.</span><span class="nx">innerHTML</span> <span class="o">=</span> <span class="nx">title</span><span class="p">;</span>
+          <span class="nx">value</span><span class="p">.</span><span class="nx">innerHTML</span> <span class="o">=</span>  <span class="nx">formulaDataview</span><span class="p">.</span><span class="nx">getValue</span><span class="p">();</span>
+
+          <span class="k">return</span> <span class="nx">template</span><span class="p">.</span><span class="nx">innerHTML</span><span class="p">;</span>
+        <span class="p">};</span>
+      </code></pre></figure>
+      </div>
+
+      <p class="text is-caption u-vspace--24">Finally, we'll fill in the widget if the dataview has data and every time that the data changes.</p>
+
+      <div class="u-vspace--24 u-tspace--24">
+      <figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">  
+        <span class="kd">var</span> <span class="nx">numberOfCountriesWidget</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">'#numberOfCountriesWidget'</span><span class="p">);</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nx">countriesCount</span><span class="p">.</span><span class="nx">hasData</span><span class="p">()</span> <span class="p">{</span>
+          <span class="nx">numberOfCountriesWidget</span><span class="p">.</span><span class="nx">innerHTML</span> <span class="o">=</span> <span class="nx">getFormulaWidgetContent</span><span class="p">(</span><span class="s1">'Countries'</span><span class="p">,</span> <span class="nx">countriesCount</span><span class="p">);</span>
+        <span class="p">}</span>
+        <span class="nx">countriesCount</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'change:data'</span><span class="p">,</span> <span class="kd">function</span> <span class="p">()</span> <span class="p">{</span>
+          <span class="nx">numberOfCountriesWidget</span><span class="p">.</span><span class="nx">innerHTML</span> <span class="o">=</span> <span class="nx">getFormulaWidgetContent</span><span class="p">(</span><span class="s1">'Countries'</span><span class="p">,</span> <span class="nx">countriesCount</span><span class="p">);</span>
+        <span class="p">});</span>
+      </code></pre></figure>
+      </div>
+
+      <h4 id="widgets-population" class="title is-subtitle u-vspace--12">Widget that calculates the total population</h4>
+      <p class="text is-caption u-vspace--24">This is an interesting widget that introduces us to the power of filters. In this case we are going to create a widget that calculates the total population of the countries but within the map bounds. Let's see how it works.</p>
+
+      <h4 id="widgets-population-filters" class="title is-caption u-vspace--12">Introducing Filters</h4>
+      <p class="text is-caption u-vspace--24">As we mentioned earlier, dataviews are the way to access data from a given source. Sometimes, you might want to get all the data from the source, and some others you might want to get a filtered view of the data. Then filters begin to enter the scene.</p>
+      <p class="text is-caption u-vspace--24">For this widget, we'll define a dataview that sums the population from all the countries that are visible in the viewport.</p>
+
+      <div class="u-vspace--24 u-tspace--24">
+      <figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">  
+        <span class="kd">var</span> <span class="nx">boundsFilter</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">filter</span><span class="p">.</span><span class="nx">Bounds</span><span class="p">(</span><span class="nx">map</span><span class="p">);</span>
+
+        <span class="kd">var</span> <span class="nx">totalPopulation</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">dataview</span><span class="p">.</span><span class="nx">Formula</span><span class="p">({</span>
+          <span class="na">filters</span><span class="p">:</span> <span class="p">[</span> <span class="nx">boundsFilter</span> <span class="p">],</span>
+          <span class="na">operation</span><span class="p">:</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">operation</span><span class="p">.</span><span class="nx">SUM</span><span class="p">,</span>
+          <span class="na">column</span><span class="p">:</span> <span class="s1">'population'</span>
+        <span class="p">});</span>
+        <span class="nx">countriesDataset</span><span class="p">.</span><span class="nx">addDataview</span><span class="p">(</span><span class="nx">totalPopulation</span><span class="p">);</span>
+      </code></pre></figure>
+      </div>
+
+      <p class="text is-caption u-vspace--24">Because this dataview has a bounds filter, it will trigger a change:data event whenever the map bounds change (eg: when map is zoomed or panned).</p>
+
+      <p class="text is-caption u-vspace--24">If you wanted to disable this filter, you could do one of two things.</p>
+
+      <div class="u-vspace--24 u-tspace--24">
+      <figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">  
+        <span class="c1">// 1. Remove it from the source</span>
+        <span class="nx">totalPopulation</span><span class="p">.</span><span class="nx">removeFilter</span><span class="p">(</span><span class="nx">boundsFilter</span><span class="p">);</span>
+
+        <span class="c1">// 2. Disable it</span>
+        <span class="nx">boundsFilter</span><span class="p">.</span><span class="nx">disable</span><span class="p">();</span>
+      </code></pre></figure>
+      </div>
+
+      <h4 id="widgets-population-displaying" class="title is-caption u-vspace--12">Displaying the Widget</h4>
+      <p class="text is-caption u-vspace--24">We'll reuse some of the work that we did earlier. We'll just need some markup for the widget.</p>
+
+      <div class="u-vspace--24 u-tspace--24">
+      <figure class="highlight"><pre><code class="language-html" data-lang="html">  
+        <span class="nt">&lt;div</span> <span class="na">id=</span><span class="s">"totalPopulationWidget"</span><span class="nt">&gt;&lt;/div&gt;</span>
+      </code></pre></figure>
+      </div>
+
+      <p class="text is-caption u-vspace--24">And we'll use the dataview and getFormulaWidgetContent function to fill in the widget initially and every time it gets new data (eg: when the viewport changes).</p>
+
+      <div class="u-vspace--24 u-tspace--24">
+      <figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">  
+        <span class="kd">var</span> <span class="nx">totalPopulationWidget</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">'#totalPopulationWidget'</span><span class="p">);</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nx">totalPopulation</span><span class="p">.</span><span class="nx">hasData</span><span class="p">()</span> <span class="p">{</span>
+          <span class="nx">totalPopulationWidget</span><span class="p">.</span><span class="nx">innerHTML</span> <span class="o">=</span> <span class="nx">getFormulaWidgetContent</span><span class="p">(</span><span class="s1">'Population'</span><span class="p">,</span> <span class="nx">totalPopulation</span><span class="p">);</span>
+        <span class="p">}</span>
+        <span class="nx">totalPopulation</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'change:data'</span><span class="p">,</span> <span class="kd">function</span> <span class="p">()</span> <span class="p">{</span>
+          <span class="nx">totalPopulationWidget</span><span class="p">.</span><span class="nx">innerHTML</span> <span class="o">=</span> <span class="nx">getFormulaWidgetContent</span><span class="p">(</span><span class="s1">'Population'</span><span class="p">,</span> <span class="nx">totalPopulation</span><span class="p">);</span>
+        <span class="p">});</span>
+      </code></pre></figure>
+      </div>
+
+      <h4 id="widgets-filters" class="title is-subtitle u-vspace--12">Widget to Filter Countries</h4>
+      <p class="text is-caption u-vspace--24">In this last example, we'll use a category filter to filter the countriesDataset programmatically. We're hard-coding the list of countries to demonstrate that filtering can be accomplished without the need of a dataview. You could use a carto.dataview.Category if you need to get a list with the names of the countries.</p>
+
+      <h4 id="widgets-filters-preparing" class="title is-caption u-vspace--12">Preparing the Filter</h4>
+      <p class="text is-caption u-vspace--24">In this case, we defined a carto.filter.Categories filter that accepts 4 countries initially and add it to countriesDataset. This will filter the map and you should only see those 4 countries. Also, the widget showing the total population should only take into account the population of those 4 countries (as long as they are inside of the map bounds).</p>
+
+     <div class="u-vspace--24 u-tspace--24">
+      <figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">  
+        <span class="kd">var</span> <span class="nx">filterCountriesByName</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">filter</span><span class="p">.</span><span class="nx">Categories</span><span class="p">({</span>
+          <span class="na">accept</span><span class="p">:</span> <span class="p">[</span> <span class="s1">'Spain'</span><span class="p">,</span> <span class="s1">'France'</span><span class="p">,</span> <span class="s1">'Italy'</span><span class="p">,</span> <span class="s1">'Germany'</span> <span class="p">]</span>
+        <span class="p">});</span>
+        <span class="nx">countriesDataset</span><span class="p">.</span><span class="nx">addFilter</span><span class="p">(</span><span class="nx">filterCountriesByName</span><span class="p">);</span>
+      </code></pre></figure>
+      </div>
+
+      <h4 id="widgets-filters-rendering" class="title is-caption u-vspace--12">Rendering the Widget</h4>
+      <p class="text is-caption u-vspace--24">We now want to render the widget and making it interactive. The following function takes care of rejecting or accepting a country by its name.</p>
+
+     <div class="u-vspace--24 u-tspace--24">
+      <figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">  
+        <span class="kd">var</span> <span class="nx">toggleCountry</span> <span class="o">=</span> <span class="kd">function</span> <span class="p">(</span><span class="nx">country</span><span class="p">)</span> <span class="p">{</span>
+          <span class="k">if</span> <span class="p">(</span><span class="nx">filterCountriesByName</span><span class="p">.</span><span class="nx">isAccepted</span><span class="p">(</span><span class="nx">country</span><span class="p">))</span> <span class="p">{</span>
+            <span class="nx">filterCountriesByName</span><span class="p">.</span><span class="nx">reject</span><span class="p">(</span><span class="nx">country</span><span class="p">);</span>
+          <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+            <span class="nx">filterCountriesByName</span><span class="p">.</span><span class="nx">accept</span><span class="p">(</span><span class="nx">country</span><span class="p">);</span>
+          <span class="p">}</span>
+        <span class="p">}</span>
+      </code></pre></figure>
+      </div>
+
+      <p class="text is-caption u-vspace--24 u-tspace--24">The function basically works directly with the category filter to accept or reject a given category.</p>
+
+      <div class="u-vspace--24 u-tspace--24">
+      <figure class="highlight"><pre><code class="language-html" data-lang="html">  
+        <span class="nt">&lt;div</span> <span class="na">id=</span><span class="s">"countriesWidget"</span><span class="nt">&gt;</span>
+          <span class="nt">&lt;h1&gt;</span>Countries<span class="nt">&lt;/h1&gt;</span>
+          <span class="nt">&lt;ul&gt;</span>
+            <span class="nt">&lt;li</span> <span class="na">onClick=</span><span class="s">"toggleCountry('Spain');"</span><span class="nt">&gt;</span>Spain<span class="nt">&lt;/li&gt;</span>
+            <span class="nt">&lt;li</span> <span class="na">onClick=</span><span class="s">"toggleCountry('France');"</span><span class="nt">&gt;</span>France<span class="nt">&lt;/li&gt;</span>
+            <span class="nt">&lt;li</span> <span class="na">onClick=</span><span class="s">"toggleCountry('Italy');"</span><span class="nt">&gt;</span>Italy<span class="nt">&lt;/li&gt;</span>
+            <span class="nt">&lt;li</span> <span class="na">onClick=</span><span class="s">"toggleCountry('Germany');"</span><span class="nt">&gt;</span>Germany<span class="nt">&lt;/li&gt;</span>
+          <span class="nt">&lt;/ul&gt;</span>
+        <span class="nt">&lt;/div&gt;</span>
+      </code></pre></figure>
+      </div>
+
+    </div>
+    <!-- End CONTENT -->
+  </div>
+</section>
+
+
+
+
+
+    <footer class="Footer-container">
+  <div class="grid Footer mobile--flex container">
+  </div>
+
+  <div class="grid Footer desktop--flex u-inner">
+    <div class="Footer-logo grid-cell grid-cell--col6 grid-cell--col3--tablet">
+      <svg width="82px" height="32px" viewBox="388 665 82 32" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <g id="logo" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" transform="translate(388.000000, 665.000000)">
+    <path d="M66,32 C74.836556,32 82,24.836556 82,16 C82,7.163444 74.836556,0 66,0 C57.163444,0 50,7.163444 50,16 C50,24.836556 57.163444,32 66,32 Z" id="Symbol" fill-opacity="0.100000001" fill="#162945"></path>
+    <path d="M5.7551281,21.4831351 C7.99692789,21.4831351 9.29251349,20.4759018 10.2532848,19.1078685 L8.12794217,17.5444018 C7.51654222,18.3111018 6.89058514,18.8222351 5.8279138,18.8222351 C4.40131393,18.8222351 3.39687117,17.5895018 3.39687117,16.0110018 L3.39687117,15.9809351 C3.39687117,14.4475351 4.40131393,13.1847351 5.8279138,13.1847351 C6.80324229,13.1847351 7.4728708,13.6808351 8.05515646,14.4174685 L10.1804991,12.7187018 C9.27795635,11.4408685 7.93869933,10.5388685 5.85702809,10.5388685 C2.77091408,10.5388685 0.5,12.9442018 0.5,16.0110018 L0.5,16.0410685 C0.5,19.1830351 2.84369979,21.4831351 5.7551281,21.4831351 L5.7551281,21.4831351 Z M15.0972624,21.2726685 L18.0523621,21.2726685 L18.7802192,19.3784685 L22.7252045,19.3784685 L23.4530616,21.2726685 L26.4809471,21.2726685 L22.1429189,10.6741685 L19.4207334,10.6741685 L15.0972624,21.2726685 Z M19.6099763,17.1084351 L20.7599904,14.1318351 L21.8954475,17.1084351 L19.6099763,17.1084351 Z M31.979996,21.2726685 L34.8040814,21.2726685 L34.8040814,18.0856018 L36.0559956,18.0856018 L38.1085526,21.2726685 L41.3547951,21.2726685 L38.9237525,17.6045351 C40.1902238,17.0483018 41.0199809,15.9809351 41.0199809,14.3573351 L41.0199809,14.3272685 C41.0199809,13.2899685 40.7142809,12.4932018 40.1174381,11.8768351 C39.4332524,11.1702685 38.356024,10.7493351 36.7984098,10.7493351 L31.979996,10.7493351 L31.979996,21.2726685 Z M34.8040814,15.8005351 L34.8040814,13.2599018 L36.6673956,13.2599018 C37.5990526,13.2599018 38.1958954,13.6808351 38.1958954,14.5227018 L38.1958954,14.5527685 C38.1958954,15.3194685 37.6281669,15.8005351 36.6819527,15.8005351 L34.8040814,15.8005351 Z M49.4450152,21.2726685 L52.2691007,21.2726685 L52.2691007,13.3050018 L55.3261004,13.3050018 L55.3261004,10.7493351 L46.4025727,10.7493351 L46.4025727,13.3050018 L49.4450152,13.3050018 L49.4450152,21.2726685 Z M66,21.5 C69.0375661,21.5 71.5,19.0375661 71.5,16 C71.5,12.9624339 69.0375661,10.5 66,10.5 C62.9624339,10.5 60.5,12.9624339 60.5,16 C60.5,19.0375661 62.9624339,21.5 66,21.5 Z" id="Logotype" fill="#162945"></path>
+  </g>
+</svg>
+    </div>
+  </div>
+
+  <div class="Footer-social grid u-inner">
+    <div class="grid-cell grid-cell--col6 grid-cell--col3--tablet grid-cell--col6--mobile">
+      <p class="text is-small desktop">© CARTO 2017</p>
+
+      <a href="/" class="mobile">
+        <svg width="64px" height="26px" viewBox="0 0 64 26" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+    <g id="Logo" fill="#2E3C43">
+      <path d="M51.4782609,25.0434783 C58.3938264,25.0434783 64,19.4373047 64,12.5217391 C64,5.60617357 58.3938264,0 51.4782609,0 C44.5626953,0 38.9565217,5.60617357 38.9565217,12.5217391 C38.9565217,19.4373047 44.5626953,25.0434783 51.4782609,25.0434783 Z" id="Halo" opacity="0.1"></path>
+      <path d="M4.10070996,16.6828535 C5.85004329,16.6828535 6.86102165,15.9184709 7.61073593,14.8802796 L5.95227706,13.6937753 C5.47518615,14.2756187 4.98673593,14.6635144 4.15750649,14.6635144 C3.04429437,14.6635144 2.26050216,13.7280014 2.26050216,12.5300883 L2.26050216,12.5072709 C2.26050216,11.343584 3.04429437,10.3852535 4.15750649,10.3852535 C4.91858009,10.3852535 5.44110823,10.7617405 5.89548052,11.3207666 L7.55393939,10.031584 C6.84966234,9.06184484 5.80460606,8.3773231 4.18022511,8.3773231 C1.77205195,8.3773231 0,10.2027144 0,12.5300883 L0,12.5529057 C0,14.9373231 1.82884848,16.6828535 4.10070996,16.6828535 L4.10070996,16.6828535 Z M11.3906147,16.5231318 L13.6965541,16.5231318 L14.2645194,15.0856361 L17.3428917,15.0856361 L17.9108571,16.5231318 L20.273593,16.5231318 L16.8885194,8.48000136 L14.764329,8.48000136 L11.3906147,16.5231318 Z M14.9119999,13.3629231 L15.8093852,11.1040014 L16.6954112,13.3629231 L14.9119999,13.3629231 Z M24.5646406,16.5231318 L26.7683462,16.5231318 L26.7683462,14.1044883 L27.7452466,14.1044883 L29.346909,16.5231318 L31.8800345,16.5231318 L29.9830302,13.7394101 C30.9712899,13.3172883 31.6187705,12.5072709 31.6187705,11.2751318 L31.6187705,11.2523144 C31.6187705,10.4651144 31.380225,9.86045353 30.9144934,9.39269701 C30.380606,8.85648832 29.5400172,8.53704484 28.3245713,8.53704484 L24.5646406,8.53704484 L24.5646406,16.5231318 Z M26.7683462,12.3703666 L26.7683462,10.442297 L28.2223376,10.442297 C28.9493332,10.442297 29.4150648,10.7617405 29.4150648,11.4006274 L29.4150648,11.4234448 C29.4150648,12.0052883 28.9720518,12.3703666 28.2336969,12.3703666 L26.7683462,12.3703666 Z M38.1930388,16.5231318 L38.1930388,10.4765231 L35.8189436,10.4765231 L35.8189436,8.53704484 L42.782199,8.53704484 L42.782199,10.4765231 L40.3967444,10.4765231 L40.3967444,16.5231318 L38.1930388,16.5231318 Z M51.2291907,16.6956522 C48.9240021,16.6956522 47.0552776,14.8269277 47.0552776,12.5217391 C47.0552776,10.2165506 48.9240021,8.34782609 51.2291907,8.34782609 C53.5343792,8.34782609 55.4031037,10.2165506 55.4031037,12.5217391 C55.4031037,14.8269277 53.5343792,16.6956522 51.2291907,16.6956522 Z"></path>
+    </g>
+  </g>
+</svg>
+      </a>
+
+    </div>
+  </div>
+</footer>
+    
+    <script src="/full-reference-api/js/vendor.eca4e307.js"></script>
+
+    <script src="/full-reference-api/js/main.7b1347f2.js"></script>
+
+    <script src="/full-reference-api/js/hangaralpha.da9fc0c4.js"></script>
+    
+  </body>
+
+</html>
