@@ -9,3 +9,15 @@
 .list--level1, .list--level2, .list--level3 {
    @include ellipsis();
 }
+
+
+.sidebar-nav {
+    transition: left 0.3s ease-in-out;
+    overflow-y: auto;
+    overflow-x: hidden;
+    position: fixed;
+    top: 70px;
+    left: 0;
+    bottom: 0;
+    width: calc(16.6667% - 16px);
+}

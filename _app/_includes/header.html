@@ -1,8 +1,8 @@
 <header class="header is-bgDocsPurple js-Header">
   <nav class="Navbar js-Navbar js-Navbar--fixed">
-  <div class="Navbar-inner {% if page.url == '/'%} container{% else %} u-lspace--16{% endif %}">
+  <div class="Navbar-inner container">
     <div class="Navbar-header">
-      <a class="Logo js-Navbar-logo u-rspace--40" href="/">
+      <a class="Logo js-Navbar-logo u-rspace--40" href="/full-reference-api/">
         <div class="Logo--negative">
           {% include hangaralpha/logos/logo_carto_negative.svg %}
         </div>
@@ -44,6 +44,19 @@
         </li>
       </ul>
 
+    </div>
+
+
+
+    <div class="Navbar-list">
+      <a class="Logo js-Navbar-logo u-rspace--40" href="/full-reference-api/">
+        <div class="Logo--negative">
+          {% include tags/tag-negative.svg %}
+        </div>
+        <div class="Logo--positive">
+          {% include tags/tag-positive.svg %}
+        </div>
+      </a>
     </div>
   </div>
 </nav>

@@ -1,3 +1,7 @@
+
+
+
+
 <div class="u-flex">
     <div class="content-block">
         <h2 id="intro">Introduction</h2>
@@ -5,131 +9,26 @@
     </div>
 </div>
 
+<!-- Client -->
 {% for item in site.data.autodoc %}
-	{% capture api_tag %}{{ item.tags | where: 'title', 'api'}}{% endcapture %}
-    {% assign extends_tag = item.tags | where: 'title', 'extends' | first %}
-    {% assign memberof_tag = item.tags | where: 'title', 'memberof' | first %}
+    {% if item.kind == 'namespace' %}
 
-	{% unless api_tag == empty %}
-	{% if item.kind == 'class' %}
+      {% for static in item.members.static %}
+        {% if static.kind == 'class' %}
 
-        <div class="u-flex u-tspace--32">
-            <div class="content-block">
-                <!-- NAME -->
-                <h2 id="{% if memberof_tag.description.size > 0 %}{{memberof_tag.description }}{% endif %}{{item.namespace}}">
-                {% if memberof_tag.description.size > 0 %}
-                {{memberof_tag.description }}.
-                {% endif %}
-                {{item.namespace}}
-                </h2>
+            {% include api/block.html item = static %}
 
-        	    <!-- DESCRIPTION -->
-        		{% for description in item.description.children[0].children%}
-        	    <p>{{ description.value }}</p>
-        	    {% endfor %}
-
-                <!-- PARAMS -->
-                {% include api/params.html params=item.params %}
-            </div>
-
-            <div class="console-block u-tspace--24">
-                {% if item.returns != empty %}
-                    {% ihighlight javascript %}
-                    Returns {{ item.returns[0].description.children[0].children[0].value }}
-                    {% endihighlight %}
-                
-                    {% ihighlight javascript %}
-                    Type {{ item.returns[0].type.name }}
-                    {% endihighlight %}
-                 {% endif %}
-
-                    <!-- EXTENDS -->
-                {% if extends_tag.size > 0 %}
-                    {% ihighlight javascript %}
-                    Extends {{ extends_tag.name }}
-                    {% endihighlight %}
-                {% endif %}
-
-
-                {% if item.examples != empty %}
-                {% for example in item.examples %}
-                    <code class="example-title">Example</code>
-                    <code class="example-subtitle">Sample code</code>
-                    {% ihighlight javascript %}
-                    {{ example.description }}
-                    {% endihighlight %}
-                {% endfor %}
-                {% endif %}
-            </div>
-        </div> 
-
-        <!-- METHODS -->
-	    {% assign methods = site.data.autodoc |  where: 'memberof', item.name %}
-        {% assign methods_sorted = methods |  sort: 'name' %}
-
-        {% for method in methods_sorted %}
-        {% capture method_api_tag %}{{ method.tags | where: 'title', 'api'}}{% endcapture %}
-        
-        <div class="u-flex">
-            <!-- SINGLE METHOD -->
-            {% unless method_api_tag == empty %}
-
-            <div class="content-block">
-                <h3 id="{% if memberof_tag.description.size > 0 %}{{memberof_tag.description }}{% endif %}{{item.namespace}}{{method.name}}">
-                    {{ method.name }}{% include api/params_inline.html item=method%}
-                </h3>
-
-                {% assign method_desc = site.data.autodoc | where: 'name', method.name | first %}
-                <p>{{ method_desc.description.children[0].children[0].value }}</p>            
-
-                {% include api/params.html params= method.params %}
-            </div>
-
-        
-        
-            <div class="console-block u-tspace--24">
-                {% if method.returns != empty %}
-                    {% ihighlight javascript %}
-                    Returns {{ method.returns[0].description.children[0].children[0].value }}
-                    {% endihighlight %}
-                
-                    {% ihighlight javascript %}
-                    Type {{ method.returns[0].type.name }}
-                    {% endihighlight %}
-                 {% endif %}
-
-                    <!-- EXTENDS -->
-                {% if extends_tag.size > 0 %}
-                    {% ihighlight javascript %}
-                    Extends {{ extends_tag.name }}
-                    {% endihighlight %}
-                {% endif %}
-
-
-                {% if method.examples != empty %}
-                    {% for example in method.examples %}
-
-                    <code class="example-title">Example</code>
-                    <code class="example-subtitle">Sample code</code>
-                    {% ihighlight javascript %}
-                    {{ example.description }}
-                    {% endihighlight %}
-                    {% endfor %}
-                {% endif %}
-            </div>
-           
-            {% endunless %}
-            <!-- End SINGLE METHOD -->
-        </div>
-
+        {% endif %}
         {% endfor %}
-
-
     {% endif %}
+{% endfor %}
+<!-- EndClient -->
 
-	{% endunless %}
 
 
+{% for item in site.data.autodoc %}
+
+    {% include api/block.html item = item %}
 
 {% endfor %}
 
