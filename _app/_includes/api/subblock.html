@@ -17,7 +17,7 @@
     <div class="content-block">
         <h3 id="{{id}}">
             {{ method.name }}{% include api/params_inline.html item=method %}
-            <span class="clip" data-clipboard-text="{{site.baseurl}}/#{{id}}">
+            <span class="clip" data-clipboard-text="{{ site.ghpages }}{{ page.url }}#{{id}}">
                 {% include tags/clip.svg %}
             </span>
         </h3>
@@ -27,7 +27,6 @@
 
         {% include api/params.html params= method.params %}
     </div>
-
 
 
     <div class="console-block u-tspace--24">

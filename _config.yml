@@ -8,6 +8,7 @@ description: >
   Full Reference API - CARTO
 baseurl: "/full-reference-api"
 url: "https://carto.com"
+ghpages: "https://cartodb.github.io/full-reference-api"
 
 # Build settings
 markdown: kramdown
