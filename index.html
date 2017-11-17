@@ -10,7 +10,7 @@
   <meta name="description" content="Full Reference API - CARTO
 ">
 
-  <link rel="stylesheet" href="/full-reference-api/css/main.2713ba47.css">
+  <link rel="stylesheet" href="/full-reference-api/css/main.393da643.css">
   <link rel="canonical" href="https://carto.com/full-reference-api/">
   <link rel="alternate" type="application/rss+xml" title="Full Reference API — CARTO" href="https://carto.com/full-reference-api/feed.xml">
 
@@ -28,8 +28,8 @@
 
   <body class="">
    <header class="header is-bgDocsPurple js-Header">
-  <nav class="Navbar js-Navbar js-Navbar--fixed">
-  <div class="Navbar-inner container">
+    <nav class="Navbar js-Navbar js-Navbar--fixed">
+  <div class="Navbar-inner  container">
     <div class="Navbar-header">
       <a class="Logo js-Navbar-logo u-rspace--40" href="/full-reference-api/">
         <div class="Logo--negative">
@@ -59,7 +59,7 @@
 
         </div>
       </a>
-    </div>
+
 
     <div class="Navbar-collapse">
       <ul class="Navbar-list">
@@ -96,8 +96,47 @@
     </div>
 
 
+  <div class="Navbar-buttonMenu js-Navbar-button">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
 
-    <div class="Navbar-list">
+<!--Navbar mobile -->
+  <div class="NavbarMobile js-Navbar js-Navbar-mobile">
+    <ul class="NavbarMobile-collapse js-ScrollbarY">
+      <li class="Navbar-item">
+        <a href="/full-reference-api/" class="Navbar-link">
+          <span class="title u-negative">Guide</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/full-reference-api/faqs/" class="Navbar-link">
+          <span class="title u-negative">FAQs</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/full-reference-api/docs/" class="Navbar-link">
+          <span class="title u-negative">Full Reference API</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/full-reference-api/examples/" class="Navbar-link">
+          <span class="title u-negative">Examples</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/full-reference-api/changelog/" class="Navbar-link">
+          <span class="title u-negative">Changelog</span>
+        </a>
+      </li>
+  </div>
+
+  <!-- End Navbar mobile -->
+
+  <div class="Navbar-list">
       <a class="Logo js-Navbar-logo u-rspace--40" href="/full-reference-api/">
         <div class="Logo--negative">
           <?xml version="1.0" encoding="UTF-8"?>
@@ -136,7 +175,10 @@
       </a>
     </div>
   </div>
+
+
 </nav>
+
   
   <div class="header-inner">
     <div class="grid container u-noPadding">
@@ -248,17 +290,23 @@
 
       <section id="setting-up-map">
         <h3 class="title is-subheader u-vspace--12 u-tspace--24">Setting up the map</h3>
-        <p class="text is-caption u-vspace--24">Section description</p>
+        <p class="text is-caption u-vspace--24">
+          At the end of this section you will have an HTML file with a Leaflet Map showing
+          CARTO's Voyager basemap and some nice labels on top. 
+        </p>
 
-        <section id="#application-skeleton">
+        <section id="application-skeleton">
           <h4 class="title is-subtitle u-vspace--12">Application skeleton</h4>
-          <p class="text is-caption u-vspace--24">We'll start with the following HTML skeleton:</p>
+          <p class="text is-caption u-vspace--24">
+            You can create an HTML file using your favourite text editor and paste
+            the following skeleton for this tutorial:
+          </p>
           <div class="u-vspace--24 u-tspace--24">
 <figure class="highlight"><pre><code class="language-html" data-lang="html"><span class="cp">&lt;!DOCTYPE html&gt;</span>
 <span class="nt">&lt;html</span> <span class="na">lang=</span><span class="s">"en"</span><span class="nt">&gt;</span>
   <span class="nt">&lt;head&gt;</span>
     <span class="nt">&lt;meta</span> <span class="na">charset=</span><span class="s">"UTF-8"</span><span class="nt">&gt;</span>
-    <span class="nt">&lt;title&gt;</span>CARTO.js Guide<span class="nt">&lt;/title&gt;</span>
+    <span class="nt">&lt;title&gt;</span>Carto.js Guide<span class="nt">&lt;/title&gt;</span>
 
     <span class="c">&lt;!-- Include Leaflet 1.2.0 Library --&gt;</span>
     <span class="nt">&lt;link</span> <span class="na">rel=</span><span class="s">"stylesheet"</span> <span class="na">href=</span><span class="s">"https://unpkg.com/leaflet@1.2.0/dist/leaflet.css"</span> <span class="nt">/&gt;</span>
@@ -303,21 +351,34 @@
   <span class="nt">&lt;/body&gt;</span>
 <span class="nt">&lt;/html&gt;</span></code></pre></figure>
           </div>
-          <p class="text is-caption u-vspace--24">Explanation of snippet</p>
+          <p class="text is-caption u-vspace--24">
+            As you can see, the first thing we're doing is loading Leaflet 1.2.0. Carto.js
+            assumes Leaflet is loaded in <code>window.L</code>. The library checks if the
+            version of Leaflet is compatible and it will throw an error in case it isn't.
+          </p>
+          <p class="text is-caption u-vspace--24">
+            The app skeleton also loads Carto.js, adds some elements and defines a <code>script</code>
+            tag where you'll write all the Javascript code to make the example work.
+          </p>
         </section>
 
-        <section id="#creating-the-leaflet-map">
+        <section id="creating-the-leaflet-map">
           <h4 class="title is-subtitle u-vspace--12">Creating the Leaflet Map</h4>
-          <p class="text is-caption u-vspace--24">Subsection description</p>
+          <p class="text is-caption u-vspace--24">
+            Carto.js apps start from a <a href="http://leafletjs.com/" target="_blank">Leaflet</a> or Google Maps map. In this case we'll be
+            using a basic Leaflet map:
+          </p>
           <div class="u-vspace--24 u-tspace--24">
 <figure class="highlight"><pre><code class="language-js" data-lang="js"><span class="kd">var</span> <span class="nx">map</span> <span class="o">=</span> <span class="nx">L</span><span class="p">.</span><span class="nx">map</span><span class="p">(</span><span class="s1">'map'</span><span class="p">).</span><span class="nx">setView</span><span class="p">([</span><span class="mf">58.722598828043395</span><span class="p">,</span> <span class="mf">18.544921875000004</span><span class="p">],</span> <span class="mi">4</span><span class="p">);</span></code></pre></figure>
           </div>
-          <p class="text is-caption u-vspace--24">Explanation of snippet</p>
         </section>
 
-        <section id="#map-adding-basemap-layers">
+        <section id="map-adding-basemap-layers">
           <h4 class="title is-subtitle u-vspace--12">Adding basemap and labels layers</h4>
-          <p class="text is-caption u-vspace--24">Subsection description</p>
+          <p class="text is-caption u-vspace--24">
+            You have full control over the map so you could potentially add any layer to
+            to the map. In this case, we'll be using one of <a href="https://carto.com/location-data-services/basemaps/" target="_blank">CARTO's basemaps</a>: Voyager.
+          </p>
           <div class="u-vspace--24 u-tspace--24">
 <figure class="highlight"><pre><code class="language-js" data-lang="js"><span class="c1">// Adding Voyager Basemap</span>
 <span class="nx">L</span><span class="p">.</span><span class="nx">tileLayer</span><span class="p">(</span><span class="s1">'https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}.png'</span><span class="p">,</span> <span class="p">{</span>
@@ -332,27 +393,40 @@
   <span class="na">zIndex</span><span class="p">:</span> <span class="mi">100</span>
 <span class="p">}).</span><span class="nx">addTo</span><span class="p">(</span><span class="nx">map</span><span class="p">);</span></code></pre></figure>
           </div>
-          <p class="text is-caption u-vspace--24">Explanation of snippet</p>
+          <p class="text is-caption u-vspace--24">
+            We used simple <code>L.tileLayer</code> layers to create a layer for the basemap,
+            and a layer with labels that will be on top of other layers (thanks to the <code>zIndex</code>
+            property).
+          </p>
         </section>
       </section>
 
       <section id="client">
         <h3 class="title is-subheader u-vspace--12 u-tspace--24">Defining a Client</h3>
-        <p class="text is-caption u-vspace--24">Section description</p>
-
+        <p class="text is-caption u-vspace--24">
+          <code>carto.Client</code> is the entry point to Carto.js. It will handle the
+          communication between your app and your CARTO account, which will be defined
+          by your API key and your username.
+        </p>
         <div class="u-vspace--24 u-tspace--24">
 <figure class="highlight"><pre><code class="language-js" data-lang="js"><span class="kd">var</span> <span class="nx">client</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Client</span><span class="p">({</span>
   <span class="na">apiKey</span><span class="p">:</span> <span class="s1">'YOUR_API_KEY_HERE'</span><span class="p">,</span>
   <span class="na">username</span><span class="p">:</span> <span class="s1">'YOUR_USERNAME_HERE'</span>
 <span class="p">});</span></code></pre></figure>
         </div>
-        <p class="text is-caption u-vspace--24">Explanation of snippet</p>
+        <p class="text is-caption u-vspace--24">
+          <strong>Warning!</strong> Don't forget to replace YOUR_API_KEY_HERE and
+          YOUR_USERNAME_HERE with your own API key and username!
+        </p>
       </section>
 
       <section id="layers">
         <h3 class="title is-subheader u-vspace--12 u-tspace--24">Displaying data on the map</h3>
-        <p class="text is-caption u-vspace--24">Section description</p>
-
+        <p class="text is-caption u-vspace--24">
+          Displaying data hosted on your CARTO account in the form of layers is the
+          main feature of Carto.js. This section you will be adding a couple of layers
+          to the map.
+        </p>
         <section id="defining-layers">
           <h4 class="title is-subtitle u-vspace--12">Defining the layers</h4>
           <p class="text is-caption u-vspace--24">Subsection description</p>
@@ -419,11 +493,8 @@
           <h4 class="title is-subtitle u-vspace--12">Showing the tooltip when user mouses over a city</h4>
           <p class="text is-caption u-vspace--24">Subsection description</p>
           <div class="u-vspace--24 u-tspace--24">
-<figure class="highlight"><pre><code class="language-js" data-lang="js"><span class="kd">var</span> <span class="nx">popup</span><span class="p">;</span>
+<figure class="highlight"><pre><code class="language-js" data-lang="js"><span class="kd">var</span> <span class="nx">popup</span> <span class="o">=</span> <span class="nx">L</span><span class="p">.</span><span class="nx">popup</span><span class="p">();</span>
 <span class="nx">populatedPlaces</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'featureOver'</span><span class="p">,</span> <span class="kd">function</span> <span class="p">(</span><span class="nx">featureEvent</span><span class="p">)</span> <span class="p">{</span>
-  <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="nx">popup</span><span class="p">)</span> <span class="p">{</span>
-    <span class="nx">popup</span> <span class="o">=</span> <span class="nx">L</span><span class="p">.</span><span class="nx">popup</span><span class="p">();</span>
-  <span class="p">}</span>
   <span class="nx">popup</span><span class="p">.</span><span class="nx">setLatLng</span><span class="p">(</span><span class="nx">featureEvent</span><span class="p">.</span><span class="nx">latLng</span><span class="p">);</span>
   <span class="nx">popup</span><span class="p">.</span><span class="nx">setContent</span><span class="p">(</span><span class="nx">featureEvent</span><span class="p">.</span><span class="nx">data</span><span class="p">.</span><span class="nx">name</span><span class="p">);</span>
   <span class="nx">popup</span><span class="p">.</span><span class="nx">openOn</span><span class="p">(</span><span class="nx">map</span><span class="p">);</span>
@@ -437,9 +508,7 @@
           <p class="text is-caption u-vspace--24">Subsection description</p>
           <div class="u-vspace--24 u-tspace--24">
 <figure class="highlight"><pre><code class="language-js" data-lang="js"><span class="nx">populatedPlaces</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'featureOut'</span><span class="p">,</span> <span class="kd">function</span> <span class="p">(</span><span class="nx">featureEvent</span><span class="p">)</span> <span class="p">{</span>
-  <span class="k">if</span> <span class="p">(</span><span class="nx">popup</span><span class="p">)</span> <span class="p">{</span>
-    <span class="nx">popup</span><span class="p">.</span><span class="nx">removeFrom</span><span class="p">(</span><span class="nx">map</span><span class="p">);</span>
-  <span class="p">}</span>
+  <span class="nx">popup</span><span class="p">.</span><span class="nx">removeFrom</span><span class="p">(</span><span class="nx">map</span><span class="p">);</span>
 <span class="p">});</span></code></pre></figure>
           </div>
           <p class="text is-caption u-vspace--24">Explanation of snippet</p>
@@ -619,9 +688,9 @@
   </div>
 </footer>
     
-    <script src="/full-reference-api/js/vendor.eca4e307.js"></script>
+    <script src="/full-reference-api/js/vendor.3566dd1f.js"></script>
 
-    <script src="/full-reference-api/js/main.0d594775.js"></script>
+    <script src="/full-reference-api/js/main.950ef03b.js"></script>
 
     <script src="/full-reference-api/js/hangaralpha.da9fc0c4.js"></script>
     
