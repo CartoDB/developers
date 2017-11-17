@@ -5,6 +5,7 @@ _site
 .grunt
 _app/.jekyll-metadata
 node_modules
-_app/_includes/autodoc/*
 _app/_includes/hangaralpha/*
 _app/_data/hangaralpha/*
+cartodb.js/*
+_app/_data/autodoc.json

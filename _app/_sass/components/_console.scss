@@ -17,11 +17,20 @@
 .console-block {
   width: calc(50% - 24px);
   z-index: 100;
-  padding: 24px;
+  padding-left: 24px;
   h4, p {
     font-family: $font-family-code;
     color: $white;
     margin-right: 0;
+  }
+  code {
+    border: none;
+  }
+  &:before {
+    content: "";
+    display: block;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    margin-bottom: 24px;
   }
 }
 
@@ -31,7 +40,6 @@
   right: 0;
   width: 41.6%;
 }
-
 
 .title--example {
   font-family: $font-family-code;

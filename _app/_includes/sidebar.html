@@ -1,13 +1,21 @@
-<ul class="list--level1 u-tspace--8">
-	<li class="u-tspace--8"><a class="title is-small is-bold" href="#contentfromjsdocs">Introduction</a></li>
-	<li class="u-tspace--8"><a class="title is-small is-bold" href="#contentfromjsdocs">Content from JSDOCS</a></li>
-	{% for list_item in site.data.documentation %}
-		{% capture api_tag %}{{ list_item.tags | where: 'title', 'api'}}{% endcapture %}
+<nav class="sidebar-nav list--level1 u-tspace--8 u-lspace--16">
+	<h5 class="u-tspace--8"><a class="sidebar-title title is-small is-bold" href="#intro">Introduction</a></h5>
 
-		{% unless api_tag == empty %} 
-		  	<ul class="list--level2">
-		  		<li class="u-lspace--4"><a class="text is-small is-txtBaseGrey" href="#{{ list_item.name }}">{{ list_item.name }}</a></li>
-		  	</ul>
-		 {% endunless %}
+	<!-- Client -->
+	{% for item in site.data.autodoc %}
+	    {% if item.kind == 'namespace' %}
+
+	      {% for static in item.members.static %}
+	        {% if static.kind == 'class' %}
+				{% include api/subsidebar.html item = static %}
+	        {% endif %}
+	        {% endfor %}
+	    {% endif %}
 	{% endfor %}
-</ul>
+	<!-- EndClient -->
+
+	{% for item in site.data.autodoc %}
+	  {% include api/subsidebar.html item = item %}
+
+	{% endfor %}
+</nav>

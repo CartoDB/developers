@@ -50,8 +50,14 @@ module.exports = function (grunt) {
     },
 
     shell: {
-      ghp: {
+      npm: {
         command: 'npm install'
+      },
+      gitclone: {
+        command: 'git clone git://github.com/CartoDB/cartodb.js.git -b public-api'
+      },
+      doc: {
+        command: 'documentation build cartodb.js/src/** -f json > _app/_data/autodoc.json'
       },
       test: {
         command: 'bundle exec jekyll build --config _config.yml,_config-test.yml'
@@ -145,8 +151,26 @@ module.exports = function (grunt) {
           src: [
             '<%= config.app %>/_includes/css/*', // hubspot
             '<%= config.tmp %>',
+            '.grunt/',
             '<%= config.dist %>/*',
             '!<%= config.dist %>/.git*'
+          ]
+        }]
+      },
+      doc: {
+        files: [{
+          dot: true,
+          src: [
+            '<%= config.app %>/_data/autodoc.json',
+            'cartodb.js/'
+          ]
+        }]
+      },
+      postclone: {
+        files: [{
+          dot: true,
+          src: [
+            'cartodb.js/'
           ]
         }]
       },
@@ -355,29 +379,6 @@ module.exports = function (grunt) {
     copy: {
       dist: {
         files: [{
-        //   expand: true,
-        //   cwd: '<%= config.app %>/_js/vendor',
-        //   src: '*.js',
-        //   dest: '<%= config.tmp %><%= config.baseurl %>/js/vendor'
-        // }]
-          //   expand: true,
-          //   cwd: "bower_components/jquery/dist/",
-          //   src: "jquery.min.js",
-          //   dest: "<%= config.tmp %><%= config.baseurl %>/js/vendor/"
-          // },
-          // {
-          //   expand: true,
-          //   cwd: "bower_components/underscore/",
-          //   src: "underscore-min.js",
-          //   dest: "<%= config.tmp %><%= config.baseurl %>/js/vendor/"
-          // },
-          // {
-          //   expand: true,
-          //   cwd: "bower_components/backbone/",
-          //   src: "backbone-min.js",
-          //   dest: "<%= config.tmp %><%= config.baseurl %>/js/vendor/"
-          // },
-          //{
           expand: true,
           cwd: '<%= config.app %>/_js/',
           src: '**/*.js',
@@ -399,37 +400,6 @@ module.exports = function (grunt) {
         }]
       },
       hangar: {
-        // files: [{
-        //   expand: true,
-        //   cwd: 'node_modules/hangar-alpha/dist/templates',
-        //   src: '*.html',
-        //   dest: '<%= config.app %>/_includes/hangaralpha'
-        // },{
-        //   expand: true,
-        //   cwd: 'node_modules/hangar-alpha/dist/data',
-        //   src: '**/*.yml',
-        //   dest: '<%= config.app %>/_data/hangaralpha'
-        // },{
-        //   expand: true,
-        //   cwd: 'node_modules/hangar-alpha/dist/img',
-        //   src: '**/*.svg',
-        //   dest: '<%= config.app %>/_includes/hangaralpha'
-        // }, {         
-        //   expand: true,
-        //   cwd: 'node_modules/hangar-alpha/dist/scss',
-        //   src: '**/*.scss',
-        //   dest: '<%= config.tmp %><%= config.baseurl %>/sass/hangaralpha'
-        // },{
-        //   expand: true,
-        //   cwd: 'node_modules/hangar-alpha/dist/js',
-        //   src: '**/*.js',
-        //   dest: '<%= config.tmp %><%= config.baseurl %>/js/hangaralpha'
-        // },{
-        //   expand: true,
-        //   cwd: '<%= config.app %>/_scss/',
-        //   src: '**/*.scss',
-        //   dest: '<%= config.tmp %><%= config.baseurl %>/sass'
-        // }]
         files: [{
           expand: true,
           cwd: 'node_modules/hangar-alpha/src/templates',
@@ -450,7 +420,6 @@ module.exports = function (grunt) {
           cwd: 'node_modules/hangar-alpha/src/scss',
           src: '**/*.scss',
           dest: '<%= config.tmp %><%= config.baseurl %>/sass/hangaralpha'
-          // dest: '<%= config.app %>/_sass/hangaralpha'
         },{
           expand: true,
           cwd: 'node_modules/hangar-alpha/src/js',
@@ -589,6 +558,7 @@ module.exports = function (grunt) {
   });
 
   grunt.registerTask('build', [
+    'doc',
     'clean:dist',
     'copy:hangar',
     'copy:dist',
@@ -626,21 +596,18 @@ module.exports = function (grunt) {
   ])
 
   grunt.registerTask('ghpages', [
-    'shell:ghp',
-    'clean:dist',
-    'copy:hangar',
-    'copy:dist',
-    'sass:inline',
-    'shell:production',
-    'useminPrepare',
-    'concurrent:dist',
-    'postcss',
-    'concat',
-    'cssmin',
-    'uglify',
-    'usemin',
+    'shell:npm',
+    'doc',
     'build',
     'gh-pages'
+    ])
+
+    /* This task clones cartojs repository and generates the json to be used in full-reference-api/docs/ from _data/autodoc */
+    grunt.registerTask('doc', [
+      'clean:doc',
+      'shell:gitclone',
+      'shell:doc',
+      'clean:postclone'
     ])
 
 }

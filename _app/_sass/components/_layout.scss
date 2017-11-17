@@ -21,3 +21,100 @@
 	list-style: decimal;
 	list-style-position: inside;
 }
+
+
+pre {
+  white-space: pre !important;
+
+}
+
+.link {
+  margin: 20px 0;
+  padding: 10px 0;
+  display: block;
+  text-align: center;
+  border: 1px solid #1785FB;
+  border-radius: 4px;
+}
+
+.marker {
+  color: red;
+}
+
+
+
+table.paramsTable {
+  width: calc(100%);;
+  text-align: left;
+  border-collapse: collapse;
+}
+
+
+
+table.paramsTable th {
+  border: 1px solid #DDDDDD;
+  padding: 12px;
+}
+
+ table.paramsTable th {
+ 	background-color: $softgrey;
+ }
+
+.tdParams {
+  border: 1px solid #DDDDDD;
+  padding: 12px;
+}
+.tdParams--noPadding {
+ 	padding: 0;
+ 	border: 1px solid #DDDDDD;
+ }
+
+table.subparamsTable {
+  width: 100%;
+  th {
+  	border-top: none;
+  	&:first-child {
+  		border-left: none;
+  	}
+  	 &:last-child {
+  		border-right: none;
+  	}
+  }
+  tr {
+  	td {
+  		&:first-child {
+  		border-left: none;
+  	}
+  	 &:last-child {
+  		border-right: none;
+  	}
+  	}
+  	&:last-child {
+  		td {
+  			border-bottom: none;
+  		}
+  	}
+  }
+}
+
+.example-title {
+	margin-top: 64px;
+	color: $white;
+	font-size: 16px;
+}
+
+.example-subtitle {
+	color: #747D82;
+	font-size: 12px;
+	margin-top: 16px;
+}
+
+.container--secondary {
+	padding: 0 16px;
+}
+
+.body--docs{
+  .Footer-container{
+    position: absolute;
+  }
+}

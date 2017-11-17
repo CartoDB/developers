@@ -1,37 +1,37 @@
-<h2 id="intro">Introduction</h2>
 
-<p>Intro text</p>
 
-<h2 id="contentfromjsdocs">Content from JSDOCS</h2>
 
-{% for item in site.data.documentation %}
+
 <div class="u-flex">
-	{% capture api_tag %}{{ item.tags | where: 'title', 'api'}}{% endcapture %}
-	
-	{% unless api_tag == empty %} 
-	<div class="content-block">
-
-		<h3 id="{{ item.name }}">
-		  {{ item.name }}
-		  {% if item.kind contains 'function'%}
-			  {% if item.params.size > 0 %}
-			    (<span class="params">{{ item.params[0].name }}</span>)
-			  {% endif %}
-		  {% endif %}
-		</h3>
-	  <p>{{ item.description.children[0].children[0].value}}</p>
-	</div><!-- End contentblock -->
-
-	{% if item.examples.size > 0 %}
-	<div class="console-block">
-		<div class="title--example" id="example">Sample code</div>
-		{% highlight javascript %}
-		    {{ item.examples[0].description }}
-		  {% endhighlight %}
-		</div>
-	{% endif %}
-
-	{% endunless %}
-
+    <div class="content-block">
+        <h2 id="intro">Introduction</h2>
+        <p>Intro text</p>
+    </div>
 </div>
+
+<!-- Client -->
+{% for item in site.data.autodoc %}
+    {% if item.kind == 'namespace' %}
+
+      {% for static in item.members.static %}
+        {% if static.kind == 'class' %}
+
+            {% include api/block.html item = static %}
+
+        {% endif %}
+        {% endfor %}
+    {% endif %}
 {% endfor %}
+<!-- EndClient -->
+
+
+
+{% for item in site.data.autodoc %}
+
+    {% include api/block.html item = item %}
+
+{% endfor %}
+
+
+
+
