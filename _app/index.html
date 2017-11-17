@@ -162,21 +162,21 @@ layout: default
 {% endhighlight %}
           </div>
           <p class="text is-caption u-vspace--24">
-            As you can see, the first thing we're doing is loading Leaflet 1.2.0. Carto.js
+            As you can see, the first thing we are doing is loading Leaflet 1.2.0. Carto.js
             assumes Leaflet is loaded in <code>window.L</code>. The library checks if the
-            version of Leaflet is compatible and it will throw an error in case it isn't.
+            version of Leaflet is compatible and it will throw an error in case it is not.
           </p>
           <p class="text is-caption u-vspace--24">
             The app skeleton also loads Carto.js, adds some elements and defines a <code>script</code>
-            tag where you'll write all the Javascript code to make the example work.
+            tag where you will write all the Javascript code to make the example work.
           </p>
         </section>
 
         <section id="creating-the-leaflet-map">
           <h4 class="title is-subtitle u-vspace--12">Creating the Leaflet Map</h4>
           <p class="text is-caption u-vspace--24">
-            Carto.js apps start from a <a href="http://leafletjs.com/" target="_blank">Leaflet</a> or Google Maps map. In this case we'll be
-            using a basic Leaflet map:
+            Carto.js apps start from a <a href="http://leafletjs.com/" target="_blank">Leaflet</a>
+            or Google Maps map. In this case we will be using a basic Leaflet map:
           </p>
           <div class="u-vspace--24 u-tspace--24">
 {% highlight js %}
@@ -189,7 +189,7 @@ var map = L.map('map').setView([58.722598828043395, 18.544921875000004], 4);
           <h4 class="title is-subtitle u-vspace--12">Adding basemap and labels layers</h4>
           <p class="text is-caption u-vspace--24">
             You have full control over the map so you could potentially add any layer to
-            to the map. In this case, we'll be using one of <a href="https://carto.com/location-data-services/basemaps/" target="_blank">CARTO's basemaps</a>: Voyager.
+            to the map. In this case, we will be using one of <a href="https://carto.com/location-data-services/basemaps/" target="_blank">CARTO's basemaps</a>: Voyager.
           </p>
           <div class="u-vspace--24 u-tspace--24">
 {% highlight js %}
@@ -231,7 +231,7 @@ var client = new carto.Client({
 {% endhighlight %}
         </div>
         <p class="text is-caption u-vspace--24">
-          <strong>Warning!</strong> Don't forget to replace YOUR_API_KEY_HERE and
+          <strong>Warning!</strong> Do not forget to replace YOUR_API_KEY_HERE and
           YOUR_USERNAME_HERE with your own API key and username!
         </p>
       </section>
@@ -245,7 +245,10 @@ var client = new carto.Client({
         </p>
         <section id="defining-layers">
           <h4 class="title is-subtitle u-vspace--12">Defining the layers</h4>
-          <p class="text is-caption u-vspace--24">Subsection description</p>
+          <p class="text is-caption u-vspace--24">
+            Layers are defined with <code>carto.layer.Layer</code>. A layer is defined by
+            a data source, some styles in the form of CartoCSS, and some options.
+          </p>
           <div class="u-vspace--24 u-tspace--24">
 {% highlight js %}
 var europeanCountriesDataset = new carto.source.Dataset('ne_adm0_europe');
@@ -262,11 +265,16 @@ var europeanCountriesStyle = new carto.style.CartoCSS(`
 var europeanCountries = new carto.layer.Layer(europeanCountriesDataset, europeanCountriesStyle);
 {% endhighlight %}
           </div>
-          <p class="text is-caption u-vspace--24">Explanation of snippet</p>
+          <p class="text is-caption u-vspace--24">
+            In this first layer, we are defining a <code>carto.source.Dataset</code> object that
+            points to the dataset named 'ne_adm0_europe' that you imported earlier in this guide.
+            To style the layer, we are defining a <code>carto.style.CartoCSS</code> object that
+            describes how polygons will be rendered.
+          </p>
 
           <div class="u-vspace--24 u-tspace--24">
 {% highlight js %}
-var populatedPlacesSQL = new carto.source.SQL("SELECT * FROM ne_10m_populated_places_simple WHERE adm0name IN (SELECT admin FROM ne_adm0_europe)"); // WHERE adm0name = .admin
+var populatedPlacesSQL = new carto.source.SQL("SELECT * FROM ne_10m_populated_places_simple WHERE adm0name IN (SELECT admin FROM ne_adm0_europe)");
 var populatedPlacesStyle = new carto.style.CartoCSS(`
  #layer {
    marker-width: 7;
@@ -283,39 +291,63 @@ var populatedPlaces = new carto.layer.Layer(populatedPlacesSQL, populatedPlacesS
 });
 {% endhighlight %}
           </div>
-          <p class="text is-caption u-vspace--24">Explanation of snippet</p>
+          <p class="text is-caption u-vspace--24">
+            This second layer uses a more complex type of data source for the layer.
+            <code>carto.source.SQL</code> gives you full flexibility to determine the data
+            that you want to display in a layer. In this case, we are composing a <code>SELECT</code>
+            statement that selects populated cities in Europe. As you'll learn  
+          </p>
         </section>
 
         <section id="adding-layers-to-client">
           <h4 class="title is-subtitle u-vspace--12">Adding the layers to the client</h4>
-          <p class="text is-caption u-vspace--24">Subsection description</p>
+          <p class="text is-caption u-vspace--24">
+            Before you can add these two layers to the map, the <code>carto.Client</code>
+            we defined earlier needs to be aware of them. The client is responsible of
+            grouping them in a single Leaflet layer that you will add to your map.
+          </p>
           <div class="u-vspace--24 u-tspace--24">
 {% highlight js %}
 client.addLayers([ europeanCountries, populatedPlaces ]);
 {% endhighlight %}
           </div>
-          <p class="text is-caption u-vspace--24">Explanation of snippet</p>
         </section>
 
         <section id="adding-layers-to-map">
           <h4 class="title is-subtitle u-vspace--12">Adding the layers to the map</h4>
-          <p class="text is-caption u-vspace--24">Subsection description</p>
+          <p class="text is-caption u-vspace--24">
+            Now that the client knows about those two layers, we can easily get a Leaflet
+            layer that we can add to the map.
+          </p>
           <div class="u-vspace--24 u-tspace--24">
 {% highlight js %}
 client.getLeafletLayer().addTo(map);
 {% endhighlight %}
           </div>
-          <p class="text is-caption u-vspace--24">Explanation of snippet</p>
+          <p class="text is-caption u-vspace--24">
+            If everything went right, your map should now be displaying polygons for each
+            European country, and some red points which represent populated cities.
+          </p>
         </section>
       </section>
 
       <section id="tooltips">
         <h3 class="title is-subheader u-vspace--12 u-tspace--24">Setting up tooltips</h3>
-        <p class="text is-caption u-vspace--24">Section description</p>
+        <p class="text is-caption u-vspace--24">
+          Tooltips are a great tool to give map viewers information about the underlying data as
+          they interact with the map. Carto.js provides a simple mechanism to detect some of
+          these interactions and use the data associated to them. In this case, we want our map
+          to display a tooltip with the name of a city when users mouses over a city.
+        </p>
 
         <section id="tooltips-showing">
           <h4 class="title is-subtitle u-vspace--12">Showing the tooltip when user mouses over a city</h4>
-          <p class="text is-caption u-vspace--24">Subsection description</p>
+          <p class="text is-caption u-vspace--24">
+            Layers will trigger <code>featureOver</code> events when the map viewer is moving
+            the mouse over a feature. The event will include some data about the feature, such as the
+            latitude and longitude, as well as the values for the columns previously specified
+            in the <code>featureOverColumns</code> option.
+          </p>
           <div class="u-vspace--24 u-tspace--24">
 {% highlight js %}
 var popup = L.popup();
@@ -326,12 +358,20 @@ populatedPlaces.on('featureOver', function (featureEvent) {
 });
 {% endhighlight %}
           </div>
-          <p class="text is-caption u-vspace--24">Explanation of snippet</p>
+          <p class="text is-caption u-vspace--24">
+            In this snippet, we are defining a <code>L.popup</code> and listening to the
+            <code>featureOver</code> event. When the event is triggered, the popup is
+            positioned, populated with the name of the city, and added on the map.
+          </p>
         </section>
 
         <section id="tooltips-hiding">
           <h4 class="title is-subtitle u-vspace--12">Hiding the tooltip</h4>
-          <p class="text is-caption u-vspace--24">Subsection description</p>
+          <p class="text is-caption u-vspace--24">
+            Similarly, layers will trigger <code>featureOut</code> events when the map viewer is
+            no longer moving the mouse over a feature. You will use this event to hide the
+            popup.
+          </p>
           <div class="u-vspace--24 u-tspace--24">
 {% highlight js %}
 populatedPlaces.on('featureOut', function (featureEvent) {
@@ -339,7 +379,10 @@ populatedPlaces.on('featureOut', function (featureEvent) {
 });
 {% endhighlight %}
           </div>
-          <p class="text is-caption u-vspace--24">Explanation of snippet</p>
+          <p class="text is-caption u-vspace--24">
+            When <code>featureOut</code> is triggerd, this code removes the popup from the
+            map.
+          </p>
         </section>
       </section>
 
