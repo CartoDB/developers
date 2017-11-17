@@ -8,7 +8,7 @@ layout: default
     <div class="grid-cell grid-cell--col4">
       <ul class="u-tspace--48">
         <li class="u-vspace--16">
-          <a class="title is-caption is-regular" href="#api-keys">API Keys</a>
+          <a class="title is-caption is-regular" href="#api-keys">Do I need an API key?</a>
         </li>
         <li class="u-vspace--16">
           <a class="title is-caption is-regular" href="#viz-json">Viz.json</a>
@@ -54,18 +54,25 @@ layout: default
     <!-- CONTENT -->
     <div class="grid-cell grid-cell--col8 highlight--dark">
       <h2 id="getting-started" class="title is-title u-vspace--12 u-tspace--24">FAQs</h2>
-      <p class="text is-caption u-vspace--24">If you have specific concerns, you can find answers here. If you have been using previous Carto.js versions</p> 
-      <p class="text is-caption u-vspace--24">This library enables you to do a wide range of actions like connecting to your stored visualizations, creating new visualizations, adding custom interaction, and accessing or querying raw data from a web browser. Including CARTO.js, you improve your application by using a lot less code.</p>
+      <p class="text is-caption u-vspace--24">If you have specific concerns, you can find answers here. Carto.js 4.0 introduces new concepts that in some cases change the behaviour of old components. We have gathered here information to clarify those changes and additions as well.</p> 
 
-      <h3 id="guide" class="title is-subheader u-vspace--12 u-tspace--36">About this Guide</h3>
-      <p class="text is-caption u-vspace--24">In this guide we are going to create a Leaflet map with data from CARTO. This will allow us to understand the possibilities of new CARTO.js. You will be learning:</p>
-      <ol class="menu-list u-vspace--24 u-lspace--24">
-        <li class="text is-caption">How to display data from your Builder datasets on a map.</li>
-        <li class="text is-caption">How to create a custom legend that represents data on the map.</li>
-        <li class="text is-caption">How to filter a dataset and create some widgets.</li>
-      </ol>      
+      <h3 id="api-keys" class="title is-subheader u-vspace--12 u-tspace--36">Do I need an API key?</h3>
+      <p class="text is-caption u-vspace--24">Yes, you do.</p>
 
-      <p class="text is-caption u-vspace--24">If you feel you need more advanced documentation, just dig into the <a href="/full-reference-api/docs/">full reference API</a> or browse the <a href="/full-reference-api/examples/">examples</a>. You can look at the <a href="/full-reference-api/changelog/">changelog</a> too.</p>
+      <p class="text is-caption u-vspace--24">Carto.js 4.0 requires the use of an API key. You need to introduce it as the very first step. API key is one of the main arguments of a new object carto.Client. Let's see how you would define a new one.</p>
+
+      <div class="u-vspace--24 u-tspace--24">
+  {% highlight js %}
+  var client = new carto.Client({
+    apiKey: 'YOUR_API_KEY_HERE',
+    username: 'YOUR_USERNAME_HERE'
+  });
+  {% endhighlight %}
+        </div>
+
+      <p class="text is-caption u-vspace--24">You can dig into the <a href="/full-reference-api/docs/">full reference API</a> to know more details about this object and its role as the starting point in a Carto.js application.</p>
+
+      <p class="text is-caption u-vspace--24">Your API key is the same you have been using so far. You can find it  browsing to your API keys section into <a href="https://carto.com/login" target="_blank">your CARTO account</a>, and you'll find an API key generated in there.</p>
 
       <h3 id="api" class="title is-subheader u-vspace--12 u-tspace--36">Getting an API Key</h3>
       <p class="text is-caption u-vspace--24">CARTO.js 4.0 requires using an API Key. Browse to your API keys section into <a href="https://carto.com/login" target="_blank">your CARTO account</a>, and you'll find an API key generated in there. You can use this API Key for this guide, but take into account that it has full permissions. Therefore, we recommend you to generate a more limited one in your real projects.</p>
