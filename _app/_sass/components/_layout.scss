@@ -41,7 +41,9 @@ pre {
   color: red;
 }
 
-
+.paramsTable-wrapper {
+  overflow: auto;
+}
 
 table.paramsTable {
   width: calc(100%);;
@@ -101,12 +103,14 @@ table.subparamsTable {
 	margin-top: 64px;
 	color: $white;
 	font-size: 16px;
+  display: block;
 }
 
 .example-subtitle {
 	color: #747D82;
 	font-size: 12px;
 	margin-top: 16px;
+  display: block;
 }
 
 .container--secondary {
@@ -117,4 +121,32 @@ table.subparamsTable {
   .Footer-container{
     position: absolute;
   }
+}
+
+/* Fixes to mobile navbar */
+.Navbar-header, 
+.Navbar-buttonMenu {
+  z-index: 400;
+}
+
+.NavbarMobile {
+  z-index: 300;
+}
+
+.Navbar-inner {
+  justify-content: space-between;
+}
+
+.clip {
+  cursor: pointer;
+}
+
+.example-clip {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.example-clipText {
+  color: #747D82;
+  letter-spacing: 1px;
 }

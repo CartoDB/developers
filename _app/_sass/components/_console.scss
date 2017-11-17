@@ -8,6 +8,9 @@
   top: 0;
   bottom: 0;
   padding: 40px 24px;
+  @media (max-width: $layout-tablet) {
+    width: 50%;
+  }
 }
 
 .content-block {
