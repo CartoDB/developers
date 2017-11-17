@@ -1,0 +1,498 @@
+---
+layout: default
+---
+
+<section class="u-tspace--80">
+  <div class="grid container">
+    <!-- SIDEBAR -->
+    <div class="grid-cell grid-cell--col4">
+      <ul class="u-tspace--48">
+        <li class="u-vspace--16">
+          <a class="title is-caption is-regular" href="#api-keys">API Keys</a>
+        </li>
+        <li class="u-vspace--16">
+          <a class="title is-caption is-regular" href="#viz-json">Viz.json</a>
+        </li>
+        <li class="u-vspace--16">
+          <a class="title is-caption is-regular" href="#named-maps">Named Maps</a>
+        </li>
+        <li class="u-vspace--24">
+          <a class="title is-caption is-regular" href="#render"></a>
+          <ul class="u-tspace--8 u-lspace--12 guide-list">
+            <li class="u-vspace--8"><a class="title is-small is-regular" href="#render-preparing-layers">Widgets</a></li>
+            <li class="u-vspace--8"><a class="title is-small is-regular" href="#render-adding-layers">How to use them</a></li>
+          </ul>
+        </li>
+        <li class="u-vspace--24">
+          <a class="title is-caption is-regular" href="#tooltips">Popups</a>
+          <ul class="u-tspace--8 u-lspace--12 guide-list">
+            <li class="u-vspace--8"><a class="title is-small is-regular" href="#tooltips-markup">Preparing the markup</a></li>
+            <li class="u-vspace--8"><a class="title is-small is-regular" href="#tooltips-binding">Binding the popup</a></li>
+          </ul>
+        </li>
+        <li class="u-vspace--24">
+          <a class="title is-caption is-regular" href="#legends">Legends</a>
+          <ul class="u-tspace--8 u-lspace--12 guide-list">
+            <li class="u-vspace--8"><a class="title is-small is-regular" href="#legends-markup">Preparing the markup</a></li>
+            <li class="u-vspace--8"><a class="title is-small is-regular" href="#legends-filling">Filling in the legend</a></li>
+          </ul>
+        </li>
+        <li class="u-vspace--24">
+          <a class="title is-caption is-regular" href="#widgets">Analyses</a>
+          <ul class="u-tspace--8 u-lspace--12 guide-list">
+            <li class="u-vspace--8"><a class="title is-small is-regular" href="#widgets-countries">Counting the number of EU countries</a></li>
+            <li class="u-vspace--8"><a class="title is-small is-regular" href="#widgets-population">Calculating total population</a></li>
+            <li class="u-vspace--8"><a class="title is-small is-regular" href="#widgets-filters">Filtering countries</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+    <!-- End SIDEBAR -->
+
+
+
+    <!-- CONTENT -->
+    <div class="grid-cell grid-cell--col8 highlight--dark">
+      <h2 id="getting-started" class="title is-title u-vspace--12 u-tspace--24">FAQs</h2>
+      <p class="text is-caption u-vspace--24">If you have specific concerns, you can find answers here. If you have been using previous Carto.js versions</p> 
+      <p class="text is-caption u-vspace--24">This library enables you to do a wide range of actions like connecting to your stored visualizations, creating new visualizations, adding custom interaction, and accessing or querying raw data from a web browser. Including CARTO.js, you improve your application by using a lot less code.</p>
+
+      <h3 id="guide" class="title is-subheader u-vspace--12 u-tspace--36">About this Guide</h3>
+      <p class="text is-caption u-vspace--24">In this guide we are going to create a Leaflet map with data from CARTO. This will allow us to understand the possibilities of new CARTO.js. You will be learning:</p>
+      <ol class="menu-list u-vspace--24 u-lspace--24">
+        <li class="text is-caption">How to display data from your Builder datasets on a map.</li>
+        <li class="text is-caption">How to create a custom legend that represents data on the map.</li>
+        <li class="text is-caption">How to filter a dataset and create some widgets.</li>
+      </ol>      
+
+      <p class="text is-caption u-vspace--24">If you feel you need more advanced documentation, just dig into the <a href="/full-reference-api/docs/">full reference API</a> or browse the <a href="/full-reference-api/examples/">examples</a>. You can look at the <a href="/full-reference-api/changelog/">changelog</a> too.</p>
+
+      <h3 id="api" class="title is-subheader u-vspace--12 u-tspace--36">Getting an API Key</h3>
+      <p class="text is-caption u-vspace--24">CARTO.js 4.0 requires using an API Key. Browse to your API keys section into <a href="https://carto.com/login" target="_blank">your CARTO account</a>, and you'll find an API key generated in there. You can use this API Key for this guide, but take into account that it has full permissions. Therefore, we recommend you to generate a more limited one in your real projects.</p>
+
+      <h3 id="datasets" class="title is-subheader u-vspace--12 u-tspace--36">Importing the Datasets</h3>
+      <p class="text is-caption u-vspace--24">Before you start working on the map, you need to import a couple of datasets into your Builder account. In this guide we use the following ones:</p>
+      <ul class="guide-list u-vspace--24 u-lspace--24">
+        <li class="text is-caption"><a href="">European countries</a></li>
+        <li class="text is-caption"><a href="">Populated places</a></li>
+      </ul>      
+      <p class="text is-caption u-vspace--24">Just download these two datasets using the links above, and import them by drag & dropping them into Builder. That's all.</p>
+
+      <h3 id="map" class="title is-subheader u-vspace--12 u-tspace--36">Setting up the Leafleft Map</h3>
+      <p class="text is-caption u-vspace--24">The first step is to load CARTO.js and create a good old Leafleft Map. Thus, just starting with pretty basic code.</p>
+      <div class="u-vspace--24 u-tspace--24">
+      {% highlight html %}
+        <html>
+          <head>
+            <script src="http://cdn.carto.com/carto.js/v4/carto.css"></script>
+            <script src="http://cdn.carto.com/carto.js/v4/carto-leaflet.js"></script>
+          </head>
+          <body>
+            <script>
+              var CENTER = [51.505, -0.09];
+              var ZOOM = 3;
+              var map = L.map('map').setView(CENTER, ZOOM);
+              ...
+              // Write the rest of the code here!
+            </script>
+          </body>
+        </html>
+      {% endhighlight %}
+      </div>
+      <p class="text is-caption u-vspace--24">CARTO.js 4.0 uses Leaflet 1.1.0 by default. If you want to use a different version, you can just load it in your HTML before you load CARTO.js.</p>
+      <p class="text is-caption u-vspace--24">Let's now add a couple of TileLayer with the basemap, and some labels that will be displayed on the top. Our basemap is Positron, but you have full control in terms of basemap. Thus, you can use any other basemap from CARTO or from any other provider as well.</p>
+
+      <div class="u-vspace--36 u-tspace--24">
+      {% highlight javascript %} 
+        // base layer
+        L.tileLayer('http://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png', {
+          minZoom: 0,
+          maxZoom: 18,
+          attribution: '&copy; <a href=\"http://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors',
+          subdomains: 'abcd',
+          zIndex: 0
+        }).addTo(map);
+
+        // layer with labels
+        L.tileLayer('http://{s}.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}.png', {
+          minZoom: 0,
+          maxZoom: 18,
+          attribution: '&copy; <a href=\"http://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors',
+          subdomains: 'abcd',
+          zIndex: 2
+        }).addTo(map);
+      {% endhighlight %}
+      </div>
+
+      <h3 id="render" class="title is-subheader u-vspace--12 u-tspace--36">Rendering Data</h3>
+      <p class="text is-caption u-vspace--24">Now it's time to render our own data into the map we've created previously. We first have to prepare the layers and then adding them to the map.</p>
+
+      <h4 id="render-preparing-layers" class="title is-subtitle u-vspace--12">Preparing the layers</h4>
+      <p class="text is-caption u-vspace--24">We now want to render the datasets we imported previously on our map. To accomplish this, you'll need to setup a couple of CartoLayer objects.</p>
+
+      <div class="u-vspace--24 u-tspace--24">
+      {% highlight javascript %}
+        var countriesDataset = new carto.source.Dataset('european_countries_e');
+        var countriesStyle = new carto.style.CartoCSS([
+          '#layer {',
+          '  polygon-fill: #333333',
+          '}'
+        ].join('\n');
+        var countriesLayer = new carto.layer.CartoLayer({
+          id: 'countries',
+          source: countriesDataset,
+          style: countriesStyle
+        });
+      {% endhighlight %}
+      </div>
+
+      <p class="text is-caption u-vspace--24">Basically we declare a Dataset as the source for the CartoLayer object. We're styling the layer too, just using a CartoCSS object with some basic styles.</p>
+
+      <p class="text is-caption u-vspace--24">We can continue creating other layers over the same. Let's create for example another one with a custom SQL query.</p>
+
+      <div class="u-vspace--24 u-tspace--24">
+      {% highlight javascript %}
+        var europeanCities = new carto.source.SQL("SELECT * FROM populated_places WHERE continent='Europe'");
+        var citiesStyle = new carto.style.CartoCSS([
+          '#layer {',
+          '  marker-fill: ramp([population], (#ffc6c4, #f4a3a8, #e38191, #cc607d, #ad466c, #8b3058, #672044)',
+          '}'
+        ].join('\n');
+        var citiesLayer = new carto.layer.CartoLayer({
+          id: 'cities',
+          source: europeanCities,
+          style: citiesStyle
+        });
+      {% endhighlight %}
+      </div>
+
+      <p class="text is-caption u-vspace--24">In this case, we're using a SQL object with a custom SQL query that only selects european cities.</p>
+
+      <p class="text is-caption u-vspace--24">Notice also that we're using a color ramp in the CartoCSS so that we get different colors based on the population of each of the cities.</p>
+
+      <h4 id="render-adding-layers" class="title is-subtitle u-vspace--12">Adding the layers to the map</h4>
+      <p class="text is-caption u-vspace--24">Now that we have our layers setup, displaying them on the map is pretty simple. All you needs is the API Key that you generated previously and your Builder username.</p>
+
+      <div class="u-vspace--24 u-tspace--24">
+      {% highlight javascript %} 
+        L.cartoLayerGroup({
+          apiKey: 'YOUR_API_KEY_HERE',
+          username: 'rochoa',
+          zIndex: 1,
+          layers: [ countriesLayer, citiesLayer ]
+        }).addTo(map);
+      {% endhighlight %}
+      </div>
+
+      <p class="text is-caption u-vspace--24">This code creates a Leaflet layer that extends from TileLayer and combines both CARTO layers.</p>
+
+      <h3 id="tooltips" class="title is-subheader u-vspace--12 u-tspace--36">Setting up Tooltips</h3>
+      <p class="text is-caption u-vspace--24">We want to display a tooltip with some info about cities as users mouses over them.</p>
+
+      <h4 id="tooltips-markup" class="title is-subtitle u-vspace--12">Preparing the Markup for the Popup</h4>
+      <p class="text is-caption u-vspace--24">Let's create some basic markup for the popup.</p>
+      <div class="u-vspace--24 u-tspace--24">
+      {% highlight html %}  
+        <template id="popup">
+          <h1 class="js-name"></h1>
+          <p>Population: <span class="js-population"></span></p>
+        </template>
+      {% endhighlight %}
+      </div>
+
+      <p class="text is-caption u-vspace--24">We'll then use a little function that fills in the template with the data that we'll receive in the feature event.</p>
+      <div class="u-vspace--24 u-tspace--24">
+      {% highlight javascript %}  
+        var getPopupContent = function (data) {
+        var template = document.querySelector('#popup');
+        var name = template.querySelector('.js-name');
+        var population = template.querySelector('.js-population');
+        name.innerText = data.name;
+        population.innerText = data.population;
+        return template.innerHTML;
+        };
+      {% endhighlight %}
+      </div>
+
+      <p class="text is-caption u-vspace--24">Finally, you can create easily a Popup.</p>
+      <div class="u-vspace--24 u-tspace--24">
+      {% highlight javascript %}  
+        var popup = L.popup({});
+      {% endhighlight %}
+      </div>      
+
+      <h4 id="tooltips-binding" class="title is-subtitle u-vspace--12">Binding the Popup to Feature Events</h4>
+      <p class="text is-caption u-vspace--24">CARTO layers trigger several events when the user interacts with the map.</p>
+      <div class="u-vspace--24 u-tspace--24">
+      {% highlight javascript %}  
+        var isPopupOpened = false;
+        cities.on('featureMove', function (mouseEvent) {
+          var latLng = L.latLng(mouseEvent.latlng.lat, mouseEvent.latlng.lng);
+          var content = getPopupContent(mouseEvent.data);
+          popup.setLatLng(latLng).setContent(content);
+          if (!isPopupOpened) {
+            popup.openOn(map);
+            isPopupOpened = true;
+          }
+        });
+
+        cities.on('featureOut', function (mouseEvent) {
+          popup.remove();
+          isPopupOpened = false;
+        });
+      {% endhighlight %}
+      </div>
+
+      <h3 id="legends" class="title is-subheader u-vspace--12 u-tspace--36">Adding a Legend</h3>
+      <p class="text is-caption u-vspace--24">As we explained previously, we are using a color ramp that categorises cities into several buckets depending on its population. Wouldn't it be great if we had access to those categories and the color associated to each of them so that we could display that info in a legend?</p>
+
+      <h4 id="legends-markup" class="title is-subtitle u-vspace--12">Preparing the Markup for the Legend</h4>
+      <p class="text is-caption u-vspace--24">Let's start defining some templates and an element that will contain the markup for the legend.</p>
+
+      <div class="u-vspace--24 u-tspace--24">
+      {% highlight html %}  
+        <template id="populationLegendTemplate">
+          <h1>Population</h1>
+          <ul class="js-items"></ul>
+        </template>
+        <template id="populationLegendItemTemplate">
+          <li>
+            <span class="js-color populationLegendItem-color"></span>
+            From <span class="js-min"></span>
+            to <span class="js-max"></span>
+          </li>
+        </template>
+
+        <div id="populationLegend"></div>
+      {% endhighlight %}
+      </div>
+
+      <p class="text is-caption u-vspace--24">The following helper function will fill in the templates with the style metadata and will return the HTML for the legend.</p>
+
+      <div class="u-vspace--24 u-tspace--24">
+      {% highlight javascript %}  
+        var getPopulationLegendContent = function (styleMetadata) {
+        var template = document.querySelector('#populationLegendTemplate');
+        var itemsTemplate = document.querySelector('#populationLegendItemTemplate');
+        var itemsTemplateItems = itemsTemplate.querySelector('.js-items');
+        var itemColor = itemsTemplate.querySelector('.js-color');
+        var itemMin = itemsTemplate.querySelector('.js-min');
+        var itemMax = itemsTemplate.querySelector('.js-max');  
+
+        itemsTemplateItems.innerHTML = '';
+        
+        var buckets = styleMetadata.getBuckets();
+        buckets.forEach(function (bucket) {
+          itemMin.innerHTML = bucket.min;
+          itemMax.innerHTML = bucket.max;
+          itemColor.style.background = bucket.color;
+          
+          itemsTemplateItems.append(itemsTemplate.innerHTML);
+        });
+        
+        return template.innerHTML;
+        };
+      {% endhighlight %}
+      </div>      
+
+      <h4 id="legends-filling" class="title is-subtitle u-vspace--12">Filling in the Legend with Style Metadata</h4>
+      <p class="text is-caption u-vspace--24">It turns out you can get some metadata from the carto.style.CartoCSS object that we defined earlier. Also, this metadata will change automagically when the source or style of the associated layer changes.</p>
+
+      <div class="u-vspace--24 u-tspace--24">
+      {% highlight javascript %}  
+        var legend = document.querySelector('#populationLegend');
+        var legendControl = L.control({position: 'bottomright'});
+        legendControl.onAdd = function (map) {
+          return legend.el;
+        };
+        legendControl.addTo(map);
+
+        // If style has metadata, we can fill in the legend!
+        if (citiesStyle.hasMetadata()) {
+          legend.innerHTML = getPopulationLegendContent(citiesStyle.getMetadata());
+        }
+
+        // We also want the legend to be refreshed when new metadata is available
+        citiesStyle.on('change:metadata', function (styleMetadata) {
+          legend.innerHTML = getPopulationLegendContent(styleMetadata);
+        });
+      {% endhighlight %}
+      </div>      
+
+      <h3 id="widgets" class="title is-subheader u-vspace--12 u-tspace--36">Creating some Widgets</h3>
+      <p class="text is-caption u-vspace--24">Widgets are a powerful CARTO tool to create custom filters, managing data in new and expanding ways. As the last part of this guide we are now going to create three widgets that show pretty well its power.</p>
+
+      <h4 id="widgets-countries" class="title is-subtitle u-vspace--12">Widget that counts the number of european countries</h4>
+      <p class="text is-caption u-vspace--24">This is a very simple widget that basically means three easy steps: markup, dataview, displaying. Let's start step by step.</p>
+
+      <h4 id="widgets-countries-markup" class="title is-caption u-vspace--12">Preparing the markup for the widget</h4>
+      <p class="text is-caption u-vspace--24">We need some markup that allows us to render data. So, let's create a very simple one.</p>
+
+      <div class="u-vspace--24 u-tspace--24">
+      {% highlight html %}  
+        <template id="formulaWidgetTemplate">
+          <h1 class="js-title"></h1>
+          <p class="js-value"></p>
+        </template>
+
+        <div id="numberOfCountriesWidget"></div>
+      {% endhighlight %}
+      </div>
+
+      <h4 id="widgets-countries-dataview" class="title is-caption u-vspace--12">Setting up a Formula Dataview</h4>
+      <p class="text is-caption u-vspace--24">Dataviews are the mechanism that CARTO.js provides to access the data of a source in a predefined way. In this case, we'll be using a Formula dataview to count the number of countries.</p>
+
+      <div class="u-vspace--24 u-tspace--24">
+      {% highlight javascript %}  
+        var countriesCount = new carto.dataview.Formula({
+        operation: carto.operation.COUNT,
+        synced: false
+        });
+        countriesDataset.addDataview(countriesCount);
+      {% endhighlight %}
+      </div>      
+
+      <p class="text is-caption u-vspace--24">By default, all dataviews for a given source are synced. Synced dataviews will fetch their data when their source changes. We want this widget to count all countries, and that's why we need to set synced as false here.</p>
+
+      <h4 id="widgets-countries-displaying" class="title is-caption u-vspace--12">Displaying the Widget</h4>
+      <p class="text is-caption u-vspace--24">We'll define a little helper function that will generate the markup for the widget using the information from the dataview.</p>
+
+      <div class="u-vspace--24 u-tspace--24">
+      {% highlight javascript %}  
+        var getFormulaWidgetContent = function (title, formulaDataview) {
+          var template = document.querySelector('#formulaWidgetTemplate');
+          var title = template.querySelector('.js-title');
+          var value = template.querySelector('.js-value');
+          
+          title.innerHTML = title;
+          value.innerHTML =  formulaDataview.getValue();
+
+          return template.innerHTML;
+        };
+      {% endhighlight %}
+      </div>
+
+      <p class="text is-caption u-vspace--24">Finally, we'll fill in the widget if the dataview has data and every time that the data changes.</p>
+
+      <div class="u-vspace--24 u-tspace--24">
+      {% highlight javascript %}  
+        var numberOfCountriesWidget = document.querySelector('#numberOfCountriesWidget');
+        if (countriesCount.hasData() {
+          numberOfCountriesWidget.innerHTML = getFormulaWidgetContent('Countries', countriesCount);
+        }
+        countriesCount.on('change:data', function () {
+          numberOfCountriesWidget.innerHTML = getFormulaWidgetContent('Countries', countriesCount);
+        });
+      {% endhighlight %}
+      </div>
+
+      <h4 id="widgets-population" class="title is-subtitle u-vspace--12">Widget that calculates the total population</h4>
+      <p class="text is-caption u-vspace--24">This is an interesting widget that introduces us to the power of filters. In this case we are going to create a widget that calculates the total population of the countries but within the map bounds. Let's see how it works.</p>
+
+      <h4 id="widgets-population-filters" class="title is-caption u-vspace--12">Introducing Filters</h4>
+      <p class="text is-caption u-vspace--24">As we mentioned earlier, dataviews are the way to access data from a given source. Sometimes, you might want to get all the data from the source, and some others you might want to get a filtered view of the data. Then filters begin to enter the scene.</p>
+      <p class="text is-caption u-vspace--24">For this widget, we'll define a dataview that sums the population from all the countries that are visible in the viewport.</p>
+
+      <div class="u-vspace--24 u-tspace--24">
+      {% highlight javascript %}  
+        var boundsFilter = new carto.filter.Bounds(map);
+
+        var totalPopulation = new carto.dataview.Formula({
+          filters: [ boundsFilter ],
+          operation: carto.operation.SUM,
+          column: 'population'
+        });
+        countriesDataset.addDataview(totalPopulation);
+      {% endhighlight %}
+      </div>
+
+      <p class="text is-caption u-vspace--24">Because this dataview has a bounds filter, it will trigger a change:data event whenever the map bounds change (eg: when map is zoomed or panned).</p>
+
+      <p class="text is-caption u-vspace--24">If you wanted to disable this filter, you could do one of two things.</p>
+
+      <div class="u-vspace--24 u-tspace--24">
+      {% highlight javascript %}  
+        // 1. Remove it from the source
+        totalPopulation.removeFilter(boundsFilter);
+
+        // 2. Disable it
+        boundsFilter.disable();
+      {% endhighlight %}
+      </div>
+
+      <h4 id="widgets-population-displaying" class="title is-caption u-vspace--12">Displaying the Widget</h4>
+      <p class="text is-caption u-vspace--24">We'll reuse some of the work that we did earlier. We'll just need some markup for the widget.</p>
+
+      <div class="u-vspace--24 u-tspace--24">
+      {% highlight html %}  
+        <div id="totalPopulationWidget"></div>
+      {% endhighlight %}
+      </div>
+
+      <p class="text is-caption u-vspace--24">And we'll use the dataview and getFormulaWidgetContent function to fill in the widget initially and every time it gets new data (eg: when the viewport changes).</p>
+
+      <div class="u-vspace--24 u-tspace--24">
+      {% highlight javascript %}  
+        var totalPopulationWidget = document.querySelector('#totalPopulationWidget');
+        if (totalPopulation.hasData() {
+          totalPopulationWidget.innerHTML = getFormulaWidgetContent('Population', totalPopulation);
+        }
+        totalPopulation.on('change:data', function () {
+          totalPopulationWidget.innerHTML = getFormulaWidgetContent('Population', totalPopulation);
+        });
+      {% endhighlight %}
+      </div>
+
+      <h4 id="widgets-filters" class="title is-subtitle u-vspace--12">Widget to Filter Countries</h4>
+      <p class="text is-caption u-vspace--24">In this last example, we'll use a category filter to filter the countriesDataset programmatically. We're hard-coding the list of countries to demonstrate that filtering can be accomplished without the need of a dataview. You could use a carto.dataview.Category if you need to get a list with the names of the countries.</p>
+
+      <h4 id="widgets-filters-preparing" class="title is-caption u-vspace--12">Preparing the Filter</h4>
+      <p class="text is-caption u-vspace--24">In this case, we defined a carto.filter.Categories filter that accepts 4 countries initially and add it to countriesDataset. This will filter the map and you should only see those 4 countries. Also, the widget showing the total population should only take into account the population of those 4 countries (as long as they are inside of the map bounds).</p>
+
+     <div class="u-vspace--24 u-tspace--24">
+      {% highlight javascript %}  
+        var filterCountriesByName = new carto.filter.Categories({
+          accept: [ 'Spain', 'France', 'Italy', 'Germany' ]
+        });
+        countriesDataset.addFilter(filterCountriesByName);
+      {% endhighlight %}
+      </div>
+
+      <h4 id="widgets-filters-rendering" class="title is-caption u-vspace--12">Rendering the Widget</h4>
+      <p class="text is-caption u-vspace--24">We now want to render the widget and making it interactive. The following function takes care of rejecting or accepting a country by its name.</p>
+
+     <div class="u-vspace--24 u-tspace--24">
+      {% highlight javascript %}  
+        var toggleCountry = function (country) {
+          if (filterCountriesByName.isAccepted(country)) {
+            filterCountriesByName.reject(country);
+          } else {
+            filterCountriesByName.accept(country);
+          }
+        }
+      {% endhighlight %}
+      </div>
+
+      <p class="text is-caption u-vspace--24 u-tspace--24">The function basically works directly with the category filter to accept or reject a given category.</p>
+
+      <div class="u-vspace--24 u-tspace--24">
+      {% highlight html %}  
+        <div id="countriesWidget">
+          <h1>Countries</h1>
+          <ul>
+            <li onClick="toggleCountry('Spain');">Spain</li>
+            <li onClick="toggleCountry('France');">France</li>
+            <li onClick="toggleCountry('Italy');">Italy</li>
+            <li onClick="toggleCountry('Germany');">Germany</li>
+          </ul>
+        </div>
+      {% endhighlight %}
+      </div>
+
+    </div>
+    <!-- End CONTENT -->
+  </div>
+</section>
+
+
+
