@@ -43,6 +43,14 @@ layout: default
           </ul>
         </li>
         <li class="u-vspace--24">
+          <a class="title is-caption is-regular" href="#country-selector-widget">Creating a country selector widget</a>
+          <ul class="u-tspace--8 u-lspace--12 guide-list">
+            <li class="u-vspace--8"><a class="title is-small is-regular" href="#country-selector-widget-definition">Defining a formula dataview</a></li>
+            <li class="u-vspace--8"><a class="title is-small is-regular" href="#country-selector-widget-reloading">Listening to data changes on the dataview</a></li>
+            <li class="u-vspace--8"><a class="title is-small is-regular" href="#country-selector-widget-adding-to-client">Adding the dataview to the client</a></li>
+          </ul>
+        </li>
+        <li class="u-vspace--24">
           <a class="title is-caption is-regular" href="#formula-widget">Creating a formula widget</a>
           <ul class="u-tspace--8 u-lspace--12 guide-list">
             <li class="u-vspace--8"><a class="title is-small is-regular" href="#formula-widget-definition">Defining a formula dataview</a></li>
@@ -51,12 +59,7 @@ layout: default
           </ul>
         </li>
         <li class="u-vspace--24">
-          <a class="title is-caption is-regular" href="#country-selector-widget">Creating a country selector widget</a>
-          <ul class="u-tspace--8 u-lspace--12 guide-list">
-            <li class="u-vspace--8"><a class="title is-small is-regular" href="#country-selector-widget-definition">Defining a formula dataview</a></li>
-            <li class="u-vspace--8"><a class="title is-small is-regular" href="#country-selector-widget-reloading">Listening to data changes on the dataview</a></li>
-            <li class="u-vspace--8"><a class="title is-small is-regular" href="#country-selector-widget-adding-to-client">Adding the dataview to the client</a></li>
-          </ul>
+          <a class="title is-caption is-regular" href="#conclusion">Conclusion</a>
         </li>
       </ul>
     </div>
@@ -65,35 +68,59 @@ layout: default
     <!-- CONTENT -->
     <div class="grid-cell grid-cell--col8 highlight--dark">
       <h2 id="getting-started" class="title is-title u-vspace--12 u-tspace--12">Guide</h2>
-      <p class="text is-caption u-vspace--24">Welcome to the Carto.js internal release documentation. As you know Carto.js is a JavaScript library that interacts with different CARTO APIs. It is part of the Engine ecosystem.</p> 
-      <p class="text is-caption u-vspace--24">Carto.js allows you to create custom location intelligence applications using the power of CARTO.</p>
+      <p class="text is-caption u-vspace--24">
+        Welcome to the Carto.js internal release documentation. As you know Carto.js
+        is a JavaScript library that allows you to create custom location intelligence
+        applications that leverage the power of CARTO. It is part of the Engine ecosystem.
+      </p> 
 
       <section id="guide">
         <h3 class="title is-subheader u-vspace--12 u-tspace--24">About this Guide</h3>
-        <p class="text is-caption u-vspace--24">In this guide we are going to create a Leaflet map and display data from CARTO on top. This will allow us to understand the possibilities of the new Carto.js. You will be learning:</p>
+        <p class="text is-caption u-vspace--24">
+          In this guide we are going to create a Leaflet map and display data from
+          CARTO on top. This will allow us to understand the possibilities of the
+          new Carto.js. You will be learning:</p>
         <ol class="menu-list u-vspace--24 u-lspace--24">
           <li class="text is-caption">How to display data from your Builder account on a map.</li>
-
           <li class="text is-caption">How to use dataviews to create widgets.</li>
         </ol>
-        <p class="text is-caption u-vspace--24">If you feel you need more advanced documentation, just dig into the <a href="/full-reference-api/docs/">full reference API</a> or browse the <a href="/full-reference-api/examples/">examples</a>. Our <a href="/faqs/">FAQs</a> can help you to find answers for specific concers. You can look at the <a href="/full-reference-api/changelog/">changelog</a> too.</p>
+        <p class="text is-caption u-vspace--24">
+          If you feel you need more advanced documentation, just dig into the
+          <a href="/full-reference-api/docs/">full reference API</a> or browse the
+          <a href="/full-reference-api/examples/">examples</a>. Our <a href="/faqs/">FAQs</a>
+          can help you to find answers for specific concers. You can look at the
+          <a href="/full-reference-api/changelog/">changelog</a> too.
+        </p>
       </section>
 
       <section id="api">
         <h3  class="title is-subheader u-vspace--12 u-tspace--24">Getting an API Key</h3>
-        <p class="text is-caption u-vspace--24">CARTO.js 4.0 requires using an API Key. Browse to your API keys section into <a href="https://carto.com/login" target="_blank">your CARTO account</a>, and you'll find an API key generated in there. You can use this API Key for this guide, but take into account that it has full permissions. Therefore, we recommend you to generate a more limited one in your real projects.</p>
+        <p class="text is-caption u-vspace--24">
+          CARTO.js 4.0 requires using an API Key. Browse to your API keys section into
+          <a href="https://carto.com/login" target="_blank">your CARTO account</a>, and
+          you will find an API key generated in there. You can use this API Key for this guide,
+          but take into account that it has full permissions. Therefore, we recommend you to
+          generate a more limited one in your real projects.</p>
       </section>
 
       <section id="datasets">
         <h3  class="title is-subheader u-vspace--12 u-tspace--24">Importing the Datasets</h3>
-        <p class="text is-caption u-vspace--24">Before you start working on the map, you need to import a couple of datasets that we'll be using in this guide: ne_adm0_europe, and ne_10m_populated_places_simple. They are both available in Builder's Data Library (under Datasets).</p>
-        <p class="text is-caption u-vspace--24">Alternatively, you can download them using the following links:
+        <p class="text is-caption u-vspace--24">
+          Before you start working on the map, you need to import a couple of datasets that we
+          will be using throughout this guide into your Builder account. They are both available
+          in Builder's Data Library, under the 'Datasets' section.
+        </p>
+        <p class="text is-caption u-vspace--24">
+          Alternatively, you can download them using the following links:
         </p>
         <ul class="guide-list u-vspace--24 u-lspace--24">
-          <li class="text is-caption"><a href="https://carto.com/dataset/ne_adm0_europe" target="_blank">European countries</a></li>
-          <li class="text is-caption"><a href="https://carto.com/dataset/ne_10m_populated_places_simple" target="_blank">Populated places</a></li>
-        </ul>      
-        <p class="text is-caption u-vspace--24">Just download them from the above mentioned links and import them to your account by drag & dropping them into Builder. That's all.</p>
+          <li class="text is-caption"><a href="https://carto.com/dataset/ne_adm0_europe" target="_blank">European countries (ne_adm0_europe)</a></li>
+          <li class="text is-caption"><a href="https://carto.com/dataset/ne_10m_populated_places_simple" target="_blank">Populated places (ne_10m_populated_places_simple)</a></li>
+        </ul>
+        <p class="text is-caption u-vspace--24">
+          Just download them from the above mentioned links and import them to your account
+          by drag & dropping them into Builder. That's all.
+        </p>
       </section>
 
       <section id="setting-up-map">
@@ -209,8 +236,8 @@ L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{
           </div>
           <p class="text is-caption u-vspace--24">
             We used simple <code>L.tileLayer</code> layers to create a layer for the basemap,
-            and a layer with labels that will be on top of other layers (thanks to the <code>zIndex</code>
-            property).
+            and a layer with labels that will be on top of other layers (thanks to the
+            <code>zIndex</code> property).
           </p>
         </section>
       </section>
@@ -294,8 +321,9 @@ var populatedPlaces = new carto.layer.Layer(populatedPlacesSQL, populatedPlacesS
           <p class="text is-caption u-vspace--24">
             This second layer uses a more complex type of data source for the layer.
             <code>carto.source.SQL</code> gives you full flexibility to determine the data
-            that you want to display in a layer. In this case, we are composing a <code>SELECT</code>
-            statement that selects populated cities in Europe. As you'll learn  
+            that you want to display in a layer. In this case, we are composing a
+            <code>SELECT</code> statement that selects populated cities in Europe. As you will
+            learn later, you can change this query at runtime.
           </p>
         </section>
 
@@ -386,62 +414,23 @@ populatedPlaces.on('featureOut', function (featureEvent) {
         </section>
       </section>
 
-      <section id="formula-widget">
-        <h3 class="title is-subheader u-vspace--12 u-tspace--24">Creating a formula widget</h3>
-        <p class="text is-caption u-vspace--24">Section description</p>
-
-        <section id="formula-widget-definition">
-          <h4 class="title is-subtitle u-vspace--12">Defining a formula dataview</h4>
-          <p class="text is-caption u-vspace--24">Subsection description</p>
-          <div class="u-vspace--24 u-tspace--24">
-{% highlight js %}
-var averagePopulation = new carto.dataview.Formula(populatedPlacesSQL, 'pop_max', {
-  operation: carto.operation.AVG
-});
-{% endhighlight %}
-          </div>
-          <p class="text is-caption u-vspace--24">Explanation of snippet</p>
-        </section>
-
-        <section id="formula-widget-reloading">
-          <h4 class="title is-subtitle u-vspace--12">Listening to data changes on the dataview</h4>
-          <p class="text is-caption u-vspace--24">Subsection description</p>
-          <div class="u-vspace--24 u-tspace--24">
-{% highlight js %}
-averagePopulation.on('dataChanged', function (newData) {
-  refreshAveragePopulationWidget(newData.result);
-});
-
-var refreshAveragePopulationWidget = function (avgPopulation) {
-  var $widget = document.querySelector('#avgPopulationWidget');
-  var $averagePopulation = $widget.querySelector('.js-average-population');
-  $averagePopulation.innerText = Math.floor(avgPopulation);
-};
-
-{% endhighlight %}
-          </div>
-          <p class="text is-caption u-vspace--24">Explanation of snippet</p>
-        </section>
-
-        <section id="formula-widget-adding-to-client">
-          <h4 class="title is-subtitle u-vspace--12">Adding the dataview to the client</h4>
-          <p class="text is-caption u-vspace--24">Subsection description</p>
-          <div class="u-vspace--24 u-tspace--24">
-{% highlight js %}
-client.addDataview(averagePopulation);
-{% endhighlight %}
-          </div>
-          <p class="text is-caption u-vspace--24">Explanation of snippet</p>
-        </section>
-      </section>
-
-      <section id="ountry-selector-widget">
+      <section id="country-selector-widget">
         <h3 class="title is-subheader u-vspace--12 u-tspace--24">Creating a country selector widget </h3>
-        <p class="text is-caption u-vspace--24">Section description</p>
+        <p class="text is-caption u-vspace--24">
+          This part of the guide will teach you how to get some data from one of
+          the data sources we defined previously to display a country selector. 
+          Selecting a country will highlight that country in the map and filter the
+          populated places.
+        </p>
 
         <section id="country-selector-widget-definition">
           <h4 class="title is-subtitle u-vspace--12">Defining a category dataview</h4>
-          <p class="text is-caption u-vspace--24">Subsection description</p>
+          <p class="text is-caption u-vspace--24">
+            Dataviews are the mechanism Carto.js provides to access the data from a
+            data source (dataset or SQL query) in a particular way (eg: list of categories,
+            result of a formula, etc.). We will be using a <code>carto.dataview.Category</code>
+            dataview to get the names of the European countries in our dataset:
+          </p>
           <div class="u-vspace--24 u-tspace--24">
 {% highlight js %}
 var countriesDataview = new carto.dataview.Category(europeanCountriesDataset, 'admin', {
@@ -449,12 +438,21 @@ var countriesDataview = new carto.dataview.Category(europeanCountriesDataset, 'a
 });
 {% endhighlight %}
           </div>
-          <p class="text is-caption u-vspace--24">Explanation of snippet</p>
+          <p class="text is-caption u-vspace--24">
+            This type of dataview expects a data source, the name of the column with the
+            categories, and some options. Results are limitted by default, so we are 
+            specifying a limit of 100 categories to make sure all country names are returned.
+          </p>
         </section>
 
         <section id="country-selector-widget-reloading">
           <h4 class="title is-subtitle u-vspace--12">Listening to data changes on the dataview</h4>
-          <p class="text is-caption u-vspace--24">Subsection description</p>
+          <p class="text is-caption u-vspace--24">
+            In order to know when a dataview has new data (eg: right after it has been added to the
+            client or when its source has changed), you should listen to the <code>dataChanged</code>
+            event. This event will give you an object with all the categories and some extra
+            information.
+          </p>
           <div class="u-vspace--24 u-tspace--24">
 {% highlight js %}
 countriesDataview.on('dataChanged', function (newData) {
@@ -514,21 +512,109 @@ var filterPopulatedPlacesByCountry = function (admin) {
 };
 {% endhighlight %}
           </div>
-          <p class="text is-caption u-vspace--24">Explanation of snippet</p>
+          <p class="text is-caption u-vspace--24">
+            As you might see, this snippet is generating the list of country names in
+            alphabetical order from the <code>dataChanged</code> parameter, and using a function
+            that populates the <code>select</code> with them.
+          </p>
+          <p class="text is-caption u-vspace--24">
+            When a country is selected, two functions are invoked: one that highlights the
+            selected country by setting a new CartoCSS to the layer (<code>highlightCountry</code>),
+            and another one that filters the cities by changing the SQL query
+            (<code>filterPopulatedPlacesByCountry</code>).
+          </p>
         </section>
 
         <section id="country-selector-widget-adding-to-client">
           <h4 class="title is-subtitle u-vspace--12">Adding the dataview to the client</h4>
-          <p class="text is-caption u-vspace--24">Subsection description</p>
+          <p class="text is-caption u-vspace--24">
+            The dataview needs to be added to the client to start fetching data from
+            CARTO.
+          </p>
           <div class="u-vspace--24 u-tspace--24">
 {% highlight js %}
 client.addDataview(countriesDataview);
 {% endhighlight %}
           </div>
-          <p class="text is-caption u-vspace--24">Explanation of snippet</p>
         </section>
       </section>
 
+      <section id="formula-widget">
+        <h3 class="title is-subheader u-vspace--12 u-tspace--24">Creating a formula widget</h3>
+        <p class="text is-caption u-vspace--24">
+          Now that you have a working country selector, we are going to work on a little
+          widget that will display the average max population of the populated places for the
+          selected country (or all if no country is selected).
+        </p>
+
+        <section id="formula-widget-definition">
+          <h4 class="title is-subtitle u-vspace--12">Defining a formula dataview</h4>
+          <p class="text is-caption u-vspace--24">
+             The type of dataview that will allow you to execute some aggregate functions
+             (count, sum, average, max, min) on a data source is
+             <code>carto.dataview.Formula</code>:
+          </p>
+          <div class="u-vspace--24 u-tspace--24">
+{% highlight js %}
+var averagePopulation = new carto.dataview.Formula(populatedPlacesSQL, 'pop_max', {
+  operation: carto.operation.AVG
+});
+{% endhighlight %}
+          </div>
+          <p class="text is-caption u-vspace--24">
+            The <code>averagePopulation</code> dataview will trigger a <code>dataChanged</code>
+            event everytime a new average has been calculated.
+          </p>
+        </section>
+
+        <section id="formula-widget-reloading">
+          <h4 class="title is-subtitle u-vspace--12">Listening to data changes on the dataview</h4>
+          <p class="text is-caption u-vspace--24">
+            As you previously learnt, the <code>dataChanged</code> event will allow you
+            to get the result of the aggregate function and use it in unthinkable ways.
+          </p>
+          <div class="u-vspace--24 u-tspace--24">
+{% highlight js %}
+averagePopulation.on('dataChanged', function (newData) {
+  refreshAveragePopulationWidget(newData.result);
+});
+
+var refreshAveragePopulationWidget = function (avgPopulation) {
+  var $widget = document.querySelector('#avgPopulationWidget');
+  var $averagePopulation = $widget.querySelector('.js-average-population');
+  $averagePopulation.innerText = Math.floor(avgPopulation);
+};
+
+{% endhighlight %}
+          </div>
+          <p class="text is-caption u-vspace--24">
+            This snippet is basically refreshing the averaged population widget every
+            time a new average is available (for example, when a new country is selected).
+          </p>
+        </section>
+
+        <section id="formula-widget-adding-to-client">
+          <h4 class="title is-subtitle u-vspace--12">Adding the dataview to the client</h4>
+          <p class="text is-caption u-vspace--24">
+            As we explained before, to get a full working dataview, we just have to
+            add it to our client:
+          </p>
+          <div class="u-vspace--24 u-tspace--24">
+{% highlight js %}
+client.addDataview(averagePopulation);
+{% endhighlight %}
+          </div>
+        </section>
+
+        <section id="conclusion">
+          <h3 class="title is-subheader u-vspace--12 u-tspace--24">Conclusion</h3>
+          <p class="text is-caption u-vspace--24">
+            We hope you found this tutorial useful and gave you a good overview of Carto.js.
+            We recommend you head over to the <a href='./examples/'>Examples</a> section to 
+            learn a bit more about the library.
+          </p>
+        </section>
+      </section>
     </div>
     <!-- End CONTENT -->
   </div>
