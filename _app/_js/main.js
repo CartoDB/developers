@@ -8,3 +8,7 @@ window.addEventListener('scroll', function() {
 		$('.js-Header .js-Navbar--fixed').removeClass(' Navbar--fixed is-active');
     }
 });
+
+$(document).ready(function () {
+	var clip = new Clipboard('.clip');
+});
