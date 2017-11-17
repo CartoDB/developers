@@ -285,11 +285,8 @@ client.getLeafletLayer().addTo(map);
           <p class="text is-caption u-vspace--24">Subsection description</p>
           <div class="u-vspace--24 u-tspace--24">
 {% highlight js %}
-var popup;
+var popup = L.popup();
 populatedPlaces.on('featureOver', function (featureEvent) {
-  if (!popup) {
-    popup = L.popup();
-  }
   popup.setLatLng(featureEvent.latLng);
   popup.setContent(featureEvent.data.name);
   popup.openOn(map);
@@ -305,11 +302,8 @@ populatedPlaces.on('featureOver', function (featureEvent) {
           <div class="u-vspace--24 u-tspace--24">
 {% highlight js %}
 populatedPlaces.on('featureOut', function (featureEvent) {
-  if (popup) {
-    popup.removeFrom(map);
-  }
+  popup.removeFrom(map);
 });
-
 {% endhighlight %}
           </div>
           <p class="text is-caption u-vspace--24">Explanation of snippet</p>
