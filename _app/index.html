@@ -98,18 +98,24 @@ layout: default
 
       <section id="setting-up-map">
         <h3 class="title is-subheader u-vspace--12 u-tspace--24">Setting up the map</h3>
-        <p class="text is-caption u-vspace--24">Section description</p>
+        <p class="text is-caption u-vspace--24">
+          At the end of this section you will have an HTML file with a Leaflet Map showing
+          CARTO's Voyager basemap and some nice labels on top. 
+        </p>
 
-        <section id="#application-skeleton">
+        <section id="application-skeleton">
           <h4 class="title is-subtitle u-vspace--12">Application skeleton</h4>
-          <p class="text is-caption u-vspace--24">We'll start with the following HTML skeleton:</p>
+          <p class="text is-caption u-vspace--24">
+            You can create an HTML file using your favourite text editor and paste
+            the following skeleton for this tutorial:
+          </p>
           <div class="u-vspace--24 u-tspace--24">
 {% highlight html %}
 <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8">
-    <title>CARTO.js Guide</title>
+    <title>Carto.js Guide</title>
 
     <!-- Include Leaflet 1.2.0 Library -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.2.0/dist/leaflet.css" />
@@ -155,23 +161,36 @@ layout: default
 </html>
 {% endhighlight %}
           </div>
-          <p class="text is-caption u-vspace--24">Explanation of snippet</p>
+          <p class="text is-caption u-vspace--24">
+            As you can see, the first thing we're doing is loading Leaflet 1.2.0. Carto.js
+            assumes Leaflet is loaded in <code>window.L</code>. The library checks if the
+            version of Leaflet is compatible and it will throw an error in case it isn't.
+          </p>
+          <p class="text is-caption u-vspace--24">
+            The app skeleton also loads Carto.js, adds some elements and defines a <code>script</code>
+            tag where you'll write all the Javascript code to make the example work.
+          </p>
         </section>
 
-        <section id="#creating-the-leaflet-map">
+        <section id="creating-the-leaflet-map">
           <h4 class="title is-subtitle u-vspace--12">Creating the Leaflet Map</h4>
-          <p class="text is-caption u-vspace--24">Subsection description</p>
+          <p class="text is-caption u-vspace--24">
+            Carto.js apps start from a <a href="http://leafletjs.com/" target="_blank">Leaflet</a> or Google Maps map. In this case we'll be
+            using a basic Leaflet map:
+          </p>
           <div class="u-vspace--24 u-tspace--24">
 {% highlight js %}
 var map = L.map('map').setView([58.722598828043395, 18.544921875000004], 4);
 {% endhighlight %}
           </div>
-          <p class="text is-caption u-vspace--24">Explanation of snippet</p>
         </section>
 
-        <section id="#map-adding-basemap-layers">
+        <section id="map-adding-basemap-layers">
           <h4 class="title is-subtitle u-vspace--12">Adding basemap and labels layers</h4>
-          <p class="text is-caption u-vspace--24">Subsection description</p>
+          <p class="text is-caption u-vspace--24">
+            You have full control over the map so you could potentially add any layer to
+            to the map. In this case, we'll be using one of <a href="https://carto.com/location-data-services/basemaps/" target="_blank">CARTO's basemaps</a>: Voyager.
+          </p>
           <div class="u-vspace--24 u-tspace--24">
 {% highlight js %}
 // Adding Voyager Basemap
@@ -188,18 +207,21 @@ L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{
 }).addTo(map);
 {% endhighlight %}
           </div>
-          <p class="text is-caption u-vspace--24">Explanation of snippet</p>
+          <p class="text is-caption u-vspace--24">
+            We used simple <code>L.tileLayer</code> layers to create a layer for the basemap,
+            and a layer with labels that will be on top of other layers (thanks to the <code>zIndex</code>
+            property).
+          </p>
         </section>
       </section>
 
       <section id="client">
-<<<<<<< HEAD
         <h3 class="title is-subheader u-vspace--12 u-tspace--24">Defining a <code>carto.Client</code></h3>
-=======
-        <h3 class="title is-subheader u-vspace--12 u-tspace--24">Defining a Client</h3>
->>>>>>> contents-internal-release
-        <p class="text is-caption u-vspace--24">Section description</p>
-
+        <p class="text is-caption u-vspace--24">
+          <code>carto.Client</code> is the entry point to Carto.js. It will handle the
+          communication between your app and your CARTO account, which will be defined
+          by your API key and your username.
+        </p>
         <div class="u-vspace--24 u-tspace--24">
 {% highlight js %}
 var client = new carto.Client({
@@ -208,13 +230,19 @@ var client = new carto.Client({
 });
 {% endhighlight %}
         </div>
-        <p class="text is-caption u-vspace--24">Explanation of snippet</p>
+        <p class="text is-caption u-vspace--24">
+          <strong>Warning!</strong> Don't forget to replace YOUR_API_KEY_HERE and
+          YOUR_USERNAME_HERE with your own API key and username!
+        </p>
       </section>
 
       <section id="layers">
         <h3 class="title is-subheader u-vspace--12 u-tspace--24">Displaying data on the map</h3>
-        <p class="text is-caption u-vspace--24">Section description</p>
-
+        <p class="text is-caption u-vspace--24">
+          Displaying data hosted on your CARTO account in the form of layers is the
+          main feature of Carto.js. This section you will be adding a couple of layers
+          to the map.
+        </p>
         <section id="defining-layers">
           <h4 class="title is-subtitle u-vspace--12">Defining the layers</h4>
           <p class="text is-caption u-vspace--24">Subsection description</p>
@@ -290,11 +318,8 @@ client.getLeafletLayer().addTo(map);
           <p class="text is-caption u-vspace--24">Subsection description</p>
           <div class="u-vspace--24 u-tspace--24">
 {% highlight js %}
-var popup;
+var popup = L.popup();
 populatedPlaces.on('featureOver', function (featureEvent) {
-  if (!popup) {
-    popup = L.popup();
-  }
   popup.setLatLng(featureEvent.latLng);
   popup.setContent(featureEvent.data.name);
   popup.openOn(map);
@@ -310,11 +335,8 @@ populatedPlaces.on('featureOver', function (featureEvent) {
           <div class="u-vspace--24 u-tspace--24">
 {% highlight js %}
 populatedPlaces.on('featureOut', function (featureEvent) {
-  if (popup) {
-    popup.removeFrom(map);
-  }
+  popup.removeFrom(map);
 });
-
 {% endhighlight %}
           </div>
           <p class="text is-caption u-vspace--24">Explanation of snippet</p>

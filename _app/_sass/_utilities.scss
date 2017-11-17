@@ -11,6 +11,10 @@
 
 
 .grid-wrapper {
-	position: relative;
-  min-height: 100%;
+    position: relative;
+    min-height: 100%;
+}
+
+.u-ellipsis {
+	@include ellipsis();
 }

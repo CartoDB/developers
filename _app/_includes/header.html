@@ -1,65 +1,6 @@
 <header class="header is-bgDocsPurple js-Header">
-  <nav class="Navbar js-Navbar js-Navbar--fixed">
-  <div class="Navbar-inner container">
-    <div class="Navbar-header">
-      <a class="Logo js-Navbar-logo u-rspace--40" href="/full-reference-api/">
-        <div class="Logo--negative">
-          {% include hangaralpha/logos/logo_carto_negative.svg %}
-        </div>
-        <div class="Logo--positive">
-          {% include hangaralpha/logos/logo_carto_positive.svg %}
-        </div>
-      </a>
-    </div>
+  {% include navbar.html %}
 
-    <div class="Navbar-collapse">
-      <ul class="Navbar-list">
-        <li class="Navbar-item">
-          <a href="{{ site.baseurl }}/" class="Navbar-link title is-regular is-small {% if page.url == '/'%}is-bold{% endif %}">
-            Guide
-          </a>
-        </li>
-
-        <li class="Navbar-item">
-          <a href="{{ site.baseurl }}/faqs/" class="Navbar-link title is-regular is-small {% if page.url == '/faqs/'%}is-bold{% endif %}">
-            FAQs
-          </a>
-        </li>
-
-        <li class="Navbar-item">
-          <a href="{{ site.baseurl }}/docs/" class="Navbar-link title is-regular is-small  {% if page.url == '/docs/'%}is-bold{% endif %}">
-            Full Reference API
-          </a>
-        </li>
-
-        <li class="Navbar-item">
-          <a href="{{ site.baseurl }}/examples/" class="Navbar-link title is-regular is-small {% if page.url contains '/examples/'%}is-bold{% endif %}">
-            Examples
-          </a>
-        </li>
-        <li class="Navbar-item">
-          <a href="{{ site.baseurl }}/changelog/" class="Navbar-link title is-regular is-small {% if page.url contains '/changelog/'%}is-bold{% endif %}">
-            Changelog
-          </a>
-        </li>
-      </ul>
-
-    </div>
-
-
-
-    <div class="Navbar-list">
-      <a class="Logo js-Navbar-logo u-rspace--40" href="/full-reference-api/">
-        <div class="Logo--negative">
-          {% include tags/tag-negative.svg %}
-        </div>
-        <div class="Logo--positive">
-          {% include tags/tag-positive.svg %}
-        </div>
-      </a>
-    </div>
-  </div>
-</nav>
   {% if page.url == "/" %}
   <div class="header-inner">
     <div class="grid container u-noPadding">
