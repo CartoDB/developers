@@ -22,8 +22,10 @@
             
 
             <!-- DESCRIPTION -->
-            {% for description in include.item.description.children[0].children%}
-            <p>{{ description.value }}</p>
+            {% for children in include.item.description.children %}
+                {% for description in children.children %}
+                <p>{{ description.value }}</p>
+                {% endfor %}
             {% endfor %}
 
             <!-- PARAMS -->
@@ -44,13 +46,6 @@
                 Type {{ include.item.returns[0].type.name }}
                 {% endihighlight %}
              {% endif %}
-
-                <!-- EXTENDS -->
-            {% if extends_tag.size > 0 %}
-                {% ihighlight javascript %}
-                Extends {{ extends_tag.name }}
-                {% endihighlight %}
-            {% endif %}
 
 
             {% if include.item.examples != empty %}
