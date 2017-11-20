@@ -167,3 +167,23 @@ table.subparamsTable {
 .is-DocsGreen {
   color: #1FAC06;
 }
+
+.Navbar.Navbar--fixed.is-active .Logo--positive {
+  display: none;
+}
+
+.Navbar.Navbar--fixed.is-active .Logo--negative {
+  display: block;  
+}
+
+.Navbar.Navbar--fixed.is-active {
+  background: #5300CC;
+}
+
+.Navbar.Navbar--fixed.is-active .Navbar-link {
+  color: #ffffff;
+}
+
+.Navbar--fixed {
+    border-bottom: 0;
+}

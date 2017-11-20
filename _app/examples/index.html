@@ -6,6 +6,48 @@ layout: default
     <!-- SIDEBAR -->
     <div class="grid-cell grid-cell--col3">
       <ul class="u-tspace--48">
+        <li class="u-vspace--16">
+          <a class="title is-caption is-regular"
+             onclick="renderExample('Basic', 'Create a map and render data.', 'basic');">
+            Basic
+          </a>
+        </li>
+        <li class="u-vspace--16">
+          <a class="title is-caption is-regular"
+             onclick="renderExample('Formula Dataview', 'Use a formula dataview filtering over a map.', 'formula-dataview');">
+            Formula Dataview
+          </a>
+        </li>
+        <li class="u-vspace--16">
+          <a class="title is-caption is-regular"
+             onclick="renderExample('Category Popups', 'Use category dataview with custom data.', 'category-dataview');">
+            Category Pop-ups
+          </a>
+        </li>
+        <li class="u-vspace--16">
+          <a class="title is-caption is-regular"
+             onclick="renderExample('Histogram Dataview', 'Create a histogram dataview over a map.', 'histogram-dataview');">
+            Histogram Dataview
+          </a>
+        </li>
+        <li class="u-vspace--16">
+          <a class="title is-caption is-regular"
+             onclick="renderExample('Interactivity', 'Add interactivity over actions on the map. Just hover the points and enjoy.', 'interactivity');">
+            Interactivity
+          </a>
+        </li>
+        <li class="u-vspace--16">
+          <a class="title is-caption is-regular"
+             onclick="renderExample('Custom Bounding Box', 'Create a custom bounding box filter.', 'bounding-box-filter');">
+            Custom Bounding Box
+          </a>
+        </li>
+        <li class="u-vspace--16">
+          <a class="title is-caption is-regular"
+             onclick="renderExample('Errors', 'Display and manage errors.', 'errors');">
+            Errors
+          </a>
+        </li>
         {% for example in site.data.examples.publish %}
             <li class="u-vspace--16">
               <a class="title is-caption is-regular" href="#example-{{ example.title | replace: ' ', '-' | downcase }}">{{example.title}}</a>
