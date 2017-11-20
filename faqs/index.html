@@ -193,16 +193,16 @@
           <a class="title is-caption is-regular" href="#api-keys">Do I need an API key?</a>
         </li>
         <li class="u-vspace--16">
-          <a class="title is-caption is-regular" href="#manage-api-keys">How do I manage my API keys?</a>
+          <a class="title is-caption is-regular" href="#manage-api-keys">How do I get an API key?</a>
+        </li>
+        <li class="u-vspace--16">
+          <a class="title is-caption is-regular" href="#privacy-api-keys">What are the permissions for an API key?</a>
         </li>
         <li class="u-vspace--16">
           <a class="title is-caption is-regular" href="#pay-api-keys">How do I pay for my API keys?</a>
         </li>
         <li class="u-vspace--16">
-          <a class="title is-caption is-regular" href="#viz-json">Can I still use Viz.json?</a>
-        </li>
-        <li class="u-vspace--16">
-          <a class="title is-caption is-regular" href="#viz-json-roadmap">Is Viz.json on the product roadmap?</a>
+          <a class="title is-caption is-regular" href="#viz-json">Can I still use cartodb.createVis and viz.json URLs</a>
         </li>
         <li class="u-vspace--16">
           <a class="title is-caption is-regular" href="#named-maps">Can I still use Named Maps?</a>
@@ -211,7 +211,10 @@
           <a class="title is-caption is-regular" href="#this-release">Which are the main features of this release?</a>
         </li>
         <li class="u-vspace--16">
-          <a class="title is-caption is-regular" href="#library-roadmap">Can I know the library roadmap?</a>
+          <a class="title is-caption is-regular" href="#whats-next">What is next?</a>
+        </li>
+        <li class="u-vspace--16">
+          <a class="title is-caption is-regular" href="#library-roadmap">Is the roadmap public?</a>
         </li>
       </ul>
     </div>
@@ -229,72 +232,76 @@
         <h3 id="api-keys" class="title is-subheader u-vspace--12 u-tspace--36">Do I need an API key?</h3>
         <p class="text is-caption u-vspace--24">Yes, you do.</p>
 
-        <p class="text is-caption u-vspace--24">Carto.js 4.0 requires the use of an API key. You need to introduce it as the very first step. API key is one of the main arguments of a new object carto.Client. Let's see how you would define a new one.</p>
+        <p class="text is-caption u-vspace--24">Carto.js 4.0 requires the use of an API key. You need to introduce it as the very first step. API key is one of the arguments of a new object <code>carto.Client</code>. Let's see how you would define a new one.</p>
 
         <div class="u-vspace--24 u-tspace--24">
-    <figure class="highlight"><pre><code class="language-js" data-lang="js">    <span class="kd">var</span> <span class="nx">client</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Client</span><span class="p">({</span>
-      <span class="na">apiKey</span><span class="p">:</span> <span class="s1">'YOUR_API_KEY_HERE'</span><span class="p">,</span>
-      <span class="na">username</span><span class="p">:</span> <span class="s1">'YOUR_USERNAME_HERE'</span>
-    <span class="p">});</span>
-    </code></pre></figure>
+<figure class="highlight"><pre><code class="language-js" data-lang="js"><span class="kd">var</span> <span class="nx">client</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Client</span><span class="p">({</span>
+  <span class="na">apiKey</span><span class="p">:</span> <span class="s1">'YOUR_API_KEY_HERE'</span><span class="p">,</span>
+  <span class="na">username</span><span class="p">:</span> <span class="s1">'YOUR_USERNAME_HERE'</span>
+<span class="p">});</span></code></pre></figure>
           </div>
 
         <p class="text is-caption u-vspace--24">You can dig into the <a href="/full-reference-api/docs/">full reference API</a> to know more details about this object and its role as the starting point in a Carto.js application.</p>
       </section>
 
       <section id ="manage-api-keys">
-        <h3 class="title is-subheader u-vspace--12 u-tspace--36">How do I manage my API keys?</h3>
+        <h3 class="title is-subheader u-vspace--12 u-tspace--36">How do I get an API key?</h3>
         <p class="text is-caption u-vspace--24">As always.</p>
-        <p class="text is-caption u-vspace--24">Carto.js 4.0 means no new management of API keys. Your API key is the same you have been using so far. You can find it  browsing to your API keys section into <a href="https://carto.com/login" target="_blank">your CARTO account</a>, and you'll find an API key generated in there.</p>
-        <p class="text is-caption u-vspace--24">Well, we are already working on a new API Authentication layer as a part of our product roadmap. We want to give you more capabilities and granularity to build better projects. Anyway this new layer won't mean any changes, so that you will keep using and creating apps as always. We will involve you in its internal release, as soon as we feel that this new component is ready.</p>
+        <p class="text is-caption u-vspace--24">Nothing changed here. Head over to your API keys section into <a href="https://carto.com/login" target="_blank">your CARTO account</a> and you will see an automatically generated API key. You can request new API keys at any given time.</p>
+      </section>
+
+      <section id ="privacy-api-keys">
+        <h3 class="title is-subheader u-vspace--12 u-tspace--36">What are the permissions for an API key?</h3>
+        <p class="text is-caption u-vspace--24">Full control permission.</p>
+        <p class="text is-caption u-vspace--24">For the time being, API keys give your apps full access to CARTO services. We are working on a new Authentication system that will allow you to customise API key permissions in a more granular and secure way. Things will not change at the Carto.js side when this new system will be in place. We will make sure you are involved in the internal release of this new system when it is ready.</p>
       </section>
 
       <section id="pay-api-keys">
         <h3 id="pay-api-keys" class="title is-subheader u-vspace--12 u-tspace--36">How do I pay for my API keys?</h3>
         <p class="text is-caption u-vspace--24">As always.</p>
-        <p class="text is-caption u-vspace--24">Carto.js 4.0 means no changes in terms of costs or paymens of your CARTO use. Your plan is not affected by this new library version.</p>
-        <p class="text is-caption u-vspace--24">As mentioned above, we are already working on a new API Authentication layer as a part of our product roadmap. That component won't mean neither any change in terms of costs or payments.</p>
+        <p class="text is-caption u-vspace--24">Carto.js 4.0 means no changes in terms of costs or paymens of your CARTO use. Your plan is not affected by this new library version. As mentioned above, we are already working on a new Authentication system as part of our product roadmap. This new system will not incur in additional costs for you.</p>
       </section>
 
       <section id="viz-json">
-        <h3 class="title is-subheader u-vspace--12 u-tspace--36">Can I still use Viz.json?</h3>
+        <h3 class="title is-subheader u-vspace--12 u-tspace--36">Can I still use <code>cartodb.createVis</code> and viz.json URLs?</h3>
         <p class="text is-caption u-vspace--24">No, you can't. For now.</p>
-        <p class="text is-caption u-vspace--24">Viz.json has been great so far. It basically simplified the management of information about center, zoom, layers, and so on, using a file mechanism that was very effective given the capabilities of previous library versions.</p>
-        <p class="text is-caption u-vspace--24">Carto.js 4.0 precisely wants to boost capabilities, giving you more power and flexibility to manage everything as you wish. That means you can do more programmatically. We have decided to develop a more low level library, thus more flexible and powerful, and not so Builder centric.</p>
-        <p class="text is-caption u-vspace--24">If you want to know more about API design and purpose, dig into the <a href="/full-reference-api/docs/">full reference api introducion</a>.</p>
-      </section>
-
-      <section id="viz-json-roadmap">
-        <h3 class="title is-subheader u-vspace--12 u-tspace--36">Is Viz.json on the product roadmap?</h3>
-        <p class="text is-caption u-vspace--24">Yes, it is.</p>
-        <p class="text is-caption u-vspace--24">We know Viz.json has been useful as a starting point, avoiding some technical details. We don't want to lose it. We do care about the developer experience, and therefore we understand this kind of facilities are really welcome.</p>
-        <p class="text is-caption u-vspace--24">Well, we don't want to constrain Engine capabilities with a too Builder centric approach. We want you to have more possibilities integrating more tools and data, so that you can orchestate all of your requirements through CARTO.</p>
+        <p class="text is-caption u-vspace--24"><code>cartodb.createVis</code> and viz.json URLs were very convenient. This mechanism allowed developers to prototype a map using Editor (former version of Builder) and have a customizable app skeleton within minutes.
+        <p class="text is-caption u-vspace--24">In Carto.js 4.0 we are taking a more programmatic, low level approach, and not so centered around Builder. This is the main reason why we have not implemented this yet. We believe it is really useful so we will think of something similar in the near future.</p>
       </section>
 
       <section id="named-maps">
         <h3 class="title is-subheader u-vspace--12 u-tspace--36">Can I still use Named Maps?</h3>
-        <p class="text is-caption u-vspace--24">No, you can't.</p>
-        <p class="text is-caption u-vspace--24">Explanation.</p>
+        <p class="text is-caption u-vspace--24">No, you can not.</p>
+        <p class="text is-caption u-vspace--24">Named Maps was a powerful and popular feature. At the same, we know that it was not very easy to use. Named maps were designed as a workaround for some of the limitations of our API keys. Named maps will be replaced by our new, easier to use, Authentication system.</p>
       </section>
 
       <section id="this-release">
-        <h3 class="title is-subheader u-vspace--12 u-tspace--36">Which are the main features of this release?</h3>
-        <p class="text is-caption u-vspace--24">This new library allows you to create your own Location Intelligence applications that has similar capabilities of CARTO Builder.</p>
+        <h3 class="title is-subheader u-vspace--12 u-tspace--36">What are the main features of this release?</h3>
+        <p class="text is-caption u-vspace--24">This new library allows you to create custom Location Intelligence applications using Builder capabilities.</p>
         <p class="text is-caption u-vspace--24">Highlights of this release include the ability to:</p>
         <ol class="menu-list u-vspace--24 u-lspace--24">
           <li class="text is-caption">Display data from datasets managed in Builder on a Leaflet map.</li>
           <li class="text is-caption">Manage layers programmatically.</li>
-          <li class="text is-caption">Get data from CARTO to create custom widgets.</li>
+          <li class="text is-caption">Get data from CARTO to create custom UI components using Dataviews.</li>
+        </ol>
+      </section>
+
+      <section id="whats-next">
+        <h3 class="title is-subheader u-vspace--12 u-tspace--36">What is next?</h3>
+        <p class="text is-caption u-vspace--24">Incorporate early feedback, add support for Google Maps maps, etc.</p>
+        <p class="text is-caption u-vspace--24">The following thins are already in the roadmap:</p>
+        <ol class="menu-list u-vspace--24 u-lspace--24">
+          <li class="text is-caption">Incorporate feedback.</li>
+          <li class="text is-caption">Add support for Google Maps maps.</li>
+          <li class="text is-caption">Implement a system to extract metadata from CartoCSS / TurboCarto.</li>
         </ol>
       </section>
 
       <section id="library-roadmap">
-        <h3 class="title is-subheader u-vspace--12 u-tspace--36">Can I know the library roadmap?</h3>
-        <p class="text is-caption u-vspace--24">Yes, you can.</p>
-        <p class="text is-caption u-vspace--24">We want to show you our roadmap for Carto.js. We are choosing the best tool to do it. In the meantime you always can browse the Carto.js repository's issues, that are basically the features in which we're working on.</p>
+        <h3 class="title is-subheader u-vspace--12 u-tspace--36">Is the roadmap public?</h3>
+        <p class="text is-caption u-vspace--24">No, not yet.</p>
+        <p class="text is-caption u-vspace--24">We want to show you our roadmap for Carto.js. We are choosing the best tool to do it. In the meantime you can browse the issues in the Carto.js repo. Those are basically the features in which we are working on.</p>
       </section>
-
-
     </div>
     <!-- End CONTENT -->
   </div>
