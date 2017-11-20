@@ -191,9 +191,12 @@
     <nav class="sidebar-nav list--level1 u-tspace--8 u-lspace--16">
 	<h5 class="u-tspace--8"><a class="sidebar-title title is-small is-bold" href="#intro">API</a></h5>
 	<ul class="sidebar-list list--level2">               
-		<li class="u-lspace--16 u-tspace--8"><a class="title is-small is-regular" href="#introduction">Introduction</a></li>
+		<li class="u-lspace--16 u-tspace--8"><a class="title is-small is-regular" href="#introduction">Topics</a></li>
+		<li class="u-lspace--16 u-tspace--8"><a class="title is-small is-regular" href="#reading">Reading this documentation</a></li>
+		<li class="u-lspace--16 u-tspace--8"><a class="title is-small is-regular" href="#key">API Key</a></li>
 		<li class="u-lspace--16 u-tspace--8"><a class="title is-small is-regular" href="#version">Version</a></li>
-		<li class="u-lspace--16 u-tspace--8"><a class="title is-small is-regular" href="#https">Errors</a></li>
+		<li class="u-lspace--16 u-tspace--8"><a class="title is-small is-regular" href="#https">HTTPS</a></li>
+		<li class="u-lspace--16 u-tspace--8"><a class="title is-small is-regular" href="#errors">Errors</a></li>
     </ul>
 
 	<!-- Client -->
@@ -4563,7 +4566,7 @@
 
         <p class="text is-caption u-vspace--24">If you want to understand Carto JS 4.0 fundamentals, you can <a href="/full-reference-api/">read the guide</a>. You can browse the open source <a href="">repository at Github</a> to view source code and contribue as well. If you can get a feeling about how it works, <a href="/full-reference-api/examples/">examples</a> are the best starting point. You can find answers to your questions <a href="/full-reference-api/faqs/">through the FAQs</a>.</p>
 
-        <p class="text is-caption u-vspace--24">This Full Reference API explains Carto JS' objects in terms of its scopes and arguments, giving examples to understand them.</p>
+        <p class="text is-caption u-vspace--24">The contents described in this document are subject to CARTO's <a href="">Terms of Service</a>.</p>
     </div>
 
     <div class="console-block u-tspace--24">
@@ -4575,9 +4578,50 @@
 </div>
 
 <div class="u-flex">
+    <div id="reading" class="content-block">
+        <h2 id="intro">Reading this Documentation</h2>
+        <p class="text is-caption u-vspace--24">This documentation is structured by objects, which are the basic resources used by Carto.js library, and by its arguments, which are the different options that objects accept.</p>
+
+        <p class="text is-caption u-vspace--24">Examples are given too, showing real use of objects and arguments. All code assumes you have followed the first steps, including the library and so on.</p>
+    </div>
+
+    <div class="console-block u-tspace--24">
+    </div>
+</div>
+
+<div class="u-flex">
+    <div id="reading" class="content-block">
+        <h2 id="intro">API Key</h2>
+        <p class="text is-caption u-vspace--24">Use of Carto.js library requires an API Key that connects API requests to your CARTO account. The examples in this documentation don't include an API Key: you will need to supply one using the key you can find into your account.</p>
+
+        <p class="text is-caption u-vspace--24">Your default API Key is available on the left of your CARTO account, under the section <i>API Key</i>.</p>
+    </div>
+
+    <div class="console-block u-tspace--24">
+        <p class="text is-caption u-vspace--24">API Key example.</p>
+        <code class="highlight language-javascript" data-lang="javascript"><span class="kd">var</span> <span class="nx">client</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Client</span><span class="p">({</span>
+                <span class="na">apiKey</span><span class="p">:</span> <span class="s1">'YOUR_API_KEY_HERE'</span><span class="p">,</span>
+                <span class="na">username</span><span class="p">:</span> <span class="s1">'YOUR_USERNAME_HERE'</span>
+            <span class="p">});</span></code>
+    </div>
+</div>
+
+<div class="u-flex">
+    <div id="https" class="content-block">
+        <h2>HTTPS</h2>
+        <p class="text is-caption u-vspace--24">We recommend all access to CARTO is over HTTPS. Requests initiated over HTTP are automatically not allowed.</p>
+    </div>
+
+    <div class="console-block u-tspace--24">
+    </div>
+</div>
+
+<div class="u-flex">
     <div id="version" class="content-block">
         <h2 id="intro">Version</h2>
         <p class="text is-caption u-vspace--24">The version of Carto JS is use as specified in <code>package.json</code>, <code>CHANGELOG.md</code> and the Github release.</p>
+        <p class="text is-caption u-vspace--24">Using the newest available API is always encouraged.</p>
+        <p class="text is-caption u-vspace--24">In the event that certain functionality is deprecated, we will give at least n days notice via email. You will only receive a deprecation email if we detect you are using part of the API that is being deprecated.</p>
     </div>
 
     <div class="console-block u-tspace--24">
