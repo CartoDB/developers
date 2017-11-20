@@ -9,7 +9,11 @@
         </tr>
     </thead>
     <tbody>
+
     {% for param in include.params %}
+    <!-- Remove nulls in params hack -->
+    {% unless param.name contains "null" %}
+    <!-- End of remove nulls in params hack -->
         <tr>
             <td class="tdParams"><span class="params">{{ param.name }}</span></td>
             <td class="tdParams{% if param.properties %} tdParams--noPadding{% endif %}">
@@ -17,11 +21,20 @@
                 {% if param.properties %}
                   {% include api/subparams.html subparams=param.properties%}
                 {% else %}
-                   <span class="params--light">{{ param.type.name }}</span>
-                   <p class="text is-caption u-tspace--4">{{ param.description.children[0].children[0].value }}</p>
+                    <!-- Remove nulls in params hack -->
+                    {% if include.params.last.name contains "null" %}
+                        <span class="params--light">{{ include.params.last.type.name }}</span>
+                        <p class="text is-caption u-tspace--4">{{ include.params.last.description.children[0].children[0].value }}</p>
+                    {% else %}
+                        <span class="params--light">{{ param.type.name }}</span>
+                        <p class="text is-caption u-tspace--4">{{ param.description.children[0].children[0].value }}</p>
+                    {% endif %}
+                    <!-- End of remove nulls in params hack -->
                 {% endif %}
             </td>
         </tr>
+
+    {% endunless %}
     {% endfor %}
     </tbody>
 </table>

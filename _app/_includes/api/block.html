@@ -7,7 +7,7 @@
 
     <!-- Format ID -->
     {% capture id_dot %}{% if memberof_tag.description.size > 0 %}{{memberof_tag.description }}{% endif %}{{include.item.name}}{% endcapture %}
-    {% capture id %}{{ id_dot | remove: '.' }}{% endcapture %}
+    {% capture id %}{{ id_dot | remove: '.' | downcase }}{% endcapture %}
     <!-- End Format ID -->
 
     <div class="u-flex u-tspace--32">
@@ -22,12 +22,18 @@
             
 
             <!-- DESCRIPTION -->
-            {% for description in include.item.description.children[0].children%}
-            <p>{{ description.value }}</p>
+            {% for children in include.item.description.children %}
+                {% for description in children.children %}
+                <p>{{ description.value }}</p>
+                {% endfor %}
             {% endfor %}
 
             <!-- PARAMS -->
             {% include api/params.html params=include.item.params %}
+
+
+            <!-- Extends -->
+             {% include api/extend.html extends=extends_tag %}
         </div>
 
         <div class="console-block u-tspace--24">
@@ -40,13 +46,6 @@
                 Type {{ include.item.returns[0].type.name }}
                 {% endihighlight %}
              {% endif %}
-
-                <!-- EXTENDS -->
-            {% if extends_tag.size > 0 %}
-                {% ihighlight javascript %}
-                Extends {{ extends_tag.name }}
-                {% endihighlight %}
-            {% endif %}
 
 
             {% if include.item.examples != empty %}

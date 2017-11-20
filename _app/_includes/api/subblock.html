@@ -4,6 +4,7 @@
 
 {% for method in methods_sorted %}
 {% capture method_api_tag %}{{ method.tags | where: 'title', 'api'}}{% endcapture %}
+{% assign method_extends_tag = method.tags | where: 'title', 'extends' | first %}
 
 <div class="u-flex">
     <!-- SINGLE METHOD -->
@@ -11,7 +12,7 @@
 
         <!-- Format ID -->
     {% capture id_dot %}{% if memberof_tag.description.size > 0 %}{{memberof_tag.description }}{% endif %}{{include.item.namespace}}{{method.name}}{% endcapture %}
-    {% capture id %}{{ id_dot | remove: '.' }}{% endcapture %}
+    {% capture id %}{{ id_dot | remove: '.' | downcase }}{% endcapture %}
     <!-- End Format ID -->
 
     <div class="content-block">
@@ -25,27 +26,28 @@
         {% assign method_desc = site.data.autodoc | where: 'name', method.name | first %}
         <p>{{ method_desc.description.children[0].children[0].value }}</p>            
 
+        <!-- Params -->
         {% include api/params.html params= method.params %}
+
+        <!-- Extends -->
+        {% include api/extend.html extends=method_extends_tag %}
     </div>
 
 
     <div class="console-block u-tspace--24">
         {% if method.returns != empty %}
+
+            {% if method.returns[0].description.children[0].children[0].value != emtpy %}
             {% ihighlight javascript %}
             Returns {{ method.returns[0].description.children[0].children[0].value }}
             {% endihighlight %}
-        
+            {% endif %}
+            <br>
             {% ihighlight javascript %}
             Type {{ method.returns[0].type.name }}
             {% endihighlight %}
          {% endif %}
 
-        <!-- EXTENDS -->
-        {% if extends_tag.size > 0 %}
-            {% ihighlight javascript %}
-            Extends {{ extends_tag.name }}
-            {% endihighlight %}
-        {% endif %}
 
 
         {% if method.examples != empty %}

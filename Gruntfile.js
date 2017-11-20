@@ -10,7 +10,8 @@ module.exports = function (grunt) {
     app: '_app',
     tmp: '.tmp',
     dist: '_site',
-    baseurl: '/full-reference-api'
+    baseurl: '/full-reference-api',
+    tag: '@4.0.0-alpha.test2'
   }
 
   // var mozjpeg = require('imagemin-mozjpeg')
@@ -50,6 +51,9 @@ module.exports = function (grunt) {
     },
 
     shell: {
+      // examples: {
+      //   command: 'git clone git://github.com/CartoDB/cartodb.js.git -b 1890-examples'
+      // },
       npm: {
         command: 'npm install'
       },
@@ -171,6 +175,16 @@ module.exports = function (grunt) {
           dot: true,
           src: [
             'cartodb.js/'
+          ]
+        }]
+      },
+      examples: {
+        files: [{
+          dot: true,
+          src: [
+            '<%= config.app %>/_data/examples.json',
+            '<%= config.app %>/_includes/examples',
+            '<%= config.app %>/maps/public/*'
           ]
         }]
       },
@@ -425,13 +439,35 @@ module.exports = function (grunt) {
           cwd: 'node_modules/hangar-alpha/src/js',
           src: '**/*.js',
           dest: '<%= config.tmp %><%= config.baseurl %>/js/hangaralpha'
+        }]
+      },
+      examples: {
+        files: [{
+          expand: true,
+          cwd: 'cartodb.js/examples',
+          src: '*.json',
+          dest: '<%= config.app %>/_data'
         // },{
         //   expand: true,
-        //   cwd: '<%= config.app %>/_sass/',
-        //   src: '**/*.scss',
-        //   dest: '<%= config.tmp %><%= config.baseurl %>/sass'
+        //   cwd: '<%= config.app %>/_includes/examples/public',
+        //   src: '**/*.html',
+        //   dest: '<%= config.app %>/maps/public'
+        }]
+      },
+      maps: {
+        files: [{
+        //   expand: true,
+        //   cwd: 'cartodb.js/examples',
+        //   src: '*.json',
+        //   dest: '<%= config.app %>/_data'
+        // },{
+          expand: true,
+          cwd: '<%= config.app %>/_includes/examples/public',
+          src: '**/*.html',
+          dest: '<%= config.app %>/maps/public'
         }]
       }
+
     },
 
     concurrent: {
@@ -486,6 +522,23 @@ module.exports = function (grunt) {
         base: '<%= config.dist %>/full-reference-api'
       },
       src: ['**']
+    },
+
+    'string-replace': {
+      dist: {
+        files: [{
+          expand: true,
+          cwd: 'cartodb.js/examples/public',
+          src: '*.html',
+          dest: '_app/_includes/examples/public/'
+        }],
+        options: {
+          replacements: [{
+            pattern: '<script src="../../dist/public/carto.uncompressed.js"></script>',
+            replacement: '<script src="https://cdn.rawgit.com/CartoDB/cartodb.js/<%= config.tag %>/carto.js"></script>'
+          }]
+        }
+      }
     }
 
   })
@@ -602,12 +655,20 @@ module.exports = function (grunt) {
     'gh-pages'
     ])
 
-    /* This task clones cartojs repository and generates the json to be used in full-reference-api/docs/ from _data/autodoc */
-    grunt.registerTask('doc', [
-      'clean:doc',
-      'shell:gitclone',
-      'shell:doc',
-      'clean:postclone'
-    ])
+  grunt.registerTask('examples', [
+    'clean:examples',
+    'copy:examples',
+    'string-replace',
+    'copy:maps',
+  ])
+
+  /* This task clones cartojs repository and generates the json to be used in full-reference-api/docs/ from _data/autodoc */
+  grunt.registerTask('doc', [
+    'clean:doc',
+    'shell:gitclone',
+    'shell:doc',
+    'examples',
+    'clean:postclone'
+  ])
 
 }
