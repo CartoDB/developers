@@ -29,7 +29,7 @@
   <body class="">
    <header class="header is-bgDocsPurple js-Header">
     <nav class="Navbar js-Navbar js-Navbar--fixed">
-  <div class="Navbar-inner  u-lspace--16">
+  <div class="Navbar-inner  container">
     <div class="Navbar-header">
       <a class="Logo js-Navbar-logo u-rspace--40" href="/full-reference-api/">
         <div class="Logo--negative">
@@ -207,34 +207,11 @@
         <li class="u-vspace--16">
           <a class="title is-caption is-regular" href="#named-maps">Can I still use Named Maps?</a>
         </li>
-        <li class="u-vspace--24">
-          <a class="title is-caption is-regular" href="#render"></a>
-          <ul class="u-tspace--8 u-lspace--12 guide-list">
-            <li class="u-vspace--8"><a class="title is-small is-regular" href="#render-preparing-layers">Widgets</a></li>
-            <li class="u-vspace--8"><a class="title is-small is-regular" href="#render-adding-layers">How to use them</a></li>
-          </ul>
+        <li class="u-vspace--16">
+          <a class="title is-caption is-regular" href="#this-release">Which are the main features of this release?</a>
         </li>
-        <li class="u-vspace--24">
-          <a class="title is-caption is-regular" href="#tooltips">Popups</a>
-          <ul class="u-tspace--8 u-lspace--12 guide-list">
-            <li class="u-vspace--8"><a class="title is-small is-regular" href="#tooltips-markup">Preparing the markup</a></li>
-            <li class="u-vspace--8"><a class="title is-small is-regular" href="#tooltips-binding">Binding the popup</a></li>
-          </ul>
-        </li>
-        <li class="u-vspace--24">
-          <a class="title is-caption is-regular" href="#legends">Legends</a>
-          <ul class="u-tspace--8 u-lspace--12 guide-list">
-            <li class="u-vspace--8"><a class="title is-small is-regular" href="#legends-markup">Preparing the markup</a></li>
-            <li class="u-vspace--8"><a class="title is-small is-regular" href="#legends-filling">Filling in the legend</a></li>
-          </ul>
-        </li>
-        <li class="u-vspace--24">
-          <a class="title is-caption is-regular" href="#widgets">Analyses</a>
-          <ul class="u-tspace--8 u-lspace--12 guide-list">
-            <li class="u-vspace--8"><a class="title is-small is-regular" href="#widgets-countries">Counting the number of EU countries</a></li>
-            <li class="u-vspace--8"><a class="title is-small is-regular" href="#widgets-population">Calculating total population</a></li>
-            <li class="u-vspace--8"><a class="title is-small is-regular" href="#widgets-filters">Filtering countries</a></li>
-          </ul>
+        <li class="u-vspace--16">
+          <a class="title is-caption is-regular" href="#library-roadmap">Can I know the library roadmap?</a>
         </li>
       </ul>
     </div>
@@ -283,7 +260,7 @@
         <h3 class="title is-subheader u-vspace--12 u-tspace--36">Can I still use Viz.json?</h3>
         <p class="text is-caption u-vspace--24">No, you can't. For now.</p>
         <p class="text is-caption u-vspace--24">Viz.json has been great so far. It basically simplified the management of information about center, zoom, layers, and so on, using a file mechanism that was very effective given the capabilities of previous library versions.</p>
-        <p class="text is-caption u-vspace--24">Carto.js 4.0 precisely wants to boost capabilities, giving you more power and flexibility to manage everything as you wish. That means you can do more programmatically. We have decided to develop a more low level library, thus more flexible and powerful, adding features from there.</p>
+        <p class="text is-caption u-vspace--24">Carto.js 4.0 precisely wants to boost capabilities, giving you more power and flexibility to manage everything as you wish. That means you can do more programmatically. We have decided to develop a more low level library, thus more flexible and powerful, and not so Builder centric.</p>
         <p class="text is-caption u-vspace--24">If you want to know more about API design and purpose, dig into the <a href="/full-reference-api/docs/">full reference api introducion</a>.</p>
       </section>
 
@@ -291,10 +268,31 @@
         <h3 class="title is-subheader u-vspace--12 u-tspace--36">Is Viz.json on the product roadmap?</h3>
         <p class="text is-caption u-vspace--24">Yes, it is.</p>
         <p class="text is-caption u-vspace--24">We know Viz.json has been useful as a starting point, avoiding some technical details. We don't want to lose it. We do care about the developer experience, and therefore we understand this kind of facilities are really welcome.</p>
-        <p class="text is-caption u-vspace--24">Well, we don't want to constrain Carto.js's capabilities by .</p>
+        <p class="text is-caption u-vspace--24">Well, we don't want to constrain Engine capabilities with a too Builder centric approach. We want you to have more possibilities integrating more tools and data, so that you can orchestate all of your requirements through CARTO.</p>
       </section>
 
+      <section id="named-maps">
+        <h3 class="title is-subheader u-vspace--12 u-tspace--36">Can I still use Named Maps?</h3>
+        <p class="text is-caption u-vspace--24">No, yu can't.</p>
+        <p class="text is-caption u-vspace--24">Explanation.</p>
+      </section>
 
+      <section id="this-release">
+        <h3 class="title is-subheader u-vspace--12 u-tspace--36">Which are the main features of this release?</h3>
+        <p class="text is-caption u-vspace--24">This new library allows you to create your own Location Intelligence applications that has similar capabilities of CARTO Builder.</p>
+        <p class="text is-caption u-vspace--24">Highlights of this release include the ability to:</p>
+        <ol class="menu-list u-vspace--24 u-lspace--24">
+          <li class="text is-caption">Display data from datasets managed in Builder on a Leaflet map.</li>
+          <li class="text is-caption">Manage layers programmatically.</li>
+          <li class="text is-caption">Get data from CARTO to create custom widgets.</li>
+        </ol>
+      </section>
+
+      <section id="library-roadmap">
+        <h3 class="title is-subheader u-vspace--12 u-tspace--36">Can I know the library roadmap?</h3>
+        <p class="text is-caption u-vspace--24">Yes, you can.</p>
+        <p class="text is-caption u-vspace--24">We want to show you our roadmap for Carto.js. We are choosing the best tool to do it. In the meantime you always can browse the Carto.js repository's issues, that are basically the features in which we're working on.</p>
+      </section>
 
 
     </div>
