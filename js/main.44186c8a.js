@@ -1,1 +1,0 @@
-$(document).ready(function(){window.addEventListener("hashchange",function(){$(".content").scrollTo(window.scrollX,window.scrollY-70)}),window.addEventListener("scroll",function(){window.scrollY<70&&$(".js-Header .js-Navbar--fixed").removeClass("Navbar--fixed is-active")}),$("#example-tabs").tabs({active:0,classes:{"ui-tabs-active":"is-active"}});new Clipboard(".clip")});
