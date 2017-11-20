@@ -19,24 +19,15 @@
             <span class="clip" data-clipboard-text="{{site.ghpages}}{{site.baseurl}}/#{{id}}">
             {% include tags/clip.svg %}</span>
             </h2>
-            
-
+                        
             <!-- DESCRIPTION -->
-            {% for children in include.item.description.children %}
-                {% for description in children.children %}
-                <p>{{ description.value }}</p>
-                {% endfor %}
-            {% endfor %}
+            {% include api/description.html desc = include.item.description.children %}
 
             <!-- PARAMS -->
             {% include api/params.html params=include.item.params %}
 
             <!-- Returns and Type -->
-            {% if include.item.returns != empty %}
-                {% include api/returns.html return = include.item.returns %}    
-             {% endif %}
-
-
+            {% include api/returns.html return = include.item.returns %}    
 
             <!-- Extends -->
              {% include api/extend.html extends=extends_tag %}

@@ -42,7 +42,10 @@
   top: 0;
   right: 0;
   width: 41.6%;
-  z-index: 300;
+  z-index: 200;
+  @media (max-width: $layout-tablet) {
+    width: 50%;
+  }
 }
 
 .title--example {

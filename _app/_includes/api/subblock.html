@@ -35,9 +35,8 @@
         {% include api/params.html params= method.params %}
 
         <!-- Returns and Type -->
-        {% if method.returns != empty %}
-            {% include api/returns.html return = method.returns %}
-         {% endif %}
+
+        {% include api/returns.html return = method.returns %}
 
         <!-- Extends -->
         {% include api/extend.html extends=method_extends_tag %}

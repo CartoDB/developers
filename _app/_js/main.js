@@ -1,10 +1,16 @@
 $(document).ready(function () {
 
+	if (window.location.hash) {
+		var offsetX = $(window.location.hash).offset().left()
+		var offsetY = $(window.location.hash).offset().left()
+		window.scrollTo(offsetX, offsetY - 80)
+	}
+
 
 
 	/* Offset to anchors */
 	window.addEventListener("hashchange", function () {
-    	window.scrollTo(window.scrollX, window.scrollY - 70);
+    	window.scrollTo(window.scrollX, window.scrollY - 80);
 	});
 
 	/* Offset to Fixed Navbar */
