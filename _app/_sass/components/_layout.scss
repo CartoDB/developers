@@ -29,7 +29,9 @@ pre {
 }
 
 pre code,
-.console-block code {
+.console-block code,
+h2 code,
+h3 code {
     background: transparent;
 }
 
