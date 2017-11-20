@@ -1,0 +1,20 @@
+{% if include.return[0].description.children[0].children[0].value != emtpy %}
+    <h4 class="title is-caption u-tspace--24--0 u-vspace--0">Returns</h4>
+
+    <a href="#" class="title is-caption is-semibold is-DocsGreen"></a>
+    {% if include.return[0].description.children[0].children[0].value == 'this' %}    
+    <code>{{ include.return[0].description.children[0].children[0].value }}</code>
+    {% else %}
+    <p>{{ include.return[0].description.children[0].children[0].value }}</p>
+    {% endif %}
+</br>
+    {% if site.data.variables contains include.return[0].type.name %}
+    <code>{{ include.return[0].type.name }}</code>
+    {% elsif include.return[0].type.name contains 'carto' %}
+     <a href="#{{ include.return[0].type.name | remove: '.' | downcase }}" class="title is-caption is-semibold is-DocsGreen">{{ include.return[0].type.name }}</a>
+    {% else %}
+    <p>{{ include.return[0].type.name }}</p>
+    {% endif %}
+
+
+{% endif %}

@@ -28,7 +28,7 @@
     @include text();
     @include is-caption();
     color: $base-grey;
-    margin-bottom: 34px;
+    margin-bottom: 20px;
   }
 
 //TO BE REFACTORED
@@ -84,12 +84,12 @@
 
 .content-block {
   padding: 0 24px;
-  &:before {
-    content: "";
-    display: block;
-    border: 1px solid #EEEEEE;
-    margin: 24px 0;
-  }
+  // &:before {
+  //   content: "";
+  //   display: block;
+  //   border: 1px solid #EEEEEE;
+  //   margin: 24px 0;
+  // }
   
   h2, h3, h4, p {
     margin-right: calc(100% + 24px);
@@ -102,15 +102,42 @@
 }
 
 
-.content {
-    .u-flex {
-      &:first-child {
-          .content-block, .console-block {
-            &:before {
-              border: none;
-              margin-top: 0;
-            }
-        }
-      }
-    }
+// .content {
+//     .u-flex {
+//       &:first-child {
+//           .content-block, .console-block {
+//             &:before {
+//               border: none;
+//               margin-top: 0;
+//             }
+//         }
+//       }
+//     }
+// }
+// 
+
+.content-block, .console-block {
+  margin: 24px 0;
+}
+
+.content-block--parent {
+  &:before {
+    content: "";
+    display: block;
+    border: 1px solid #EEEEEE;
+    margin: 24px 0;
+  }
+}
+
+.console-block--parent {
+  &:before {
+    content: "";
+    display: block;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    margin: 24px 0;
+  }
+}
+
+.content-block--title {
+  margin: 0;
 }

@@ -1,0 +1,67 @@
+<!-- EVENTS -->
+<div class="u-flex">
+<div class="content-block content-block--title">
+<h4 class="title is-caption">Events</h4>
+</div>
+</div>
+
+
+{% capture name %}{% if memberof_tag.description.size > 0 %}{{memberof_tag.description }}.{% endif %}{{include.item.name}}{% endcapture %}
+
+{% for event in events %}
+  {% assign event_api_tag = method.tags | where: 'title', 'api' %}
+
+  {% if event.name contains name and event_api_tag != empty %}
+
+<div class="u-flex">
+
+    <div class="content-block">
+        {% assign event_id = event.name | remove: '.' | downcase %}
+        <h3 id="#{{event_id}}">
+            {{ event.name }}{% include api/params_inline.html item=event %}
+            <span class="clip" data-clipboard-text="{{ site.ghpages }}{{ page.url }}#{{event_id}}">
+                {% include tags/clip.svg %}
+            </span>
+        </h3>
+
+            {% for children in event.description.children %}
+            <p>
+                {% for description in children.children %}
+                {% if description.type == 'text' %}
+                {{ description.value }}
+                {% elsif description.type == 'link' %}
+                  <a href="#{{ description.url | remove: '.' | downcase }}" class="title is-caption is-semibold is-DocsGreen">{{ description.url }}</a>  
+                {% endif %}
+                {% endfor %}
+            </p>
+            {% endfor %}          
+
+        <!-- Params -->
+        {% include api/params.html params= event.params %}
+
+        <!-- Returns and Type -->
+            {% if event.type != emtpy %}
+                <h4 class="title is-caption">Type</h4>
+                <a href="#" class="title is-caption is-semibold is-DocsGreen">{{ event.type }}</a>    
+            {% endif %}
+
+        <!-- Extends -->
+        {% include api/extend.html extends=event_extends_tag %}
+
+    </div>
+
+
+    <div class="console-block u-tspace--24">
+
+        {% if event.examples != empty %}
+            {% for example in event.examples %}
+              {% include api/example.html id=id example=example index=forloop.index %}
+            {% endfor %}
+        {% endif %}
+    </div>
+</div>
+
+  {% endif %}
+
+
+{% endfor %}

@@ -86,6 +86,7 @@
     </div>
 </div>
 
+{% assign events = site.data.autodoc | where: 'kind', 'event' %}
 <!-- Client -->
 {% for item in site.data.autodoc %}
     {% if item.kind == 'namespace' %}
@@ -104,3 +105,4 @@
 {% for item in site.data.autodoc %}
     {% include api/block.html item = item %}
 {% endfor %}
+

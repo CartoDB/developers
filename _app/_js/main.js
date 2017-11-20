@@ -1,8 +1,10 @@
 $(document).ready(function () {
 
+
+
 	/* Offset to anchors */
 	window.addEventListener("hashchange", function () {
-    	$('.content').scrollTo(window.scrollX, window.scrollY - 70);
+    	window.scrollTo(window.scrollX, window.scrollY - 70);
 	});
 
 	/* Offset to Fixed Navbar */

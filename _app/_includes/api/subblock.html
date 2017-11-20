@@ -1,17 +1,22 @@
 <!-- METHODS -->
+<div class="u-flex">
+<div class="content-block content-block--title">
+<h4 class="title is-caption">Methods</h4>
+</div>
+</div>
 {% assign methods = site.data.autodoc |  where: 'memberof', include.item.name %}
 {% assign methods_sorted = methods |  sort: 'name' %}
 
 {% for method in methods_sorted %}
 {% capture method_api_tag %}{{ method.tags | where: 'title', 'api'}}{% endcapture %}
 {% assign method_extends_tag = method.tags | where: 'title', 'extends' | first %}
-
+    {% unless method_api_tag == empty %}
 <div class="u-flex">
     <!-- SINGLE METHOD -->
-    {% unless method_api_tag == empty %}
+
 
         <!-- Format ID -->
-    {% capture id_dot %}{% if memberof_tag.description.size > 0 %}{{memberof_tag.description }}{% endif %}{{include.item.namespace}}{{method.name}}{% endcapture %}
+    {% capture id_dot %}{% if memberof_tag.description.size > 0 %}{{memberof_tag.description }}{% endif %}{{include.item.name}}{{method.name}}{% endcapture %}
     {% capture id %}{{ id_dot | remove: '.' | downcase }}{% endcapture %}
     <!-- End Format ID -->
 
@@ -29,26 +34,18 @@
         <!-- Params -->
         {% include api/params.html params= method.params %}
 
+        <!-- Returns and Type -->
+        {% if method.returns != empty %}
+            {% include api/returns.html return = method.returns %}
+         {% endif %}
+
         <!-- Extends -->
         {% include api/extend.html extends=method_extends_tag %}
+
     </div>
 
 
     <div class="console-block u-tspace--24">
-        {% if method.returns != empty %}
-
-            {% if method.returns[0].description.children[0].children[0].value != emtpy %}
-            {% ihighlight javascript %}
-            Returns {{ method.returns[0].description.children[0].children[0].value }}
-            {% endihighlight %}
-            {% endif %}
-            <br>
-            {% ihighlight javascript %}
-            Type {{ method.returns[0].type.name }}
-            {% endihighlight %}
-         {% endif %}
-
-
 
         {% if method.examples != empty %}
             {% for example in method.examples %}
@@ -57,7 +54,8 @@
         {% endif %}
     </div>
    
-    {% endunless %}
+  
     <!-- End SINGLE METHOD -->
 </div>
+  {% endunless %}
 {% endfor %}
