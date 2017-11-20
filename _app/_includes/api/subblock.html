@@ -11,7 +11,7 @@
 
         <!-- Format ID -->
     {% capture id_dot %}{% if memberof_tag.description.size > 0 %}{{memberof_tag.description }}{% endif %}{{include.item.namespace}}{{method.name}}{% endcapture %}
-    {% capture id %}{{ id_dot | remove: '.' }}{% endcapture %}
+    {% capture id %}{{ id_dot | remove: '.' | downcase }}{% endcapture %}
     <!-- End Format ID -->
 
     <div class="content-block">
