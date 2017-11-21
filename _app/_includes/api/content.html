@@ -21,10 +21,10 @@
 
     <div class="console-block u-tspace--24">
         <pre class="js-Scrollbar"><code class="language-javascript">
-        var client = new carto.Client({
-            apiKey: 'YOUR_API_KEY_HERE',
-            username: 'YOUR_USERNAME_HERE'
-        });
+var client = new carto.Client({
+    apiKey: 'YOUR_API_KEY_HERE',
+    username: 'YOUR_USERNAME_HERE'
+});
         </code></pre>
     </div>
 </div>
@@ -38,7 +38,7 @@
 
     <div class="console-block u-tspace--24">
         <pre class="js-Scrollbar"><code class="language-javascript">
-        console.log(carto.VERSION); // returns the version of the library
+console.log(carto.VERSION); // returns the version of the library
         </code></pre>
     </div>
 </div>
@@ -63,12 +63,31 @@
 <div class="u-flex">
     <div id="version" class="content-block">
         <h2 id="intro">Error Handling</h2>
-        <p class="text is-caption u-vspace--24">Explanation about Errors.</p>
+        <p class="text is-caption u-vspace--24"> The most of the errors fired by the library are handled by the client itself. The client will trigger a <code>CartoError</code> every time an error happens.</p>
+        <p class="text is-caption u-vspace--24"> A cartoError is an object containing a single <code>message</code> field with a string explaining the error.</p>
+
+<<<<<<< HEAD
+=======
+        <h3>Async Methods</h3>
+>>>>>>> c2e77de2675f6318e1a2eb07cbc874e14e01890d
+        <p>Some methods in carto.js are asynchronous. This means that they return a promise that will be fulfilled when the asynchronous work is done or rejected with a <code>CartoError</code> when an error occurs. </p>
     </div>
 
     <div class="console-block u-tspace--24">
         <pre class="js-Scrollbar"><code class="language-javascript"></code></pre>
+{% highlight javascript %}
+// All errors are passed to the client.
+client.on(carto.events.ERROR, cartoError => {
+    console.error(cartoError.message):
+})
+
+// .addLayer() is async.
+client.addLayer(newLayer)
+    .then(successCallback)
+    .catch(errorCallback);
+{% endhighlight %}
     </div>
+    <pre class="js-Scrollbar"><code class="language-javascript"></code></pre>
 </div>
 
 {% assign events = site.data.autodoc | where: 'kind', 'event' %}

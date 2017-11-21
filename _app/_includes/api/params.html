@@ -1,5 +1,5 @@
 {% if include.params != empty %}
-<h4 class="title is-caption title--bPadding">Arguments</h4>
+<h5 class="title is-small title--bPadding">Arguments</h5>
 <div class="paramsTable-wrapper">
 <table class="paramsTable">
     <thead>
@@ -24,10 +24,10 @@
                     <!-- Remove nulls in params hack -->
                     {% if include.params.last.name contains "null" %}
                         <span class="params--light">{{ include.params.last.type.name }}</span>
-                        <p class="text is-caption u-tspace--4">{{ include.params.last.description.children[0].children[0].value }}</p>
+                        <p class="text is-small u-tspace--4">{{ include.params.last.description.children[0].children[0].value }}</p>
                     {% else %}
                         <span class="params--light">{{ param.type.name }}</span>
-                        <p class="text is-caption u-tspace--4">{{ param.description.children[0].children[0].value }}</p>
+                        <p class="text is-small u-tspace--4">{{ param.description.children[0].children[0].value }}</p>
                     {% endif %}
                     <!-- End of remove nulls in params hack -->
                 {% endif %}
