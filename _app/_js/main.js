@@ -1,11 +1,10 @@
 $(document).ready(function () {
 
 	if (window.location.hash) {
-		var offsetX = $(window.location.hash).offset().left()
-		var offsetY = $(window.location.hash).offset().left()
+		var offsetX = $(window.location.hash).offset().top
+		var offsetY = $(window.location.hash).offset().left
 		window.scrollTo(offsetX, offsetY - 80)
 	}
-
 
 
 	/* Offset to anchors */
@@ -30,5 +29,11 @@ $(document).ready(function () {
 
 	/* Init clipboard to copy elements */
 	var clip = new Clipboard('.clip');
+
+	_.each($('.js-Scrollbar'), function (el) {
+	    Ps.initialize(el, {
+      		suppressScrollY: true
+    	});
+    });
 
 });

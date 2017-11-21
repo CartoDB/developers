@@ -11,7 +11,8 @@ module.exports = function (grunt) {
     tmp: '.tmp',
     dist: '_site',
     baseurl: '/full-reference-api',
-    tag: '@4.0.0-alpha.test2'
+    tag: '@4.0.0-alpha.28',
+    branch: 'v4'
   }
 
   // var mozjpeg = require('imagemin-mozjpeg')
@@ -58,7 +59,7 @@ module.exports = function (grunt) {
         command: 'npm install'
       },
       gitclone: {
-        command: 'git clone git://github.com/CartoDB/cartodb.js.git -b public-api'
+        command: 'git clone git://github.com/CartoDB/cartodb.js.git -b <%= config.branch %>'
       },
       doc: {
         command: 'documentation build cartodb.js/src/** -f json > _app/_data/autodoc.json'

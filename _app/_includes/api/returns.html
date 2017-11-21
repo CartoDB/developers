@@ -1,6 +1,6 @@
 {% if include.return != empty %}
     {% if include.return[0].description.children[0].children[0].value != emtpy %}
-        <h4 class="title is-caption u-tspace--24--0 u-vspace--0">Returns</h4>
+        <h4 class="title is-caption u-tspace--24--0 u-vspace--0 title--bPadding">Returns</h4>
 
         {% if site.data.variables contains include.return[0].type.name %}
         <code>{{ include.return[0].type.name }}</code>

@@ -1,17 +1,17 @@
+{% assign events_selected = events | where_exp: 'event', 'event.name contains include.item.name' %}
 <!-- EVENTS -->
+{% if events_selected != empty %}
 <div class="u-flex">
 <div class="content-block content-block--title">
-<h4 class="title is-caption">Events</h4>
+<h4 class="title is-caption title--bPadding">Events</h4>
 </div>
 </div>
-
-
 
 
 {% for event in events %}
-  {% assign event_api_tag = method.tags | where: 'title', 'api' %}
+  {% assign event_api_tag = event.tags | where: 'title', 'api' %}
 
-  {% if event.name contains name and event_api_tag != empty %}
+  {% if event.name contains include.item.name and event_api_tag != empty %}
 
 <div class="u-flex">
 
@@ -56,3 +56,5 @@
 
 
 {% endfor %}
+
+{% endif %}

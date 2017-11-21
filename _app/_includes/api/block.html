@@ -44,13 +44,14 @@
         </div>
     </div> 
 
+<!--EVENTS -->
+{% include api/subblock_events.html item=include.item %}
+
 <!-- METHODS -->
 {% include api/subblock.html item=include.item %}
 
-<!--EVENTS -->
-{% unless events == empty %}
-{% include api/subblock_events.html %}
-{% endunless%}
+
+
 
 {% endif %}
 {% endunless %}
