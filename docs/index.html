@@ -4548,10 +4548,10 @@
 
     <div class="console-block u-tspace--24">
         <pre class="js-Scrollbar"><code class="language-javascript">
-        var client = new carto.Client({
-            apiKey: 'YOUR_API_KEY_HERE',
-            username: 'YOUR_USERNAME_HERE'
-        });
+var client = new carto.Client({
+    apiKey: 'YOUR_API_KEY_HERE',
+    username: 'YOUR_USERNAME_HERE'
+});
         </code></pre>
     </div>
 </div>
@@ -4565,7 +4565,7 @@
 
     <div class="console-block u-tspace--24">
         <pre class="js-Scrollbar"><code class="language-javascript">
-        console.log(carto.VERSION); // returns the version of the library
+console.log(carto.VERSION); // returns the version of the library
         </code></pre>
     </div>
 </div>
@@ -4933,7 +4933,7 @@ your API key and username.
                     <!-- Remove nulls in params hack -->
                     
                         <span class="params--light">carto.dataview.Base</span>
-                        <p class="text is-caption u-tspace--4">The dataview to be added</p>
+                        <p class="text is-small u-tspace--4">The dataview to be added</p>
                     
                     <!-- End of remove nulls in params hack -->
                 
@@ -4953,7 +4953,7 @@ your API key and username.
                     <!-- Remove nulls in params hack -->
                     
                         <span class="params--light">carto.dataview.Base</span>
-                        <p class="text is-caption u-tspace--4">The dataview to be added</p>
+                        <p class="text is-small u-tspace--4">The dataview to be added</p>
                     
                     <!-- End of remove nulls in params hack -->
                 
@@ -5073,7 +5073,7 @@ your API key and username.
                     <!-- Remove nulls in params hack -->
                     
                         <span class="params--light"></span>
-                        <p class="text is-caption u-tspace--4">An array with the dataviews to be added</p>
+                        <p class="text is-small u-tspace--4">An array with the dataviews to be added</p>
                     
                     <!-- End of remove nulls in params hack -->
                 
@@ -5226,7 +5226,7 @@ your API key and username.
                     <!-- Remove nulls in params hack -->
                     
                         <span class="params--light">carto.layer.Base</span>
-                        <p class="text is-caption u-tspace--4">The layer to be added</p>
+                        <p class="text is-small u-tspace--4">The layer to be added</p>
                     
                     <!-- End of remove nulls in params hack -->
                 
@@ -5379,7 +5379,7 @@ your API key and username.
                     <!-- Remove nulls in params hack -->
                     
                         <span class="params--light"></span>
-                        <p class="text is-caption u-tspace--4">An array with the layers to be added</p>
+                        <p class="text is-small u-tspace--4">An array with the layers to be added</p>
                     
                     <!-- End of remove nulls in params hack -->
                 
@@ -5738,7 +5738,7 @@ added to this client.</p>
                     <!-- Remove nulls in params hack -->
                     
                         <span class="params--light">carto.dataview.Base</span>
-                        <p class="text is-caption u-tspace--4">The dataview array to be removed</p>
+                        <p class="text is-small u-tspace--4">The dataview array to be removed</p>
                     
                     <!-- End of remove nulls in params hack -->
                 
@@ -5891,7 +5891,7 @@ added to this client.</p>
                     <!-- Remove nulls in params hack -->
                     
                         <span class="params--light">carto.layer.Base</span>
-                        <p class="text is-caption u-tspace--4">The layer to be removed</p>
+                        <p class="text is-small u-tspace--4">The layer to be removed</p>
                     
                     <!-- End of remove nulls in params hack -->
                 
@@ -6044,7 +6044,7 @@ added to this client.</p>
                     <!-- Remove nulls in params hack -->
                     
                         <span class="params--light"></span>
-                        <p class="text is-caption u-tspace--4">An array with the layers to be removed</p>
+                        <p class="text is-small u-tspace--4">An array with the layers to be removed</p>
                     
                     <!-- End of remove nulls in params hack -->
                 
@@ -6831,15 +6831,15 @@ events to notify subscribers when new data is available.
 
     <div class="content-block">
         
-        <h4 id="#cartodataviewbasecolumnchanged">
-            carto.dataview.Base.columnChanged<!-- Remove nulls in params hack -->
+        <h4 id="#cartodataviewbasestatuschanged">
+            carto.dataview.Base.statusChanged<!-- Remove nulls in params hack -->
 
 <!-- End of remove nulls in params hack -->
 (
 
 )
 
-            <span class="clip" data-clipboard-text="https://cartodb.github.io/full-reference-api/docs/#cartodataviewbasecolumnchanged">
+            <span class="clip" data-clipboard-text="https://cartodb.github.io/full-reference-api/docs/#cartodataviewbasestatuschanged">
                 <svg width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
     <g id="link" fill-rule="nonzero" fill="#1FAC06">
@@ -6856,7 +6856,7 @@ events to notify subscribers when new data is available.
 <p>
     
     
-    Event triggered when the column in a dataview changes.
+    Event triggered when the status in a dataview changes.
     
     
 </p>
@@ -6864,7 +6864,7 @@ events to notify subscribers when new data is available.
 <p>
     
     
-    Contains a single argument with the name of the changed column.
+    Contains a single argument with the new status.
     
     
 </p>
@@ -6900,15 +6900,15 @@ events to notify subscribers when new data is available.
 
     <div class="content-block">
         
-        <h4 id="#cartodataviewbasestatuschanged">
-            carto.dataview.Base.statusChanged<!-- Remove nulls in params hack -->
+        <h4 id="#cartodataviewbasecolumnchanged">
+            carto.dataview.Base.columnChanged<!-- Remove nulls in params hack -->
 
 <!-- End of remove nulls in params hack -->
 (
 
 )
 
-            <span class="clip" data-clipboard-text="https://cartodb.github.io/full-reference-api/docs/#cartodataviewbasestatuschanged">
+            <span class="clip" data-clipboard-text="https://cartodb.github.io/full-reference-api/docs/#cartodataviewbasecolumnchanged">
                 <svg width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
     <g id="link" fill-rule="nonzero" fill="#1FAC06">
@@ -6925,7 +6925,7 @@ events to notify subscribers when new data is available.
 <p>
     
     
-    Event triggered when the status in a dataview changes.
+    Event triggered when the column in a dataview changes.
     
     
 </p>
@@ -6933,7 +6933,7 @@ events to notify subscribers when new data is available.
 <p>
     
     
-    Contains a single argument with the new status.
+    Contains a single argument with the name of the changed column.
     
     
 </p>
@@ -8584,15 +8584,15 @@ categoryDataview.on('operationColumnChanged', newData => { });
 
     <div class="content-block">
         
-        <h4 id="#cartodataviewcategoryoperationcolumnchanged">
-            carto.dataview.Category.operationColumnChanged<!-- Remove nulls in params hack -->
+        <h4 id="#cartodataviewcategoryoperationchanged">
+            carto.dataview.Category.operationChanged<!-- Remove nulls in params hack -->
 
 <!-- End of remove nulls in params hack -->
 (
 
 )
 
-            <span class="clip" data-clipboard-text="https://cartodb.github.io/full-reference-api/docs/#cartodataviewcategoryoperationcolumnchanged">
+            <span class="clip" data-clipboard-text="https://cartodb.github.io/full-reference-api/docs/#cartodataviewcategoryoperationchanged">
                 <svg width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
     <g id="link" fill-rule="nonzero" fill="#1FAC06">
@@ -8609,7 +8609,7 @@ categoryDataview.on('operationColumnChanged', newData => { });
 <p>
     
     
-    Event triggered when the operationColumn in a cateogry-dataview changes.
+    Event triggered when the operation in a cateogry-dataview changes.
     
     
 </p>
@@ -8617,7 +8617,7 @@ categoryDataview.on('operationColumnChanged', newData => { });
 <p>
     
     
-    Contains a single argument with the new operationColumn name.
+    Contains a single argument with the new operation name.
     
     
 </p>
@@ -8653,15 +8653,15 @@ categoryDataview.on('operationColumnChanged', newData => { });
 
     <div class="content-block">
         
-        <h4 id="#cartodataviewcategoryoperationchanged">
-            carto.dataview.Category.operationChanged<!-- Remove nulls in params hack -->
+        <h4 id="#cartodataviewcategoryoperationcolumnchanged">
+            carto.dataview.Category.operationColumnChanged<!-- Remove nulls in params hack -->
 
 <!-- End of remove nulls in params hack -->
 (
 
 )
 
-            <span class="clip" data-clipboard-text="https://cartodb.github.io/full-reference-api/docs/#cartodataviewcategoryoperationchanged">
+            <span class="clip" data-clipboard-text="https://cartodb.github.io/full-reference-api/docs/#cartodataviewcategoryoperationcolumnchanged">
                 <svg width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
     <g id="link" fill-rule="nonzero" fill="#1FAC06">
@@ -8678,7 +8678,7 @@ categoryDataview.on('operationColumnChanged', newData => { });
 <p>
     
     
-    Event triggered when the operation in a cateogry-dataview changes.
+    Event triggered when the operationColumn in a cateogry-dataview changes.
     
     
 </p>
@@ -8686,7 +8686,7 @@ categoryDataview.on('operationColumnChanged', newData => { });
 <p>
     
     
-    Contains a single argument with the new operation name.
+    Contains a single argument with the new operationColumn name.
     
     
 </p>
@@ -10505,15 +10505,15 @@ histogram.on('error', error => { });
 
     <div class="content-block">
         
-        <h4 id="#cartodataviewhistogramdatachanged">
-            carto.dataview.Histogram.dataChanged<!-- Remove nulls in params hack -->
+        <h4 id="#cartodataviewhistogrambinschanged">
+            carto.dataview.Histogram.binsChanged<!-- Remove nulls in params hack -->
 
 <!-- End of remove nulls in params hack -->
 (
 
 )
 
-            <span class="clip" data-clipboard-text="https://cartodb.github.io/full-reference-api/docs/#cartodataviewhistogramdatachanged">
+            <span class="clip" data-clipboard-text="https://cartodb.github.io/full-reference-api/docs/#cartodataviewhistogrambinschanged">
                 <svg width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
     <g id="link" fill-rule="nonzero" fill="#1FAC06">
@@ -10530,7 +10530,7 @@ histogram.on('error', error => { });
 <p>
     
     
-    Event triggered when the data in a histogram-dataview changes.
+    Event triggered when the bins in a histogram-dataview changes.
     
     
 </p>
@@ -10538,7 +10538,7 @@ histogram.on('error', error => { });
 <p>
     
     
-    Contains a single argument with the new data.
+    Contains a single argument with new number of bins.
     
     
 </p>
@@ -10574,15 +10574,15 @@ histogram.on('error', error => { });
 
     <div class="content-block">
         
-        <h4 id="#cartodataviewhistogrambinschanged">
-            carto.dataview.Histogram.binsChanged<!-- Remove nulls in params hack -->
+        <h4 id="#cartodataviewhistogramdatachanged">
+            carto.dataview.Histogram.dataChanged<!-- Remove nulls in params hack -->
 
 <!-- End of remove nulls in params hack -->
 (
 
 )
 
-            <span class="clip" data-clipboard-text="https://cartodb.github.io/full-reference-api/docs/#cartodataviewhistogrambinschanged">
+            <span class="clip" data-clipboard-text="https://cartodb.github.io/full-reference-api/docs/#cartodataviewhistogramdatachanged">
                 <svg width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
     <g id="link" fill-rule="nonzero" fill="#1FAC06">
@@ -10599,7 +10599,7 @@ histogram.on('error', error => { });
 <p>
     
     
-    Event triggered when the bins in a histogram-dataview changes.
+    Event triggered when the data in a histogram-dataview changes.
     
     
 </p>
@@ -10607,7 +10607,7 @@ histogram.on('error', error => { });
 <p>
     
     
-    Contains a single argument with new number of bins.
+    Contains a single argument with the new data.
     
     
 </p>
@@ -11484,15 +11484,15 @@ timeSeries.on('error', cartoError => { });
 
     <div class="content-block">
         
-        <h4 id="#cartodataviewtimeseriesoffsetchanged">
-            carto.dataview.TimeSeries.offsetChanged<!-- Remove nulls in params hack -->
+        <h4 id="#cartodataviewtimeserieslocaltimezonechanged">
+            carto.dataview.TimeSeries.localTimezoneChanged<!-- Remove nulls in params hack -->
 
 <!-- End of remove nulls in params hack -->
 (
 
 )
 
-            <span class="clip" data-clipboard-text="https://cartodb.github.io/full-reference-api/docs/#cartodataviewtimeseriesoffsetchanged">
+            <span class="clip" data-clipboard-text="https://cartodb.github.io/full-reference-api/docs/#cartodataviewtimeserieslocaltimezonechanged">
                 <svg width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
     <g id="link" fill-rule="nonzero" fill="#1FAC06">
@@ -11509,7 +11509,7 @@ timeSeries.on('error', cartoError => { });
 <p>
     
     
-    Event triggered when the offset in a TimeSeries-dataview changes.
+    Event triggered when the timezone in a TimeSeries-dataview changes.
     
     
 </p>
@@ -11517,7 +11517,7 @@ timeSeries.on('error', cartoError => { });
 <p>
     
     
-    Contains a single string argument with the new offset
+    Contains a single boolean argument (???).
     
     
 </p>
@@ -11553,15 +11553,15 @@ timeSeries.on('error', cartoError => { });
 
     <div class="content-block">
         
-        <h4 id="#cartodataviewtimeserieslocaltimezonechanged">
-            carto.dataview.TimeSeries.localTimezoneChanged<!-- Remove nulls in params hack -->
+        <h4 id="#cartodataviewtimeseriesoffsetchanged">
+            carto.dataview.TimeSeries.offsetChanged<!-- Remove nulls in params hack -->
 
 <!-- End of remove nulls in params hack -->
 (
 
 )
 
-            <span class="clip" data-clipboard-text="https://cartodb.github.io/full-reference-api/docs/#cartodataviewtimeserieslocaltimezonechanged">
+            <span class="clip" data-clipboard-text="https://cartodb.github.io/full-reference-api/docs/#cartodataviewtimeseriesoffsetchanged">
                 <svg width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
     <g id="link" fill-rule="nonzero" fill="#1FAC06">
@@ -11578,7 +11578,7 @@ timeSeries.on('error', cartoError => { });
 <p>
     
     
-    Event triggered when the timezone in a TimeSeries-dataview changes.
+    Event triggered when the offset in a TimeSeries-dataview changes.
     
     
 </p>
@@ -11586,7 +11586,7 @@ timeSeries.on('error', cartoError => { });
 <p>
     
     
-    Contains a single boolean argument (???).
+    Contains a single string argument with the new offset
     
     
 </p>
@@ -12432,15 +12432,15 @@ timeSeries.on('error', cartoError => { });
 
     <div class="content-block">
         
-        <h4 id="#cartodataviewbasecolumnchanged">
-            carto.dataview.Base.columnChanged<!-- Remove nulls in params hack -->
+        <h4 id="#cartodataviewbasestatuschanged">
+            carto.dataview.Base.statusChanged<!-- Remove nulls in params hack -->
 
 <!-- End of remove nulls in params hack -->
 (
 
 )
 
-            <span class="clip" data-clipboard-text="https://cartodb.github.io/full-reference-api/docs/#cartodataviewbasecolumnchanged">
+            <span class="clip" data-clipboard-text="https://cartodb.github.io/full-reference-api/docs/#cartodataviewbasestatuschanged">
                 <svg width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
     <g id="link" fill-rule="nonzero" fill="#1FAC06">
@@ -12457,7 +12457,7 @@ timeSeries.on('error', cartoError => { });
 <p>
     
     
-    Event triggered when the column in a dataview changes.
+    Event triggered when the status in a dataview changes.
     
     
 </p>
@@ -12465,7 +12465,7 @@ timeSeries.on('error', cartoError => { });
 <p>
     
     
-    Contains a single argument with the name of the changed column.
+    Contains a single argument with the new status.
     
     
 </p>
@@ -12501,15 +12501,15 @@ timeSeries.on('error', cartoError => { });
 
     <div class="content-block">
         
-        <h4 id="#cartodataviewbasestatuschanged">
-            carto.dataview.Base.statusChanged<!-- Remove nulls in params hack -->
+        <h4 id="#cartodataviewbasecolumnchanged">
+            carto.dataview.Base.columnChanged<!-- Remove nulls in params hack -->
 
 <!-- End of remove nulls in params hack -->
 (
 
 )
 
-            <span class="clip" data-clipboard-text="https://cartodb.github.io/full-reference-api/docs/#cartodataviewbasestatuschanged">
+            <span class="clip" data-clipboard-text="https://cartodb.github.io/full-reference-api/docs/#cartodataviewbasecolumnchanged">
                 <svg width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
     <g id="link" fill-rule="nonzero" fill="#1FAC06">
@@ -12526,7 +12526,7 @@ timeSeries.on('error', cartoError => { });
 <p>
     
     
-    Event triggered when the status in a dataview changes.
+    Event triggered when the column in a dataview changes.
     
     
 </p>
@@ -12534,7 +12534,7 @@ timeSeries.on('error', cartoError => { });
 <p>
     
     
-    Contains a single argument with the new status.
+    Contains a single argument with the name of the changed column.
     
     
 </p>
@@ -14899,15 +14899,15 @@ bounding box).</p>
 
     <div class="content-block">
         
-        <h4 id="#cartodataviewbasecolumnchanged">
-            carto.dataview.Base.columnChanged<!-- Remove nulls in params hack -->
+        <h4 id="#cartodataviewbasestatuschanged">
+            carto.dataview.Base.statusChanged<!-- Remove nulls in params hack -->
 
 <!-- End of remove nulls in params hack -->
 (
 
 )
 
-            <span class="clip" data-clipboard-text="https://cartodb.github.io/full-reference-api/docs/#cartodataviewbasecolumnchanged">
+            <span class="clip" data-clipboard-text="https://cartodb.github.io/full-reference-api/docs/#cartodataviewbasestatuschanged">
                 <svg width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
     <g id="link" fill-rule="nonzero" fill="#1FAC06">
@@ -14924,7 +14924,7 @@ bounding box).</p>
 <p>
     
     
-    Event triggered when the column in a dataview changes.
+    Event triggered when the status in a dataview changes.
     
     
 </p>
@@ -14932,7 +14932,7 @@ bounding box).</p>
 <p>
     
     
-    Contains a single argument with the name of the changed column.
+    Contains a single argument with the new status.
     
     
 </p>
@@ -14968,15 +14968,15 @@ bounding box).</p>
 
     <div class="content-block">
         
-        <h4 id="#cartodataviewbasestatuschanged">
-            carto.dataview.Base.statusChanged<!-- Remove nulls in params hack -->
+        <h4 id="#cartodataviewbasecolumnchanged">
+            carto.dataview.Base.columnChanged<!-- Remove nulls in params hack -->
 
 <!-- End of remove nulls in params hack -->
 (
 
 )
 
-            <span class="clip" data-clipboard-text="https://cartodb.github.io/full-reference-api/docs/#cartodataviewbasestatuschanged">
+            <span class="clip" data-clipboard-text="https://cartodb.github.io/full-reference-api/docs/#cartodataviewbasecolumnchanged">
                 <svg width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
     <g id="link" fill-rule="nonzero" fill="#1FAC06">
@@ -14993,7 +14993,7 @@ bounding box).</p>
 <p>
     
     
-    Event triggered when the status in a dataview changes.
+    Event triggered when the column in a dataview changes.
     
     
 </p>
@@ -15001,7 +15001,7 @@ bounding box).</p>
 <p>
     
     
-    Contains a single argument with the new status.
+    Contains a single argument with the name of the changed column.
     
     
 </p>
@@ -18031,15 +18031,15 @@ new carto.layer.Layer(citiesSource, citiesStyle, {
 
     <div class="content-block">
         
-        <h4 id="#cartodataviewbasecolumnchanged">
-            carto.dataview.Base.columnChanged<!-- Remove nulls in params hack -->
+        <h4 id="#cartodataviewbasestatuschanged">
+            carto.dataview.Base.statusChanged<!-- Remove nulls in params hack -->
 
 <!-- End of remove nulls in params hack -->
 (
 
 )
 
-            <span class="clip" data-clipboard-text="https://cartodb.github.io/full-reference-api/docs/#cartodataviewbasecolumnchanged">
+            <span class="clip" data-clipboard-text="https://cartodb.github.io/full-reference-api/docs/#cartodataviewbasestatuschanged">
                 <svg width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
     <g id="link" fill-rule="nonzero" fill="#1FAC06">
@@ -18056,7 +18056,7 @@ new carto.layer.Layer(citiesSource, citiesStyle, {
 <p>
     
     
-    Event triggered when the column in a dataview changes.
+    Event triggered when the status in a dataview changes.
     
     
 </p>
@@ -18064,7 +18064,7 @@ new carto.layer.Layer(citiesSource, citiesStyle, {
 <p>
     
     
-    Contains a single argument with the name of the changed column.
+    Contains a single argument with the new status.
     
     
 </p>
@@ -18100,15 +18100,15 @@ new carto.layer.Layer(citiesSource, citiesStyle, {
 
     <div class="content-block">
         
-        <h4 id="#cartodataviewbasestatuschanged">
-            carto.dataview.Base.statusChanged<!-- Remove nulls in params hack -->
+        <h4 id="#cartodataviewbasecolumnchanged">
+            carto.dataview.Base.columnChanged<!-- Remove nulls in params hack -->
 
 <!-- End of remove nulls in params hack -->
 (
 
 )
 
-            <span class="clip" data-clipboard-text="https://cartodb.github.io/full-reference-api/docs/#cartodataviewbasestatuschanged">
+            <span class="clip" data-clipboard-text="https://cartodb.github.io/full-reference-api/docs/#cartodataviewbasecolumnchanged">
                 <svg width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
     <g id="link" fill-rule="nonzero" fill="#1FAC06">
@@ -18125,7 +18125,7 @@ new carto.layer.Layer(citiesSource, citiesStyle, {
 <p>
     
     
-    Event triggered when the status in a dataview changes.
+    Event triggered when the column in a dataview changes.
     
     
 </p>
@@ -18133,7 +18133,7 @@ new carto.layer.Layer(citiesSource, citiesStyle, {
 <p>
     
     
-    Contains a single argument with the new status.
+    Contains a single argument with the name of the changed column.
     
     
 </p>
@@ -20180,15 +20180,15 @@ Contains a string with the new query.
 
     <div class="content-block">
         
-        <h4 id="#cartodataviewbasecolumnchanged">
-            carto.dataview.Base.columnChanged<!-- Remove nulls in params hack -->
+        <h4 id="#cartodataviewbasestatuschanged">
+            carto.dataview.Base.statusChanged<!-- Remove nulls in params hack -->
 
 <!-- End of remove nulls in params hack -->
 (
 
 )
 
-            <span class="clip" data-clipboard-text="https://cartodb.github.io/full-reference-api/docs/#cartodataviewbasecolumnchanged">
+            <span class="clip" data-clipboard-text="https://cartodb.github.io/full-reference-api/docs/#cartodataviewbasestatuschanged">
                 <svg width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
     <g id="link" fill-rule="nonzero" fill="#1FAC06">
@@ -20205,7 +20205,7 @@ Contains a string with the new query.
 <p>
     
     
-    Event triggered when the column in a dataview changes.
+    Event triggered when the status in a dataview changes.
     
     
 </p>
@@ -20213,7 +20213,7 @@ Contains a string with the new query.
 <p>
     
     
-    Contains a single argument with the name of the changed column.
+    Contains a single argument with the new status.
     
     
 </p>
@@ -20249,15 +20249,15 @@ Contains a string with the new query.
 
     <div class="content-block">
         
-        <h4 id="#cartodataviewbasestatuschanged">
-            carto.dataview.Base.statusChanged<!-- Remove nulls in params hack -->
+        <h4 id="#cartodataviewbasecolumnchanged">
+            carto.dataview.Base.columnChanged<!-- Remove nulls in params hack -->
 
 <!-- End of remove nulls in params hack -->
 (
 
 )
 
-            <span class="clip" data-clipboard-text="https://cartodb.github.io/full-reference-api/docs/#cartodataviewbasestatuschanged">
+            <span class="clip" data-clipboard-text="https://cartodb.github.io/full-reference-api/docs/#cartodataviewbasecolumnchanged">
                 <svg width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
     <g id="link" fill-rule="nonzero" fill="#1FAC06">
@@ -20274,7 +20274,7 @@ Contains a string with the new query.
 <p>
     
     
-    Event triggered when the status in a dataview changes.
+    Event triggered when the column in a dataview changes.
     
     
 </p>
@@ -20282,7 +20282,7 @@ Contains a string with the new query.
 <p>
     
     
-    Contains a single argument with the new status.
+    Contains a single argument with the name of the changed column.
     
     
 </p>
