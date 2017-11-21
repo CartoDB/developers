@@ -31,9 +31,7 @@ $(document).ready(function () {
 	var clip = new Clipboard('.clip');
 
 	_.each($('.js-Scrollbar'), function (el) {
-	    Ps.initialize(el, {
-      		suppressScrollY: true
-    	});
+	    Ps.initialize(el, {});
     });
 
 });

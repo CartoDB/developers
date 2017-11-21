@@ -1,11 +1,14 @@
+{% assign methods = site.data.autodoc |  where: 'memberof', include.item.name %}
+{% assign methods_sorted = methods |  sort: 'name' %}
+
+
 <!-- METHODS -->
+{% if methods != empty %}
 <div class="u-flex">
 <div class="content-block content-block--title">
 <h4 class="title is-caption title--bPadding">Methods</h4>
 </div>
 </div>
-{% assign methods = site.data.autodoc |  where: 'memberof', include.item.name %}
-{% assign methods_sorted = methods |  sort: 'name' %}
 
 {% for method in methods_sorted %}
 {% capture method_api_tag %}{{ method.tags | where: 'title', 'api'}}{% endcapture %}
@@ -58,3 +61,4 @@
 </div>
   {% endunless %}
 {% endfor %}
+{% endif %}
