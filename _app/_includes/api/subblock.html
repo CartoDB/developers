@@ -1,7 +1,7 @@
 <!-- METHODS -->
 <div class="u-flex">
 <div class="content-block content-block--title">
-<h4 class="title is-caption title--bPadding">Methods</h4>
+<h3 class="title is-subtitle title--bPadding">Methods</h3>
 </div>
 </div>
 {% assign methods = site.data.autodoc |  where: 'memberof', include.item.name %}
@@ -21,12 +21,12 @@
     <!-- End Format ID -->
 
     <div class="content-block">
-        <h3 id="{{id}}">
+        <h4 id="{{id}}">
             {{ method.name }}{% include api/params_inline.html item=method %}
             <span class="clip" data-clipboard-text="{{ site.ghpages }}{{ page.url }}#{{id}}">
                 {% include tags/clip.svg %}
             </span>
-        </h3>
+        </h4>
 
         {% assign method_desc = site.data.autodoc | where: 'name', method.name | first %}
         <p>{{ method_desc.description.children[0].children[0].value }}</p>            
