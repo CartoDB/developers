@@ -1,6 +1,6 @@
 $(document).ready(function () {
 
-	if (window.location.hash) {
+	if (window.location.hash && ($(window.location.hash).offset() != undefined)) {
 		var offsetX = $(window.location.hash).offset().top
 		var offsetY = $(window.location.hash).offset().left
 		window.scrollTo(offsetX, offsetY - 80)
