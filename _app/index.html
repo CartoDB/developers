@@ -25,7 +25,7 @@ layout: default
           </ul>
         </li>
         <li class="u-vspace--24">
-          <a class="title is-caption is-regular" href="#client">Defining a Client Server</a>
+          <a class="title is-caption is-regular" href="#client">Defining a Client</a>
         </li>
         <li class="u-vspace--24">
           <a class="title is-caption is-regular" href="#layers">Displaying Data on the Map</a>
@@ -69,7 +69,7 @@ layout: default
     <div class="grid-cell grid-cell--col8 highlight--dark">
       <h2 id="getting-started" class="title is-title u-vspace--12 u-tspace--12">Guide</h2>
       <p class="text is-caption u-vspace--24">
-        Welcome to the CARTO.js internal release documentation. CARTO.js
+        Welcome to the Carto.js internal release documentation. Carto.js
         is a JavaScript library that enables you to create custom location intelligence
         applications that leverage the power of the <a href="https://carto.com/pricing/engine/"<strong>CARTO Engine</strong></a> ecosystem.
       </p> 
@@ -78,7 +78,7 @@ layout: default
         <h3 class="title is-subheader u-vspace--12 u-tspace--24">About this Guide</h3>
         <p class="text is-caption u-vspace--24">
           This guide describes how to create a Leaflet map and display data from
-          CARTO over the map. This demonstrates how CARTO.js can be used to:</p>
+          CARTO over the map. This demonstrates how Carto.js can be used to:</p>
         <ul class="menu-list u-vspace--24 u-lspace--24">
           <li class="text is-caption">Overlay Data from your CARTO Builder Account on any Map.</li>
           <li class="text is-caption">Use Dataviews to Create Widgets.</li>
@@ -94,7 +94,7 @@ layout: default
       <section id="api">
         <h3  class="title is-subheader u-vspace--12 u-tspace--24">Requesting an API Key</h3>
         <p class="text is-caption u-vspace--24">
-          CARTO.js 4.0 requires using an API Key. From your CARTO dashboard, click <a href="https://carto.com/login" target="_blank"><em>Your API keys</em></a> from the avatar drop-down menu to view your uniquely generated API Key for managing data with CARTO Engine.</p>
+          Carto.js 4.0 requires using an API Key. From your CARTO dashboard, click <a href="https://carto.com/login" target="_blank"><em>Your API keys</em></a> from the avatar drop-down menu to view your uniquely generated API Key for managing data with CARTO Engine.</p>
       </section>
 
       <section id="datasets">
@@ -132,7 +132,7 @@ layout: default
 <html lang="en">
   <head>
     <meta charset="UTF-8">
-    <title>CARTO.js Guide</title>
+    <title>Carto.js Guide</title>
 
     <!-- Include Leaflet 1.2.0 Library -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.2.0/dist/leaflet.css" />
@@ -179,19 +179,19 @@ layout: default
 {% endhighlight %}
           </div>
           <p class="text is-caption u-vspace--24">
-            The first part of the skeleton loads Leaflet 1.2.0. and CARTO.js
+            The first part of the skeleton loads Leaflet 1.2.0. and Carto.js
             assumes Leaflet is loaded in <code>window.L</code>. The library checks if the
             version of Leaflet is compatible. If not, it throws an error.
           </p>
           <p class="text is-caption u-vspace--24">
-            The app skeleton also loads CARTO.js, adds some elements, and defines a <code>script</code> tag. This is where you will write all the JavaScript code to make the example work.
+            The app skeleton also loads Carto.js, adds some elements, and defines a <code>script</code> tag. This is where you will write all the JavaScript code to make the example work.
           </p>
         </section>
 
         <section id="creating-the-leaflet-map">
           <h4 class="title is-subtitle u-vspace--12">Creating the Leaflet Map</h4>
           <p class="text is-caption u-vspace--24">
-            CARTO.js apps start from a <a href="http://leafletjs.com/" target="_blank">Leaflet</a> or Google Map. For this guide, let's use a basic Leaflet map:
+            Carto.js apps start from a <a href="http://leafletjs.com/" target="_blank">Leaflet</a> or Google Map. For this guide, let's use a basic Leaflet map:
           </p>
           <div class="u-vspace--24 u-tspace--24">
 {% highlight js %}
@@ -231,7 +231,7 @@ L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{
       <section id="client">
         <h3 class="title is-subheader u-vspace--12 u-tspace--24">Defining a Client Server</h3>
         <p class="text is-caption u-vspace--24">
-          <code>carto.Client</code> is the entry point to CARTO.js. It handles the
+          <code>carto.Client</code> is the entry point to Carto.js. It handles the
           communication between your app and your CARTO account, which is defined
           by your API Key and your username.
         </p>
@@ -251,7 +251,7 @@ var client = new carto.Client({
       <section id="layers">
         <h3 class="title is-subheader u-vspace--12 u-tspace--24">Displaying Data on the Map</h3>
         <p class="text is-caption u-vspace--24">
-          One of the main features of CARTO.js is displaying data hosted on your CARTO account as map layers. Let's add a couple of layers to the map.
+          One of the main features of Carto.js is displaying data hosted on your CARTO account as map layers. Let's add a couple of layers to the map.
         </p>
         <section id="defining-layers">
           <h4 class="title is-subtitle u-vspace--12">Defining Layers</h4>
@@ -340,7 +340,7 @@ client.getLeafletLayer().addTo(map);
       <section id="tooltips">
         <h3 class="title is-subheader u-vspace--12 u-tspace--24">Setting up Tooltips</h3>
         <p class="text is-caption u-vspace--24">
-          Tooltips give map viewers information about the underlying data as they interact with the map by clicking or hovering over data. CARTO.js provides a simple mechanism to detect some of these interactions and use the data associated to them. For this guide, let's display a mouse hover tooltip showing the name of a city.
+          Tooltips give map viewers information about the underlying data as they interact with the map by clicking or hovering over data. Carto.js provides a simple mechanism to detect some of these interactions and use the data associated to them. For this guide, let's display a mouse hover tooltip showing the name of a city.
         </p>
 
         <section id="tooltips-showing">
@@ -396,7 +396,7 @@ populatedPlaces.on('featureOut', function (featureEvent) {
         <section id="country-selector-widget-definition">
           <h4 class="title is-subtitle u-vspace--12">Defining a Category Dataview</h4>
           <p class="text is-caption u-vspace--24">
-            Dataviews are the mechanism CARTO.js uses to access data from a
+            Dataviews are the mechanism Carto.js uses to access data from a
             data source (dataset or SQL query) in a particular way (eg: list of categories,
             result of a formula, etc.). Use the <code>carto.dataview.Category</code> dataview to get the names of the European countries in our dataset:
           </p>
@@ -562,7 +562,7 @@ client.addDataview(averagePopulation);
         <section id="conclusion">
           <h3 class="title is-subheader u-vspace--12 u-tspace--24">Conclusion</h3>
           <p class="text is-caption u-vspace--24">
-            This guide is just an overview of how to use CARTO.js to overlay data and create widgets. View the <a href='./examples/'>examples</a> to learn more about the full reference library.
+            This guide is just an overview of how to use Carto.js to overlay data and create widgets. View the <a href='./examples/'>examples</a> to learn more about the full reference library.
           </p>
         </section>
       </section>
