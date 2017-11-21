@@ -20,12 +20,12 @@
     </div>
 
     <div class="console-block u-tspace--24">
-{% highlight javascript %}
-var client = new carto.Client({
-    apiKey: 'YOUR_API_KEY_HERE',
-    username: 'YOUR_USERNAME_HERE'
-});
-{% endhighlight %}
+        <pre class="js-Scrollbar"><code class="language-javascript">
+        var client = new carto.Client({
+            apiKey: 'YOUR_API_KEY_HERE',
+            username: 'YOUR_USERNAME_HERE'
+        });
+        </code></pre>
     </div>
 </div>
 
@@ -37,9 +37,9 @@ var client = new carto.Client({
     </div>
 
     <div class="console-block u-tspace--24">
-{% highlight javascript %}
-console.log(carto.VERSION); // returns the version of the library
-{% endhighlight %}
+        <pre class="js-Scrollbar"><code class="language-javascript">
+        console.log(carto.VERSION); // returns the version of the library
+        </code></pre>
     </div>
 </div>
 
@@ -50,13 +50,13 @@ console.log(carto.VERSION); // returns the version of the library
     </div>
 
     <div class="console-block u-tspace--24">
-{% highlight html %}
-<!-- Load the latest Carto.js version -->
-<script src="https://cdn.rawgit.com/CartoDB/cartodb.js/@4.0.0-alpha/carto.js"></script>
+        <pre class="js-Scrollbar"><code class="language-html">
+            <!-- Load the latest Carto.js version -->
+            <script src="https://cdn.rawgit.com/CartoDB/cartodb.js/@4.0.0-alpha/carto.js"></script>
 
-<!-- Load a specific (X) Carto.js version-->
-<script src="https://cdn.rawgit.com/CartoDB/cartodb.js/@4.0.0-alpha.X/carto.js"></script>
-{% endhighlight %}
+            <!-- Load a specific (X) Carto.js version-->
+            <script src="https://cdn.rawgit.com/CartoDB/cartodb.js/@4.0.0-alpha.X/carto.js"></script>
+        </code></pre>
     </div>
 </div>
 
@@ -67,13 +67,12 @@ console.log(carto.VERSION); // returns the version of the library
     </div>
 
     <div class="console-block u-tspace--24">
-{% highlight javascript %}
-
-{% endhighlight %}
+        <pre class="js-Scrollbar"><code class="language-javascript"></code></pre>
     </div>
 </div>
 
 {% assign events = site.data.autodoc | where: 'kind', 'event' %}
+
 <!-- Client -->
 {% for item in site.data.autodoc %}
     {% if item.kind == 'namespace' %}
@@ -92,4 +91,3 @@ console.log(carto.VERSION); // returns the version of the library
 {% for item in site.data.autodoc %}
     {% include api/block.html item = item %}
 {% endfor %}
-

@@ -3,7 +3,7 @@
 	{% capture id_dot %}{% if i.description.size > 0 %}{{memberof_tag.description }}{% endif %}{{include.item.name}}{% endcapture %}
 	{% capture extends_id %}{{ include.extends.name | remove: '.' | downcase }}{% endcapture %}
 	<!-- End Format ID -->
-	<h4 class="title is-caption">Extends</h4>
+	<h4 class="title is-caption title--bPadding">Extends</h4>
 
 	   <a href="#{{ extends_id }}" class="title is-caption is-semibold is-DocsGreen">
 	    {{ include.extends.name }}

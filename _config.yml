@@ -11,9 +11,9 @@ url: "https://carto.com"
 ghpages: "https://cartodb.github.io/full-reference-api"
 
 # Build settings
-markdown: kramdown
-encoding: utf-8
-highlighter: rouge
+# markdown: kramdown
+# encoding: utf-8
+# highlighter: rouge
 
 gems:
   - jekyll-redirect-from

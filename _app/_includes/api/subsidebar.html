@@ -20,7 +20,7 @@
         <ul class="sidebar-list list--level2">
         {% for method in methods_sorted %}
             <!-- Format ID -->
-            {% capture id_dot %}{{include.item.namespace}}{{method.name}}{% endcapture %}
+            {% capture id_dot %}{{ memberof_tag.description }}{{include.item.name}}{{method.name}}{% endcapture %}
             {% capture id %}{{ id_dot | remove: '.' | downcase }}{% endcapture %}
             <!-- End Format ID -->
             {% capture method_api_tag %}{{ method.tags | where: 'title', 'api'}}{% endcapture %}
