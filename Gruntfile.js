@@ -30,7 +30,7 @@ module.exports = function (grunt) {
         tasks: ['babel:test']
       },
       js: {
-        files: ['<%= config.app %>/_js/vendor/*'],
+        files: ['<%= config.app %>/_js/**.*'],
         tasks: ['copy:dist']
       },
       gruntfile: {
@@ -47,7 +47,7 @@ module.exports = function (grunt) {
       },
       sass: {
         files: ['<%= config.app %>/_scss/{,*/}*.scss'],
-        tasks: ['sass', 'postcss']
+        tasks: ['copy:dist', 'sass']
       }
     },
 
