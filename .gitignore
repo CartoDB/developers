@@ -11,3 +11,4 @@ cartodb.js/*
 _app/_data/autodoc.json
 _app/_data/examples.json
 _app/_includes/examples/*
+_app/maps/
