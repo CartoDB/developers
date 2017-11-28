@@ -23,7 +23,12 @@
                 {% else %}
                     <!-- Remove nulls in params hack -->
                     {% if include.params.last.name contains "null" %}
-                        <span class="params--light">{{ include.params.last.type.name }}</span>
+                        {% if include.params.last.type.type == 'TypeApplication' %}
+                        <p class="text is-small u-tspace--4">{{include.params.last.type.expression.name}}
+                        <span class="params--light">{{ include.params.last.type.applications[0].name }}</span></p>
+                        {% else %}
+                        <span class="params--light">{{  include.params.last.type.name }}</span>
+                        {% endif %}
                         <p class="text is-small u-tspace--4">{{ include.params.last.description.children[0].children[0].value }}</p>
                     {% else %}
                         <span class="params--light">{{ param.type.name }}</span>

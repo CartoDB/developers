@@ -22,8 +22,8 @@ module.exports = function (grunt) {
 
     watch: {
       babel: {
-        files: ['<%= config.app %>/_js/{,*/}*.js'],
-        tasks: ['babel:dist']
+        files: ['<%= config.app %>/_js/**/*.js'],
+        tasks: ['copy:dist','babel:dist']
       },
       babelTest: {
         files: ['_test/spec/{,*/}*.js'],
