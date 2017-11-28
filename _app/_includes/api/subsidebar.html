@@ -6,15 +6,11 @@
 
     <!-- Format ID -->
     {% capture id_dot %}{% if memberof_tag.description.size > 0 %}{{ memberof_tag.description }}{% endif %}{{include.item.name}}{% endcapture %}
-    {% capture id %}{{ id_dot | remove: '.' }}{% endcapture %}
+    {% capture id %}{{ id_dot | remove: '.' | downcase }}{% endcapture %}
     <!-- End Format ID -->
 
 	<h5 class=" u-tspace--8">
-	  	<a class="title is-small is-bold" href="#{{id}}">
-	    {% if memberof_tag.description.size > 0 %}
-        {{memberof_tag.description }}.
-        {% endif %}
-        {{include.item.name}}</a>
+	  	<a class="title is-small is-bold" href="#{{id}}">{% if memberof_tag.description.size > 0 %}{{memberof_tag.description }}.{% endif %}{{include.item.name}}</a>
     </h5>
 
     {% assign methods = site.data.autodoc |  where: 'memberof', include.item.name %}
@@ -24,8 +20,8 @@
         <ul class="sidebar-list list--level2">
         {% for method in methods_sorted %}
             <!-- Format ID -->
-            {% capture id_dot %}{% if memberof_tag.description.size > 0 %}{{memberof_tag.description }}{% endif %}{{include.item.namespace}}{{method.name}}{% endcapture %}
-            {% capture id %}{{ id_dot | remove: '.' }}{% endcapture %}
+            {% capture id_dot %}{{ memberof_tag.description }}{{include.item.name}}{{method.name}}{% endcapture %}
+            {% capture id %}{{ id_dot | remove: '.' | downcase }}{% endcapture %}
             <!-- End Format ID -->
             {% capture method_api_tag %}{{ method.tags | where: 'title', 'api'}}{% endcapture %}
             {% unless method_api_tag == empty %}

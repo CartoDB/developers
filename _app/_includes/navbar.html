@@ -1,5 +1,5 @@
   <nav class="Navbar js-Navbar js-Navbar--fixed">
-  <div class="Navbar-inner {% if page.url == '/'%} container{% else %} u-lspace--16{% endif %}">
+  <div class="Navbar-inner container">
     <div class="Navbar-header">
       <a class="Logo js-Navbar-logo u-rspace--40" href="/full-reference-api/">
         <div class="Logo--negative">
@@ -20,12 +20,6 @@
         </li>
 
         <li class="Navbar-item">
-          <a href="{{ site.baseurl }}/faqs/" class="Navbar-link title is-regular is-small {% if page.url == '/faqs/'%}is-bold{% endif %}">
-            FAQs
-          </a>
-        </li>
-
-        <li class="Navbar-item">
           <a href="{{ site.baseurl }}/docs/" class="Navbar-link title is-regular is-small  {% if page.url == '/docs/'%}is-bold{% endif %}">
             Full Reference API
           </a>
@@ -36,11 +30,13 @@
             Examples
           </a>
         </li>
+
         <li class="Navbar-item">
-          <a href="{{ site.baseurl }}/changelog/" class="Navbar-link title is-regular is-small {% if page.url contains '/changelog/'%}is-bold{% endif %}">
-            Changelog
+          <a href="{{ site.baseurl }}/faqs/" class="Navbar-link title is-regular is-small {% if page.url == '/faqs/'%}is-bold{% endif %}">
+            FAQs
           </a>
         </li>
+
       </ul>
 
     </div>

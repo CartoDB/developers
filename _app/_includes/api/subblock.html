@@ -1,53 +1,53 @@
-<!-- METHODS -->
 {% assign methods = site.data.autodoc |  where: 'memberof', include.item.name %}
 {% assign methods_sorted = methods |  sort: 'name' %}
 
+
+<!-- METHODS -->
+{% if methods != empty %}
+<div class="u-flex">
+<div class="content-block content-block--title">
+<h3 class="title is-subtitle title--bPadding">Methods</h3>
+</div>
+</div>
+
 {% for method in methods_sorted %}
 {% capture method_api_tag %}{{ method.tags | where: 'title', 'api'}}{% endcapture %}
-
+{% assign method_extends_tag = method.tags | where: 'title', 'extends' | first %}
+    {% unless method_api_tag == empty %}
 <div class="u-flex">
     <!-- SINGLE METHOD -->
-    {% unless method_api_tag == empty %}
+
 
         <!-- Format ID -->
-    {% capture id_dot %}{% if memberof_tag.description.size > 0 %}{{memberof_tag.description }}{% endif %}{{include.item.namespace}}{{method.name}}{% endcapture %}
-    {% capture id %}{{ id_dot | remove: '.' }}{% endcapture %}
+    {% capture id_dot %}{% if memberof_tag.description.size > 0 %}{{memberof_tag.description }}{% endif %}{{include.item.name}}{{method.name}}{% endcapture %}
+    {% capture id %}{{ id_dot | remove: '.' | downcase }}{% endcapture %}
     <!-- End Format ID -->
 
     <div class="content-block">
-        <h3 id="{{id}}">
+        <h4 id="{{id}}">
             {{ method.name }}{% include api/params_inline.html item=method %}
-            <span class="clip" data-clipboard-text="{{site.baseurl}}/#{{id}}">
+            <span class="clip" data-clipboard-text="{{ site.ghpages }}{{ page.url }}#{{id}}">
                 {% include tags/clip.svg %}
             </span>
-        </h3>
+        </h4>
 
         {% assign method_desc = site.data.autodoc | where: 'name', method.name | first %}
         <p>{{ method_desc.description.children[0].children[0].value }}</p>            
 
+        <!-- Params -->
         {% include api/params.html params= method.params %}
+
+        <!-- Returns and Type -->
+
+        {% include api/returns.html return = method %}
+
+        <!-- Extends -->
+        {% include api/extend.html extends=method_extends_tag %}
+
     </div>
 
 
-
     <div class="console-block u-tspace--24">
-        {% if method.returns != empty %}
-            {% ihighlight javascript %}
-            Returns {{ method.returns[0].description.children[0].children[0].value }}
-            {% endihighlight %}
-        
-            {% ihighlight javascript %}
-            Type {{ method.returns[0].type.name }}
-            {% endihighlight %}
-         {% endif %}
-
-        <!-- EXTENDS -->
-        {% if extends_tag.size > 0 %}
-            {% ihighlight javascript %}
-            Extends {{ extends_tag.name }}
-            {% endihighlight %}
-        {% endif %}
-
 
         {% if method.examples != empty %}
             {% for example in method.examples %}
@@ -56,7 +56,9 @@
         {% endif %}
     </div>
    
-    {% endunless %}
+  
     <!-- End SINGLE METHOD -->
 </div>
+  {% endunless %}
 {% endfor %}
+{% endif %}

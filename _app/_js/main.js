@@ -1,14 +1,37 @@
-window.addEventListener("hashchange", function () {
-    window.scrollTo(window.scrollX, window.scrollY - 70);
-});
-
-
-window.addEventListener('scroll', function() {
-	if (window.scrollY < 70 ) {
-		$('.js-Header .js-Navbar--fixed').removeClass(' Navbar--fixed is-active');
-    }
-});
-
 $(document).ready(function () {
+
+	if (window.location.hash && ($(window.location.hash).offset() != undefined)) {
+		var offsetX = $(window.location.hash).offset().top
+		var offsetY = $(window.location.hash).offset().left
+		window.scrollTo(offsetX, offsetY - 80)
+	}
+
+
+	/* Offset to anchors */
+	window.addEventListener("hashchange", function () {
+    	window.scrollTo(window.scrollX, window.scrollY - 80);
+	});
+
+	/* Offset to Fixed Navbar */
+	window.addEventListener('scroll', function() {
+		if (window.scrollY < 70 ) {
+			$('.js-Header .js-Navbar--fixed').removeClass('Navbar--fixed is-active');
+    	}
+	});
+
+	/* Init Example tabs */
+    $("#example-tabs" ).tabs({
+    	active: 0,
+    	classes: {
+    		"ui-tabs-active": "is-active"
+    	}
+    });
+
+	/* Init clipboard to copy elements */
 	var clip = new Clipboard('.clip');
+
+	_.each($('.js-Scrollbar'), function (el) {
+	    Ps.initialize(el, {});
+    });
+
 });

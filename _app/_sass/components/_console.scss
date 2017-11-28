@@ -29,19 +29,23 @@
   code {
     border: none;
   }
-  &:before {
-    content: "";
-    display: block;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    margin-bottom: 24px;
-  }
+  // &:before {
+  //   content: "";
+  //   display: block;
+  //   border: 1px solid rgba(255, 255, 255, 0.12);
+  //   margin-bottom: 24px;
+  // }
 }
 
 .console--lang {
   position: absolute;
-  top: 69px;
+  top: 0;
   right: 0;
   width: 41.6%;
+  z-index: 200;
+  @media (max-width: $layout-tablet) {
+    width: 50%;
+  }
 }
 
 .title--example {
@@ -50,4 +54,36 @@
   color: #747D82;
   letter-spacing: 0;
   line-height: 16px;
+}
+
+//Tabbars
+
+.code-tabbar {
+  background: #1F292D;
+  display: flex;
+  padding: 16px 24px 0 16px;
+}
+
+.code-tab.is-active {
+  .code-tabText {
+    color: $typo4;
+  }
+  &:after {
+    content: "";
+    display: block;
+    border: 1px solid #ffffff;
+    margin-top: 16px;
+    margin-right: 10px;
+  }
+}
+
+.code-tabText {
+  text-transform: uppercase;
+  margin-right: 12px;
+  letter-spacing: 1px;
+}
+
+
+.container--lang.Navbar--fixed.is-active {
+  top: 70px;
 }

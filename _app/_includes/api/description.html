@@ -1,0 +1,11 @@
+{% for children in include.desc %}
+<p>
+    {% for description in children.children %}
+    {% if description.type == 'text' %}
+    {{ description.value }}
+    {% elsif description.type == 'link' %}
+      <a href="#{{ description.url | remove: '.' | downcase }}" class="title is-caption is-semibold is-DocsGreen">{{ description.url }}</a>  
+    {% endif %}
+    {% endfor %}
+</p>
+{% endfor %} 

@@ -1,8 +1,19 @@
+<!-- Remove nulls in params hack -->
+{% if include.item.params.last.name contains 'null' %}
+{% assign checked_params = include.item.params | pop %}
+{% else %}
+{% assign checked_params = include.item.params %}
+{% endif %}
+<!-- End of remove nulls in params hack -->
+{% unless include.item.kind == 'event' %}
 (
-{% for param in include.item.params %}
+{% endunless%}
+{% for param in checked_params %}
   <span class="params">{{ param.name }}</span>
   {% unless forloop.last %}
   ,
   {% endunless %}
 {% endfor %}
+{% unless include.item.kind == 'event' %}
 )
+{% endunless%}

@@ -7,6 +7,9 @@
   }
 }
 
+.content p {
+  font-size: 14px;
+}
 
 .u-noPadding {
 	padding: 0;
@@ -26,6 +29,18 @@
 pre {
   white-space: pre !important;
 
+}
+
+pre code,
+.console-block code,
+h2 code,
+h3 code {
+    background: transparent;
+}
+
+code {
+    padding: 1px 5px;
+    background: #eee;
 }
 
 .link {
@@ -150,3 +165,29 @@ table.subparamsTable {
   color: #747D82;
   letter-spacing: 1px;
 }
+
+
+.is-DocsGreen {
+  color: #1FAC06;
+}
+
+.Navbar.Navbar--fixed.is-active .Logo--positive {
+  display: none;
+}
+
+.Navbar.Navbar--fixed.is-active .Logo--negative {
+  display: block;  
+}
+
+.Navbar.Navbar--fixed.is-active {
+  background: #5300CC;
+}
+
+.Navbar.Navbar--fixed.is-active .Navbar-link {
+  color: #ffffff;
+}
+
+.Navbar--fixed {
+    border-bottom: 0;
+}
+
