@@ -1,4 +1,4 @@
-  <nav class="Navbar js-Navbar js-Navbar--fixed">
+  <nav class="Navbar js-Navbar">
   <div class="Navbar-inner container">
     <div class="Navbar-header">
       <a class="Logo js-Navbar-logo u-rspace--40" href="/full-reference-api/">
@@ -14,29 +14,22 @@
     <div class="Navbar-collapse">
       <ul class="Navbar-list">
         <li class="Navbar-item">
-          <a href="{{ site.baseurl }}/" class="Navbar-link title is-regular is-small {% if page.url == '/'%}is-bold{% endif %}">
-            Guide
+          <a href="https://carto.com" class="Navbar-link title is-regular is-small">
+            Home
           </a>
         </li>
 
         <li class="Navbar-item">
-          <a href="{{ site.baseurl }}/docs/" class="Navbar-link title is-regular is-small  {% if page.url == '/docs/'%}is-bold{% endif %}">
-            Full Reference API
+          <a href="/" class="Navbar-link title is-regular is-small is-bold">
+            Documentation
           </a>
         </li>
 
         <li class="Navbar-item">
-          <a href="{{ site.baseurl }}/examples/" class="Navbar-link title is-regular is-small {% if page.url contains '/examples/'%}is-bold{% endif %}">
-            Examples
+          <a href="" class="Navbar-link title is-regular is-small">
+            Plans & Pricing
           </a>
         </li>
-
-        <li class="Navbar-item">
-          <a href="{{ site.baseurl }}/faqs/" class="Navbar-link title is-regular is-small {% if page.url == '/faqs/'%}is-bold{% endif %}">
-            FAQs
-          </a>
-        </li>
-
       </ul>
 
     </div>
@@ -55,44 +48,22 @@
     <ul class="NavbarMobile-collapse js-ScrollbarY">
       <li class="Navbar-item">
         <a href="{{ site.baseurl }}/" class="Navbar-link">
-          <span class="title u-negative">Guide</span>
+          <span class="title u-negative">Home</span>
         </a>
       </li>
       <li class="Navbar-item">
         <a href="{{ site.baseurl }}/faqs/" class="Navbar-link">
-          <span class="title u-negative">FAQs</span>
+          <span class="title u-negative">Documentation</span>
         </a>
       </li>
       <li class="Navbar-item">
         <a href="{{ site.baseurl }}/docs/" class="Navbar-link">
-          <span class="title u-negative">Full Reference API</span>
-        </a>
-      </li>
-      <li class="Navbar-item">
-        <a href="{{ site.baseurl }}/examples/" class="Navbar-link">
-          <span class="title u-negative">Examples</span>
-        </a>
-      </li>
-      <li class="Navbar-item">
-        <a href="{{ site.baseurl }}/changelog/" class="Navbar-link">
-          <span class="title u-negative">Changelog</span>
+          <span class="title u-negative">Plans & Pricing</span>
         </a>
       </li>
   </div>
 
   <!-- End Navbar mobile -->
-
-  <div class="Navbar-list">
-      <a class="Logo js-Navbar-logo u-rspace--40" href="/full-reference-api/">
-        <div class="Logo--negative">
-          {% include tags/tag-negative.svg %}
-        </div>
-        <div class="Logo--positive">
-          {% include tags/tag-positive.svg %}
-        </div>
-      </a>
-    </div>
-  </div>
 
 
 </nav>
