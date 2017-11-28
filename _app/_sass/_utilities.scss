@@ -18,3 +18,7 @@
 .u-ellipsis {
 	@include ellipsis();
 }
+
+.u-alignCenter {
+  align-items: center;
+}
