@@ -2,10 +2,11 @@
 <code class="example-subtitle">Sample code</code>
 
 <div id="{{include.id}}-{{forloop.index}}">
-	<pre class="js-Scrollbar"><code class="language-javascript">
+	{% highlight javascript%}
 	{{ include.example.description }}
-	</code></pre>
+	{% endhighlight %}
 </div>
+
 <div class="example-clip clip u-tspace--16" data-clipboard-target="#{{include.id}}-{{include.index}}">
 	<span class="example-clipText title is-small is-txtWhite">CLICK TO COPY</span>
 </div>

@@ -20,12 +20,12 @@
     </div>
 
     <div class="console-block u-tspace--24">
-        <pre class="js-Scrollbar"><code class="language-javascript">
+{% highlight javascript %}
 var client = new carto.Client({
     apiKey: 'YOUR_API_KEY_HERE',
     username: 'YOUR_USERNAME_HERE'
 });
-        </code></pre>
+{% endhighlight %}
     </div>
 </div>
 
@@ -37,9 +37,10 @@ var client = new carto.Client({
     </div>
 
     <div class="console-block u-tspace--24">
-        <pre class="js-Scrollbar"><code class="language-javascript">
-console.log(carto.VERSION); // returns the version of the library
-        </code></pre>
+{% highlight javascript %}
+console.log(carto.VERSION); 
+// returns the version of the library
+{% endhighlight %}
     </div>
 </div>
 
@@ -50,13 +51,13 @@ console.log(carto.VERSION); // returns the version of the library
     </div>
 
     <div class="console-block u-tspace--24">
-        <pre class="js-Scrollbar"><code class="language-html">
-            <!-- Load the latest Carto.js version -->
-            <script src="https://cdn.rawgit.com/CartoDB/cartodb.js/@4.0.0-alpha/carto.js"></script>
+{% highlight html %}
+<!-- Load the latest Carto.js version -->
+<script src="https://cdn.rawgit.com/CartoDB/cartodb.js/@4.0.0-alpha/carto.js"></script>
 
-            <!-- Load a specific (X) Carto.js version-->
-            <script src="https://cdn.rawgit.com/CartoDB/cartodb.js/@4.0.0-alpha.X/carto.js"></script>
-        </code></pre>
+<!-- Load a specific (X) Carto.js version-->
+<script src="https://cdn.rawgit.com/CartoDB/cartodb.js/@4.0.0-alpha.X/carto.js"></script>
+{% endhighlight %}
     </div>
 </div>
 
@@ -70,7 +71,6 @@ console.log(carto.VERSION); // returns the version of the library
     </div>
 
     <div class="console-block u-tspace--24">
-        <pre class="js-Scrollbar"><code class="language-javascript"></code></pre>
 {% highlight javascript %}
 // All errors are passed to the client.
 client.on(carto.events.ERROR, cartoError => {
@@ -83,7 +83,6 @@ client.addLayer(newLayer)
     .catch(errorCallback);
 {% endhighlight %}
     </div>
-    <pre class="js-Scrollbar"><code class="language-javascript"></code></pre>
 </div>
 
 {% assign events = site.data.autodoc | where: 'kind', 'event' %}

@@ -30,7 +30,7 @@ $(document).ready(function () {
 	/* Init clipboard to copy elements */
 	var clip = new Clipboard('.clip');
 
-	_.each($('.js-Scrollbar'), function (el) {
+	_.each($('.highlight pre'), function (el) {
 	    Ps.initialize(el, {});
     });
 

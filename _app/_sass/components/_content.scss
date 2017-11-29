@@ -17,6 +17,15 @@
     margin-bottom: 4px;
   }
 
+  h4 {
+    @include title();
+    @include is-subtitle();
+    padding: 32px 0;
+    &.title--bPadding {
+      padding-bottom: 8px;
+    }
+  }
+
   h6 {
     @include text();
     @include is-body();
@@ -30,38 +39,65 @@
     color: $base-grey;
     margin-bottom: 20px;
   }
-
-//TO BE REFACTORED
-
+  
   h2, h3, h4, p {
     margin-right: calc(50% + 24px);
   }
 
+}
+
+/* GUIDE styling */
+.guide {
+  h2 {
+    @include title();
+    @include is-title();
+    margin-bottom: 8px;
+  }
+
   h3 {
-    font-family: $font-family-titles;
-    font-size: 20px;
-    color:$base-grey;
-    letter-spacing: 0;
-    line-height: 32px;
-    font-weight: 600;
+    @include title();
+    @include is-subheader();
+    margin-bottom: 12px;
   }
 
   h4 {
-		font-family: $font-family-titles;
-		font-size: 16px;
-		color:$base-grey;
-		letter-spacing: 0;
-		line-height: 24px;
-		padding: 32px 0;
-		font-weight: 600;
-    &.title--bPadding {
-      padding-bottom: 8px;
-    }
+    @include title();
+    @include is-subtitle();
+    margin: 24px 0 12px;
+  }
+
+  h6 {
+    @include text();
+    @include is-body();
+    margin-bottom: 34px;
+    color: $base-grey;
+  }
+
+  p {
+    @include text();
+    @include is-caption();
+    color: $base-grey;
+    margin-bottom: 20px;
+  }
+  ul {
+    list-style: circle;
+    list-style-position: inside;
+    margin: 0 0 24px 24px;
+  }
+
+  ol {
+    list-style: decimal;
+    list-style-position: inside;
+    margin: 0 0 24px 24px;
+  }
+  li {
+    @include text();
+    @include is-caption();
+    color: $base-grey;
   }
 
 }
-
-//End to be refactored
+/* End GUIDE styling */
 
 .params {
   background: #F6F2FC;
