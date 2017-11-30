@@ -28,35 +28,35 @@ Full API Reference of CARTO uses [Grunt](http://gruntjs.com/) tasks for developm
 
 3. Install [nodejs.org](https://nodejs.org/) 0.10.x
 
-	`brew install nod`
+	`brew install node`
 
 4. Install [ruby-install](https://github.com/postmodern/ruby-install)
 
-	`brew install ruby-instal`
+	`brew install ruby-install`
 
 5. Install [Ruby](https://www.ruby-lang.org/)
 
-	`ruby-install ruby 2.3.`
+	`ruby-install ruby 2.3.0`
 
 6. Install [bundler](http://bundler.io)
 
-	`gem install bundle`
+	`gem install bundler`
 		
 7. Set Ruby version to 2.3.0
 
-	`echo '2.3.0' > .ruby-versio`
+	`echo '2.3.0' > .ruby-version`
 		
 8. Install [RubyGems](https://rubygems.org/) dependencies which include [Jekyll](http://jekyllrb.com/)
 
-	`bundle instal`
+	`bundle install`
 		
 9. Install the [Grunt CLI](http://gruntjs.com/)
 
-	`npm install -g grunt-cl`
+	`npm install -g grunt-cli`
 		
 10. Install the [Documentation Generator](https://github.com/documentationjs/documentation/blob/master/docs/GETTING_STARTED.md)
 
-	`npm install -g documentatio`
+	`npm install -g documentation`
 
 11. Install [npm](https://www.npmjs.org) dependencies
 
