@@ -21,26 +21,45 @@ Full API Reference of CARTO uses [Grunt](http://gruntjs.com/) tasks for developm
 
 
 1. Install [XCode Command Line Tools](https://developer.apple.com/xcode/downloads/)  
+
 2. Install [Homebrew](http://brew.sh/)
-	`ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"`
+
+		`ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"`
+
 3. Install [nodejs.org](https://nodejs.org/) 0.10.x
-	`brew install node`
+
+		`brew install node`
+
 4. Install [ruby-install](https://github.com/postmodern/ruby-install)
-	`brew install ruby-install`
+
+		`brew install ruby-install`
+
 5. Install [Ruby](https://www.ruby-lang.org/)
-	`ruby-install ruby 2.3.0`
+
+		`ruby-install ruby 2.3.0`
+
 6. Install [bundler](http://bundler.io)
-	`gem install bundler`
+
+		`gem install bundler`
+		
 7. Set Ruby version to 2.3.0
-	`echo '2.3.0' > .ruby-version`
-8. Install [RubyGems](https://rubygems.org/) dependencies which include [Jekyll](http://jekyllrb.com/)(http://jekyllrb.com/)
-	`bundle install`
+
+		`echo '2.3.0' > .ruby-version`
+		
+8. Install [RubyGems](https://rubygems.org/) dependencies which include [Jekyll](http://jekyllrb.com/)
+
+		`bundle install`
+		
 9. Install the [Grunt CLI](http://gruntjs.com/)
-	`npm install -g grunt-cli`
+
+		`npm install -g grunt-cli`
+		
 10. Install the [Documentation Generator](https://github.com/documentationjs/documentation/blob/master/docs/GETTING_STARTED.md)
-	`npm install -g documentation`
+
+		`npm install -g documentation`
 11. Install [npm](https://www.npmjs.org) dependencies
-	`npm install`
+
+		`npm install`
 
 
 ## Retrieve code documentation
@@ -58,4 +77,3 @@ grunt serve
 ```
 
 A tab in your browser will open, go to [http://localhost:9000/full-reference-api/](http://localhost:9000/full-reference-api), it will track changes to rebuild and reload your browser so you can see your modifications.
-
