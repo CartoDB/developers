@@ -21,33 +21,26 @@ Full API Reference of CARTO uses [Grunt](http://gruntjs.com/) tasks for developm
 
 
 1. Install [XCode Command Line Tools](https://developer.apple.com/xcode/downloads/)  
-1. Install [Homebrew](http://brew.sh/)  
-  * `ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"`
-1. Install [nodejs.org](https://nodejs.org/) 0.10.x  
-  * `brew install node`
-1. Install [ruby-install](https://github.com/postmodern/ruby-install)  
-  * `brew install ruby-install`
-1. Install [Ruby](https://www.ruby-lang.org/)  
-  * `ruby-install ruby 2.3.0`
-1. Install [bundler](http://bundler.io)
-  * `gem install bundler`
-1. Set Ruby version to 2.3.0  
-  * `echo '2.3.0' > .ruby-version`
-1. Install [RubyGems](https://rubygems.org/) dependencies which include [Jekyll](http://jekyllrb.com/)(http://jekyllrb.com/)
-  * `bundle install`
-1. Install the [Grunt CLI](http://gruntjs.com/)  
-  * `npm install -g grunt-cli`
-1. Install [npm](https://www.npmjs.org) dependencies  
-  * `npm install`
-
-
-## Retrieve documentation
-
-Since the documentation for every component of CARTO is distributed among each repository we need to pull them first before building the actual site. You can do this executing the following script:
-
-```
-./docs_build.sh
-```
+2. Install [Homebrew](http://brew.sh/)
+	`ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"`
+3. Install [nodejs.org](https://nodejs.org/) 0.10.x
+	`brew install node`
+4. Install [ruby-install](https://github.com/postmodern/ruby-install)
+	`brew install ruby-install`
+5. Install [Ruby](https://www.ruby-lang.org/)
+	`ruby-install ruby 2.3.0`
+6. Install [bundler](http://bundler.io)
+	`gem install bundler`
+7. Set Ruby version to 2.3.0
+	`echo '2.3.0' > .ruby-version`
+8. Install [RubyGems](https://rubygems.org/) dependencies which include [Jekyll](http://jekyllrb.com/)(http://jekyllrb.com/)
+	`bundle install`
+9. Install the [Grunt CLI](http://gruntjs.com/)
+	`npm install -g grunt-cli`
+10. Install the [Documentation Generator](https://github.com/documentationjs/documentation/blob/master/docs/GETTING_STARTED.md)
+	`npm install -g documentation`
+11. Install [npm](https://www.npmjs.org) dependencies
+	`npm install`
 
 
 ## Retrieve code documentation
