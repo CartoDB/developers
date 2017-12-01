@@ -7,112 +7,27 @@
   }
 }
 
-.content p {
-  font-size: 14px;
+.wrap-block {
+  display: flex;
+  @media (max-width: $layout-mobile) {
+    display: block;
+  }
 }
 
-.u-noPadding {
-	padding: 0;
+.container--secondary {
+  padding: 0 16px;
 }
 
-.guide-list {
+.circle-list {
 	list-style: circle;
 	list-style-position: inside;
 }
 
-.menu-list {
+.decimal-list {
 	list-style: decimal;
 	list-style-position: inside;
 }
 
-
-pre {
-  white-space: pre !important;
-
-}
-
-pre code,
-.console-block code,
-h2 code,
-h3 code {
-    background: transparent;
-}
-
-code {
-    padding: 1px 5px;
-    background: #eee;
-}
-
-.link {
-  margin: 20px 0;
-  padding: 10px 0;
-  display: block;
-  text-align: center;
-  border: 1px solid #1785FB;
-  border-radius: 4px;
-}
-
-.marker {
-  color: red;
-}
-
-.paramsTable-wrapper {
-  overflow: auto;
-}
-
-table.paramsTable {
-  width: calc(100%);;
-  text-align: left;
-  border-collapse: collapse;
-}
-
-
-
-table.paramsTable th {
-  border: 1px solid #DDDDDD;
-  padding: 12px;
-}
-
- table.paramsTable th {
- 	background-color: $softgrey;
- }
-
-.tdParams {
-  border: 1px solid #DDDDDD;
-  padding: 12px;
-}
-.tdParams--noPadding {
- 	padding: 0;
- 	border: 1px solid #DDDDDD;
- }
-
-table.subparamsTable {
-  width: 100%;
-  th {
-  	border-top: none;
-  	&:first-child {
-  		border-left: none;
-  	}
-  	 &:last-child {
-  		border-right: none;
-  	}
-  }
-  tr {
-  	td {
-  		&:first-child {
-  		border-left: none;
-  	}
-  	 &:last-child {
-  		border-right: none;
-  	}
-  	}
-  	&:last-child {
-  		td {
-  			border-bottom: none;
-  		}
-  	}
-  }
-}
 
 .example-title {
 	margin-top: 64px;
@@ -128,29 +43,8 @@ table.subparamsTable {
   display: block;
 }
 
-.container--secondary {
-	padding: 0 16px;
-}
 
-.body--docs{
-  .Footer-container{
-    position: absolute;
-  }
-}
-
-/* Fixes to mobile navbar */
-.Navbar-header, 
-.Navbar-buttonMenu {
-  z-index: 400;
-}
-
-.NavbarMobile {
-  z-index: 300;
-}
-
-.Navbar-inner {
-  justify-content: space-between;
-}
+/* Click to copy clip */
 
 .clip {
   cursor: pointer;
@@ -165,29 +59,5 @@ table.subparamsTable {
   color: #747D82;
   letter-spacing: 1px;
 }
-
-
-.is-DocsGreen {
-  color: #1FAC06;
-}
-
-.Navbar.Navbar--fixed.is-active .Logo--positive {
-  display: none;
-}
-
-.Navbar.Navbar--fixed.is-active .Logo--negative {
-  display: block;  
-}
-
-.Navbar.Navbar--fixed.is-active {
-  background: #5300CC;
-}
-
-.Navbar.Navbar--fixed.is-active .Navbar-link {
-  color: #ffffff;
-}
-
-.Navbar--fixed {
-    border-bottom: 0;
-}
+/* End clip to copy clip */
 

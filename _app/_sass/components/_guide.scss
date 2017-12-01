@@ -1,0 +1,52 @@
+/* GUIDE styling */
+.guide {
+  h2 {
+    @include title();
+    @include is-title();
+    margin-bottom: 8px;
+  }
+
+  h3 {
+    @include title();
+    @include is-subheader();
+    margin-bottom: 12px;
+  }
+
+  h4 {
+    @include title();
+    @include is-subtitle();
+    margin: 24px 0 12px;
+  }
+
+  h6 {
+    @include text();
+    @include is-body();
+    margin-bottom: 34px;
+    color: $base-grey;
+  }
+
+  p {
+    @include text();
+    @include is-caption();
+    color: $base-grey;
+    margin-bottom: 20px;
+  }
+  ul {
+    list-style: circle;
+    list-style-position: inside;
+    margin: 0 0 24px 24px;
+  }
+
+  ol {
+    list-style: decimal;
+    list-style-position: inside;
+    margin: 0 0 24px 24px;
+  }
+  li {
+    @include text();
+    @include is-caption();
+    color: $base-grey;
+  }
+
+}
+/* End GUIDE styling */

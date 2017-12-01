@@ -4,15 +4,13 @@
   padding: 0;
 }
 
-.u-iFlex {
-	display: inline-flex;
-	align-items: baseline;
-}
-
-
 .grid-wrapper {
     position: relative;
     min-height: 100%;
+}
+.u-iFlex {
+	display: inline-flex;
+	align-items: baseline;
 }
 
 .u-ellipsis {
@@ -21,4 +19,12 @@
 
 .u-alignCenter {
   align-items: center;
+}
+
+.u-noPadding {
+	padding: 0;
+}
+
+.is-DocsGreen {
+  color: #1FAC06;
 }

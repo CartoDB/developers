@@ -9,7 +9,9 @@
 
     {{ content }}
 
-    {% include footer.html %}
+    {% unless page.url contains '/docs/' %}
+        {% include footer.html %}
+    {% endunless %}
     
     <!-- build:js(.tmp) {{ site.baseurl }}/js/vendor.js -->
     <script src="{{site.baseurl}}/js/vendor/jquery-min.js"></script>

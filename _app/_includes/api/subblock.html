@@ -4,7 +4,7 @@
 
 <!-- METHODS -->
 {% if methods != empty %}
-<div class="u-flex">
+<div class="wrap-block">
 <div class="content-block content-block--title">
 <h3 class="title is-subtitle title--bPadding">Methods</h3>
 </div>
@@ -14,7 +14,7 @@
 {% capture method_api_tag %}{{ method.tags | where: 'title', 'api'}}{% endcapture %}
 {% assign method_extends_tag = method.tags | where: 'title', 'extends' | first %}
     {% unless method_api_tag == empty %}
-<div class="u-flex">
+<div class="wrap-block">
     <!-- SINGLE METHOD -->
 
 
@@ -47,7 +47,7 @@
     </div>
 
 
-    <div class="console-block u-tspace--24">
+    <div class="console-block u-tspace--24 {% if method.examples == empty %}desktop{% endif %}">
 
         {% if method.examples != empty %}
             {% for example in method.examples %}

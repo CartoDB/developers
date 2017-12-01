@@ -1,4 +1,4 @@
-<div class="u-flex">
+<div class="wrap-block">
     <div id="introduction" class="content-block">
         <h2>Introduction</h2>
         <p class="text is-caption u-vspace--24">Carto.js is a JavaScript library that interacts with different CARTO APIs. It is part of the <a href="https://carto.com/pricing/engine/"<strong>CARTO Engine</strong></a> ecosystem.</p>
@@ -7,11 +7,11 @@
 
         <p class="text is-caption u-vspace--24">The contents described in this document are subject to CARTO's <a href="">Terms of Service</a>.</p>
     </div>
-    <div class="console-block u-tspace--24">
+    <div class="console-block u-tspace--24 desktop">
     </div>
 </div>
 
-<div class="u-flex">
+<div class="wrap-block">
     <div id="authentication" class="content-block">
         <h2>Authentication</h2>
         <p class="text is-caption u-vspace--24">Carto.js library requires an API Key that will be used internally to connect with your CARTO account. The examples in this documentation include a placeholder for the API Key: you will need to get an API key from your CARTO account. Your default API Key is available on the top left of your CARTO account, under the section <i>API Key</i>.</p>
@@ -29,7 +29,7 @@ var client = new carto.Client({
     </div>
 </div>
 
-<div class="u-flex">
+<div class="wrap-block">
     <div id="versioning" class="content-block">
         <h2>Versioning</h2>
         <p class="text is-caption u-vspace--24">Carto.js uses <a href="http://semver.org/" target="_blank">Semantic Versioning</a>. You can checkout our <code>CHANGELOG.md</code> to see what is the latest version. There is a tag for each release in the Github repository.</p>
@@ -44,7 +44,7 @@ console.log(carto.VERSION);
     </div>
 </div>
 
-<div class="u-flex">
+<div class="wrap-block">
     <div id="loading-the-library" class="content-block">
         <h2>Loading the Library</h2>
         <p class="text is-caption u-vspace--24">Carto.js is hosted on a CDN for easy loading. Once the script is loaded, you will have a global <code>carto</code> namespace. We will also host it on NPM so that you can request it in your custom apps.</p>
@@ -61,7 +61,7 @@ console.log(carto.VERSION);
     </div>
 </div>
 
-<div class="u-flex">
+<div class="wrap-block">
     <div id="version" class="content-block">
         <h2 id="intro">Error Handling</h2>
         <p class="text is-caption u-vspace--24"> The most of the errors fired by the library are handled by the client itself. The client will trigger a <code>CartoError</code> every time an error happens.</p>

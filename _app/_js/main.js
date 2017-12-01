@@ -34,4 +34,10 @@ $(document).ready(function () {
 	    Ps.initialize(el, {});
     });
 
+
+	_.each($('.sidebar-nav'), function (el) {
+	    Ps.initialize(el, {});
+    });
+
+
 });

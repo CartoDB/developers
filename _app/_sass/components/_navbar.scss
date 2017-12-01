@@ -20,3 +20,39 @@
     margin-left: 20px;
   }
 }
+
+/* Fixes to mobile navbar */
+.Navbar-header, 
+.Navbar-buttonMenu {
+  z-index: 400;
+}
+
+.NavbarMobile {
+  z-index: 300;
+}
+
+.Navbar-inner {
+  justify-content: space-between;
+}
+/* End fixes mobile navbar*/
+
+
+.Navbar.Navbar--fixed.is-active .Logo--positive {
+  display: none;
+}
+
+.Navbar.Navbar--fixed.is-active .Logo--negative {
+  display: block;  
+}
+
+.Navbar.Navbar--fixed.is-active {
+  background: #5300CC;
+}
+
+.Navbar.Navbar--fixed.is-active .Navbar-link {
+  color: #ffffff;
+}
+
+.Navbar--fixed {
+    border-bottom: 0;
+}

@@ -1,7 +1,7 @@
 {% assign events_selected = events | where_exp: 'event', 'event.name contains include.item.name' %}
 <!-- EVENTS -->
 {% if events_selected != empty %}
-<div class="u-flex">
+<div class="wrap-block">
 <div class="content-block content-block--title">
 <h3 class="title is-subtitle title--bPadding">Events</h3>
 </div>
@@ -13,7 +13,7 @@
 
   {% if event.name contains include.item.name and event_api_tag != empty %}
 
-<div class="u-flex">
+<div class="wrap-block">
 
     <div class="content-block">
         {% assign event_id = event.name | remove: '.' | downcase %}
@@ -42,7 +42,7 @@
     </div>
 
 
-    <div class="console-block u-tspace--24">
+    <div class="console-block u-tspace--24 {% if event.examples == empty %}desktop{% endif %}">
 
         {% if event.examples != empty %}
             {% for example in event.examples %}

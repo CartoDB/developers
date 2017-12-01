@@ -10,7 +10,7 @@
     {% capture id %}{{ id_dot | remove: '.' | downcase }}{% endcapture %}
     <!-- End Format ID -->
 
-    <div class="u-flex u-tspace--32">
+    <div class="wrap-block u-tspace--32">
         <div class="content-block content-block--parent">
             <!-- NAME -->
             <h2 id="{{id}}">
@@ -33,7 +33,7 @@
              {% include api/extend.html extends=extends_tag %}
         </div>
 
-        <div class="console-block console-block--parent u-tspace--24">
+        <div class="console-block console-block--parent u-tspace--24 {% if include.item.examples == empty %}desktop{% endif %}">
 
             {% if include.item.examples != empty %}
             {% for example in include.item.examples %}

@@ -1,10 +1,8 @@
 /* content */
 
 .content {
-	padding: 40px 0;
-}
+  padding: 40px 0;
 
-.content {
   h2 {
     @include title();
     @include is-subheader();
@@ -46,93 +44,27 @@
 
 }
 
-/* GUIDE styling */
-.guide {
-  h2 {
-    @include title();
-    @include is-title();
-    margin-bottom: 8px;
-  }
-
-  h3 {
-    @include title();
-    @include is-subheader();
-    margin-bottom: 12px;
-  }
-
-  h4 {
-    @include title();
-    @include is-subtitle();
-    margin: 24px 0 12px;
-  }
-
-  h6 {
-    @include text();
-    @include is-body();
-    margin-bottom: 34px;
-    color: $base-grey;
-  }
-
-  p {
-    @include text();
-    @include is-caption();
-    color: $base-grey;
-    margin-bottom: 20px;
-  }
-  ul {
-    list-style: circle;
-    list-style-position: inside;
-    margin: 0 0 24px 24px;
-  }
-
-  ol {
-    list-style: decimal;
-    list-style-position: inside;
-    margin: 0 0 24px 24px;
-  }
-  li {
-    @include text();
-    @include is-caption();
-    color: $base-grey;
-  }
-
-}
-/* End GUIDE styling */
-
-.params {
-  background: #F6F2FC;
-  border-radius: 4px;
-  font-family: $font-family-code;
+.content p {
   font-size: 14px;
-  color: $docs-purple;
-  letter-spacing: 0;
-}
-
-.params--light {
-  font-family: $font-family-code;
-  font-size: 14px;
-}
-
-.title-code {
-  font-family: $font-family-code;
-  font-size: 16px;
 }
 
 .content-block {
   padding: 0 24px;
+  margin: 24px 0;
+  width: 50%;
+
+  @media (max-width: $layout-tablet) {
+    padding: 0 12px;
+  }
+
+  @media (max-width: $layout-mobile) {
+    width: 100%;
+  }
   
   h2, h3, h4, p {
     margin-right: calc(100% + 24px);
     width: 100%;
   }
-
-  @media (max-width: $layout-tablet) {
-    padding: 0 12px;
-  }
-}
-
-.content-block, .console-block {
-  margin: 24px 0;
 }
 
 .content-block--parent {
@@ -140,15 +72,6 @@
     content: "";
     display: block;
     border: 1px solid #EEEEEE;
-    margin: 24px 0;
-  }
-}
-
-.console-block--parent {
-  &:before {
-    content: "";
-    display: block;
-    border: 1px solid rgba(255, 255, 255, 0.12);
     margin: 24px 0;
   }
 }
