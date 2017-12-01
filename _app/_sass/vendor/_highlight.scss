@@ -7,6 +7,7 @@
   color: white;
   background-color: #2E3C43;
   margin: 24px 0;
+  padding: 16px;
 }
 .highlight .gl {
   color: #dee5e7;
@@ -172,7 +173,13 @@ pre {
   padding: 0
 }
 .example-code .highlight .cp {
-  margin-left: -20px;
+  margin-left: -16px;
+}
+
+.console-block {
+  .highlight {
+    padding: 0;
+  }
 }
 
 pre code,
