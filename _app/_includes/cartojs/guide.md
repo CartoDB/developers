@@ -37,21 +37,19 @@ For this guide, create an HTML file using your preferred text editor and paste t
 
 
 ```html
-<!DOCTYPE html>
-<html lang="en">
+<<!DOCTYPE html>
+<html>
   <head>
-    <meta charset="UTF-8">
-    <title>Carto.js Guide</title>
-
-    <!-- Include Leaflet 1.2.0 Library -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.2.0/dist/leaflet.css" />
+    <title>Guide | Carto</title>
+    <meta name="viewport" content="initial-scale=1.0">
+    <meta charset="utf-8">
+    <!-- Include Carto.js -->
+    <script src="../../../dist/public/carto.uncompressed.js"></script>
+    <!-- Include Leaflet -->
     <script src="https://unpkg.com/leaflet@1.2.0/dist/leaflet.js"></script>
-
+    <link href="https://unpkg.com/leaflet@1.2.0/dist/leaflet.css" rel="stylesheet">
     <!-- Fonts -->
     <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700' rel='stylesheet' type='text/css'>
-
-    <!-- Include cartodb.js Library -->
-    <script src="https://cdn.rawgit.com/CartoDB/cartodb.js/@4.0.0-alpha.28/carto.js"></script>
     <style>
       * { margin:0; padding:0; }
       html { box-sizing:border-box; height:100%; }
@@ -70,7 +68,7 @@ For this guide, create an HTML file using your preferred text editor and paste t
       <div id="widgets">
         <div id="countriesWidget" class="widget">
           <h1>European countries</h1>
-          <select class="js-countries" onchange="onCountrySelected">
+          <select class="js-countries">
             <option value="">All</option>
           </select>
         </div>
@@ -87,7 +85,7 @@ For this guide, create an HTML file using your preferred text editor and paste t
 </html>
 ```
 
-The first part of the skeleton loads Leaflet 1.2.0. and Carto.js assumes Leaflet is loaded in `window.L`. The library checks if the version of Leaflet is compatible. If not, it throws an error.
+The first part of the skeleton loads Carto.js and Leaflet 1.2.0 assumes Leaflet is loaded in `window.L`. The library checks if the version of Leaflet is compatible. If not, it throws an error.
 
 The app skeleton also loads Carto.js, adds some elements, and defines a `script` tag. This is where you will write all the JavaScript code to make the example work.
 
@@ -95,7 +93,7 @@ The app skeleton also loads Carto.js, adds some elements, and defines a `script`
 Carto.js apps start from a Leaflet or Google Map. For this guide, let's use a basic [Leaflet](http://leafletjs.com/) map:
 
 ```javascript
-var map = L.map('map').setView([58.73, 18.55], 4);
+const map = L.map('map').setView([50, 15], 4);
 ```
 
 #### Adding Basemap and Label Layers
@@ -104,15 +102,13 @@ You have full control over the map so you can add any layer to to the map. For t
 ```javascript
 // Adding Voyager Basemap
 L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}.png', {
-  maxZoom: 18,
-  attribution: '&copy;<a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>, &copy;<a href="https://carto.com/attribution">CARTO</a>'
+  maxZoom: 18
 }).addTo(map);
 
 // Adding Voyager Labels
 L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}.png', {
   maxZoom: 18,
-  attribution: '&copy;<a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>, &copy;<a href="https://carto.com/attribution">CARTO</a>',
-  zIndex: 100
+  zIndex: 10
 }).addTo(map);
 ```
 
@@ -141,35 +137,43 @@ One of the main features of Carto.js is displaying data hosted on your CARTO acc
 Layers are defined with `carto.layer.Layer` which include the dataset name and some basic styling options with CartoCSS.
 
 ```javascript
-var europeanCountriesDataset = new carto.source.Dataset('ne_adm0_europe');
-var europeanCountriesStyle = new carto.style.CartoCSS(`
+const europeanCountriesDataset = new carto.source.Dataset(`
+  ne_adm0_europe
+`);
+const europeanCountriesStyle = new carto.style.CartoCSS(`
   #layer {
-    polygon-fill: #162945;
+  polygon-fill: #162945;
     polygon-opacity: 0.5;
     ::outline {
-      line-color: #FFFFFF;
       line-width: 1;
+      line-color: #FFFFFF;
       line-opacity: 0.5;
     }
-  }`);
-var europeanCountries = new carto.layer.Layer(europeanCountriesDataset, europeanCountriesStyle);
+  }
+`);
+const europeanCountries = new carto.layer.Layer(europeanCountriesDataset, europeanCountriesStyle);
 ```
 The first layer defines a `carto.source.Dataset` object that points to the imported dataset named 'ne_adm0_europe'. To style the layer, define a `carto.style.CartoCSS` object that describes how polygons will be rendered.
 
 ```javascript
-var populatedPlacesSQL = new carto.source.SQL("SELECT * FROM ne_10m_populated_places_simple WHERE adm0name IN (SELECT admin FROM ne_adm0_europe)");
-var populatedPlacesStyle = new carto.style.CartoCSS(`
- #layer {
-   marker-width: 7;
-   marker-fill: #FF583E;
-   marker-fill-opacity: 0.9;
-   marker-line-color: #FFFFFF;
-   marker-line-width: 0.5;
-   marker-line-opacity: 1;
-   marker-type: ellipse;
-   marker-allow-overlap: false;
- }`);
-var populatedPlaces = new carto.layer.Layer(populatedPlacesSQL, populatedPlacesStyle, {
+const populatedPlacesSource = new carto.source.SQL(`
+  SELECT *
+    FROM ne_10m_populated_places_simple
+    WHERE adm0name IN (SELECT admin FROM ne_adm0_europe)
+`);
+const populatedPlacesStyle = new carto.style.CartoCSS(`
+  #layer {
+    marker-width: 8;
+    marker-fill: #FF583E;
+    marker-fill-opacity: 0.9;
+    marker-line-width: 0.5;
+    marker-line-color: #FFFFFF;
+    marker-line-opacity: 1;
+    marker-type: ellipse;
+    marker-allow-overlap: false;
+  }
+`);
+const populatedPlaces = new carto.layer.Layer(populatedPlacesSource, populatedPlacesStyle, {
   featureOverColumns: ['name']
 });
 ```
@@ -181,7 +185,7 @@ The second layer uses a more complex type of data source for the layer. `carto.s
 Before you can add layers to the map, the `carto.Client` variable needs to be notified that these layers exist. The client is responsible for grouping layers into a single Leaflet layer.
 
 ```javascript
-client.addLayers([ europeanCountries, populatedPlaces ]);
+client.addLayers([europeanCountries, populatedPlaces]);
 ```
 
 #### Adding Layers to the Map
@@ -203,11 +207,13 @@ Tooltips give map viewers information about the underlying data as they interact
 Layers trigger `featureOver` events when the map viewer is moving the mouse over a feature. The event includes some data about the feature, such as the latitude and longitude, as well as specified column values defined in `featureOverColumns`.
 
 ```javascript
-var popup = L.popup();
-populatedPlaces.on('featureOver', function (featureEvent) {
+const popup = L.popup({ closeButton: false });
+populatedPlaces.on(carto.layer.events.FEATURE_OVER, featureEvent => {
   popup.setLatLng(featureEvent.latLng);
-  popup.setContent(featureEvent.data.name);
-  popup.openOn(map);
+  if (!popup.isOpen()) {
+    popup.setContent(featureEvent.data.name);
+    popup.openOn(map);
+  }
 });
 ```
 
@@ -219,12 +225,54 @@ In this snippet, we are defining a `L.popup` and listening to the `featureOver` 
 Similarly, layers trigger `featureOut` events when the map viewer is no longer moving the mouse over a feature. Use this event to hide the pop-up.
 
 ```javascript
-populatedPlaces.on('featureOut', function (featureEvent) {
+populatedPlaces.on(carto.layer.events.FEATURE_OUT, featureEvent => {
   popup.removeFrom(map);
 });
 ```
 
 When `featureOut` is triggered, this code removes the pop-up from the map.
+
+### Creating a Formula Widget
+
+Now that you have a working country selector, let's add a widget that will display the average max population of the populated places for the selected country (or display all if no country is selected).
+
+#### Defining a Formula Dataview
+
+`carto.dataview.Formula` allows you to execute aggregate functions (count, sum, average, max, min) on a data source:
+
+```javascript
+const averagePopulation = new carto.dataview.Formula(populatedPlacesSource, 'pop_max', {
+  operation: carto.operation.AVG
+});
+```
+
+The `averagePopulation` dataview triggers a `dataChanged` event every time a new average has been calculated.
+
+#### Listening to Data Changes on the Dataview
+
+The `dataChanged` event allows you to get results of the aggregate function and use it in many ways.
+
+```javascript
+averagePopulation.on('dataChanged', data => {
+  refreshAveragePopulationWidget(data.result);
+});
+
+function refreshAveragePopulationWidget(avgPopulation) {
+  const widgetDom = document.querySelector('#avgPopulationWidget');
+  const averagePopulationDom = widgetDom.querySelector('.js-average-population');
+  averagePopulationDom.innerText = Math.floor(avgPopulation);
+}
+```
+
+This snippet refreshes the averaged population widget every time a new average is available (e.g., when a new country is selected).
+
+#### Adding the dataview to the client
+
+To get a full working dataview, add it to your client:
+
+```javascript
+client.addDataview(averagePopulation);
+```
 
 ### Creating a Country Selector Widget
 
@@ -235,7 +283,7 @@ This section describes how to get some data from a previously defined data sourc
 Dataviews are the mechanism Carto.js uses to access data from a data source (dataset or SQL query) in a particular way (eg: list of categories, result of a formula, etc.). Use the `carto.dataview.Category` dataview to get the names of the European countries in our dataset:
 
 ```javascript
-var countriesDataview = new carto.dataview.Category(europeanCountriesDataset, 'admin', {
+const countriesDataview = new carto.dataview.Category(europeanCountriesDataset, 'admin', {
   limit: 100
 });
 ```
@@ -247,38 +295,38 @@ This type of dataview expects a data source, the name of the column with the cat
 In order to know when a dataview has new data (eg: right after it has been added to the client or when its source has changed), you should listen to the `dataChanged` event. This event gives you an object with all the categories and some extra information.
 
 ```javascript
-countriesDataview.on('dataChanged', function (newData) {
-  var countryNames = newData.categories.map(function (category) { return category.name; }).sort();
+countriesDataview.on('dataChanged', data => {
+  const countryNames = data.categories.map(category => category.name).sort();
   refreshCountriesWidget(countryNames);
 });
 
-var refreshCountriesWidget = function (adminNames) {
-  var $widget = document.querySelector('#countriesWidget');
-  var $countries = $widget.querySelector('.js-countries');
+function refreshCountriesWidget(adminNames) {
+  const widgetDom = document.querySelector('#countriesWidget');
+  const countriesDom = widgetDom.querySelector('.js-countries');
 
-  $countries.onchange = function (event) {
-    var admin = event.target.value;
+  countriesDom.onchange = event => {
+    const admin = event.target.value;
     highlightCountry(admin);
     filterPopulatedPlacesByCountry(admin);
   };
 
   // Fill in the list of countries
-  adminNames.forEach(function (admin) {
-    var option = document.createElement('option');
+  adminNames.forEach(admin => {
+    const option = document.createElement('option');
     option.innerHTML = admin;
     option.value = admin;
-    $countries.appendChild(option);
+    countriesDom.appendChild(option);
   });
-};
+}
 
-var highlightCountry = function (admin) {
-  var cartoCSS = `
+function highlightCountry(admin) {
+  let cartoCSS = `
     #layer {
       polygon-fill: #162945;
       polygon-opacity: 0.5;
       ::outline {
-        line-color: #FFFFFF;
         line-width: 1;
+        line-color: #FFFFFF;
         line-opacity: 0.5;
       }
     }
@@ -291,17 +339,24 @@ var highlightCountry = function (admin) {
       }
     `;
   }
-  var europeanCountriesStyle = new carto.style.CartoCSS(cartoCSS);
-  europeanCountries.setStyle(europeanCountriesStyle);
-};
+  europeanCountriesStyle.setContent(cartoCSS);
+}
 
-var filterPopulatedPlacesByCountry = function (admin) {
-  var query = 'SELECT * FROM ne_10m_populated_places_simple WHERE adm0name IN (SELECT admin FROM ne_adm0_europe)';
+function filterPopulatedPlacesByCountry(admin) {
+  let query = `
+    SELECT *
+      FROM ne_10m_populated_places_simple
+      WHERE adm0name IN (SELECT admin FROM ne_adm0_europe)
+  `;
   if (admin) {
-    query = `SELECT * FROM ne_10m_populated_places_simple WHERE adm0name='${admin}'`;
+    query = `
+      SELECT *
+        FROM ne_10m_populated_places_simple
+        WHERE adm0name='${admin}'
+    `;
   }
-  populatedPlacesSQL.setQuery(query);
-};
+  populatedPlacesSource.setQuery(query);
+}
 ```
 
 This snippet generates the list of country names in alphabetical order from the `dataChanged` parameter and uses the `select` function to populate the list.
@@ -314,48 +369,6 @@ The dataview needs to be added to the client in order to fetch data from CARTO.
 
 ```javascript
 client.addDataview(countriesDataview);
-```
-
-### Creating a Formula Widget
-
-Now that you have a working country selector, let's add a widget that will display the average max population of the populated places for the selected country (or display all if no country is selected).
-
-#### Defining a Formula Dataview
-
-`carto.dataview.Formula` allows you to execute aggregate functions (count, sum, average, max, min) on a data source:
-
-```javascript
-var averagePopulation = new carto.dataview.Formula(populatedPlacesSQL, 'pop_max', {
-  operation: carto.operation.AVG
-});
-```
-
-The `averagePopulation` dataview triggers a `dataChanged` event every time a new average has been calculated.
-
-#### Listening to Data Changes on the Dataview
-
-The `dataChanged` event allows you to get results of the aggregate function and use it in many ways.
-
-```javascript
-averagePopulation.on('dataChanged', function (newData) {
-  refreshAveragePopulationWidget(newData.result);
-});
-
-var refreshAveragePopulationWidget = function (avgPopulation) {
-  var $widget = document.querySelector('#avgPopulationWidget');
-  var $averagePopulation = $widget.querySelector('.js-average-population');
-  $averagePopulation.innerText = Math.floor(avgPopulation);
-};
-```
-
-This snippet refreshes the averaged population widget every time a new average is available (e.g., when a new country is selected).
-
-#### Adding the dataview to the client
-
-To get a full working dataview, add it to your client:
-
-```javascript
-client.addDataview(averagePopulation);
 ```
 
 ### Conclusion
