@@ -12,7 +12,8 @@ module.exports = function (grunt) {
     dist: '_site',
     baseurl: '/full-reference-api',
     tag: '@4.0.0-alpha.28',
-    branch: 'v4'
+    // branch: 'v4'
+    branch: 'gmaps'
   }
 
   // var mozjpeg = require('imagemin-mozjpeg')
@@ -183,8 +184,8 @@ module.exports = function (grunt) {
         files: [{
           dot: true,
           src: [
-            '<%= config.app %>/_data/examples.json',
-            '<%= config.app %>/_includes/examples',
+            '<%= config.app %>/_data/categories.json',
+            '<%= config.app %>/_includes/cartojs/examples',
             '<%= config.app %>/maps/public/*'
           ]
         }]
@@ -530,8 +531,8 @@ module.exports = function (grunt) {
         files: [{
           expand: true,
           cwd: 'cartodb.js/examples/public',
-          src: '*.html',
-          dest: '_app/_includes/examples/public/'
+          src: '**/*.html',
+          dest: '_app/_includes/cartojs/examples/public/'
         }],
         options: {
           replacements: [{

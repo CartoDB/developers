@@ -1,0 +1,127 @@
+//Tabbars
+
+.code-tabbar {
+  background: #1F292D;
+  display: flex;
+  padding: 16px 24px 0 16px;
+}
+
+.code-tab.is-active {
+  .code-tabText {
+    color: $typo4;
+  }
+  &:after {
+    content: "";
+    display: block;
+    border: 1px solid #ffffff;
+    margin-top: 16px;
+    margin-right: 10px;
+  }
+}
+
+.code-tabText {
+  text-transform: uppercase;
+  margin-right: 12px;
+  letter-spacing: 1px;
+}
+
+.console--lang {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 41.6%;
+  z-index: 200;
+  @media (max-width: $layout-tablet) {
+    width: 50%;
+  }
+}
+
+.container--lang.Navbar--fixed.is-active {
+  top: 70px;
+}
+
+/* Map tab examples */
+
+.maptabs {
+  display: flex;
+  @media (max-width: $layout-mobile) {
+    flex-direction: row;
+    margin: 24px 0;
+    .maptab:first-child a {
+      border-radius: 3px 0 0 3px;
+    }
+    .maptab:last-child a {
+      border-radius: 0 3px 3px 0;
+    }
+  }
+}
+.maptabs li {
+  margin: 0;
+  @media (max-width: $layout-mobile) {
+    margin: 0 0 8px 0;
+  }
+}
+.maptabs .maptab:last-child a {
+  border-right: 1px solid rgba($navy,.2);
+  border-top-right-radius: 3px;
+  border-bottom-right-radius: 3px;
+  &:hover {
+    border-right: 1px solid rgba($navy,.2);
+  }
+}
+.maptabs .maptab a {
+  font: 13px/20px $font-family-base;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 7px 20px;
+  border: 1px solid rgba($navy,.2);
+  border-right: 0;
+  color: $typo2;
+  transition: all .2s;
+  display: block;
+
+  @media (max-width: $layout-mobile) {
+    width: 100%;
+  }
+}
+
+.maptabs .maptab.is-active a,
+.maptabs .maptab a:hover {
+  background: $typo2;
+  color: $typo4;
+  border: 1px solid $typo2;
+  border-right: 0;
+  box-shadow: 0px 1px 2px 0px rgba(0,0,0,0.15);
+}
+
+.maptabs.u-negative .maptab a {
+  color: $typo4;
+  border: 1px solid rgba($white,.2);
+  border-radius: 0;
+}
+.maptabs.u-negative .maptab.is-active a,
+.maptabs.u-negative .maptab a:hover {
+  background: $white;
+  color: $navy;
+}
+
+.maptabs .maptab:first-child a {
+  border-radius: 3px 0 0 3px;
+  @media (max-width: $layout-mobile) {
+    border-radius: 3px 3px 0 0;
+  }
+}
+.maptabs .maptab:last-child a {
+  border-radius: 0 3px 3px 0;
+  @media (max-width: $layout-mobile) {
+    border-radius: 0 0 3px 3px;
+  }
+}
+
+
+.example {
+  display: none;
+  &.is-active {
+    display: block;
+  }
+}
