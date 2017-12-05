@@ -2,72 +2,135 @@
 layout: default
 ---
 
-<div class="grid container u-tspace--80">
-  <!-- SIDEBAR -->
-  <div class="grid-cell grid-cell--col4">
-    <ul class="u-tspace--48">
-      <li class="u-vspace--16">
-        <a class="title is-caption is-regular" href="#guide">About this Guide</a>
+<section class="section">
+   <div class="grid container">
+      <div class="grid-cell grid-cell--col9">
+        <h2 class="title is-title u-vspace--8">Guides</h2>
+        <p class="text is-body is-txtBaseGrey u-vspace--24">Start reading from here or <a href="/full-reference-api/cartojs/guides/">browse all guides</a>.</p>
+      </div>
+    </div>
+    <ul class="grid container">
+      <li class="grid-cell grid-cell--col6 grid-cell--col12--mobile u-vspace--24"> 
+        <a href="/full-reference-api/cartojs/">
+          <img src="https://lh6.googleusercontent.com/dOH-Ard0Ni88GCN_9gNLRgcEeJ1pVfi80vKwY3-dss_Hl4_KJI8AUgWD7ZTFj6TQiNNh-CS3lf168WhyfkQW=w1440-h732">
+          <h3 class="title is-body u-tspace--12">Quickstart</h3> 
+          <p class="text is-caption is-txtBaseGrey u-vspace--24">Start importing data and mapping them through filters.</p> 
+        </a>
       </li>
-      <li class="u-vspace--16">
-        <a class="title is-caption is-regular" href="#api">Requesting an API Key</a>
-      </li>
-      <li class="u-vspace--16">
-        <a class="title is-caption is-regular" href="#datasets">Importing Datasets</a>
-      </li>
-      <li class="u-vspace--24">
-        <a class="title is-caption is-regular" href="#setting-up-map">Creating a Map</a>
-        <ul class="u-tspace--8 u-lspace--12 circle-list">
-          <li class="u-vspace--8"><a class="title is-small is-regular" href="#application-skeleton">Application Skeleton</a></li>
-          <li class="u-vspace--8"><a class="title is-small is-regular" href="#creating-the-leaflet-map">Creating the Leaflet Map</a></li>
-          <li class="u-vspace--8"><a class="title is-small is-regular" href="#map-adding-basemap-layers">Adding Basemap and Label Layers</a></li>
-        </ul>
-      </li>
-      <li class="u-vspace--24">
-        <a class="title is-caption is-regular" href="#client">Defining a Client</a>
-      </li>
-      <li class="u-vspace--24">
-        <a class="title is-caption is-regular" href="#layers">Displaying Data on the Map</a>
-        <ul class="u-tspace--8 u-lspace--12 circle-list">
-          <li class="u-vspace--8"><a class="title is-small is-regular" href="#defining-layers">Defining Map Layers</a></li>
-          <li class="u-vspace--8"><a class="title is-small is-regular" href="#adding-layers-to-client">Adding Layers to the Client</a></li>
-          <li class="u-vspace--8"><a class="title is-small is-regular" href="#adding-layers-to-map">Adding Layers to the Map</a></li>
-        </ul>
-      </li>
-      <li class="u-vspace--24">
-        <a class="title is-caption is-regular" href="#tooltips">Setting up Tooltips</a>
-        <ul class="u-tspace--8 u-lspace--12 circle-list">
-          <li class="u-vspace--8"><a class="title is-small is-regular" href="#tooltips-showing">Showing the Tooltip</a></li>
-          <li class="u-vspace--8"><a class="title is-small is-regular" href="#tooltips-hiding">Hiding the Tooltip</a></li>
-        </ul>
-      </li>
-      <li class="u-vspace--24">
-        <a class="title is-caption is-regular" href="#country-selector-widget">Creating a Country Selector Widget</a>
-        <ul class="u-tspace--8 u-lspace--12 circle-list">
-          <li class="u-vspace--8"><a class="title is-small is-regular" href="#country-selector-widget-definition">Defining a Formula Dataview</a></li>
-          <li class="u-vspace--8"><a class="title is-small is-regular" href="#country-selector-widget-reloading">Listening to Data Changes on the Dataview</a></li>
-          <li class="u-vspace--8"><a class="title is-small is-regular" href="#country-selector-widget-adding-to-client">Adding the Dataview to the Client</a></li>
-        </ul>
-      </li>
-      <li class="u-vspace--24">
-        <a class="title is-caption is-regular" href="#formula-widget">Creating a Formula Widget</a>
-        <ul class="u-tspace--8 u-lspace--12 circle-list">
-          <li class="u-vspace--8"><a class="title is-small is-regular" href="#formula-widget-definition">Defining a Formula Dataview</a></li>
-          <li class="u-vspace--8"><a class="title is-small is-regular" href="#formula-widget-reloading">Listening to Data Changes on the Dataview</a></li>
-          <li class="u-vspace--8"><a class="title is-small is-regular" href="#formula-widget-adding-to-client">Adding the Dataview to the Client</a></li>
-        </ul>
-      </li>
-      <li class="u-vspace--24">
-        <a class="title is-caption is-regular" href="#conclusion">Conclusion</a>
+      <li class="grid-cell grid-cell--col6 grid-cell--col12--mobile u-vspace--24"> 
+        <a href="/full-reference-api/cartojs/">
+          <img src="https://lh3.googleusercontent.com/sOvJf_zOZD7qQq1kPf2qW_w15RhoeBq7Vgzaj7MSqJ8D_dzVtSHN3yjz8yRWMkgJt6p53my947abQHBXbYCQ=w1440-h732">
+          <h3 class="title is-body u-tspace--12">Upgrading</h3> 
+          <p class="text is-caption is-txtBaseGrey u-vspace--24">Understand the new capabilities managing dataviews.</p> 
+        </a>
       </li>
     </ul>
   </div>
-  <!-- End SIDEBAR -->
+</section>
 
-  <!-- Content MD -->
-  <div class="grid-cell grid-cell--col8 guide highlight--dark">
-    {% capture my_include %}{% include cartojs/guide.md %}{% endcapture %}
-    {{ my_include | markdownify }}
+
+<section class="Section bgBaseGrey">
+   <div class="grid container">
+      <div class="grid-cell grid-cell--col6">
+        <h2 class="title is-title u-vspace--8 is-txtWhite">Reference</h2>
+        <p class="text is-body is-txtBaseGrey u-vspace--24 is-txtWhite">Know Carto.js internals digging into the capabilities built over its API. Learn how build your apps programmatically, pluging the pieces the way you want.</p>
+        <a class="button is-BaseRed" href="/full-reference-api/cartojs/docs/"><span class="is-txtWhite">Full Reference API</span></a>
+      </div>
+      <div class="grid-cell grid-cell--col1">
+      </div>
+      <div class="grid-cell grid-cell--col5">
+        <img src="https://lh3.googleusercontent.com/QlEIjotxSiTtF2eqapnzjCOTRO0FR5-hwo7mPaL-6XmdYD5wdVdvxSoVf01i7ArSR90XEfvOIdZjasl0tX_F=w1440-h732" />
+      </div>
+    </div>
+</section>
+
+<section class="Section">
+   <div class="grid container">
+      <div class="grid-cell grid-cell--col9">
+        <h2 class="title is-title u-vspace--8">Examples</h2>
+        <p class="text is-body is-txtBaseGrey u-vspace--24">Play with <a href="/full-reference-api/cartojs/examples/">real samples</a> and learn by doing.</p>
+      </div>
+      <div class="grid-cell grid-cell--col12">
+        <iframe src="https://cartodb.github.io/full-reference-api/maps/public/time-series-dataview.html" width="100%" height="350" frameborder="0"></iframe>
+        <div class="html-sample">
+{% highlight html %}
+  {% include examples/public/time-series-dataview.html%}
+{% endhighlight %}
+        </div>
+      </div>
+    </div>
   </div>
-    <!-- End Content -->
-</div>
+</section>
+
+<section class="section">
+   <div class="grid container">
+      <div class="grid-cell grid-cell--col9">
+        <h2 class="title is-title u-vspace--8">Support</h2>
+        <p class="text is-body is-txtBaseGrey u-vspace--24">Find <a href="/full-reference-api/cartojs/support/">answers</a> to your questions, concerns and doubts.</p>
+      </div>
+    </div>
+    <ul class="grid container">
+      <li class="grid-cell grid-cell--col4 grid-cell--col12--mobile u-vspace--24"> 
+        <a href="/full-reference-api/cartojs/">
+          <div class="box-text"> 
+            <img src="//images.contentful.com/xts27qnup0jr/67Bq2oTG6WUgO8KSUCoSiI/3699e16ea2caabd2621ac0b935a32672/medical.svg" class="u-vspace--16">
+            <h3 class="title is-subtitle u-vspace--8">FAQs</h3> 
+            <p class="text is-caption is-txtBaseGrey u-vspace--24">Integrate interactive maps and location data into your web applications and websites.</p> 
+          </div>
+        </a>
+      </li>
+      <li class="grid-cell grid-cell--col4 grid-cell--col12--mobile u-vspace--24"> 
+        <a href="/full-reference-api/cartojs/">
+          <div class="box-text"> 
+            <img src="//images.contentful.com/xts27qnup0jr/FgkkgSKf2m6mwmGIK4qU/de69dae20c5fcffd76e249fa097ad6ca/icon_web.svg" class="u-vspace--16">
+            <h3 class="title is-subtitle u-vspace--8">Errors</h3> 
+            <p class="text is-caption is-txtBaseGrey u-vspace--24">Integrate dynamic maps and location data into your web applications and websites.</p> 
+          </div>
+        </a>
+      </li>
+      <li class="grid-cell grid-cell--col4 grid-cell--col12--mobile u-vspace--24"> 
+        <a href="/full-reference-api/cartojs/">
+          <div class="box-text"> 
+            <img src="//images.contentful.com/xts27qnup0jr/5Eq68U5p1moQmAwsAo0EiG/1bbed0298700e8e555840574b4eecc43/road.svg" class="u-vspace--16">
+            <h3 class="title is-subtitle u-vspace--8">Release Notes</h3> 
+            <p class="text is-caption is-txtBaseGrey u-vspace--24">Build maps and enrich your location data on apps optimized for mobile.</p> 
+          </div>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+
+<section class="Section bgSoftGrey footer-doc">
+  <div class="grid-cell grid-cell--col12 grid-cell--col12--mobile">
+    <div class="grid container u-vspace--48">
+      <div class="grid-cell grid-cell--col5 grid-cell--col12--mobile u-vspace--24">
+        <h4 class="title is-subtitle u-vspace--8">Help</h4>
+        <p class="is-caption">You can <a href="">contact us</a> or find answers to your own questions in our different channels. He are here to help you.</p>
+      </div>
+      <div class="grid-cell grid-cell--col2 grid-cell--col12--mobile u-vspace--24">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/e/e7/Vertical-line.png" />
+      </div>
+      <div class="grid-cell grid-cell--col5 grid-cell--col12--mobile u-vspace--24">
+        <h4 class="title is-subtitle u-vspace--8">Contribute</h4>
+        <p class="is-caption">We are an Open Source company, so we are more than happy when <a href="">you contribute</a> to our projects. We build the future together.</p>
+      </div>
+    </div>
+    <ul class="grid container">
+      <li class="grid-cell grid-cell--col3 grid-cell--col12--mobile u-vspace--24">
+        <p class="is-caption"><a href="">Stackoverflow</a> <span>Ask a question...</span></p>
+      </li>
+      <li class="grid-cell grid-cell--col3 grid-cell--col12--mobile u-vspace--24">
+        <p class="is-caption"><a href="">Github</a> <span>Find or contribute issues...</span></p>
+      </li>
+      <li class="grid-cell grid-cell--col3 grid-cell--col12--mobile u-vspace--24">
+        <p class="is-caption"><a href="">Blog</a> <span>Read technical posts...</span></p>
+      </li>
+      <li class="grid-cell grid-cell--col3 grid-cell--col12--mobile u-vspace--24">
+        <p class="is-caption"><a href="">Feedback</a> <span>Send your feedback...</span></p>
+      </li>
+    </ul>
+  </div>
+</section>
+
