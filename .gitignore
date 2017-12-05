@@ -10,5 +10,7 @@ _app/_data/hangaralpha/*
 cartodb.js/*
 _app/_data/autodoc.json
 _app/_data/examples.json
+_app/_data/categories.json
 _app/_includes/examples/*
+_app/_includes/cartojs/examples/*
 _app/maps/

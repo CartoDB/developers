@@ -27,6 +27,23 @@ $(document).ready(function () {
     	}
     });
 
+    $('.js-exampletab').on('click', function(e) {
+    	e.preventDefault();
+    	var selectedId = $(this).attr('href').split('#')[1];
+    	$('.example').removeClass('is-active');
+    	$('.js-examples').find('[id="' + selectedId + '"]').addClass('is-active')
+    })
+    
+
+
+
+    $(".maptabs" ).tabs({
+    	active: 0,
+    	classes: {
+    		"ui-tabs-active": "is-active"
+    	}
+    });
+
 	/* Init clipboard to copy elements */
 	var clip = new Clipboard('.clip');
 
