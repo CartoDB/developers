@@ -53,6 +53,56 @@
   background: #f9f9f9;
 }
 
+.bgBaseGrey {
+  background: #2E3C43;
+}
+
+.Section-lite {
+  padding: 48px 0;
+}
+
+.box-text {
+  border: 1px solid #f9f9f9;
+  padding: 42px;
+  text-align: center;
+  border-radius: 4px;
+  height: 280px;
+}
+
+.footer-doc span {
+  display:block;
+}
+
+.small-header {
+  padding: 20px 0 0 0;
+  -webkit-box-shadow: 0px 3px 5px rgba(100, 100, 100, 0.49);
+  -moz-box-shadow:    0px 3px 5px rgba(100, 100, 100, 0.49);
+  box-shadow:         0px 3px 5px rgba(100, 100, 100, 0.49);
+}
+
+.menu-subhome li {
+  padding-bottom: 12px;
+  text-transform: uppercase;
+  margin-right: 40px;
+}
+
+.menu-subhome .is-current {
+  border-bottom: 2px solid #fff;
+}
+
+.section {
+  padding: 68px 0;
+}
+
+.is-BaseRed {
+  background-color: #FF583E;
+}
+
+.html-sample {
+  margin: -23px 0 0 0;
+  height: 450px;
+  overflow-y: scroll;
+}
 
 /* Click to copy clip */
 
