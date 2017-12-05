@@ -11,7 +11,7 @@ module.exports = function (grunt) {
     tmp: '.tmp',
     dist: '_site',
     baseurl: '/full-reference-api',
-    tag: '@4.0.0-alpha.31',
+    tag: '@4.0.0-alpha.test',
     // branch: 'v4'
     branch: 'gmaps'
   }
