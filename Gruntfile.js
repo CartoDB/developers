@@ -11,7 +11,7 @@ module.exports = function (grunt) {
     tmp: '.tmp',
     dist: '_site',
     baseurl: '/full-reference-api',
-    tag: '@4.0.0-alpha.28',
+    tag: '@4.0.0-alpha.31',
     // branch: 'v4'
     branch: 'gmaps'
   }
@@ -464,7 +464,7 @@ module.exports = function (grunt) {
         //   dest: '<%= config.app %>/_data'
         // },{
           expand: true,
-          cwd: '<%= config.app %>/_includes/examples/public',
+          cwd: '<%= config.app %>/_includes/cartojs/examples/public',
           src: '**/*.html',
           dest: '<%= config.app %>/maps/public'
         }]
@@ -536,7 +536,7 @@ module.exports = function (grunt) {
         }],
         options: {
           replacements: [{
-            pattern: '<script src="../../dist/public/carto.uncompressed.js"></script>',
+            pattern: '<script src="../../../dist/public/carto.uncompressed.js"></script>',
             replacement: '<script src="https://cdn.rawgit.com/CartoDB/cartodb.js/<%= config.tag %>/carto.js"></script>'
           }]
         }
