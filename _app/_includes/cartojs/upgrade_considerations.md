@@ -15,9 +15,9 @@ This guide describes how the CARTO.js library has changed to support additional 
 
 - **`Dataview`**: A Dataview enables you to create different views of data stored in a table. CARTO.js uses `Dataviews` to add interactive widgets for viewing and filtering map data.
 
-- **SQL Queries**: Unlike CARTO Builder, SQL queries do not execute on the client-side when using CARTO.js. This is intentional by design, as to maintain an independent source for the `Dataview`, which is dependent on a connection with the [Maps API](https://carto.com/docs/carto-engine/maps-api/). Separate SQL queries are used to filter the visualization.
+- **SQL API Integration**: Unlike CARTO Builder, SQL queries to a [dataset](https://cartodb.github.io/full-reference-api/cartojs/docs/#cartosourcedataset) do not execute on the client-side when using CARTO.js. This is intentional by design, as to maintain an independent SQL source for CARTO.js, which has a dependency on the [Maps API](https://carto.com/docs/carto-engine/maps-api/).
 
-**Tip:** As an alternative, you can use modify JavaScript code using external libraries (such as JQery, Axios, Request, etc.) with the [SQL API](https://carto.com/docs/carto-engine/sql-api/), or use `Dataviews' to query SQL requests.
+**Tip:** You can modify JavaScript code using external libraries (such as JQery, Axios, Request, etc.) with the [SQL API](https://carto.com/docs/carto-engine/sql-api/). Alternatively, you can use [`carto.source.SQL`](https://cartodb.github.io/full-reference-api/cartojs/docs/#cartosourcesql) to access the SQL API directly for `Dataviews`, which are separate SQL queries used to filter data.
 
 ### Requesting an API Key
 
