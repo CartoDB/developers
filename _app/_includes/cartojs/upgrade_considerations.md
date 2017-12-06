@@ -5,19 +5,36 @@ This document is intended for existing developers who have used [previous versio
 
 ### About this Guide
 
-This guide describes how the CARTO.js library has changed to support additional functionality.
+This guide describes how the CARTO.js library has changed to support additional functionality. It describes the basic workflow for creating an application and includes an example of updating an old application using the new library.
 
-- **Full Reference Library**: A reference library is in the process of being built. As we continue to enhance CARTO.js, supported code will be maintained in [this section](/full-reference-api/cartojs/docs/).
+**Note**: A full reference library is in the process of being built. As we continue to enhance CARTO.js, supported code will be maintained in [this section](/full-reference-api/cartojs/docs/).
 
-- **Map Layers**: `carto.Client` replaces `getLayers` to communicate between your app and your CARTO account. It is no longer required to request arrays of layers for the map. This enhancement clearly identifies client requests separate from visualization requests.
+- **Map Workflow**: `new carto.Client` is the main entry point for building your application. This enables you to communicate between your app and your CARTO account by using your API Key. This enhancement clearly identifies client requests separate from visualization requests. At a high-level, the workflow consists of:
 
-- **`createVis`**: The current version of CARTO.js just includes a JavaScript library. `creatVis` is not available. A future enhancement of the library will include functionality for maintaining your core application.
+	1. Define the client
+	2. add layer
+	3. add dataview
+	4. get layer
+	5. get dataview
+	6. add dataset as the source
+	7. add sql to filter data
+	8. getlayers (which essentially publishes the app)
+
+- **`createVis`**: The current beta of CARTO.js only includes a JavaScript library, it does not include `creatVis` components to maintain your app. A future enhancement of the library will include functionality for maintaining your core application.
 
 - **`Dataview`**: A Dataview enables you to create different views of data stored in a table. CARTO.js uses `Dataviews` to add interactive widgets for viewing and filtering map data.
 
-- **SQL API Integration**: CARTO.js does not have direct access to the SQL API. SQL queries will not execute on the client-side. This is intentional by design, as to maintain an independent SQL source for CARTO.js, which has a dependency on the [Maps API](https://carto.com/docs/carto-engine/maps-api/).
+- **SQL API Integration**: CARTO.js and direct access to the [SQL API](https://carto.com/docs/carto-engine/sql-api/) to manage datasets vary, depending on the type of class that you define in the client. While you can use `carto.source.dataset` and `carto.source.sql` interchangeably, be mindful of the differences in behavior.:
 
-	**Tip:** You can modify JavaScript code using external libraries (such as JQery, Axios, Request, etc.) with the [SQL API](https://carto.com/docs/carto-engine/sql-api/). Alternatively, you can use [`carto.source.SQL`](https://cartodb.github.io/full-reference-api/cartojs/docs/#cartosourcesql) to access the SQL API directly for `Dataviews`, which are separate SQL queries used to filter data.
+	- [`carto.source.dataset`](https://cartodb.github.io/full-reference-api/cartojs/docs/#cartosourcedataset) is the basic class used to identify the datasource for layers and dataviews. _It does not filter data_. Alternatively, you can modify JavaScript code using external libraries (such as JQery, Axios, Request, etc.) with the SQL API.
+
+	- [`carto.source.SQL`](https://cartodb.github.io/full-reference-api/cartojs/docs/#cartosourcesql) also identifies the datasource for layers and dataviews and _includes filtering_ functionality. Since widgets not only filter data, they also update styling and initiate analysis, this advanced class maintains an independent SQL source for `Dataviews` with CARTO.js, which has a dependency on the [Maps API](https://carto.com/docs/carto-engine/maps-api/).
+
+## Upgrading an Existing Application
+
+Suppose you have an app that was created with an earlier version of CARTO.js. This example guides you through the process of updating library components so that the legacy application works with the updated library.
+
+<!---Writer Note_csobier: TO DO: Will provide an example with multiple layers and an existing CLICK Pop-Up information window. The task is to update the map and add a widget component- that should suffice for this upgrade guide.-->
 
 ### Requesting an API Key
 
