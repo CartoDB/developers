@@ -88,6 +88,11 @@
 
 .menu-subhome .is-current {
   border-bottom: 2px solid #fff;
+  font-weight: bold;
+}
+
+.menu-subhome .is-current a {
+  font-weight: bold;
 }
 
 .section {
