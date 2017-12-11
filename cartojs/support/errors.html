@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Full Reference API — CARTO</title>
+  <meta name="description" content="Full Reference API - CARTO
+">
+
+  <link rel="stylesheet" href="/full-reference-api/css/main.946b0e19.css">
+  <link rel="canonical" href="https://carto.com/full-reference-api/cartojs/support/errors.html">
+  <link rel="alternate" type="application/rss+xml" title="Full Reference API — CARTO" href="https://carto.com/full-reference-api/feed.xml">
+
+  <meta property="og:title" content="Full Reference API — CARTO"/>
+  <meta property="og:description" content="Full Reference API - CARTO
+">
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="/full-reference-api/"/>
+<!--   <meta property="og:image" content="/full-reference-api/img/carto-icon.png"/> -->
+  <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700' rel='stylesheet' type='text/css'>
+  <link href='https://fonts.googleapis.com/css?family=Montserrat:400,500,600,700' rel='stylesheet' type='text/css'>
+  <link href='https://fonts.googleapis.com/css?family=Overpass+Mono:300,400,600,700' rel='stylesheet' type='text/css'>
+</head>
+
+
+  <body class="">
+   <header class="header is-bgDocsPurple js-Header" >
+    <nav class="Navbar js-Navbar">
+  <div class="Navbar-inner container">
+    <div class="Navbar-header">
+      <a class="Logo js-Navbar-logo u-rspace--40" href="/full-reference-api/">
+        <div class="Logo--negative">
+          <svg width="92px" height="36px" viewBox="0 0 92 36" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+    <g id="Logo-Scale-Negative" transform="translate(-162.000000, -282.000000)" fill="#FFFFFF">
+      <g id="logo_carto_n_36" transform="translate(162.000000, 282.000000)">
+        <path d="M74,36 C83.9411255,36 92,27.9411255 92,18 C92,8.0588745 83.9411255,0 74,0 C64.0588745,0 56,8.0588745 56,18 C56,27.9411255 64.0588745,36 74,36 Z" id="halo" fill-opacity="0.200000018"></path>
+        <path d="M6.25280899,23.981602 C8.76747566,23.981602 10.220757,22.882802 11.2984713,21.390402 L8.9144367,19.684802 C8.22861851,20.521202 7.52647133,21.078802 6.33445401,21.078802 C4.73421159,21.078802 3.60751029,19.734002 3.60751029,18.012002 L3.60751029,17.979202 C3.60751029,16.306402 4.73421159,14.928802 6.33445401,14.928802 C7.4284973,14.928802 8.1796315,15.470002 8.83279168,16.273602 L11.2168263,14.420402 C10.204428,13.026402 8.70215964,12.042402 6.36711202,12.042402 C2.9053631,12.042402 0.358038428,14.666402 0.358038428,18.012002 L0.358038428,18.044802 C0.358038428,21.472402 2.98700813,23.981602 6.25280899,23.981602 L6.25280899,23.981602 Z M16.732047,23.752002 L20.0468349,23.752002 L20.8632851,21.685602 L25.2884453,21.685602 L26.1048955,23.752002 L29.5013284,23.752002 L24.6352851,12.190002 L21.5817613,12.190002 L16.732047,23.752002 Z M21.7940384,19.209202 L23.0840297,15.962002 L24.357692,19.209202 L21.7940384,19.209202 Z M35.6697093,23.752002 L38.8375361,23.752002 L38.8375361,20.275202 L40.2418305,20.275202 L42.5442201,23.752002 L46.1855881,23.752002 L43.4586443,19.750402 C44.8792677,19.143602 45.810021,17.979202 45.810021,16.208002 L45.810021,16.175202 C45.810021,15.043602 45.4671119,14.174402 44.7976227,13.502002 C44.0301595,12.731202 42.8218132,12.272002 41.0746097,12.272002 L35.6697093,12.272002 L35.6697093,23.752002 Z M38.8375361,17.782402 L38.8375361,15.010802 L40.9276487,15.010802 C41.9727049,15.010802 42.6421941,15.470002 42.6421941,16.388402 L42.6421941,16.421202 C42.6421941,17.257602 42.005363,17.782402 40.9439777,17.782402 L38.8375361,17.782402 Z M55.2605317,23.752002 L58.4283585,23.752002 L58.4283585,15.060002 L61.8574495,15.060002 L61.8574495,12.272002 L51.8477698,12.272002 L51.8477698,15.060002 L55.2605317,15.060002 L55.2605317,23.752002 Z M74,24 C77.3137085,24 80,21.3137085 80,18 C80,14.6862915 77.3137085,12 74,12 C70.6862915,12 68,14.6862915 68,18 C68,21.3137085 70.6862915,24 74,24 Z" id="logotype"></path>
+      </g>
+    </g>
+  </g>
+</svg>
+
+        </div>
+        <div class="Logo--positive">
+          <svg width="92px" height="36px" viewBox="0 0 92 36" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+    <g id="Logo-Scale-Positive" transform="translate(-162.000000, -282.000000)" fill="#162945">
+      <g id="logo_carto_p_36" transform="translate(162.000000, 282.000000)">
+          <path d="M74,36 C83.9411255,36 92,27.9411255 92,18 C92,8.0588745 83.9411255,0 74,0 C64.0588745,0 56,8.0588745 56,18 C56,27.9411255 64.0588745,36 74,36 Z" id="halo" fill-opacity="0.100000001"></path>
+          <path d="M6.25280899,23.981602 C8.76747566,23.981602 10.220757,22.882802 11.2984713,21.390402 L8.9144367,19.684802 C8.22861851,20.521202 7.52647133,21.078802 6.33445401,21.078802 C4.73421159,21.078802 3.60751029,19.734002 3.60751029,18.012002 L3.60751029,17.979202 C3.60751029,16.306402 4.73421159,14.928802 6.33445401,14.928802 C7.4284973,14.928802 8.1796315,15.470002 8.83279168,16.273602 L11.2168263,14.420402 C10.204428,13.026402 8.70215964,12.042402 6.36711202,12.042402 C2.9053631,12.042402 0.358038428,14.666402 0.358038428,18.012002 L0.358038428,18.044802 C0.358038428,21.472402 2.98700813,23.981602 6.25280899,23.981602 L6.25280899,23.981602 Z M16.732047,23.752002 L20.0468349,23.752002 L20.8632851,21.685602 L25.2884453,21.685602 L26.1048955,23.752002 L29.5013284,23.752002 L24.6352851,12.190002 L21.5817613,12.190002 L16.732047,23.752002 Z M21.7940384,19.209202 L23.0840297,15.962002 L24.357692,19.209202 L21.7940384,19.209202 Z M35.6697093,23.752002 L38.8375361,23.752002 L38.8375361,20.275202 L40.2418305,20.275202 L42.5442201,23.752002 L46.1855881,23.752002 L43.4586443,19.750402 C44.8792677,19.143602 45.810021,17.979202 45.810021,16.208002 L45.810021,16.175202 C45.810021,15.043602 45.4671119,14.174402 44.7976227,13.502002 C44.0301595,12.731202 42.8218132,12.272002 41.0746097,12.272002 L35.6697093,12.272002 L35.6697093,23.752002 Z M38.8375361,17.782402 L38.8375361,15.010802 L40.9276487,15.010802 C41.9727049,15.010802 42.6421941,15.470002 42.6421941,16.388402 L42.6421941,16.421202 C42.6421941,17.257602 42.005363,17.782402 40.9439777,17.782402 L38.8375361,17.782402 Z M55.2605317,23.752002 L58.4283585,23.752002 L58.4283585,15.060002 L61.8574495,15.060002 L61.8574495,12.272002 L51.8477698,12.272002 L51.8477698,15.060002 L55.2605317,15.060002 L55.2605317,23.752002 Z M74,24 C77.3137085,24 80,21.3137085 80,18 C80,14.6862915 77.3137085,12 74,12 C70.6862915,12 68,14.6862915 68,18 C68,21.3137085 70.6862915,24 74,24 Z" id="logotype"></path>
+      </g>
+    </g>
+  </g>
+</svg>
+
+        </div>
+      </a>
+
+
+    <div class="Navbar-collapse">
+      <ul class="Navbar-list">
+        <li class="Navbar-item">
+          <a href="https://carto.com" class="Navbar-link title is-regular is-small">
+            Home
+          </a>
+        </li>
+
+        <li class="Navbar-item">
+          <a href="/full-reference-api/" class="Navbar-link title is-regular is-small is-bold">
+            Documentation
+          </a>
+        </li>
+
+        <li class="Navbar-item">
+          <a href="https://carto.com/pricing" class="Navbar-link title is-regular is-small">
+            Plans & Pricing
+          </a>
+        </li>
+      </ul>
+
+    </div>
+
+
+  <div class="Navbar-buttonMenu js-Navbar-button">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+
+<!--Navbar mobile -->
+  <div class="NavbarMobile js-Navbar js-Navbar-mobile">
+    <ul class="NavbarMobile-collapse js-ScrollbarY">
+      <li class="Navbar-item">
+        <a href="/full-reference-api/" class="Navbar-link">
+          <span class="title u-negative">Home</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/full-reference-api/faqs/" class="Navbar-link">
+          <span class="title u-negative">Documentation</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/full-reference-api/docs/" class="Navbar-link">
+          <span class="title u-negative">Plans & Pricing</span>
+        </a>
+      </li>
+  </div>
+
+  <!-- End Navbar mobile -->
+
+
+</nav>
+
+  
+    <div class="small-header">
+      <div class="grid container u-noPadding">
+        <div class="grid-cell grid-cell--col8">
+          <h1 class="title is-subheader is-txtWhite u-vspace--24">Carto.js</h1>
+        </div>
+        <div class="grid-cell grid-cell--col12">
+          <div class="Navbar-collapse menu-subhome">
+            <ul class="Navbar-list grid-cell--col10">
+              <li class="Navbar-item ">
+                <a href="/full-reference-api/cartojs/" class="Navbar-link title is-small">Overview</a>
+              </li>
+
+              <li class="Navbar-item ">
+                <a href="/full-reference-api/cartojs/guides/" class="Navbar-link title is-small">Guides</a>
+              </li>
+
+              <li class="Navbar-item ">
+                <a href="/full-reference-api/cartojs/docs/" class="Navbar-link title is-small">Reference</a>
+              </li>
+
+              <li class="Navbar-item ">
+                <a href="/full-reference-api/cartojs/examples/" class="Navbar-link title is-small">Examples</a>
+              </li>
+
+              <li class="Navbar-item ">
+                <a href="/full-reference-api/cartojs/support/" class="Navbar-link title is-small">Support</a>
+              </li>
+            </ul>
+            <ul class="Navbar-list grid-cell grid-cell--col2">
+              <li class="Navbar-item u-alignRight">
+                <a href="#" class="Navbar-link title is-small">Send Feedback</a>
+              </li>
+            </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+</header>
+
+
+
+    <section class="u-tspace--80">
+    <div class="grid container">
+    <!-- SIDEBAR -->
+    <div class="grid-cell grid-cell--col4">
+      <ul class="u-tspace--48">
+        <li class="u-vspace--16" ">
+          <a class="title is-caption is-regular" href="/full-reference-api/cartojs/support/">Support Options</a>
+        </li>
+        <li class="u-vspace--16">
+          <a class="title is-caption is-regular" href="/full-reference-api/cartojs/support/faq.html">FAQ</a>
+        </li>
+        <li class="u-vspace--16">
+          <a class="title is-caption is-regular" href="/full-reference-api/cartojs/support/errors.html">Error Messages</a>
+        </li>
+        <li class="u-vspace--16">
+          <a class="title is-caption is-regular" href="/full-reference-api/cartojs/support/browsers.html">Browser Support</a>
+        </li>
+        <li class="u-vspace--16">
+          <a class="title is-caption is-regular" href="/full-reference-api/cartojs/support/release-notes.html">Release Notes</a>
+        </li>
+      </ul>
+    </div>
+    <!-- End SIDEBAR -->
+
+
+
+    <!-- CONTENT -->
+    <div class="grid-cell grid-cell--col8 highlight--dark">
+
+      <section id="getting-started">
+        <h2 class="title is-title u-vspace--12 u-tspace--24">Errors</h2>
+        <p class="text is-caption u-vspace--24">Carto.js 4.0 introduces new concepts that in some cases, change the behavior of old components. This section clarifies those changes and describe new functionality.</p> 
+
+        <h3 id="api-keys" class="title is-subheader u-vspace--12 u-tspace--36">Do I need an API Key?</h3>
+        <p class="text is-caption u-vspace--24">Yes. See the <a href="/full-reference-api/docs/#authentication">full reference API</a> for details.
+        </p>
+
+      <section id ="manage-api-keys">
+        <h3 class="title is-subheader u-vspace--12 u-tspace--36">How do I get an API Key?</h3>
+        <p class="text is-caption u-vspace--24">From your CARTO account.</p>
+      </section>
+
+      <section id ="privacy-api-keys">
+        <h3 class="title is-subheader u-vspace--12 u-tspace--36">What are the permissions for an API Key?</h3>
+        <p class="text is-caption u-vspace--24">Full control permission.</p>
+        <p class="text is-caption u-vspace--24">For the time being, API Keys give your apps allow full access to CARTO services. We are working on a new Authentication system that will allow you to customize API Key permissions in a more granular and secure way. Things will not change on the Carto.js side when this new system is implemented. We will make sure you are involved in the internal release of this new system when it is ready.</p>
+      </section>
+
+      <section id="pay-api-keys">
+        <h3 id="pay-api-keys" class="title is-subheader u-vspace--12 u-tspace--36">How do I pay for my API Keys?</h3>
+        <p class="text is-caption u-vspace--24">Through your CARTO account.</p>
+        <p class="text is-caption u-vspace--24">Carto.js 4.0 does not involved any changes in terms of costs or payments of your CARTO use. Your plan is not affected by this new library. As mentioned above, we are already working on a new Authentication system as part of our product roadmap. This new system will not incur in additional costs for you.</p>
+      </section>
+
+      <section id="viz-json">
+        <h3 class="title is-subheader u-vspace--12 u-tspace--36">Can I still use cartodb.createVis and viz.json URLs?</h3>
+        <p class="text is-caption u-vspace--24">No, you cannot.</p>
+        <p class="text is-caption u-vspace--24"><code>cartodb.createVis</code> and viz.json URLs were very convenient. This mechanism allowed developers to prototype a map using CARTO Editor (former version of Builder) and have a customizable app skeleton within minutes.
+        <p class="text is-caption u-vspace--24">In Carto.js 4.0 we are taking a more programmatic, low level approach, and not so centered around Builder. This is the main reasons why we have not implemented this yet. We believe it is really useful so we will think of something similar in the near future.</p>
+      </section>
+
+      <section id="named-maps">
+        <h3 class="title is-subheader u-vspace--12 u-tspace--36">Can I still use Named Maps?</h3>
+        <p class="text is-caption u-vspace--24">No, you cannot.</p>
+        <p class="text is-caption u-vspace--24">Named Maps was a powerful and popular feature yet not easy to understand. Named maps were designed as a workaround for some of the limitations of our API Keys. Named maps will be replaced by our new, easier to use, Authentication system.</p>
+      </section>
+
+      <section id="this-release">
+        <h3 class="title is-subheader u-vspace--12 u-tspace--36">What are the main features of this release?</h3>
+        <p class="text is-caption u-vspace--24">This new library allows you to create custom Location Intelligence applications using Builder capabilities.</p>
+        <p class="text is-caption u-vspace--24">Highlights of this release include the ability to:</p>
+        <ol class="decimal-list u-vspace--24 u-lspace--24">
+          <li class="text is-caption">Display data from datasets managed in Builder on a Leaflet map.</li>
+          <li class="text is-caption">Manage layers programmatically.</li>
+          <li class="text is-caption">Get data from CARTO to create custom UI components using Dataviews.</li>
+        </ol>
+      </section>
+
+      <section id="whats-next">
+        <h3 class="title is-subheader u-vspace--12 u-tspace--36">What is next?</h3>
+        <p class="text is-caption u-vspace--24">Incorporate early feedback, add support for Google Maps maps, etc.</p>
+        <p class="text is-caption u-vspace--24">The following things are already in the roadmap:</p>
+        <ol class="decimal-list u-vspace--24 u-lspace--24">
+          <li class="text is-caption">Incorporate feedback.</li>
+          <li class="text is-caption">Add support for Google Maps maps.</li>
+          <li class="text is-caption">Implement a system to extract metadata from CartoCSS and TurboCARTO.</li>
+        </ol>
+      </section>
+
+      <section id="library-roadmap">
+        <h3 class="title is-subheader u-vspace--12 u-tspace--36">Is the roadmap public?</h3>
+        <p class="text is-caption u-vspace--24">No, not yet.</p>
+        <p class="text is-caption u-vspace--24">We are still choosing the best tool to show our roadmap. In the meantime you can browse the issues in the Carto.js repo to see what we are working on.</p>
+      </section>
+    </div>
+    <!-- End CONTENT -->
+  </div>
+</section>
+
+
+
+
+
+    
+        <section class="Section bgSoftGrey footer-doc">
+  <div class="grid-cell grid-cell--col12 grid-cell--col12--mobile">
+    <div class="grid container u-vspace--48">
+      <div class="grid-cell grid-cell--col5 grid-cell--col12--mobile u-vspace--24">
+        <h4 class="title is-subtitle u-vspace--8">Help</h4>
+        <p class="is-caption">You can <a href="">contact us</a> or find answers to your own questions in our different channels. He are here to help you.</p>
+      </div>
+      <div class="grid-cell grid-cell--col2 grid-cell--col12--mobile u-vspace--24">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/e/e7/Vertical-line.png" />
+      </div>
+      <div class="grid-cell grid-cell--col5 grid-cell--col12--mobile u-vspace--24">
+        <h4 class="title is-subtitle u-vspace--8">Contribute</h4>
+        <p class="is-caption">We are an Open Source company, so we are more than happy when <a href="">you contribute</a> to our projects. We build the future together.</p>
+      </div>
+    </div>
+    <ul class="grid container">
+      <li class="grid-cell grid-cell--col3 grid-cell--col12--mobile u-vspace--24">
+        <p class="is-caption"><a href="">Stackoverflow</a> <span>Ask a question...</span></p>
+      </li>
+      <li class="grid-cell grid-cell--col3 grid-cell--col12--mobile u-vspace--24">
+        <p class="is-caption"><a href="">Github</a> <span>Find or contribute issues...</span></p>
+      </li>
+      <li class="grid-cell grid-cell--col3 grid-cell--col12--mobile u-vspace--24">
+        <p class="is-caption"><a href="">Blog</a> <span>Read technical posts...</span></p>
+      </li>
+      <li class="grid-cell grid-cell--col3 grid-cell--col12--mobile u-vspace--24">
+        <p class="is-caption"><a href="">Feedback</a> <span>Send your feedback...</span></p>
+      </li>
+    </ul>
+  </div>
+  <div class="grid Footer desktop--flex u-inner">
+    <div class="Footer-logo grid-cell grid-cell--col6 grid-cell--col3--tablet">
+      <svg width="82px" height="32px" viewBox="388 665 82 32" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <g id="logo" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" transform="translate(388.000000, 665.000000)">
+    <path d="M66,32 C74.836556,32 82,24.836556 82,16 C82,7.163444 74.836556,0 66,0 C57.163444,0 50,7.163444 50,16 C50,24.836556 57.163444,32 66,32 Z" id="Symbol" fill-opacity="0.100000001" fill="#162945"></path>
+    <path d="M5.7551281,21.4831351 C7.99692789,21.4831351 9.29251349,20.4759018 10.2532848,19.1078685 L8.12794217,17.5444018 C7.51654222,18.3111018 6.89058514,18.8222351 5.8279138,18.8222351 C4.40131393,18.8222351 3.39687117,17.5895018 3.39687117,16.0110018 L3.39687117,15.9809351 C3.39687117,14.4475351 4.40131393,13.1847351 5.8279138,13.1847351 C6.80324229,13.1847351 7.4728708,13.6808351 8.05515646,14.4174685 L10.1804991,12.7187018 C9.27795635,11.4408685 7.93869933,10.5388685 5.85702809,10.5388685 C2.77091408,10.5388685 0.5,12.9442018 0.5,16.0110018 L0.5,16.0410685 C0.5,19.1830351 2.84369979,21.4831351 5.7551281,21.4831351 L5.7551281,21.4831351 Z M15.0972624,21.2726685 L18.0523621,21.2726685 L18.7802192,19.3784685 L22.7252045,19.3784685 L23.4530616,21.2726685 L26.4809471,21.2726685 L22.1429189,10.6741685 L19.4207334,10.6741685 L15.0972624,21.2726685 Z M19.6099763,17.1084351 L20.7599904,14.1318351 L21.8954475,17.1084351 L19.6099763,17.1084351 Z M31.979996,21.2726685 L34.8040814,21.2726685 L34.8040814,18.0856018 L36.0559956,18.0856018 L38.1085526,21.2726685 L41.3547951,21.2726685 L38.9237525,17.6045351 C40.1902238,17.0483018 41.0199809,15.9809351 41.0199809,14.3573351 L41.0199809,14.3272685 C41.0199809,13.2899685 40.7142809,12.4932018 40.1174381,11.8768351 C39.4332524,11.1702685 38.356024,10.7493351 36.7984098,10.7493351 L31.979996,10.7493351 L31.979996,21.2726685 Z M34.8040814,15.8005351 L34.8040814,13.2599018 L36.6673956,13.2599018 C37.5990526,13.2599018 38.1958954,13.6808351 38.1958954,14.5227018 L38.1958954,14.5527685 C38.1958954,15.3194685 37.6281669,15.8005351 36.6819527,15.8005351 L34.8040814,15.8005351 Z M49.4450152,21.2726685 L52.2691007,21.2726685 L52.2691007,13.3050018 L55.3261004,13.3050018 L55.3261004,10.7493351 L46.4025727,10.7493351 L46.4025727,13.3050018 L49.4450152,13.3050018 L49.4450152,21.2726685 Z M66,21.5 C69.0375661,21.5 71.5,19.0375661 71.5,16 C71.5,12.9624339 69.0375661,10.5 66,10.5 C62.9624339,10.5 60.5,12.9624339 60.5,16 C60.5,19.0375661 62.9624339,21.5 66,21.5 Z" id="Logotype" fill="#162945"></path>
+  </g>
+</svg>
+    </div>
+  </div>
+</section>
+    
+    
+    <script src="/full-reference-api/js/vendor.3566dd1f.js"></script>
+
+
+    <script src="/full-reference-api/js/hangaralpha.da9fc0c4.js"></script>
+    
+    <script src="/full-reference-api/js/pshangaralpha.489c94d4.js"></script>
+
+
+    <script src="/full-reference-api/js/main.b8a663f4.js"></script>
+    
+  </body>
+
+</html>
