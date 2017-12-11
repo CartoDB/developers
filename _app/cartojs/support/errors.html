@@ -14,18 +14,134 @@ layout: default
       <section id="getting-started">
         <h2 class="title is-title u-vspace--12 u-tspace--24">Errors</h2>
 
-        <p class="text is-caption u-vspace--24">Carto.j writes error and warning messages to window.console . The following tables list the possible error codes returned by the Carto.js, with a description of the cause and how you can fix the problem. For help on finding the error messages, see the section on checking errors in your browser.</p>
+        <p class="text is-caption u-vspace--24">Carto.j writes error and warning messages to <code>window.console</code>. The following tables list the possible error codes returned by the Carto.js, with a description of the cause and how you can fix the problem. For help on finding the error messages, see the section on checking errors in your browser.</p>
 
-        <h3>Carto.js Error Codes</h3>
+        <h3 class="title is-subheader u-vspace--12 u-tspace--24">Carto.js API Error Codes</h3>
 
         <p class="text is-caption u-vspace--24">If you encounter an error while loading Carto.js, please see the table below to find explanations for the error codes.</p>
 
-        Error Code  Message Description
-        InvalidKey  The provided API key is invalid or this site is not authorized to use it.  
+        <table id="errors-table" class="paramsTable u-vspace--24">
+          <thead>
+            <tr>
+              <th class="error"><h5 class="title is-small is-regular">Error Code</h5></th>
+              <th class="message"><h5 class="title is-small is-regular">Message</h5></th>
+              <th class="description"><h5 class="title is-small is-regular">Description</h5></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="tdParams error"><span class="params">api-key-required</span></td>
+              <td class="tdParams message">
+                <p class="text is-small u-tspace--4">apiKey property is required.</p>
+              </td>
+              <td class="tdParams description">
+                <p class="text is-small u-tspace--4">The API key is not included in the script element that loads the API. You may need to include an API Key.</p>
 
-        <h3>Carto.js Error Codes for Developers</h3>
+                <p class="text is-small u-tspace--4"><a href="/full-reference-api/cartojs/docs/#authentication">See Obtaining an API key.</p>
+              </td>
+            </tr>
+            <tr>
+              <td class="tdParams error"><span class="params">api-key-string</span></td>
+              <td class="tdParams message">
+                <p class="text is-small u-tspace--4">apiKey property must be a string.</p>
+              </td>
+              <td class="tdParams description">
+                <p class="text is-small u-tspace--4">The API key is not included in the script element that loads the API. You may need to include an API Key.</p>
 
-        <p class="text is-caption u-vspace--24">If you find an error on Chrome JavaScript Console, Firefox Web Console or any other equivalent tools on your browsers, please see the table below to find explanations for the error codes.</p>
+                <p class="text is-small u-tspace--4"><a href="/full-reference-api/cartojs/docs/#authentication">See Obtaining an API key.</p>
+              </td>
+            </tr>
+            <tr>
+              <td class="tdParams error"><span class="params">username-required</span></td>
+              <td class="tdParams message">
+                <p class="text is-small u-tspace--4">username property is required.</p>
+              </td>
+              <td class="tdParams description">
+                <p class="text is-small u-tspace--4">The API key is not included in the script element that loads the API. You may need to include an API Key.</p>
+
+                <p class="text is-small u-tspace--4"><a href="/full-reference-api/cartojs/docs/#authentication">See Obtaining an API key.</p>
+              </td>
+            </tr>
+            <tr>
+              <td class="tdParams error"><span class="params">username-string</span></td>
+              <td class="tdParams message">
+                <p class="text is-small u-tspace--4">username property must be a string.</p>
+              </td>
+              <td class="tdParams description">
+                <p class="text is-small u-tspace--4">The API key is not included in the script element that loads the API. You may need to include an API Key.</p>
+
+                <p class="text is-small u-tspace--4"><a href="/full-reference-api/cartojs/docs/#authentication">See Obtaining an API key.</p>
+              </td>
+            </tr>
+            <tr>
+              <td class="tdParams error"><span class="params">non-valid-server-url</span></td>
+              <td class="tdParams message">
+                <p class="text is-small u-tspace--4">serverUrl is not a valid URL.</p>
+              </td>
+              <td class="tdParams description">
+                <p class="text is-small u-tspace--4">The API key is not included in the script element that loads the API. You may need to include an API Key.</p>
+
+                <p class="text is-small u-tspace--4"><a href="/full-reference-api/cartojs/docs/#authentication">See Obtaining an API key.</p>
+              </td>
+            </tr>
+            <tr>
+              <td class="tdParams error"><span class="params">non-matching-server-url</span></td>
+              <td class="tdParams message">
+                <p class="text is-small u-tspace--4">serverUrl doesn't match the username.</p>
+              </td>
+              <td class="tdParams description">
+                <p class="text is-small u-tspace--4">The API key is not included in the script element that loads the API. You may need to include an API Key.</p>
+
+                <p class="text is-small u-tspace--4"><a href="/full-reference-api/cartojs/docs/#authentication">See Obtaining an API key.</p>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+
+        <h3 class="title is-subheader u-vspace--12 u-tspace--24">Carto.js Error Codes for Developers</h3>
+
+        <p class="text is-caption u-vspace--24">If you find an error on Chrome JavaScript Console, Firefox Web Console or any other equivalent tools on your browsers, please see the tables below to find explanations for the error codes. Each table gives specific error information for the different components of Carto.js.</p>
+
+        <h4 class="title is-subtitle u-vspace--12 u-tspace--24">Limits</h3>
+
+        <table id="errors-table" class="paramsTable u-vspace--24">
+          <thead>
+            <tr>
+              <th class="error"><h5 class="title is-small is-regular">Error Code</h5></th>
+              <th class="message"><h5 class="title is-small is-regular">Message</h5></th>
+              <th class="description"><h5 class="title is-small is-regular">Description</h5></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="tdParams error"><span class="params">over-platform-limits</span></td>
+              <td class="tdParams message">
+                <p class="text is-small u-tspace--4">You are over platform's limits.</p>
+              </td>
+              <td class="tdParams description">
+                <p class="text is-small u-tspace--4">The API key is not included in the script element that loads the API. You may need to include an API Key.</p>
+
+                <p class="text is-small u-tspace--4"><a href="/full-reference-api/cartojs/docs/#authentication">See Obtaining an API key.</p>
+              </td>
+            </tr>
+            <tr>
+              <td class="tdParams error"><span class="params">generic-limit-error</span></td>
+              <td class="tdParams message">
+                <p class="text is-small u-tspace--4">The server is taking too long to respond, due to poor conectivity or a temporary error with our servers. Please try again soon.</p>
+              </td>
+              <td class="tdParams description">
+                <p class="text is-small u-tspace--4">The API key is not included in the script element that loads the API. You may need to include an API Key.</p>
+
+                <p class="text is-small u-tspace--4"><a href="/full-reference-api/cartojs/docs/#authentication">See Obtaining an API key.</p>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 class="title is-subheader u-vspace--12 u-tspace--24">Carto.js Validation Error Codes for Developers</h3>
+
+        <p class="text is-caption u-vspace--24">If you find a validation error on Chrome JavaScript Console, Firefox Web Console or any other equivalent tools on your browsers, please see the tables below to find explanations for the validation error codes. Each table gives specific error information for the different components of Carto.js.</p>
       </section>
     </div>
   </section>

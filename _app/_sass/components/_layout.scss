@@ -109,6 +109,15 @@
   overflow-y: scroll;
 }
 
+#errors-table .error,
+#errors-table .message, {
+  width: 30%;
+}
+
+#errors-table .description, {
+  width: 100%;
+}
+
 /* Click to copy clip */
 
 .clip {
