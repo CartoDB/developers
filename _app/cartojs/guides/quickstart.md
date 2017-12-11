@@ -1,3 +1,8 @@
+---
+layout: guide
+permalink: '/cartojs/guides/quickstart/'
+---
+
 ## Quickstart Guide
 <!---THIS GUIDE NEEDS COPYEDITS- Issues #35 & 36 in full-reference-api Repo, 12-December milestone-->
 

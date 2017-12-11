@@ -1,3 +1,8 @@
+---
+layout: guide
+permalink: '/cartojs/guides/upgrade-considerations/'
+---
+
 ## Upgrade Considerations Guide
 (<!---USE THIS TEMPLATE FOR NEW GUIDES-->)
 
@@ -11,14 +16,14 @@ This guide describes how the CARTO.js library has changed to support additional 
 
 - **Map Workflow**: `new carto.Client` is the main entry point for building your application. This enables you to communicate between your app and your CARTO account by using your API Key. This enhancement clearly identifies client requests separate from visualization requests. At a high-level, the workflow consists of:
 
-	1. Define the client
-	2. add layer
-	3. add dataview
-	4. get layer
-	5. get dataview
-	6. add dataset as the source
-	7. add sql to filter data
-	8. getlayers (which essentially publishes the app)
+  1. Define the client
+  2. add layer
+  3. add dataview
+  4. get layer
+  5. get dataview
+  6. add dataset as the source
+  7. add sql to filter data
+  8. getlayers (which essentially publishes the app)
 
 - **`createVis`**: The current beta of CARTO.js only includes a JavaScript library, it does not include `creatVis` components to maintain your app. A future enhancement of the library will include functionality for maintaining your core application.
 
@@ -26,9 +31,9 @@ This guide describes how the CARTO.js library has changed to support additional 
 
 - **SQL API Integration**: CARTO.js and direct access to the [SQL API](https://carto.com/docs/carto-engine/sql-api/) to manage datasets vary, depending on the type of class that you define in the client. While you can use `carto.source.dataset` and `carto.source.sql` interchangeably, be mindful of the differences in behavior.:
 
-	- [`carto.source.dataset`](https://cartodb.github.io/full-reference-api/cartojs/docs/#cartosourcedataset) is the basic class used to identify the datasource for layers and dataviews. _It does not filter data_. Alternatively, you can modify JavaScript code using external libraries (such as JQery, Axios, Request, etc.) with the SQL API.
+  - [`carto.source.dataset`](https://cartodb.github.io/full-reference-api/cartojs/docs/#cartosourcedataset) is the basic class used to identify the datasource for layers and dataviews. _It does not filter data_. Alternatively, you can modify JavaScript code using external libraries (such as JQery, Axios, Request, etc.) with the SQL API.
 
-	- [`carto.source.SQL`](https://cartodb.github.io/full-reference-api/cartojs/docs/#cartosourcesql) also identifies the datasource for layers and dataviews and _includes filtering_ functionality. Since widgets not only filter data, they also update styling and initiate analysis, this advanced class maintains an independent SQL source for `Dataviews` with CARTO.js, which has a dependency on the [Maps API](https://carto.com/docs/carto-engine/maps-api/).
+  - [`carto.source.SQL`](https://cartodb.github.io/full-reference-api/cartojs/docs/#cartosourcesql) also identifies the datasource for layers and dataviews and _includes filtering_ functionality. Since widgets not only filter data, they also update styling and initiate analysis, this advanced class maintains an independent SQL source for `Dataviews` with CARTO.js, which has a dependency on the [Maps API](https://carto.com/docs/carto-engine/maps-api/).
 
 ## Upgrading an Existing Application
 
