@@ -4,23 +4,23 @@ permalink: '/cartojs/guides/quickstart/'
 ---
 
 ## Quickstart Guide
-<!---THIS GUIDE NEEDS COPYEDITS- Issues #35 & 36 in full-reference-api Repo, 12-December milestone-->
 
-Welcome to the Carto.js internal release documentation. Carto.js is a JavaScript library that enables you to create custom location intelligence applications that leverage the power of the **[CARTO Engine](https://carto.com/pricing/engine/)** ecosystem.
+Welcome to the CARTO.js internal release documentation. CARTO.js is a JavaScript library that enables you to create custom location intelligence applications that leverage the power of the **[CARTO Engine](https://carto.com/pricing/engine/)** ecosystem.
 
 ### About this Guide
 
-This guide describes how to create a Leaflet map and display data from CARTO over the map. This demonstrates how Carto.js can be used to
+This guide describes how to create a Leaflet map and display data from CARTO over the map. This demonstrates how CARTO.js can be used to
 
-1. Overlay Data from your CARTO Builder Account on any Map.
+1. Overlay Data from your CARTO Builder account on any Map.
 2. Use Dataviews to Create Widgets.
 
 
-**Tip:** For more advanced documentation, view the [Full Reference API](/full-reference-api/cartojs/docs/) or browse through some [examples](/full-reference-api/cartojs/examples/). You can also view the [changelogs](/full-reference-api/cartojs/changelog/) or read the [FAQs](/faqs/).
+**Tip:** For more advanced documentation, view the [Full Reference API](/full-reference-api/cartojs/docs/) or browse through some [examples](/full-reference-api/cartojs/examples/). You can also view the CHANGELOG file from the open-source repo in Github or read the [FAQs](/faqs/).
+<!--add link to github repo/changelog.md file?-->
 
 ### Requesting an API Key
 
-Carto.js 4.0 requires using an API Key. From your CARTO dashboard, click [Your API keys](https://carto.com/login) from the avatar drop-down menu to view your uniquely generated API Key for managing data with CARTO Engine.
+CARTO.js 4.0 requires using an API Key. From your CARTO dashboard, click [_Your API keys_](https://carto.com/login) from the avatar drop-down menu to view your uniquely generated API Key for managing data with CARTO Engine.
 
 
 ### Importing Datasets
@@ -35,11 +35,11 @@ Once downloaded, import the datasets to your CARTO account.
 
 ### Setting up the Map
 
-By the end of the lesson, you will have generated an HTML file of a Leaflet Map showing CARTO's Voyager basemap and some labels on top.
+By the end of the lesson, you will have generated an HTML file of a Leaflet Map showing CARTO's Voyager basemap and labels on top.
 
 #### Application Skeleton
 
-For this guide, create an HTML file using your preferred text editor and paste the following code to build the application skeleton:
+Create an HTML file using your preferred text editor and paste the following code to build the application skeleton:
 
 
 ```html
@@ -49,7 +49,7 @@ For this guide, create an HTML file using your preferred text editor and paste t
     <title>Guide | Carto</title>
     <meta name="viewport" content="initial-scale=1.0">
     <meta charset="utf-8">
-    <!-- Include Carto.js -->
+    <!-- Include CARTO.js -->
     <script src="../../../dist/public/carto.uncompressed.js"></script>
     <!-- Include Leaflet -->
     <script src="https://unpkg.com/leaflet@1.2.0/dist/leaflet.js"></script>
@@ -91,19 +91,19 @@ For this guide, create an HTML file using your preferred text editor and paste t
 </html>
 ```
 
-The first part of the skeleton loads Carto.js and Leaflet 1.2.0 assumes Leaflet is loaded in `window.L`. The library checks if the version of Leaflet is compatible. If not, it throws an error.
+The first part of the skeleton loads CARTO.js and Leaflet 1.2.0 assumes Leaflet is loaded in `window.L`. The library checks if the version of Leaflet is compatible. If not, it throws an error.
 
-The app skeleton also loads Carto.js, adds some elements, and defines a `script` tag. This is where you will write all the JavaScript code to make the example work.
+The app skeleton also loads CARTO.js, adds some necessary elements, and defines a `script` tag. This is where you will write all the JavaScript code to make the example work.
 
 #### Creating the Leaflet Map
-Carto.js apps start from a Leaflet or Google Map. For this guide, let's use a basic [Leaflet](http://leafletjs.com/) map:
+CARTO.js apps start from a Leaflet or Google Maps map. Let's use a basic [Leaflet](http://leafletjs.com/) map:
 
 ```javascript
 const map = L.map('map').setView([50, 15], 4);
 ```
 
 #### Adding Basemap and Label Layers
-You have full control over the map so you can add any layer to to the map. For this guide, let's use [CARTO's Voyager basemap](https://carto.com/location-data-services/basemaps/).
+Define the type of basemap to be used for the background of your map. For this guide, let's use [CARTO's Voyager basemap](https://carto.com/location-data-services/basemaps/).
 
 ```javascript
 // Adding Voyager Basemap
@@ -123,7 +123,7 @@ L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{
 
 ### Defining a `carto.Client`
 
-`carto.Client` is the entry point to Carto.js. It handles the communication between your app and your CARTO account, which is defined by your API Key and your username.
+`carto.Client` is the entry point to CARTO.js. It handles the communication between your app and your CARTO account, which is defined by your API Key and your username.
 
 ```javascript
 var client = new carto.Client({
@@ -132,15 +132,15 @@ var client = new carto.Client({
 });
 ```
 
-**Warning!** Ensure that you modify any placeholder parameters shown in curly brackets `username: '{username}'` with your own credentials! `username: 'john123'`.
+**Warning!** Ensure that you modify any placeholder parameters shown in curly brackets with your own credentials. For example, `apiKey: '123abc',` and `username: 'john123'`.
 
 ### Displaying Data on the Map
 
-One of the main features of Carto.js is displaying data hosted on your CARTO account as map layers. Let's add a couple of layers to the map.
+Display data hosted on your CARTO account as map layers.
 
 ### Defining Layers
 
-Layers are defined with `carto.layer.Layer` which include the dataset name and some basic styling options with CartoCSS.
+Layers are defined with `carto.layer.Layer` which include the dataset name and basic styling options with CartoCSS.
 
 ```javascript
 const europeanCountriesDataset = new carto.source.Dataset(`
@@ -159,7 +159,7 @@ const europeanCountriesStyle = new carto.style.CartoCSS(`
 `);
 const europeanCountries = new carto.layer.Layer(europeanCountriesDataset, europeanCountriesStyle);
 ```
-The first layer defines a `carto.source.Dataset` object that points to the imported dataset named 'ne_adm0_europe'. To style the layer, define a `carto.style.CartoCSS` object that describes how polygons will be rendered.
+The first layer defines a `carto.source.Dataset` object that points to the imported dataset named `ne_adm0_europe`. To style the layer, define a `carto.style.CartoCSS` object that describes how polygons will be rendered.
 
 ```javascript
 const populatedPlacesSource = new carto.source.SQL(`
@@ -206,11 +206,11 @@ As a result, your map should display polygons for each European country and red 
 
 ### Setting up Tooltips
 
-Tooltips give map viewers information about the underlying data as they interact with the map by clicking or hovering over data. Carto.js provides a simple mechanism to detect some of these interactions and use the data associated to them. For this guide, let's display a mouse hover tooltip showing the name of a city.
+Tooltips give map viewers information about the underlying data as they interact with the map by clicking or hovering over data. CARTO.js provides a simple mechanism to detect some of these interactions and use the data associated to them. For this guide, let's display a mouse hover tooltip showing the name of a city.
 
 #### Showing the Tooltip when User Mouses Over a City
 
-Layers trigger `featureOver` events when the map viewer is moving the mouse over a feature. The event includes some data about the feature, such as the latitude and longitude, as well as specified column values defined in `featureOverColumns`.
+Layers trigger `featureOver` events when the map viewer hovers the mouse over a feature. The event includes data about the feature, such as the latitude and longitude, as well as specified column values defined in `featureOverColumns`.
 
 ```javascript
 const popup = L.popup({ closeButton: false });
@@ -240,7 +240,7 @@ When `featureOut` is triggered, this code removes the pop-up from the map.
 
 ### Creating a Formula Widget
 
-Now that you have a working country selector, let's add a widget that will display the average max population of the populated places for the selected country (or display all if no country is selected).
+Now that you have a working country selector, let's add a widget that will display the average max population of the populated places for the selected country (or display ALL if no country is selected).
 
 #### Defining a Formula Dataview
 
@@ -282,11 +282,11 @@ client.addDataview(averagePopulation);
 
 ### Creating a Country Selector Widget
 
-This section describes how to get some data from a previously defined data source and display a country selector the map. As a result, selecting a country on the map highlights the country and filters by populated places.
+This section describes how to get data from a previously defined data source and display a country selector the map. As a result, selecting a country on the map highlights the country and filters by populated places.
 
 #### Defining a Category Dataview
 
-Dataviews are the mechanism Carto.js uses to access data from a data source (dataset or SQL query) in a particular way (eg: list of categories, result of a formula, etc.). Use the `carto.dataview.Category` dataview to get the names of the European countries in our dataset:
+Dataviews are the mechanism CARTO.js uses to access data from a data source (dataset or SQL query) in a particular way (eg: list of categories, result of a formula, etc.). Use the `carto.dataview.Category` dataview to get the names of the European countries in the dataset:
 
 ```javascript
 const countriesDataview = new carto.dataview.Category(europeanCountriesDataset, 'admin', {
@@ -294,11 +294,11 @@ const countriesDataview = new carto.dataview.Category(europeanCountriesDataset, 
 });
 ```
 
-This type of dataview expects a data source, the name of the column with the categories, and some other filtering options. By default, results are limited. For this guide, let's specify a limit of 100 categories to make sure all country names are returned.
+This type of dataview expects a data source and the name of the column with the categories. By default, results are limited. For this guide, we specified a limit of 100 categories to make sure all country names are returned.
 
 #### Listening to Data Changes on the Dataview
 
-In order to know when a dataview has new data (eg: right after it has been added to the client or when its source has changed), you should listen to the `dataChanged` event. This event gives you an object with all the categories and some extra information.
+In order to know when a dataview has new data (eg: right after it has been added to the client or when its source has changed), you should listen to the `dataChanged` event. This event gives you an object with all the categories.
 
 ```javascript
 countriesDataview.on('dataChanged', data => {
@@ -365,7 +365,7 @@ function filterPopulatedPlacesByCountry(admin) {
 }
 ```
 
-This snippet generates the list of country names in alphabetical order from the `dataChanged` parameter and uses the `select` function to populate the list.
+This snippet generates the list of country names in alphabetical order from the `dataChanged` parameter and uses the `SELECT` function to populate the list.
 
 When a country is selected, two functions are invoked: `highlightCountry` (highlights the selected country by setting a new CartoCSS to the layer) and `filterPopulatedPlacesByCountry` (filters the cities by changing the SQL query).
 
@@ -378,4 +378,4 @@ client.addDataview(countriesDataview);
 ```
 
 ### Conclusion
-This guide is just an overview of how to use Carto.js to overlay data and create widgets. View the `examples to learn more about the full reference library.
+This guide is just an overview of how to use CARTO.js to overlay data and create widgets. View the [Examples](/full-reference-api/cartojs/examples/) section for specific features of CARTO.js in action.
