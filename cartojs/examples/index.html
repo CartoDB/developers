@@ -10,7 +10,7 @@
   <meta name="description" content="Full Reference API - CARTO
 ">
 
-  <link rel="stylesheet" href="/full-reference-api/css/main.04539b02.css">
+  <link rel="stylesheet" href="/full-reference-api/css/main.a633dbc7.css">
   <link rel="canonical" href="https://carto.com/full-reference-api/cartojs/examples/">
   <link rel="alternate" type="application/rss+xml" title="Full Reference API — CARTO" href="https://carto.com/full-reference-api/feed.xml">
 
@@ -241,10 +241,11 @@
               <a class="title is-small is-regular js-exampletab" href="#example-custom-bounding-box-filter">Custom Bounding Box filter</a>
             </li>
             
+            <li class="u-vspace--8">
+              <a class="title is-small is-regular js-exampletab" href="#example-status-and-error-handling">Status and error handling</a>
+            </li>
+            
           </ul>
-        
-      
-        
         
       
         
@@ -257,7 +258,11 @@
             </li>
             
             <li class="u-vspace--8">
-              <a class="title is-small is-regular js-exampletab" href="#example-pop-ups">Pop-ups</a>
+              <a class="title is-small is-regular js-exampletab" href="#example-pop-ups">Pop-Ups</a>
+            </li>
+            
+            <li class="u-vspace--8">
+              <a class="title is-small is-regular js-exampletab" href="#example-legends">Legends</a>
             </li>
             
             <li class="u-vspace--8">
@@ -266,6 +271,10 @@
             
             <li class="u-vspace--8">
               <a class="title is-small is-regular js-exampletab" href="#example-edit-sql-&-cartocss">Edit SQL & CartoCSS</a>
+            </li>
+            
+            <li class="u-vspace--8">
+              <a class="title is-small is-regular js-exampletab" href="#example-error-handling">Error handling</a>
             </li>
             
           </ul>
@@ -285,7 +294,7 @@
         
           <div id="example-add-a-layer" class="example is-active maptabs">
             <h2 class="title is-title">Add a layer</h2>
-            <p>Add one carto layer to your map</p>
+            <p>Add one CARTO layer to your map</p>
 
           
             <ul class="maptabs u-tspace--24">
@@ -449,7 +458,7 @@
       
           <div id="example-add-more-layers" class="example  maptabs">
             <h2 class="title is-title">Add more layers</h2>
-            <p>Add several carto layers to your map</p>
+            <p>Add multiple CARTO layers to your map</p>
 
           
             <ul class="maptabs u-tspace--24">
@@ -647,7 +656,7 @@
       
           <div id="example-change-the-source" class="example  maptabs">
             <h2 class="title is-title">Change the source</h2>
-            <p>Change the layer's source</p>
+            <p>Update the source of your layers</p>
 
           
             <ul class="maptabs u-tspace--24">
@@ -875,7 +884,7 @@
       
           <div id="example-change-the-style" class="example  maptabs">
             <h2 class="title is-title">Change the style</h2>
-            <p>Change the layer's style</p>
+            <p>Update the style of your layers</p>
 
           
             <ul class="maptabs u-tspace--24">
@@ -2576,11 +2585,122 @@
           
           </div>
       
-    
-      
+          <div id="example-status-and-error-handling" class="example  maptabs">
+            <h2 class="title is-title">Status and error handling</h2>
+            <p>Manage the status and erros in dataviews</p>
 
-  
-        
+          
+            <div id="example-status-and-error-handling-na">
+    <iframe src="https://cartodb.github.io/full-reference-api/maps/public/dataviews/error-handling.html" width="100%" height="600" frameBorder="0" style="padding-top: 20px;padding-bottom: 0;" class="u-vspace--24"></iframe>
+     <a href="https://cartodb.github.io/full-reference-api/maps/public/dataviews/error-handling.html" class="buttonLink is-DocsGreen u-vspace--32" target="_blank">
+      <svg width="8px" height="7px" viewbox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+      <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+      <path class="buttonLink-media" d="M1.52245273,3.04854764 L3.68776506,0.883235307 C3.88225492,0.688745449 3.88821988,0.353713791 3.68525771,0.15075162 C3.4882313,-0.0462747862 3.15435142,-0.053333131 2.95277402,0.148244267 L0.147793654,2.95322464 C0.0109867585,3.09003153 -0.0325396573,3.29637729 0.0243152648,3.47738142 C-0.0325396573,3.65838554 0.0109867585,3.8647313 0.147793654,4.00153819 L2.95277402,6.80651857 C3.15435142,7.00809596 3.4882313,7.00103762 3.68525771,6.80401121 C3.88821988,6.60104904 3.88225492,6.26601738 3.68776506,6.07152753 L1.70421948,4.08798194 L7.99996393,4.08798194 L7.99996393,3.04854764 L1.52245273,3.04854764 Z" id="Combined-Shape" fill="#1FAC06" transform="translate(3.999982, 3.477381) scale(-1, 1) translate(-3.999982, -3.477381) "/>
+      </g>
+      </svg>
+      Click to open map full size
+    </a>
+
+    <div class="example-code" id="code-status-and-error-handling">
+
+<figure class="highlight"><pre><code class="language-html" data-lang="html">  <span class="cp">&lt;!DOCTYPE html&gt;</span>
+<span class="nt">&lt;html&gt;</span>
+  <span class="nt">&lt;head&gt;</span>
+    <span class="nt">&lt;title&gt;</span>Widgets error handling | Carto<span class="nt">&lt;/title&gt;</span>
+    <span class="nt">&lt;meta</span> <span class="na">name=</span><span class="s">"viewport"</span> <span class="na">content=</span><span class="s">"initial-scale=1.0"</span><span class="nt">&gt;</span>
+    <span class="nt">&lt;meta</span> <span class="na">charset=</span><span class="s">"utf-8"</span><span class="nt">&gt;</span>
+    <span class="c">&lt;!-- Include Carto.js --&gt;</span>
+    <span class="nt">&lt;script </span><span class="na">src=</span><span class="s">"https://cdn.rawgit.com/CartoDB/cartodb.js/@4.0.0-alpha.test/carto.js"</span><span class="nt">&gt;&lt;/script&gt;</span>
+    <span class="c">&lt;!-- FIXME: include Leaflet because of Wax --&gt;</span>
+    <span class="nt">&lt;script </span><span class="na">src=</span><span class="s">"https://unpkg.com/leaflet@1.2.0/dist/leaflet.js"</span><span class="nt">&gt;&lt;/script&gt;</span>
+    <span class="nt">&lt;style&gt;</span>
+      <span class="nt">body</span> <span class="p">{</span> <span class="nl">margin</span><span class="p">:</span> <span class="m">0</span><span class="p">;</span> <span class="nl">padding</span><span class="p">:</span> <span class="m">0</span><span class="p">;</span> <span class="p">}</span>
+      <span class="nf">#widget</span> <span class="p">{</span> <span class="nl">display</span><span class="p">:</span> <span class="n">flex</span><span class="p">;</span> <span class="nl">flex-direction</span><span class="p">:</span> <span class="n">column</span><span class="p">;</span> <span class="nl">justify-content</span><span class="p">:</span> <span class="nb">center</span><span class="p">;</span> <span class="nl">align-items</span><span class="p">:</span> <span class="nb">center</span><span class="p">;</span> <span class="p">}</span>
+      <span class="nt">h2</span> <span class="p">{</span> <span class="nl">margin-top</span><span class="p">:</span> <span class="m">50px</span><span class="p">;</span> <span class="p">}</span>
+      <span class="nt">button</span> <span class="p">{</span> <span class="nl">margin-top</span><span class="p">:</span> <span class="m">50px</span><span class="p">;</span> <span class="nl">padding</span><span class="p">:</span> <span class="m">10px</span><span class="p">;</span> <span class="p">}</span>
+      <span class="nc">.data</span> <span class="p">{</span> <span class="nl">margin-top</span><span class="p">:</span> <span class="m">50px</span><span class="p">;</span> <span class="p">}</span>
+    <span class="nt">&lt;/style&gt;</span>
+  <span class="nt">&lt;/head&gt;</span>
+  <span class="nt">&lt;body&gt;</span>
+    <span class="nt">&lt;div</span> <span class="na">id=</span><span class="s">"widget"</span><span class="nt">&gt;</span>
+      <span class="nt">&lt;h2&gt;</span>Column<span class="nt">&lt;/h2&gt;</span>
+      <span class="nt">&lt;input</span> <span class="na">id=</span><span class="s">"column"</span> <span class="na">type=</span><span class="s">"text"</span> <span class="na">value=</span><span class="s">"pop_max"</span><span class="nt">&gt;&lt;/input&gt;</span>
+      <span class="nt">&lt;h2&gt;</span>Operation<span class="nt">&lt;/h2&gt;</span>
+      <span class="nt">&lt;select</span> <span class="na">id=</span><span class="s">"operation"</span><span class="nt">&gt;</span>
+        <span class="nt">&lt;option</span> <span class="na">value=</span><span class="s">"count"</span><span class="nt">&gt;</span>COUNT<span class="nt">&lt;/option&gt;</span>
+        <span class="nt">&lt;option</span> <span class="na">value=</span><span class="s">"sum"</span><span class="nt">&gt;</span>SUM<span class="nt">&lt;/option&gt;</span>
+        <span class="nt">&lt;option</span> <span class="na">value=</span><span class="s">"avg"</span><span class="nt">&gt;</span>AVG<span class="nt">&lt;/option&gt;</span>
+        <span class="nt">&lt;option</span> <span class="na">value=</span><span class="s">"max"</span><span class="nt">&gt;</span>MAX<span class="nt">&lt;/option&gt;</span>
+        <span class="nt">&lt;option</span> <span class="na">value=</span><span class="s">"min"</span><span class="nt">&gt;</span>MIN<span class="nt">&lt;/option&gt;</span>
+      <span class="nt">&lt;/select&gt;</span>
+      <span class="nt">&lt;button</span> <span class="na">onclick=</span><span class="s">"applyDataviewChanges()"</span><span class="nt">&gt;&lt;b&gt;</span>Apply<span class="nt">&lt;/b&gt;&lt;/button&gt;</span>
+      <span class="nt">&lt;button</span> <span class="na">onclick=</span><span class="s">"provokeError()"</span><span class="nt">&gt;&lt;b&gt;</span>Provoke error<span class="nt">&lt;/b&gt;&lt;/button&gt;</span>
+      <span class="nt">&lt;pre</span> <span class="na">id=</span><span class="s">"data"</span> <span class="na">class=</span><span class="s">"data"</span><span class="nt">&gt;&lt;/pre&gt;</span>
+    <span class="nt">&lt;/div&gt;</span>
+    <span class="nt">&lt;script&gt;</span>
+      <span class="kr">const</span> <span class="nx">client</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Client</span><span class="p">({</span>
+        <span class="na">apiKey</span><span class="p">:</span> <span class="s1">'YOUR_API_KEY'</span><span class="p">,</span>
+        <span class="na">username</span><span class="p">:</span> <span class="s1">'cartojs-test'</span>
+      <span class="p">});</span>
+
+      <span class="kr">const</span> <span class="nx">source</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">source</span><span class="p">.</span><span class="nx">Dataset</span><span class="p">(</span><span class="err">`</span>
+        <span class="nx">ne_10m_populated_places_simple</span>
+      <span class="err">`</span><span class="p">);</span>
+      <span class="kr">const</span> <span class="nx">formulaDataview</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">dataview</span><span class="p">.</span><span class="nx">Formula</span><span class="p">(</span><span class="nx">source</span><span class="p">,</span> <span class="s1">'pop_max'</span><span class="p">,</span> <span class="p">{</span>
+        <span class="na">operation</span><span class="p">:</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">operation</span><span class="p">.</span><span class="nx">COUNT</span>
+      <span class="p">});</span>
+
+      <span class="kd">let</span> <span class="nx">data</span><span class="p">;</span>
+
+      <span class="nx">formulaDataview</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'dataChanged'</span><span class="p">,</span> <span class="nx">newData</span> <span class="o">=&gt;</span> <span class="p">{</span>
+        <span class="nx">data</span> <span class="o">=</span> <span class="nx">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">(</span><span class="nx">newData</span><span class="p">,</span> <span class="kc">null</span><span class="p">,</span> <span class="mi">4</span><span class="p">);</span>
+        <span class="nx">setText</span><span class="p">(</span><span class="nx">data</span><span class="p">);</span>
+      <span class="p">});</span>
+
+      <span class="nx">formulaDataview</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="nx">carto</span><span class="p">.</span><span class="nx">events</span><span class="p">.</span><span class="nx">ERROR</span><span class="p">,</span> <span class="nx">error</span> <span class="o">=&gt;</span> <span class="p">{</span>
+        <span class="nx">setText</span><span class="p">(</span><span class="nx">error</span><span class="p">.</span><span class="nx">message</span><span class="p">);</span>
+      <span class="p">});</span>
+
+      <span class="nx">formulaDataview</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'statusChanged'</span><span class="p">,</span> <span class="nx">status</span> <span class="o">=&gt;</span> <span class="p">{</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nx">status</span> <span class="o">===</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">dataview</span><span class="p">.</span><span class="nx">status</span><span class="p">.</span><span class="nx">LOADING</span><span class="p">)</span> <span class="p">{</span>
+          <span class="nx">setText</span><span class="p">(</span><span class="s1">'Loading...'</span><span class="p">);</span>
+        <span class="p">}</span> <span class="k">else</span> <span class="k">if</span> <span class="p">(</span><span class="nx">status</span> <span class="o">===</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">dataview</span><span class="p">.</span><span class="nx">status</span><span class="p">.</span><span class="nx">LOADED</span> <span class="o">&amp;&amp;</span> <span class="nx">data</span><span class="p">)</span> <span class="p">{</span>
+          <span class="nx">setText</span><span class="p">(</span><span class="nx">data</span><span class="p">);</span>
+        <span class="p">}</span>
+      <span class="p">});</span>
+
+      <span class="nx">client</span><span class="p">.</span><span class="nx">addDataview</span><span class="p">(</span><span class="nx">formulaDataview</span><span class="p">);</span>
+
+      <span class="kd">function</span> <span class="nx">applyDataviewChanges</span><span class="p">()</span> <span class="p">{</span>
+        <span class="kr">const</span> <span class="nx">column</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s1">'column'</span><span class="p">).</span><span class="nx">value</span><span class="p">;</span>
+        <span class="kr">const</span> <span class="nx">operation</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s1">'operation'</span><span class="p">).</span><span class="nx">value</span><span class="p">;</span>
+        <span class="nx">formulaDataview</span><span class="p">.</span><span class="nx">setColumn</span><span class="p">(</span><span class="nx">column</span><span class="p">);</span>
+        <span class="nx">formulaDataview</span><span class="p">.</span><span class="nx">setOperation</span><span class="p">(</span><span class="nx">operation</span><span class="p">);</span>
+      <span class="p">}</span>
+
+      <span class="kd">function</span> <span class="nx">provokeError</span> <span class="p">()</span> <span class="p">{</span>
+        <span class="nx">formulaDataview</span><span class="p">.</span><span class="nx">setColumn</span><span class="p">(</span><span class="s1">'wrongcolumn'</span><span class="p">);</span>
+      <span class="p">}</span>
+
+      <span class="kd">function</span> <span class="nx">setText</span> <span class="p">(</span><span class="nx">text</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s1">'data'</span><span class="p">).</span><span class="nx">innerHTML</span> <span class="o">=</span> <span class="nx">text</span><span class="p">;</span>
+      <span class="p">}</span>
+    <span class="nt">&lt;/script&gt;</span>
+  <span class="nt">&lt;/body&gt;</span>
+<span class="nt">&lt;/html&gt;</span></code></pre></figure>
+     </div>
+
+
+
+
+  <a class="button is-baseGreyOutline clip u-tspace--24" data-clipboard-target="#code-status-and-error-handling">
+    <span>Click to copy</span>
+  </a>
+
+</div>
+          
+          </div>
+      
     
       
 
@@ -3091,8 +3211,8 @@
           </div>
       
           <div id="example-pop-ups" class="example  maptabs">
-            <h2 class="title is-title">Pop-ups</h2>
-            <p>Create interactive pop-ups</p>
+            <h2 class="title is-title">Pop-Ups</h2>
+            <p>Create pop-up information windows and interact with your map</p>
 
           
             <ul class="maptabs u-tspace--24">
@@ -3341,6 +3461,298 @@
 
 
   <a class="button is-baseGreyOutline clip u-tspace--24" data-clipboard-target="#code-pop-ups">
+    <span>Click to copy</span>
+  </a>
+
+</div>
+          
+          </div>
+      
+          <div id="example-legends" class="example  maptabs">
+            <h2 class="title is-title">Legends</h2>
+            <p>Create dynamic legends</p>
+
+          
+            <ul class="maptabs u-tspace--24">
+              <li class="maptab js-maptab">
+                <a href="#example-legends-leaflet">Leaflet</a>
+              </li>
+              <li class="maptab js-maptab">
+                <a href="#example-legends-gmaps">GMaps</a>
+              </li>
+            </ul>
+            <div id="example-legends-leaflet">
+    <iframe src="https://cartodb.github.io/full-reference-api/maps/public/misc/legends-leaflet.html" width="100%" height="600" frameBorder="0" style="padding-top: 20px;padding-bottom: 0;" class="u-vspace--24"></iframe>
+     <a href="https://cartodb.github.io/full-reference-api/maps/public/misc/legends-leaflet.html" class="buttonLink is-DocsGreen u-vspace--32" target="_blank">
+      <svg width="8px" height="7px" viewbox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+      <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+      <path class="buttonLink-media" d="M1.52245273,3.04854764 L3.68776506,0.883235307 C3.88225492,0.688745449 3.88821988,0.353713791 3.68525771,0.15075162 C3.4882313,-0.0462747862 3.15435142,-0.053333131 2.95277402,0.148244267 L0.147793654,2.95322464 C0.0109867585,3.09003153 -0.0325396573,3.29637729 0.0243152648,3.47738142 C-0.0325396573,3.65838554 0.0109867585,3.8647313 0.147793654,4.00153819 L2.95277402,6.80651857 C3.15435142,7.00809596 3.4882313,7.00103762 3.68525771,6.80401121 C3.88821988,6.60104904 3.88225492,6.26601738 3.68776506,6.07152753 L1.70421948,4.08798194 L7.99996393,4.08798194 L7.99996393,3.04854764 L1.52245273,3.04854764 Z" id="Combined-Shape" fill="#1FAC06" transform="translate(3.999982, 3.477381) scale(-1, 1) translate(-3.999982, -3.477381) "/>
+      </g>
+      </svg>
+      Click to open map full size
+    </a>
+
+    <div class="example-code" id="code-legends">
+
+<figure class="highlight"><pre><code class="language-html" data-lang="html">  <span class="cp">&lt;!DOCTYPE html&gt;</span>
+<span class="nt">&lt;html&gt;</span>
+  <span class="nt">&lt;head&gt;</span>
+    <span class="nt">&lt;title&gt;</span>Legends | Carto<span class="nt">&lt;/title&gt;</span>
+    <span class="nt">&lt;meta</span> <span class="na">name=</span><span class="s">"viewport"</span> <span class="na">content=</span><span class="s">"initial-scale=1.0"</span><span class="nt">&gt;</span>
+    <span class="nt">&lt;meta</span> <span class="na">charset=</span><span class="s">"utf-8"</span><span class="nt">&gt;</span>
+    <span class="c">&lt;!-- Include Carto.js --&gt;</span>
+    <span class="nt">&lt;script </span><span class="na">src=</span><span class="s">"https://cdn.rawgit.com/CartoDB/cartodb.js/@4.0.0-alpha.test/carto.js"</span><span class="nt">&gt;&lt;/script&gt;</span>
+    <span class="c">&lt;!-- Include Leaflet --&gt;</span>
+    <span class="nt">&lt;script </span><span class="na">src=</span><span class="s">"https://unpkg.com/leaflet@1.2.0/dist/leaflet.js"</span><span class="nt">&gt;&lt;/script&gt;</span>
+    <span class="nt">&lt;link</span> <span class="na">href=</span><span class="s">"https://unpkg.com/leaflet@1.2.0/dist/leaflet.css"</span> <span class="na">rel=</span><span class="s">"stylesheet"</span><span class="nt">&gt;</span>
+    <span class="nt">&lt;style&gt;</span>
+      <span class="nt">body</span> <span class="p">{</span> <span class="nl">margin</span><span class="p">:</span> <span class="m">0</span><span class="p">;</span> <span class="nl">padding</span><span class="p">:</span> <span class="m">0</span><span class="p">;</span> <span class="p">}</span>
+      <span class="nf">#map</span> <span class="p">{</span> <span class="nl">position</span><span class="p">:</span> <span class="nb">absolute</span><span class="p">;</span> <span class="nl">height</span><span class="p">:</span> <span class="m">100%</span><span class="p">;</span> <span class="nl">width</span><span class="p">:</span> <span class="m">100%</span><span class="p">;</span> <span class="p">}</span>
+      <span class="nf">#legends</span> <span class="p">{</span> <span class="nl">position</span><span class="p">:</span> <span class="nb">absolute</span><span class="p">;</span> <span class="nl">padding</span><span class="p">:</span> <span class="m">0</span> <span class="m">20px</span> <span class="m">20px</span><span class="p">;</span> <span class="nl">background</span><span class="p">:</span> <span class="no">white</span><span class="p">;</span> <span class="nl">font-size</span><span class="p">:</span> <span class="m">1.2em</span> <span class="p">}</span>
+      <span class="nc">.column-right</span> <span class="p">{</span> <span class="nl">display</span><span class="p">:</span> <span class="n">flex</span><span class="p">;</span> <span class="nl">flex-direction</span><span class="p">:</span> <span class="n">column</span><span class="p">;</span> <span class="nl">right</span><span class="p">:</span> <span class="m">0</span><span class="p">;</span> <span class="nl">z-index</span><span class="p">:</span> <span class="m">800</span><span class="p">;</span> <span class="p">}</span>
+      <span class="nt">button</span> <span class="p">{</span> <span class="nl">padding</span><span class="p">:</span> <span class="m">10px</span><span class="p">;</span> <span class="nl">margin-top</span><span class="p">:</span> <span class="m">20px</span><span class="p">;</span> <span class="p">}</span>
+      <span class="nc">.circle</span> <span class="p">{</span> <span class="nl">display</span><span class="p">:</span> <span class="n">inline-block</span><span class="p">;</span> <span class="nl">width</span><span class="p">:</span> <span class="m">12px</span><span class="p">;</span> <span class="nl">height</span><span class="p">:</span> <span class="m">12px</span><span class="p">;</span> <span class="nl">border-radius</span><span class="p">:</span> <span class="m">50%</span><span class="p">;</span> <span class="nl">margin-right</span><span class="p">:</span> <span class="m">10px</span><span class="p">;</span> <span class="p">}</span>
+    <span class="nt">&lt;/style&gt;</span>
+  <span class="nt">&lt;/head&gt;</span>
+  <span class="nt">&lt;body&gt;</span>
+    <span class="nt">&lt;div</span> <span class="na">id=</span><span class="s">"map"</span><span class="nt">&gt;&lt;/div&gt;</span>
+    <span class="nt">&lt;div</span> <span class="na">id=</span><span class="s">"legends"</span> <span class="na">class=</span><span class="s">"column-right"</span><span class="nt">&gt;</span>
+      <span class="nt">&lt;h1&gt;</span>World cities<span class="nt">&lt;/h1&gt;</span>
+      <span class="nt">&lt;div&gt;</span>
+        <span class="nt">&lt;p</span> <span class="na">id=</span><span class="s">"capital"</span><span class="nt">&gt;&lt;/p&gt;</span>
+        <span class="nt">&lt;p</span> <span class="na">id=</span><span class="s">"normal"</span><span class="nt">&gt;&lt;/p&gt;</span>
+      <span class="nt">&lt;/div&gt;</span>
+      <span class="nt">&lt;div</span> <span class="na">id=</span><span class="s">"legend-population"</span><span class="nt">&gt;</span>
+        <span class="nt">&lt;p</span> <span class="na">id=</span><span class="s">"min"</span><span class="nt">&gt;&lt;/p&gt;</span>
+        <span class="nt">&lt;p</span> <span class="na">id=</span><span class="s">"max"</span><span class="nt">&gt;&lt;/p&gt;</span>
+        <span class="nt">&lt;p</span> <span class="na">id=</span><span class="s">"avg"</span><span class="nt">&gt;&lt;/p&gt;</span>
+      <span class="nt">&lt;/div&gt;</span>
+    <span class="nt">&lt;/div&gt;</span>
+    <span class="nt">&lt;script&gt;</span>
+      <span class="kr">const</span> <span class="nx">map</span> <span class="o">=</span> <span class="nx">L</span><span class="p">.</span><span class="nx">map</span><span class="p">(</span><span class="s1">'map'</span><span class="p">).</span><span class="nx">setView</span><span class="p">([</span><span class="mi">30</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="mi">3</span><span class="p">);</span>
+
+      <span class="nx">L</span><span class="p">.</span><span class="nx">tileLayer</span><span class="p">(</span><span class="s1">'https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}.png'</span><span class="p">,</span> <span class="p">{</span>
+        <span class="na">maxZoom</span><span class="p">:</span> <span class="mi">18</span>
+      <span class="p">}).</span><span class="nx">addTo</span><span class="p">(</span><span class="nx">map</span><span class="p">);</span>
+
+      <span class="kr">const</span> <span class="nx">client</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Client</span><span class="p">({</span>
+        <span class="na">apiKey</span><span class="p">:</span> <span class="s1">'YOUR_API_KEY'</span><span class="p">,</span>
+        <span class="na">username</span><span class="p">:</span> <span class="s1">'cartojs-test'</span>
+      <span class="p">});</span>
+
+      <span class="kr">const</span> <span class="nx">populatedPlacesSource</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">source</span><span class="p">.</span><span class="nx">SQL</span><span class="p">(</span><span class="err">`</span>
+        <span class="nx">SELECT</span> <span class="o">*</span>
+          <span class="nx">FROM</span> <span class="nx">ne_10m_populated_places_simple</span>
+      <span class="err">`</span><span class="p">);</span>
+      <span class="kr">const</span> <span class="nx">populatedPlacesStyle</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">CartoCSS</span><span class="p">(</span><span class="err">`</span>
+        <span class="err">#</span><span class="nx">layer</span> <span class="p">{</span>
+          <span class="nx">marker</span><span class="o">-</span><span class="nx">width</span><span class="err">:</span> <span class="nx">ramp</span><span class="p">([</span><span class="nx">pop_max</span><span class="p">],</span> <span class="nx">range</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span> <span class="nx">quantiles</span><span class="p">(</span><span class="mi">5</span><span class="p">));</span>
+          <span class="nx">marker</span><span class="o">-</span><span class="nx">fill</span><span class="err">:</span> <span class="nx">ramp</span><span class="p">([</span><span class="nx">adm0cap</span><span class="p">],</span> <span class="p">(</span><span class="nx">rgba</span><span class="p">(</span><span class="mi">105</span><span class="p">,</span><span class="mi">115</span><span class="p">,</span><span class="mi">120</span><span class="p">,</span><span class="mf">0.5</span><span class="p">),</span> <span class="nx">black</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"="</span><span class="p">,</span> <span class="nx">category</span><span class="p">);</span>
+          <span class="nx">marker</span><span class="o">-</span><span class="nx">allow</span><span class="o">-</span><span class="nx">overlap</span><span class="err">:</span> <span class="kc">true</span><span class="p">;</span>
+          <span class="nx">marker</span><span class="o">-</span><span class="nx">line</span><span class="o">-</span><span class="nx">width</span><span class="err">:</span> <span class="mi">1</span><span class="p">;</span>
+          <span class="nx">marker</span><span class="o">-</span><span class="nx">line</span><span class="o">-</span><span class="nx">color</span><span class="err">:</span> <span class="err">#</span><span class="nx">FFFFFF</span><span class="p">;</span>
+          <span class="nx">marker</span><span class="o">-</span><span class="nx">line</span><span class="o">-</span><span class="nx">opacity</span><span class="err">:</span> <span class="mf">0.5</span><span class="p">;</span>
+        <span class="p">}</span>
+      <span class="err">`</span><span class="p">);</span>
+      <span class="kr">const</span> <span class="nx">populatedPlacesLayer</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">layer</span><span class="p">.</span><span class="nx">Layer</span><span class="p">(</span><span class="nx">populatedPlacesSource</span><span class="p">,</span> <span class="nx">populatedPlacesStyle</span><span class="p">);</span>
+
+      <span class="nx">client</span><span class="p">.</span><span class="nx">addLayer</span><span class="p">(</span><span class="nx">populatedPlacesLayer</span><span class="p">);</span>
+      <span class="nx">client</span><span class="p">.</span><span class="nx">getLeafletLayer</span><span class="p">().</span><span class="nx">addTo</span><span class="p">(</span><span class="nx">map</span><span class="p">);</span>
+
+      <span class="nx">populatedPlacesLayer</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'metadataChanged'</span><span class="p">,</span> <span class="kd">function</span><span class="p">(</span><span class="nx">event</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nx">event</span><span class="p">.</span><span class="nx">styles</span><span class="p">.</span><span class="nx">forEach</span><span class="p">(</span><span class="kd">function</span> <span class="p">(</span><span class="nx">styleMetadata</span><span class="p">)</span> <span class="p">{</span>
+          <span class="k">switch</span><span class="p">(</span><span class="nx">styleMetadata</span><span class="p">.</span><span class="nx">getProperty</span><span class="p">())</span> <span class="p">{</span>
+            <span class="k">case</span> <span class="s1">'marker-width'</span><span class="err">:</span>
+              <span class="nx">renderLegendSize</span><span class="p">(</span><span class="nx">styleMetadata</span><span class="p">);</span>
+              <span class="k">break</span><span class="p">;</span>
+            <span class="k">case</span> <span class="s1">'marker-fill'</span><span class="err">:</span>
+              <span class="nx">renderLegendCapital</span><span class="p">(</span><span class="nx">styleMetadata</span><span class="p">);</span>
+              <span class="k">break</span><span class="p">;</span>
+          <span class="p">}</span>
+        <span class="p">});</span>
+      <span class="p">});</span>
+
+      <span class="kd">function</span> <span class="nx">renderLegendSize</span><span class="p">(</span><span class="nx">metadata</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s1">'min'</span><span class="p">).</span><span class="nx">innerHTML</span> <span class="o">=</span> <span class="err">`</span>
+          <span class="o">&lt;</span><span class="nx">div</span> <span class="kr">class</span><span class="o">=</span><span class="s2">"circle"</span> <span class="nx">style</span><span class="o">=</span><span class="s2">"width:5px; height:5px; border:1px solid;"</span><span class="o">&gt;&lt;</span><span class="sr">/div&gt; ${metadata.getMin</span><span class="se">()</span><span class="sr">} inhabitant</span><span class="err">s
+</span>        <span class="err">`</span><span class="p">;</span>
+        <span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s1">'max'</span><span class="p">).</span><span class="nx">innerHTML</span> <span class="o">=</span> <span class="err">`</span>
+          <span class="o">&lt;</span><span class="nx">div</span> <span class="kr">class</span><span class="o">=</span><span class="s2">"circle"</span> <span class="nx">style</span><span class="o">=</span><span class="s2">"width:20px; height:20px; border:1px solid;"</span><span class="o">&gt;&lt;</span><span class="sr">/div&gt; ${metadata.getMax</span><span class="se">()</span><span class="sr">} inhabitant</span><span class="err">s
+</span>        <span class="err">`</span><span class="p">;</span>
+        <span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s1">'avg'</span><span class="p">).</span><span class="nx">innerHTML</span> <span class="o">=</span> <span class="err">`</span>
+          <span class="o">&lt;</span><span class="nx">b</span><span class="o">&gt;</span><span class="nx">Average</span><span class="o">&lt;</span><span class="sr">/b&gt; ${metadata.getAverage</span><span class="se">()</span><span class="sr">.toFixed</span><span class="se">(</span><span class="sr">2</span><span class="se">)</span><span class="err">}
+</span>        <span class="err">`</span><span class="p">;</span>
+      <span class="p">}</span>
+
+      <span class="kd">function</span> <span class="nx">renderLegendCapital</span><span class="p">(</span><span class="nx">metadata</span><span class="p">)</span> <span class="p">{</span>
+        <span class="kr">const</span> <span class="nx">categories</span> <span class="o">=</span> <span class="nx">metadata</span><span class="p">.</span><span class="nx">getCategories</span><span class="p">();</span>
+
+        <span class="k">for</span> <span class="p">(</span><span class="nx">category</span> <span class="nx">of</span> <span class="nx">categories</span><span class="p">)</span> <span class="p">{</span>
+          <span class="k">switch</span> <span class="p">(</span><span class="nx">category</span><span class="p">.</span><span class="nx">name</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">case</span> <span class="mi">0</span><span class="err">:</span>
+              <span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s1">'normal'</span><span class="p">).</span><span class="nx">innerHTML</span> <span class="o">=</span> <span class="err">`</span>
+                <span class="o">&lt;</span><span class="nx">div</span> <span class="kr">class</span><span class="o">=</span><span class="s2">"circle"</span> <span class="nx">style</span><span class="o">=</span><span class="s2">"background:${category.value}"</span><span class="o">&gt;&lt;</span><span class="sr">/div&gt; Norma</span><span class="err">l
+</span>              <span class="err">`</span><span class="p">;</span>
+              <span class="k">break</span><span class="p">;</span>
+            <span class="k">case</span> <span class="mi">1</span><span class="err">:</span>
+              <span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s1">'capital'</span><span class="p">).</span><span class="nx">innerHTML</span> <span class="o">=</span> <span class="err">`</span>
+                <span class="o">&lt;</span><span class="nx">div</span> <span class="kr">class</span><span class="o">=</span><span class="s2">"circle"</span> <span class="nx">style</span><span class="o">=</span><span class="s2">"background:${category.value}"</span><span class="o">&gt;&lt;</span><span class="sr">/div&gt; Capita</span><span class="err">l
+</span>              <span class="err">`</span><span class="p">;</span>
+              <span class="k">break</span><span class="p">;</span>
+          <span class="p">}</span>
+        <span class="p">}</span>
+      <span class="p">}</span>
+    <span class="nt">&lt;/script&gt;</span>
+  <span class="nt">&lt;/body&gt;</span>
+<span class="nt">&lt;/html&gt;</span></code></pre></figure>
+     </div>
+
+
+
+
+  <a class="button is-baseGreyOutline clip u-tspace--24" data-clipboard-target="#code-legends">
+    <span>Click to copy</span>
+  </a>
+
+</div>
+            <div id="example-legends-gmaps">
+    <iframe src="https://cartodb.github.io/full-reference-api/maps/public/misc/legends-gmaps.html" width="100%" height="600" frameBorder="0" style="padding-top: 20px;padding-bottom: 0;" class="u-vspace--24"></iframe>
+     <a href="https://cartodb.github.io/full-reference-api/maps/public/misc/legends-gmaps.html" class="buttonLink is-DocsGreen u-vspace--32" target="_blank">
+      <svg width="8px" height="7px" viewbox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+      <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+      <path class="buttonLink-media" d="M1.52245273,3.04854764 L3.68776506,0.883235307 C3.88225492,0.688745449 3.88821988,0.353713791 3.68525771,0.15075162 C3.4882313,-0.0462747862 3.15435142,-0.053333131 2.95277402,0.148244267 L0.147793654,2.95322464 C0.0109867585,3.09003153 -0.0325396573,3.29637729 0.0243152648,3.47738142 C-0.0325396573,3.65838554 0.0109867585,3.8647313 0.147793654,4.00153819 L2.95277402,6.80651857 C3.15435142,7.00809596 3.4882313,7.00103762 3.68525771,6.80401121 C3.88821988,6.60104904 3.88225492,6.26601738 3.68776506,6.07152753 L1.70421948,4.08798194 L7.99996393,4.08798194 L7.99996393,3.04854764 L1.52245273,3.04854764 Z" id="Combined-Shape" fill="#1FAC06" transform="translate(3.999982, 3.477381) scale(-1, 1) translate(-3.999982, -3.477381) "/>
+      </g>
+      </svg>
+      Click to open map full size
+    </a>
+
+    <div class="example-code" id="code-legends">
+
+<figure class="highlight"><pre><code class="language-html" data-lang="html">  <span class="cp">&lt;!DOCTYPE html&gt;</span>
+<span class="nt">&lt;html&gt;</span>
+  <span class="nt">&lt;head&gt;</span>
+    <span class="nt">&lt;title&gt;</span>Legends | Carto<span class="nt">&lt;/title&gt;</span>
+    <span class="nt">&lt;meta</span> <span class="na">name=</span><span class="s">"viewport"</span> <span class="na">content=</span><span class="s">"initial-scale=1.0"</span><span class="nt">&gt;</span>
+    <span class="nt">&lt;meta</span> <span class="na">charset=</span><span class="s">"utf-8"</span><span class="nt">&gt;</span>
+    <span class="c">&lt;!-- Include Carto.js --&gt;</span>
+    <span class="nt">&lt;script </span><span class="na">src=</span><span class="s">"https://cdn.rawgit.com/CartoDB/cartodb.js/@4.0.0-alpha.test/carto.js"</span><span class="nt">&gt;&lt;/script&gt;</span>
+    <span class="c">&lt;!-- Include Google Maps --&gt;</span>
+    <span class="nt">&lt;script </span><span class="na">src=</span><span class="s">"https://maps.googleapis.com/maps/api/js"</span><span class="nt">&gt;&lt;/script&gt;</span>
+    <span class="c">&lt;!-- FIXME: include Leaflet because of Wax --&gt;</span>
+    <span class="nt">&lt;script </span><span class="na">src=</span><span class="s">"https://unpkg.com/leaflet@1.2.0/dist/leaflet.js"</span><span class="nt">&gt;&lt;/script&gt;</span>
+    <span class="nt">&lt;style&gt;</span>
+      <span class="nt">body</span> <span class="p">{</span> <span class="nl">margin</span><span class="p">:</span> <span class="m">0</span><span class="p">;</span> <span class="nl">padding</span><span class="p">:</span> <span class="m">0</span><span class="p">;</span> <span class="p">}</span>
+      <span class="nf">#map</span> <span class="p">{</span> <span class="nl">position</span><span class="p">:</span> <span class="nb">absolute</span><span class="p">;</span> <span class="nl">height</span><span class="p">:</span> <span class="m">100%</span><span class="p">;</span> <span class="nl">width</span><span class="p">:</span> <span class="m">100%</span><span class="p">;</span> <span class="p">}</span>
+      <span class="nf">#legends</span> <span class="p">{</span> <span class="nl">position</span><span class="p">:</span> <span class="nb">absolute</span><span class="p">;</span> <span class="nl">padding</span><span class="p">:</span> <span class="m">0</span> <span class="m">20px</span> <span class="m">20px</span><span class="p">;</span> <span class="nl">background</span><span class="p">:</span> <span class="no">white</span><span class="p">;</span> <span class="nl">font-size</span><span class="p">:</span> <span class="m">1.2em</span> <span class="p">}</span>
+      <span class="nc">.column-right</span> <span class="p">{</span> <span class="nl">display</span><span class="p">:</span> <span class="n">flex</span><span class="p">;</span> <span class="nl">flex-direction</span><span class="p">:</span> <span class="n">column</span><span class="p">;</span> <span class="nl">right</span><span class="p">:</span> <span class="m">0</span><span class="p">;</span> <span class="nl">z-index</span><span class="p">:</span> <span class="m">800</span><span class="p">;</span> <span class="p">}</span>
+      <span class="nt">button</span> <span class="p">{</span> <span class="nl">padding</span><span class="p">:</span> <span class="m">10px</span><span class="p">;</span> <span class="nl">margin-top</span><span class="p">:</span> <span class="m">20px</span><span class="p">;</span> <span class="p">}</span>
+      <span class="nc">.circle</span> <span class="p">{</span> <span class="nl">display</span><span class="p">:</span> <span class="n">inline-block</span><span class="p">;</span> <span class="nl">width</span><span class="p">:</span> <span class="m">12px</span><span class="p">;</span> <span class="nl">height</span><span class="p">:</span> <span class="m">12px</span><span class="p">;</span> <span class="nl">border-radius</span><span class="p">:</span> <span class="m">50%</span><span class="p">;</span> <span class="nl">margin-right</span><span class="p">:</span> <span class="m">10px</span><span class="p">;</span> <span class="p">}</span>
+    <span class="nt">&lt;/style&gt;</span>
+  <span class="nt">&lt;/head&gt;</span>
+  <span class="nt">&lt;body&gt;</span>
+    <span class="nt">&lt;div</span> <span class="na">id=</span><span class="s">"map"</span><span class="nt">&gt;&lt;/div&gt;</span>
+    <span class="nt">&lt;div</span> <span class="na">id=</span><span class="s">"legends"</span> <span class="na">class=</span><span class="s">"column-right"</span><span class="nt">&gt;</span>
+      <span class="nt">&lt;h1&gt;</span>World cities<span class="nt">&lt;/h1&gt;</span>
+      <span class="nt">&lt;div&gt;</span>
+        <span class="nt">&lt;p</span> <span class="na">id=</span><span class="s">"capital"</span><span class="nt">&gt;&lt;/p&gt;</span>
+        <span class="nt">&lt;p</span> <span class="na">id=</span><span class="s">"normal"</span><span class="nt">&gt;&lt;/p&gt;</span>
+      <span class="nt">&lt;/div&gt;</span>
+      <span class="nt">&lt;div</span> <span class="na">id=</span><span class="s">"legend-population"</span><span class="nt">&gt;</span>
+        <span class="nt">&lt;p</span> <span class="na">id=</span><span class="s">"min"</span><span class="nt">&gt;&lt;/p&gt;</span>
+        <span class="nt">&lt;p</span> <span class="na">id=</span><span class="s">"max"</span><span class="nt">&gt;&lt;/p&gt;</span>
+        <span class="nt">&lt;p</span> <span class="na">id=</span><span class="s">"avg"</span><span class="nt">&gt;&lt;/p&gt;</span>
+      <span class="nt">&lt;/div&gt;</span>
+    <span class="nt">&lt;/div&gt;</span>
+    <span class="nt">&lt;script&gt;</span>
+      <span class="kr">const</span> <span class="nx">map</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">google</span><span class="p">.</span><span class="nx">maps</span><span class="p">.</span><span class="nx">Map</span><span class="p">(</span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s1">'map'</span><span class="p">),</span> <span class="p">{</span>
+        <span class="na">center</span><span class="p">:</span> <span class="p">{</span><span class="na">lat</span><span class="p">:</span> <span class="mi">30</span><span class="p">,</span> <span class="na">lng</span><span class="p">:</span> <span class="mi">0</span><span class="p">},</span>
+        <span class="na">zoom</span><span class="p">:</span> <span class="mi">3</span>
+      <span class="p">});</span>
+      <span class="c1">// Hide the map labels and geometry strokes</span>
+      <span class="nx">map</span><span class="p">.</span><span class="nx">set</span><span class="p">(</span><span class="s1">'styles'</span><span class="p">,</span> <span class="p">[{</span>
+        <span class="na">elementType</span><span class="p">:</span> <span class="s1">'labels'</span><span class="p">,</span>
+        <span class="na">stylers</span><span class="p">:</span> <span class="p">[{</span> <span class="na">visibility</span><span class="p">:</span> <span class="s1">'off'</span> <span class="p">}]</span>
+      <span class="p">},</span> <span class="p">{</span>
+        <span class="na">elementType</span><span class="p">:</span> <span class="s1">'geometry.stroke'</span><span class="p">,</span>
+        <span class="na">stylers</span><span class="p">:</span> <span class="p">[{</span> <span class="na">visibility</span><span class="p">:</span> <span class="s1">'off'</span> <span class="p">}]</span>
+      <span class="p">}]);</span>
+
+      <span class="kr">const</span> <span class="nx">client</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Client</span><span class="p">({</span>
+        <span class="na">apiKey</span><span class="p">:</span> <span class="s1">'YOUR_API_KEY'</span><span class="p">,</span>
+        <span class="na">username</span><span class="p">:</span> <span class="s1">'cartojs-test'</span>
+      <span class="p">});</span>
+
+      <span class="kr">const</span> <span class="nx">populatedPlacesSource</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">source</span><span class="p">.</span><span class="nx">SQL</span><span class="p">(</span><span class="err">`</span>
+        <span class="nx">SELECT</span> <span class="o">*</span>
+          <span class="nx">FROM</span> <span class="nx">ne_10m_populated_places_simple</span>
+      <span class="err">`</span><span class="p">);</span>
+      <span class="kr">const</span> <span class="nx">populatedPlacesStyle</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">CartoCSS</span><span class="p">(</span><span class="err">`</span>
+        <span class="err">#</span><span class="nx">layer</span> <span class="p">{</span>
+          <span class="nx">marker</span><span class="o">-</span><span class="nx">width</span><span class="err">:</span> <span class="nx">ramp</span><span class="p">([</span><span class="nx">pop_max</span><span class="p">],</span> <span class="nx">range</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span> <span class="nx">quantiles</span><span class="p">(</span><span class="mi">5</span><span class="p">));</span>
+          <span class="nx">marker</span><span class="o">-</span><span class="nx">fill</span><span class="err">:</span> <span class="nx">ramp</span><span class="p">([</span><span class="nx">adm0cap</span><span class="p">],</span> <span class="p">(</span><span class="nx">rgba</span><span class="p">(</span><span class="mi">105</span><span class="p">,</span><span class="mi">115</span><span class="p">,</span><span class="mi">120</span><span class="p">,</span><span class="mf">0.5</span><span class="p">),</span> <span class="nx">black</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"="</span><span class="p">,</span> <span class="nx">category</span><span class="p">);</span>
+          <span class="nx">marker</span><span class="o">-</span><span class="nx">allow</span><span class="o">-</span><span class="nx">overlap</span><span class="err">:</span> <span class="kc">true</span><span class="p">;</span>
+          <span class="nx">marker</span><span class="o">-</span><span class="nx">line</span><span class="o">-</span><span class="nx">width</span><span class="err">:</span> <span class="mi">1</span><span class="p">;</span>
+          <span class="nx">marker</span><span class="o">-</span><span class="nx">line</span><span class="o">-</span><span class="nx">color</span><span class="err">:</span> <span class="err">#</span><span class="nx">FFFFFF</span><span class="p">;</span>
+          <span class="nx">marker</span><span class="o">-</span><span class="nx">line</span><span class="o">-</span><span class="nx">opacity</span><span class="err">:</span> <span class="mf">0.5</span><span class="p">;</span>
+        <span class="p">}</span>
+      <span class="err">`</span><span class="p">);</span>
+      <span class="kr">const</span> <span class="nx">populatedPlacesLayer</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">layer</span><span class="p">.</span><span class="nx">Layer</span><span class="p">(</span><span class="nx">populatedPlacesSource</span><span class="p">,</span> <span class="nx">populatedPlacesStyle</span><span class="p">);</span>
+
+      <span class="nx">client</span><span class="p">.</span><span class="nx">addLayer</span><span class="p">(</span><span class="nx">populatedPlacesLayer</span><span class="p">);</span>
+      <span class="nx">map</span><span class="p">.</span><span class="nx">overlayMapTypes</span><span class="p">.</span><span class="nx">push</span><span class="p">(</span><span class="nx">client</span><span class="p">.</span><span class="nx">getGoogleMapsMapType</span><span class="p">(</span><span class="nx">map</span><span class="p">));</span>
+
+      <span class="nx">populatedPlacesLayer</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'metadataChanged'</span><span class="p">,</span> <span class="kd">function</span><span class="p">(</span><span class="nx">event</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nx">event</span><span class="p">.</span><span class="nx">styles</span><span class="p">.</span><span class="nx">forEach</span><span class="p">(</span><span class="kd">function</span> <span class="p">(</span><span class="nx">styleMetadata</span><span class="p">)</span> <span class="p">{</span>
+          <span class="k">switch</span><span class="p">(</span><span class="nx">styleMetadata</span><span class="p">.</span><span class="nx">getProperty</span><span class="p">())</span> <span class="p">{</span>
+            <span class="k">case</span> <span class="s1">'marker-width'</span><span class="err">:</span>
+              <span class="nx">renderLegendSize</span><span class="p">(</span><span class="nx">styleMetadata</span><span class="p">);</span>
+              <span class="k">break</span><span class="p">;</span>
+            <span class="k">case</span> <span class="s1">'marker-fill'</span><span class="err">:</span>
+              <span class="nx">renderLegendCapital</span><span class="p">(</span><span class="nx">styleMetadata</span><span class="p">);</span>
+              <span class="k">break</span><span class="p">;</span>
+          <span class="p">}</span>
+        <span class="p">});</span>
+      <span class="p">});</span>
+
+      <span class="kd">function</span> <span class="nx">renderLegendSize</span><span class="p">(</span><span class="nx">metadata</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s1">'min'</span><span class="p">).</span><span class="nx">innerHTML</span> <span class="o">=</span> <span class="err">`</span>
+          <span class="o">&lt;</span><span class="nx">div</span> <span class="kr">class</span><span class="o">=</span><span class="s2">"circle"</span> <span class="nx">style</span><span class="o">=</span><span class="s2">"width:5px; height:5px; border:1px solid;"</span><span class="o">&gt;&lt;</span><span class="sr">/div&gt; ${metadata.getMin</span><span class="se">()</span><span class="sr">} inhabitant</span><span class="err">s
+</span>        <span class="err">`</span><span class="p">;</span>
+        <span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s1">'max'</span><span class="p">).</span><span class="nx">innerHTML</span> <span class="o">=</span> <span class="err">`</span>
+          <span class="o">&lt;</span><span class="nx">div</span> <span class="kr">class</span><span class="o">=</span><span class="s2">"circle"</span> <span class="nx">style</span><span class="o">=</span><span class="s2">"width:20px; height:20px; border:1px solid;"</span><span class="o">&gt;&lt;</span><span class="sr">/div&gt; ${metadata.getMax</span><span class="se">()</span><span class="sr">} inhabitant</span><span class="err">s
+</span>        <span class="err">`</span><span class="p">;</span>
+        <span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s1">'avg'</span><span class="p">).</span><span class="nx">innerHTML</span> <span class="o">=</span> <span class="err">`</span>
+          <span class="o">&lt;</span><span class="nx">b</span><span class="o">&gt;</span><span class="nx">Average</span><span class="o">&lt;</span><span class="sr">/b&gt; ${metadata.getAverage</span><span class="se">()</span><span class="sr">.toFixed</span><span class="se">(</span><span class="sr">2</span><span class="se">)</span><span class="err">}
+</span>        <span class="err">`</span><span class="p">;</span>
+      <span class="p">}</span>
+
+      <span class="kd">function</span> <span class="nx">renderLegendCapital</span><span class="p">(</span><span class="nx">metadata</span><span class="p">)</span> <span class="p">{</span>
+        <span class="kr">const</span> <span class="nx">categories</span> <span class="o">=</span> <span class="nx">metadata</span><span class="p">.</span><span class="nx">getCategories</span><span class="p">();</span>
+
+        <span class="k">for</span> <span class="p">(</span><span class="nx">category</span> <span class="nx">of</span> <span class="nx">categories</span><span class="p">)</span> <span class="p">{</span>
+          <span class="k">switch</span> <span class="p">(</span><span class="nx">category</span><span class="p">.</span><span class="nx">name</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">case</span> <span class="mi">0</span><span class="err">:</span>
+              <span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s1">'normal'</span><span class="p">).</span><span class="nx">innerHTML</span> <span class="o">=</span> <span class="err">`</span>
+                <span class="o">&lt;</span><span class="nx">div</span> <span class="kr">class</span><span class="o">=</span><span class="s2">"circle"</span> <span class="nx">style</span><span class="o">=</span><span class="s2">"background:${category.value}"</span><span class="o">&gt;&lt;</span><span class="sr">/div&gt; Norma</span><span class="err">l
+</span>              <span class="err">`</span><span class="p">;</span>
+              <span class="k">break</span><span class="p">;</span>
+            <span class="k">case</span> <span class="mi">1</span><span class="err">:</span>
+              <span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s1">'capital'</span><span class="p">).</span><span class="nx">innerHTML</span> <span class="o">=</span> <span class="err">`</span>
+                <span class="o">&lt;</span><span class="nx">div</span> <span class="kr">class</span><span class="o">=</span><span class="s2">"circle"</span> <span class="nx">style</span><span class="o">=</span><span class="s2">"background:${category.value}"</span><span class="o">&gt;&lt;</span><span class="sr">/div&gt; Capita</span><span class="err">l
+</span>              <span class="err">`</span><span class="p">;</span>
+              <span class="k">break</span><span class="p">;</span>
+          <span class="p">}</span>
+        <span class="p">}</span>
+      <span class="p">}</span>
+    <span class="nt">&lt;/script&gt;</span>
+  <span class="nt">&lt;/body&gt;</span>
+<span class="nt">&lt;/html&gt;</span></code></pre></figure>
+     </div>
+
+
+
+
+  <a class="button is-baseGreyOutline clip u-tspace--24" data-clipboard-target="#code-legends">
     <span>Click to copy</span>
   </a>
 
@@ -3886,6 +4298,514 @@ SELECT *
           
           </div>
       
+          <div id="example-error-handling" class="example  maptabs">
+            <h2 class="title is-title">Error handling</h2>
+            <p>Handle common errors in maps</p>
+
+          
+            <ul class="maptabs u-tspace--24">
+              <li class="maptab js-maptab">
+                <a href="#example-error-handling-leaflet">Leaflet</a>
+              </li>
+              <li class="maptab js-maptab">
+                <a href="#example-error-handling-gmaps">GMaps</a>
+              </li>
+            </ul>
+            <div id="example-error-handling-leaflet">
+    <iframe src="https://cartodb.github.io/full-reference-api/maps/public/misc/error-handling-leaflet.html" width="100%" height="600" frameBorder="0" style="padding-top: 20px;padding-bottom: 0;" class="u-vspace--24"></iframe>
+     <a href="https://cartodb.github.io/full-reference-api/maps/public/misc/error-handling-leaflet.html" class="buttonLink is-DocsGreen u-vspace--32" target="_blank">
+      <svg width="8px" height="7px" viewbox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+      <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+      <path class="buttonLink-media" d="M1.52245273,3.04854764 L3.68776506,0.883235307 C3.88225492,0.688745449 3.88821988,0.353713791 3.68525771,0.15075162 C3.4882313,-0.0462747862 3.15435142,-0.053333131 2.95277402,0.148244267 L0.147793654,2.95322464 C0.0109867585,3.09003153 -0.0325396573,3.29637729 0.0243152648,3.47738142 C-0.0325396573,3.65838554 0.0109867585,3.8647313 0.147793654,4.00153819 L2.95277402,6.80651857 C3.15435142,7.00809596 3.4882313,7.00103762 3.68525771,6.80401121 C3.88821988,6.60104904 3.88225492,6.26601738 3.68776506,6.07152753 L1.70421948,4.08798194 L7.99996393,4.08798194 L7.99996393,3.04854764 L1.52245273,3.04854764 Z" id="Combined-Shape" fill="#1FAC06" transform="translate(3.999982, 3.477381) scale(-1, 1) translate(-3.999982, -3.477381) "/>
+      </g>
+      </svg>
+      Click to open map full size
+    </a>
+
+    <div class="example-code" id="code-error-handling">
+
+<figure class="highlight"><pre><code class="language-html" data-lang="html">  <span class="cp">&lt;!DOCTYPE html&gt;</span>
+<span class="nt">&lt;html&gt;</span>
+  <span class="nt">&lt;head&gt;</span>
+    <span class="nt">&lt;title&gt;</span>Error handling | Carto<span class="nt">&lt;/title&gt;</span>
+    <span class="nt">&lt;meta</span> <span class="na">name=</span><span class="s">"viewport"</span> <span class="na">content=</span><span class="s">"initial-scale=1.0"</span><span class="nt">&gt;</span>
+    <span class="nt">&lt;meta</span> <span class="na">charset=</span><span class="s">"utf-8"</span><span class="nt">&gt;</span>
+    <span class="c">&lt;!-- Include Carto.js --&gt;</span>
+    <span class="nt">&lt;script </span><span class="na">src=</span><span class="s">"https://cdn.rawgit.com/CartoDB/cartodb.js/@4.0.0-alpha.test/carto.js"</span><span class="nt">&gt;&lt;/script&gt;</span>
+    <span class="c">&lt;!-- Include Leaflet --&gt;</span>
+    <span class="nt">&lt;script </span><span class="na">src=</span><span class="s">"https://unpkg.com/leaflet@1.2.0/dist/leaflet.js"</span><span class="nt">&gt;&lt;/script&gt;</span>
+    <span class="nt">&lt;link</span> <span class="na">href=</span><span class="s">"https://unpkg.com/leaflet@1.2.0/dist/leaflet.css"</span> <span class="na">rel=</span><span class="s">"stylesheet"</span><span class="nt">&gt;</span>
+    <span class="c">&lt;!-- Fonts --&gt;</span>
+    <span class="nt">&lt;link</span> <span class="na">href=</span><span class="s">'https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700'</span> <span class="na">rel=</span><span class="s">'stylesheet'</span> <span class="na">type=</span><span class="s">'text/css'</span><span class="nt">&gt;</span>
+    <span class="nt">&lt;style&gt;</span>
+      <span class="o">*</span> <span class="p">{</span> <span class="nl">margin</span><span class="p">:</span> <span class="m">0</span><span class="p">;</span> <span class="nl">padding</span><span class="p">:</span> <span class="m">0</span><span class="p">;</span> <span class="p">}</span>
+      <span class="nt">html</span> <span class="p">{</span> <span class="nl">box-sizing</span><span class="p">:</span> <span class="n">border-box</span><span class="p">;</span> <span class="nl">height</span><span class="p">:</span> <span class="m">100%</span><span class="p">;</span> <span class="p">}</span>
+      <span class="nt">body</span> <span class="p">{</span> <span class="nl">background</span><span class="p">:</span> <span class="m">#f2f6f9</span><span class="p">;</span> <span class="nl">height</span><span class="p">:</span> <span class="m">100%</span><span class="p">;</span> <span class="nl">font-family</span><span class="p">:</span> <span class="s1">"Open sans"</span><span class="p">,</span> <span class="n">Helvetica</span><span class="p">,</span> <span class="n">Arial</span><span class="p">,</span> <span class="nb">sans-serif</span><span class="p">;</span> <span class="p">}</span>
+      <span class="nf">#container</span> <span class="p">{</span> <span class="nl">display</span><span class="p">:</span> <span class="n">flex</span><span class="p">;</span> <span class="nl">width</span><span class="p">:</span> <span class="m">100%</span><span class="p">;</span> <span class="nl">height</span><span class="p">:</span> <span class="m">100%</span><span class="p">;</span> <span class="p">}</span>
+      <span class="nf">#map</span> <span class="p">{</span> <span class="nl">flex</span><span class="p">:</span> <span class="m">1</span><span class="p">;</span> <span class="nl">margin</span><span class="p">:</span> <span class="m">10px</span><span class="p">;</span> <span class="p">}</span>
+      <span class="nf">#controls</span> <span class="p">{</span> <span class="nl">position</span><span class="p">:</span> <span class="nb">relative</span><span class="p">;</span> <span class="nl">width</span><span class="p">:</span> <span class="m">300px</span><span class="p">;</span> <span class="nl">margin</span><span class="p">:</span> <span class="m">20px</span><span class="p">;</span> <span class="p">}</span>
+      <span class="nt">h3</span> <span class="p">{</span> <span class="nl">margin-bottom</span><span class="p">:</span> <span class="m">20px</span><span class="p">;</span> <span class="p">}</span>
+      <span class="nc">.button</span> <span class="p">{</span> <span class="nl">width</span><span class="p">:</span> <span class="m">100%</span><span class="p">;</span> <span class="nl">padding</span><span class="p">:</span> <span class="m">10px</span><span class="p">;</span> <span class="nl">margin</span><span class="p">:</span> <span class="m">20px</span> <span class="m">0</span><span class="p">;</span> <span class="nl">border</span><span class="p">:</span> <span class="nb">none</span><span class="p">;</span> <span class="nl">font-weight</span><span class="p">:</span> <span class="nb">bold</span><span class="p">;</span> <span class="nl">text-transform</span><span class="p">:</span> <span class="nb">uppercase</span><span class="p">;</span> <span class="p">}</span>
+      <span class="nc">.button--to_wrong</span> <span class="p">{</span> <span class="nl">background</span><span class="p">:</span> <span class="m">#162945</span><span class="p">;</span> <span class="nl">color</span><span class="p">:</span> <span class="no">white</span><span class="p">;</span> <span class="p">}</span>
+      <span class="nc">.button--to_valid</span> <span class="p">{</span> <span class="nl">background</span><span class="p">:</span> <span class="no">white</span><span class="p">;</span> <span class="nl">color</span><span class="p">:</span> <span class="m">#162945</span><span class="p">;</span> <span class="p">}</span> 
+      <span class="nt">textarea</span> <span class="p">{</span> <span class="nl">height</span><span class="p">:</span> <span class="m">100px</span><span class="p">;</span> <span class="nl">width</span><span class="p">:</span> <span class="m">100%</span><span class="p">;</span> <span class="nl">resize</span><span class="p">:</span> <span class="nb">none</span><span class="p">;</span> <span class="p">}</span>
+      <span class="nc">.value</span> <span class="p">{</span> <span class="nl">background-color</span><span class="p">:</span> <span class="m">#000</span><span class="p">;</span> <span class="nl">padding</span><span class="p">:</span> <span class="m">1em</span><span class="p">;</span> <span class="p">}</span>
+      <span class="nc">.value--valid</span> <span class="p">{</span> <span class="nl">border</span><span class="p">:</span> <span class="no">green</span> <span class="m">2px</span> <span class="nb">solid</span><span class="p">;</span> <span class="nl">color</span><span class="p">:</span> <span class="no">green</span><span class="p">;</span> <span class="p">}</span>
+      <span class="nc">.value--wrong</span> <span class="p">{</span> <span class="nl">border</span><span class="p">:</span> <span class="no">red</span> <span class="m">2px</span> <span class="nb">solid</span><span class="p">;</span> <span class="nl">color</span><span class="p">:</span> <span class="no">red</span><span class="p">;</span> <span class="p">}</span>
+      <span class="nc">.panel</span> <span class="p">{</span> <span class="nl">padding</span><span class="p">:</span> <span class="m">1em</span><span class="p">;</span> <span class="nl">margin-bottom</span><span class="p">:</span> <span class="m">1em</span><span class="p">;</span> <span class="nl">color</span><span class="p">:</span> <span class="no">white</span><span class="p">;</span> <span class="p">}</span>
+      <span class="nc">.panel--ok</span> <span class="p">{</span> <span class="nl">background</span><span class="p">:</span> <span class="no">green</span><span class="p">;</span> <span class="p">}</span>
+      <span class="nc">.panel--error</span> <span class="p">{</span> <span class="nl">background</span><span class="p">:</span> <span class="no">red</span><span class="p">;</span> <span class="p">}</span>
+      <span class="nc">.panel--updating</span> <span class="p">{</span> <span class="nl">background</span><span class="p">:</span> <span class="no">orange</span><span class="p">;</span> <span class="p">}</span>
+    <span class="nt">&lt;/style&gt;</span>
+  <span class="nt">&lt;/head&gt;</span>
+  <span class="nt">&lt;body&gt;</span>
+    <span class="nt">&lt;div</span> <span class="na">id=</span><span class="s">"container"</span><span class="nt">&gt;</span>
+      <span class="nt">&lt;div</span> <span class="na">id=</span><span class="s">"map"</span><span class="nt">&gt;&lt;/div&gt;</span>
+      <span class="nt">&lt;div</span> <span class="na">id=</span><span class="s">"controls"</span><span class="nt">&gt;</span>
+        <span class="nt">&lt;h3&gt;</span>DATASET<span class="nt">&lt;/h3&gt;</span>
+        <span class="nt">&lt;div</span> <span class="na">id=</span><span class="s">"dataset-value"</span> <span class="na">class=</span><span class="s">"value"</span><span class="nt">&gt;&lt;/div&gt;</span>
+        <span class="nt">&lt;button</span> <span class="na">id=</span><span class="s">"dataset-button"</span> <span class="na">class=</span><span class="s">"button"</span> <span class="na">onclick=</span><span class="s">"updateDataset()"</span><span class="nt">&gt;&lt;/button&gt;</span>
+
+        <span class="nt">&lt;h3&gt;</span>STYLE<span class="nt">&lt;/h3&gt;</span>
+        <span class="nt">&lt;div</span> <span class="na">id=</span><span class="s">"style-value"</span> <span class="na">class=</span><span class="s">"value"</span><span class="nt">&gt;&lt;/div&gt;</span>
+        <span class="nt">&lt;button</span> <span class="na">id=</span><span class="s">"style-button"</span> <span class="na">class=</span><span class="s">"button"</span> <span class="na">onclick=</span><span class="s">"updateStyle()"</span><span class="nt">&gt;&lt;/button&gt;</span>
+
+        <span class="nt">&lt;div</span> <span class="na">id=</span><span class="s">"panel"</span> <span class="na">class=</span><span class="s">"panel"</span><span class="nt">&gt;&lt;/div&gt;</span>
+
+        <span class="nt">&lt;p&gt;</span>In this example we handle the client error while calling .addLayer<span class="nt">&lt;/p&gt;</span>
+        <span class="nt">&lt;p&gt;</span>See `refreshLayer` function in the source code for an example on how to handle Promise errors.<span class="nt">&lt;/p&gt;</span>
+      <span class="nt">&lt;/div&gt;</span>
+    <span class="nt">&lt;/div&gt;</span>
+    <span class="nt">&lt;script&gt;</span>
+      <span class="kr">const</span> <span class="nx">map</span> <span class="o">=</span> <span class="nx">L</span><span class="p">.</span><span class="nx">map</span><span class="p">(</span><span class="s1">'map'</span><span class="p">).</span><span class="nx">setView</span><span class="p">([</span><span class="mi">30</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="mi">3</span><span class="p">);</span>
+
+      <span class="nx">L</span><span class="p">.</span><span class="nx">tileLayer</span><span class="p">(</span><span class="s1">'https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}.png'</span><span class="p">,</span> <span class="p">{</span>
+        <span class="na">maxZoom</span><span class="p">:</span> <span class="mi">18</span>
+      <span class="p">}).</span><span class="nx">addTo</span><span class="p">(</span><span class="nx">map</span><span class="p">);</span>
+
+      <span class="kr">const</span> <span class="nx">client</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Client</span><span class="p">({</span>
+        <span class="na">apiKey</span><span class="p">:</span> <span class="s1">'YOUR_API_KEY'</span><span class="p">,</span>
+        <span class="na">username</span><span class="p">:</span> <span class="s1">'cartojs-test'</span>
+      <span class="p">});</span>
+
+      <span class="c1">// State</span>
+      <span class="kr">const</span> <span class="nx">state</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="na">isDatasetValid</span><span class="p">:</span> <span class="kc">true</span><span class="p">,</span>
+        <span class="na">isStyleValid</span><span class="p">:</span> <span class="kc">true</span><span class="p">,</span>
+        <span class="na">errorMessage</span><span class="p">:</span> <span class="s1">''</span><span class="p">,</span>
+        <span class="na">updating</span><span class="p">:</span> <span class="kc">false</span>
+      <span class="p">};</span>
+
+      <span class="c1">// Datasets</span>
+      <span class="kr">const</span> <span class="nx">validDataset</span> <span class="o">=</span> <span class="s1">'ne_10m_populated_places_simple'</span><span class="p">;</span>
+      <span class="kr">const</span> <span class="nx">wrongDataset</span> <span class="o">=</span> <span class="s1">'wrong_dataset'</span><span class="p">;</span>
+
+      <span class="c1">// Style</span>
+      <span class="kr">const</span> <span class="nx">validStyle</span> <span class="o">=</span> <span class="err">`</span>
+        <span class="err">#</span><span class="nx">layer</span> <span class="p">{</span>
+          <span class="nx">marker</span><span class="o">-</span><span class="nx">fill</span><span class="err">:</span> <span class="nx">red</span><span class="p">;</span>
+        <span class="p">}</span><span class="err">`</span><span class="p">;</span>
+      <span class="kr">const</span> <span class="nx">wrongStyle</span> <span class="o">=</span> <span class="err">`</span>
+        <span class="err">#</span><span class="nx">layer</span> <span class="p">{</span>
+          <span class="nx">marker</span><span class="o">-</span><span class="nx">fill</span><span class="err">:</span> <span class="nx">wrong</span><span class="o">-</span><span class="nx">color</span><span class="p">;</span>
+        <span class="p">}</span><span class="err">`</span><span class="p">;</span>
+
+      <span class="kd">let</span> <span class="nx">source</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">source</span><span class="p">.</span><span class="nx">Dataset</span><span class="p">(</span><span class="nx">validDataset</span><span class="p">);</span>
+      <span class="kd">let</span> <span class="nx">style</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">CartoCSS</span><span class="p">(</span><span class="nx">validStyle</span><span class="p">);</span>
+      <span class="kd">let</span> <span class="nx">layer</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">layer</span><span class="p">.</span><span class="nx">Layer</span><span class="p">(</span><span class="nx">source</span><span class="p">,</span> <span class="nx">style</span><span class="p">);</span>
+
+      <span class="nx">client</span><span class="p">.</span><span class="nx">addLayer</span><span class="p">(</span><span class="nx">layer</span><span class="p">);</span>
+      <span class="nx">client</span><span class="p">.</span><span class="nx">getLeafletLayer</span><span class="p">().</span><span class="nx">addTo</span><span class="p">(</span><span class="nx">map</span><span class="p">);</span>
+
+      <span class="nx">updateUI</span><span class="p">();</span>
+
+      <span class="kd">function</span> <span class="nx">refreshLayer</span> <span class="p">(</span><span class="nx">layer</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nx">client</span><span class="p">.</span><span class="nx">addLayer</span><span class="p">(</span><span class="nx">layer</span><span class="p">)</span>
+          <span class="p">.</span><span class="nx">then</span><span class="p">(</span><span class="kd">function</span> <span class="p">()</span> <span class="p">{</span>
+            <span class="nx">state</span><span class="p">.</span><span class="nx">errorMessage</span> <span class="o">=</span> <span class="s1">''</span><span class="p">;</span>
+            <span class="nx">state</span><span class="p">.</span><span class="nx">updating</span> <span class="o">=</span> <span class="kc">false</span><span class="p">;</span>
+            <span class="nx">updateUI</span><span class="p">();</span>
+          <span class="p">})</span>
+          <span class="p">.</span><span class="k">catch</span><span class="p">(</span><span class="kd">function</span> <span class="p">(</span><span class="nx">error</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nx">state</span><span class="p">.</span><span class="nx">errorMessage</span> <span class="o">=</span> <span class="nx">error</span><span class="p">.</span><span class="nx">message</span><span class="p">;</span>
+            <span class="nx">state</span><span class="p">.</span><span class="nx">updating</span> <span class="o">=</span> <span class="kc">false</span><span class="p">;</span>
+            <span class="nx">updateUI</span><span class="p">();</span>
+          <span class="p">});</span>
+      <span class="p">}</span>
+
+      <span class="kd">function</span> <span class="nx">updateDataset</span><span class="p">()</span> <span class="p">{</span>
+        <span class="nx">client</span><span class="p">.</span><span class="nx">removeLayer</span><span class="p">(</span><span class="nx">layer</span><span class="p">);</span>
+
+        <span class="nx">state</span><span class="p">.</span><span class="nx">isDatasetValid</span> <span class="o">=</span> <span class="o">!</span><span class="nx">state</span><span class="p">.</span><span class="nx">isDatasetValid</span><span class="p">;</span>
+        <span class="nx">state</span><span class="p">.</span><span class="nx">updating</span> <span class="o">=</span> <span class="kc">true</span><span class="p">;</span>
+
+        <span class="kr">const</span> <span class="nx">dataset</span> <span class="o">=</span> <span class="nx">state</span><span class="p">.</span><span class="nx">isDatasetValid</span>
+          <span class="p">?</span> <span class="nx">validDataset</span>
+          <span class="p">:</span> <span class="nx">wrongDataset</span><span class="p">;</span>
+        
+        <span class="nx">updateUI</span><span class="p">();</span>
+
+        <span class="nx">source</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">source</span><span class="p">.</span><span class="nx">Dataset</span><span class="p">(</span><span class="nx">dataset</span><span class="p">);</span>
+        <span class="nx">layer</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">layer</span><span class="p">.</span><span class="nx">Layer</span><span class="p">(</span><span class="nx">source</span><span class="p">,</span> <span class="nx">style</span><span class="p">);</span>
+        <span class="nx">refreshLayer</span><span class="p">(</span><span class="nx">layer</span><span class="p">);</span>
+      <span class="p">}</span>
+
+      <span class="kd">function</span> <span class="nx">updateStyle</span><span class="p">()</span> <span class="p">{</span>
+        <span class="nx">client</span><span class="p">.</span><span class="nx">removeLayer</span><span class="p">(</span><span class="nx">layer</span><span class="p">);</span>
+
+        <span class="nx">state</span><span class="p">.</span><span class="nx">isStyleValid</span> <span class="o">=</span> <span class="o">!</span><span class="nx">state</span><span class="p">.</span><span class="nx">isStyleValid</span><span class="p">;</span>
+        <span class="nx">state</span><span class="p">.</span><span class="nx">updating</span> <span class="o">=</span> <span class="kc">true</span><span class="p">;</span>
+
+        <span class="kr">const</span> <span class="nx">styleContent</span> <span class="o">=</span> <span class="nx">state</span><span class="p">.</span><span class="nx">isStyleValid</span>
+          <span class="p">?</span> <span class="nx">validStyle</span>
+          <span class="p">:</span> <span class="nx">wrongStyle</span><span class="p">;</span>
+
+        <span class="nx">updateUI</span><span class="p">();</span>
+
+        <span class="nx">style</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">CartoCSS</span><span class="p">(</span><span class="nx">styleContent</span><span class="p">);</span>
+        <span class="nx">layer</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">layer</span><span class="p">.</span><span class="nx">Layer</span><span class="p">(</span><span class="nx">source</span><span class="p">,</span> <span class="nx">style</span><span class="p">);</span>
+        <span class="nx">refreshLayer</span><span class="p">(</span><span class="nx">layer</span><span class="p">);</span>
+      <span class="p">}</span>
+
+      <span class="kd">function</span> <span class="nx">updateUI</span> <span class="p">()</span> <span class="p">{</span>
+        <span class="kr">const</span> <span class="nx">datasetValueEl</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s1">'dataset-value'</span><span class="p">);</span>
+        <span class="kr">const</span> <span class="nx">styleValueEl</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s1">'style-value'</span><span class="p">);</span>
+        <span class="kr">const</span> <span class="nx">datasetButtonEl</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s1">'dataset-button'</span><span class="p">);</span>
+        <span class="kr">const</span> <span class="nx">styleButtonEl</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s1">'style-button'</span><span class="p">);</span>
+        <span class="kr">const</span> <span class="nx">panelEl</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s1">'panel'</span><span class="p">);</span>
+
+        <span class="nx">datasetValueEl</span><span class="p">.</span><span class="nx">textContent</span> <span class="o">=</span> <span class="nx">state</span><span class="p">.</span><span class="nx">isDatasetValid</span>
+          <span class="p">?</span> <span class="nx">validDataset</span>
+          <span class="p">:</span> <span class="nx">wrongDataset</span><span class="p">;</span>
+
+        <span class="nx">styleValueEl</span><span class="p">.</span><span class="nx">textContent</span> <span class="o">=</span> <span class="nx">state</span><span class="p">.</span><span class="nx">isStyleValid</span>
+          <span class="p">?</span> <span class="nx">validStyle</span>
+          <span class="p">:</span> <span class="nx">wrongStyle</span><span class="p">;</span>
+        
+        <span class="nx">datasetButtonEl</span><span class="p">.</span><span class="nx">textContent</span> <span class="o">=</span> <span class="nx">state</span><span class="p">.</span><span class="nx">isDatasetValid</span>
+          <span class="p">?</span> <span class="s1">'Set wrong dataset'</span>
+          <span class="p">:</span> <span class="s1">'Revert to a valid dataset'</span><span class="p">;</span>
+
+        <span class="nx">styleButtonEl</span><span class="p">.</span><span class="nx">textContent</span> <span class="o">=</span> <span class="nx">state</span><span class="p">.</span><span class="nx">isStyleValid</span>
+          <span class="p">?</span> <span class="s1">'Set wrong style'</span>
+          <span class="p">:</span> <span class="s1">'Revert to a valid style'</span><span class="p">;</span>
+        
+        <span class="k">if</span> <span class="p">(</span><span class="nx">state</span><span class="p">.</span><span class="nx">isDatasetValid</span><span class="p">)</span> <span class="p">{</span>
+          <span class="nx">datasetButtonEl</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">add</span><span class="p">(</span><span class="s1">'button--to_wrong'</span><span class="p">);</span>
+          <span class="nx">datasetButtonEl</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">remove</span><span class="p">(</span><span class="s1">'button--to_valid'</span><span class="p">);</span>
+        <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+          <span class="nx">datasetButtonEl</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">remove</span><span class="p">(</span><span class="s1">'button--to_wrong'</span><span class="p">);</span>
+          <span class="nx">datasetButtonEl</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">add</span><span class="p">(</span><span class="s1">'button--to_valid'</span><span class="p">);</span>
+        <span class="p">}</span>
+
+        <span class="k">if</span> <span class="p">(</span><span class="nx">state</span><span class="p">.</span><span class="nx">isStyleValid</span><span class="p">)</span> <span class="p">{</span>
+          <span class="nx">styleButtonEl</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">add</span><span class="p">(</span><span class="s1">'button--to_wrong'</span><span class="p">);</span>
+          <span class="nx">styleButtonEl</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">remove</span><span class="p">(</span><span class="s1">'button--to_valid'</span><span class="p">);</span>
+        <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+          <span class="nx">styleButtonEl</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">remove</span><span class="p">(</span><span class="s1">'button--to_wrong'</span><span class="p">);</span>
+          <span class="nx">styleButtonEl</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">add</span><span class="p">(</span><span class="s1">'button--to_valid'</span><span class="p">);</span>
+        <span class="p">}</span>
+
+        <span class="kd">function</span> <span class="nx">setValueStyle</span> <span class="p">(</span><span class="nx">element</span><span class="p">,</span> <span class="nx">valid</span><span class="p">)</span> <span class="p">{</span>
+          <span class="k">if</span> <span class="p">(</span><span class="nx">valid</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nx">element</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">add</span><span class="p">(</span><span class="s1">'value--valid'</span><span class="p">);</span>
+            <span class="nx">element</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">remove</span><span class="p">(</span><span class="s1">'value--wrong'</span><span class="p">);</span>
+          <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+            <span class="nx">element</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">add</span><span class="p">(</span><span class="s1">'value--wrong'</span><span class="p">);</span>
+            <span class="nx">element</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">remove</span><span class="p">(</span><span class="s1">'value--valid'</span><span class="p">);</span>
+          <span class="p">}</span>
+        <span class="p">}</span>
+
+        <span class="nx">setValueStyle</span><span class="p">(</span><span class="nx">datasetValueEl</span><span class="p">,</span> <span class="nx">state</span><span class="p">.</span><span class="nx">isDatasetValid</span><span class="p">);</span>
+        <span class="nx">setValueStyle</span><span class="p">(</span><span class="nx">styleValueEl</span><span class="p">,</span> <span class="nx">state</span><span class="p">.</span><span class="nx">isStyleValid</span><span class="p">);</span>
+
+        <span class="nx">panelEl</span><span class="p">.</span><span class="nx">textContent</span> <span class="o">=</span> <span class="nx">state</span><span class="p">.</span><span class="nx">updating</span>
+          <span class="p">?</span> <span class="s1">'Updating...'</span>
+          <span class="p">:</span> <span class="nx">state</span><span class="p">.</span><span class="nx">errorMessage</span>
+            <span class="p">?</span> <span class="nx">state</span><span class="p">.</span><span class="nx">errorMessage</span>
+            <span class="p">:</span> <span class="s1">'Everything OK'</span><span class="p">;</span>
+
+        <span class="k">if</span> <span class="p">(</span><span class="nx">state</span><span class="p">.</span><span class="nx">updating</span><span class="p">)</span> <span class="p">{</span>
+          <span class="nx">panelEl</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">remove</span><span class="p">(</span><span class="s1">'panel--error'</span><span class="p">);</span>
+          <span class="nx">panelEl</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">remove</span><span class="p">(</span><span class="s1">'panel--ok'</span><span class="p">);</span>
+          <span class="nx">panelEl</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">add</span><span class="p">(</span><span class="s1">'panel--updating'</span><span class="p">);</span>
+        <span class="p">}</span> <span class="k">else</span> <span class="k">if</span> <span class="p">(</span><span class="nx">state</span><span class="p">.</span><span class="nx">errorMessage</span><span class="p">)</span> <span class="p">{</span>
+          <span class="nx">panelEl</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">add</span><span class="p">(</span><span class="s1">'panel--error'</span><span class="p">);</span>
+          <span class="nx">panelEl</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">remove</span><span class="p">(</span><span class="s1">'panel--ok'</span><span class="p">);</span>
+          <span class="nx">panelEl</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">remove</span><span class="p">(</span><span class="s1">'panel--updating'</span><span class="p">);</span>
+        <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+          <span class="nx">panelEl</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">add</span><span class="p">(</span><span class="s1">'panel--ok'</span><span class="p">);</span>
+          <span class="nx">panelEl</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">remove</span><span class="p">(</span><span class="s1">'panel--error'</span><span class="p">);</span>
+          <span class="nx">panelEl</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">remove</span><span class="p">(</span><span class="s1">'panel--updating'</span><span class="p">);</span>
+        <span class="p">}</span>
+      <span class="p">}</span>
+
+    <span class="nt">&lt;/script&gt;</span>
+  <span class="nt">&lt;/body&gt;</span>
+<span class="nt">&lt;/html&gt;</span></code></pre></figure>
+     </div>
+
+
+
+
+  <a class="button is-baseGreyOutline clip u-tspace--24" data-clipboard-target="#code-error-handling">
+    <span>Click to copy</span>
+  </a>
+
+</div>
+            <div id="example-error-handling-gmaps">
+    <iframe src="https://cartodb.github.io/full-reference-api/maps/public/misc/error-handling-gmaps.html" width="100%" height="600" frameBorder="0" style="padding-top: 20px;padding-bottom: 0;" class="u-vspace--24"></iframe>
+     <a href="https://cartodb.github.io/full-reference-api/maps/public/misc/error-handling-gmaps.html" class="buttonLink is-DocsGreen u-vspace--32" target="_blank">
+      <svg width="8px" height="7px" viewbox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+      <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+      <path class="buttonLink-media" d="M1.52245273,3.04854764 L3.68776506,0.883235307 C3.88225492,0.688745449 3.88821988,0.353713791 3.68525771,0.15075162 C3.4882313,-0.0462747862 3.15435142,-0.053333131 2.95277402,0.148244267 L0.147793654,2.95322464 C0.0109867585,3.09003153 -0.0325396573,3.29637729 0.0243152648,3.47738142 C-0.0325396573,3.65838554 0.0109867585,3.8647313 0.147793654,4.00153819 L2.95277402,6.80651857 C3.15435142,7.00809596 3.4882313,7.00103762 3.68525771,6.80401121 C3.88821988,6.60104904 3.88225492,6.26601738 3.68776506,6.07152753 L1.70421948,4.08798194 L7.99996393,4.08798194 L7.99996393,3.04854764 L1.52245273,3.04854764 Z" id="Combined-Shape" fill="#1FAC06" transform="translate(3.999982, 3.477381) scale(-1, 1) translate(-3.999982, -3.477381) "/>
+      </g>
+      </svg>
+      Click to open map full size
+    </a>
+
+    <div class="example-code" id="code-error-handling">
+
+<figure class="highlight"><pre><code class="language-html" data-lang="html">  <span class="cp">&lt;!DOCTYPE html&gt;</span>
+<span class="nt">&lt;html&gt;</span>
+  <span class="nt">&lt;head&gt;</span>
+    <span class="nt">&lt;title&gt;</span>Error handling | Carto<span class="nt">&lt;/title&gt;</span>
+    <span class="nt">&lt;meta</span> <span class="na">name=</span><span class="s">"viewport"</span> <span class="na">content=</span><span class="s">"initial-scale=1.0"</span><span class="nt">&gt;</span>
+    <span class="nt">&lt;meta</span> <span class="na">charset=</span><span class="s">"utf-8"</span><span class="nt">&gt;</span>
+    <span class="c">&lt;!-- Include Carto.js --&gt;</span>
+    <span class="nt">&lt;script </span><span class="na">src=</span><span class="s">"https://cdn.rawgit.com/CartoDB/cartodb.js/@4.0.0-alpha.test/carto.js"</span><span class="nt">&gt;&lt;/script&gt;</span>
+    <span class="c">&lt;!-- Include Google Maps --&gt;</span>
+    <span class="nt">&lt;script </span><span class="na">src=</span><span class="s">"https://maps.googleapis.com/maps/api/js"</span><span class="nt">&gt;&lt;/script&gt;</span>
+    <span class="c">&lt;!-- FIXME: include Leaflet because of Wax --&gt;</span>
+    <span class="nt">&lt;script </span><span class="na">src=</span><span class="s">"https://unpkg.com/leaflet@1.2.0/dist/leaflet.js"</span><span class="nt">&gt;&lt;/script&gt;</span>
+    <span class="c">&lt;!-- Fonts --&gt;</span>
+    <span class="nt">&lt;link</span> <span class="na">href=</span><span class="s">'https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700'</span> <span class="na">rel=</span><span class="s">'stylesheet'</span> <span class="na">type=</span><span class="s">'text/css'</span><span class="nt">&gt;</span>
+    <span class="nt">&lt;style&gt;</span>
+      <span class="o">*</span> <span class="p">{</span> <span class="nl">margin</span><span class="p">:</span> <span class="m">0</span><span class="p">;</span> <span class="nl">padding</span><span class="p">:</span> <span class="m">0</span><span class="p">;</span> <span class="p">}</span>
+      <span class="nt">html</span> <span class="p">{</span> <span class="nl">box-sizing</span><span class="p">:</span> <span class="n">border-box</span><span class="p">;</span> <span class="nl">height</span><span class="p">:</span> <span class="m">100%</span><span class="p">;</span> <span class="p">}</span>
+      <span class="nt">body</span> <span class="p">{</span> <span class="nl">background</span><span class="p">:</span> <span class="m">#f2f6f9</span><span class="p">;</span> <span class="nl">height</span><span class="p">:</span> <span class="m">100%</span><span class="p">;</span> <span class="nl">font-family</span><span class="p">:</span> <span class="s1">"Open sans"</span><span class="p">,</span> <span class="n">Helvetica</span><span class="p">,</span> <span class="n">Arial</span><span class="p">,</span> <span class="nb">sans-serif</span><span class="p">;</span> <span class="p">}</span>
+      <span class="nf">#container</span> <span class="p">{</span> <span class="nl">display</span><span class="p">:</span> <span class="n">flex</span><span class="p">;</span> <span class="nl">width</span><span class="p">:</span> <span class="m">100%</span><span class="p">;</span> <span class="nl">height</span><span class="p">:</span> <span class="m">100%</span><span class="p">;</span> <span class="p">}</span>
+      <span class="nf">#map</span> <span class="p">{</span> <span class="nl">flex</span><span class="p">:</span> <span class="m">1</span><span class="p">;</span> <span class="nl">margin</span><span class="p">:</span> <span class="m">10px</span><span class="p">;</span> <span class="p">}</span>
+      <span class="nf">#controls</span> <span class="p">{</span> <span class="nl">position</span><span class="p">:</span> <span class="nb">relative</span><span class="p">;</span> <span class="nl">width</span><span class="p">:</span> <span class="m">300px</span><span class="p">;</span> <span class="nl">margin</span><span class="p">:</span> <span class="m">20px</span><span class="p">;</span> <span class="p">}</span>
+      <span class="nt">h3</span> <span class="p">{</span> <span class="nl">margin-bottom</span><span class="p">:</span> <span class="m">20px</span><span class="p">;</span> <span class="p">}</span>
+      <span class="nc">.button</span> <span class="p">{</span> <span class="nl">width</span><span class="p">:</span> <span class="m">100%</span><span class="p">;</span> <span class="nl">padding</span><span class="p">:</span> <span class="m">10px</span><span class="p">;</span> <span class="nl">margin</span><span class="p">:</span> <span class="m">20px</span> <span class="m">0</span><span class="p">;</span> <span class="nl">border</span><span class="p">:</span> <span class="nb">none</span><span class="p">;</span> <span class="nl">font-weight</span><span class="p">:</span> <span class="nb">bold</span><span class="p">;</span> <span class="nl">text-transform</span><span class="p">:</span> <span class="nb">uppercase</span><span class="p">;</span> <span class="p">}</span>
+      <span class="nc">.button--to_wrong</span> <span class="p">{</span> <span class="nl">background</span><span class="p">:</span> <span class="m">#162945</span><span class="p">;</span> <span class="nl">color</span><span class="p">:</span> <span class="no">white</span><span class="p">;</span> <span class="p">}</span>
+      <span class="nc">.button--to_valid</span> <span class="p">{</span> <span class="nl">background</span><span class="p">:</span> <span class="no">white</span><span class="p">;</span> <span class="nl">color</span><span class="p">:</span> <span class="m">#162945</span><span class="p">;</span> <span class="p">}</span> 
+      <span class="nt">textarea</span> <span class="p">{</span> <span class="nl">height</span><span class="p">:</span> <span class="m">100px</span><span class="p">;</span> <span class="nl">width</span><span class="p">:</span> <span class="m">100%</span><span class="p">;</span> <span class="nl">resize</span><span class="p">:</span> <span class="nb">none</span><span class="p">;</span> <span class="p">}</span>
+      <span class="nc">.value</span> <span class="p">{</span> <span class="nl">background-color</span><span class="p">:</span> <span class="m">#000</span><span class="p">;</span> <span class="nl">padding</span><span class="p">:</span> <span class="m">1em</span><span class="p">;</span> <span class="p">}</span>
+      <span class="nc">.value--valid</span> <span class="p">{</span> <span class="nl">border</span><span class="p">:</span> <span class="no">green</span> <span class="m">2px</span> <span class="nb">solid</span><span class="p">;</span> <span class="nl">color</span><span class="p">:</span> <span class="no">green</span><span class="p">;</span> <span class="p">}</span>
+      <span class="nc">.value--wrong</span> <span class="p">{</span> <span class="nl">border</span><span class="p">:</span> <span class="no">red</span> <span class="m">2px</span> <span class="nb">solid</span><span class="p">;</span> <span class="nl">color</span><span class="p">:</span> <span class="no">red</span><span class="p">;</span> <span class="p">}</span>
+      <span class="nc">.panel</span> <span class="p">{</span> <span class="nl">padding</span><span class="p">:</span> <span class="m">1em</span><span class="p">;</span> <span class="nl">margin-bottom</span><span class="p">:</span> <span class="m">1em</span><span class="p">;</span> <span class="nl">color</span><span class="p">:</span> <span class="no">white</span><span class="p">;</span> <span class="p">}</span>
+      <span class="nc">.panel--ok</span> <span class="p">{</span> <span class="nl">background</span><span class="p">:</span> <span class="no">green</span><span class="p">;</span> <span class="p">}</span>
+      <span class="nc">.panel--error</span> <span class="p">{</span> <span class="nl">background</span><span class="p">:</span> <span class="no">red</span><span class="p">;</span> <span class="p">}</span>
+      <span class="nc">.panel--updating</span> <span class="p">{</span> <span class="nl">background</span><span class="p">:</span> <span class="no">orange</span><span class="p">;</span> <span class="p">}</span>
+    <span class="nt">&lt;/style&gt;</span>
+  <span class="nt">&lt;/head&gt;</span>
+  <span class="nt">&lt;body&gt;</span>
+    <span class="nt">&lt;div</span> <span class="na">id=</span><span class="s">"container"</span><span class="nt">&gt;</span>
+      <span class="nt">&lt;div</span> <span class="na">id=</span><span class="s">"map"</span><span class="nt">&gt;&lt;/div&gt;</span>
+      <span class="nt">&lt;div</span> <span class="na">id=</span><span class="s">"controls"</span><span class="nt">&gt;</span>
+        <span class="nt">&lt;h3&gt;</span>DATASET<span class="nt">&lt;/h3&gt;</span>
+        <span class="nt">&lt;div</span> <span class="na">id=</span><span class="s">"dataset-value"</span> <span class="na">class=</span><span class="s">"value"</span><span class="nt">&gt;&lt;/div&gt;</span>
+        <span class="nt">&lt;button</span> <span class="na">id=</span><span class="s">"dataset-button"</span> <span class="na">class=</span><span class="s">"button"</span> <span class="na">onclick=</span><span class="s">"updateDataset()"</span><span class="nt">&gt;&lt;/button&gt;</span>
+
+        <span class="nt">&lt;h3&gt;</span>STYLE<span class="nt">&lt;/h3&gt;</span>
+        <span class="nt">&lt;div</span> <span class="na">id=</span><span class="s">"style-value"</span> <span class="na">class=</span><span class="s">"value"</span><span class="nt">&gt;&lt;/div&gt;</span>
+        <span class="nt">&lt;button</span> <span class="na">id=</span><span class="s">"style-button"</span> <span class="na">class=</span><span class="s">"button"</span> <span class="na">onclick=</span><span class="s">"updateStyle()"</span><span class="nt">&gt;&lt;/button&gt;</span>
+
+        <span class="nt">&lt;div</span> <span class="na">id=</span><span class="s">"panel"</span> <span class="na">class=</span><span class="s">"panel"</span><span class="nt">&gt;&lt;/div&gt;</span>
+
+        <span class="nt">&lt;p&gt;</span>In this example we handle the client error while calling .addLayer<span class="nt">&lt;/p&gt;</span>
+        <span class="nt">&lt;p&gt;</span>See `refreshLayer` function in the source code for an example on how to handle Promise errors.<span class="nt">&lt;/p&gt;</span>
+      <span class="nt">&lt;/div&gt;</span>
+    <span class="nt">&lt;/div&gt;</span>
+    <span class="nt">&lt;script&gt;</span>
+      <span class="c1">// Setting up a Google Maps Map</span>
+      <span class="kr">const</span> <span class="nx">map</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">google</span><span class="p">.</span><span class="nx">maps</span><span class="p">.</span><span class="nx">Map</span><span class="p">(</span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s1">'map'</span><span class="p">),</span> <span class="p">{</span>
+        <span class="na">center</span><span class="p">:</span> <span class="p">{</span><span class="na">lat</span><span class="p">:</span> <span class="mi">50</span><span class="p">,</span> <span class="na">lng</span><span class="p">:</span> <span class="mi">15</span><span class="p">},</span>
+        <span class="na">zoom</span><span class="p">:</span> <span class="mi">4</span>
+      <span class="p">});</span>
+
+      <span class="c1">// Hide countries borders</span>
+      <span class="nx">map</span><span class="p">.</span><span class="nx">set</span><span class="p">(</span><span class="s1">'styles'</span><span class="p">,</span> <span class="p">[{</span>
+        <span class="na">elementType</span><span class="p">:</span> <span class="s1">'geometry.stroke'</span><span class="p">,</span>
+        <span class="na">stylers</span><span class="p">:</span> <span class="p">[{</span> <span class="na">visibility</span><span class="p">:</span> <span class="s1">'off'</span> <span class="p">}]</span>
+      <span class="p">}]);</span>
+
+      <span class="kr">const</span> <span class="nx">client</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Client</span><span class="p">({</span>
+        <span class="na">apiKey</span><span class="p">:</span> <span class="s1">'YOUR_API_KEY'</span><span class="p">,</span>
+        <span class="na">username</span><span class="p">:</span> <span class="s1">'cartojs-test'</span>
+      <span class="p">});</span>
+
+      <span class="c1">// State</span>
+      <span class="kr">const</span> <span class="nx">state</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="na">isDatasetValid</span><span class="p">:</span> <span class="kc">true</span><span class="p">,</span>
+        <span class="na">isStyleValid</span><span class="p">:</span> <span class="kc">true</span><span class="p">,</span>
+        <span class="na">errorMessage</span><span class="p">:</span> <span class="s1">''</span><span class="p">,</span>
+        <span class="na">updating</span><span class="p">:</span> <span class="kc">false</span>
+      <span class="p">};</span>
+
+      <span class="c1">// Datasets</span>
+      <span class="kr">const</span> <span class="nx">validDataset</span> <span class="o">=</span> <span class="s1">'ne_10m_populated_places_simple'</span><span class="p">;</span>
+      <span class="kr">const</span> <span class="nx">wrongDataset</span> <span class="o">=</span> <span class="s1">'wrong_dataset'</span><span class="p">;</span>
+
+      <span class="c1">// Style</span>
+      <span class="kr">const</span> <span class="nx">validStyle</span> <span class="o">=</span> <span class="err">`</span>
+        <span class="err">#</span><span class="nx">layer</span> <span class="p">{</span>
+          <span class="nx">marker</span><span class="o">-</span><span class="nx">fill</span><span class="err">:</span> <span class="nx">red</span><span class="p">;</span>
+        <span class="p">}</span><span class="err">`</span><span class="p">;</span>
+      <span class="kr">const</span> <span class="nx">wrongStyle</span> <span class="o">=</span> <span class="err">`</span>
+        <span class="err">#</span><span class="nx">layer</span> <span class="p">{</span>
+          <span class="nx">marker</span><span class="o">-</span><span class="nx">fill</span><span class="err">:</span> <span class="nx">wrong</span><span class="o">-</span><span class="nx">color</span><span class="p">;</span>
+        <span class="p">}</span><span class="err">`</span><span class="p">;</span>
+
+      <span class="kd">let</span> <span class="nx">source</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">source</span><span class="p">.</span><span class="nx">Dataset</span><span class="p">(</span><span class="nx">validDataset</span><span class="p">);</span>
+      <span class="kd">let</span> <span class="nx">style</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">CartoCSS</span><span class="p">(</span><span class="nx">validStyle</span><span class="p">);</span>
+      <span class="kd">let</span> <span class="nx">layer</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">layer</span><span class="p">.</span><span class="nx">Layer</span><span class="p">(</span><span class="nx">source</span><span class="p">,</span> <span class="nx">style</span><span class="p">);</span>
+
+      <span class="c1">// Adding the layers to the map</span>
+      <span class="nx">client</span><span class="p">.</span><span class="nx">addLayer</span><span class="p">(</span><span class="nx">layer</span><span class="p">);</span>
+      <span class="nx">map</span><span class="p">.</span><span class="nx">overlayMapTypes</span><span class="p">.</span><span class="nx">push</span><span class="p">(</span><span class="nx">client</span><span class="p">.</span><span class="nx">getGoogleMapsMapType</span><span class="p">(</span><span class="nx">map</span><span class="p">));</span>
+
+      <span class="nx">updateUI</span><span class="p">();</span>
+
+      <span class="kd">function</span> <span class="nx">refreshLayer</span> <span class="p">(</span><span class="nx">layer</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nx">client</span><span class="p">.</span><span class="nx">addLayer</span><span class="p">(</span><span class="nx">layer</span><span class="p">)</span>
+          <span class="p">.</span><span class="nx">then</span><span class="p">(</span><span class="kd">function</span> <span class="p">()</span> <span class="p">{</span>
+            <span class="nx">state</span><span class="p">.</span><span class="nx">errorMessage</span> <span class="o">=</span> <span class="s1">''</span><span class="p">;</span>
+            <span class="nx">state</span><span class="p">.</span><span class="nx">updating</span> <span class="o">=</span> <span class="kc">false</span><span class="p">;</span>
+            <span class="nx">updateUI</span><span class="p">();</span>
+          <span class="p">})</span>
+          <span class="p">.</span><span class="k">catch</span><span class="p">(</span><span class="kd">function</span> <span class="p">(</span><span class="nx">error</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nx">state</span><span class="p">.</span><span class="nx">errorMessage</span> <span class="o">=</span> <span class="nx">error</span><span class="p">.</span><span class="nx">message</span><span class="p">;</span>
+            <span class="nx">state</span><span class="p">.</span><span class="nx">updating</span> <span class="o">=</span> <span class="kc">false</span><span class="p">;</span>
+            <span class="nx">updateUI</span><span class="p">();</span>
+          <span class="p">});</span>
+      <span class="p">}</span>
+
+      <span class="kd">function</span> <span class="nx">updateDataset</span><span class="p">()</span> <span class="p">{</span>
+        <span class="nx">client</span><span class="p">.</span><span class="nx">removeLayer</span><span class="p">(</span><span class="nx">layer</span><span class="p">);</span>
+
+        <span class="nx">state</span><span class="p">.</span><span class="nx">isDatasetValid</span> <span class="o">=</span> <span class="o">!</span><span class="nx">state</span><span class="p">.</span><span class="nx">isDatasetValid</span><span class="p">;</span>
+        <span class="nx">state</span><span class="p">.</span><span class="nx">updating</span> <span class="o">=</span> <span class="kc">true</span><span class="p">;</span>
+
+        <span class="kr">const</span> <span class="nx">dataset</span> <span class="o">=</span> <span class="nx">state</span><span class="p">.</span><span class="nx">isDatasetValid</span>
+          <span class="p">?</span> <span class="nx">validDataset</span>
+          <span class="p">:</span> <span class="nx">wrongDataset</span><span class="p">;</span>
+        
+        <span class="nx">updateUI</span><span class="p">();</span>
+
+        <span class="nx">source</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">source</span><span class="p">.</span><span class="nx">Dataset</span><span class="p">(</span><span class="nx">dataset</span><span class="p">);</span>
+        <span class="nx">layer</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">layer</span><span class="p">.</span><span class="nx">Layer</span><span class="p">(</span><span class="nx">source</span><span class="p">,</span> <span class="nx">style</span><span class="p">);</span>
+        <span class="nx">refreshLayer</span><span class="p">(</span><span class="nx">layer</span><span class="p">);</span>
+      <span class="p">}</span>
+
+      <span class="kd">function</span> <span class="nx">updateStyle</span><span class="p">()</span> <span class="p">{</span>
+        <span class="nx">client</span><span class="p">.</span><span class="nx">removeLayer</span><span class="p">(</span><span class="nx">layer</span><span class="p">);</span>
+
+        <span class="nx">state</span><span class="p">.</span><span class="nx">isStyleValid</span> <span class="o">=</span> <span class="o">!</span><span class="nx">state</span><span class="p">.</span><span class="nx">isStyleValid</span><span class="p">;</span>
+        <span class="nx">state</span><span class="p">.</span><span class="nx">updating</span> <span class="o">=</span> <span class="kc">true</span><span class="p">;</span>
+
+        <span class="kr">const</span> <span class="nx">styleContent</span> <span class="o">=</span> <span class="nx">state</span><span class="p">.</span><span class="nx">isStyleValid</span>
+          <span class="p">?</span> <span class="nx">validStyle</span>
+          <span class="p">:</span> <span class="nx">wrongStyle</span><span class="p">;</span>
+
+        <span class="nx">updateUI</span><span class="p">();</span>
+
+        <span class="nx">style</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">CartoCSS</span><span class="p">(</span><span class="nx">styleContent</span><span class="p">);</span>
+        <span class="nx">layer</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">layer</span><span class="p">.</span><span class="nx">Layer</span><span class="p">(</span><span class="nx">source</span><span class="p">,</span> <span class="nx">style</span><span class="p">);</span>
+        <span class="nx">refreshLayer</span><span class="p">(</span><span class="nx">layer</span><span class="p">);</span>
+      <span class="p">}</span>
+
+      <span class="kd">function</span> <span class="nx">updateUI</span> <span class="p">()</span> <span class="p">{</span>
+        <span class="kr">const</span> <span class="nx">datasetValueEl</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s1">'dataset-value'</span><span class="p">);</span>
+        <span class="kr">const</span> <span class="nx">styleValueEl</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s1">'style-value'</span><span class="p">);</span>
+        <span class="kr">const</span> <span class="nx">datasetButtonEl</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s1">'dataset-button'</span><span class="p">);</span>
+        <span class="kr">const</span> <span class="nx">styleButtonEl</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s1">'style-button'</span><span class="p">);</span>
+        <span class="kr">const</span> <span class="nx">panelEl</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s1">'panel'</span><span class="p">);</span>
+
+        <span class="nx">datasetValueEl</span><span class="p">.</span><span class="nx">textContent</span> <span class="o">=</span> <span class="nx">state</span><span class="p">.</span><span class="nx">isDatasetValid</span>
+          <span class="p">?</span> <span class="nx">validDataset</span>
+          <span class="p">:</span> <span class="nx">wrongDataset</span><span class="p">;</span>
+
+        <span class="nx">styleValueEl</span><span class="p">.</span><span class="nx">textContent</span> <span class="o">=</span> <span class="nx">state</span><span class="p">.</span><span class="nx">isStyleValid</span>
+          <span class="p">?</span> <span class="nx">validStyle</span>
+          <span class="p">:</span> <span class="nx">wrongStyle</span><span class="p">;</span>
+        
+        <span class="nx">datasetButtonEl</span><span class="p">.</span><span class="nx">textContent</span> <span class="o">=</span> <span class="nx">state</span><span class="p">.</span><span class="nx">isDatasetValid</span>
+          <span class="p">?</span> <span class="s1">'Set wrong dataset'</span>
+          <span class="p">:</span> <span class="s1">'Revert to a valid dataset'</span><span class="p">;</span>
+
+        <span class="nx">styleButtonEl</span><span class="p">.</span><span class="nx">textContent</span> <span class="o">=</span> <span class="nx">state</span><span class="p">.</span><span class="nx">isStyleValid</span>
+          <span class="p">?</span> <span class="s1">'Set wrong style'</span>
+          <span class="p">:</span> <span class="s1">'Revert to a valid style'</span><span class="p">;</span>
+        
+        <span class="k">if</span> <span class="p">(</span><span class="nx">state</span><span class="p">.</span><span class="nx">isDatasetValid</span><span class="p">)</span> <span class="p">{</span>
+          <span class="nx">datasetButtonEl</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">add</span><span class="p">(</span><span class="s1">'button--to_wrong'</span><span class="p">);</span>
+          <span class="nx">datasetButtonEl</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">remove</span><span class="p">(</span><span class="s1">'button--to_valid'</span><span class="p">);</span>
+        <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+          <span class="nx">datasetButtonEl</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">remove</span><span class="p">(</span><span class="s1">'button--to_wrong'</span><span class="p">);</span>
+          <span class="nx">datasetButtonEl</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">add</span><span class="p">(</span><span class="s1">'button--to_valid'</span><span class="p">);</span>
+        <span class="p">}</span>
+
+        <span class="k">if</span> <span class="p">(</span><span class="nx">state</span><span class="p">.</span><span class="nx">isStyleValid</span><span class="p">)</span> <span class="p">{</span>
+          <span class="nx">styleButtonEl</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">add</span><span class="p">(</span><span class="s1">'button--to_wrong'</span><span class="p">);</span>
+          <span class="nx">styleButtonEl</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">remove</span><span class="p">(</span><span class="s1">'button--to_valid'</span><span class="p">);</span>
+        <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+          <span class="nx">styleButtonEl</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">remove</span><span class="p">(</span><span class="s1">'button--to_wrong'</span><span class="p">);</span>
+          <span class="nx">styleButtonEl</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">add</span><span class="p">(</span><span class="s1">'button--to_valid'</span><span class="p">);</span>
+        <span class="p">}</span>
+
+        <span class="kd">function</span> <span class="nx">setValueStyle</span> <span class="p">(</span><span class="nx">element</span><span class="p">,</span> <span class="nx">valid</span><span class="p">)</span> <span class="p">{</span>
+          <span class="k">if</span> <span class="p">(</span><span class="nx">valid</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nx">element</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">add</span><span class="p">(</span><span class="s1">'value--valid'</span><span class="p">);</span>
+            <span class="nx">element</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">remove</span><span class="p">(</span><span class="s1">'value--wrong'</span><span class="p">);</span>
+          <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+            <span class="nx">element</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">add</span><span class="p">(</span><span class="s1">'value--wrong'</span><span class="p">);</span>
+            <span class="nx">element</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">remove</span><span class="p">(</span><span class="s1">'value--valid'</span><span class="p">);</span>
+          <span class="p">}</span>
+        <span class="p">}</span>
+
+        <span class="nx">setValueStyle</span><span class="p">(</span><span class="nx">datasetValueEl</span><span class="p">,</span> <span class="nx">state</span><span class="p">.</span><span class="nx">isDatasetValid</span><span class="p">);</span>
+        <span class="nx">setValueStyle</span><span class="p">(</span><span class="nx">styleValueEl</span><span class="p">,</span> <span class="nx">state</span><span class="p">.</span><span class="nx">isStyleValid</span><span class="p">);</span>
+
+        <span class="nx">panelEl</span><span class="p">.</span><span class="nx">textContent</span> <span class="o">=</span> <span class="nx">state</span><span class="p">.</span><span class="nx">updating</span>
+          <span class="p">?</span> <span class="s1">'Updating...'</span>
+          <span class="p">:</span> <span class="nx">state</span><span class="p">.</span><span class="nx">errorMessage</span>
+            <span class="p">?</span> <span class="nx">state</span><span class="p">.</span><span class="nx">errorMessage</span>
+            <span class="p">:</span> <span class="s1">'Everything OK'</span><span class="p">;</span>
+
+        <span class="k">if</span> <span class="p">(</span><span class="nx">state</span><span class="p">.</span><span class="nx">updating</span><span class="p">)</span> <span class="p">{</span>
+          <span class="nx">panelEl</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">remove</span><span class="p">(</span><span class="s1">'panel--error'</span><span class="p">);</span>
+          <span class="nx">panelEl</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">remove</span><span class="p">(</span><span class="s1">'panel--ok'</span><span class="p">);</span>
+          <span class="nx">panelEl</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">add</span><span class="p">(</span><span class="s1">'panel--updating'</span><span class="p">);</span>
+        <span class="p">}</span> <span class="k">else</span> <span class="k">if</span> <span class="p">(</span><span class="nx">state</span><span class="p">.</span><span class="nx">errorMessage</span><span class="p">)</span> <span class="p">{</span>
+          <span class="nx">panelEl</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">add</span><span class="p">(</span><span class="s1">'panel--error'</span><span class="p">);</span>
+          <span class="nx">panelEl</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">remove</span><span class="p">(</span><span class="s1">'panel--ok'</span><span class="p">);</span>
+          <span class="nx">panelEl</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">remove</span><span class="p">(</span><span class="s1">'panel--updating'</span><span class="p">);</span>
+        <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+          <span class="nx">panelEl</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">add</span><span class="p">(</span><span class="s1">'panel--ok'</span><span class="p">);</span>
+          <span class="nx">panelEl</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">remove</span><span class="p">(</span><span class="s1">'panel--error'</span><span class="p">);</span>
+          <span class="nx">panelEl</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">remove</span><span class="p">(</span><span class="s1">'panel--updating'</span><span class="p">);</span>
+        <span class="p">}</span>
+      <span class="p">}</span>
+
+    <span class="nt">&lt;/script&gt;</span>
+  <span class="nt">&lt;/body&gt;</span>
+<span class="nt">&lt;/html&gt;</span></code></pre></figure>
+     </div>
+
+
+
+
+  <a class="button is-baseGreyOutline clip u-tspace--24" data-clipboard-target="#code-error-handling">
+    <span>Click to copy</span>
+  </a>
+
+</div>
+          
+          </div>
+      
     
     </div>
     <!-- End CONTENT -->
@@ -3931,6 +4851,7 @@ SELECT *
     <path d="M5.7551281,21.4831351 C7.99692789,21.4831351 9.29251349,20.4759018 10.2532848,19.1078685 L8.12794217,17.5444018 C7.51654222,18.3111018 6.89058514,18.8222351 5.8279138,18.8222351 C4.40131393,18.8222351 3.39687117,17.5895018 3.39687117,16.0110018 L3.39687117,15.9809351 C3.39687117,14.4475351 4.40131393,13.1847351 5.8279138,13.1847351 C6.80324229,13.1847351 7.4728708,13.6808351 8.05515646,14.4174685 L10.1804991,12.7187018 C9.27795635,11.4408685 7.93869933,10.5388685 5.85702809,10.5388685 C2.77091408,10.5388685 0.5,12.9442018 0.5,16.0110018 L0.5,16.0410685 C0.5,19.1830351 2.84369979,21.4831351 5.7551281,21.4831351 L5.7551281,21.4831351 Z M15.0972624,21.2726685 L18.0523621,21.2726685 L18.7802192,19.3784685 L22.7252045,19.3784685 L23.4530616,21.2726685 L26.4809471,21.2726685 L22.1429189,10.6741685 L19.4207334,10.6741685 L15.0972624,21.2726685 Z M19.6099763,17.1084351 L20.7599904,14.1318351 L21.8954475,17.1084351 L19.6099763,17.1084351 Z M31.979996,21.2726685 L34.8040814,21.2726685 L34.8040814,18.0856018 L36.0559956,18.0856018 L38.1085526,21.2726685 L41.3547951,21.2726685 L38.9237525,17.6045351 C40.1902238,17.0483018 41.0199809,15.9809351 41.0199809,14.3573351 L41.0199809,14.3272685 C41.0199809,13.2899685 40.7142809,12.4932018 40.1174381,11.8768351 C39.4332524,11.1702685 38.356024,10.7493351 36.7984098,10.7493351 L31.979996,10.7493351 L31.979996,21.2726685 Z M34.8040814,15.8005351 L34.8040814,13.2599018 L36.6673956,13.2599018 C37.5990526,13.2599018 38.1958954,13.6808351 38.1958954,14.5227018 L38.1958954,14.5527685 C38.1958954,15.3194685 37.6281669,15.8005351 36.6819527,15.8005351 L34.8040814,15.8005351 Z M49.4450152,21.2726685 L52.2691007,21.2726685 L52.2691007,13.3050018 L55.3261004,13.3050018 L55.3261004,10.7493351 L46.4025727,10.7493351 L46.4025727,13.3050018 L49.4450152,13.3050018 L49.4450152,21.2726685 Z M66,21.5 C69.0375661,21.5 71.5,19.0375661 71.5,16 C71.5,12.9624339 69.0375661,10.5 66,10.5 C62.9624339,10.5 60.5,12.9624339 60.5,16 C60.5,19.0375661 62.9624339,21.5 66,21.5 Z" id="Logotype" fill="#162945"></path>
   </g>
 </svg>
+      <p class="text is-small is-txtBaseGrey u-vspace--24">The contents described here are subject to CARTO's Terms of Service.</p>
     </div>
   </div>
 </section>
