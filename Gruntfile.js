@@ -12,8 +12,7 @@ module.exports = function (grunt) {
     dist: '_site',
     baseurl: '/full-reference-api',
     tag: '@4.0.0-alpha.test',
-    // branch: 'v4'
-    branch: 'gmaps'
+    branch: 'v4'
   }
 
   // var mozjpeg = require('imagemin-mozjpeg')
