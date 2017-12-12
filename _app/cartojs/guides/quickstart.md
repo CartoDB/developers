@@ -120,6 +120,7 @@ L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{
 
 `L.tileLayer` creates a layer for the basemap and the `zIndex` property defines the basemap labels (that sit on top of the other layers).
 
+**Tip:** Do you want to manage additional zoom control settings for your Leaflet map? View Leaflet's standards to set [`zoomControl`](http://leafletjs.com/reference-1.2.0.html#map-zoomcontrol) to false in the map options.
 
 ### Defining a `carto.Client`
 
@@ -237,6 +238,8 @@ populatedPlaces.on(carto.layer.events.FEATURE_OUT, featureEvent => {
 ```
 
 When `featureOut` is triggered, this code removes the pop-up from the map.
+
+**Tip:** Do you want to manage additional pop-up movements for your Leaflet map? View Leaflet's standards to set map [options](http://leafletjs.com/reference-1.2.0.html#popup-autopan).
 
 ### Creating a Formula Widget
 
