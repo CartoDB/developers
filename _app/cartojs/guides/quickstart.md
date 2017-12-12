@@ -22,7 +22,6 @@ This guide describes how to create a Leaflet map and display data from CARTO ove
 
 CARTO.js 4.0 requires using an API Key. From your CARTO dashboard, click [_Your API keys_](https://carto.com/login) from the avatar drop-down menu to view your uniquely generated API Key for managing data with CARTO Engine.
 
-
 ### Importing Datasets
 Before you start working on the map, you need to import a couple of datasets. For this guide, we will use CARTO's Data Library, available from *Your datasets* dashboard, to import and connect public datasets to your account.
 
@@ -95,14 +94,18 @@ The first part of the skeleton loads CARTO.js and Leaflet 1.2.0 assumes Leaflet 
 
 The app skeleton also loads CARTO.js, adds some necessary elements, and defines a `script` tag. This is where you will write all the JavaScript code to make the example work.
 
+**Note:** While CARTO.js enables you to display data from CARTO on top of Leaflet or Google Maps map, the actual map settings are controlled via the [Leaflet](http://leafletjs.com/) or [Google Maps](https://hpneo.github.io/gmaps/) map options.
+
 #### Creating the Leaflet Map
-CARTO.js apps start from a Leaflet or Google Maps map. Let's use a basic [Leaflet](http://leafletjs.com/) map:
+
+CARTO.js apps start from a Leaflet or Google Map. Let's use a basic [Leaflet](http://leafletjs.com/) map for this guide:
 
 ```javascript
 const map = L.map('map').setView([50, 15], 4);
 ```
 
 #### Adding Basemap and Label Layers
+
 Define the type of basemap to be used for the background of your map. For this guide, let's use [CARTO's Voyager basemap](https://carto.com/location-data-services/basemaps/).
 
 ```javascript
@@ -119,8 +122,6 @@ L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{
 ```
 
 `L.tileLayer` creates a layer for the basemap and the `zIndex` property defines the basemap labels (that sit on top of the other layers).
-
-**Tip:** Do you want to manage additional zoom control settings for your Leaflet map? View Leaflet's standards to set [`zoomControl`](http://leafletjs.com/reference-1.2.0.html#map-zoomcontrol) to false in the map options.
 
 ### Defining a `carto.Client`
 
@@ -238,8 +239,6 @@ populatedPlaces.on(carto.layer.events.FEATURE_OUT, featureEvent => {
 ```
 
 When `featureOut` is triggered, this code removes the pop-up from the map.
-
-**Tip:** Do you want to manage additional pop-up movements for your Leaflet map? View Leaflet's standards to set map [options](http://leafletjs.com/reference-1.2.0.html#popup-autopan).
 
 ### Creating a Formula Widget
 
