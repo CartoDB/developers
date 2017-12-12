@@ -39,7 +39,7 @@ This guide describes how the CARTO.js library has changed to support additional 
 
 Suppose you have an app that was created with an earlier version of CARTO.js. This example guides you through the process of updating library components so that the legacy application works with the updated library.
 
-**Tip**: View the [FAQs](https://cartodb.github.io/full-reference-api/cartojs/support/faq.html) for temporary limitations and known issues.
+**Note** Since we are still working on the Authentication feature, which is directly related to dataset privacy, datasets must be public when testing the Beta library. A future enhancement will include the ability to work with private data. View the [FAQs](https://cartodb.github.io/full-reference-api/cartojs/support/faq.html) for temporary limitations and known issues.
 
 <!---Writer Note_csobier: TO DO: Will provide an example with multiple layers and an existing CLICK Pop-Up information window. The task is to update the map and add a widget component- that should suffice for this upgrade guide. WAITING FOR EXAMPLE RESOURCE FROM STUART-->
 
@@ -47,7 +47,7 @@ Suppose you have an app that was created with an earlier version of CARTO.js. Th
 
 {% include shared-content/request_api_key.md %}
 
-<!---Writer Note_csobier: Using shared include files for duplicate content does not work. As per our docs strategy, avoid writing duplicate content across multiple assets and use hyperlinks until using shared content is supported-->
+<!---Writer Note_csobier: Using shared include files for duplicate content does not work. As per our docs strategy, avoid writing duplicate content across multiple assets and use hyperlinks until using shared content is supported
 
 ### Importing Datasets
 
@@ -82,4 +82,4 @@ Creating a widget consists of several steps:
 2. Listen to changes on the `Dataview`.
 3. Add `Dataview` to the Client.
 
-### Conclusion
+### Conclusion-->
