@@ -9,7 +9,7 @@ layout: default
       {% for category in categories %}
         {% assign examples = site.data.categories | where: 'title' , category | first %}
         {% if examples.samples %}
-        <li class="u-vspace--16 title is-caption is-regular">{{ category }}</li>
+        <li class="u-vspace--8 u-tspace--32 title is-caption">{{ category }}</li>
           <ul class="u-tspace--8 u-lspace--12 circle-list js-exampletabs">
             {% for example in examples.samples %}
             <li class="u-vspace--8">
