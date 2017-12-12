@@ -1,4 +1,4 @@
-<header class="header is-bgDocsPurple js-Header" {% if page.url == "/" %}style="background-image:url('/full-reference-api/img/global/placeholder-doc-home.png');background-repeat: no-repeat;background-position: 90% 65%;"{%endif%}>
+<header class="header is-bgDocsPurple js-Header" {% if page.url == "/" %}style="background-image:url('{{site.baseurl}}/img/global/placeholder-doc-home.png');background-repeat: no-repeat;background-position: 90% 65%;"{%endif%}>
   {% include navbar.html %}
 
   {% if page.url == "/" %}
@@ -35,23 +35,23 @@
           <div class="Navbar-collapse menu-subhome">
             <ul class="Navbar-list grid-cell--col10">
               <li class="Navbar-item {% if page.url == "/cartojs/" %}is-current{%endif%}">
-                <a href="/full-reference-api/cartojs/" class="Navbar-link title is-small">Overview</a>
+                <a href="{{site.baseurl}}/cartojs/" class="Navbar-link title is-small">Overview</a>
               </li>
 
               <li class="Navbar-item {% if page.url == "/cartojs/guides/" %}is-current{%endif%}">
-                <a href="/full-reference-api/cartojs/guides/" class="Navbar-link title is-small">Guides</a>
+                <a href="{{site.baseurl}}/cartojs/guides/" class="Navbar-link title is-small">Guides</a>
               </li>
 
               <li class="Navbar-item {% if page.url == "/cartojs/docs/" %}is-current{%endif%}">
-                <a href="/full-reference-api/cartojs/docs/" class="Navbar-link title is-small">Reference</a>
+                <a href="{{site.baseurl}}/cartojs/docs/" class="Navbar-link title is-small">Reference</a>
               </li>
 
               <li class="Navbar-item {% if page.url == "/cartojs/examples/" %}is-current{%endif%}">
-                <a href="/full-reference-api/cartojs/examples/" class="Navbar-link title is-small">Examples</a>
+                <a href="{{site.baseurl}}/cartojs/examples/" class="Navbar-link title is-small">Examples</a>
               </li>
 
               <li class="Navbar-item {% if page.url contains "/cartojs/support/" %}is-current{%endif%}">
-                <a href="/full-reference-api/cartojs/support/" class="Navbar-link title is-small">Support</a>
+                <a href="{{site.baseurl}}/cartojs/support/" class="Navbar-link title is-small">Support</a>
               </li>
             </ul>
             <ul class="Navbar-list grid-cell grid-cell--col2">
