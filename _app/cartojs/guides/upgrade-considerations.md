@@ -5,13 +5,13 @@ permalink: '/cartojs/guides/upgrade-considerations/'
 
 ## Upgrade Considerations Guide
 
-This document is intended for existing developers who have used [previous versions](https://cartodb.github.io/full-reference-api/cartojs/docs/#versioning) of CARTO.js.
+This document is intended for existing developers who have used [previous versions](https://cartodb.github.io{{site.baseurl}}/cartojs/docs/#versioning) of CARTO.js.
 
 ### About this Guide
 
 This guide describes how the CARTO.js library has changed to support additional functionality. It outlines the basic workflow for creating an application and includes an example of updating an old application using the new library.
 
-**Note**: A full reference library is in the process of being built. As we continue to enhance CARTO.js, supported code will be maintained in [this section](/full-reference-api/cartojs/docs/). At a high-level, the workflow consists of:
+**Note**: A full reference library is in the process of being built. As we continue to enhance CARTO.js, supported code will be maintained in [this section]({{site.baseurl}}/cartojs/docs/). At a high-level, the workflow consists of:
 
  1. Define the client `new carto.Client`
  2. `addLayers`
@@ -35,6 +35,6 @@ This guide describes how the CARTO.js library has changed to support additional 
 
 Suppose you have an app that was created with an earlier version of CARTO.js. This example guides you through the process of updating library components so that the legacy application works with the updated library.
 
-**Note** Since we are still working on the Authentication feature, which is directly related to dataset privacy, datasets must be public when testing the Beta library. A future enhancement will include the ability to work with private data. View the [FAQs](https://cartodb.github.io/full-reference-api/cartojs/support/faq.html) for temporary limitations and known issues.
+**Note** Since we are still working on the Authentication feature, which is directly related to dataset privacy, datasets must be public when testing the Beta library. A future enhancement will include the ability to work with private data. View the [FAQs](https://cartodb.github.io{{site.baseurl}}/cartojs/support/faq.html) for temporary limitations and known issues.
 
 <!---Writer Note_csobier: TO DO: Will provide an old example and show which components need to be updated in order to get the old example to work with the new library->
