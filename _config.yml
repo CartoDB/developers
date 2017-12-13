@@ -8,7 +8,7 @@ description: >
   Documentation - CARTO
 baseurl: "/documentation"
 url: "https://carto.com"
-ghpages: "https://cartodb.github.io/full-reference-api"
+ghpages: "https://cartodb.github.io/documentation"
 
 # Build settings
 markdown: kramdown
