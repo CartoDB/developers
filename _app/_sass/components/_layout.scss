@@ -4,6 +4,11 @@ a {
   color: #1FAC06;
 }
 
+.sidebar {
+    background: #fdfdfd;
+    border-right: 1px solid #f9f9f9;
+}
+
 .header-inner {
   padding: 64px 0 120px;
   @media (max-width: $layout-mobile) {
