@@ -58,7 +58,6 @@ $(document).ready(function () {
         e.preventDefault();
         $('.Feedback-lightbox').toggleClass("is-active");
         $('body').toggleClass("u-overflow");
-        $('#feedback-form').attr("src", "https://docs.google.com/forms/d/e/1FAIpQLSdV0n71nLf4G1LmvP-r_xsodVu3Y-QQav02ODx93TUpfSG8NQ/viewform?embedded=true#start=embed")
     })
 
     $('.js-feedback-buttonClose').on('click', function(e) {
