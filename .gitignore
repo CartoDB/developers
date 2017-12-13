@@ -14,3 +14,4 @@ _app/_data/categories.json
 _app/_includes/examples/*
 _app/_includes/cartojs/examples/*
 _app/maps/
+.ruby-version
