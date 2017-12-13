@@ -91,12 +91,20 @@
   font-weight: bold;
 }
 
+.submenu .is-current a {
+  font-weight: bold;
+}
+
 .menu-subhome .is-current a {
   font-weight: bold;
 }
 
 .section {
   padding: 68px 0;
+}
+
+.section-intro {
+  padding: 48px 0 0 0;
 }
 
 .is-BaseRed {
@@ -108,6 +116,26 @@
   height: 450px;
   overflow-y: scroll;
 }
+
+#errors-table .error,
+#errors-table .message, {
+  width: 30%;
+}
+
+#errors-table .description, {
+  width: 100%;
+}
+
+.left-content {
+  float: left;
+  margin: 0 20px 20px 0;
+}
+
+.right-content {
+  float: right;
+  margin: 0 0 20px 20px;
+}
+
 
 /* Click to copy clip */
 
