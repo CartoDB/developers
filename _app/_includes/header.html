@@ -57,7 +57,7 @@
             </ul>
             <ul class="Navbar-list grid-cell grid-cell--col2">
               <li class="Navbar-item u-alignRight">
-                <a href="#" class="Navbar-link title is-small">Send Feedback</a>
+                <a href="#" class="Navbar-link title is-small js-feedback">Send Feedback</a>
               </li>
             </ul>
         </div>
@@ -76,3 +76,14 @@
   </div>
   {% endif %}
 </header>
+
+
+<!-- Video Lightbox -->
+<div class="Feedback-lightbox">
+  <div class="Feedback-lightboxInner u-pr">
+    <div class="Feedback-close js-feedback-buttonClose">
+      <img src="{{ '/img/icons/close-circle.svg' | prepend: site.assets_cdn }}" alt="Close circle icon" />
+    </div>
+    <iframe id="feedback-form" src="" width="760" height="500" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>
+  </div>
+</div>

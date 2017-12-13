@@ -13,7 +13,15 @@
 	  	<a class="title is-small is-bold" href="#{{id}}">{% if memberof_tag.description.size > 0 %}{{memberof_tag.description }}.{% endif %}{{include.item.name}}</a>
     </h5>
 
-    {% assign methods = site.data.autodoc |  where: 'memberof', include.item.name %}
+    {% assign methods = "" %}
+    {% if include.item.name == "Base" %}
+      {% if include.item.memberof == "carto.dataview" %}
+              {% assign methods = site.data.autodoc |  where: 'memberof', include.item.name %}
+      {% endif %}
+    {% else %}
+        {% assign methods = site.data.autodoc |  where: 'memberof', include.item.name %}
+    {% endif %}
+
     {% if methods != empty %}
         {% assign methods_sorted = methods |  sort: 'name' %}
 
