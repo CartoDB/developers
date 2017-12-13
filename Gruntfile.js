@@ -309,12 +309,13 @@ module.exports = function (grunt) {
         ]
       }
     },
-
+    /* TO BE CHANGED TO html: '<%= config.dist %><%= config.baseurl %>/index.html'
+    when temporary redirection is reverted */
     useminPrepare: {
       options: {
         dest: '<%= config.dist %>'
       },
-      html: '<%= config.dist %><%= config.baseurl %>/index.html'
+      html: '<%= config.dist %><%= config.baseurl %>/cartojs/index.html'
     },
 
     usemin: {

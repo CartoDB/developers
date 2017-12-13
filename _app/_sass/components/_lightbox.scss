@@ -1,0 +1,41 @@
+.Feedback-lightbox {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-color: rgba(255,255,255,0.98);
+  z-index: $zIndex-4;
+  display: none;
+  &.is-active {
+    display: flex;
+    animation: fade-and-scale-in 200ms ease-out;
+  }
+}
+.Feedback-lightboxInner {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+.Feedback-close {
+  position: absolute;
+  top: 40px;
+  right: 40px;
+  cursor: pointer;
+}
+@keyframes fade-and-scale-in {
+  0% {
+    opacity: 0;
+    transform: scale(2.0);
+  }
+  10% {
+    opacity: .9;
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.0);
+  }
+}

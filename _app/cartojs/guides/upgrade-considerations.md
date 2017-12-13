@@ -23,13 +23,13 @@ This guide describes how the CARTO.js library has changed to support additional 
  8. `getLayers` (which essentially publishes the app)
 
 
-- **Map Workflow**: `new carto.Client` is the main entry point for building your application. This enables you to communicate between your app and your CARTO account by using your API Key. This enhancement clearly identifies client requests separate from visualization requests.
+* **Map Workflow**: `new carto.Client` is the main entry point for building your application. This enables you to communicate between your app and your CARTO account by using your API Key. This enhancement clearly identifies client requests separate from visualization requests.
 
-- **`createVis`**: The current beta of CARTO.js only includes a JavaScript library, it does not include `creatVis` components to maintain your app. A future enhancement of the library will include functionality for maintaining your core application.
+* **`createVis`**: The current beta of CARTO.js only includes a JavaScript library, it does not include `creatVis` components to maintain your app. A future enhancement of the library will include functionality for maintaining your core application.
 
-- **`Dataview`**: A Dataview enables you to create different views of data stored in a table. CARTO.js uses `Dataviews` to add interactive widgets for viewing and filtering map data.
+* **`Dataview`**: A Dataview enables you to create different views of data stored in a table. CARTO.js uses `Dataviews` to add interactive widgets for viewing and filtering map data.
 
-- **SQL API Integration**: CARTO.js no longer includes a client for the SQL API. Developers looking to get data from their CARTO account can query SQL API with AJAX or the new [JS Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API).
+* **SQL API Integration**: CARTO.js no longer includes a client for the SQL API. Developers looking to get data from their CARTO account can query SQL API with AJAX or the new [JS Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API).
 
 ## Upgrading an Existing Application
 
@@ -94,6 +94,7 @@ The following example shows the application skeleton using version 3.15 of CARTO
 
 In order to make this example work with version 4.0 of CARTO.js, modify the code as follows:
 
+```html
 <!DOCTYPE html>
 <html>
 
@@ -161,3 +162,4 @@ In order to make this example work with version 4.0 of CARTO.js, modify the code
 </body>
 
 </html>
+```
