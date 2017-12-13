@@ -1,5 +1,9 @@
 //Layout features
 
+a {
+  color: #1FAC06;
+}
+
 .header-inner {
   padding: 64px 0 120px;
   @media (max-width: $layout-mobile) {
@@ -170,9 +174,14 @@
   white-space: nowrap;
 }
 
+.NewButton:hover {
+  text-decoration: none;
+}
+
 .NewButton > span:hover {
   background: #fff;
   color: #333;
+  text-decoration: none;
 }
 
 /* Click to copy clip */
