@@ -1,15 +1,22 @@
-{% assign events_selected = events | where_exp: 'event', 'event.name contains include.item.name' %}
+{% assign events_selected = "" %}
+
+    {% if include.item.name == "Base" %}
+      {% if include.item.memberof == "carto.dataview" %}
+              {% assign events_selected = events | where_exp: 'event', 'event.name contains include.item.name' %}
+      {% endif %}
+    {% else %}
+        {% assign events_selected = events | where_exp: 'event', 'event.name contains include.item.name' %}
+    {% endif %}
+
+
 <!-- EVENTS -->
-{% if include.item.name == "Base" %}
-{% if include.item.memberof == "carto.dataview" %}
+
 {% if events_selected != empty %}
 <div class="wrap-block">
 <div class="content-block content-block--title">
-<h3 class="title is-subtitle title--bPadding">Events</h3>
+    <h3 class="title is-subtitle title--bPadding">Events</h3>
 </div>
 </div>
-
-
 {% for event in events %}
   {% assign event_api_tag = event.tags | where: 'title', 'api' %}
 
@@ -65,7 +72,4 @@
 
 {% endfor %}
 
-{% endif %}
-
-{% endif %}
 {% endif %}
