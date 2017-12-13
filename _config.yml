@@ -2,11 +2,11 @@
 
 # Site settings
 source: '_app'
-destination: '_site/full-reference-api'
-title: 'Full Reference API — CARTO'
+destination: '_site/documentation'
+title: 'Documentation — CARTO'
 description: >
-  Full Reference API - CARTO
-baseurl: "/full-reference-api"
+  Documentation - CARTO
+baseurl: "/documentation"
 url: "https://carto.com"
 ghpages: "https://cartodb.github.io/full-reference-api"
 
