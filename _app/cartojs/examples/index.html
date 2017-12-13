@@ -2,10 +2,10 @@
 layout: default
 ---
 {% assign categories = site.data.categories | map: "title" %}
-<section class="u-tspace--80">
-  <div class="grid container ">
+<section>
+  <div class="grid u-vspace--48">
     <!-- SIDEBAR -->
-    <ul class="grid-cell grid-cell--col3" id="js-exampletabs">
+    <ul class="grid-cell grid-cell--col2 is-MenuLeft" id="js-exampletabs">
       {% for category in categories %}
         {% assign examples = site.data.categories | where: 'title' , category | first %}
         {% if examples.samples %}
@@ -24,7 +24,7 @@ layout: default
 
     <!-- CONTENT -->
     {% assign examples_list = site.data.categories | map: "samples" %}
-    <div class="grid-cell grid-cell--col9 highlight--dark js-examples">
+    <div class="grid-cell grid-cell--col8 highlight--dark js-examples u-tspace--32 u-lspace--24">
       <div class="Content-note">These examples are not rendering properly in Internet Explorer.</div>
       {% for examples in examples_list %}
       {% if forloop.first %}{% assign first = true %}{% else %}{% assign first = false %}{% endif %}

@@ -1,4 +1,4 @@
-<header class="header is-bgDocsPurple js-Header" {% if page.url == "/" %}style="background-image:url('{{site.baseurl}}/img/global/placeholder-doc-home.png');background-repeat: no-repeat;background-position: 90% 65%;"{%endif%}>
+<header class="header js-Header" {% if page.url == "/" %}style="background-image:url('{{site.baseurl}}/img/global/placeholder-doc-home.png');background-repeat: no-repeat;background-position: 90% 65%;"{%endif%}>
   {% include navbar.html %}
 
   {% if page.url == "/" %}
@@ -28,8 +28,9 @@
   {% elsif page.url contains "/cartojs/" %}
     <div class="small-header">
       <div class="grid container u-noPadding">
-        <div class="grid-cell grid-cell--col8">
-          <h1 class="title is-subheader is-txtWhite u-vspace--24">CARTO.js V4 Beta Release</h1>
+        <div class="grid-cell grid-cell--col10">
+          <h1 class="title is-subheader u-vspace--12 is-Purple">CARTO.js v4 Beta Release</h1>
+          <p class="title is-caption is-regular u-vspace--32">Integrate interactive maps and location data into your web applications and websites.</p>
         </div>
         <div class="grid-cell grid-cell--col12">
           <div class="Navbar-collapse menu-subhome">
