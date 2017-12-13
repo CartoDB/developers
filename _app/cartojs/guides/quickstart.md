@@ -206,6 +206,8 @@ client.getLeafletLayer().addTo(map);
 
 As a result, your map should display polygons for each European country and red points represent populated cities.
 
+**Tip:** In order to change the order of layers, flip the order from `([A, B]);` to `(B, A);`
+
 ### Setting up Tooltips
 
 Tooltips give map viewers information about the underlying data as they interact with the map by clicking or hovering over data. CARTO.js provides a simple mechanism to detect some of these interactions and use the data associated to them. For this guide, let's display a mouse hover tooltip showing the name of a city.
