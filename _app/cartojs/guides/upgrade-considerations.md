@@ -37,4 +37,127 @@ Suppose you have an app that was created with an earlier version of CARTO.js. Th
 
 **Note** Since we are still working on the Authentication feature, which is directly related to dataset privacy, datasets must be public when testing the Beta library. A future enhancement will include the ability to work with private data. View the [FAQs](https://cartodb.github.io{{site.baseurl}}/cartojs/support/faq.html) for temporary limitations and known issues.
 
-<!---Writer Note_csobier: TO DO: Will provide an old example and show which components need to be updated in order to get the old example to work with the new library->
+The following example shows the application skeleton using version 3.15 of CARTO.js. 
+
+```html
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="viewport" content="initial-scale=1.0" />
+    <meta charset="utf-8" />
+     <!-- include cartodb.js CSS library -->
+     <link rel="stylesheet" href="http://libs.cartocdn.com/cartodb.js/v3/3.15/themes/css/cartodb.css" />
+     <!-- include cartodb.js library -->
+     <script src="http://libs.cartocdn.com/cartodb.js/v3/3.15/cartodb.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        #map {
+            position: absolute;
+            height: 100%;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="map"></div>
+    <script>
+        const map = L.map('map').setView([30, 0], 3);
+
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}.png', {
+            maxZoom: 18
+        }).addTo(map);
+
+        cartodb.createLayer(map, {
+      user_name: 'oboix',
+      type: 'cartodb',
+      sublayers: [
+
+        {
+           type: "mapnik",
+           sql: 'select * from populated_places_spf',
+           cartocss: '#populated_places_spf[adm0name = "Spain"]{ marker-fill: #fbb4ae; marker-allow-overlap: true;}#populated_places_spf[adm0name = "Portugal"]{ marker-fill: #ccebc5; marker-allow-overlap: true;}#populated_places_spf[adm0name = "France"]{ marker-fill: #b3cde3; marker-allow-overlap: true;}'
+        }
+      ]
+    })
+  .addTo(map);
+    </script>
+</body>
+
+</html>
+```
+
+In order to make this example work with version 4.0 of CARTO.js, modify the code as follows:
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="viewport" content="initial-scale=1.0" />
+    <meta charset="utf-8" />
+    <!-- Include Carto.js -->
+    <script src="https://cdn.rawgit.com/CartoDB/cartodb.js/@4.0.0-alpha.test/carto.js"></script>
+    <!-- Include Leaflet -->
+    <script src="https://unpkg.com/leaflet@1.2.0/dist/leaflet.js"></script>
+    <link href="https://unpkg.com/leaflet@1.2.0/dist/leaflet.css" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        #map {
+            position: absolute;
+            height: 100%;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="map"></div>
+    <script>
+        const map = L.map('map').setView([30, 0], 3);
+
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}.png', {
+            maxZoom: 18
+        }).addTo(map);
+
+        // define client
+        const client = new carto.Client({
+            apiKey: 'noNeedAPIKeyIfPublicDataset',
+            username: 'oboix'
+        });
+        // define source of data => dataset of your account
+        const source = new carto.source.Dataset(`populated_places_spf`);
+        // define CartoCSS code to style data on map
+        const style = new carto.style.CartoCSS(`
+            #layer[adm0name = "Spain"]{ 
+                marker-fill: #fbb4ae; 
+                marker-allow-overlap: true;
+            }
+            #layer[adm0name = "Portugal"]{ 
+                marker-fill: #ccebc5;
+                marker-allow-overlap: true;
+            }
+            #layer[adm0name = "France"]{ 
+                marker-fill: #b3cde3; 
+                marker-allow-overlap: true;
+            }`);
+        // create CARTO layer from source and style variables
+        const Cartolayer = new carto.layer.Layer(source, style);
+
+        // add CARTO layer to the client
+        client.addLayer(Cartolayer);
+
+        // get tile from client and add them to the map object
+        client.getLeafletLayer().addTo(map);
+    </script>
+</body>
+
+</html>
