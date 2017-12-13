@@ -1,74 +1,42 @@
-{% assign events_selected = "" %}
-
-    {% if include.item.name == "Base" %}
-      {% if include.item.memberof == "carto.dataview" %}
-              {% assign events_selected = events | where_exp: 'event', 'event.name contains include.item.name' %}
-      {% endif %}
-    {% else %}
-        {% assign events_selected = events | where_exp: 'event', 'event.name contains include.item.name' %}
-    {% endif %}
-
+{% assign item_events = "" %}
+{% assign item_events = include.item.tags | where: 'title', 'fires'%}
 
 <!-- EVENTS -->
 
-{% if events_selected != empty %}
+{% if item_events != empty %}
 <div class="wrap-block">
 <div class="content-block content-block--title">
     <h3 class="title is-subtitle title--bPadding">Events</h3>
 </div>
 </div>
-{% for event in events %}
-  {% assign event_api_tag = event.tags | where: 'title', 'api' %}
+{% for item_event in item_events %}
+  {% assign event = events | where: 'name', item_event.description | first %}
 
-  {% if event.name contains include.item.name and event_api_tag != empty %}
+    <div class="wrap-block">
+        <div class="content-block">
+            {% assign event_id = event.name | remove: '.' | downcase %}
+            <h4 id="#{{event_id}}">
+                {{ event.name }}{% include api/params_inline.html item=event %}
+            </h4>
 
+            <!-- Description -->
+            {% include api/description.html desc = event.description.children %}
 
-
-
-<div class="wrap-block">
-
-    <div class="content-block">
-        {% assign event_id = event.name | remove: '.' | downcase %}
-        <h4 id="#{{event_id}}">
-            {{ event.name }}{% include api/params_inline.html item=event %}
-            <span class="clip" data-clipboard-text="{{ site.ghpages }}{{ page.url }}#{{event_id}}">
-                {% include tags/clip.svg %}
-            </span>
-        </h4>
-
-        <!-- Description -->
-        {% include api/description.html desc = event.description.children %}       
-
-        <!-- Params -->
-        {% include api/params.html params= event.params %}
-
-        <!-- Returns and Type -->
-            {% if event.type != emtpy %}
-                <h5 class="title is-caption">Type</h5>
-                <a href="#" class="title is-caption is-semibold is-DocsGreen">{{ event.type }}</a>    
+            <!-- Returns and Type -->
+            {% assign type =  event.tags | where: "title", "type" | first %}
+            <h5 class="title is-caption">Type</h5>
+            {% if site.data.variables contains type.type.name %}
+            <code>{{ type.type.name }}</code>
+            {% elsif type.type.name | downcase contains 'carto' %}
+             <a href="#{{ type.type.name | remove: '.' | downcase }}" class="title is-caption is-semibold is-DocsGreen">{{ type.type.name }}</a>
+            {% else %}
+            <p>{{ type.type.name }}</p>
             {% endif %}
+        </div>
 
-        <!-- Extends -->
-        {% include api/extend.html extends=event_extends_tag %}
-
+        <div class="console-block u-tspace--24 desktop">
+        </div>
     </div>
-
-
-    <div class="console-block u-tspace--24 {% if event.examples == empty %}desktop{% endif %}">
-
-        {% if event.examples != empty %}
-            {% for example in event.examples %}
-              {% include api/example.html id=id example=example index=forloop.index %}
-            {% endfor %}
-        {% endif %}
-    </div>
-</div>
-
-  {% endif %}
-
-
-
-
 
 {% endfor %}
 
