@@ -204,7 +204,7 @@ client.getLeafletLayer().addTo(map);
 
 As a result, your map should display polygons for each European country and red points represent populated cities.
 
-**Tip:** In order to change the hierarchal order of layers, flip the order from `([A, B])`; to `(B, A);` or view the [Leaflet](http://leafletjs.com/) documentation to set the `zIndex` option.
+**Tip:** In order to change the order of layers, flip the order from `([A, B]);` to `(B, A);`
 
 ### Setting up Tooltips
 
