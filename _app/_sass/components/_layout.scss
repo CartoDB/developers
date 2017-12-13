@@ -76,6 +76,7 @@
 .small-header {
   padding: 32px 0 0 0;
   border-bottom: 1px solid #f1f1f1;
+  background: #f9f9f9;
 }
 
 .is-MenuLeft {
@@ -167,6 +168,11 @@
   border: 2px solid #fff;
   transition: all .2s ease;
   white-space: nowrap;
+}
+
+.NewButton > span:hover {
+  background: #fff;
+  color: #333;
 }
 
 /* Click to copy clip */
