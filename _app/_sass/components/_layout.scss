@@ -98,7 +98,7 @@
 }
 
 .submenu .is-current a {
-  color: #6cb043;
+  color: $docs-green;
   font-weight: bold;
 }
 
@@ -112,7 +112,8 @@
 }
 
 .section {
-  padding: 68px 0;
+  padding: 96px 0;
+  border-top: 1px solid rgba(186, 190, 192, 0.24);
 }
 
 .section-intro {
@@ -185,4 +186,6 @@
   letter-spacing: 1px;
 }
 /* End clip to copy clip */
-
+a {
+color:$docs-green;
+}
