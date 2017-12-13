@@ -29,11 +29,7 @@ This guide describes how the CARTO.js library has changed to support additional 
 
 - **`Dataview`**: A Dataview enables you to create different views of data stored in a table. CARTO.js uses `Dataviews` to add interactive widgets for viewing and filtering map data.
 
-- **SQL API Integration**: CARTO.js and direct access to the [SQL API](https://carto.com/docs/carto-engine/sql-api/) to manage datasets vary, depending on the type of class that you define in the client. While you can use `carto.source.dataset` and `carto.source.sql` interchangeably, be mindful of the differences in behavior.:
-
-  - [`carto.source.dataset`](https://cartodb.github.io{{site.baseurl}}/cartojs/docs/#cartosourcedataset) is the basic class used to identify the datasource for layers and dataviews. _It does not filter data_. Alternatively, you can modify JavaScript code using external libraries (such as JQery, Axios, Request, etc.) with the SQL API.
-
-  - [`carto.source.SQL`](https://cartodb.github.io{{site.baseurl}}/cartojs/docs/#cartosourcesql) also identifies the datasource for layers and dataviews and _includes filtering_ functionality. Since widgets not only filter data, they also update styling and initiate analysis, this advanced class maintains an independent SQL source for `Dataviews` with CARTO.js, which has a dependency on the [Maps API](https://carto.com/docs/carto-engine/maps-api/).
+- **SQL API Integration**: CARTO.js no longer includes a client for the SQL API. Developers looking to get data from their CARTO account can query SQL API with AJAX or the new [JS Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API).
 
 ## Upgrading an Existing Application
 
@@ -41,45 +37,127 @@ Suppose you have an app that was created with an earlier version of CARTO.js. Th
 
 **Note** Since we are still working on the Authentication feature, which is directly related to dataset privacy, datasets must be public when testing the Beta library. A future enhancement will include the ability to work with private data. View the [FAQs](https://cartodb.github.io{{site.baseurl}}/cartojs/support/faq.html) for temporary limitations and known issues.
 
-<!---Writer Note_csobier: TO DO: Will provide an example with multiple layers and an existing CLICK Pop-Up information window. The task is to update the map and add a widget component- that should suffice for this upgrade guide. WAITING FOR EXAMPLE RESOURCE FROM STUART-->
+The following example shows the application skeleton using version 3.15 of CARTO.js. 
 
-### [Requesting an API Key](https://cartodb.github.io{{site.baseurl}}/cartojs/guides/#api)
+```html
+<!DOCTYPE html>
+<html>
 
-{% include shared-content/request_api_key.md %}
+<head>
+    <meta name="viewport" content="initial-scale=1.0" />
+    <meta charset="utf-8" />
+     <!-- include cartodb.js CSS library -->
+     <link rel="stylesheet" href="http://libs.cartocdn.com/cartodb.js/v3/3.15/themes/css/cartodb.css" />
+     <!-- include cartodb.js library -->
+     <script src="http://libs.cartocdn.com/cartodb.js/v3/3.15/cartodb.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+        }
 
-<!---Writer Note_csobier: Using shared include files for duplicate content does not work. As per our docs strategy, avoid writing duplicate content across multiple assets and use hyperlinks until using shared content is supported
+        #map {
+            position: absolute;
+            height: 100%;
+            width: 100%;
+        }
+    </style>
+</head>
 
-### Importing Datasets
+<body>
+    <div id="map"></div>
+    <script>
+        const map = L.map('map').setView([30, 0], 3);
 
-### Setting up the Map
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}.png', {
+            maxZoom: 18
+        }).addTo(map);
 
-#### Application Skeleton
+        cartodb.createLayer(map, {
+      user_name: 'oboix',
+      type: 'cartodb',
+      sublayers: [
 
-#### Creating the Leaflet Map
+        {
+           type: "mapnik",
+           sql: 'select * from populated_places_spf',
+           cartocss: '#populated_places_spf[adm0name = "Spain"]{ marker-fill: #fbb4ae; marker-allow-overlap: true;}#populated_places_spf[adm0name = "Portugal"]{ marker-fill: #ccebc5; marker-allow-overlap: true;}#populated_places_spf[adm0name = "France"]{ marker-fill: #b3cde3; marker-allow-overlap: true;}'
+        }
+      ]
+    })
+  .addTo(map);
+    </script>
+</body>
 
-#### Adding Basemap and Label Layers
+</html>
+```
 
-### Defining a `carto.Client`
+In order to make this example work with version 4.0 of CARTO.js, modify the code as follows:
 
-### Displaying Data on the Map
+<!DOCTYPE html>
+<html>
 
-### Defining Layers
+<head>
+    <meta name="viewport" content="initial-scale=1.0" />
+    <meta charset="utf-8" />
+    <!-- Include Carto.js -->
+    <script src="https://cdn.rawgit.com/CartoDB/cartodb.js/@4.0.0-alpha.test/carto.js"></script>
+    <!-- Include Leaflet -->
+    <script src="https://unpkg.com/leaflet@1.2.0/dist/leaflet.js"></script>
+    <link href="https://unpkg.com/leaflet@1.2.0/dist/leaflet.css" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+        }
 
-#### Adding Layers to the Client
+        #map {
+            position: absolute;
+            height: 100%;
+            width: 100%;
+        }
+    </style>
+</head>
 
-#### Adding Layers to the Map
+<body>
+    <div id="map"></div>
+    <script>
+        const map = L.map('map').setView([30, 0], 3);
 
-### Setting up Tooltips
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}.png', {
+            maxZoom: 18
+        }).addTo(map);
 
-Show/Hide map layers via Leaflet.
-Show/Hide Pop-Up Information windows (tooltips) via LeafLet
+        // define client
+        const client = new carto.Client({
+            apiKey: 'noNeedAPIKeyIfPublicDataset',
+            username: 'oboix'
+        });
+        // define source of data => dataset of your account
+        const source = new carto.source.Dataset(`populated_places_spf`);
+        // define CartoCSS code to style data on map
+        const style = new carto.style.CartoCSS(`
+            #layer[adm0name = "Spain"]{ 
+                marker-fill: #fbb4ae; 
+                marker-allow-overlap: true;
+            }
+            #layer[adm0name = "Portugal"]{ 
+                marker-fill: #ccebc5;
+                marker-allow-overlap: true;
+            }
+            #layer[adm0name = "France"]{ 
+                marker-fill: #b3cde3; 
+                marker-allow-overlap: true;
+            }`);
+        // create CARTO layer from source and style variables
+        const Cartolayer = new carto.layer.Layer(source, style);
 
-### Creating a Widget
+        // add CARTO layer to the client
+        client.addLayer(Cartolayer);
 
-Creating a widget consists of several steps:
+        // get tile from client and add them to the map object
+        client.getLeafletLayer().addTo(map);
+    </script>
+</body>
 
-1. Define the type of widget.
-2. Listen to changes on the `Dataview`.
-3. Add `Dataview` to the Client.
-
-### Conclusion-->
+</html>
