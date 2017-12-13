@@ -25,10 +25,9 @@ layout: default
     <!-- CONTENT -->
     {% assign examples_list = site.data.categories | map: "samples" %}
     <div class="grid-cell grid-cell--col8 highlight--dark js-examples u-tspace--32 u-lspace--24">
-      <div class="Content-note">These examples are not rendering properly in Internet Explorer.</div>
       {% for examples in examples_list %}
       {% if forloop.first %}{% assign first = true %}{% else %}{% assign first = false %}{% endif %}
-  
+
         {% for sample in examples %}
           <div id="example-{{ sample.title | replace: ' ', '-' | downcase }}" class="example {% if forloop.first and first %}is-active{% endif %} {% if sample.file.leaflet != empty %}maptabs{% endif %}">
             <h2 class="title is-title">{{ sample.title }}</h2>
