@@ -13,6 +13,7 @@ module.exports = function (grunt) {
     baseurl: '/documentation',
     tag: '@4.0.0-alpha.test',
     branch: 'v4'
+
   }
 
   // var mozjpeg = require('imagemin-mozjpeg')
