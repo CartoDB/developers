@@ -1,5 +1,5 @@
 <div id="example-{{ include.title | replace: ' ', '-' | downcase }}-{{include.type}}">
-    <iframe src="https://cartodb.github.io{{site.baseurl}}/maps/{{ include.file }}" width="100%" height="600" frameBorder="0" style="padding-top: 20px;padding-bottom: 0;" class="u-vspace--24"></iframe>
+    <iframe src="{% if first %}https://cartodb.github.io{{site.baseurl}}/maps/{{ include.file }}{% endif %}" width="100%" height="600" frameBorder="0" style="padding-top: 20px;padding-bottom: 0;" class="u-vspace--24" data-src="{% unless first %}https://cartodb.github.io{{site.baseurl}}/maps/{{ include.file }}{% endunless %}"></iframe>
      <a href="https://cartodb.github.io{{site.baseurl}}/maps/{{ include.file }}" class="buttonLink is-DocsGreen u-vspace--32" target="_blank">
       <svg width="8px" height="7px" viewbox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
       <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
