@@ -49,7 +49,7 @@ Create an HTML file using your preferred text editor and paste the following cod
     <meta name="viewport" content="initial-scale=1.0">
     <meta charset="utf-8">
     <!-- Include CARTO.js -->
-    <script src="../../../dist/public/carto.uncompressed.js"></script>
+    <script src="https://cdn.rawgit.com/CartoDB/cartodb.js/@4.0.0-alpha/carto.js"></script>
     <!-- Include Leaflet -->
     <script src="https://unpkg.com/leaflet@1.2.0/dist/leaflet.js"></script>
     <link href="https://unpkg.com/leaflet@1.2.0/dist/leaflet.css" rel="stylesheet">
