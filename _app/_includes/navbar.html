@@ -1,4 +1,4 @@
-  <nav class="Navbar js-Navbar is-bgDocsPurple">
+<nav class="Navbar js-Navbar is-bgDocsPurple">
   <div class="Navbar-inner u-lspace--12 u-rspace--12">
     <div class="Navbar-header">
       <a class="Logo js-Navbar-logo u-rspace--40" href="{{site.baseurl}}/">
@@ -64,11 +64,19 @@
   <div class="Navbar-buttonMenu ctas-menu u-rspace--8">
       <ul class="Navbar-list">
         <li><a class="NewButton NewButton--whiteBlue js-Action--CTAbody1" href=""><span>View Plans</span></a></li>
-        <li class="u-lspace--24"><a class="NewButton NewButton--whiteBlue js-Action--CTAbody1" href=""><span>Send Feedback</span></a></li>
+        <li class="u-lspace--24"><a class="NewButton NewButton--whiteBlue js-Action--CTAbody1 js-feedback" href=""><span>Send Feedback</span></a></li>
       </ul>
-    </div>
+  </div>
 
   <!-- End Navbar mobile -->
-
-
 </nav>
+
+<!-- Feedback Lightbox -->
+<div class="Feedback-lightbox">
+  <div class="Feedback-lightboxInner u-pr">
+    <div class="Feedback-close js-feedback-buttonClose">
+      <img src="{{ '/img/icons/close-circle.svg' | prepend: site.assets_cdn }}" alt="Close circle icon" />
+    </div>
+    <iframe id="feedback-form" src="https://docs.google.com/forms/d/e/1FAIpQLSfTpQ0L_dqBCiTVduyeQvRkCjj9jCOYQT5b53v58g_asFz4rA/viewform?embedded=true#start=embed" width="760" height="500" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>
+  </div>
+</div>
