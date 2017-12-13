@@ -10,7 +10,7 @@ module.exports = function (grunt) {
     app: '_app',
     tmp: '.tmp',
     dist: '_site',
-    baseurl: '/full-reference-api',
+    baseurl: '/documentation',
     tag: '@4.0.0-alpha.test',
     branch: 'v4'
   }
