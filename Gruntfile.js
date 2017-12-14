@@ -15,7 +15,7 @@ module.exports = function (grunt) {
     // tag: '@4.0.0-alpha.test',
     // branch: 'v4'
     tag: 'v4.0.0-beta.1',
-    branch: 'v4.0.0-beta.1'
+    branch: 'v4'
 
   }
 
