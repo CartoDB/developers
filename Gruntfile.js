@@ -61,6 +61,9 @@ module.exports = function (grunt) {
       npm: {
         command: 'npm install'
       },
+      gitversion: {
+        command: 'git --version'
+      },
       gitclone: {
         command: 'git clone --depth=1 --branch=v4.0.0-beta.1 https://github.com/CartoDB/cartodb.js.git'
       },
@@ -675,6 +678,7 @@ module.exports = function (grunt) {
   grunt.registerTask('doc', [
     'clean:doc',
     'shell:gitclone',
+    'shell:gitversion',
     // 'shell:gitcheckout',
     'shell:doc',
     'examples',
