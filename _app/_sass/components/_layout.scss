@@ -1,6 +1,6 @@
 //Layout features
 
-section a {
+section p a {
   color: #1FAC06 !important;
 }
 
@@ -90,6 +90,10 @@ section a {
 
 .is-MenuLeft {
   border-right: 1px solid #f1f1f1;
+}
+
+.is-MenuLeft a {
+  color: #2E3C43 !important;
 }
 
 .Navbar-link {
