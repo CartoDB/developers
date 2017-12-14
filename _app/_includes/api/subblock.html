@@ -39,8 +39,10 @@
             </span>
         </h4>
 
+
+
         {% assign method_desc = site.data.autodoc | where: 'name', method.name | first %}
-        <p>{{ method_desc.description.children[0].children[0].value }}</p>            
+        {% include api/description.html desc = method_desc.description.children %}
 
         <!-- Params -->
         {% include api/params.html params= method.params %}
