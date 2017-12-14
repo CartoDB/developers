@@ -15,7 +15,8 @@ module.exports = function (grunt) {
     // tag: '@4.0.0-alpha.test',
     // branch: 'v4'
     tag: 'v4.0.0-beta.1',
-    branch: 'v4'
+    branch: 'v4',
+    folder: 'git-v4.0.0-beta.1'
 
   }
 
@@ -63,7 +64,8 @@ module.exports = function (grunt) {
         command: 'npm install'
       },
       gitclone: {
-        command: 'git clone git://github.com/CartoDB/cartodb.js.git -b <%= config.branch %>'
+        command: "git clone --branch <%= config.tag %> git://github.com/CartoDB/cartodb.js.git"
+        // command: 'git clone git://github.com/CartoDB/cartodb.js.git -b <%= config.branch %>'
       },
       doc: {
         command: './node_modules/.bin/documentation build cartodb.js/src/** -f json > _app/_data/autodoc.json'
@@ -450,7 +452,7 @@ module.exports = function (grunt) {
       examples: {
         files: [{
           expand: true,
-          cwd: 'cartodb.js/examples',
+          cwd: 'cartojs/examples',
           src: '*.json',
           dest: '<%= config.app %>/_data'
         // },{
