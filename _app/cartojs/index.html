@@ -63,10 +63,10 @@ redirect_from: '/'
         <p class="text is-body is-txtBaseGrey u-vspace--24">Play with <a href="{{site.baseurl}}/cartojs/examples/">real examples</a> and learn by doing.</p>
       </div>
       <div class="grid-cell grid-cell--col12">
-        <iframe src="{{site.baseurl}}/maps/public/layers/change-feature-columns-leaflet.html" width="100%" height="350" frameborder="0"></iframe>
+        <iframe src="{{site.baseurl}}/maps/{{ site.data.examples.main.file.leaflet }}" width="100%" height="350" frameborder="0"></iframe>
         <div class="html-sample">
 {% highlight html %}
-  {% include cartojs/examples/public/layers/change-feature-columns-leaflet.html%}
+    {% include cartojs/examples/{{site.data.examples.main.file.leaflet}} %}
 {% endhighlight %}
         </div>
       </div>
