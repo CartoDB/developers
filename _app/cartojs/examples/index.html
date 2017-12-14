@@ -30,7 +30,7 @@ layout: default
 
         {% for sample in examples %}
           <div id="example-{{ sample.title | replace: ' ', '-' | downcase }}" class="example {% if forloop.first and first %}is-active{% endif %} {% if sample.file.leaflet != empty %}maptabs{% endif %}">
-            <h2 class="title is-title">{{ sample.title }}</h2>
+            <h2 class="title is-subheader">{{ sample.title }}</h2>
             <p>{{ sample.desc }}</p>
 
           {% if sample.file.leaflet %}

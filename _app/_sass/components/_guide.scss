@@ -10,12 +10,13 @@
     @include title();
     @include is-subheader();
     margin-bottom: 12px;
+    margin-top: 48px;
   }
 
   h4 {
     @include title();
     @include is-subtitle();
-    margin: 24px 0 12px;
+    margin: 36px 0 12px;
   }
 
   h6 {
@@ -30,6 +31,7 @@
     @include is-caption();
     color: $base-grey;
     margin-bottom: 20px;
+    width:80%;
   }
   ul {
     list-style: circle;
