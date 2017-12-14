@@ -3,9 +3,9 @@
         <h2>Introduction</h2>
         <p class="text is-caption u-vspace--24">CARTO.js is a JavaScript library that interacts with different CARTO APIs. It is part of the <a href="https://carto.com/pricing/engine/"<strong>CARTO Engine</strong></a> ecosystem.</p>
 
-        <p class="text is-caption u-vspace--24">To understand the fundamentals of CARTO.js 4.0, <a href="{{site.baseurl}}/">read the guide</a>. To view the source code, browse the open-source <a href="">repository at Github</a> and contribute. Otherwise, view <a href="{{site.baseurl}}/examples/">examples</a> and the <a href="{{site.baseurl}}/faqs/">FAQs</a>.</p>
+        <p class="text is-body is-txtBaseGrey u-vspace--24">To understand the fundamentals of CARTO.js 4.0, <a href="{{site.baseurl}}/cartojs/guides/quickstart/">read the guides</a>. To view the source code, browse the <a href="https://github.com/CartoDB/cartodb.js">open-source repository</a> in Github and contribute. Otherwise, view <a href="{{site.baseurl}}/cartojs/examples/">examples with Leaflet and Google Maps</a> or find different <a href="{{site.baseurl}}/cartojs/support/">support options</a>.</p>
 
-        <p class="text is-caption u-vspace--24">The contents described in this document are subject to CARTO's <a href="">Terms of Service</a>.</p>
+        <p class="text is-caption u-vspace--24">The contents described in this document are subject to CARTO's <a href="https://carto.com/legal/">Terms of Service</a>.</p>
     </div>
     <div class="console-block u-tspace--24 desktop">
     </div>
@@ -14,9 +14,9 @@
 <div class="wrap-block">
     <div id="authentication" class="content-block">
         <h2>Authentication</h2>
-        <p class="text is-caption u-vspace--24">CARTO.js library requires an API Key that will be used internally to connect with your CARTO account. The examples in this documentation include a placeholder for the API Key: you will need to get an API key from your CARTO account. Your default API Key is available on the top left of your CARTO account, under the section <i>API Key</i>.</p>
+        <p class="text is-caption u-vspace--24">CARTO.js 4.0 requires using an API Key. From your CARTO dashboard, click <a href="https://carto.com/login"><em>Your API keys</em></a> from the avatar drop-down menu to view your uniquely generated API Key for managing data with CARTO Engine.</p>
 
-        <p class="text is-caption u-vspace--24">You will then have to supply this API Key to a <a href="#cartoclient"><code>carto.Client</code></a>.</p>
+        <p class="text is-caption u-vspace--24">The examples in this documentation include a placeholder for the API Key. Ensure that you modify any placeholder parameters with your own credentials. You will have to supply your unique API Key to a <a href="#cartoclient"><code>carto.Client</code></a>.</p>
     </div>
 
     <div class="console-block u-tspace--24">
@@ -32,8 +32,8 @@ var client = new carto.Client({
 <div class="wrap-block">
     <div id="versioning" class="content-block">
         <h2>Versioning</h2>
-        <p class="text is-caption u-vspace--24">CARTO.js uses <a href="http://semver.org/" target="_blank">Semantic Versioning</a>. You can checkout our <code>CHANGELOG.md</code> to see what is the latest version. There is a tag for each release in the Github repository.</p>
-        <p class="text is-caption u-vspace--24">To get the version number programmatically use <code>carto.VERSION</code>.</p>
+        <p class="text is-caption u-vspace--24">CARTO.js uses <a href="http://semver.org/" target="_blank">Semantic Versioning</a>. You can view our <code>CHANGELOG.md</code> to see what the latest version is. There is a tag for each release in the <a href="https://github.com/CartoDB/cartodb.js">Github repository</a>.</p>
+        <p class="text is-caption u-vspace--24">To get the version number programmatically, use <code>carto.VERSION</code>.</p>
     </div>
 
     <div class="console-block u-tspace--24">
@@ -67,7 +67,7 @@ console.log(carto.VERSION);
         <p class="text is-caption u-vspace--24">Most of the errors fired by the library are handled by the client itself. The client will trigger a <code>CartoError</code> every time an error happens.</p>
         <p class="text is-caption u-vspace--24"> A cartoError is an object containing a single <code>message</code> field with a string explaining the error.</p>
 
-        <p>Some methods in carto.js are asynchronous. This means that they return a promise that will be fulfilled when the asynchronous work is done or rejected with a <code>CartoError</code> when an error occurs. </p>
+        <p>Some methods in CARTO.js are asynchronous. This means that they return a promise that will be fulfilled when the asynchronous work is done or rejected with a <code>CartoError</code> when an error occurs.</p>
     </div>
 
     <div class="console-block u-tspace--24">
