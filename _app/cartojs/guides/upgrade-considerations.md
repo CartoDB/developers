@@ -5,37 +5,44 @@ permalink: '/cartojs/guides/upgrade-considerations/'
 
 ## Upgrade Considerations Guide
 
-This document is intended for existing developers who have used [previous versions](https://cartodb.github.io{{site.baseurl}}/cartojs/docs/#versioning) of CARTO.js.
+This document is intended for existing developers who have used [previous versions](/documentation/cartojs/docs/#versioning) of CARTO.js.
 
 ### About this Guide
 
 This guide describes how the CARTO.js library has changed to support additional functionality. It outlines the basic workflow for creating an application and includes an example of updating an old application using the new library.
 
-**Note**: A full reference library is in the process of being built. As we continue to enhance CARTO.js, supported code will be maintained in [this section]({{site.baseurl}}/cartojs/docs/). At a high-level, the workflow consists of:
+**Note**: A full reference library is in the process of being built. As we continue to enhance CARTO.js, supported code will be maintained in the [Reference]({{site.baseurl}}/cartojs/docs/).
 
- 1. Define the client `new carto.Client`
- 2. `addLayers`
- 3. `addDataviews`
- 4. `getLayers`
- 5. `getDataviews`
- 6. Add dataset as the source `carto.source.dataset`
- 7. Add SQL to filter data `carto.source.sql`
- 8. `getLayers` (which essentially publishes the app)
+You should understand the following changes in concept before you begin:
 
+ **Dataset Privacy**: Since we are still working on the Authentication feature, which is directly related to dataset privacy, datasets must be public when testing the Beta library. A future enhancement will include the ability to work with private data. View the [FAQs](https://cartodb.github.io{{site.baseurl}}/cartojs/support/faq.html) for temporary limitations and known issues.
 
-* **Map Workflow**: `new carto.Client` is the main entry point for building your application. This enables you to communicate between your app and your CARTO account by using your API Key. This enhancement clearly identifies client requests separate from visualization requests.
+ **Map Workflow**: `new carto.Client` is the main entry point for building your application. This enables you to communicate between your app and your CARTO account by using your API Key. This enhancement clearly identifies client requests separate from visualization requests.
 
-* **`createVis`**: The current beta of CARTO.js only includes a JavaScript library, it does not include `creatVis` components to maintain your app. A future enhancement of the library will include functionality for maintaining your core application.
+ **`createVis`**: The current beta of CARTO.js only includes a JavaScript library, it does not include `creatVis` components to maintain your app. A future enhancement of the library will include functionality for maintaining your core application.
 
-* **`Dataview`**: A Dataview enables you to create different views of data stored in a table. CARTO.js uses `Dataviews` to add interactive widgets for viewing and filtering map data.
+ **`Dataview`**: A Dataview enables you to create different views of data stored in a table. CARTO.js uses `Dataviews` to add interactive widgets for viewing and filtering map data.
 
-* **SQL API Integration**: CARTO.js no longer includes a client for the SQL API. Developers looking to get data from their CARTO account can query SQL API with AJAX or the new [JS Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API).
+  **SQL API Integration**: CARTO.js no longer includes a client for the SQL API. Developers looking to get data from their CARTO account can query SQL API with AJAX or the new [JS Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API).
+
+At a high-level, the workflow consists of:
+
+ 1. Define the client parameters to manage layers and dataviews:
+     - [`new carto.Client`](/documentation/cartojs/docs/#cartoclient)
+     - [`addLayers`](/documentation/cartojs/docs/#cartoclientaddlayer)
+     - [`addDataview`](/documentation/cartojs/docs/#cartoclientadddataview) or [`addDataviews`](/documentation/cartojs/docs/#cartoclientadddataviews)
+     - [`getDataviews`](/documentation/cartojs/docs/#cartoclientgetdataviews)
+
+2. Define the Base data source objects:
+    - Add dataset as the source [`carto.source.dataset`](/documentation/cartojs/docs/#cartosourcedataset)
+    - Add SQL to filter data [`carto.source.sql`](/documentation/cartojs/docs/#cartosourcesql)
+
+3. Publish the App:
+    - [`getLayers`](/documentation/cartojs/docs/#cartoclientgetlayers)
 
 ## Upgrading an Existing Application
 
-Suppose you have an app that was created with an earlier version of CARTO.js. This example guides you through the process of updating library components so that the legacy application works with the updated library.
-
-**Note** Since we are still working on the Authentication feature, which is directly related to dataset privacy, datasets must be public when testing the Beta library. A future enhancement will include the ability to work with private data. View the [FAQs](https://cartodb.github.io{{site.baseurl}}/cartojs/support/faq.html) for temporary limitations and known issues.
+Suppose you have an app that was created with an earlier version of CARTO.js? This guide provides an example of CARTO.js components showing the old code modified with updated code.
 
 The following example shows the application skeleton using version 3.15 of CARTO.js. 
 
