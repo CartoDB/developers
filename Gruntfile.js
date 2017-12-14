@@ -558,7 +558,7 @@ module.exports = function (grunt) {
           replacements: [{
             pattern: '<script src="../../../dist/public/carto.js"></script>',
             // replacement: '<script src="https://cdn.rawgit.com/CartoDB/cartodb.js/<%= config.tag %>/carto.js"></script>'
-            replacement: '<script src="http://libs.cartocdn.com/carto.js/<%= config.tag %>/carto.min.js"></script>'
+            replacement: '<script src="https://cartodb-libs.global.ssl.fastly.net/carto.js/<%= config.tag %>/carto.min.js"></script>'
           }, {
             pattern: '%VERSION%',
             replacement: '<%= config.tag %>'

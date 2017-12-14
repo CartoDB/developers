@@ -122,7 +122,7 @@ In order to make this example work with version 4.0 of CARTO.js, modify the code
     <script src="https://unpkg.com/leaflet@1.2.0/dist/leaflet.js"></script>
     <link href="https://unpkg.com/leaflet@1.2.0/dist/leaflet.css" rel="stylesheet">
     <!-- Include CARTO.js -->
-    <script src="http://libs.cartocdn.com/carto.js/%VERSION%/carto.min.js"></script>
+    <script src="https://cartodb-libs.global.ssl.fastly.net/carto.js/%VERSION%/carto.min.js"></script>
     <style>
         body {
             margin: 0;

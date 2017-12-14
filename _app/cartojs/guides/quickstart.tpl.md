@@ -51,7 +51,7 @@ Create an HTML file using your preferred text editor and paste the following cod
     <script src="https://unpkg.com/leaflet@1.2.0/dist/leaflet.js"></script>
     <link href="https://unpkg.com/leaflet@1.2.0/dist/leaflet.css" rel="stylesheet">
     <!-- Include CARTO.js -->
-    <script src="http://libs.cartocdn.com/carto.js/%VERSION%/carto.min.js"></script>
+    <script src="https://cartodb-libs.global.ssl.fastly.net/carto.js/%VERSION%/carto.min.js"></script>
     <!-- Fonts -->
     <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700' rel='stylesheet' type='text/css'>
     <style>
