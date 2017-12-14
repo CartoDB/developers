@@ -12,7 +12,7 @@ module.exports = function (grunt) {
     tmp: '.tmp',
     dist: '_site',
     baseurl: '/documentation',
-    tag: 'v4.0.0-beta.1',
+    tag: 'v4.0.0-beta.2',
     branch: 'v4'
   }
 
