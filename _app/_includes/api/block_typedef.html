@@ -4,21 +4,14 @@
 {% assign typedef_tag = include.item.tags | where: 'title', 'typedef' | first %}
 {% assign properties_tag = include.item.tags | where: 'title', 'property' %}
 
-
 {% unless api_tag == empty %}
-{% if typedef_tag != empty and typedef_tag.name == "CartoError" %}
-
-PRoPERTIES {{properties_tag[0]}}
-TYPEDEF{{typedef_tag.name}}
-    <!-- Format ID -->
-    {% capture id_dot %}{% if memberof_tag.description.size > 0 %}{{memberof_tag.description }}{% endif %}{{include.item.name}}{% endcapture %}
-    {% capture id %}{{ id_dot | remove: '.' | downcase }}{% endcapture %}
-    <!-- End Format ID -->
+{% if typedef_tag != empty %}
+{% if typedef_tag.name == "CartoError" %}
 
     <div class="wrap-block u-tspace--32">
         <div class="content-block content-block--parent">
             <!-- NAME -->
-            <h2 id="{{id}}">
+            <h2 id="{{typedef_tag.name | downcase }}">
             {{typedef_tag.name}}
             <span class="clip" data-clipboard-text="{{site.baseurl}}/#{{id}}">
             {% include tags/clip.svg %}</span>
@@ -58,6 +51,6 @@ TYPEDEF{{typedef_tag.name}}
 {% include api/subblock.html item=include.item %}
 
 
-
+{% endif %}
 {% endif %}
 {% endunless %}
