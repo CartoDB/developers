@@ -119,7 +119,7 @@ In order to make this example work with version 4.0 of CARTO.js, modify the code
     <meta name="viewport" content="initial-scale=1.0" />
     <meta charset="utf-8" />
     <!-- Include Carto.js -->
-    <script src="https://cdn.rawgit.com/CartoDB/cartodb.js/@4.0.0-alpha.test/carto.js"></script>
+    <script src="http://libs.cartocdn.com/carto.js/v4.0.0-beta.1/carto.min.js"></script>
     <!-- Include Leaflet -->
     <script src="https://unpkg.com/leaflet@1.2.0/dist/leaflet.js"></script>
     <link href="https://unpkg.com/leaflet@1.2.0/dist/leaflet.css" rel="stylesheet">
