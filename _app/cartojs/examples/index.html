@@ -1,13 +1,13 @@
 ---
 layout: default
 ---
-{% assign categories = site.data.categories | map: "title" %}
+{% assign categories = site.data.examples.categories | map: "title" %}
 <section>
   <div class="grid u-vspace--48">
     <!-- SIDEBAR -->
     <ul class="grid-cell grid-cell--col2 is-MenuLeft" id="js-exampletabs">
       {% for category in categories %}
-        {% assign examples = site.data.categories | where: 'title' , category | first %}
+        {% assign examples = site.data.examples.categories | where: 'title' , category | first %}
         {% if examples.samples %}
         <li class="u-vspace--8 u-tspace--32 title is-caption">{{ category }}</li>
           <ul class="u-tspace--8 u-lspace--12 circle-list js-exampletabs">
@@ -23,14 +23,14 @@ layout: default
     <!-- End SIDEBAR -->
 
     <!-- CONTENT -->
-    {% assign examples_list = site.data.categories | map: "samples" %}
+    {% assign examples_list = site.data.examples.categories | map: "samples" %}
     <div class="grid-cell grid-cell--col8 highlight--dark js-examples u-tspace--32 u-lspace--24">
       {% for examples in examples_list %}
       {% if forloop.first %}{% assign first = true %}{% else %}{% assign first = false %}{% endif %}
 
         {% for sample in examples %}
           <div id="example-{{ sample.title | replace: ' ', '-' | downcase }}" class="example {% if forloop.first and first %}is-active{% endif %} {% if sample.file.leaflet != empty %}maptabs{% endif %}">
-            <h2 class="title is-title">{{ sample.title }}</h2>
+            <h2 class="title is-subheader">{{ sample.title }}</h2>
             <p>{{ sample.desc }}</p>
 
           {% if sample.file.leaflet %}

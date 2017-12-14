@@ -1,9 +1,10 @@
 {% capture api_tag %}{{ include.item.tags | where: 'title', 'api'}}{% endcapture %}
 {% assign extends_tag = include.item.tags | where: 'title', 'extends' | first %}
 {% assign memberof_tag = include.item.tags | where: 'title', 'memberof' | first %}
+{% assign typedef_tag = include.item.tags | where: 'title', 'typedef' %}
 
 {% unless api_tag == empty %}
-{% if include.item.kind == 'class' %}
+{% if include.item.kind == 'class' or typedef_tag != empty %}
 
     <!-- Format ID -->
     {% capture id_dot %}{% if memberof_tag.description.size > 0 %}{{memberof_tag.description }}{% endif %}{{include.item.name}}{% endcapture %}
@@ -16,8 +17,6 @@
             <h2 id="{{id}}">
             {% if memberof_tag.description.size > 0 %}
             {{memberof_tag.description }}.{% endif %}{{include.item.name}}
-            <span class="clip" data-clipboard-text="{{site.ghpages}}{{site.baseurl}}/#{{id}}">
-            {% include tags/clip.svg %}</span>
             </h2>
                         
             <!-- DESCRIPTION -->
@@ -25,6 +24,9 @@
 
             <!-- PARAMS -->
             {% include api/params.html params=include.item.params options=true %}
+
+            <!-- PROPERTIES -->
+            {% include api/params.html params=include.item.params %}
 
             <!-- Returns and Type -->
             {% include api/returns.html return = include.item %}

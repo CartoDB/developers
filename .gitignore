@@ -5,12 +5,15 @@ _site
 .grunt
 _app/.jekyll-metadata
 node_modules
+_app/_includes/api/content.html
 _app/_includes/hangaralpha/*
 _app/_data/hangaralpha/*
 cartodb.js/*
 _app/_data/autodoc.json
 _app/_data/examples.json
 _app/_data/categories.json
+_app/cartojs/guides/quickstart.md
+_app/cartojs/guides/upgrade-considerations.md
 _app/_includes/examples/*
 _app/_includes/cartojs/examples/*
 _app/maps/

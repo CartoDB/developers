@@ -38,7 +38,7 @@ var client = new carto.Client({
 
     <div class="console-block u-tspace--24">
 {% highlight javascript %}
-console.log(carto.version); 
+console.log(carto.version);
 // returns the version of the library
 {% endhighlight %}
     </div>
@@ -53,10 +53,10 @@ console.log(carto.version);
     <div class="console-block u-tspace--24">
 {% highlight html %}
 <!-- Load the latest CARTO.js version -->
-<script src="http://libs.cartocdn.com/carto.js/v4.0.0-beta/carto.min.js"></script>
+<script src="https://cartodb-libs.global.ssl.fastly.net/carto.js/v4.0.0-beta/carto.min.js"></script>
 
-<!-- Load a specific (X) CARTO.js version-->
-<script src="http://libs.cartocdn.com/carto.js/v4.0.0-beta.1/carto.min.js"></script>
+<!-- Load a specific CARTO.js version-->
+<script src="https://cartodb-libs.global.ssl.fastly.net/carto.js/%VERSION%/carto.min.js"></script>
 {% endhighlight %}
     </div>
 </div>
@@ -103,5 +103,11 @@ client.addLayer(newLayer)
 <!-- EndClient -->
 
 {% for item in site.data.autodoc %}
+    {% assign typedef_tag = item.tags | where: 'title', 'typedef' | first %}
+    {% if typedef_tag.size > 0 %}
+    {% include api/block_typedef.html item = item %}
+    {% else %}
     {% include api/block.html item = item %}
+    {% endif %}
 {% endfor %}
+

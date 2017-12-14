@@ -28,8 +28,8 @@ $(document).ready(function () {
     	e.preventDefault();
     	var selectedId = $(this).attr('href').split('#')[1];
     	$('.example').removeClass('is-active');
-        var mapIframe = $('.js-examples').find('[id="' + selectedId + '"] iframe');
-        mapIframe.attr( 'src', mapIframe.data('src'))
+        // var mapIframe = $('#' + selectedId + '-iframe')
+        // mapIframe.attr('src', mapIframe.data('src'))
     	$('.js-examples').find('[id="' + selectedId + '"]').addClass('is-active')
     })
 

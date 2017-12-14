@@ -1,5 +1,13 @@
 //Layout features
 
+h1 a {
+  color: #5300CC;
+}
+
+h1 a:hover {
+  text-decoration: none;
+}
+
 section p a {
   color: #1FAC06 !important;
 }
@@ -250,4 +258,11 @@ color:$docs-green;
 .border-top-middle {
   border-top: 2px solid #f9f9f9;
   padding-top: 12px !important;
+}
+
+
+/* last fixes */
+.overview-example {
+  max-width: 1110px;
+  margin: 0 auto;
 }
