@@ -12,8 +12,10 @@ module.exports = function (grunt) {
     tmp: '.tmp',
     dist: '_site',
     baseurl: '/documentation',
-    tag: '@4.0.0-alpha.test',
-    branch: 'v4'
+    // tag: '@4.0.0-alpha.test',
+    // branch: 'v4'
+    tag: 'v4.0.0-beta',
+    branch: 'wax-webpack'
 
   }
 
@@ -185,7 +187,7 @@ module.exports = function (grunt) {
         files: [{
           dot: true,
           src: [
-            '<%= config.app %>/_data/categories.json',
+            '<%= config.app %>/_data/examples.json',
             '<%= config.app %>/_includes/cartojs/examples',
             '<%= config.app %>/maps/public/*'
           ]
@@ -538,8 +540,9 @@ module.exports = function (grunt) {
         }],
         options: {
           replacements: [{
-            pattern: '<script src="../../../dist/public/carto.uncompressed.js"></script>',
-            replacement: '<script src="https://cdn.rawgit.com/CartoDB/cartodb.js/<%= config.tag %>/carto.js"></script>'
+            pattern: '<script src="../../../dist/public/carto.js"></script>',
+            // replacement: '<script src="https://cdn.rawgit.com/CartoDB/cartodb.js/<%= config.tag %>/carto.js"></script>'
+            replacement: '<script src="http://libs.cartocdn.com/carto.js/<%= config.tag %>/carto.min.js"></script>'
           }]
         }
       }
