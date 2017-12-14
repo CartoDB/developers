@@ -38,9 +38,6 @@
     <div class="content-block">
         <h4 class="title is-middle u-vspace--4 border-top-lite" id="{{id}}">
             {{ method.name }}{% include api/params_inline.html item=method %}
-            <span class="clip" data-clipboard-text="{{ site.ghpages }}{{ page.url }}#{{id}}">
-                {% include tags/clip.svg %}
-            </span>
         </h4>
 
         {% assign method_desc = site.data.autodoc | where: 'name', method.name | first %}
