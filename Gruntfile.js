@@ -452,7 +452,7 @@ module.exports = function (grunt) {
       examples: {
         files: [{
           expand: true,
-          cwd: 'cartojs/examples',
+          cwd: 'cartodb.js/examples',
           src: '*.json',
           dest: '<%= config.app %>/_data'
         // },{
