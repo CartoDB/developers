@@ -1,0 +1,63 @@
+{% capture api_tag %}{{ include.item.tags | where: 'title', 'api'}}{% endcapture %}
+{% assign extends_tag = include.item.tags | where: 'title', 'extends' | first %}
+{% assign memberof_tag = include.item.tags | where: 'title', 'memberof' | first %}
+{% assign typedef_tag = include.item.tags | where: 'title', 'typedef' | first %}
+{% assign properties_tag = include.item.tags | where: 'title', 'property' %}
+
+
+{% unless api_tag == empty %}
+{% if typedef_tag != empty and typedef_tag.name == "CartoError" %}
+
+PRoPERTIES {{properties_tag[0]}}
+TYPEDEF{{typedef_tag.name}}
+    <!-- Format ID -->
+    {% capture id_dot %}{% if memberof_tag.description.size > 0 %}{{memberof_tag.description }}{% endif %}{{include.item.name}}{% endcapture %}
+    {% capture id %}{{ id_dot | remove: '.' | downcase }}{% endcapture %}
+    <!-- End Format ID -->
+
+    <div class="wrap-block u-tspace--32">
+        <div class="content-block content-block--parent">
+            <!-- NAME -->
+            <h2 id="{{id}}">
+            {{typedef_tag.name}}
+            <span class="clip" data-clipboard-text="{{site.baseurl}}/#{{id}}">
+            {% include tags/clip.svg %}</span>
+            </h2>
+                        
+            <!-- DESCRIPTION -->
+            {% include api/description.html desc = include.item.description.children %}
+
+            <!-- PARAMS -->
+            {% include api/params.html params=include.item.params %}
+
+            <!-- PROPERTIES -->
+            {% include api/params.html props=properties_tag %}
+
+            <!-- Returns and Type -->
+            {% include api/returns.html return = include.item %}
+
+            <!-- Extends -->
+             {% include api/extend.html extends=extends_tag %}
+        </div>
+
+        <div class="console-block console-block--parent u-tspace--24 {% if include.item.examples == empty %}desktop{% endif %}">
+
+            {% if include.item.examples != empty %}
+            {% for example in include.item.examples %}
+                {% include api/example.html id=id example=example index=forloop.index %}
+            {% endfor %}
+            {% endif %}
+
+        </div>
+    </div> 
+
+<!--EVENTS -->
+{% include api/subblock_events.html item=include.item %}
+
+<!-- METHODS -->
+{% include api/subblock.html item=include.item %}
+
+
+
+{% endif %}
+{% endunless %}
