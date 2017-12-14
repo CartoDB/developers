@@ -34,8 +34,6 @@ layout: default
             <p>{{ sample.desc }}</p>
 
           {% if sample.file.leaflet %}
-          LEAFLET {{sample.file}}
-          LEAFLET SOLO {{sample.file.leaflet}}
             <ul class="maptabs u-tspace--24">
               <li class="maptab js-maptab">
                 <a href="#example-{{ sample.title | replace: ' ', '-' | downcase }}-leaflet">Leaflet</a>
