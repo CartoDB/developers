@@ -29,7 +29,7 @@ $(document).ready(function () {
     	var selectedId = $(this).attr('href').split('#')[1];
     	$('.example').removeClass('is-active');
         var mapIframe = $('#' + selectedId + '-iframe')
-        mapIframe.attr( 'src', mapIframe.data('src'))
+        mapIframe.attr('src', mapIframe.data('src'))
     	$('.js-examples').find('[id="' + selectedId + '"]').addClass('is-active')
     })
 
