@@ -22,7 +22,14 @@
 	<!-- EndClient -->
 
 	{% for item in site.data.autodoc %}
+	    {% assign typedef_tag = item.tags | where: 'title', 'typedef' | first %}
+    	{% if typedef_tag.size > 0 and typedef_tag.name == 'CartoError' %}
+    	<h5 class=" u-tspace--8">
+	  		<a class="title is-small is-bold" href="#{{ typedef_tag.name | downcase }}">{{typedef_tag.name}}</a>
+    	</h5>
+    {% else %}
 	  {% include api/subsidebar.html item = item %}
+    {% endif %}
 
 	{% endfor %}
 </nav>

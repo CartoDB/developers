@@ -103,5 +103,11 @@ client.addLayer(newLayer)
 <!-- EndClient -->
 
 {% for item in site.data.autodoc %}
+    {% assign typedef_tag = item.tags | where: 'title', 'typedef' | first %}
+    {% if typedef_tag.size > 0 %}
+    {% include api/block_typedef.html item = item %}
+    {% else %}
     {% include api/block.html item = item %}
+    {% endif %}
 {% endfor %}
+
