@@ -6,7 +6,7 @@
 {% if item_events != empty %}
 <div class="wrap-block">
 <div class="content-block content-block--title">
-    <h3 class="title is-subtitle title--bPadding">Events</h3>
+    <h3 class="title is-caption title--bPadding u-tspace--24 border-top-middle">Events</h3>
 </div>
 </div>
 {% for item_event in item_events %}
@@ -15,16 +15,14 @@
     <div class="wrap-block">
         <div class="content-block">
             {% assign event_id = event.name | remove: '.' | downcase %}
-            <h4 id="#{{event_id}}">
-                {{ event.name }}{% include api/params_inline.html item=event %}
-            </h4>
+            <h4 class="title is-middle u-vspace--4" id="#{{event_id}}">{{ event.name }}{% include api/params_inline.html item=event %}</h4>
 
             <!-- Description -->
             {% include api/description.html desc = event.description.children %}
 
             <!-- Returns and Type -->
             {% assign type =  event.tags | where: "title", "type" | first %}
-            <h5 class="title is-caption">Type</h5>
+            <h5 class="title is-middle u-vspace--4 u-tspace--12 is-regular">Type</h5>
             {% if site.data.variables contains type.type.name %}
             <code>{{ type.type.name }}</code>
             {% elsif type.type.name | downcase contains 'carto' %}

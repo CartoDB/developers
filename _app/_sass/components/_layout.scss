@@ -1,7 +1,7 @@
 //Layout features
 
-a {
-  color: #1FAC06;
+section p a {
+  color: #1FAC06 !important;
 }
 
 .sidebar {
@@ -92,6 +92,10 @@ a {
   border-right: 1px solid #f1f1f1;
 }
 
+.is-MenuLeft a {
+  color: #2E3C43 !important;
+}
+
 .Navbar-link {
   color: #909090;
 }
@@ -108,7 +112,7 @@ a {
 }
 
 .submenu .is-current a {
-  color: #6cb043;
+  color: $docs-green;
   font-weight: bold;
 }
 
@@ -122,7 +126,8 @@ a {
 }
 
 .section {
-  padding: 68px 0;
+  padding: 96px 0;
+  border-top: 1px solid rgba(186, 190, 192, 0.24);
 }
 
 .section-intro {
@@ -205,4 +210,51 @@ a {
   letter-spacing: 1px;
 }
 /* End clip to copy clip */
+a {
+color:$docs-green;
+}
 
+.overview-example a:hover {
+  text-decoration:none;
+}
+
+.overview-example .html-sample {
+  height:500px;
+  overflow:hidden;
+  margin-left:8px;
+}
+
+.content .wrap-block p {
+  margin: 10px 0 10px 0;
+}
+
+.content .wrap-block h4 {
+  padding: 0;
+  font-size: inherit;
+  line-height:normal;
+}
+
+.content .wrap-block h4.is-middle {
+  font-size: 16px;
+}
+
+.is-middle {
+  font-size: 16px;
+}
+
+.border-top-lite {
+  border-top: 1px solid #f9f9f9;
+  padding-top: 12px !important;
+}
+
+.border-top-middle {
+  border-top: 2px solid #f9f9f9;
+  padding-top: 12px !important;
+}
+
+
+/* last fixes */
+.overview-example {
+  max-width: 1110px;
+  margin: 0 auto;
+}

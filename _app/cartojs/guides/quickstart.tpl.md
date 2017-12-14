@@ -15,8 +15,7 @@ This guide describes how to create a Leaflet map and display data from CARTO ove
 2. Use Dataviews to Create Widgets.
 
 
-**Tip:** For more advanced documentation, view the [Full Reference API]({{site.baseurl}}/cartojs/docs/) or browse through some [examples]({{site.baseurl}}/cartojs/examples/). You can also view the CHANGELOG file from the open-source repo in Github or read the [FAQs](/documentation/cartojs/support/faq/).
-<!--add link to github repo/changelog.md file?-->
+**Tip:** For more advanced documentation, view the [Full Reference API]({{site.baseurl}}/cartojs/docs/) or browse through some [examples]({{site.baseurl}}/cartojs/examples/). You can also read the [FAQs](/documentation/cartojs/support/faq/).
 
 ### Requesting an API Key
 
@@ -45,14 +44,14 @@ Create an HTML file using your preferred text editor and paste the following cod
 <<!DOCTYPE html>
 <html>
   <head>
-    <title>Guide | Carto</title>
+    <title>Guide | CARTO</title>
     <meta name="viewport" content="initial-scale=1.0">
     <meta charset="utf-8">
-    <!-- Include CARTO.js -->
-    <script src="https://cdn.rawgit.com/CartoDB/cartodb.js/@4.0.0-alpha/carto.js"></script>
     <!-- Include Leaflet -->
     <script src="https://unpkg.com/leaflet@1.2.0/dist/leaflet.js"></script>
     <link href="https://unpkg.com/leaflet@1.2.0/dist/leaflet.css" rel="stylesheet">
+    <!-- Include CARTO.js -->
+    <script src="https://cartodb-libs.global.ssl.fastly.net/carto.js/%VERSION%/carto.min.js"></script>
     <!-- Fonts -->
     <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700' rel='stylesheet' type='text/css'>
     <style>

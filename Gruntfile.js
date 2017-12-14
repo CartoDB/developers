@@ -12,9 +12,8 @@ module.exports = function (grunt) {
     tmp: '.tmp',
     dist: '_site',
     baseurl: '/documentation',
-    tag: '@4.0.0-alpha.test',
+    tag: 'v4.0.0-beta.1',
     branch: 'v4'
-
   }
 
   // var mozjpeg = require('imagemin-mozjpeg')
@@ -61,7 +60,10 @@ module.exports = function (grunt) {
         command: 'npm install'
       },
       gitclone: {
-        command: 'git clone git://github.com/CartoDB/cartodb.js.git -b <%= config.branch %>'
+        command: 'git clone git://github.com/CartoDB/cartodb.js.git'
+      },
+      gitcheckout: {
+        command: "cd cartodb.js && git checkout <%= config.tag %>"
       },
       doc: {
         command: './node_modules/.bin/documentation build cartodb.js/src/** -f json > _app/_data/autodoc.json'
@@ -185,7 +187,7 @@ module.exports = function (grunt) {
         files: [{
           dot: true,
           src: [
-            '<%= config.app %>/_data/categories.json',
+            '<%= config.app %>/_data/examples.json',
             '<%= config.app %>/_includes/cartojs/examples',
             '<%= config.app %>/maps/public/*'
           ]
@@ -535,11 +537,31 @@ module.exports = function (grunt) {
           cwd: 'cartodb.js/examples/public',
           src: '**/*.html',
           dest: '_app/_includes/cartojs/examples/public/'
+        }, {
+          expand: true,
+          cwd: '_app/_includes/api',
+          src: '*.tpl.html',
+          dest: '_app/_includes/api/',
+          rename: function(dest, src) {
+            return dest + src.replace(/\.tpl/, '');
+          }
+        }, {
+          expand: true,
+          cwd: '_app/cartojs/guides',
+          src: '*.tpl.md',
+          dest: '_app/cartojs/guides/',
+          rename: function(dest, src) {
+            return dest + src.replace(/\.tpl/, '');
+          }
         }],
         options: {
           replacements: [{
-            pattern: '<script src="../../../dist/public/carto.uncompressed.js"></script>',
-            replacement: '<script src="https://cdn.rawgit.com/CartoDB/cartodb.js/<%= config.tag %>/carto.js"></script>'
+            pattern: '<script src="../../../dist/public/carto.js"></script>',
+            // replacement: '<script src="https://cdn.rawgit.com/CartoDB/cartodb.js/<%= config.tag %>/carto.js"></script>'
+            replacement: '<script src="https://cartodb-libs.global.ssl.fastly.net/carto.js/<%= config.tag %>/carto.min.js"></script>'
+          }, {
+            pattern: '%VERSION%',
+            replacement: '<%= config.tag %>'
           }]
         }
       }
@@ -670,6 +692,7 @@ module.exports = function (grunt) {
   grunt.registerTask('doc', [
     'clean:doc',
     'shell:gitclone',
+    'shell:gitcheckout',
     'shell:doc',
     'examples',
     'clean:postclone'

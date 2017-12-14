@@ -13,18 +13,6 @@ This guide describes how the CARTO.js library has changed to support additional 
 
 **Note**: A full reference library is in the process of being built. As we continue to enhance CARTO.js, supported code will be maintained in the [Reference]({{site.baseurl}}/cartojs/docs/).
 
-You should understand the following changes in concept before you begin:
-
- **Dataset Privacy**: Since we are still working on the Authentication feature, which is directly related to dataset privacy, datasets must be public when testing the Beta library. A future enhancement will include the ability to work with private data. View the [FAQs](https://cartodb.github.io{{site.baseurl}}/cartojs/support/faq.html) for temporary limitations and known issues.
-
- **Map Workflow**: `new carto.Client` is the main entry point for building your application. This enables you to communicate between your app and your CARTO account by using your API Key. This enhancement clearly identifies client requests separate from visualization requests.
-
- **`createVis`**: The current beta of CARTO.js only includes a JavaScript library, it does not include `creatVis` components to maintain your app. A future enhancement of the library will include functionality for maintaining your core application.
-
- **`Dataview`**: A Dataview enables you to create different views of data stored in a table. CARTO.js uses `Dataviews` to add interactive widgets for viewing and filtering map data.
-
-  **SQL API Integration**: CARTO.js no longer includes a client for the SQL API. Developers looking to get data from their CARTO account can query SQL API with AJAX or the new [JS Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API).
-
 At a high-level, the workflow consists of:
 
  1. Define the client parameters to manage layers and dataviews:
@@ -40,11 +28,33 @@ At a high-level, the workflow consists of:
 3. Publish the App:
     - [`getLayers`](/documentation/cartojs/docs/#cartoclientgetlayers)
 
+You should understand the following changes in concept before you begin.
+
+#### Dataset Privacy
+
+Since we are still working on the Authentication feature, which is directly related to dataset privacy, datasets must be public when testing the Beta library. A future enhancement will include the ability to work with private data. View the [FAQs](https://cartodb.github.io{{site.baseurl}}/cartojs/support/faq.html) for temporary limitations and known issues.
+
+#### Map Workflow
+
+`new carto.Client` is the main entry point for building your application. This enables you to communicate between your app and your CARTO account by using your API Key. This enhancement clearly identifies client requests separate from visualization requests.
+
+#### `createVis`
+
+The current beta of CARTO.js only includes a JavaScript library, it does not include `creatVis` components to maintain your app. A future enhancement of the library will include functionality for maintaining your core application.
+
+#### `Dataview`
+
+A Dataview enables you to create different views of data stored in a table. CARTO.js uses `Dataviews` to add interactive widgets for viewing and filtering map data.
+
+#### SQL API Integration
+
+CARTO.js no longer includes a client for the SQL API. Developers looking to get data from their CARTO account can query SQL API with AJAX or the new [JS Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API).
+
 ## Upgrading an Existing Application
 
 Suppose you have an app that was created with an earlier version of CARTO.js? This guide provides an example of CARTO.js components showing the old code modified with updated code.
 
-The following example shows the application skeleton using version 3.15 of CARTO.js. 
+The following example shows the application skeleton using version 3.15 of CARTO.js.
 
 ```html
 <!DOCTYPE html>
@@ -53,9 +63,9 @@ The following example shows the application skeleton using version 3.15 of CARTO
 <head>
     <meta name="viewport" content="initial-scale=1.0" />
     <meta charset="utf-8" />
-     <!-- include cartodb.js CSS library -->
+     <!-- include CartoDB.js CSS library -->
      <link rel="stylesheet" href="http://libs.cartocdn.com/cartodb.js/v3/3.15/themes/css/cartodb.css" />
-     <!-- include cartodb.js library -->
+     <!-- include CartoDB.js library -->
      <script src="http://libs.cartocdn.com/cartodb.js/v3/3.15/cartodb.js"></script>
     <style>
         body {
@@ -81,7 +91,7 @@ The following example shows the application skeleton using version 3.15 of CARTO
         }).addTo(map);
 
         cartodb.createLayer(map, {
-      user_name: 'oboix',
+      user_name: 'YOUR_USER_NAME',
       type: 'cartodb',
       sublayers: [
 
@@ -108,11 +118,11 @@ In order to make this example work with version 4.0 of CARTO.js, modify the code
 <head>
     <meta name="viewport" content="initial-scale=1.0" />
     <meta charset="utf-8" />
-    <!-- Include Carto.js -->
-    <script src="https://cdn.rawgit.com/CartoDB/cartodb.js/@4.0.0-alpha.test/carto.js"></script>
     <!-- Include Leaflet -->
     <script src="https://unpkg.com/leaflet@1.2.0/dist/leaflet.js"></script>
     <link href="https://unpkg.com/leaflet@1.2.0/dist/leaflet.css" rel="stylesheet">
+    <!-- Include CARTO.js -->
+    <script src="https://cartodb-libs.global.ssl.fastly.net/carto.js/%VERSION%/carto.min.js"></script>
     <style>
         body {
             margin: 0;
@@ -138,23 +148,23 @@ In order to make this example work with version 4.0 of CARTO.js, modify the code
 
         // define client
         const client = new carto.Client({
-            apiKey: 'noNeedAPIKeyIfPublicDataset',
-            username: 'oboix'
+            apiKey: 'YOUR_API_KEY',
+            username: 'YOUR_USER_NAME'
         });
         // define source of data => dataset of your account
         const source = new carto.source.Dataset(`populated_places_spf`);
         // define CartoCSS code to style data on map
         const style = new carto.style.CartoCSS(`
-            #layer[adm0name = "Spain"]{ 
-                marker-fill: #fbb4ae; 
+            #layer[adm0name = "Spain"]{
+                marker-fill: #fbb4ae;
                 marker-allow-overlap: true;
             }
-            #layer[adm0name = "Portugal"]{ 
+            #layer[adm0name = "Portugal"]{
                 marker-fill: #ccebc5;
                 marker-allow-overlap: true;
             }
-            #layer[adm0name = "France"]{ 
-                marker-fill: #b3cde3; 
+            #layer[adm0name = "France"]{
+                marker-fill: #b3cde3;
                 marker-allow-overlap: true;
             }`);
         // create CARTO layer from source and style variables
@@ -170,3 +180,7 @@ In order to make this example work with version 4.0 of CARTO.js, modify the code
 
 </html>
 ```
+
+#### Conclusion
+
+For more details about how to use CARTO.js, view the Examples section for specific features of CARTO.js in action.
