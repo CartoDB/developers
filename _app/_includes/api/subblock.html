@@ -14,7 +14,7 @@
 {% assign methods_sorted = methods |  sort: 'name' %}
 <div class="wrap-block">
 <div class="content-block content-block--title">
-<h3 class="title is-subtitle title--bPadding">Methods</h3>
+<h3 class="title is-subtitle title--bPadding u-tspace--24 border-top-middle">Methods</h3>
 </div>
 </div>
 
@@ -32,7 +32,7 @@
     <!-- End Format ID -->
 
     <div class="content-block">
-        <h4 id="{{id}}">
+        <h4 class="title is-middle u-vspace--4 border-top-lite" id="{{id}}">
             {{ method.name }}{% include api/params_inline.html item=method %}
             <span class="clip" data-clipboard-text="{{ site.ghpages }}{{ page.url }}#{{id}}">
                 {% include tags/clip.svg %}

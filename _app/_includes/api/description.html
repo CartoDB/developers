@@ -1,5 +1,5 @@
 {% for children in include.desc %}
-<p>
+<span class="is-caption u-vspace--24 u-tspace--24">
     {% for description in children.children %}
     {% if description.type == 'text' %}
     {{ description.value }}
@@ -7,5 +7,5 @@
       <a href="#{{ description.url | remove: '.' | downcase }}" class="title is-caption is-semibold is-DocsGreen">{{ description.url }}</a>  
     {% endif %}
     {% endfor %}
-</p>
+</span>
 {% endfor %} 
