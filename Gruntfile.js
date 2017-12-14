@@ -535,11 +535,30 @@ module.exports = function (grunt) {
           cwd: 'cartodb.js/examples/public',
           src: '**/*.html',
           dest: '_app/_includes/cartojs/examples/public/'
+        }, {
+          expand: true,
+          cwd: '_app/_includes/api',
+          src: '*.tpl.html',
+          dest: '_app/_includes/api/',
+          rename: function(dest, src) {
+            return dest + src.replace(/\.tpl/, '');
+          }
+        }, {
+          expand: true,
+          cwd: '_app/cartojs/guides',
+          src: '*.tpl.md',
+          dest: '_app/cartojs/guides/',
+          rename: function(dest, src) {
+            return dest + src.replace(/\.tpl/, '');
+          }
         }],
         options: {
           replacements: [{
             pattern: '<script src="../../../dist/public/carto.uncompressed.js"></script>',
             replacement: '<script src="https://cdn.rawgit.com/CartoDB/cartodb.js/<%= config.tag %>/carto.js"></script>'
+          }, {
+            pattern: '%VERSION%',
+            replacement: '<%= config.tag %>'
           }]
         }
       }

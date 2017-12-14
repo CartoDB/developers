@@ -54,7 +54,7 @@ CARTO.js no longer includes a client for the SQL API. Developers looking to get 
 
 Suppose you have an app that was created with an earlier version of CARTO.js? This guide provides an example of CARTO.js components showing the old code modified with updated code.
 
-The following example shows the application skeleton using version 3.15 of CARTO.js. 
+The following example shows the application skeleton using version 3.15 of CARTO.js.
 
 ```html
 <!DOCTYPE html>
@@ -63,9 +63,9 @@ The following example shows the application skeleton using version 3.15 of CARTO
 <head>
     <meta name="viewport" content="initial-scale=1.0" />
     <meta charset="utf-8" />
-     <!-- include cartodb.js CSS library -->
+     <!-- include CartoDB.js CSS library -->
      <link rel="stylesheet" href="http://libs.cartocdn.com/cartodb.js/v3/3.15/themes/css/cartodb.css" />
-     <!-- include cartodb.js library -->
+     <!-- include CartoDB.js library -->
      <script src="http://libs.cartocdn.com/cartodb.js/v3/3.15/cartodb.js"></script>
     <style>
         body {
@@ -91,7 +91,7 @@ The following example shows the application skeleton using version 3.15 of CARTO
         }).addTo(map);
 
         cartodb.createLayer(map, {
-      user_name: 'oboix',
+      user_name: 'YOUR_USER_NAME',
       type: 'cartodb',
       sublayers: [
 
@@ -118,11 +118,11 @@ In order to make this example work with version 4.0 of CARTO.js, modify the code
 <head>
     <meta name="viewport" content="initial-scale=1.0" />
     <meta charset="utf-8" />
-    <!-- Include Carto.js -->
-    <script src="http://libs.cartocdn.com/carto.js/v4.0.0-beta.1/carto.min.js"></script>
     <!-- Include Leaflet -->
     <script src="https://unpkg.com/leaflet@1.2.0/dist/leaflet.js"></script>
     <link href="https://unpkg.com/leaflet@1.2.0/dist/leaflet.css" rel="stylesheet">
+    <!-- Include CARTO.js -->
+    <script src="http://libs.cartocdn.com/carto.js/%VERSION%/carto.min.js"></script>
     <style>
         body {
             margin: 0;
@@ -148,23 +148,23 @@ In order to make this example work with version 4.0 of CARTO.js, modify the code
 
         // define client
         const client = new carto.Client({
-            apiKey: 'noNeedAPIKeyIfPublicDataset',
-            username: 'oboix'
+            apiKey: 'YOUR_API_KEY',
+            username: 'YOUR_USER_NAME'
         });
         // define source of data => dataset of your account
         const source = new carto.source.Dataset(`populated_places_spf`);
         // define CartoCSS code to style data on map
         const style = new carto.style.CartoCSS(`
-            #layer[adm0name = "Spain"]{ 
-                marker-fill: #fbb4ae; 
+            #layer[adm0name = "Spain"]{
+                marker-fill: #fbb4ae;
                 marker-allow-overlap: true;
             }
-            #layer[adm0name = "Portugal"]{ 
+            #layer[adm0name = "Portugal"]{
                 marker-fill: #ccebc5;
                 marker-allow-overlap: true;
             }
-            #layer[adm0name = "France"]{ 
-                marker-fill: #b3cde3; 
+            #layer[adm0name = "France"]{
+                marker-fill: #b3cde3;
                 marker-allow-overlap: true;
             }`);
         // create CARTO layer from source and style variables
