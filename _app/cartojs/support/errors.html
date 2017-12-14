@@ -17,7 +17,7 @@ permalink: '/cartojs/support/errors/'
 
         <p class="text is-caption u-vspace--24">CARTO.js emits error objects when something goes wrong. Errors appear in your developer console if not caught. The error object has a code and a description to help you identify the problem and troubleshoot.</p>
 
-        <h3 id="errors" class="title is-subheader u-vspace--12 u-tspace--24">CARTO.js API Error Codes</h3>
+        <h3 id="errors" class="title is-subheader u-vspace--12 u-tspace--48">CARTO.js API Error Codes</h3>
 
         <p class="text is-caption u-vspace--24">If you encounter an error while loading CARTO.js,  the following table contains a list of known errors codes and possible solutions.</p>
 
@@ -92,7 +92,7 @@ permalink: '/cartojs/support/errors/'
         </table>
 
 
-        <h3 class="title is-subheader u-vspace--12 u-tspace--24">CARTO.js Validation Error Codes</h3>
+        <h3 class="title is-subheader u-vspace--12 u-tspace--48">CARTO.js Error Codes</h3>
 
         <p class="text is-caption u-vspace--24">If you find a validation error on Chrome JavaScript Console, Firefox Web Console, or any other equivalent tools in your browser, please reference the tables below to find explanations for the validation errors. Each table gives specific error information for the different components of CARTO.js.</p>
 
@@ -153,9 +153,6 @@ permalink: '/cartojs/support/errors/'
                 <p class="text is-small u-tspace--4">Filter property is required.</p>
               </td>
               <td class="tdParams description">
-                <p class="text is-small u-tspace--4">The API Key is not included in the script element that loads the API. You may need to include an API Key.</p>
-
-               <p class="text is-small u-tspace--4"><a href="/documentation/cartojs/docs/#authentication">See <em>Requesting an API key</em>.</a></p>
               </td>
             </tr>
             <tr>
@@ -164,8 +161,6 @@ permalink: '/cartojs/support/errors/'
                 <p class="text is-small u-tspace--4">Options object to create a time series dataview is required.</p>
               </td>
               <td class="tdParams description">
-                <p class="text is-small u-tspace--4">The API Key is not included in the script element that loads the API. You may need to include an API Key.</p>
-              </td>
             </tr>
             <tr>
               <td class="tdParams error"><span class="params">time-series-invalid-aggregation</span></td>
@@ -173,7 +168,6 @@ permalink: '/cartojs/support/errors/'
                 <p class="text is-small u-tspace--4">Time aggregation must be a valid value. Use carto.dataview.timeAggregation.</p>
               </td>
               <td class="tdParams description">
-                <p class="text is-small u-tspace--4">The API Key is not included in the script element that loads the API. You may need to include an API Key.</p>
               </td>
             </tr>
             <tr>
@@ -182,7 +176,6 @@ permalink: '/cartojs/support/errors/'
                 <p class="text is-small u-tspace--4">Offset must an integer value between -12 and 14.</p>
               </td>
               <td class="tdParams description">
-                <p class="text is-small u-tspace--4">The API key is not included in the script element that loads the API. You may need to include an API Key.</p>
               </td>
             </tr>
             <tr>
@@ -191,9 +184,6 @@ permalink: '/cartojs/support/errors/'
                 <p class="text is-small u-tspace--4">useLocalTimezone must be a boolean value.</p>
               </td>
               <td class="tdParams description">
-                <p class="text is-small u-tspace--4">The API key is not included in the script element that loads the API. You may need to include an API Key.</p>
-
-                <p class="text is-small u-tspace--4"><a href="{{site.baseurl}}/cartojs/docs/#authentication">See Obtaining an API key.</p>
               </td>
             </tr>
             <tr>
@@ -202,9 +192,6 @@ permalink: '/cartojs/support/errors/'
                 <p class="text is-small u-tspace--4">Options object to create a histogram dataview is required.</p>
               </td>
               <td class="tdParams description">
-                <p class="text is-small u-tspace--4">The API key is not included in the script element that loads the API. You may need to include an API Key.</p>
-
-                <p class="text is-small u-tspace--4"><a href="{{site.baseurl}}/cartojs/docs/#authentication">See Obtaining an API key.</p>
               </td>
             </tr>
             <tr>
@@ -213,9 +200,6 @@ permalink: '/cartojs/support/errors/'
                 <p class="text is-small u-tspace--4">Bins must be a positive integer value.</p>
               </td>
               <td class="tdParams description">
-                <p class="text is-small u-tspace--4">The API key is not included in the script element that loads the API. You may need to include an API Key.</p>
-
-                <p class="text is-small u-tspace--4"><a href="{{site.baseurl}}/cartojs/docs/#authentication">See Obtaining an API key.</p>
               </td>
             </tr>
             <tr>
@@ -224,9 +208,6 @@ permalink: '/cartojs/support/errors/'
                 <p class="text is-small u-tspace--4">Formula dataview options are not defined.</p>
               </td>
               <td class="tdParams description">
-                <p class="text is-small u-tspace--4">The API key is not included in the script element that loads the API. You may need to include an API Key.</p>
-
-                <p class="text is-small u-tspace--4"><a href="{{site.baseurl}}/cartojs/docs/#authentication">See Obtaining an API key.</p>
               </td>
             </tr>
             <tr>
@@ -235,9 +216,6 @@ permalink: '/cartojs/support/errors/'
                 <p class="text is-small u-tspace--4">Operation for formula dataview is not valid. Use carto.operation.</p>
               </td>
               <td class="tdParams description">
-                <p class="text is-small u-tspace--4">The API key is not included in the script element that loads the API. You may need to include an API Key.</p>
-
-                <p class="text is-small u-tspace--4"><a href="{{site.baseurl}}/cartojs/docs/#authentication">See Obtaining an API key.</p>
               </td>
             </tr>
             <tr>
@@ -246,9 +224,6 @@ permalink: '/cartojs/support/errors/'
                 <p class="text is-small u-tspace--4">Category dataview options are not defined.</p>
               </td>
               <td class="tdParams description">
-                <p class="text is-small u-tspace--4">The API key is not included in the script element that loads the API. You may need to include an API Key.</p>
-
-                <p class="text is-small u-tspace--4"><a href="{{site.baseurl}}/cartojs/docs/#authentication">See Obtaining an API key.</p>
               </td>
             </tr>
             <tr>
@@ -257,9 +232,6 @@ permalink: '/cartojs/support/errors/'
                 <p class="text is-small u-tspace--4">Limit for category dataview is required.</p>
               </td>
               <td class="tdParams description">
-                <p class="text is-small u-tspace--4">The API key is not included in the script element that loads the API. You may need to include an API Key.</p>
-
-                <p class="text is-small u-tspace--4"><a href="{{site.baseurl}}/cartojs/docs/#authentication">See Obtaining an API key.</p>
               </td>
             </tr>
             <tr>
@@ -268,9 +240,6 @@ permalink: '/cartojs/support/errors/'
                 <p class="text is-small u-tspace--4">Limit for category dataview must be a number.</p>
               </td>
               <td class="tdParams description">
-                <p class="text is-small u-tspace--4">The API key is not included in the script element that loads the API. You may need to include an API Key.</p>
-
-                <p class="text is-small u-tspace--4"><a href="{{site.baseurl}}/cartojs/docs/#authentication">See Obtaining an API key.</p>
               </td>
             </tr>
             <tr>
@@ -279,9 +248,6 @@ permalink: '/cartojs/support/errors/'
                 <p class="text is-small u-tspace--4">Limit for category dataview must be greater than 0.</p>
               </td>
               <td class="tdParams description">
-                <p class="text is-small u-tspace--4">The API key is not included in the script element that loads the API. You may need to include an API Key.</p>
-
-                <p class="text is-small u-tspace--4"><a href="{{site.baseurl}}/cartojs/docs/#authentication">See Obtaining an API key.</p>
               </td>
             </tr>
             <tr>
@@ -290,9 +256,6 @@ permalink: '/cartojs/support/errors/'
                 <p class="text is-small u-tspace--4">Operation for category dataview is not valid. Use carto.operation.</p>
               </td>
               <td class="tdParams description">
-                <p class="text is-small u-tspace--4">The API key is not included in the script element that loads the API. You may need to include an API Key.</p>
-
-                <p class="text is-small u-tspace--4"><a href="{{site.baseurl}}/cartojs/docs/#authentication">See Obtaining an API key.</p>
               </td>
             </tr>
             <tr>
@@ -301,9 +264,6 @@ permalink: '/cartojs/support/errors/'
                 <p class="text is-small u-tspace--4">Operation column for category dataview is required.</p>
               </td>
               <td class="tdParams description">
-                <p class="text is-small u-tspace--4">The API key is not included in the script element that loads the API. You may need to include an API Key.</p>
-
-                <p class="text is-small u-tspace--4"><a href="{{site.baseurl}}/cartojs/docs/#authentication">See Obtaining an API key.</p>
               </td>
             </tr>
             <tr>
@@ -312,9 +272,6 @@ permalink: '/cartojs/support/errors/'
                 <p class="text is-small u-tspace--4">Operation column for category dataview must be a string.</p>
               </td>
               <td class="tdParams description">
-                <p class="text is-small u-tspace--4">The API key is not included in the script element that loads the API. You may need to include an API Key.</p>
-
-                <p class="text is-small u-tspace--4"><a href="{{site.baseurl}}/cartojs/docs/#authentication">See Obtaining an API key.</p>
               </td>
             </tr>
             <tr>
@@ -323,9 +280,6 @@ permalink: '/cartojs/support/errors/'
                 <p class="text is-small u-tspace--4">Operation column for category dataview must be not empty.</p>
               </td>
               <td class="tdParams description">
-                <p class="text is-small u-tspace--4">The API key is not included in the script element that loads the API. You may need to include an API Key.</p>
-
-                <p class="text is-small u-tspace--4"><a href="{{site.baseurl}}/cartojs/docs/#authentication">See Obtaining an API key.</p>
               </td>
             </tr>
           </tbody>
@@ -348,9 +302,6 @@ permalink: '/cartojs/support/errors/'
                 <p class="text is-small u-tspace--4">Bounds object is not valid. Use a <code>carto.filter.Bounds object</code>.</p>
               </td>
               <td class="tdParams description">
-                <p class="text is-small u-tspace--4">The API key is not included in the script element that loads the API. You may need to include an API Key.</p>
-
-                <p class="text is-small u-tspace--4"><a href="{{site.baseurl}}/cartojs/docs/#authentication">See Obtaining an API key.</p>
               </td>
             </tr>
           </tbody>
@@ -373,9 +324,6 @@ permalink: '/cartojs/support/errors/'
                 <p class="text is-small u-tspace--4">The given object is not a valid source. See <code>carto.source.Base</code>.</p>
               </td>
               <td class="tdParams description">
-                <p class="text is-small u-tspace--4">The API key is not included in the script element that loads the API. You may need to include an API Key.</p>
-
-                <p class="text is-small u-tspace--4"><a href="{{site.baseurl}}/cartojs/docs/#authentication">See Obtaining an API key.</p>
               </td>
             </tr>
             <tr>
@@ -384,9 +332,6 @@ permalink: '/cartojs/support/errors/'
                 <p class="text is-small u-tspace--4">The given object is not a layer.</p>
               </td>
               <td class="tdParams description">
-                <p class="text is-small u-tspace--4">The API key is not included in the script element that loads the API. You may need to include an API Key.</p>
-
-                <p class="text is-small u-tspace--4"><a href="{{site.baseurl}}/cartojs/docs/#authentication">See Obtaining an API key.</a></p>
               </td>
             </tr>
             <tr>
@@ -395,9 +340,6 @@ permalink: '/cartojs/support/errors/'
                 <p class="text is-small u-tspace--4">The given object is not a valid style. See <code>carto.style.Base</code>.</p>
               </td>
               <td class="tdParams description">
-                <p class="text is-small u-tspace--4">The API key is not included in the script element that loads the API. You may need to include an API Key.</p>
-
-                <p class="text is-small u-tspace--4"><a href="{{site.baseurl}}/cartojs/docs/#authentication">See Obtaining an API key.</a></p>
               </td>
             </tr>
             <tr>
@@ -406,9 +348,6 @@ permalink: '/cartojs/support/errors/'
                 <p class="text is-small u-tspace--4">A layer can't have a source which belongs to a different client.</p>
               </td>
               <td class="tdParams description">
-                <p class="text is-small u-tspace--4">The API key is not included in the script element that loads the API. You may need to include an API Key.</p>
-
-                <p class="text is-small u-tspace--4"><a href="{{site.baseurl}}/cartojs/docs/#authentication">See Obtaining an API key.</a></p>
               </td>
             </tr>
             <tr>
@@ -417,9 +356,6 @@ permalink: '/cartojs/support/errors/'
                 <p class="text is-small u-tspace--4">A layer can't have a style which belongs to a different client.</p>
               </td>
               <td class="tdParams description">
-                <p class="text is-small u-tspace--4">The API key is not included in the script element that loads the API. You may need to include an API Key.</p>
-
-                <p class="text is-small u-tspace--4"><a href="{{site.baseurl}}/cartojs/docs/#authentication">See Obtaining an API key.</a></p>
               </td>
             </tr>
           </tbody>
@@ -442,9 +378,6 @@ permalink: '/cartojs/support/errors/'
                 <p class="text is-small u-tspace--4">SQL Source must have a SQL query.</p>
               </td>
               <td class="tdParams description">
-                <p class="text is-small u-tspace--4">The API key is not included in the script element that loads the API. You may need to include an API Key.</p>
-
-                <p class="text is-small u-tspace--4"><a href="{{site.baseurl}}/cartojs/docs/#authentication">See Obtaining an API key.</p>
               </td>
             </tr>
             <tr>
@@ -453,9 +386,6 @@ permalink: '/cartojs/support/errors/'
                 <p class="text is-small u-tspace--4">SQL Query must be a string.</p>
               </td>
               <td class="tdParams description">
-                <p class="text is-small u-tspace--4">The API key is not included in the script element that loads the API. You may need to include an API Key.</p>
-
-                <p class="text is-small u-tspace--4"><a href="{{site.baseurl}}/cartojs/docs/#authentication">See Obtaining an API key.</p>
               </td>
             </tr>
             <tr>
@@ -464,9 +394,6 @@ permalink: '/cartojs/support/errors/'
                 <p class="text is-small u-tspace--4">Table name is required.</p>
               </td>
               <td class="tdParams description">
-                <p class="text is-small u-tspace--4">The API key is not included in the script element that loads the API. You may need to include an API Key.</p>
-
-                <p class="text is-small u-tspace--4"><a href="{{site.baseurl}}/cartojs/docs/#authentication">See Obtaining an API key.</p>
               </td>
             </tr>
             <tr>
@@ -475,9 +402,6 @@ permalink: '/cartojs/support/errors/'
                 <p class="text is-small u-tspace--4">Table name must be a string.</p>
               </td>
               <td class="tdParams description">
-                <p class="text is-small u-tspace--4">The API key is not included in the script element that loads the API. You may need to include an API Key.</p>
-
-                <p class="text is-small u-tspace--4"><a href="{{site.baseurl}}/cartojs/docs/#authentication">See Obtaining an API key.</p>
               </td>
             </tr>
             <tr>
@@ -486,9 +410,6 @@ permalink: '/cartojs/support/errors/'
                 <p class="text is-small u-tspace--4">Table name must be a string.</p>
               </td>
               <td class="tdParams description">
-                <p class="text is-small u-tspace--4">The API key is not included in the script element that loads the API. You may need to include an API Key.</p>
-
-                <p class="text is-small u-tspace--4"><a href="{{site.baseurl}}/cartojs/docs/#authentication">See Obtaining an API key.</p>
               </td>
             </tr>
           </tbody>
@@ -511,9 +432,6 @@ permalink: '/cartojs/support/errors/'
                 <p class="text is-small u-tspace--4">CartoCSS is required.</p>
               </td>
               <td class="tdParams description">
-                <p class="text is-small u-tspace--4">The API key is not included in the script element that loads the API. You may need to include an API Key.</p>
-
-                <p class="text is-small u-tspace--4"><a href="{{site.baseurl}}/cartojs/docs/#authentication">See Obtaining an API key.</p>
               </td>
             </tr>
             <tr>
@@ -522,19 +440,14 @@ permalink: '/cartojs/support/errors/'
                 <p class="text is-small u-tspace--4">CartoCSS must be a string.</p>
               </td>
               <td class="tdParams description">
-                <p class="text is-small u-tspace--4">The API key is not included in the script element that loads the API. You may need to include an API Key.</p>
-
-                <p class="text is-small u-tspace--4"><a href="{{site.baseurl}}/cartojs/docs/#authentication">See Obtaining an API key.</p>
               </td>
             </tr>
           </tbody>
         </table>
 
-        <h3 class="title is-subheader u-vspace--12 u-tspace--24">CARTO.js Error Codes for Developers</h3>
+        <h3 class="title is-subheader u-vspace--12 u-tspace--48">CARTO.js Platform Error Codes for Developers</h3>
 
-        <p class="text is-caption u-vspace--24">If you find an error on Chrome JavaScript Console, Firefox Web Console or any other equivalent tools on your browsers, please see the tables below to find explanations for the error codes. Each table gives specific error information for the different components of CARTO.js.</p>
-
-        <h4 class="title is-subtitle u-vspace--12 u-tspace--24">Limits</h3>
+        <p class="text is-caption u-vspace--24">If you find an error on Chrome JavaScript Console, Firefox Web Console or any other equivalent tools on your browsers, regarding platform (aka. backend services), please see the table below to find explanations for the error codes.</p>
 
         <table id="errors-table" class="paramsTable u-vspace--24">
           <thead>
@@ -551,9 +464,9 @@ permalink: '/cartojs/support/errors/'
                 <p class="text is-small u-tspace--4">You are over platform's limits.</p>
               </td>
               <td class="tdParams description">
-                <p class="text is-small u-tspace--4">The API key is not included in the script element that loads the API. You may need to include an API Key.</p>
+                <p class="text is-small u-tspace--4">Depending on your account plan, the following limits are enforced when using CARTO Engine. All usage limits are based per user. For Enterprise account plans, the usage limits apply to each user in the organization.</p>
 
-                <p class="text is-small u-tspace--4"><a href="{{site.baseurl}}/cartojs/docs/#authentication">See Obtaining an API key.</p>
+                <p class="text is-small u-tspace--4"><a href="{{site.baseurl}}/cartojs/docs/#authentication">See Understanding Engine limits.</p>
               </td>
             </tr>
             <tr>
@@ -562,181 +475,15 @@ permalink: '/cartojs/support/errors/'
                 <p class="text is-small u-tspace--4">The server is taking too long to respond, due to poor conectivity or a temporary error with our servers. Please try again soon.</p>
               </td>
               <td class="tdParams description">
-                <p class="text is-small u-tspace--4">The API key is not included in the script element that loads the API. You may need to include an API Key.</p>
-
-                <p class="text is-small u-tspace--4"><a href="{{site.baseurl}}/cartojs/docs/#authentication">See Obtaining an API key.</p>
               </td>
             </tr>
           </tbody>
         </table>
 
-        <h4 class="title is-subtitle u-vspace--12 u-tspace--24">Dataview</h3>
-
-        <table id="errors-table" class="paramsTable u-vspace--24">
-          <thead>
-            <tr>
-              <th class="error"><h5 class="title is-small is-regular">Error Code</h5></th>
-              <th class="message"><h5 class="title is-small is-regular">Message</h5></th>
-              <th class="description"><h5 class="title is-small is-regular">Description</h5></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="tdParams error"><span class="params">formula-does-not-support-operation</span></td>
-              <td class="tdParams message">
-                <p class="text is-small u-tspace--4">Formula does not support this operation.</p>
-              </td>
-              <td class="tdParams description">
-                <p class="text is-small u-tspace--4">The API key is not included in the script element that loads the API. You may need to include an API Key.</p>
-
-                <p class="text is-small u-tspace--4"><a href="{{site.baseurl}}/cartojs/docs/#authentication">See Obtaining an API key.</p>
-              </td>
-            </tr>
-            <tr>
-              <td class="tdParams error"><span class="params">column-does-not-exist</span></td>
-              <td class="tdParams message">
-                <p class="text is-small u-tspace--4">Column does not exist.</p>
-              </td>
-              <td class="tdParams description">
-                <p class="text is-small u-tspace--4">The API key is not included in the script element that loads the API. You may need to include an API Key.</p>
-
-                <p class="text is-small u-tspace--4"><a href="{{site.baseurl}}/cartojs/docs/#authentication">See Obtaining an API key.</p>
-              </td>
-            </tr>
-            <tr>
-              <td class="tdParams error"><span class="params">permission-denied</span></td>
-              <td class="tdParams message">
-                <p class="text is-small u-tspace--4">Permission denied.</p>
-              </td>
-              <td class="tdParams description">
-                <p class="text is-small u-tspace--4">The API key is not included in the script element that loads the API. You may need to include an API Key.</p>
-
-                <p class="text is-small u-tspace--4"><a href="{{site.baseurl}}/cartojs/docs/#authentication">See Obtaining an API key.</p>
-              </td>
-            </tr>
-            <tr>
-              <td class="tdParams error"><span class="params">wrong-type-column-used-in-time-series</span></td>
-              <td class="tdParams message">
-                <p class="text is-small u-tspace--4">our time series column type is $0. Please use a date type.</p>
-              </td>
-              <td class="tdParams description">
-                <p class="text is-small u-tspace--4">The API key is not included in the script element that loads the API. You may need to include an API Key.</p>
-
-                <p class="text is-small u-tspace--4"><a href="{{site.baseurl}}/cartojs/docs/#authentication">See Obtaining an API key.</p>
-              </td>
-            </tr>
           </tbody>
         </table>
 
-        <h4 class="title is-subtitle u-vspace--12 u-tspace--24">Layer</h3>
-
-        <table id="errors-table" class="paramsTable u-vspace--24">
-          <thead>
-            <tr>
-              <th class="error"><h5 class="title is-small is-regular">Error Code</h5></th>
-              <th class="message"><h5 class="title is-small is-regular">Message</h5></th>
-              <th class="description"><h5 class="title is-small is-regular">Description</h5></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="tdParams error"><span class="params">column-does-not-exist</span></td>
-              <td class="tdParams message">
-                <p class="text is-small u-tspace--4">Invalid column name. Column $0 does not exist.</p>
-              </td>
-              <td class="tdParams description">
-                <p class="text is-small u-tspace--4">The API key is not included in the script element that loads the API. You may need to include an API Key.</p>
-
-                <p class="text is-small u-tspace--4"><a href="{{site.baseurl}}/cartojs/docs/#authentication">See Obtaining an API key.</p>
-              </td>
-            </tr>
-            <tr>
-              <td class="tdParams error"><span class="params">unrecognized-rule</span></td>
-              <td class="tdParams message">
-                <p class="text is-small u-tspace--4">Unrecognized rule "$0".</p>
-              </td>
-              <td class="tdParams description">
-                <p class="text is-small u-tspace--4">The API key is not included in the script element that loads the API. You may need to include an API Key.</p>
-
-                <p class="text is-small u-tspace--4"><a href="{{site.baseurl}}/cartojs/docs/#authentication">See Obtaining an API key.</p>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-
-        <h4 class="title is-subtitle u-vspace--12 u-tspace--24">Tile</h3>
-
-        <table id="errors-table" class="paramsTable u-vspace--24">
-          <thead>
-            <tr>
-              <th class="error"><h5 class="title is-small is-regular">Error Code</h5></th>
-              <th class="message"><h5 class="title is-small is-regular">Message</h5></th>
-              <th class="description"><h5 class="title is-small is-regular">Description</h5></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="tdParams error"><span class="params">generic-tile-error</span></td>
-              <td class="tdParams message">
-                <p class="text is-small u-tspace--4">Invalid column name. Column $0 does not exist.</p>
-              </td>
-              <td class="tdParams description">
-                <p class="text is-small u-tspace--4">The API key is not included in the script element that loads the API. You may need to include an API Key.</p>
-
-                <p class="text is-small u-tspace--4"><a href="{{site.baseurl}}/cartojs/docs/#authentication">See Obtaining an API key.</p>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-
-        <h4 class="title is-subtitle u-vspace--12 u-tspace--24">Analysis</h3>
-
-        <table id="errors-table" class="paramsTable u-vspace--24">
-          <thead>
-            <tr>
-              <th class="error"><h5 class="title is-small is-regular">Error Code</h5></th>
-              <th class="message"><h5 class="title is-small is-regular">Message</h5></th>
-              <th class="description"><h5 class="title is-small is-regular">Description</h5></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="tdParams error"><span class="params">sql-syntax-error</span></td>
-              <td class="tdParams message">
-                <p class="text is-small u-tspace--4">There is an error on the SQL syntax.</p>
-              </td>
-              <td class="tdParams description">
-                <p class="text is-small u-tspace--4">The API key is not included in the script element that loads the API. You may need to include an API Key.</p>
-
-                <p class="text is-small u-tspace--4"><a href="{{site.baseurl}}/cartojs/docs/#authentication">See Obtaining an API key.</p>
-              </td>
-            </tr>
-            <tr>
-              <td class="tdParams error"><span class="params">invalid-dataset</span></td>
-              <td class="tdParams message">
-                <p class="text is-small u-tspace--4">Invalid dataset name used. Dataset $0 does not exist.</p>
-              </td>
-              <td class="tdParams description">
-                <p class="text is-small u-tspace--4">The API key is not included in the script element that loads the API. You may need to include an API Key.</p>
-
-                <p class="text is-small u-tspace--4"><a href="{{site.baseurl}}/cartojs/docs/#authentication">See Obtaining an API key.</p>
-              </td>
-            </tr>
-            <tr>
-              <td class="tdParams error"><span class="params">column-does-not-exist</span></td>
-              <td class="tdParams message">
-                <p class="text is-small u-tspace--4">Invalid column name. Column $0 does not exist.</p>
-              </td>
-              <td class="tdParams description">
-                <p class="text is-small u-tspace--4">The API key is not included in the script element that loads the API. You may need to include an API Key.</p>
-
-                <p class="text is-small u-tspace--4"><a href="{{site.baseurl}}/cartojs/docs/#authentication">See Obtaining an API key.</p>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-
-        <h3 class="title is-subheader u-vspace--12 u-tspace--24">Checking Errors in your Browser</h3>
+        <h3 class="title is-subheader u-vspace--12 u-tspace--48">Checking Errors in your Browser</h3>
 
         <p class="text is-caption u-vspace--24">CARTO.js writes error messages to <code>window.console</code> if they are not caught. Please check the developer documentation for your browser in order to understand how you can check it.</p>
 
