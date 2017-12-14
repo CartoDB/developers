@@ -210,9 +210,12 @@ a {
 color:$docs-green;
 }
 
-.u-roffset--80 {
-    margin-right: -80px;
+.overview-example a:hover {
+  text-decoration:none;
 }
-.u-loffset--80 {
-    margin-left: -80px;
+
+.overview-example .html-sample {
+  height:500px;
+  overflow:hidden;
+
 }
