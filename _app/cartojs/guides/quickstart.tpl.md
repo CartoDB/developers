@@ -44,14 +44,14 @@ Create an HTML file using your preferred text editor and paste the following cod
 <<!DOCTYPE html>
 <html>
   <head>
-    <title>Guide | Carto</title>
+    <title>Guide | CARTO</title>
     <meta name="viewport" content="initial-scale=1.0">
     <meta charset="utf-8">
-    <!-- Include CARTO.js -->
-    <script src="http://libs.cartocdn.com/carto.js/v4.0.0-beta.1/carto.min.js"></script>
     <!-- Include Leaflet -->
     <script src="https://unpkg.com/leaflet@1.2.0/dist/leaflet.js"></script>
     <link href="https://unpkg.com/leaflet@1.2.0/dist/leaflet.css" rel="stylesheet">
+    <!-- Include CARTO.js -->
+    <script src="http://libs.cartocdn.com/carto.js/%VERSION%/carto.min.js"></script>
     <!-- Fonts -->
     <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700' rel='stylesheet' type='text/css'>
     <style>
