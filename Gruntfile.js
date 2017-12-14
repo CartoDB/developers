@@ -12,8 +12,6 @@ module.exports = function (grunt) {
     tmp: '.tmp',
     dist: '_site',
     baseurl: '/documentation',
-    // tag: '@4.0.0-alpha.test',
-    // branch: 'v4'
     tag: 'v4.0.0-beta.1',
     branch: 'v4'
   }
@@ -65,7 +63,7 @@ module.exports = function (grunt) {
         command: 'git clone git://github.com/CartoDB/cartodb.js.git'
       },
       gitcheckout: {
-        command: "git checkout tags/<%= config.tag %>"
+        command: "cd cartodb.js && git checkout <%= config.tag %>"
       },
       doc: {
         command: './node_modules/.bin/documentation build cartodb.js/src/** -f json > _app/_data/autodoc.json'
