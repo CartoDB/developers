@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>Widgets error handling | Carto</title>
+    <title>Widgets error handling | CARTO</title>
     <meta name="viewport" content="initial-scale=1.0">
     <meta charset="utf-8">
-    <!-- Include Carto.js -->
-    <script src="https://cdn.rawgit.com/CartoDB/cartodb.js/@4.0.0-alpha.test/carto.js"></script>
-    <!-- FIXME: include Leaflet because of Wax -->
-    <script src="https://unpkg.com/leaflet@1.2.0/dist/leaflet.js"></script>
+    <!-- Include CARTO.js -->
+    <script src="http://libs.cartocdn.com/carto.js/v4.0.0-beta.1/carto.min.js"></script>
     <style>
       body { margin: 0; padding: 0; }
       #widget { display: flex; flex-direction: column; justify-content: center; align-items: center; }
@@ -52,7 +50,7 @@
         setText(data);
       });
 
-      formulaDataview.on(carto.events.ERROR, error => {
+      formulaDataview.on('error', error => {
         setText(error.message);
       });
 

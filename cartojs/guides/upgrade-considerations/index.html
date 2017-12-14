@@ -6,20 +6,20 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>Full Reference API — CARTO</title>
-  <meta name="description" content="Full Reference API - CARTO
+  <title>Documentation — CARTO</title>
+  <meta name="description" content="Documentation - CARTO
 ">
 
-  <link rel="stylesheet" href="/full-reference-api/css/main.c5517da2.css">
-  <link rel="canonical" href="https://carto.com/full-reference-api/cartojs/guides/upgrade-considerations/">
-  <link rel="alternate" type="application/rss+xml" title="Full Reference API — CARTO" href="https://carto.com/full-reference-api/feed.xml">
+  <link rel="stylesheet" href="/documentation/css/main.5cdb2f21.css">
+  <link rel="canonical" href="https://carto.com/documentation/cartojs/guides/upgrade-considerations/">
+  <link rel="alternate" type="application/rss+xml" title="Documentation — CARTO" href="https://carto.com/documentation/feed.xml">
 
-  <meta property="og:title" content="Full Reference API — CARTO"/>
-  <meta property="og:description" content="Full Reference API - CARTO
+  <meta property="og:title" content="Documentation — CARTO"/>
+  <meta property="og:description" content="Documentation - CARTO
 ">
   <meta property="og:type" content="website"/>
-  <meta property="og:url" content="/full-reference-api/"/>
-<!--   <meta property="og:image" content="/full-reference-api/img/carto-icon.png"/> -->
+  <meta property="og:url" content="/documentation/"/>
+<!--   <meta property="og:image" content="/documentation/img/carto-icon.png"/> -->
   <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700' rel='stylesheet' type='text/css'>
   <link href='https://fonts.googleapis.com/css?family=Montserrat:400,500,600,700' rel='stylesheet' type='text/css'>
   <link href='https://fonts.googleapis.com/css?family=Overpass+Mono:300,400,600,700' rel='stylesheet' type='text/css'>
@@ -27,11 +27,11 @@
 
 
   <body class="">
-   <header class="header is-bgDocsPurple js-Header" >
-    <nav class="Navbar js-Navbar">
-  <div class="Navbar-inner container">
+   <header class="header js-Header" >
+  <nav class="Navbar js-Navbar is-bgDocsPurple">
+  <div class="Navbar-inner u-lspace--12 u-rspace--12">
     <div class="Navbar-header">
-      <a class="Logo js-Navbar-logo u-rspace--40" href="/full-reference-api/">
+      <a class="Logo js-Navbar-logo u-rspace--40" href="/documentation/">
         <div class="Logo--negative">
           <svg width="92px" height="36px" viewBox="0 0 92 36" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
   <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
@@ -61,7 +61,7 @@
       </a>
 
 
-    <div class="Navbar-collapse">
+    <div class="Navbar-collapse" style="display: none;">
       <ul class="Navbar-list">
         <li class="Navbar-item">
           <a href="https://carto.com" class="Navbar-link title is-regular is-small">
@@ -70,7 +70,7 @@
         </li>
 
         <li class="Navbar-item">
-          <a href="/full-reference-api/" class="Navbar-link title is-regular is-small is-bold">
+          <a href="/documentation/" class="Navbar-link title is-regular is-small is-bold">
             Documentation
           </a>
         </li>
@@ -81,9 +81,7 @@
           </a>
         </li>
       </ul>
-
     </div>
-
 
   <div class="Navbar-buttonMenu js-Navbar-button">
       <span></span>
@@ -97,59 +95,62 @@
   <div class="NavbarMobile js-Navbar js-Navbar-mobile">
     <ul class="NavbarMobile-collapse js-ScrollbarY">
       <li class="Navbar-item">
-        <a href="/full-reference-api/" class="Navbar-link">
+        <a href="/documentation/" class="Navbar-link">
           <span class="title u-negative">Home</span>
         </a>
       </li>
       <li class="Navbar-item">
-        <a href="/full-reference-api/faqs/" class="Navbar-link">
+        <a href="/documentation/faqs/" class="Navbar-link">
           <span class="title u-negative">Documentation</span>
         </a>
       </li>
       <li class="Navbar-item">
-        <a href="/full-reference-api/docs/" class="Navbar-link">
+        <a href="/documentation/docs/" class="Navbar-link">
           <span class="title u-negative">Plans & Pricing</span>
         </a>
       </li>
   </div>
 
+  <div class="Navbar-buttonMenu ctas-menu u-rspace--8">
+      <ul class="Navbar-list">
+        <li><a class="is-txtWhite is-regular" href="https://carto.com/pricing/"><span>View Plans & Pricing</span></a></li>
+        <li class="u-lspace--24"><a class="typeform-share button button--small is-negative Navbar-link Navbar-button" href="https://cartohq.typeform.com/to/mH6RRl" data-mode="popup" target="_blank"><span>Send Feedback</span></a> <script> (function() { var qs,js,q,s,d=document, gi=d.getElementById, ce=d.createElement, gt=d.getElementsByTagName, id="typef_orm_share", b="https://embed.typeform.com/"; if(!gi.call(d,id)){ js=ce.call(d,"script"); js.id=id; js.src=b+"embed.js"; q=gt.call(d,"script")[0]; q.parentNode.insertBefore(js,q) } })() </script></li>
+        <a href="/request-live-demo/" class="button button--small is-baseGreyOutline Navbar-link Navbar-buttonFixed js-Action--NAVdemo"> <span>Request a Demo</span> </a>
+      </ul>
+  </div>
+
   <!-- End Navbar mobile -->
-
-
 </nav>
 
+
   
-    <div class="small-header">
+    <div class="small-header bgSoftGrey">
       <div class="grid container u-noPadding">
-        <div class="grid-cell grid-cell--col8">
-          <h1 class="title is-subheader is-txtWhite u-vspace--24">CARTO.js V4 Beta Release</h1>
+        <div class="grid-cell grid-cell--col10">
+          <h1 class="title is-subheader u-vspace--12 is-Purple">CARTO.js 4.0 <svg width="76" height="16" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><rect id="a" width="76" height="16" rx="2"/></defs><g fill="none" fill-rule="evenodd"><use fill="#F9F9F9" xlink:href="#a"/><rect stroke="#DDD" x=".5" y=".5" width="75" height="15" rx="2"/><path d="M4.942 4.861h2.12c.983 0 1.693.144 2.13.43.439.286.658.739.658 1.357 0 .417-.108.764-.323 1.04-.215.277-.524.451-.927.523v.049c.5.094.87.28 1.106.559.236.278.354.655.354 1.13 0 .641-.224 1.144-.672 1.507-.447.363-1.07.544-1.867.544H4.942V4.861zm1.167 2.95h1.123c.489 0 .845-.078 1.07-.232.224-.155.337-.418.337-.789 0-.335-.122-.578-.364-.728-.243-.15-.628-.224-1.155-.224H6.11V7.81zm0 .947v2.26h1.24c.489 0 .858-.093 1.107-.28.249-.187.373-.483.373-.886 0-.372-.127-.647-.38-.826-.255-.179-.64-.268-1.158-.268H6.109zM15.582 12h-4.038V4.861h4.038v.987h-2.871V7.79h2.69v.977h-2.69v2.24h2.871V12zm4.009 0h-1.167V5.862h-2.1v-1h5.366v1h-2.1V12zm6.924 0l-.713-1.982h-2.73L22.374 12h-1.23l2.67-7.168h1.27L27.754 12h-1.24zm-1.02-2.988l-.67-1.944c-.049-.13-.116-.335-.202-.615-.087-.28-.146-.485-.179-.615-.088.4-.216.838-.385 1.313l-.645 1.86h2.08zm6.967-.83h.81c.544 0 .938-.101 1.182-.303.244-.202.366-.501.366-.899 0-.403-.132-.693-.395-.869-.264-.175-.661-.263-1.192-.263h-.771v2.334zm0 .966V12h-1.167V4.861h2.017c.92 0 1.603.173 2.045.518.443.345.664.866.664 1.562 0 .89-.462 1.522-1.386 1.9L36.65 12h-1.328l-1.709-2.852h-1.152zM41.725 12h-4.038V4.861h4.038v.987h-2.871V7.79h2.69v.977h-2.69v2.24h2.87V12zm1.543 0V4.861h1.167V11h3.022v1h-4.19zm9.458 0h-4.038V4.861h4.038v.987h-2.872V7.79h2.69v.977h-2.69v2.24h2.872V12zm5.971 0l-.713-1.982h-2.73L54.558 12h-1.23l2.67-7.168h1.27L59.937 12h-1.24zm-1.02-2.988l-.67-1.944c-.048-.13-.116-.335-.202-.615-.086-.28-.145-.485-.178-.615-.088.4-.217.838-.386 1.313l-.644 1.86h2.08zm7.32 1.05c0 .634-.23 1.132-.69 1.494-.458.361-1.092.542-1.899.542-.807 0-1.468-.126-1.982-.376v-1.104c.325.153.671.274 1.037.361a4.4 4.4 0 0 0 1.023.132c.463 0 .804-.088 1.023-.263a.86.86 0 0 0 .33-.708.89.89 0 0 0-.303-.68c-.202-.185-.618-.404-1.25-.658-.65-.264-1.11-.565-1.377-.904-.267-.338-.4-.745-.4-1.22 0-.596.211-1.065.635-1.407.423-.341.99-.512 1.704-.512.683 0 1.364.15 2.04.449l-.37.952c-.635-.267-1.202-.4-1.7-.4-.377 0-.664.082-.859.246a.81.81 0 0 0-.293.652c0 .186.04.344.117.476.078.132.207.257.386.374.179.117.501.272.967.464.524.218.908.421 1.152.61.244.189.423.402.537.64.114.237.171.517.171.84zM70.415 12h-4.038V4.861h4.038v.987h-2.871V7.79h2.69v.977h-2.69v2.24h2.871V12z" fill="#BABEC0"/></g></svg> </h1>
+          <p class="title is-caption is-regular u-vspace--32">Integrate interactive maps and location data into your web applications and websites.</p>
         </div>
         <div class="grid-cell grid-cell--col12">
           <div class="Navbar-collapse menu-subhome">
             <ul class="Navbar-list grid-cell--col10">
               <li class="Navbar-item ">
-                <a href="/full-reference-api/cartojs/" class="Navbar-link title is-small">Overview</a>
+                <a href="/documentation/cartojs/" class="Navbar-link title is-small">Overview</a>
               </li>
 
               <li class="Navbar-item ">
-                <a href="/full-reference-api/cartojs/guides/" class="Navbar-link title is-small">Guides</a>
+                <a href="/documentation/cartojs/guides/quickstart/" class="Navbar-link title is-small">Guides</a>
               </li>
 
               <li class="Navbar-item ">
-                <a href="/full-reference-api/cartojs/docs/" class="Navbar-link title is-small">Reference</a>
+                <a href="/documentation/cartojs/docs/" class="Navbar-link title is-small">Reference</a>
               </li>
 
               <li class="Navbar-item ">
-                <a href="/full-reference-api/cartojs/examples/" class="Navbar-link title is-small">Examples</a>
+                <a href="/documentation/cartojs/examples/" class="Navbar-link title is-small">Examples</a>
               </li>
 
               <li class="Navbar-item ">
-                <a href="/full-reference-api/cartojs/support/" class="Navbar-link title is-small">Support</a>
-              </li>
-            </ul>
-            <ul class="Navbar-list grid-cell grid-cell--col2">
-              <li class="Navbar-item u-alignRight">
-                <a href="#" class="Navbar-link title is-small">Send Feedback</a>
+                <a href="/documentation/cartojs/support/" class="Navbar-link title is-small">Support</a>
               </li>
             </ul>
         </div>
@@ -162,171 +163,271 @@
 
 
 
-   <div class="grid container u-tspace--80">
+   <div class="grid u-vspace--48">
          <!-- SIDEBAR -->
-<div class="grid-cell grid-cell--col4">
-  <ul class="u-tspace--48">
+<div class="grid-cell grid-cell--col2 is-MenuLeft">
+  <ul class="u-tspace--32">
     <li class="u-vspace--16">
-      <a class="title is-caption is-regular" href="/full-reference-api/cartojs/guides/quickstart/">Quickstart</a>
+      <a class="title is-small is-regular" href="/documentation/cartojs/guides/quickstart/">Quickstart</a>
     </li>
     <li class="u-vspace--16">
-      <a class="title is-caption is-regular" href="/full-reference-api/cartojs/guides/upgrade-considerations/">Upgrade Considerations</a>
+      <a class="title is-small  is-current" href="/documentation/cartojs/guides/upgrade-considerations/">Upgrade Considerations</a>
     </li>
   </ul>
 </div>
-        <div class="grid-cell grid-cell--col8 guide">
+        <div class="grid-cell grid-cell--col7 guide u-tspace--32 u-lspace--24">
         <h2 id="upgrade-considerations-guide">Upgrade Considerations Guide</h2>
 
-<p>This document is intended for existing developers who have used <a href="https://cartodb.github.io/full-reference-api/cartojs/docs/#versioning">previous versions</a> of CARTO.js.</p>
+<p>This document is intended for existing developers who have used <a href="/documentation/cartojs/docs/#versioning">previous versions</a> of CARTO.js.</p>
 
 <h3 id="about-this-guide">About this Guide</h3>
 
 <p>This guide describes how the CARTO.js library has changed to support additional functionality. It outlines the basic workflow for creating an application and includes an example of updating an old application using the new library.</p>
 
-<p><strong>Note</strong>: A full reference library is in the process of being built. As we continue to enhance CARTO.js, supported code will be maintained in <a href="/full-reference-api/cartojs/docs/">this section</a>. At a high-level, the workflow consists of:</p>
+<p><strong>Note</strong>: A full reference library is in the process of being built. As we continue to enhance CARTO.js, supported code will be maintained in the <a href="/documentation/cartojs/docs/">Reference</a>.</p>
+
+<p>At a high-level, the workflow consists of:</p>
 
 <ol>
-  <li>Define the client <code class="highlighter-rouge">new carto.Client</code></li>
-  <li><code class="highlighter-rouge">addLayers</code></li>
-  <li><code class="highlighter-rouge">addDataviews</code></li>
-  <li><code class="highlighter-rouge">getLayers</code></li>
-  <li><code class="highlighter-rouge">getDataviews</code></li>
-  <li>Add dataset as the source <code class="highlighter-rouge">carto.source.dataset</code></li>
-  <li>Add SQL to filter data <code class="highlighter-rouge">carto.source.sql</code></li>
-  <li><code class="highlighter-rouge">getLayers</code> (which essentially publishes the app)</li>
-</ol>
-
-<ul>
-  <li>
-    <p><strong>Map Workflow</strong>: <code class="highlighter-rouge">new carto.Client</code> is the main entry point for building your application. This enables you to communicate between your app and your CARTO account by using your API Key. This enhancement clearly identifies client requests separate from visualization requests.</p>
-  </li>
-  <li>
-    <p><strong><code class="highlighter-rouge">createVis</code></strong>: The current beta of CARTO.js only includes a JavaScript library, it does not include <code class="highlighter-rouge">creatVis</code> components to maintain your app. A future enhancement of the library will include functionality for maintaining your core application.</p>
-  </li>
-  <li>
-    <p><strong><code class="highlighter-rouge">Dataview</code></strong>: A Dataview enables you to create different views of data stored in a table. CARTO.js uses <code class="highlighter-rouge">Dataviews</code> to add interactive widgets for viewing and filtering map data.</p>
-  </li>
-  <li>
-    <p><strong>SQL API Integration</strong>: CARTO.js and direct access to the <a href="https://carto.com/docs/carto-engine/sql-api/">SQL API</a> to manage datasets vary, depending on the type of class that you define in the client. While you can use <code class="highlighter-rouge">carto.source.dataset</code> and <code class="highlighter-rouge">carto.source.sql</code> interchangeably, be mindful of the differences in behavior.:</p>
-
+  <li>Define the client parameters to manage layers and dataviews:
     <ul>
-      <li>
-        <p><a href="https://cartodb.github.io/full-reference-api/cartojs/docs/#cartosourcedataset"><code class="highlighter-rouge">carto.source.dataset</code></a> is the basic class used to identify the datasource for layers and dataviews. <em>It does not filter data</em>. Alternatively, you can modify JavaScript code using external libraries (such as JQery, Axios, Request, etc.) with the SQL API.</p>
-      </li>
-      <li>
-        <p><a href="https://cartodb.github.io/full-reference-api/cartojs/docs/#cartosourcesql"><code class="highlighter-rouge">carto.source.SQL</code></a> also identifies the datasource for layers and dataviews and <em>includes filtering</em> functionality. Since widgets not only filter data, they also update styling and initiate analysis, this advanced class maintains an independent SQL source for <code class="highlighter-rouge">Dataviews</code> with CARTO.js, which has a dependency on the <a href="https://carto.com/docs/carto-engine/maps-api/">Maps API</a>.</p>
-      </li>
+      <li><a href="/documentation/cartojs/docs/#cartoclient"><code class="highlighter-rouge">new carto.Client</code></a></li>
+      <li><a href="/documentation/cartojs/docs/#cartoclientaddlayer"><code class="highlighter-rouge">addLayers</code></a></li>
+      <li><a href="/documentation/cartojs/docs/#cartoclientadddataview"><code class="highlighter-rouge">addDataview</code></a> or <a href="/documentation/cartojs/docs/#cartoclientadddataviews"><code class="highlighter-rouge">addDataviews</code></a></li>
+      <li><a href="/documentation/cartojs/docs/#cartoclientgetdataviews"><code class="highlighter-rouge">getDataviews</code></a></li>
     </ul>
   </li>
-</ul>
+  <li>Define the Base data source objects:
+    <ul>
+      <li>Add dataset as the source <a href="/documentation/cartojs/docs/#cartosourcedataset"><code class="highlighter-rouge">carto.source.dataset</code></a></li>
+      <li>Add SQL to filter data <a href="/documentation/cartojs/docs/#cartosourcesql"><code class="highlighter-rouge">carto.source.sql</code></a></li>
+    </ul>
+  </li>
+  <li>Publish the App:
+    <ul>
+      <li><a href="/documentation/cartojs/docs/#cartoclientgetlayers"><code class="highlighter-rouge">getLayers</code></a></li>
+    </ul>
+  </li>
+</ol>
+
+<p>You should understand the following changes in concept before you begin.</p>
+
+<h4 id="dataset-privacy">Dataset Privacy</h4>
+
+<p>Since we are still working on the Authentication feature, which is directly related to dataset privacy, datasets must be public when testing the Beta library. A future enhancement will include the ability to work with private data. View the <a href="https://cartodb.github.io/documentation/cartojs/support/faq.html">FAQs</a> for temporary limitations and known issues.</p>
+
+<h4 id="map-workflow">Map Workflow</h4>
+
+<p><code class="highlighter-rouge">new carto.Client</code> is the main entry point for building your application. This enables you to communicate between your app and your CARTO account by using your API Key. This enhancement clearly identifies client requests separate from visualization requests.</p>
+
+<h4 id="createvis"><code class="highlighter-rouge">createVis</code></h4>
+
+<p>The current beta of CARTO.js only includes a JavaScript library, it does not include <code class="highlighter-rouge">creatVis</code> components to maintain your app. A future enhancement of the library will include functionality for maintaining your core application.</p>
+
+<h4 id="dataview"><code class="highlighter-rouge">Dataview</code></h4>
+
+<p>A Dataview enables you to create different views of data stored in a table. CARTO.js uses <code class="highlighter-rouge">Dataviews</code> to add interactive widgets for viewing and filtering map data.</p>
+
+<h4 id="sql-api-integration">SQL API Integration</h4>
+
+<p>CARTO.js no longer includes a client for the SQL API. Developers looking to get data from their CARTO account can query SQL API with AJAX or the new <a href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API">JS Fetch API</a>.</p>
 
 <h2 id="upgrading-an-existing-application">Upgrading an Existing Application</h2>
 
-<p>Suppose you have an app that was created with an earlier version of CARTO.js. This example guides you through the process of updating library components so that the legacy application works with the updated library.</p>
+<p>Suppose you have an app that was created with an earlier version of CARTO.js? This guide provides an example of CARTO.js components showing the old code modified with updated code.</p>
 
-<p><strong>Note</strong> Since we are still working on the Authentication feature, which is directly related to dataset privacy, datasets must be public when testing the Beta library. A future enhancement will include the ability to work with private data. View the <a href="https://cartodb.github.io/full-reference-api/cartojs/support/faq.html">FAQs</a> for temporary limitations and known issues.</p>
+<p>The following example shows the application skeleton using version 3.15 of CARTO.js.</p>
 
-<!---Writer Note_csobier: TO DO: Will provide an example with multiple layers and an existing CLICK Pop-Up information window. The task is to update the map and add a widget component- that should suffice for this upgrade guide. WAITING FOR EXAMPLE RESOURCE FROM STUART-->
+<div class="language-html highlighter-rouge"><pre class="highlight"><code><span class="cp">&lt;!DOCTYPE html&gt;</span>
+<span class="nt">&lt;html&gt;</span>
 
-<h3 id="requesting-an-api-key"><a href="https://cartodb.github.io/full-reference-api/cartojs/guides/#api">Requesting an API Key</a></h3>
+<span class="nt">&lt;head&gt;</span>
+    <span class="nt">&lt;meta</span> <span class="na">name=</span><span class="s">"viewport"</span> <span class="na">content=</span><span class="s">"initial-scale=1.0"</span> <span class="nt">/&gt;</span>
+    <span class="nt">&lt;meta</span> <span class="na">charset=</span><span class="s">"utf-8"</span> <span class="nt">/&gt;</span>
+     <span class="c">&lt;!-- include CartoDB.js CSS library --&gt;</span>
+     <span class="nt">&lt;link</span> <span class="na">rel=</span><span class="s">"stylesheet"</span> <span class="na">href=</span><span class="s">"http://libs.cartocdn.com/cartodb.js/v3/3.15/themes/css/cartodb.css"</span> <span class="nt">/&gt;</span>
+     <span class="c">&lt;!-- include CartoDB.js library --&gt;</span>
+     <span class="nt">&lt;script </span><span class="na">src=</span><span class="s">"http://libs.cartocdn.com/cartodb.js/v3/3.15/cartodb.js"</span><span class="nt">&gt;&lt;/script&gt;</span>
+    <span class="nt">&lt;style&gt;</span>
+        <span class="nt">body</span> <span class="p">{</span>
+            <span class="nl">margin</span><span class="p">:</span> <span class="m">0</span><span class="p">;</span>
+            <span class="nl">padding</span><span class="p">:</span> <span class="m">0</span><span class="p">;</span>
+        <span class="p">}</span>
 
-<p>CARTO.js 4.0 requires using an API Key. From your CARTO dashboard, click <a href="https://carto.com/login"><em>Your API keys</em></a> from the avatar drop-down menu to view your uniquely generated API Key for managing data with CARTO Engine.</p>
+        <span class="nf">#map</span> <span class="p">{</span>
+            <span class="nl">position</span><span class="p">:</span> <span class="nb">absolute</span><span class="p">;</span>
+            <span class="nl">height</span><span class="p">:</span> <span class="m">100%</span><span class="p">;</span>
+            <span class="nl">width</span><span class="p">:</span> <span class="m">100%</span><span class="p">;</span>
+        <span class="p">}</span>
+    <span class="nt">&lt;/style&gt;</span>
+<span class="nt">&lt;/head&gt;</span>
 
-<!---Writer Note_csobier: Using shared include files for duplicate content does not work. As per our docs strategy, avoid writing duplicate content across multiple assets and use hyperlinks until using shared content is supported
+<span class="nt">&lt;body&gt;</span>
+    <span class="nt">&lt;div</span> <span class="na">id=</span><span class="s">"map"</span><span class="nt">&gt;&lt;/div&gt;</span>
+    <span class="nt">&lt;script&gt;</span>
+        <span class="kr">const</span> <span class="nx">map</span> <span class="o">=</span> <span class="nx">L</span><span class="p">.</span><span class="nx">map</span><span class="p">(</span><span class="s1">'map'</span><span class="p">).</span><span class="nx">setView</span><span class="p">([</span><span class="mi">30</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="mi">3</span><span class="p">);</span>
 
-### Importing Datasets
+        <span class="nx">L</span><span class="p">.</span><span class="nx">tileLayer</span><span class="p">(</span><span class="s1">'https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}.png'</span><span class="p">,</span> <span class="p">{</span>
+            <span class="na">maxZoom</span><span class="p">:</span> <span class="mi">18</span>
+        <span class="p">}).</span><span class="nx">addTo</span><span class="p">(</span><span class="nx">map</span><span class="p">);</span>
 
-### Setting up the Map
+        <span class="nx">cartodb</span><span class="p">.</span><span class="nx">createLayer</span><span class="p">(</span><span class="nx">map</span><span class="p">,</span> <span class="p">{</span>
+      <span class="na">user_name</span><span class="p">:</span> <span class="s1">'YOUR_USER_NAME'</span><span class="p">,</span>
+      <span class="na">type</span><span class="p">:</span> <span class="s1">'cartodb'</span><span class="p">,</span>
+      <span class="na">sublayers</span><span class="p">:</span> <span class="p">[</span>
 
-#### Application Skeleton
+        <span class="p">{</span>
+           <span class="na">type</span><span class="p">:</span> <span class="s2">"mapnik"</span><span class="p">,</span>
+           <span class="na">sql</span><span class="p">:</span> <span class="s1">'select * from populated_places_spf'</span><span class="p">,</span>
+           <span class="na">cartocss</span><span class="p">:</span> <span class="s1">'#populated_places_spf[adm0name = "Spain"]{ marker-fill: #fbb4ae; marker-allow-overlap: true;}#populated_places_spf[adm0name = "Portugal"]{ marker-fill: #ccebc5; marker-allow-overlap: true;}#populated_places_spf[adm0name = "France"]{ marker-fill: #b3cde3; marker-allow-overlap: true;}'</span>
+        <span class="p">}</span>
+      <span class="p">]</span>
+    <span class="p">})</span>
+  <span class="p">.</span><span class="nx">addTo</span><span class="p">(</span><span class="nx">map</span><span class="p">);</span>
+    <span class="nt">&lt;/script&gt;</span>
+<span class="nt">&lt;/body&gt;</span>
 
-#### Creating the Leaflet Map
+<span class="nt">&lt;/html&gt;</span>
+</code></pre>
+</div>
 
-#### Adding Basemap and Label Layers
+<p>In order to make this example work with version 4.0 of CARTO.js, modify the code as follows:</p>
 
-### Defining a `carto.Client`
+<div class="language-html highlighter-rouge"><pre class="highlight"><code><span class="cp">&lt;!DOCTYPE html&gt;</span>
+<span class="nt">&lt;html&gt;</span>
 
-### Displaying Data on the Map
+<span class="nt">&lt;head&gt;</span>
+    <span class="nt">&lt;meta</span> <span class="na">name=</span><span class="s">"viewport"</span> <span class="na">content=</span><span class="s">"initial-scale=1.0"</span> <span class="nt">/&gt;</span>
+    <span class="nt">&lt;meta</span> <span class="na">charset=</span><span class="s">"utf-8"</span> <span class="nt">/&gt;</span>
+    <span class="c">&lt;!-- Include Leaflet --&gt;</span>
+    <span class="nt">&lt;script </span><span class="na">src=</span><span class="s">"https://unpkg.com/leaflet@1.2.0/dist/leaflet.js"</span><span class="nt">&gt;&lt;/script&gt;</span>
+    <span class="nt">&lt;link</span> <span class="na">href=</span><span class="s">"https://unpkg.com/leaflet@1.2.0/dist/leaflet.css"</span> <span class="na">rel=</span><span class="s">"stylesheet"</span><span class="nt">&gt;</span>
+    <span class="c">&lt;!-- Include CARTO.js --&gt;</span>
+    <span class="nt">&lt;script </span><span class="na">src=</span><span class="s">"http://libs.cartocdn.com/carto.js/%VERSION%/carto.min.js"</span><span class="nt">&gt;&lt;/script&gt;</span>
+    <span class="nt">&lt;style&gt;</span>
+        <span class="nt">body</span> <span class="p">{</span>
+            <span class="nl">margin</span><span class="p">:</span> <span class="m">0</span><span class="p">;</span>
+            <span class="nl">padding</span><span class="p">:</span> <span class="m">0</span><span class="p">;</span>
+        <span class="p">}</span>
 
-### Defining Layers
+        <span class="nf">#map</span> <span class="p">{</span>
+            <span class="nl">position</span><span class="p">:</span> <span class="nb">absolute</span><span class="p">;</span>
+            <span class="nl">height</span><span class="p">:</span> <span class="m">100%</span><span class="p">;</span>
+            <span class="nl">width</span><span class="p">:</span> <span class="m">100%</span><span class="p">;</span>
+        <span class="p">}</span>
+    <span class="nt">&lt;/style&gt;</span>
+<span class="nt">&lt;/head&gt;</span>
 
-#### Adding Layers to the Client
+<span class="nt">&lt;body&gt;</span>
+    <span class="nt">&lt;div</span> <span class="na">id=</span><span class="s">"map"</span><span class="nt">&gt;&lt;/div&gt;</span>
+    <span class="nt">&lt;script&gt;</span>
+        <span class="kr">const</span> <span class="nx">map</span> <span class="o">=</span> <span class="nx">L</span><span class="p">.</span><span class="nx">map</span><span class="p">(</span><span class="s1">'map'</span><span class="p">).</span><span class="nx">setView</span><span class="p">([</span><span class="mi">30</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="mi">3</span><span class="p">);</span>
 
-#### Adding Layers to the Map
+        <span class="nx">L</span><span class="p">.</span><span class="nx">tileLayer</span><span class="p">(</span><span class="s1">'https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}.png'</span><span class="p">,</span> <span class="p">{</span>
+            <span class="na">maxZoom</span><span class="p">:</span> <span class="mi">18</span>
+        <span class="p">}).</span><span class="nx">addTo</span><span class="p">(</span><span class="nx">map</span><span class="p">);</span>
 
-### Setting up Tooltips
+        <span class="c1">// define client</span>
+        <span class="kr">const</span> <span class="nx">client</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Client</span><span class="p">({</span>
+            <span class="na">apiKey</span><span class="p">:</span> <span class="s1">'YOUR_API_KEY'</span><span class="p">,</span>
+            <span class="na">username</span><span class="p">:</span> <span class="s1">'YOUR_USER_NAME'</span>
+        <span class="p">});</span>
+        <span class="c1">// define source of data =&gt; dataset of your account</span>
+        <span class="kr">const</span> <span class="nx">source</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">source</span><span class="p">.</span><span class="nx">Dataset</span><span class="p">(</span><span class="err">`</span><span class="nx">populated_places_spf</span><span class="err">`</span><span class="p">);</span>
+        <span class="c1">// define CartoCSS code to style data on map</span>
+        <span class="kr">const</span> <span class="nx">style</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">CartoCSS</span><span class="p">(</span><span class="err">`</span>
+            <span class="err">#</span><span class="nx">layer</span><span class="p">[</span><span class="nx">adm0name</span> <span class="o">=</span> <span class="s2">"Spain"</span><span class="p">]{</span>
+                <span class="nx">marker</span><span class="o">-</span><span class="nx">fill</span><span class="err">:</span> <span class="err">#</span><span class="nx">fbb4ae</span><span class="p">;</span>
+                <span class="nx">marker</span><span class="o">-</span><span class="nx">allow</span><span class="o">-</span><span class="nx">overlap</span><span class="err">:</span> <span class="kc">true</span><span class="p">;</span>
+            <span class="p">}</span>
+            <span class="err">#</span><span class="nx">layer</span><span class="p">[</span><span class="nx">adm0name</span> <span class="o">=</span> <span class="s2">"Portugal"</span><span class="p">]{</span>
+                <span class="nx">marker</span><span class="o">-</span><span class="nx">fill</span><span class="err">:</span> <span class="err">#</span><span class="nx">ccebc5</span><span class="p">;</span>
+                <span class="nx">marker</span><span class="o">-</span><span class="nx">allow</span><span class="o">-</span><span class="nx">overlap</span><span class="err">:</span> <span class="kc">true</span><span class="p">;</span>
+            <span class="p">}</span>
+            <span class="err">#</span><span class="nx">layer</span><span class="p">[</span><span class="nx">adm0name</span> <span class="o">=</span> <span class="s2">"France"</span><span class="p">]{</span>
+                <span class="nx">marker</span><span class="o">-</span><span class="nx">fill</span><span class="err">:</span> <span class="err">#</span><span class="nx">b3cde3</span><span class="p">;</span>
+                <span class="nx">marker</span><span class="o">-</span><span class="nx">allow</span><span class="o">-</span><span class="nx">overlap</span><span class="err">:</span> <span class="kc">true</span><span class="p">;</span>
+            <span class="p">}</span><span class="err">`</span><span class="p">);</span>
+        <span class="c1">// create CARTO layer from source and style variables</span>
+        <span class="kr">const</span> <span class="nx">Cartolayer</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">layer</span><span class="p">.</span><span class="nx">Layer</span><span class="p">(</span><span class="nx">source</span><span class="p">,</span> <span class="nx">style</span><span class="p">);</span>
 
-Show/Hide map layers via Leaflet.
-Show/Hide Pop-Up Information windows (tooltips) via LeafLet
+        <span class="c1">// add CARTO layer to the client</span>
+        <span class="nx">client</span><span class="p">.</span><span class="nx">addLayer</span><span class="p">(</span><span class="nx">Cartolayer</span><span class="p">);</span>
 
-### Creating a Widget
+        <span class="c1">// get tile from client and add them to the map object</span>
+        <span class="nx">client</span><span class="p">.</span><span class="nx">getLeafletLayer</span><span class="p">().</span><span class="nx">addTo</span><span class="p">(</span><span class="nx">map</span><span class="p">);</span>
+    <span class="nt">&lt;/script&gt;</span>
+<span class="nt">&lt;/body&gt;</span>
 
-Creating a widget consists of several steps:
+<span class="nt">&lt;/html&gt;</span>
+</code></pre>
+</div>
 
-1. Define the type of widget.
-2. Listen to changes on the `Dataview`.
-3. Add `Dataview` to the Client.
+<h4 id="conclusion">Conclusion</h4>
 
-### Conclusion-->
+<p>For more details about how to use CARTO.js, view the Examples section for specific features of CARTO.js in action.</p>
 
         </div>
 
    </div>
 
     
-        <section class="Section bgSoftGrey footer-doc">
+        <section class="section bgSoftGrey footer-doc">
   <div class="grid-cell grid-cell--col12 grid-cell--col12--mobile">
     <div class="grid container u-vspace--48">
-      <div class="grid-cell grid-cell--col5 grid-cell--col12--mobile u-vspace--24">
+      <div class="grid-cell grid-cell--col6 grid-cell--col12--mobile u-vspace--24">
         <h4 class="title is-subtitle u-vspace--8">Help</h4>
-        <p class="is-caption">You can <a href="">contact us</a> or find answers to your own questions in our different channels. He are here to help you.</p>
+        <p class="is-caption">You can contact us or find answers to questions in our different channels. We are here to help.</p>
+        <a href="/documentation/cartojs/support/faq" class="buttonLink is-Green u-tspace--24">
+          <svg width="8px" height="7px" viewBox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+              <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                  <path class="buttonLink-media" d="M1.52245273,3.04854764 L3.68776506,0.883235307 C3.88225492,0.688745449 3.88821988,0.353713791 3.68525771,0.15075162 C3.4882313,-0.0462747862 3.15435142,-0.053333131 2.95277402,0.148244267 L0.147793654,2.95322464 C0.0109867585,3.09003153 -0.0325396573,3.29637729 0.0243152648,3.47738142 C-0.0325396573,3.65838554 0.0109867585,3.8647313 0.147793654,4.00153819 L2.95277402,6.80651857 C3.15435142,7.00809596 3.4882313,7.00103762 3.68525771,6.80401121 C3.88821988,6.60104904 3.88225492,6.26601738 3.68776506,6.07152753 L1.70421948,4.08798194 L7.99996393,4.08798194 L7.99996393,3.04854764 L1.52245273,3.04854764 Z" id="Combined-Shape" fill="#80D100" transform="translate(3.999982, 3.477381) scale(-1, 1) translate(-3.999982, -3.477381) "></path>
+              </g>
+          </svg>
+          Contact Us
+        </a>
       </div>
-      <div class="grid-cell grid-cell--col2 grid-cell--col12--mobile u-vspace--24">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/e/e7/Vertical-line.png" />
-      </div>
-      <div class="grid-cell grid-cell--col5 grid-cell--col12--mobile u-vspace--24">
+      <div class="grid-cell grid-cell--col6 grid-cell--col12--mobile u-vspace--24">
         <h4 class="title is-subtitle u-vspace--8">Contribute</h4>
-        <p class="is-caption">We are an Open Source company, so we are more than happy when <a href="">you contribute</a> to our projects. We build the future together.</p>
+        <p class="is-caption">Contribute to our open-source CARTO.js Github repository. Let's build the future together.</p>
+        <a href="https://github.com/CartoDB/cartodb.js" class="buttonLink is-Green u-tspace--24">
+          <svg width="8px" height="7px" viewBox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+              <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                  <path class="buttonLink-media" d="M1.52245273,3.04854764 L3.68776506,0.883235307 C3.88225492,0.688745449 3.88821988,0.353713791 3.68525771,0.15075162 C3.4882313,-0.0462747862 3.15435142,-0.053333131 2.95277402,0.148244267 L0.147793654,2.95322464 C0.0109867585,3.09003153 -0.0325396573,3.29637729 0.0243152648,3.47738142 C-0.0325396573,3.65838554 0.0109867585,3.8647313 0.147793654,4.00153819 L2.95277402,6.80651857 C3.15435142,7.00809596 3.4882313,7.00103762 3.68525771,6.80401121 C3.88821988,6.60104904 3.88225492,6.26601738 3.68776506,6.07152753 L1.70421948,4.08798194 L7.99996393,4.08798194 L7.99996393,3.04854764 L1.52245273,3.04854764 Z" id="Combined-Shape" fill="#80D100" transform="translate(3.999982, 3.477381) scale(-1, 1) translate(-3.999982, -3.477381) "></path>
+              </g>
+          </svg>
+          Contribute
+        </a>
       </div>
     </div>
     <ul class="grid container">
-      <li class="grid-cell grid-cell--col3 grid-cell--col12--mobile u-vspace--24">
-        <p class="is-caption"><a href="">Stackoverflow</a> <span>Ask a question...</span></p>
+      <li class="grid-cell grid-cell--col3 grid-cell--col12--mobile u-vspace--24 u-tspace--48">
+        <p class="title is-caption"><a href="https://gis.stackexchange.com/questions/tagged/carto">Stackoverflow</a></p> <p class="text is-small is-txtTypo0">Ask a question</p>
       </li>
-      <li class="grid-cell grid-cell--col3 grid-cell--col12--mobile u-vspace--24">
-        <p class="is-caption"><a href="">Github</a> <span>Find or contribute issues...</span></p>
+      <li class="grid-cell grid-cell--col3 grid-cell--col12--mobile u-vspace--24 u-tspace--48">
+        <p class="title is-caption"><a href="https://github.com/CartoDB/cartodb.js">Github</a></p> <p class="text is-small is-txtTypo0">Contribute to CARTO.</p>
       </li>
-      <li class="grid-cell grid-cell--col3 grid-cell--col12--mobile u-vspace--24">
-        <p class="is-caption"><a href="">Blog</a> <span>Read technical posts...</span></p>
+      <li class="grid-cell grid-cell--col3 grid-cell--col12--mobile u-vspace--24 u-tspace--48">
+        <p class="title is-caption"><a href="https://carto.com/blog/inside/">Blog</a></p> <p class="text is-small is-txtTypo0">Read technical posts</p>
       </li>
-      <li class="grid-cell grid-cell--col3 grid-cell--col12--mobile u-vspace--24">
-        <p class="is-caption"><a href="">Feedback</a> <span>Send your feedback...</span></p>
+      <li class="grid-cell grid-cell--col3 grid-cell--col12--mobile u-vspace--24 u-tspace--48">
+        <p class="title is-caption"><a class="typeform-share" href="https://cartohq.typeform.com/to/mH6RRl">Feedback</a><script> (function() { var qs,js,q,s,d=document, gi=d.getElementById, ce=d.createElement, gt=d.getElementsByTagName, id="typef_orm_share", b="https://embed.typeform.com/"; if(!gi.call(d,id)){ js=ce.call(d,"script"); js.id=id; js.src=b+"embed.js"; q=gt.call(d,"script")[0]; q.parentNode.insertBefore(js,q) } })() </script></p> <p class="text is-small is-txtTypo0"><span>Send feedback.</span></p>
       </li>
     </ul>
   </div>
-  <div class="grid Footer desktop--flex u-inner">
-    <div class="Footer-logo grid-cell grid-cell--col6 grid-cell--col3--tablet">
-      <svg width="82px" height="32px" viewBox="388 665 82 32" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-  <g id="logo" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" transform="translate(388.000000, 665.000000)">
-    <path d="M66,32 C74.836556,32 82,24.836556 82,16 C82,7.163444 74.836556,0 66,0 C57.163444,0 50,7.163444 50,16 C50,24.836556 57.163444,32 66,32 Z" id="Symbol" fill-opacity="0.100000001" fill="#162945"></path>
-    <path d="M5.7551281,21.4831351 C7.99692789,21.4831351 9.29251349,20.4759018 10.2532848,19.1078685 L8.12794217,17.5444018 C7.51654222,18.3111018 6.89058514,18.8222351 5.8279138,18.8222351 C4.40131393,18.8222351 3.39687117,17.5895018 3.39687117,16.0110018 L3.39687117,15.9809351 C3.39687117,14.4475351 4.40131393,13.1847351 5.8279138,13.1847351 C6.80324229,13.1847351 7.4728708,13.6808351 8.05515646,14.4174685 L10.1804991,12.7187018 C9.27795635,11.4408685 7.93869933,10.5388685 5.85702809,10.5388685 C2.77091408,10.5388685 0.5,12.9442018 0.5,16.0110018 L0.5,16.0410685 C0.5,19.1830351 2.84369979,21.4831351 5.7551281,21.4831351 L5.7551281,21.4831351 Z M15.0972624,21.2726685 L18.0523621,21.2726685 L18.7802192,19.3784685 L22.7252045,19.3784685 L23.4530616,21.2726685 L26.4809471,21.2726685 L22.1429189,10.6741685 L19.4207334,10.6741685 L15.0972624,21.2726685 Z M19.6099763,17.1084351 L20.7599904,14.1318351 L21.8954475,17.1084351 L19.6099763,17.1084351 Z M31.979996,21.2726685 L34.8040814,21.2726685 L34.8040814,18.0856018 L36.0559956,18.0856018 L38.1085526,21.2726685 L41.3547951,21.2726685 L38.9237525,17.6045351 C40.1902238,17.0483018 41.0199809,15.9809351 41.0199809,14.3573351 L41.0199809,14.3272685 C41.0199809,13.2899685 40.7142809,12.4932018 40.1174381,11.8768351 C39.4332524,11.1702685 38.356024,10.7493351 36.7984098,10.7493351 L31.979996,10.7493351 L31.979996,21.2726685 Z M34.8040814,15.8005351 L34.8040814,13.2599018 L36.6673956,13.2599018 C37.5990526,13.2599018 38.1958954,13.6808351 38.1958954,14.5227018 L38.1958954,14.5527685 C38.1958954,15.3194685 37.6281669,15.8005351 36.6819527,15.8005351 L34.8040814,15.8005351 Z M49.4450152,21.2726685 L52.2691007,21.2726685 L52.2691007,13.3050018 L55.3261004,13.3050018 L55.3261004,10.7493351 L46.4025727,10.7493351 L46.4025727,13.3050018 L49.4450152,13.3050018 L49.4450152,21.2726685 Z M66,21.5 C69.0375661,21.5 71.5,19.0375661 71.5,16 C71.5,12.9624339 69.0375661,10.5 66,10.5 C62.9624339,10.5 60.5,12.9624339 60.5,16 C60.5,19.0375661 62.9624339,21.5 66,21.5 Z" id="Logotype" fill="#162945"></path>
-  </g>
-</svg>
-      <p class="text is-small is-txtBaseGrey u-vspace--24">The contents described here are subject to CARTO's Terms of Service.</p>
-    </div>
-  </div>
 </section>
+
     
     
-    <script src="/full-reference-api/js/vendor.3566dd1f.js"></script>
+    <script src="/documentation/js/vendor.3566dd1f.js"></script>
 
 
-    <script src="/full-reference-api/js/hangaralpha.da9fc0c4.js"></script>
+    <script src="/documentation/js/hangaralpha.da9fc0c4.js"></script>
     
-    <script src="/full-reference-api/js/pshangaralpha.489c94d4.js"></script>
+    <script src="/documentation/js/pshangaralpha.489c94d4.js"></script>
 
 
-    <script src="/full-reference-api/js/main.b8a663f4.js"></script>
+    <script src="/documentation/js/main.3cda5f9c.js"></script>
     
   </body>
 
