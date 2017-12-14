@@ -14,8 +14,8 @@ module.exports = function (grunt) {
     baseurl: '/documentation',
     // tag: '@4.0.0-alpha.test',
     // branch: 'v4'
-    tag: 'v4.0.0-beta',
-    branch: 'wax-webpack'
+    tag: 'v4.0.0-beta.1',
+    branch: 'v4.0.0-beta.1'
 
   }
 
