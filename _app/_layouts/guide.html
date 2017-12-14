@@ -6,7 +6,6 @@
   <body class="">
    {% include header.html %}
 
-
    <div class="grid u-vspace--48">
         {% include cartojs/guide_sidebar.html %}
         <div class="grid-cell grid-cell--col7 guide u-tspace--32 u-lspace--24">
@@ -14,10 +13,6 @@
         </div>
 
    </div>
-
-    {% unless page.url contains '/docs/' %}
-        {% include footer.html %}
-    {% endunless %}
     
     <!-- build:js(.tmp) {{ site.baseurl }}/js/vendor.js -->
     <script src="{{site.baseurl}}/js/vendor/jquery-min.js"></script>
