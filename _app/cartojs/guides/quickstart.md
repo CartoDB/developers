@@ -15,7 +15,7 @@ This guide describes how to create a Leaflet map and display data from CARTO ove
 2. Use Dataviews to Create Widgets.
 
 
-**Tip:** For more advanced documentation, view the [Full Reference API]({{site.baseurl}}/cartojs/docs/) or browse through some [examples]({{site.baseurl}}/cartojs/examples/). You can also view the CHANGELOG file from the open-source repo in Github or read the [FAQs](/faqs/).
+**Tip:** For more advanced documentation, view the [Full Reference API]({{site.baseurl}}/cartojs/docs/) or browse through some [examples]({{site.baseurl}}/cartojs/examples/). You can also view the CHANGELOG file from the open-source repo in Github or read the [FAQs](/documentation/cartojs/support/faq/).
 <!--add link to github repo/changelog.md file?-->
 
 ### Requesting an API Key
