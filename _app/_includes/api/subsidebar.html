@@ -27,6 +27,8 @@
 
         <ul class="sidebar-list list--level2">
         {% for method in methods_sorted %}
+
+        {% if method.context.file == include.item.context.file %}
             <!-- Format ID -->
             {% capture id_dot %}{{ memberof_tag.description }}{{include.item.name}}{{method.name}}{% endcapture %}
             {% capture id %}{{ id_dot | remove: '.' | downcase }}{% endcapture %}
@@ -35,6 +37,8 @@
             {% unless method_api_tag == empty %}
 				<li class="u-lspace--16 u-tspace--8"><a class="title is-small is-regular" href="#{{id}}">{{ method.name }}</a></li>
             {% endunless %}
+
+        {% endif %}
         {% endfor %}
     	</ul>
     {% endif %}
