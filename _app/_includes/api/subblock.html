@@ -18,7 +18,7 @@
 {% assign methods_sorted = methods |  sort: 'name' %}
 <div class="wrap-block">
 <div class="content-block content-block--title">
-<h3 class="title is-subtitle title--bPadding u-tspace--24 border-top-middle">Methods</h3>
+<h3 class="title is-subheader title--bPadding u-tspace--24 border-top-middle">Methods</h3>
 </div>
 </div>
 
@@ -36,12 +36,14 @@
     <!-- End Format ID -->
 
     <div class="content-block">
-        <h4 class="title is-middle u-vspace--4 border-top-lite" id="{{id}}">
+        <h4 class="title is-subtitle is-middle u-vspace--4 border-top-lite" id="{{id}}">
             {{ method.name }}{% include api/params_inline.html item=method %}
         </h4>
 
+
+
         {% assign method_desc = site.data.autodoc | where: 'name', method.name | first %}
-        <p>{{ method_desc.description.children[0].children[0].value }}</p>            
+        {% include api/description.html desc = method_desc.description.children %}
 
         <!-- Params -->
         {% include api/params.html params= method.params %}
