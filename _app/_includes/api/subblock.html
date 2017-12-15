@@ -16,6 +16,7 @@
 <!-- METHODS -->
 {% if methods != empty %}
 {% assign methods_sorted = methods |  sort: 'name' %}
+
 <div class="wrap-block">
 <div class="content-block content-block--title">
 <h3 class="title is-subheader title--bPadding u-tspace--24 border-top-middle">Methods</h3>
@@ -23,6 +24,8 @@
 </div>
 
 {% for method in methods_sorted %}
+{% if method.context.file == include.item.context.file %}
+
 {% capture method_api_tag %}{{ method.tags | where: 'title', 'api'}}{% endcapture %}
 {% assign method_extends_tag = method.tags | where: 'title', 'extends' | first %}
     {% unless method_api_tag == empty %}
@@ -71,5 +74,6 @@
     <!-- End SINGLE METHOD -->
 </div>
   {% endunless %}
+  {% endif %}
 {% endfor %}
 {% endif %}
