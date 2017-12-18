@@ -12,7 +12,7 @@ module.exports = function (grunt) {
     tmp: '.tmp',
     dist: '_site',
     baseurl: '/documentation',
-    tag: 'v4.0.0-beta.2',
+    tag: 'v4.0.0-beta.4',
     branch: 'v4'
   }
 
@@ -435,7 +435,7 @@ module.exports = function (grunt) {
           cwd: 'node_modules/hangar-alpha/src/img',
           src: '**/*.svg',
           dest: '<%= config.app %>/_includes/hangaralpha'
-        }, {         
+        }, {
           expand: true,
           cwd: 'node_modules/hangar-alpha/src/scss',
           src: '**/*.scss',
