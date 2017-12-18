@@ -47,16 +47,23 @@ console.log(carto.version);
 <div class="wrap-block">
     <div id="loading-the-library" class="content-block">
         <h2>Loading the Library</h2>
-        <p class="text is-caption u-vspace--24">CARTO.js is hosted on a CDN for easy loading. Once the script is loaded, you will have a global <code>carto</code> namespace. We will also host it on NPM so that you can request it in your custom apps.</p>
+        <p class="text is-caption u-vspace--24">CARTO.js is hosted on a CDN for easy loading. You can load the full source "carto.js" file or the minified version "carto.min.js". Once the script is loaded, you will have a global <code>carto</code> namespace.</p>
+        <p class="text is-caption u-vspace--24">We will also host it on NPM so that you can require it in your custom apps.</p>
     </div>
 
     <div class="console-block u-tspace--24">
 {% highlight html %}
-<!-- Load the latest CARTO.js version -->
+<!-- CDN: load the latest CARTO.js version -->
 <script src="https://cartodb-libs.global.ssl.fastly.net/carto.js/v4.0.0-beta/carto.min.js"></script>
 
-<!-- Load a specific CARTO.js version-->
+<!-- CDN: load a specific CARTO.js version-->
 <script src="https://cartodb-libs.global.ssl.fastly.net/carto.js/%VERSION%/carto.min.js"></script>
+{% endhighlight %}
+{% highlight js %}
+// NPM: load the latest CARTO.js version
+npm install carto.js
+
+var carto = require('carto.js');
 {% endhighlight %}
     </div>
 </div>
@@ -110,4 +117,3 @@ client.addLayer(newLayer)
     {% include api/block.html item = item %}
     {% endif %}
 {% endfor %}
-
