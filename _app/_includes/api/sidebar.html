@@ -15,6 +15,10 @@
 	      {% for static in item.members.static %}
 	        {% if static.kind == 'class' %}
 				{% include api/subsidebar.html item = static %}
+			{% else %}
+				<h5 class=" u-tspace--8">
+	  				<a class="title is-small is-bold is-DocsGreen u-ellipsis" href="#{{static.path | map: 'name' |  join: '' | downcase}}">{{static.path | map: 'name' | join: '.'}}</a>
+    			</h5>
 	        {% endif %}
 	        {% endfor %}
 	    {% endif %}
@@ -23,9 +27,9 @@
 
 	{% for item in site.data.autodoc %}
 	    {% assign typedef_tag = item.tags | where: 'title', 'typedef' | first %}
-    	{% if typedef_tag.size > 0 and typedef_tag.name == 'CartoError' %}
+    	{% if typedef_tag.size > 0 %}
     	<h5 class=" u-tspace--8">
-	  		<a class="title is-small is-bold" href="#{{ typedef_tag.name | downcase }}">{{typedef_tag.name}}</a>
+	  		<a class="title is-small is-bold is-DocsGreen u-ellipsis" href="#{{ typedef_tag.name | remove: '.'| downcase }}">{{typedef_tag.name}}</a>
     	</h5>
     {% else %}
 	  {% include api/subsidebar.html item = item %}

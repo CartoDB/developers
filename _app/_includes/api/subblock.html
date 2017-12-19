@@ -1,8 +1,5 @@
 {% assign methods = "" %}
 
-{% assign hello = include.item.tags | where: 'title', 'memberof' | first %}
-
-{% assign nickname = hello | remove: 'carto.' | replace '.', '/' %}
 {% if include.item.name == "Base" %}
   {% if include.item.memberof == "carto.dataview" or include.item.memberof == "carto.layer.metadata" %}
           {% assign methods = site.data.autodoc |  where: 'memberof', include.item.name %}

@@ -1,5 +1,5 @@
 {% if include.props != empty %}
-<h5 class="title is-small title--bPadding">Arguments</h5>
+<h5 class="title is-small title--bPadding u-tspace--12">Properties</h5>
 <div class="paramsTable-wrapper">
 <table class="paramsTable">
     <thead>
@@ -11,35 +11,23 @@
     <tbody>
 
     {% for prop in include.props %}
-    <!-- Remove nulls in params hack -->
-    {% unless prop.name contains "null" %}
-    <!-- End of remove nulls in params hack -->
         <tr>
             <td class="tdParams"><span class="params">{{ prop.name }}</span></td>
             <td class="tdParams{% if prop.properties %} tdParams--noPadding{% endif %}">
-
                 {% if prop.properties %}
                   {% include api/subparams.html subparams=prop.properties%}
                 {% else %}
-                    <!-- Remove nulls in params hack -->
-                    {% if include.params.last.name contains "null" %}
-                        {% if include.params.last.type.type == 'TypeApplication' %}
-                        <p class="text is-small u-tspace--4">{{include.params.last.type.expression.name}}
-                        <span class="params--light">{{ include.params.last.type.applications[0].name }}</span></p>
-                        {% else %}
-                        <span class="params--light">{{  include.params.last.type.name }}</span>
-                        {% endif %}
-                        <p class="text is-small u-tspace--4">{{ include.params.last.description.children[0].children[0].value }}</p>
+                    {% if prop.type.type == 'TypeApplication' %}
+                    <span class="params--light">{{ prop.type.expression.name }} {{prop.type.applications[0].name}}</span>
+                    {% elsif prop.type.type == 'UnionType'%}
+                    <span class="params--light">{{ prop.type.elements | map: "name" | join: '|' }}</span>
                     {% else %}
-                        <span class="params--light">{{ prop.type.name }}</span>
-                        <p class="text is-small u-tspace--4">{{ prop.description.children[0].children[0].value }}</p>
+                    <span class="params--light">{{ prop.type.name }}</span>
                     {% endif %}
-                    <!-- End of remove nulls in params hack -->
+                    <p class="text is-small u-tspace--4">{{ prop.description }}</p>
                 {% endif %}
             </td>
         </tr>
-
-    {% endunless %}
     {% endfor %}
     </tbody>
 </table>
