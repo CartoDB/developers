@@ -1,7 +1,7 @@
 //Layout features
 
 h1 a {
-  color: #5300CC;
+  color: inherit;
 }
 
 h1 a:hover {
@@ -104,6 +104,10 @@ section p a {
   color: #2E3C43 !important;
 }
 
+header .Navbar .Navbar-link {
+  color: #fff;
+}
+
 .Navbar-link {
   color: #909090;
 }
@@ -114,9 +118,22 @@ section p a {
   margin-right: 40px;
 }
 
-.menu-subhome .is-current {
+.is-currentGreen {
   border-bottom: 2px solid #6cb043;
   font-weight: bold;
+}
+
+.is-currentBlue {
+  border-bottom: 2px solid #1785FB;
+  font-weight: bold;
+}
+
+.is-currentGreen a {
+  color: #6cb043;
+}
+
+.is-currentBlue a {
+  color: #1785FB;
 }
 
 .submenu .is-current a {
