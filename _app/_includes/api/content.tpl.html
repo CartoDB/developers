@@ -89,13 +89,13 @@ client.addLayer(newLayer)
 
 <!-- Client -->
 {% for item in site.data.autodoc %}
-
     {% if item.kind == 'namespace' %}
+
       {% for static in item.members.static %}
         {% if static.kind == 'class' %}
+
             {% include api/block.html item = static %}
-        {% else %}
-            {% include api/block_enum.html item = static %}
+
         {% endif %}
         {% endfor %}
     {% endif %}
@@ -105,13 +105,13 @@ client.addLayer(newLayer)
 {% for item in site.data.autodoc %}
     {% assign typedef_tag = item.tags | where: 'title', 'typedef' | first %}
     {% if typedef_tag.size > 0 %}
-      {% if typedef_tag.name == 'CartoError' %}
-        {% include api/block_typedef_ce.html item = item %}
-      {% else %}
-          {% include api/block_typedef.html item = item %}
-      {% endif %}
+        {% if typedef_tag.name == 'CartoError' %}
+        hey
+            {% include api/block_typedef_ce.html item = item %}
+        {% else %}
+            {% include api/block_typedef.html item = item %}
+        {% endif %}
     {% else %}
     {% include api/block.html item = item %}
     {% endif %}
 {% endfor %}
-

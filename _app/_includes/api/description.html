@@ -1,13 +1,12 @@
 {% for children in include.desc %}
 <p>
-    {% for description in children.children %}
-    {% if description.type == 'text' %}
-    {{ description.value }}
-    {% elsif description.type == 'link' %}
-      <a href="{{ description.url}}" target= "_blank" class="is-semibold is-DocsGreen">{{ description.children[0].value }}</a>
-  	{% elsif description.type == 'inlineCode' %}
-    	<code>{{ description.value }}</code>
-    {% endif %}
-    {% endfor %}
+ {% include api/description_detail.html d = children %}
 </p>
+<p>
+    {% for description in children.children %}
+
+      {% include api/description_detail.html d = description %}
+
+    {% endfor %}
+    </p>
 {% endfor %} 
