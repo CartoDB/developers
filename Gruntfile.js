@@ -676,7 +676,6 @@ module.exports = function (grunt) {
 
   grunt.registerTask('ghpages', [
     'shell:npm',
-    'doc',
     'build',
     'gh-pages'
     ])
