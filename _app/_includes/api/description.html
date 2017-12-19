@@ -4,7 +4,7 @@
     {% if description.type == 'text' %}
     {{ description.value }}
     {% elsif description.type == 'link' %}
-      <a href="#{{ description.url | remove: '.' | downcase }}" class="is-semibold is-DocsGreen">{{ description.children[0].value }}</a>
+      <a href="{{ description.url}}" target= "_blank" class="is-semibold is-DocsGreen">{{ description.children[0].value }}</a>
   	{% elsif description.type == 'inlineCode' %}
     	<code>{{ description.value }}</code>
     {% endif %}
