@@ -525,7 +525,7 @@ module.exports = function (grunt) {
 
     'gh-pages': {
       options: {
-        base: '<%= config.dist %>/full-reference-api'
+        base: '<%= config.dist %>/documentation'
       },
       src: ['**']
     },
