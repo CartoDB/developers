@@ -22,14 +22,17 @@
 
             <!-- Returns and Type -->
             {% assign type =  event.tags | where: "title", "type" | first %}
-            <h5 class="title is-middle u-vspace--4 u-tspace--12 is-regular">Type</h5>
-            {% if site.data.variables contains type.type.name %}
-                <code>{{ type.type.name }}</code>
-            {% elsif type.type.name | downcase contains 'carto' %}
-                <a href="#{{ type.type.name | remove: '.' | downcase }}" class="title is-caption is-semibold is-DocsGreen">{{ type.type.name }}</a>
-            {% else %}
-                <p>{{ type.type.name }}</p>
+            {% if type.size > 0 %}
+                <h5 class="title is-middle u-vspace--4 u-tspace--12 is-regular">Type</h5>
+                {% if site.data.variables contains type.type.name %}
+                    <code>{{ type.type.name }}</code>
+                {% elsif type.type.name | downcase contains 'carto' %}
+                    <a href="#{{ type.type.name | remove: '.' | downcase }}" class="title is-caption is-semibold is-DocsGreen">{{ type.type.name }}</a>
+                {% else %}
+                    <p>{{ type.type.name }}</p>
+                {% endif %}
             {% endif %}
+
         </div>
 
         <div class="console-block u-tspace--24 desktop">
