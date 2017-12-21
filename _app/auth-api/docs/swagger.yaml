@@ -257,28 +257,27 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ApiKey'
-              examples:
-                regenerated:
-                  id: aaaaaa-bbbbbbbbbbbbbb-ccccccc
-                  name: 2019 Election results
-                  user: demo
-                  type: regular
-                  token: abcdefghijabcdefghijabcdefghijabcdefghij
-                  grants:
-                    - type: apis
-                      apis:
-                        - sql
-                    - type: database
-                      tables:
-                        - name: table1
-                          schema: schema1
-                          permissions:
-                            - read
-                            - insert
-                        - name: table2
-                          schema: schema1
-                          permissions:
-                            - read
+              example:
+                id: aaaaaa-bbbbbbbbbbbbbb-ccccccc
+                name: 2019 Election results
+                user: demo
+                type: regular
+                token: abcdefghijabcdefghijabcdefghijabcdefghij
+                grants:
+                  - type: apis
+                    apis:
+                      - sql
+                  - type: database
+                    tables:
+                      - name: table1
+                        schema: schema1
+                        permissions:
+                          - read
+                          - insert
+                      - name: table2
+                        schema: schema1
+                        permissions:
+                          - read
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
