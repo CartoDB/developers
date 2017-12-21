@@ -110,12 +110,12 @@ client.addLayer(newLayer)
     {% endif %}
 {% endfor %}
 <!-- EndClient -->
+{% assign items = site.data.autodoc | sort_items %}
 
-{% for item in site.data.autodoc %}
+{% for item in items %}
     {% assign typedef_tag = item.tags | where: 'title', 'typedef' | first %}
     {% if typedef_tag.size > 0 %}
         {% if typedef_tag.name == 'CartoError' %}
-        hey
             {% include api/block_typedef_ce.html item = item %}
         {% else %}
             {% include api/block_typedef.html item = item %}

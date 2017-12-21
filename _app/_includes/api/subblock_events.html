@@ -31,7 +31,7 @@
                     <a href="#{{ type.type.name | remove: '.' | downcase }}" class="title is-caption is-semibold is-DocsGreen">{{ type.type.name }}</a>
                 {% elsif type.type.type == 'UnionType' %}
                     {% for element in type.type.elements%}
-                        {% include api/type.html t=element%}
+                        {% include api/type.html t=element%}</br>
                     {% endfor%}
                 {% else %}
                     <p>{{ type.type.name }}</p>
