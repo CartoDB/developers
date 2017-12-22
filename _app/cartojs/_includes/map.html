@@ -31,7 +31,7 @@
 
   <div class="example-code" id="code-{{ include.title | replace: ' ', '-' | downcase }}">
 {% highlight html %}
-  {% include cartojs/examples/{{include.file}} %}
+  {% include_absolute cartojs/_includes/examples/public/{{include.file}} %}
 {% endhighlight %}
   </div>
 
