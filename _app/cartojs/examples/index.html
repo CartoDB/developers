@@ -25,6 +25,9 @@ layout: default
     <!-- CONTENT -->
     {% assign examples_list = site.data.examples.categories | map: "samples" %}
     <div class="grid-cell grid-cell--col8 grid-cell--col12--mobile highlight--dark js-examples u-tspace--32 u-lspace--24">
+        <div class="example-missing-note Content-note u-vspace--24 u-tspace--24">
+    Please select an example from the list of examples!
+  </div>
       {% for examples in examples_list %}
       {% if forloop.first %}{% assign first = true %}{% else %}{% assign first = false %}{% endif %}
 

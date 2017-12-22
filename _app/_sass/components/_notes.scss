@@ -91,4 +91,11 @@
   content: 'TIP';
 }
 
+
+.example-missing-note {
+  display: none;
+  &.is-active {
+    display: block;
+  }
+}
 /* End of content/tip notes */

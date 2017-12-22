@@ -23,8 +23,17 @@ $(document).ready(function () {
 	});
 
     /* EXAMPLES */
-    /* Use location hash to show example tab (first by default) */
-    window.location.hash ? $(location.hash).addClass('is-active') : $('.is-first').addClass('is-active')
+    /* Use location hash to show example tab (first by default) and show note */
+    if (window.location.hash) {
+        if ($(location.hash).length > 0) {
+            $(location.hash).addClass('is-active');
+        } else {
+            $('.example-missing-note').addClass('is-active');
+        }
+
+    } else {
+        $('.is-first').addClass('is-active')
+    }
 
 	/* Click on example tabs */
     $('.js-exampletab').on('click', function(e) {
@@ -32,6 +41,7 @@ $(document).ready(function () {
     	var selectedId = $(this).attr('href').split('#')[1];
     	$('.example').removeClass('is-active');
     	$('.js-examples').find('[id="' + selectedId + '"]').addClass('is-active')
+        $('.example-missing-note').removeClass('is-active');
         window.location.hash = '#' + selectedId;
     })
     /* Click on map type  tabs */
