@@ -1,4 +1,4 @@
-/* TO BE REFACTORED USING BACKBONE in 
+/* TO BE REFACTORED USING BACKBONE in
 further development stage */
 
 $(document).ready(function () {
@@ -9,6 +9,12 @@ $(document).ready(function () {
 		window.scrollTo(offsetX, offsetY - 80)
 	}
 
+	if (location.hash) {
+		$(location.hash).addClass('is-active');
+	}
+	else {
+		$('.is-first').addClass('is-active');
+	}
 
 	/* Offset to anchors */
 	window.addEventListener("hashchange", function () {
@@ -47,7 +53,7 @@ $(document).ready(function () {
 	    Ps.initialize(el, {});
     });
 
-   
+
    /* Init perfect scrollbar in sidebar */
 	_.each($('.sidebar-nav'), function (el) {
 	    Ps.initialize(el, {});
