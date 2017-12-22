@@ -48,7 +48,7 @@ A Dataview enables you to create different views of data stored in a table. CART
 
 #### SQL API Integration
 
-CARTO.js no longer includes a client for the SQL API. Developers looking to get data from their CARTO account can query SQL API with AJAX or the new [JS Fetch API](https://developer.mozilla.org/en-US/reference/Web/API/Fetch_API).
+CARTO.js no longer includes a client for the SQL API. Developers looking to get data from their CARTO account can query SQL API with AJAX or the new [JS Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API).
 
 ## Upgrading an Existing Application
 
