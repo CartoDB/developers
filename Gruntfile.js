@@ -188,8 +188,8 @@ module.exports = function (grunt) {
           dot: true,
           src: [
             '<%= config.app %>/_data/examples.json',
-            '<%= config.app %>/_includes/cartojs/examples',
-            '<%= config.app %>/maps/public/*'
+            '<%= config.app %>/cartojs/_includes/examples',
+            '<%= config.app %>/cartojs/_includes/maps/public/*'
           ]
         }]
       },
@@ -468,9 +468,9 @@ module.exports = function (grunt) {
         //   dest: '<%= config.app %>/_data'
         // },{
           expand: true,
-          cwd: '<%= config.app %>/_includes/cartojs/examples/public',
+          cwd: '<%= config.app %>/cartojs/_includes/examples/public',
           src: '**/*.html',
-          dest: '<%= config.app %>/maps/public'
+          dest: '<%= config.app %>/cartojs/_includes/examples/maps/public'
         }]
       }
 
@@ -536,7 +536,7 @@ module.exports = function (grunt) {
           expand: true,
           cwd: 'cartodb.js/examples/public',
           src: '**/*.html',
-          dest: '_app/_includes/cartojs/examples/public/'
+          dest: '_app/cartojs/_includes/examples/public/'
         }, {
           expand: true,
           cwd: '_app/_includes/api',
