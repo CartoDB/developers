@@ -9,13 +9,6 @@ $(document).ready(function () {
 		window.scrollTo(offsetX, offsetY - 80)
 	}
 
-	if (location.hash) {
-		$(location.hash).addClass('is-active');
-	}
-	else {
-		$('.is-first').addClass('is-active');
-	}
-
 	/* Offset to anchors */
 	window.addEventListener("hashchange", function () {
     	window.scrollTo(window.scrollX, window.scrollY - 80);
@@ -29,16 +22,19 @@ $(document).ready(function () {
     	}
 	});
 
-	/* Init Example tabs */
+    /* EXAMPLES */
+    /* Use location hash to show example tab (first by default) */
+    window.location.hash ? $(location.hash).addClass('is-active') : $('.is-first').addClass('is-active')
+
+	/* Click on example tabs */
     $('.js-exampletab').on('click', function(e) {
     	e.preventDefault();
     	var selectedId = $(this).attr('href').split('#')[1];
     	$('.example').removeClass('is-active');
-        // var mapIframe = $('#' + selectedId + '-iframe')
-        // mapIframe.attr('src', mapIframe.data('src'))
     	$('.js-examples').find('[id="' + selectedId + '"]').addClass('is-active')
+        window.location.hash = '#' + selectedId;
     })
-
+    /* Click on map type  tabs */
     $(".maptabs" ).tabs({
     	active: 0,
     	classes: {
@@ -46,6 +42,7 @@ $(document).ready(function () {
     	}
     });
 
+    /* CLIPBOARD */
 	/* Init clipboard to copy elements */
 	var clip = new Clipboard('.clip');
 
