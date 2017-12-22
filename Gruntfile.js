@@ -63,7 +63,9 @@ module.exports = function (grunt) {
         command: 'git clone git://github.com/CartoDB/cartodb.js.git'
       },
       gitcheckout: {
-        command: "cd cartodb.js && git checkout <%= config.tag %>"
+        // To be changed before merging this branch
+        // command: "cd cartodb.js && git checkout <%= config.tag %>"
+        command: "cd cartodb.js"
       },
       doc: {
         command: './node_modules/.bin/documentation build cartodb.js/src/** -f json > _app/_data/autodoc.json'
