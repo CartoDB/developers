@@ -687,7 +687,7 @@ module.exports = function (grunt) {
     'copy:maps',
   ])
 
-  /* This task clones cartojs repository and generates the json to be used in full-reference-api/docs/ from _data/autodoc */
+  /* This task clones cartojs repository and generates the json to be used in full-reference-api/reference/ from _data/autodoc */
   grunt.registerTask('doc', [
     'clean:doc',
     'shell:gitclone',
