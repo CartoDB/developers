@@ -1,9 +1,7 @@
-{% capture api_tag %}{{ include.item.tags | where: 'title', 'api'}}{% endcapture %}
 {% assign type_tag = include.item.tags | where: 'title', 'type' | first %}
 {% assign enum_tag = include.item.tags | where: 'title', 'enum' | first %}
 {% assign properties_tag = include.item.tags | where: 'title', 'property' %}
 {% assign memberof_tag = include.item.tags | where: 'title', 'memberof' | first %}
-{% unless api_tag == empty %}
 {% assign properties = site.data.autodoc | where: 'name', include.item.name | first %}
     <div class="wrap-block u-tspace--32">
         <div class="content-block content-block--parent">
@@ -18,7 +16,6 @@
             <!-- TYPE -->
             <h5 class="title is-middle u-vspace--4 u-tspace--12 is-regular">Type</h5>
             {% if include.item.type == 'text' %}
-            1
             {{ include.item.value }}
             {% elsif include.item.type == 'link' %}
               <a href="#{{ description.url | remove: '.' | downcase }}" class="is-semibold is-DocsGreen">{{ include.item.children[0].value }}</a>
@@ -48,4 +45,3 @@
     </div> 
 
 
-{% endunless %}

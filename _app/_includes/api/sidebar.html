@@ -8,8 +8,10 @@
 		<li class="u-lspace--16 u-tspace--8"><a class="title is-small is-regular" href="#errors">Error handling</a></li>
     </ul>
 
+    {% assign items = site.data.autodoc | filter_apitag %}
+    {% assign items_sorted = items | sort_items %}
 	<!-- Client -->
-	{% for item in site.data.autodoc %}
+	{% for item in items %}
 	    {% if item.kind == 'namespace' %}
 
 	      {% for static in item.members.static %}
@@ -25,13 +27,10 @@
 	{% endfor %}
 	<!-- EndClient -->
 
-{% assign items = site.data.autodoc | sort_items %}
-
-	{% for item in items %}
-	    {% assign typedef_tag = item.tags | where: 'title', 'typedef' | first %}
-    	{% if typedef_tag.size > 0 %}
+	{% for item in items_sorted %}
+    	{% if item.kind == 'typedef' %}
 	    	<h5 class=" u-tspace--8">
-		  		<a class="title is-small is-bold is-DocsGreen u-ellipsis" href="#{{ typedef_tag.name | remove: '.'| downcase }}">{{typedef_tag.name}}</a>
+		  		<a class="title is-small is-bold is-DocsGreen u-ellipsis" href="#{{ item.name | remove: '.'| downcase }}">{{item.name}}</a>
 	    	</h5>
 	    {% else %}
 		    {% include api/subsidebar.html item = item %}

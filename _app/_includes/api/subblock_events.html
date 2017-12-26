@@ -10,7 +10,11 @@
 </div>
 </div>
 {% for item_event in item_events %}
+
+
   {% assign event = events | where: 'name', item_event.description | first %}
+
+  {% if event.size > 0 %}
 
     <div class="wrap-block">
         <div class="content-block">
@@ -43,6 +47,20 @@
         <div class="console-block u-tspace--24 desktop">
         </div>
     </div>
+    
+    {% else %}
+
+    <div class="wrap-block">
+        <div class="content-block">
+            <h4 class="title is-subtitle is-middle u-vspace--4">{{ item_event.description }}</h4>
+        </div>
+
+        <div class="console-block u-tspace--24 desktop">
+        </div>
+    </div>
+
+    {% endif%}
+
 
 {% endfor %}
 

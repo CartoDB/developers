@@ -1,4 +1,5 @@
 {% assign properties_tag = include.item.tags | where: 'title', 'property' %}
+{% assign typedef_tag = include.item.tags | where: 'title', 'typedef' | first %}
 
 <div class="wrap-block u-tspace--32">
     <div class="content-block content-block--parent">

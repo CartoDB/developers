@@ -94,33 +94,31 @@ client.addLayer(newLayer)
     </div>
 </div>
 
-{% assign events = site.data.autodoc | where: 'kind', 'event' %}
+{% assign items = site.data.autodoc | filter_apitag %}
+{% assign events = items | where: 'kind', 'event' %}
 
 <!-- Client -->
-{% for item in site.data.autodoc %}
+{% for item in items %}
     {% if item.kind == 'namespace' %}
 
       {% for static in item.members.static %}
         {% if static.kind == 'class' %}
 
             {% include api/block.html item = static %}
-
+            {% else %}
+{% include api/block_enum.html item = static %}
         {% endif %}
         {% endfor %}
     {% endif %}
 {% endfor %}
 <!-- EndClient -->
-{% assign items = site.data.autodoc | sort_items %}
 
-{% for item in items %}
-    {% assign typedef_tag = item.tags | where: 'title', 'typedef' | first %}
-    {% if typedef_tag.size > 0 %}
-        {% if typedef_tag.name == 'CartoError' %}
-            {% include api/block_typedef_ce.html item = item %}
-        {% else %}
-            {% include api/block_typedef.html item = item %}
-        {% endif %}
+{% assign items_sorted = items | sort_items %}
+
+{% for item in items_sorted %}
+    {% if item.kind == 'typedef' %}
+        {% include api/block_typedef.html item = item %}
     {% else %}
-    {% include api/block.html item = item %}
+        {% include api/block.html item = item %}
     {% endif %}
 {% endfor %}
