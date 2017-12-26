@@ -1,3 +1,4 @@
+
 <table class="paramsTable subparamsTable">
     <thead>
         <tr>
@@ -10,8 +11,14 @@
         <tr>
             <td class="tdParams"><span class="params">{{ param.name }}</span></td>
             <td class="tdParams">
-                <span class="params--light">{{ param.type.name }}</span>
-                <p class="text is-small u-tspace--4">{{ param.description.children[0].children[0].value }}</p>
+                {% if param.type.name %}
+                    <span class="params--light">{{ param.type.name }}</span>
+                    <p class="text is-small u-tspace--4">{{ param.description.children[0].children[0].value }}</p>
+                {% elsif param.type.type == 'OptionalType'%}
+                    <p class="text is-small u-tspace--4">{{ param.description.children[0].children[0].value }}</p>
+                    <span class="params--light">{{ param.type.expression.name }}</span>
+                    <p class="text is-small">(Optional)</p>
+                {% endif %}
             </td>
         </tr>
     {% endfor %}
