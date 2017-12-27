@@ -1,4 +1,4 @@
-/* TO BE REFACTORED USING BACKBONE in 
+/* TO BE REFACTORED USING BACKBONE in
 further development stage */
 
 $(document).ready(function () {
@@ -8,7 +8,6 @@ $(document).ready(function () {
 		var offsetY = $(window.location.hash).offset().left
 		window.scrollTo(offsetX, offsetY - 80)
 	}
-
 
 	/* Offset to anchors */
 	window.addEventListener("hashchange", function () {
@@ -23,16 +22,29 @@ $(document).ready(function () {
     	}
 	});
 
-	/* Init Example tabs */
+    /* EXAMPLES */
+    /* Use location hash to show example tab (first by default) and show note */
+    if (window.location.hash) {
+        if ($(location.hash).length > 0) {
+            $(location.hash).addClass('is-active');
+        } else {
+            $('.example-missing-note').addClass('is-active');
+        }
+
+    } else {
+        $('.is-first').addClass('is-active')
+    }
+
+	/* Click on example tabs */
     $('.js-exampletab').on('click', function(e) {
     	e.preventDefault();
     	var selectedId = $(this).attr('href').split('#')[1];
     	$('.example').removeClass('is-active');
-        // var mapIframe = $('#' + selectedId + '-iframe')
-        // mapIframe.attr('src', mapIframe.data('src'))
     	$('.js-examples').find('[id="' + selectedId + '"]').addClass('is-active')
+        $('.example-missing-note').removeClass('is-active');
+        window.location.hash = '#' + selectedId;
     })
-
+    /* Click on map type  tabs */
     $(".maptabs" ).tabs({
     	active: 0,
     	classes: {
@@ -40,6 +52,7 @@ $(document).ready(function () {
     	}
     });
 
+    /* CLIPBOARD */
 	/* Init clipboard to copy elements */
 	var clip = new Clipboard('.clip');
 
@@ -47,7 +60,7 @@ $(document).ready(function () {
 	    Ps.initialize(el, {});
     });
 
-   
+
    /* Init perfect scrollbar in sidebar */
 	_.each($('.sidebar-nav'), function (el) {
 	    Ps.initialize(el, {});
