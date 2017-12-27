@@ -104,7 +104,7 @@ client.addLayer(newLayer)
       {% for static in item.members.static %}
         {% if static.kind == 'class' %}
 
-            {% include api/block.html item = static %}
+            {% include api/block_class.html item = static %}
             {% else %}
 {% include api/block_enum.html item = static %}
         {% endif %}
@@ -119,6 +119,6 @@ client.addLayer(newLayer)
     {% if item.kind == 'typedef' %}
         {% include api/block_typedef.html item = item %}
     {% else %}
-        {% include api/block.html item = item %}
+        {% include api/block_class.html item = item %}
     {% endif %}
 {% endfor %}

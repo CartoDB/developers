@@ -1,5 +1,7 @@
 {% assign extends_tag = include.item.tags | where: 'title', 'extends' | first %}
 {% assign memberof_tag = include.item.tags | where: 'title', 'memberof' | first %}
+{% assign properties_tag = include.item.tags | where: 'title', 'property' %}
+
 
     <!-- Format ID -->
     {% capture id_dot %}{% if memberof_tag.description.size > 0 %}{{memberof_tag.description }}{% endif %}{{include.item.name}}{% endcapture %}
@@ -19,6 +21,10 @@
 
             <!-- PARAMS -->
             {% include api/params.html params=include.item.params options=true %}
+
+            <!-- PROPERTIES -->
+            {% include api/properties.html props=properties_tag %}
+
 
             <!-- Returns and Type -->
             {% include api/returns.html return = include.item %}
@@ -43,7 +49,3 @@
 
 <!-- METHODS -->
 {% include api/subblock.html item=include.item %}
-
-
-
-
