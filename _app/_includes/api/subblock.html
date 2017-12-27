@@ -12,45 +12,43 @@
     </div>
 
     {% for method in methods %}
-        <div class="wrap-block">
-            <!-- SINGLE METHOD -->
+    <div class="wrap-block">
+        <!-- SINGLE METHOD -->
+        <!-- Format ID -->
+        {% capture id_dot %}{% if memberof_tag.description.size > 0 %}{{memberof_tag.description }}{% endif %}{{include.item.name}}{{method.name}}{% endcapture %}
+        {% capture id %}{{ id_dot | remove: '.' | downcase }}{% endcapture %}
+        <!-- End Format ID -->
 
-            <!-- Format ID -->
-            {% capture id_dot %}{% if memberof_tag.description.size > 0 %}{{memberof_tag.description }}{% endif %}{{include.item.name}}{{method.name}}{% endcapture %}
-            {% capture id %}{{ id_dot | remove: '.' | downcase }}{% endcapture %}
-            <!-- End Format ID -->
+        <div class="content-block">
+            <h4 class="title is-subtitle is-middle u-vspace--4 border-top-lite" id="{{id}}">
+                {{ method.name }}{% include api/params_inline.html item=method %}
+            </h4>
 
-            <div class="content-block">
+            {% assign method_desc = items | where: 'name', method.name | first %}
+            {% include api/description.html desc = method_desc.description.children %}
 
-                <h4 class="title is-subtitle is-middle u-vspace--4 border-top-lite" id="{{id}}">
-                    {{ method.name }}{% include api/params_inline.html item=method %}
-                </h4>
+            <!-- Params -->
+            {% include api/params.html params= method.params %}
 
-                {% assign method_desc = site.data.autodoc | where: 'name', method.name | first %}
-                {% include api/description.html desc = method_desc.description.children %}
+            <!-- Returns and Type -->
+            {% include api/returns.html return = method %}
 
-                <!-- Params -->
-                {% include api/params.html params= method.params %}
+            <!-- Extends -->
+            {% assign method_extends_tag = method.tags | where: 'title', 'extends' | first %}
+            {% include api/extend.html extends=method_extends_tag %}
 
-                <!-- Returns and Type -->
-                {% include api/returns.html return = method %}
-
-                <!-- Extends -->
-                {% assign method_extends_tag = method.tags | where: 'title', 'extends' | first %}
-                {% include api/extend.html extends=method_extends_tag %}
-
-            </div>
-
-
-            <div class="console-block u-tspace--24 {% if method.examples == empty %}desktop{% endif %}">
-                {% if method.examples != empty %}
-                    {% for example in method.examples %}
-                      {% include api/example.html id=id example=example index=forloop.index %}
-                    {% endfor %}
-                {% endif %}
-            </div>
-
-            <!-- End SINGLE METHOD -->
         </div>
+
+
+        <div class="console-block u-tspace--24 {% if method.examples == empty %}desktop{% endif %}">
+            {% if method.examples != empty %}
+                {% for example in method.examples %}
+                  {% include api/example.html id=id example=example index=forloop.index %}
+                {% endfor %}
+            {% endif %}
+        </div>
+
+        <!-- End SINGLE METHOD -->
+    </div>
     {% endfor %}
 {% endif %}
