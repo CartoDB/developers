@@ -10,22 +10,7 @@
 
     {% assign items = site.data.autodoc | filter_apitag %}
     {% assign items_sorted = items | sort_items %}
-	<!-- Client -->
-	{% for item in items %}
-	    {% if item.kind == 'namespace' %}
 
-	      {% for static in item.members.static %}
-	        {% if static.kind == 'class' %}
-				{% include api/subsidebar.html item = static %}
-			{% else %}
-				<h5 class=" u-tspace--8">
-	  				<a class="title is-small is-bold is-DocsGreen u-ellipsis" href="#{{static.path | map: 'name' |  join: '' | downcase}}">{{static.path | map: 'name' | join: '.'}}</a>
-    			</h5>
-	        {% endif %}
-	        {% endfor %}
-	    {% endif %}
-	{% endfor %}
-	<!-- EndClient -->
 
 	{% for item in items_sorted %}
     	{% if item.kind == 'typedef' %}

@@ -96,29 +96,15 @@ client.addLayer(newLayer)
 
 {% assign items = site.data.autodoc | filter_apitag %}
 {% assign events = items | where: 'kind', 'event' %}
-
-<!-- Client -->
-{% for item in items %}
-    {% if item.kind == 'namespace' %}
-
-      {% for static in item.members.static %}
-        {% if static.kind == 'class' %}
-
-            {% include api/block_class.html item = static %}
-            {% else %}
-{% include api/block_enum.html item = static %}
-        {% endif %}
-        {% endfor %}
-    {% endif %}
-{% endfor %}
-<!-- EndClient -->
-
 {% assign items_sorted = items | sort_items %}
 
 {% for item in items_sorted %}
     {% if item.kind == 'typedef' %}
         {% include api/block_typedef.html item = item %}
+    {% elsif item.kind == 'enum' %}
+       {% include api/block_enum.html item = item %}
     {% else %}
         {% include api/block_class.html item = item %}
     {% endif %}
+{% endfor %}
 {% endfor %}

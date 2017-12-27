@@ -1,22 +1,19 @@
 module SortItemsFilter
   def sort_items items
-      items = !items.nil? ? items : JSON.parse(IO.read('_app/_data/autodoc.json'))
-
-      # Filters items with api_tag and kind class or typedeff
-      items_alias = set_alias filter_kind items
-
-      # Separates items with carto namespace to be sorted before being displayed
-      items_namespace = (filter_cartonamespace items_alias).sort_by { |item| item['alias'] }
-      items_nonamespace = (items_alias - items_namespace).sort_by { |item| item['alias'] }.reverse
-
-      items_namespace + items_nonamespace
+    set_alias filter_kind add_namespace_members items
   end
+
   private 
-  # Filters items with api tag
+    # Adds static members of namespaces to items list
+  def add_namespace_members items
+    items.each { |item| items.concat item['members']['static'] if item['kind'] == 'namespace' }
+  end
+
+  # Filters items with kind class, typedef, enum or constant
   def filter_kind items
     items.select do |item|
         enum_tag = item['tags'].find{ |tag| tag['title'] == 'enum'}
-        if ((item['kind'] == 'class' or item['kind'] == 'typedef'))
+        if ((item['kind'] == 'class' or item['kind'] == 'typedef' or item['kind'] == 'constant'))
           item
         elsif !enum_tag.nil?
           item['kind'] = 'enum'
@@ -24,22 +21,23 @@ module SortItemsFilter
       end
     end
   end
+
   # Filters items with carto. namespace
   def filter_cartonamespace items
     items.select {|i| i if i['alias'].include? 'carto.'}
   end
 
-  # Set alias to unify name (in clases and typedefs) in order to be sorted
+  # Set alias to unify name (in clases, enums, constants and typedefs) in order to be sorted
   def set_alias items
     items.select do |item|
-      if item['kind'] == 'class' or item['kind'] == 'enum'
+      if item['kind'] == 'class' or item['kind'] == 'enum' or item['kind'] == 'constant'
         member_name = item['tags'].find{ |tag| tag['title'] == 'memberof'}
         alias_name = member_name.nil? ? item['name'] : member_name['description'] + '.' + item['name']
         item['alias'] = alias_name
       elsif item['kind'] == 'typedef'
         item['alias'] = item['name']
       end
-    end
+    end.sort_by { |item| item['alias'].downcase }
   end
 end
 
