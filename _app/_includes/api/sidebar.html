@@ -15,7 +15,7 @@
 	{% for item in items_sorted %}
     	{% if item.kind == 'typedef' %}
 	    	<h5 class=" u-tspace--8">
-		  		<a class="title is-small is-bold is-DocsGreen u-ellipsis" href="#{{ item.name | remove: '.'| downcase }}">{{item.name}}</a>
+		  		<a class="title is-small is-bold u-ellipsis" href="#{{ item.name | remove: '.'| downcase }}">{{item.name}}</a>
 	    	</h5>
 	    {% else %}
 		    {% include api/subsidebar.html item = item %}

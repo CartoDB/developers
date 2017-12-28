@@ -1,13 +1,13 @@
 {% assign type_tag = include.item.tags | where: 'title', 'type' | first %}
 {% assign enum_tag = include.item.tags | where: 'title', 'enum' | first %}
-{% assign properties_tag = include.item.tags | where: 'title', 'property' %}
-{% assign memberof_tag = include.item.tags | where: 'title', 'memberof' | first %}
 {% assign properties = site.data.autodoc | where: 'name', include.item.name | first %}
+{% assign properties_memberof = site.data.autodoc | where: 'memberof', include.item.name %}
+
     <div class="wrap-block u-tspace--32">
         <div class="content-block content-block--parent">
             <!-- NAME -->
-            <h2 id="{{include.item.path | map: 'name'| join: '' | downcase }}">
-            {{include.item.path | map: 'name' | join: '.'}}
+            <h2 id="{{include.item.alias | remove: '.' | downcase }}">
+            {{ include.item.alias }}
             </h2>
                                   
             <!-- DESCRIPTION -->
@@ -30,7 +30,11 @@
             {% endif %}
 
             <!-- PROPERTIES -->
-            {% include api/properties_enum.html props=properties.members.static %}
+            {% if properties.members.static.size > 0 %}
+                {% include api/properties_enum.html props=properties.members.static %}
+            {% elsif properties_memberof %}
+                {% include api/properties_enum.html props=properties_memberof %}
+            {% endif %}
         </div>
 
         <div class="console-block console-block--parent u-tspace--24 {% if include.item.examples == empty %}desktop{% endif %}">

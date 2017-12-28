@@ -18,4 +18,6 @@
 				{{ include.d.value }}
 		{% endhighlight %}
 	{% endif %}
+{% elsif include.d.type == 'html' %}
+	{{ include.d.value }}
 {% endif %}

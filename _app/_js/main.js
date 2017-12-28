@@ -17,7 +17,7 @@ $(document).ready(function () {
 
 	/* Offset to Fixed Navbar */
 	window.addEventListener('scroll', function() {
-        window.scrollY > 0 ? $('.sidebar-nav').addClass('is-scrolled') :  $('.sidebar-nav').removeClass('is-scrolled')
+        window.scrollY > 250 ? $('.sidebar-nav').addClass('is-scrolled') :  $('.sidebar-nav').removeClass('is-scrolled')
 		if (window.scrollY < 70 ) {
 			$('.js-Header .js-Navbar--fixed').removeClass('Navbar--fixed is-active');
     	}
