@@ -11,7 +11,6 @@
     {% assign items = site.data.autodoc | filter_apitag %}
     {% assign items_sorted = items | sort_items %}
 
-
 	{% for item in items_sorted %}
     	{% if item.kind == 'typedef' %}
 	    	<h5 class=" u-tspace--8">
@@ -20,6 +19,5 @@
 	    {% else %}
 		    {% include api/subsidebar.html item = item %}
 	    {% endif %}
-
 	{% endfor %}
 </nav>

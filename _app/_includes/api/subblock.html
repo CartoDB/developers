@@ -36,9 +36,7 @@
             <!-- Extends -->
             {% assign method_extends_tag = method.tags | where: 'title', 'extends' | first %}
             {% include api/extend.html extends=method_extends_tag %}
-
         </div>
-
 
         <div class="console-block u-tspace--24 {% if method.examples == empty %}desktop{% endif %}">
             {% if method.examples != empty %}
@@ -47,7 +45,6 @@
                 {% endfor %}
             {% endif %}
         </div>
-
         <!-- End SINGLE METHOD -->
     </div>
     {% endfor %}
