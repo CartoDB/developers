@@ -24,7 +24,7 @@
                     {% else %}
                     <span class="params--light">{{ prop.type.name }}</span>
                     {% endif %}
-                    <p class="text is-small u-tspace--4">{{ prop.description }}</p>
+                {% include api/description.html desc =prop.description.children %}
                 {% endif %}
             </td>
         </tr>

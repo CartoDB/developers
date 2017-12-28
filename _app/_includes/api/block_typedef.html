@@ -1,4 +1,3 @@
-{% assign properties_tag = include.item.tags | where: 'title', 'property' %}
 {% assign typedef_tag = include.item.tags | where: 'title', 'typedef' | first %}
 
 <div class="wrap-block u-tspace--32">
@@ -23,7 +22,8 @@
         {% endif %}
 
         <!-- PROPERTIES -->
-        {% include api/properties.html props=properties_tag %}
+        {% include api/properties.html props=include.item.properties %}
+
     </div>
 
     <div class="console-block console-block--parent u-tspace--24 {% if include.item.examples == empty %}desktop{% endif %}">
