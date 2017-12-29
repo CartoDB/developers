@@ -12,7 +12,7 @@ module.exports = function (grunt) {
     tmp: '.tmp',
     dist: '_site',
     baseurl: '/documentation',
-    tag: 'v4.0.0-beta.4',
+    tag: 'v4.0.0-beta.10',
     branch: 'v4'
   }
 
@@ -63,9 +63,7 @@ module.exports = function (grunt) {
         command: 'git clone git://github.com/CartoDB/cartodb.js.git'
       },
       gitcheckout: {
-        // TO BE REPLACED before merging 75-namespaces with new release tag
-        // command: "cd cartodb.js && git checkout <%= config.tag %>"
-        command: "cd cartodb.js && git checkout <%= config.branch %>"
+        command: "cd cartodb.js && git checkout <%= config.tag %>"
       },
       doc: {
         command: './node_modules/.bin/documentation build cartodb.js/src/** -f json > _app/_data/autodoc.json'
