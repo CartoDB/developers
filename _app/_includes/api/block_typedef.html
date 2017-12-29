@@ -3,8 +3,12 @@
 <div class="wrap-block u-tspace--32">
     <div class="content-block content-block--parent">
         <!-- NAME -->
-        <h2 id="{{typedef_tag.name | remove: '.'| downcase }}">
+        {% capture id %}{{ typedef_tag.name | remove: '.' | downcase }}{% endcapture %}
+        <h2 id="{{ id }}">
         {{typedef_tag.name}}
+            <span class="clip" data-clipboard-text="{{ id | prepend: '#' | prepend: page.url | prepend: site.baseurl }}">
+                {% include tags/clip.svg %}
+           </span>
         </h2>
 
         <!-- DESCRIPTION -->
