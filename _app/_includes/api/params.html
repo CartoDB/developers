@@ -25,6 +25,9 @@
         <tr>
             <td class="tdParams"><span class="params">{{ param.name }}</span></td>
             <td class="tdParams{% if param.properties %} tdParams--noPadding{% endif %}">
+                {% if param.type.type == 'OptionalType'%}
+                    <span class="text is-small u-lspace--12 u-rspace--12">(Optional)</span>
+                {% endif %}
 
                 {% if param.properties %}
                   {% include api/subparams.html subparams=param.properties%}

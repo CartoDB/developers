@@ -12,7 +12,7 @@ module.exports = function (grunt) {
     tmp: '.tmp',
     dist: '_site',
     baseurl: '/documentation',
-    tag: 'v4.0.0-beta.4',
+    tag: 'v4.0.0-beta.10',
     branch: 'v4'
   }
 
@@ -676,7 +676,6 @@ module.exports = function (grunt) {
 
   grunt.registerTask('ghpages', [
     'shell:npm',
-    'doc',
     'build',
     'gh-pages'
     ])

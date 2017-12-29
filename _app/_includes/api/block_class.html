@@ -1,10 +1,7 @@
-{% capture api_tag %}{{ include.item.tags | where: 'title', 'api'}}{% endcapture %}
 {% assign extends_tag = include.item.tags | where: 'title', 'extends' | first %}
 {% assign memberof_tag = include.item.tags | where: 'title', 'memberof' | first %}
-{% assign typedef_tag = include.item.tags | where: 'title', 'typedef' %}
+{% assign properties_tag = include.item.tags | where: 'title', 'property' %}
 
-{% unless api_tag == empty %}
-{% if include.item.kind == 'class' or typedef_tag != empty %}
 
     <!-- Format ID -->
     {% capture id_dot %}{% if memberof_tag.description.size > 0 %}{{memberof_tag.description }}{% endif %}{{include.item.name}}{% endcapture %}
@@ -15,8 +12,8 @@
         <div class="content-block content-block--parent">
             <!-- NAME -->
             <h2 id="{{id}}">
-            {% if memberof_tag.description.size > 0 %}
-            {{memberof_tag.description }}.{% endif %}{{include.item.name}}
+                {% if memberof_tag.description.size > 0 %}
+                {{memberof_tag.description }}.{% endif %}{{include.item.name}}
             </h2>
                         
             <!-- DESCRIPTION -->
@@ -24,6 +21,10 @@
 
             <!-- PARAMS -->
             {% include api/params.html params=include.item.params options=true %}
+
+            <!-- PROPERTIES -->
+            {% include api/properties.html props=properties_tag %}
+
 
             <!-- Returns and Type -->
             {% include api/returns.html return = include.item %}
@@ -48,9 +49,3 @@
 
 <!-- METHODS -->
 {% include api/subblock.html item=include.item %}
-
-
-
-
-{% endif %}
-{% endunless %}

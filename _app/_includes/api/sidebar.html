@@ -8,28 +8,16 @@
 		<li class="u-lspace--16 u-tspace--8"><a class="title is-small is-regular" href="#errors">Error handling</a></li>
     </ul>
 
-	<!-- Client -->
-	{% for item in site.data.autodoc %}
-	    {% if item.kind == 'namespace' %}
+    {% assign items = site.data.autodoc | filter_apitag %}
+    {% assign items_sorted = items | sort_items %}
 
-	      {% for static in item.members.static %}
-	        {% if static.kind == 'class' %}
-				{% include api/subsidebar.html item = static %}
-	        {% endif %}
-	        {% endfor %}
+	{% for item in items_sorted %}
+    	{% if item.kind == 'typedef' %}
+	    	<h5 class=" u-tspace--8">
+		  		<a class="title is-small is-bold u-ellipsis" href="#{{ item.name | remove: '.'| downcase }}">{{item.name}}</a>
+	    	</h5>
+	    {% else %}
+		    {% include api/subsidebar.html item = item %}
 	    {% endif %}
-	{% endfor %}
-	<!-- EndClient -->
-
-	{% for item in site.data.autodoc %}
-	    {% assign typedef_tag = item.tags | where: 'title', 'typedef' | first %}
-    	{% if typedef_tag.size > 0 and typedef_tag.name == 'CartoError' %}
-    	<h5 class=" u-tspace--8">
-	  		<a class="title is-small is-bold" href="#{{ typedef_tag.name | downcase }}">{{typedef_tag.name}}</a>
-    	</h5>
-    {% else %}
-	  {% include api/subsidebar.html item = item %}
-    {% endif %}
-
 	{% endfor %}
 </nav>
