@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-20934186-25"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'UA-20934186-25');
+  </script>
+
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Documentation — CARTO</title>
+  <meta name="description" content="Documentation - CARTO
+">
+
+  <link rel="stylesheet" href="/documentation/css/main.6c509d82.css">
+  <link rel="canonical" href="https://carto.com/documentation/carto-js/reference/">
+  <link rel="alternate" type="application/rss+xml" title="Documentation — CARTO" href="https://carto.com/documentation/feed.xml">
+
+  <meta property="og:title" content="Documentation — CARTO"/>
+  <meta property="og:description" content="Documentation - CARTO
+">
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="/documentation/"/>
+<!--   <meta property="og:image" content="/documentation/img/carto-icon.png"/> -->
+  <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700' rel='stylesheet' type='text/css'>
+  <link href='https://fonts.googleapis.com/css?family=Montserrat:400,500,600,700' rel='stylesheet' type='text/css'>
+  <link href='https://fonts.googleapis.com/css?family=Overpass+Mono:300,400,600,700' rel='stylesheet' type='text/css'>
+</head>
+
+
+  <body class="">
+   <header class="header js-Header is-bgDocsPurple" >
+  <nav class="Navbar js-Navbar is-bgDocsPurple">
+  <div class="Navbar-inner u-lspace--8 u-rspace--8">
+    <div class="Navbar-header">
+      <a class="Logo js-Navbar-logo u-rspace--40" href="/documentation/">
+        <div class="Logo--negative">
+          <svg width="92px" height="36px" viewBox="0 0 92 36" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+    <g id="Logo-Scale-Negative" transform="translate(-162.000000, -282.000000)" fill="#FFFFFF">
+      <g id="logo_carto_n_36" transform="translate(162.000000, 282.000000)">
+        <path d="M74,36 C83.9411255,36 92,27.9411255 92,18 C92,8.0588745 83.9411255,0 74,0 C64.0588745,0 56,8.0588745 56,18 C56,27.9411255 64.0588745,36 74,36 Z" id="halo" fill-opacity="0.200000018"></path>
+        <path d="M6.25280899,23.981602 C8.76747566,23.981602 10.220757,22.882802 11.2984713,21.390402 L8.9144367,19.684802 C8.22861851,20.521202 7.52647133,21.078802 6.33445401,21.078802 C4.73421159,21.078802 3.60751029,19.734002 3.60751029,18.012002 L3.60751029,17.979202 C3.60751029,16.306402 4.73421159,14.928802 6.33445401,14.928802 C7.4284973,14.928802 8.1796315,15.470002 8.83279168,16.273602 L11.2168263,14.420402 C10.204428,13.026402 8.70215964,12.042402 6.36711202,12.042402 C2.9053631,12.042402 0.358038428,14.666402 0.358038428,18.012002 L0.358038428,18.044802 C0.358038428,21.472402 2.98700813,23.981602 6.25280899,23.981602 L6.25280899,23.981602 Z M16.732047,23.752002 L20.0468349,23.752002 L20.8632851,21.685602 L25.2884453,21.685602 L26.1048955,23.752002 L29.5013284,23.752002 L24.6352851,12.190002 L21.5817613,12.190002 L16.732047,23.752002 Z M21.7940384,19.209202 L23.0840297,15.962002 L24.357692,19.209202 L21.7940384,19.209202 Z M35.6697093,23.752002 L38.8375361,23.752002 L38.8375361,20.275202 L40.2418305,20.275202 L42.5442201,23.752002 L46.1855881,23.752002 L43.4586443,19.750402 C44.8792677,19.143602 45.810021,17.979202 45.810021,16.208002 L45.810021,16.175202 C45.810021,15.043602 45.4671119,14.174402 44.7976227,13.502002 C44.0301595,12.731202 42.8218132,12.272002 41.0746097,12.272002 L35.6697093,12.272002 L35.6697093,23.752002 Z M38.8375361,17.782402 L38.8375361,15.010802 L40.9276487,15.010802 C41.9727049,15.010802 42.6421941,15.470002 42.6421941,16.388402 L42.6421941,16.421202 C42.6421941,17.257602 42.005363,17.782402 40.9439777,17.782402 L38.8375361,17.782402 Z M55.2605317,23.752002 L58.4283585,23.752002 L58.4283585,15.060002 L61.8574495,15.060002 L61.8574495,12.272002 L51.8477698,12.272002 L51.8477698,15.060002 L55.2605317,15.060002 L55.2605317,23.752002 Z M74,24 C77.3137085,24 80,21.3137085 80,18 C80,14.6862915 77.3137085,12 74,12 C70.6862915,12 68,14.6862915 68,18 C68,21.3137085 70.6862915,24 74,24 Z" id="logotype"></path>
+      </g>
+    </g>
+  </g>
+</svg>
+
+        </div>
+        <div class="Logo--positive">
+          <svg width="92px" height="36px" viewBox="0 0 92 36" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+    <g id="Logo-Scale-Positive" transform="translate(-162.000000, -282.000000)" fill="#162945">
+      <g id="logo_carto_p_36" transform="translate(162.000000, 282.000000)">
+          <path d="M74,36 C83.9411255,36 92,27.9411255 92,18 C92,8.0588745 83.9411255,0 74,0 C64.0588745,0 56,8.0588745 56,18 C56,27.9411255 64.0588745,36 74,36 Z" id="halo" fill-opacity="0.100000001"></path>
+          <path d="M6.25280899,23.981602 C8.76747566,23.981602 10.220757,22.882802 11.2984713,21.390402 L8.9144367,19.684802 C8.22861851,20.521202 7.52647133,21.078802 6.33445401,21.078802 C4.73421159,21.078802 3.60751029,19.734002 3.60751029,18.012002 L3.60751029,17.979202 C3.60751029,16.306402 4.73421159,14.928802 6.33445401,14.928802 C7.4284973,14.928802 8.1796315,15.470002 8.83279168,16.273602 L11.2168263,14.420402 C10.204428,13.026402 8.70215964,12.042402 6.36711202,12.042402 C2.9053631,12.042402 0.358038428,14.666402 0.358038428,18.012002 L0.358038428,18.044802 C0.358038428,21.472402 2.98700813,23.981602 6.25280899,23.981602 L6.25280899,23.981602 Z M16.732047,23.752002 L20.0468349,23.752002 L20.8632851,21.685602 L25.2884453,21.685602 L26.1048955,23.752002 L29.5013284,23.752002 L24.6352851,12.190002 L21.5817613,12.190002 L16.732047,23.752002 Z M21.7940384,19.209202 L23.0840297,15.962002 L24.357692,19.209202 L21.7940384,19.209202 Z M35.6697093,23.752002 L38.8375361,23.752002 L38.8375361,20.275202 L40.2418305,20.275202 L42.5442201,23.752002 L46.1855881,23.752002 L43.4586443,19.750402 C44.8792677,19.143602 45.810021,17.979202 45.810021,16.208002 L45.810021,16.175202 C45.810021,15.043602 45.4671119,14.174402 44.7976227,13.502002 C44.0301595,12.731202 42.8218132,12.272002 41.0746097,12.272002 L35.6697093,12.272002 L35.6697093,23.752002 Z M38.8375361,17.782402 L38.8375361,15.010802 L40.9276487,15.010802 C41.9727049,15.010802 42.6421941,15.470002 42.6421941,16.388402 L42.6421941,16.421202 C42.6421941,17.257602 42.005363,17.782402 40.9439777,17.782402 L38.8375361,17.782402 Z M55.2605317,23.752002 L58.4283585,23.752002 L58.4283585,15.060002 L61.8574495,15.060002 L61.8574495,12.272002 L51.8477698,12.272002 L51.8477698,15.060002 L55.2605317,15.060002 L55.2605317,23.752002 Z M74,24 C77.3137085,24 80,21.3137085 80,18 C80,14.6862915 77.3137085,12 74,12 C70.6862915,12 68,14.6862915 68,18 C68,21.3137085 70.6862915,24 74,24 Z" id="logotype"></path>
+      </g>
+    </g>
+  </g>
+</svg>
+
+        </div>
+      </a>
+
+
+    <div class="Navbar-collapse">
+      <ul class="Navbar-list">
+        <li class="Navbar-item">
+          <a href="https://carto.com" class="Navbar-link title is-regular is-small">
+            Home
+          </a>
+        </li>
+
+        <li class="Navbar-item">
+          <a href="/documentation/" class="Navbar-link title is-regular is-small is-bold">
+            Documentation
+          </a>
+        </li>
+      </ul>
+    </div>
+
+  <div class="Navbar-buttonMenu js-Navbar-button">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+
+<!--Navbar mobile -->
+  <div class="NavbarMobile js-Navbar js-Navbar-mobile">
+    <ul class="NavbarMobile-collapse js-ScrollbarY">
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/" class="Navbar-link">
+          <span class="title u-negative">Overview</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/guides/quickstart/" class="Navbar-link">
+          <span class="title u-negative">Guides</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/reference/" class="Navbar-link">
+          <span class="title u-negative">Reference</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/examples/" class="Navbar-link">
+          <span class="title u-negative">Examples</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/support/" class="Navbar-link">
+          <span class="title u-negative">Support</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <div class="Navbar-buttonMenu ctas-menu desktopTablet">
+      <ul class="Navbar-list">
+        <li><a class="is-txtWhite is-regular" href="https://carto.com/pricing/"><span>View Plans & Pricing</span></a></li>
+        <li class="u-lspace--24"><a class="typeform-share button button--small is-negative Navbar-link Navbar-button" href="https://cartohq.typeform.com/to/mH6RRl" data-mode="popup" target="_blank"><span>Send Feedback</span></a> <script> (function() { var qs,js,q,s,d=document, gi=d.getElementById, ce=d.createElement, gt=d.getElementsByTagName, id="typef_orm_share", b="https://embed.typeform.com/"; if(!gi.call(d,id)){ js=ce.call(d,"script"); js.id=id; js.src=b+"embed.js"; q=gt.call(d,"script")[0]; q.parentNode.insertBefore(js,q) } })() </script></li>
+        <a href="/request-live-demo/" class="button button--small is-baseGreyOutline Navbar-link Navbar-buttonFixed js-Action--NAVdemo"> <span>Request a Demo</span> </a>
+      </ul>
+  </div>
+
+  <!-- End Navbar mobile -->
+</nav>
+
+
+  
+    <div class="small-header bgSoftGrey">
+    <div class="grid container u-noPadding">
+      <div class="grid-cell grid-cell--col10">
+        <h1 class="title is-subheader u-vspace--12 is-Purple"><a href="/documentation/carto-js/">CARTO.js 4.0</a> <svg width="76" height="16" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><rect id="a" width="76" height="16" rx="2"/></defs><g fill="none" fill-rule="evenodd"><use fill="#F9F9F9" xlink:href="#a"/><rect stroke="#DDD" x=".5" y=".5" width="75" height="15" rx="2"/><path d="M4.942 4.861h2.12c.983 0 1.693.144 2.13.43.439.286.658.739.658 1.357 0 .417-.108.764-.323 1.04-.215.277-.524.451-.927.523v.049c.5.094.87.28 1.106.559.236.278.354.655.354 1.13 0 .641-.224 1.144-.672 1.507-.447.363-1.07.544-1.867.544H4.942V4.861zm1.167 2.95h1.123c.489 0 .845-.078 1.07-.232.224-.155.337-.418.337-.789 0-.335-.122-.578-.364-.728-.243-.15-.628-.224-1.155-.224H6.11V7.81zm0 .947v2.26h1.24c.489 0 .858-.093 1.107-.28.249-.187.373-.483.373-.886 0-.372-.127-.647-.38-.826-.255-.179-.64-.268-1.158-.268H6.109zM15.582 12h-4.038V4.861h4.038v.987h-2.871V7.79h2.69v.977h-2.69v2.24h2.871V12zm4.009 0h-1.167V5.862h-2.1v-1h5.366v1h-2.1V12zm6.924 0l-.713-1.982h-2.73L22.374 12h-1.23l2.67-7.168h1.27L27.754 12h-1.24zm-1.02-2.988l-.67-1.944c-.049-.13-.116-.335-.202-.615-.087-.28-.146-.485-.179-.615-.088.4-.216.838-.385 1.313l-.645 1.86h2.08zm6.967-.83h.81c.544 0 .938-.101 1.182-.303.244-.202.366-.501.366-.899 0-.403-.132-.693-.395-.869-.264-.175-.661-.263-1.192-.263h-.771v2.334zm0 .966V12h-1.167V4.861h2.017c.92 0 1.603.173 2.045.518.443.345.664.866.664 1.562 0 .89-.462 1.522-1.386 1.9L36.65 12h-1.328l-1.709-2.852h-1.152zM41.725 12h-4.038V4.861h4.038v.987h-2.871V7.79h2.69v.977h-2.69v2.24h2.87V12zm1.543 0V4.861h1.167V11h3.022v1h-4.19zm9.458 0h-4.038V4.861h4.038v.987h-2.872V7.79h2.69v.977h-2.69v2.24h2.872V12zm5.971 0l-.713-1.982h-2.73L54.558 12h-1.23l2.67-7.168h1.27L59.937 12h-1.24zm-1.02-2.988l-.67-1.944c-.048-.13-.116-.335-.202-.615-.086-.28-.145-.485-.178-.615-.088.4-.217.838-.386 1.313l-.644 1.86h2.08zm7.32 1.05c0 .634-.23 1.132-.69 1.494-.458.361-1.092.542-1.899.542-.807 0-1.468-.126-1.982-.376v-1.104c.325.153.671.274 1.037.361a4.4 4.4 0 0 0 1.023.132c.463 0 .804-.088 1.023-.263a.86.86 0 0 0 .33-.708.89.89 0 0 0-.303-.68c-.202-.185-.618-.404-1.25-.658-.65-.264-1.11-.565-1.377-.904-.267-.338-.4-.745-.4-1.22 0-.596.211-1.065.635-1.407.423-.341.99-.512 1.704-.512.683 0 1.364.15 2.04.449l-.37.952c-.635-.267-1.202-.4-1.7-.4-.377 0-.664.082-.859.246a.81.81 0 0 0-.293.652c0 .186.04.344.117.476.078.132.207.257.386.374.179.117.501.272.967.464.524.218.908.421 1.152.61.244.189.423.402.537.64.114.237.171.517.171.84zM70.415 12h-4.038V4.861h4.038v.987h-2.871V7.79h2.69v.977h-2.69v2.24h2.871V12z" fill="#BABEC0"/></g></svg> </h1>
+        <p class="title is-caption is-regular u-vspace--32">Integrate interactive maps and location data into your web applications and websites.</p>
+      </div>
+      <div class="grid-cell grid-cell--col12">
+        <div class="Navbar-collapse menu-subhome">
+          <ul class="Navbar-list grid-cell--col10">
+            <li class="Navbar-item ">
+              <a href="/documentation/carto-js/" class="Navbar-link title is-small">Overview</a>
+            </li>
+
+            <li class="Navbar-item ">
+              <a href="/documentation/carto-js/guides/quickstart/" class="Navbar-link title is-small">Guides</a>
+            </li>
+
+            <li class="Navbar-item is-currentGreen">
+              <a href="/documentation/carto-js/reference/" class="Navbar-link title is-small">Reference</a>
+            </li>
+
+            <li class="Navbar-item ">
+              <a href="/documentation/carto-js/examples/" class="Navbar-link title is-small">Examples</a>
+            </li>
+
+            <li class="Navbar-item ">
+              <a href="/documentation/carto-js/support/" class="Navbar-link title is-small">Support</a>
+            </li>
+          </ul>
+      </div>
+    </div>
+  </div>
+
+  
+</header>
+
+
+    <div class="grid grid-wrapper">
+  <!-- SIDEBAR -->
+  <div class="grid-cell grid-cell--col2 sidebar desktopTablet">
+    <nav class="sidebar-nav list--level1 u-tspace--8 u-lspace--16">
+	<h5 class="u-tspace--8"><a class="sidebar-title title is-small is-bold" href="#intro">Topics</a></h5>
+	<ul class="sidebar-list list--level2">               
+		<li class="u-lspace--16 u-tspace--8"><a class="title is-small is-regular" href="#introduction">Introduction</a></li>
+		<li class="u-lspace--16 u-tspace--8"><a class="title is-small is-regular" href="#authentication">Authentication</a></li>
+		<li class="u-lspace--16 u-tspace--8"><a class="title is-small is-regular" href="#versioning">Versioning</a></li>
+		<li class="u-lspace--16 u-tspace--8"><a class="title is-small is-regular" href="#loading-the-library">Loading the library</a></li>
+		<li class="u-lspace--16 u-tspace--8"><a class="title is-small is-regular" href="#errors">Error handling</a></li>
+    </ul>
+
+	<!-- Client -->
+	
+	<!-- EndClient -->
+
+	
+</nav>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="u-flex container--lang">
+	<div class="console--lang desktop" id="console">
+		<ul class="code-tabbar">
+			<li class="code-tab is-active"><a class="code-tabText title is-small is-bold" href="#code1">Javascript</a></li>
+		</ul>
+	</div>
+</div>
+  <div class="grid-cell grid-cell--col10 content grid-cell--col12--tablet">
+      <div class="wrap-block">
+    <div id="introduction" class="content-block">
+        <h2>Introduction</h2>
+        <p class="text is-caption u-vspace--24">CARTO.js is a JavaScript library that interacts with different CARTO APIs. It is part of the <a href="https://carto.com/pricing/engine/"<strong>CARTO Engine</strong></a> ecosystem.</p>
+
+        <p class="text is-body is-txtBaseGrey u-vspace--24">To understand the fundamentals of CARTO.js 4.0, <a href="/documentation/carto-js/guides/quickstart/">read the guides</a>. To view the source code, browse the <a href="https://github.com/CartoDB/cartodb.js">open-source repository</a> in Github and contribute. Otherwise, view <a href="/documentation/carto-js/examples/">examples with Leaflet and Google Maps</a> or find different <a href="/documentation/carto-js/support/">support options</a>.</p>
+
+        <p class="text is-caption u-vspace--24">The contents described in this document are subject to CARTO's <a href="https://carto.com/legal/">Terms of Service</a>.</p>
+    </div>
+    <div class="console-block u-tspace--24 desktop">
+    </div>
+</div>
+
+<div class="wrap-block">
+    <div id="authentication" class="content-block">
+        <h2>Authentication</h2>
+        <p class="text is-caption u-vspace--24">CARTO.js 4.0 requires using an API Key. From your CARTO dashboard, click <a href="https://carto.com/login"><em>Your API keys</em></a> from the avatar drop-down menu to view your uniquely generated API Key for managing data with CARTO Engine.</p>
+
+        <p class="text is-caption u-vspace--24">The examples in this documentation include a placeholder for the API Key. Ensure that you modify any placeholder parameters with your own credentials. You will have to supply your unique API Key to a <a href="#cartoclient"><code>carto.Client</code></a>.</p>
+    </div>
+
+    <div class="console-block u-tspace--24">
+<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><span class="kd">var</span> <span class="nx">client</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Client</span><span class="p">({</span>
+    <span class="na">apiKey</span><span class="p">:</span> <span class="s1">'YOUR_API_KEY_HERE'</span><span class="p">,</span>
+    <span class="na">username</span><span class="p">:</span> <span class="s1">'YOUR_USERNAME_HERE'</span>
+<span class="p">});</span></code></pre></figure>
+    </div>
+</div>
+
+<div class="wrap-block">
+    <div id="versioning" class="content-block">
+        <h2>Versioning</h2>
+        <p class="text is-caption u-vspace--24">CARTO.js uses <a href="http://semver.org/" target="_blank">Semantic Versioning</a>. View our Github repository to find tags for each <a href="https://github.com/CartoDB/cartodb.js/releases" target="_blank">release</a>.</p>
+        <p class="text is-caption u-vspace--24">To get the version number programmatically, use <code>carto.version</code>.</p>
+    </div>
+
+    <div class="console-block u-tspace--24">
+<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">carto</span><span class="p">.</span><span class="nx">version</span><span class="p">);</span>
+<span class="c1">// returns the version of the library</span></code></pre></figure>
+    </div>
+</div>
+
+<div class="wrap-block">
+    <div id="loading-the-library" class="content-block">
+        <h2>Loading the Library</h2>
+        <p class="text is-caption u-vspace--24">CARTO.js is hosted on a CDN for easy loading. You can load the full source "carto.js" file or the minified version "carto.min.js". Once the script is loaded, you will have a global <code>carto</code> namespace.</p>
+        <p class="text is-caption u-vspace--24">We will also host it on NPM so that you can require it in your custom apps.</p>
+    </div>
+
+    <div class="console-block u-tspace--24">
+<figure class="highlight"><pre><code class="language-html" data-lang="html"><span class="c">&lt;!-- CDN: load the latest CARTO.js version --&gt;</span>
+<span class="nt">&lt;script </span><span class="na">src=</span><span class="s">"https://cartodb-libs.global.ssl.fastly.net/carto.js/v4.0.0-beta/carto.min.js"</span><span class="nt">&gt;&lt;/script&gt;</span>
+
+<span class="c">&lt;!-- CDN: load a specific CARTO.js version--&gt;</span>
+<span class="nt">&lt;script </span><span class="na">src=</span><span class="s">"https://cartodb-libs.global.ssl.fastly.net/carto.js/%VERSION%/carto.min.js"</span><span class="nt">&gt;&lt;/script&gt;</span></code></pre></figure>
+<figure class="highlight"><pre><code class="language-js" data-lang="js"><span class="c1">// NPM: load the latest CARTO.js version</span>
+<span class="nx">npm</span> <span class="nx">install</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">js</span>
+
+<span class="kd">var</span> <span class="nx">carto</span> <span class="o">=</span> <span class="nx">require</span><span class="p">(</span><span class="s1">'carto.js'</span><span class="p">);</span></code></pre></figure>
+    </div>
+</div>
+
+<div class="wrap-block">
+    <div id="version" class="content-block">
+        <h2 id="intro">Error Handling</h2>
+        <p class="text is-caption u-vspace--24">Most of the errors fired by the library are handled by the client itself. The client will trigger a <code>CartoError</code> every time an error happens.</p>
+        <p class="text is-caption u-vspace--24"> A cartoError is an object containing a single <code>message</code> field with a string explaining the error.</p>
+
+        <p>Some methods in CARTO.js are asynchronous. This means that they return a promise that will be fulfilled when the asynchronous work is done or rejected with a <code>CartoError</code> when an error occurs.</p>
+    </div>
+
+    <div class="console-block u-tspace--24">
+<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><span class="c1">// All errors are passed to the client.</span>
+<span class="nx">client</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="nx">carto</span><span class="p">.</span><span class="nx">events</span><span class="p">.</span><span class="nx">ERROR</span><span class="p">,</span> <span class="nx">cartoError</span> <span class="o">=&gt;</span> <span class="p">{</span>
+    <span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="nx">cartoError</span><span class="p">.</span><span class="nx">message</span><span class="p">):</span>
+<span class="p">})</span>
+
+<span class="c1">// .addLayer() is async.</span>
+<span class="nx">client</span><span class="p">.</span><span class="nx">addLayer</span><span class="p">(</span><span class="nx">newLayer</span><span class="p">)</span>
+    <span class="p">.</span><span class="nx">then</span><span class="p">(</span><span class="nx">successCallback</span><span class="p">)</span>
+    <span class="p">.</span><span class="k">catch</span><span class="p">(</span><span class="nx">errorCallback</span><span class="p">);</span></code></pre></figure>
+    </div>
+</div>
+
+
+
+<!-- Client -->
+
+<!-- EndClient -->
+
+
+
+  </div>
+
+  <!-- CONSOLE -->
+  <div class="console desktop" id="console">
+  </div>
+</div>
+
+    
+    
+    <script src="/documentation/js/vendor.3566dd1f.js"></script>
+
+
+    <script src="/documentation/js/hangaralpha.da9fc0c4.js"></script>
+    
+    <script src="/documentation/js/pshangaralpha.489c94d4.js"></script>
+
+
+    <script src="/documentation/js/main.e9bcea63.js"></script>
+    
+  </body>
+
+</html>
