@@ -1,11 +1,11 @@
 <!-- Remove nulls in params hack -->
-{% if include.item.params.last.name contains 'null' %}
-{% assign checked_params = include.item.params | pop %}
+{% if item.params.last.name contains 'null' %}
+{% assign checked_params = item.params | pop %}
 {% else %}
-{% assign checked_params = include.item.params %}
+{% assign checked_params = item.params %}
 {% endif %}
 <!-- End of remove nulls in params hack -->
-{% unless include.item.kind == 'event' %}
+{% unless item.kind == 'event' %}
 (
 {% endunless%}
 {% for param in checked_params %}
@@ -14,6 +14,6 @@
   ,
   {% endunless %}
 {% endfor %}
-{% unless include.item.kind == 'event' %}
+{% unless item.kind == 'event' %}
 )
 {% endunless%}

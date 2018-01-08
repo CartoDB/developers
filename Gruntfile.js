@@ -189,7 +189,7 @@ module.exports = function (grunt) {
           src: [
             '<%= config.app %>/_data/examples.json',
             '<%= config.app %>/cartojs/_includes/examples',
-            '<%= config.app %>/cartojs/_includes/maps/public/*'
+            '<%= config.app %>/cartojs/examples/maps/public/*'
           ]
         }]
       },
@@ -470,7 +470,7 @@ module.exports = function (grunt) {
           expand: true,
           cwd: '<%= config.app %>/cartojs/_includes/examples/public',
           src: '**/*.html',
-          dest: '<%= config.app %>/cartojs/_includes/examples/maps/public'
+          dest: '<%= config.app %>/cartojs/examples/maps/public'
         }]
       }
 
@@ -539,9 +539,9 @@ module.exports = function (grunt) {
           dest: '_app/cartojs/_includes/examples/public/'
         }, {
           expand: true,
-          cwd: '_app/_includes/api',
+          cwd: '_app/cartojs/_includes/reference',
           src: '*.tpl.html',
-          dest: '_app/_includes/api/',
+          dest: '_app/cartojs/_includes/reference/',
           rename: function(dest, src) {
             return dest + src.replace(/\.tpl/, '');
           }

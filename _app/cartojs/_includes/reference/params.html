@@ -1,5 +1,5 @@
-{% if include.params != empty %}
-{% if include.options %}
+{% if params != empty %}
+{% if options %}
     <h3 class="title is-subheader title--bPadding u-vspace--12 u-tspace--48">
         Options
     </h3>
@@ -18,7 +18,7 @@
     </thead>
     <tbody>
 
-    {% for param in include.params %}
+    {% for param in params %}
     <!-- Remove nulls in params hack -->
     {% unless param.name contains "null" %}
     <!-- End of remove nulls in params hack -->
@@ -27,17 +27,18 @@
             <td class="tdParams{% if param.properties %} tdParams--noPadding{% endif %}">
 
                 {% if param.properties %}
-                  {% include api/subparams.html subparams=param.properties%}
+                    {% assign subparams=param.properties %}
+                    {% include_absolute cartojs/_includes/reference/subparams.html %}
                 {% else %}
                     <!-- Remove nulls in params hack -->
-                    {% if include.params.last.name contains "null" %}
-                        {% if include.params.last.type.type == 'TypeApplication' %}
-                        <p class="text is-small u-tspace--4">{{include.params.last.type.expression.name}}
-                        <span class="params--light">{{ include.params.last.type.applications[0].name }}</span></p>
+                    {% if params.last.name contains "null" %}
+                        {% if params.last.type.type == 'TypeApplication' %}
+                        <p class="text is-small u-tspace--4">{{params.last.type.expression.name}}
+                        <span class="params--light">{{ params.last.type.applications[0].name }}</span></p>
                         {% else %}
-                        <span class="params--light">{{  include.params.last.type.name }}</span>
+                        <span class="params--light">{{  params.last.type.name }}</span>
                         {% endif %}
-                        <p class="text is-small u-tspace--4">{{ include.params.last.description.children[0].children[0].value }}</p>
+                        <p class="text is-small u-tspace--4">{{ params.last.description.children[0].children[0].value }}</p>
                     {% else %}
                         <span class="params--light">{{ param.type.name }}</span>
                         <p class="text is-small u-tspace--4">{{ param.description.children[0].children[0].value }}</p>

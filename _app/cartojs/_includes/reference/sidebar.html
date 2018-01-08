@@ -13,8 +13,9 @@
 	    {% if item.kind == 'namespace' %}
 
 	      {% for static in item.members.static %}
-	        {% if static.kind == 'class' %}
-				{% include api/subsidebar.html item = static %}
+			{% if static.kind == 'class' %}
+				{% assign item = static %}
+				{% include_absolute cartojs/_includes/reference/subsidebar.html %}
 	        {% endif %}
 	        {% endfor %}
 	    {% endif %}
@@ -27,8 +28,9 @@
     	<h5 class=" u-tspace--8">
 	  		<a class="title is-small is-bold" href="#{{ typedef_tag.name | downcase }}">{{typedef_tag.name}}</a>
     	</h5>
-    {% else %}
-	  {% include api/subsidebar.html item = item %}
+	{% else %}
+		{% assign item = static %}	
+		{% include_absolute cartojs/_includes/reference/subsidebar.html %}
     {% endif %}
 
 	{% endfor %}

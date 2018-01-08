@@ -6,13 +6,13 @@ permalink: '/cartojs/reference/'
 <div class="grid grid-wrapper">
   <!-- SIDEBAR -->
   <div class="grid-cell grid-cell--col2 sidebar desktopTablet">
-    {% include api/sidebar.html %}
+    {% include_absolute cartojs/_includes/reference/sidebar.html %}
   </div>
 
   <!-- CONTENT -->
-  {% include api/language_tabs.html %}
+  {% include_absolute cartojs/_includes/reference/language_tabs.html %}
   <div class="grid-cell grid-cell--col10 content grid-cell--col12--tablet">
-    {% include api/content.html %}
+      {% include_absolute cartojs/_includes/reference/content.tpl.html %}
   </div>
 
   <!-- CONSOLE -->
