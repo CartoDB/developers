@@ -17,23 +17,23 @@
                         
             <!-- DESCRIPTION -->
             {% assign desc = item.description.children %}
-            {% include_absolute cartojs/_includes/reference/description.html %}
+            {% include_absolute carto-js/_includes/reference/description.html %}
 
             <!-- PARAMS -->
             {% assign params=item.params %}
-            {% include_absolute cartojs/_includes/reference/params.html %}
+            {% include_absolute carto-js/_includes/reference/params.html %}
 
             <!-- PROPERTIES -->
             {% assign props=properties_tag %}
-            {% include_absolute cartojs/_includes/reference/properties.html %}
+            {% include_absolute carto-js/_includes/reference/properties.html %}
 
             <!-- Returns and Type -->
             {% assign return = item %}
-            {% include_absolute cartojs/_includes/reference/returns.html %}
+            {% include_absolute carto-js/_includes/reference/returns.html %}
 
             <!-- Extends -->
             {% assign extends=extends_tag %}
-             {% include_absolute cartojs/_includes/reference/extend.html %}
+             {% include_absolute carto-js/_includes/reference/extend.html %}
         </div>
 
         <div class="console-block console-block--parent u-tspace--24 {% if item.examples == empty %}desktop{% endif %}">
@@ -41,7 +41,7 @@
             {% if item.examples != empty %}
             {% for example in item.examples %}
             {% assign id=id example=example index=forloop.index %}
-                {% include_absolute cartojs/_includes/reference/example.html %}
+                {% include_absolute carto-js/_includes/reference/example.html %}
             {% endfor %}
             {% endif %}
 
@@ -50,11 +50,11 @@
 
 <!--EVENTS -->
 {% assign item=item %}
-{% include_absolute cartojs/_includes/reference/subblock_events.html %}
+{% include_absolute carto-js/_includes/reference/subblock_events.html %}
 
 <!-- METHODS -->
 {% assign item=item %}
-{% include_absolute cartojs/_includes/reference/subblock.html %}
+{% include_absolute carto-js/_includes/reference/subblock.html %}
 
 
 {% endif %}

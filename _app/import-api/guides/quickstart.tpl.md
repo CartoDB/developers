@@ -1,6 +1,6 @@
 ---
 layout: guide
-permalink: '/cartojs/guides/quickstart/'
+permalink: '/carto-js/guides/quickstart/'
 ---
 
 ## Quickstart Guide
@@ -15,7 +15,7 @@ This guide describes how to create a Leaflet map and display data from CARTO ove
 2. Use Dataviews to Create Widgets.
 
 
-**Tip:** For more advanced documentation, view the [Full Reference API]({{site.baseurl}}/cartojs/docs/) or browse through some [examples]({{site.baseurl}}/cartojs/examples/). You can also read the [FAQs](/documentation/cartojs/support/faq/).
+**Tip:** For more advanced documentation, view the [Full Reference API]({{site.baseurl}}/carto-js/docs/) or browse through some [examples]({{site.baseurl}}/carto-js/examples/). You can also read the [FAQs](/documentation/carto-js/support/faq/).
 
 ### Requesting an API Key
 
@@ -381,4 +381,4 @@ client.addDataview(countriesDataview);
 ```
 
 ### Conclusion
-This guide is just an overview of how to use CARTO.js to overlay data and create widgets. View the [Examples]({{site.baseurl}}/cartojs/examples/) section for specific features of CARTO.js in action.
+This guide is just an overview of how to use CARTO.js to overlay data and create widgets. View the [Examples]({{site.baseurl}}/carto-js/examples/) section for specific features of CARTO.js in action.

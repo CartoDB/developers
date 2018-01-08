@@ -188,8 +188,8 @@ module.exports = function (grunt) {
           dot: true,
           src: [
             '<%= config.app %>/_data/examples.json',
-            '<%= config.app %>/cartojs/_includes/examples',
-            '<%= config.app %>/cartojs/examples/maps/public/*'
+            '<%= config.app %>/carto-js/_includes/examples',
+            '<%= config.app %>/carto-js/examples/maps/public/*'
           ]
         }]
       },
@@ -317,7 +317,7 @@ module.exports = function (grunt) {
       options: {
         dest: '<%= config.dist %>'
       },
-      html: '<%= config.dist %><%= config.baseurl %>/cartojs/index.html'
+      html: '<%= config.dist %><%= config.baseurl %>/carto-js/index.html'
     },
 
     usemin: {
@@ -468,9 +468,9 @@ module.exports = function (grunt) {
         //   dest: '<%= config.app %>/_data'
         // },{
           expand: true,
-          cwd: '<%= config.app %>/cartojs/_includes/examples/public',
+          cwd: '<%= config.app %>/carto-js/_includes/examples/public',
           src: '**/*.html',
-          dest: '<%= config.app %>/cartojs/examples/maps/public'
+          dest: '<%= config.app %>/carto-js/examples/maps/public'
         }]
       }
 
@@ -536,20 +536,20 @@ module.exports = function (grunt) {
           expand: true,
           cwd: 'cartodb.js/examples/public',
           src: '**/*.html',
-          dest: '_app/cartojs/_includes/examples/public/'
+          dest: '_app/carto-js/_includes/examples/public/'
         }, {
           expand: true,
-          cwd: '_app/cartojs/_includes/reference',
+          cwd: '_app/carto-js/_includes/reference',
           src: '*.tpl.html',
-          dest: '_app/cartojs/_includes/reference/',
+          dest: '_app/carto-js/_includes/reference/',
           rename: function(dest, src) {
             return dest + src.replace(/\.tpl/, '');
           }
         }, {
           expand: true,
-          cwd: '_app/cartojs/guides',
+          cwd: '_app/carto-js/guides',
           src: '*.tpl.md',
-          dest: '_app/cartojs/guides/',
+          dest: '_app/carto-js/guides/',
           rename: function(dest, src) {
             return dest + src.replace(/\.tpl/, '');
           }

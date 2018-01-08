@@ -12,9 +12,9 @@ cartodb.js/*
 _app/_data/autodoc.json
 _app/_data/examples.json
 _app/_data/categories.json
-_app/cartojs/guides/quickstart.md
-_app/cartojs/guides/upgrade-considerations.md
+_app/carto-js/guides/quickstart.md
+_app/carto-js/guides/upgrade-considerations.md
 _app/_includes/examples/*
-_app/_includes/cartojs/examples/*
+_app/_includes/carto-js/examples/*
 _app/maps/
 .vscode/launch.json

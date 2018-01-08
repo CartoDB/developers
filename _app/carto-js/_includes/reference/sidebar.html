@@ -15,7 +15,7 @@
 	      {% for static in item.members.static %}
 			{% if static.kind == 'class' %}
 				{% assign item = static %}
-				{% include_absolute cartojs/_includes/reference/subsidebar.html %}
+				{% include_absolute carto-js/_includes/reference/subsidebar.html %}
 	        {% endif %}
 	        {% endfor %}
 	    {% endif %}
@@ -30,7 +30,7 @@
     	</h5>
 	{% else %}
 		{% assign item = static %}	
-		{% include_absolute cartojs/_includes/reference/subsidebar.html %}
+		{% include_absolute carto-js/_includes/reference/subsidebar.html %}
     {% endif %}
 
 	{% endfor %}

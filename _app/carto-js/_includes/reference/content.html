@@ -3,7 +3,7 @@
         <h2>Introduction</h2>
         <p class="text is-caption u-vspace--24">CARTO.js is a JavaScript library that interacts with different CARTO APIs. It is part of the <a href="https://carto.com/pricing/engine/"<strong>CARTO Engine</strong></a> ecosystem.</p>
 
-        <p class="text is-body is-txtBaseGrey u-vspace--24">To understand the fundamentals of CARTO.js 4.0, <a href="{{site.baseurl}}/cartojs/guides/quickstart/">read the guides</a>. To view the source code, browse the <a href="https://github.com/CartoDB/cartodb.js">open-source repository</a> in Github and contribute. Otherwise, view <a href="{{site.baseurl}}/cartojs/examples/">examples with Leaflet and Google Maps</a> or find different <a href="{{site.baseurl}}/cartojs/support/">support options</a>.</p>
+        <p class="text is-body is-txtBaseGrey u-vspace--24">To understand the fundamentals of CARTO.js 4.0, <a href="{{site.baseurl}}/carto-js/guides/quickstart/">read the guides</a>. To view the source code, browse the <a href="https://github.com/CartoDB/cartodb.js">open-source repository</a> in Github and contribute. Otherwise, view <a href="{{site.baseurl}}/carto-js/examples/">examples with Leaflet and Google Maps</a> or find different <a href="{{site.baseurl}}/carto-js/support/">support options</a>.</p>
 
         <p class="text is-caption u-vspace--24">The contents described in this document are subject to CARTO's <a href="https://carto.com/legal/">Terms of Service</a>.</p>
     </div>
@@ -57,7 +57,7 @@ console.log(carto.version);
 <script src="https://cartodb-libs.global.ssl.fastly.net/carto.js/v4.0.0-beta/carto.min.js"></script>
 
 <!-- CDN: load a specific CARTO.js version-->
-<script src="https://cartodb-libs.global.ssl.fastly.net/carto.js/%VERSION%/carto.min.js"></script>
+<script src="https://cartodb-libs.global.ssl.fastly.net/carto.js/v4.0.0-beta.4/carto.min.js"></script>
 {% endhighlight %}
 {% highlight js %}
 // NPM: load the latest CARTO.js version
@@ -101,7 +101,7 @@ client.addLayer(newLayer)
       {% for static in item.members.static %}
         {% if static.kind == 'class' %}
             {% assign item = static %}
-            {% include_absolute cartojs/_includes/reference/block.html %}
+            {% include_absolute carto-js/_includes/reference/block.html %}
         {% endif %}
         {% endfor %}
     {% endif %}
@@ -112,9 +112,9 @@ client.addLayer(newLayer)
     {% assign typedef_tag = item.tags | where: 'title', 'typedef' | first %}
     {% if typedef_tag.size > 0 %}
     {% assign item = item %}
-    {% include_absolute cartojs/_includes/reference/block_typedef.html %}
+    {% include_absolute carto-js/_includes/reference/block_typedef.html %}
     {% else %}
     {% assign item = item %}
-    {% include_absolute cartojs/_includes/reference/block.html %}
+    {% include_absolute carto-js/_includes/reference/block.html %}
     {% endif %}
 {% endfor %}

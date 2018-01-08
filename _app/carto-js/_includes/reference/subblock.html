@@ -42,26 +42,26 @@
         <h4 class="title is-subtitle is-middle u-vspace--4 border-top-lite" id="{{id}}">
             {{ method.name }}
             {% assign item=method %}
-            {% include_absolute cartojs/_includes/reference/params_inline.html %}
+            {% include_absolute carto-js/_includes/reference/params_inline.html %}
         </h4>
 
 
 
         {% assign method_desc = site.data.autodoc | where: 'name', method.name | first %}
         {% assign desc = method_desc.description.children %}
-        {% include_absolute cartojs/_includes/reference/description.html %}
+        {% include_absolute carto-js/_includes/reference/description.html %}
 
         <!-- Params -->
         {% assign params= method.params %}
-        {% include_absolute cartojs/_includes/reference/params.html %}
+        {% include_absolute carto-js/_includes/reference/params.html %}
 
         <!-- Returns and Type -->
         {% assign return = method %}
-        {% include_absolute cartojs/_includes/reference/returns.html %}
+        {% include_absolute carto-js/_includes/reference/returns.html %}
 
         <!-- Extends -->
         {% assign extends=method_extends_tag %}
-        {% include_absolute cartojs/_includes/reference/extend.html %}
+        {% include_absolute carto-js/_includes/reference/extend.html %}
 
     </div>
 
@@ -71,7 +71,7 @@
         {% if method.examples != empty %}
             {% for example in method.examples %}
                 {% assign id=id example=example index=forloop.index  %}
-                {% include_absolute cartojs/_includes/reference/example.html %}
+                {% include_absolute carto-js/_includes/reference/example.html %}
             {% endfor %}
         {% endif %}
     </div>

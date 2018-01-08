@@ -18,12 +18,12 @@
             <h4 class="title is-subtitle is-middle u-vspace--4" id="#{{event_id}}">
                 {{ event.name }}
                 {% assign item=event %}
-                {% include_absolute cartojs/_includes/reference/params_inline.html %}
+                {% include_absolute carto-js/_includes/reference/params_inline.html %}
             </h4>
 
             <!-- Description -->
             {% assign desc = event.description.children %}
-            {% include_absolute cartojs/_includes/reference/description.html %}
+            {% include_absolute carto-js/_includes/reference/description.html %}
 
             <!-- Returns and Type -->
             {% assign type =  event.tags | where: "title", "type" | first %}
