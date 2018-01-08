@@ -6,8 +6,12 @@
     <div class="wrap-block u-tspace--32">
         <div class="content-block content-block--parent">
             <!-- NAME -->
-            <h2 id="{{include.item.alias | remove: '.' | downcase }}">
+            {% capture id %}{{ include.item.alias | remove: '.' | downcase }}{% endcapture %}
+            <h2 id="{{ id }}">
             {{ include.item.alias }}
+                <span class="clip" data-clipboard-text="{{ id | prepend: '#' | prepend: page.url | prepend: site.baseurl }}">
+                    {% include tags/clip.svg %}
+                </span>
             </h2>
                                   
             <!-- DESCRIPTION -->
