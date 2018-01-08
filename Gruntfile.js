@@ -66,7 +66,7 @@ module.exports = function (grunt) {
         command: "cd cartodb.js && git checkout <%= config.tag %>"
       },
       doc: {
-        command: './node_modules/.bin/documentation build cartodb.js/src/** -f json > _app/carto-js/_data/autodoc.json'
+        command: './node_modules/.bin/documentation build cartodb.js/src/** -f json > _app/_data/carto-js/autodoc.json'
       },
       test: {
         command: 'bundle exec jekyll build --config _config.yml,_config-test.yml'
@@ -170,7 +170,7 @@ module.exports = function (grunt) {
         files: [{
           dot: true,
           src: [
-            '<%= config.app %>/carto-js/_data/autodoc.json',
+            '<%= config.app %>/_data/carto-js/autodoc.json',
             'cartodb.js/'
           ]
         }]
@@ -187,7 +187,7 @@ module.exports = function (grunt) {
         files: [{
           dot: true,
           src: [
-            '<%= config.app %>/carto-js/_data/examples.json',
+            '<%= config.app %>/_data/carto-js/examples.json',
             '<%= config.app %>/carto-js/_includes/examples',
             '<%= config.app %>/carto-js/examples/maps/public/*'
           ]
@@ -452,7 +452,7 @@ module.exports = function (grunt) {
           expand: true,
           cwd: 'cartodb.js/examples',
           src: '*.json',
-          dest: '<%= config.app %>/carto-js/_data'
+          dest: '<%= config.app %>/_data/carto-js'
         // },{
         //   expand: true,
         //   cwd: '<%= config.app %>/_includes/examples/public',
