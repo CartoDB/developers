@@ -21678,6 +21678,128 @@
           "children": [
             {
               "type": "text",
+              "value": "Fired when the column name has changed. Handler gets a parameter with the new column name.",
+              "position": {
+                "start": {
+                  "line": 1,
+                  "column": 1,
+                  "offset": 0
+                },
+                "end": {
+                  "line": 1,
+                  "column": 91,
+                  "offset": 90
+                },
+                "indent": []
+              }
+            }
+          ],
+          "position": {
+            "start": {
+              "line": 1,
+              "column": 1,
+              "offset": 0
+            },
+            "end": {
+              "line": 1,
+              "column": 91,
+              "offset": 90
+            },
+            "indent": []
+          }
+        }
+      ],
+      "position": {
+        "start": {
+          "line": 1,
+          "column": 1,
+          "offset": 0
+        },
+        "end": {
+          "line": 1,
+          "column": 91,
+          "offset": 90
+        }
+      }
+    },
+    "tags": [
+      {
+        "title": "event",
+        "description": "columnChanged",
+        "lineNumber": 3
+      },
+      {
+        "title": "type",
+        "description": null,
+        "lineNumber": 4,
+        "type": {
+          "type": "NameExpression",
+          "name": "string"
+        }
+      },
+      {
+        "title": "api",
+        "description": null,
+        "lineNumber": 5
+      }
+    ],
+    "loc": {
+      "start": {
+        "line": 360,
+        "column": 0
+      },
+      "end": {
+        "line": 366,
+        "column": 3
+      }
+    },
+    "context": {
+      "loc": {
+        "start": {
+          "line": 358,
+          "column": 0
+        },
+        "end": {
+          "line": 358,
+          "column": 22
+        }
+      },
+      "file": "/Users/imedina/Documents/workspace/full-reference-api/cartodb.js/src/api/v4/dataview/base.js"
+    },
+    "augments": [],
+    "examples": [],
+    "params": [],
+    "properties": [],
+    "returns": [],
+    "sees": [],
+    "throws": [],
+    "todos": [],
+    "kind": "event",
+    "name": "columnChanged",
+    "members": {
+      "global": [],
+      "inner": [],
+      "instance": [],
+      "events": [],
+      "static": []
+    },
+    "path": [
+      {
+        "name": "columnChanged",
+        "kind": "event"
+      }
+    ],
+    "namespace": ".event:columnChanged"
+  },
+  {
+    "description": {
+      "type": "root",
+      "children": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
               "value": "Fired when the status has changed. Handler gets a parameter with the new status.",
               "position": {
                 "start": {
@@ -21825,128 +21947,6 @@
       }
     ],
     "namespace": ".event:statusChanged"
-  },
-  {
-    "description": {
-      "type": "root",
-      "children": [
-        {
-          "type": "paragraph",
-          "children": [
-            {
-              "type": "text",
-              "value": "Fired when the column name has changed. Handler gets a parameter with the new column name.",
-              "position": {
-                "start": {
-                  "line": 1,
-                  "column": 1,
-                  "offset": 0
-                },
-                "end": {
-                  "line": 1,
-                  "column": 91,
-                  "offset": 90
-                },
-                "indent": []
-              }
-            }
-          ],
-          "position": {
-            "start": {
-              "line": 1,
-              "column": 1,
-              "offset": 0
-            },
-            "end": {
-              "line": 1,
-              "column": 91,
-              "offset": 90
-            },
-            "indent": []
-          }
-        }
-      ],
-      "position": {
-        "start": {
-          "line": 1,
-          "column": 1,
-          "offset": 0
-        },
-        "end": {
-          "line": 1,
-          "column": 91,
-          "offset": 90
-        }
-      }
-    },
-    "tags": [
-      {
-        "title": "event",
-        "description": "columnChanged",
-        "lineNumber": 3
-      },
-      {
-        "title": "type",
-        "description": null,
-        "lineNumber": 4,
-        "type": {
-          "type": "NameExpression",
-          "name": "string"
-        }
-      },
-      {
-        "title": "api",
-        "description": null,
-        "lineNumber": 5
-      }
-    ],
-    "loc": {
-      "start": {
-        "line": 360,
-        "column": 0
-      },
-      "end": {
-        "line": 366,
-        "column": 3
-      }
-    },
-    "context": {
-      "loc": {
-        "start": {
-          "line": 358,
-          "column": 0
-        },
-        "end": {
-          "line": 358,
-          "column": 22
-        }
-      },
-      "file": "/Users/imedina/Documents/workspace/full-reference-api/cartodb.js/src/api/v4/dataview/base.js"
-    },
-    "augments": [],
-    "examples": [],
-    "params": [],
-    "properties": [],
-    "returns": [],
-    "sees": [],
-    "throws": [],
-    "todos": [],
-    "kind": "event",
-    "name": "columnChanged",
-    "members": {
-      "global": [],
-      "inner": [],
-      "instance": [],
-      "events": [],
-      "static": []
-    },
-    "path": [
-      {
-        "name": "columnChanged",
-        "kind": "event"
-      }
-    ],
-    "namespace": ".event:columnChanged"
   },
   {
     "description": {
@@ -30148,6 +30148,128 @@
           "children": [
             {
               "type": "text",
+              "value": "Fired when localTimezone has changed. Handler gets a parameter with the new timezone.",
+              "position": {
+                "start": {
+                  "line": 1,
+                  "column": 1,
+                  "offset": 0
+                },
+                "end": {
+                  "line": 1,
+                  "column": 86,
+                  "offset": 85
+                },
+                "indent": []
+              }
+            }
+          ],
+          "position": {
+            "start": {
+              "line": 1,
+              "column": 1,
+              "offset": 0
+            },
+            "end": {
+              "line": 1,
+              "column": 86,
+              "offset": 85
+            },
+            "indent": []
+          }
+        }
+      ],
+      "position": {
+        "start": {
+          "line": 1,
+          "column": 1,
+          "offset": 0
+        },
+        "end": {
+          "line": 1,
+          "column": 86,
+          "offset": 85
+        }
+      }
+    },
+    "tags": [
+      {
+        "title": "event",
+        "description": "localTimezoneChanged",
+        "lineNumber": 3
+      },
+      {
+        "title": "type",
+        "description": null,
+        "lineNumber": 4,
+        "type": {
+          "type": "NameExpression",
+          "name": "boolean"
+        }
+      },
+      {
+        "title": "api",
+        "description": null,
+        "lineNumber": 5
+      }
+    ],
+    "loc": {
+      "start": {
+        "line": 210,
+        "column": 0
+      },
+      "end": {
+        "line": 216,
+        "column": 3
+      }
+    },
+    "context": {
+      "loc": {
+        "start": {
+          "line": 200,
+          "column": 0
+        },
+        "end": {
+          "line": 200,
+          "column": 28
+        }
+      },
+      "file": "/Users/imedina/Documents/workspace/full-reference-api/cartodb.js/src/api/v4/dataview/time-series/index.js"
+    },
+    "augments": [],
+    "examples": [],
+    "params": [],
+    "properties": [],
+    "returns": [],
+    "sees": [],
+    "throws": [],
+    "todos": [],
+    "kind": "event",
+    "name": "localTimezoneChanged",
+    "members": {
+      "global": [],
+      "inner": [],
+      "instance": [],
+      "events": [],
+      "static": []
+    },
+    "path": [
+      {
+        "name": "localTimezoneChanged",
+        "kind": "event"
+      }
+    ],
+    "namespace": ".event:localTimezoneChanged"
+  },
+  {
+    "description": {
+      "type": "root",
+      "children": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
               "value": "Fired when offset has changed. Handler gets a parameter with the new offset.",
               "position": {
                 "start": {
@@ -30382,128 +30504,6 @@
       }
     ],
     "namespace": ".event:aggregationChanged"
-  },
-  {
-    "description": {
-      "type": "root",
-      "children": [
-        {
-          "type": "paragraph",
-          "children": [
-            {
-              "type": "text",
-              "value": "Fired when localTimezone has changed. Handler gets a parameter with the new timezone.",
-              "position": {
-                "start": {
-                  "line": 1,
-                  "column": 1,
-                  "offset": 0
-                },
-                "end": {
-                  "line": 1,
-                  "column": 86,
-                  "offset": 85
-                },
-                "indent": []
-              }
-            }
-          ],
-          "position": {
-            "start": {
-              "line": 1,
-              "column": 1,
-              "offset": 0
-            },
-            "end": {
-              "line": 1,
-              "column": 86,
-              "offset": 85
-            },
-            "indent": []
-          }
-        }
-      ],
-      "position": {
-        "start": {
-          "line": 1,
-          "column": 1,
-          "offset": 0
-        },
-        "end": {
-          "line": 1,
-          "column": 86,
-          "offset": 85
-        }
-      }
-    },
-    "tags": [
-      {
-        "title": "event",
-        "description": "localTimezoneChanged",
-        "lineNumber": 3
-      },
-      {
-        "title": "type",
-        "description": null,
-        "lineNumber": 4,
-        "type": {
-          "type": "NameExpression",
-          "name": "boolean"
-        }
-      },
-      {
-        "title": "api",
-        "description": null,
-        "lineNumber": 5
-      }
-    ],
-    "loc": {
-      "start": {
-        "line": 210,
-        "column": 0
-      },
-      "end": {
-        "line": 216,
-        "column": 3
-      }
-    },
-    "context": {
-      "loc": {
-        "start": {
-          "line": 200,
-          "column": 0
-        },
-        "end": {
-          "line": 200,
-          "column": 28
-        }
-      },
-      "file": "/Users/imedina/Documents/workspace/full-reference-api/cartodb.js/src/api/v4/dataview/time-series/index.js"
-    },
-    "augments": [],
-    "examples": [],
-    "params": [],
-    "properties": [],
-    "returns": [],
-    "sees": [],
-    "throws": [],
-    "todos": [],
-    "kind": "event",
-    "name": "localTimezoneChanged",
-    "members": {
-      "global": [],
-      "inner": [],
-      "instance": [],
-      "events": [],
-      "static": []
-    },
-    "path": [
-      {
-        "name": "localTimezoneChanged",
-        "kind": "event"
-      }
-    ],
-    "namespace": ".event:localTimezoneChanged"
   },
   {
     "description": {
@@ -39680,6 +39680,220 @@
     "namespace": "_isStyleError"
   },
   {
+    "description": "",
+    "tags": [
+      {
+        "title": "typedef",
+        "description": null,
+        "lineNumber": 1,
+        "type": {
+          "type": "NameExpression",
+          "name": "object"
+        },
+        "name": "LatLng"
+      },
+      {
+        "title": "property",
+        "description": "Latitude",
+        "lineNumber": 2,
+        "type": {
+          "type": "NameExpression",
+          "name": "number"
+        },
+        "name": "lat"
+      },
+      {
+        "title": "property",
+        "description": "Longitude",
+        "lineNumber": 3,
+        "type": {
+          "type": "NameExpression",
+          "name": "number"
+        },
+        "name": "lng"
+      },
+      {
+        "title": "api",
+        "description": null,
+        "lineNumber": 4
+      }
+    ],
+    "loc": {
+      "start": {
+        "line": 401,
+        "column": 0
+      },
+      "end": {
+        "line": 406,
+        "column": 3
+      }
+    },
+    "context": {
+      "loc": {
+        "start": {
+          "line": 432,
+          "column": 0
+        },
+        "end": {
+          "line": 432,
+          "column": 23
+        }
+      },
+      "file": "/Users/imedina/Documents/workspace/full-reference-api/cartodb.js/src/api/v4/layer/layer.js"
+    },
+    "augments": [],
+    "examples": [],
+    "params": [],
+    "properties": [
+      {
+        "title": "property",
+        "name": "lat",
+        "lineNumber": 2,
+        "description": {
+          "type": "root",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "Latitude",
+                  "position": {
+                    "start": {
+                      "line": 1,
+                      "column": 1,
+                      "offset": 0
+                    },
+                    "end": {
+                      "line": 1,
+                      "column": 9,
+                      "offset": 8
+                    },
+                    "indent": []
+                  }
+                }
+              ],
+              "position": {
+                "start": {
+                  "line": 1,
+                  "column": 1,
+                  "offset": 0
+                },
+                "end": {
+                  "line": 1,
+                  "column": 9,
+                  "offset": 8
+                },
+                "indent": []
+              }
+            }
+          ],
+          "position": {
+            "start": {
+              "line": 1,
+              "column": 1,
+              "offset": 0
+            },
+            "end": {
+              "line": 1,
+              "column": 9,
+              "offset": 8
+            }
+          }
+        },
+        "type": {
+          "type": "NameExpression",
+          "name": "number"
+        }
+      },
+      {
+        "title": "property",
+        "name": "lng",
+        "lineNumber": 3,
+        "description": {
+          "type": "root",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "Longitude",
+                  "position": {
+                    "start": {
+                      "line": 1,
+                      "column": 1,
+                      "offset": 0
+                    },
+                    "end": {
+                      "line": 1,
+                      "column": 10,
+                      "offset": 9
+                    },
+                    "indent": []
+                  }
+                }
+              ],
+              "position": {
+                "start": {
+                  "line": 1,
+                  "column": 1,
+                  "offset": 0
+                },
+                "end": {
+                  "line": 1,
+                  "column": 10,
+                  "offset": 9
+                },
+                "indent": []
+              }
+            }
+          ],
+          "position": {
+            "start": {
+              "line": 1,
+              "column": 1,
+              "offset": 0
+            },
+            "end": {
+              "line": 1,
+              "column": 10,
+              "offset": 9
+            }
+          }
+        },
+        "type": {
+          "type": "NameExpression",
+          "name": "number"
+        }
+      }
+    ],
+    "returns": [],
+    "sees": [],
+    "throws": [],
+    "todos": [],
+    "kind": "typedef",
+    "name": "LatLng",
+    "type": {
+      "type": "NameExpression",
+      "name": "object"
+    },
+    "members": {
+      "global": [],
+      "inner": [],
+      "instance": [],
+      "events": [],
+      "static": []
+    },
+    "path": [
+      {
+        "name": "LatLng",
+        "kind": "typedef"
+      }
+    ],
+    "namespace": "LatLng"
+  },
+  {
     "description": {
       "type": "root",
       "children": [
@@ -40044,220 +40258,6 @@
       }
     ],
     "namespace": ".event:sourceChanged"
-  },
-  {
-    "description": "",
-    "tags": [
-      {
-        "title": "typedef",
-        "description": null,
-        "lineNumber": 1,
-        "type": {
-          "type": "NameExpression",
-          "name": "object"
-        },
-        "name": "LatLng"
-      },
-      {
-        "title": "property",
-        "description": "Latitude",
-        "lineNumber": 2,
-        "type": {
-          "type": "NameExpression",
-          "name": "number"
-        },
-        "name": "lat"
-      },
-      {
-        "title": "property",
-        "description": "Longitude",
-        "lineNumber": 3,
-        "type": {
-          "type": "NameExpression",
-          "name": "number"
-        },
-        "name": "lng"
-      },
-      {
-        "title": "api",
-        "description": null,
-        "lineNumber": 4
-      }
-    ],
-    "loc": {
-      "start": {
-        "line": 401,
-        "column": 0
-      },
-      "end": {
-        "line": 406,
-        "column": 3
-      }
-    },
-    "context": {
-      "loc": {
-        "start": {
-          "line": 432,
-          "column": 0
-        },
-        "end": {
-          "line": 432,
-          "column": 23
-        }
-      },
-      "file": "/Users/imedina/Documents/workspace/full-reference-api/cartodb.js/src/api/v4/layer/layer.js"
-    },
-    "augments": [],
-    "examples": [],
-    "params": [],
-    "properties": [
-      {
-        "title": "property",
-        "name": "lat",
-        "lineNumber": 2,
-        "description": {
-          "type": "root",
-          "children": [
-            {
-              "type": "paragraph",
-              "children": [
-                {
-                  "type": "text",
-                  "value": "Latitude",
-                  "position": {
-                    "start": {
-                      "line": 1,
-                      "column": 1,
-                      "offset": 0
-                    },
-                    "end": {
-                      "line": 1,
-                      "column": 9,
-                      "offset": 8
-                    },
-                    "indent": []
-                  }
-                }
-              ],
-              "position": {
-                "start": {
-                  "line": 1,
-                  "column": 1,
-                  "offset": 0
-                },
-                "end": {
-                  "line": 1,
-                  "column": 9,
-                  "offset": 8
-                },
-                "indent": []
-              }
-            }
-          ],
-          "position": {
-            "start": {
-              "line": 1,
-              "column": 1,
-              "offset": 0
-            },
-            "end": {
-              "line": 1,
-              "column": 9,
-              "offset": 8
-            }
-          }
-        },
-        "type": {
-          "type": "NameExpression",
-          "name": "number"
-        }
-      },
-      {
-        "title": "property",
-        "name": "lng",
-        "lineNumber": 3,
-        "description": {
-          "type": "root",
-          "children": [
-            {
-              "type": "paragraph",
-              "children": [
-                {
-                  "type": "text",
-                  "value": "Longitude",
-                  "position": {
-                    "start": {
-                      "line": 1,
-                      "column": 1,
-                      "offset": 0
-                    },
-                    "end": {
-                      "line": 1,
-                      "column": 10,
-                      "offset": 9
-                    },
-                    "indent": []
-                  }
-                }
-              ],
-              "position": {
-                "start": {
-                  "line": 1,
-                  "column": 1,
-                  "offset": 0
-                },
-                "end": {
-                  "line": 1,
-                  "column": 10,
-                  "offset": 9
-                },
-                "indent": []
-              }
-            }
-          ],
-          "position": {
-            "start": {
-              "line": 1,
-              "column": 1,
-              "offset": 0
-            },
-            "end": {
-              "line": 1,
-              "column": 10,
-              "offset": 9
-            }
-          }
-        },
-        "type": {
-          "type": "NameExpression",
-          "name": "number"
-        }
-      }
-    ],
-    "returns": [],
-    "sees": [],
-    "throws": [],
-    "todos": [],
-    "kind": "typedef",
-    "name": "LatLng",
-    "type": {
-      "type": "NameExpression",
-      "name": "object"
-    },
-    "members": {
-      "global": [],
-      "inner": [],
-      "instance": [],
-      "events": [],
-      "static": []
-    },
-    "path": [
-      {
-        "name": "LatLng",
-        "kind": "typedef"
-      }
-    ],
-    "namespace": "LatLng"
   },
   {
     "description": "",
@@ -42406,7 +42406,7 @@
           "children": [
             {
               "type": "text",
-              "value": "Fired when user clicks on a feature.",
+              "value": "Fired when user moves the mouse out of a feature.",
               "position": {
                 "start": {
                   "line": 1,
@@ -42415,8 +42415,8 @@
                 },
                 "end": {
                   "line": 1,
-                  "column": 37,
-                  "offset": 36
+                  "column": 50,
+                  "offset": 49
                 },
                 "indent": []
               }
@@ -42430,8 +42430,8 @@
             },
             "end": {
               "line": 1,
-              "column": 37,
-              "offset": 36
+              "column": 50,
+              "offset": 49
             },
             "indent": []
           }
@@ -42445,15 +42445,15 @@
         },
         "end": {
           "line": 1,
-          "column": 37,
-          "offset": 36
+          "column": 50,
+          "offset": 49
         }
       }
     },
     "tags": [
       {
         "title": "event",
-        "description": "featureClicked",
+        "description": "featureOut",
         "lineNumber": 3
       },
       {
@@ -42473,11 +42473,11 @@
     ],
     "loc": {
       "start": {
-        "line": 33,
+        "line": 49,
         "column": 4
       },
       "end": {
-        "line": 39,
+        "line": 55,
         "column": 7
       }
     },
@@ -42503,7 +42503,7 @@
     "throws": [],
     "todos": [],
     "kind": "event",
-    "name": "featureClicked",
+    "name": "featureOut",
     "members": {
       "global": [],
       "inner": [],
@@ -42513,11 +42513,11 @@
     },
     "path": [
       {
-        "name": "featureClicked",
+        "name": "featureOut",
         "kind": "event"
       }
     ],
-    "namespace": ".event:featureClicked"
+    "namespace": ".event:featureOut"
   },
   {
     "description": {
@@ -42640,6 +42640,128 @@
       }
     ],
     "namespace": ".event:featureOver"
+  },
+  {
+    "description": {
+      "type": "root",
+      "children": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "value": "Fired when user clicks on a feature.",
+              "position": {
+                "start": {
+                  "line": 1,
+                  "column": 1,
+                  "offset": 0
+                },
+                "end": {
+                  "line": 1,
+                  "column": 37,
+                  "offset": 36
+                },
+                "indent": []
+              }
+            }
+          ],
+          "position": {
+            "start": {
+              "line": 1,
+              "column": 1,
+              "offset": 0
+            },
+            "end": {
+              "line": 1,
+              "column": 37,
+              "offset": 36
+            },
+            "indent": []
+          }
+        }
+      ],
+      "position": {
+        "start": {
+          "line": 1,
+          "column": 1,
+          "offset": 0
+        },
+        "end": {
+          "line": 1,
+          "column": 37,
+          "offset": 36
+        }
+      }
+    },
+    "tags": [
+      {
+        "title": "event",
+        "description": "featureClicked",
+        "lineNumber": 3
+      },
+      {
+        "title": "type",
+        "description": null,
+        "lineNumber": 4,
+        "type": {
+          "type": "NameExpression",
+          "name": "carto.layer.FeatureEvent"
+        }
+      },
+      {
+        "title": "api",
+        "description": null,
+        "lineNumber": 5
+      }
+    ],
+    "loc": {
+      "start": {
+        "line": 33,
+        "column": 4
+      },
+      "end": {
+        "line": 39,
+        "column": 7
+      }
+    },
+    "context": {
+      "loc": {
+        "start": {
+          "line": 56,
+          "column": 4
+        },
+        "end": {
+          "line": 56,
+          "column": 36
+        }
+      },
+      "file": "/Users/imedina/Documents/workspace/full-reference-api/cartodb.js/src/api/v4/native/trigger-layer-feature-event.js"
+    },
+    "augments": [],
+    "examples": [],
+    "params": [],
+    "properties": [],
+    "returns": [],
+    "sees": [],
+    "throws": [],
+    "todos": [],
+    "kind": "event",
+    "name": "featureClicked",
+    "members": {
+      "global": [],
+      "inner": [],
+      "instance": [],
+      "events": [],
+      "static": []
+    },
+    "path": [
+      {
+        "name": "featureClicked",
+        "kind": "event"
+      }
+    ],
+    "namespace": ".event:featureClicked"
   },
   {
     "description": {
@@ -42947,128 +43069,6 @@
       }
     ],
     "namespace": "carto.layer.FeatureEvent"
-  },
-  {
-    "description": {
-      "type": "root",
-      "children": [
-        {
-          "type": "paragraph",
-          "children": [
-            {
-              "type": "text",
-              "value": "Fired when user moves the mouse out of a feature.",
-              "position": {
-                "start": {
-                  "line": 1,
-                  "column": 1,
-                  "offset": 0
-                },
-                "end": {
-                  "line": 1,
-                  "column": 50,
-                  "offset": 49
-                },
-                "indent": []
-              }
-            }
-          ],
-          "position": {
-            "start": {
-              "line": 1,
-              "column": 1,
-              "offset": 0
-            },
-            "end": {
-              "line": 1,
-              "column": 50,
-              "offset": 49
-            },
-            "indent": []
-          }
-        }
-      ],
-      "position": {
-        "start": {
-          "line": 1,
-          "column": 1,
-          "offset": 0
-        },
-        "end": {
-          "line": 1,
-          "column": 50,
-          "offset": 49
-        }
-      }
-    },
-    "tags": [
-      {
-        "title": "event",
-        "description": "featureOut",
-        "lineNumber": 3
-      },
-      {
-        "title": "type",
-        "description": null,
-        "lineNumber": 4,
-        "type": {
-          "type": "NameExpression",
-          "name": "carto.layer.FeatureEvent"
-        }
-      },
-      {
-        "title": "api",
-        "description": null,
-        "lineNumber": 5
-      }
-    ],
-    "loc": {
-      "start": {
-        "line": 49,
-        "column": 4
-      },
-      "end": {
-        "line": 55,
-        "column": 7
-      }
-    },
-    "context": {
-      "loc": {
-        "start": {
-          "line": 56,
-          "column": 4
-        },
-        "end": {
-          "line": 56,
-          "column": 36
-        }
-      },
-      "file": "/Users/imedina/Documents/workspace/full-reference-api/cartodb.js/src/api/v4/native/trigger-layer-feature-event.js"
-    },
-    "augments": [],
-    "examples": [],
-    "params": [],
-    "properties": [],
-    "returns": [],
-    "sees": [],
-    "throws": [],
-    "todos": [],
-    "kind": "event",
-    "name": "featureOut",
-    "members": {
-      "global": [],
-      "inner": [],
-      "instance": [],
-      "events": [],
-      "static": []
-    },
-    "path": [
-      {
-        "name": "featureOut",
-        "kind": "event"
-      }
-    ],
-    "namespace": ".event:featureOut"
   },
   {
     "description": {
@@ -51885,7 +51885,7 @@
           "children": [
             {
               "type": "text",
-              "value": "Reload started event, fired every time the reload process starts.",
+              "value": "Layer group error event, fired every time an error with layer group happends (tile or limit).",
               "position": {
                 "start": {
                   "line": 1,
@@ -51894,8 +51894,8 @@
                 },
                 "end": {
                   "line": 1,
-                  "column": 66,
-                  "offset": 65
+                  "column": 94,
+                  "offset": 93
                 },
                 "indent": []
               }
@@ -51909,8 +51909,8 @@
             },
             "end": {
               "line": 1,
-              "column": 66,
-              "offset": 65
+              "column": 94,
+              "offset": 93
             },
             "indent": []
           }
@@ -51924,15 +51924,15 @@
         },
         "end": {
           "line": 1,
-          "column": 66,
-          "offset": 65
+          "column": 94,
+          "offset": 93
         }
       }
     },
     "tags": [
       {
         "title": "event",
-        "description": "Engine#Engine:RELOAD_STARTED",
+        "description": "Engine#Engine:LAYER_ERROR",
         "lineNumber": 3
       },
       {
@@ -51947,12 +51947,12 @@
     ],
     "loc": {
       "start": {
-        "line": 351,
+        "line": 372,
         "column": 0
       },
       "end": {
-        "line": 356,
-        "column": 3
+        "line": 377,
+        "column": 4
       }
     },
     "context": {
@@ -51977,7 +51977,7 @@
     "throws": [],
     "todos": [],
     "kind": "event",
-    "name": "Engine#Engine:RELOAD_STARTED",
+    "name": "Engine#Engine:LAYER_ERROR",
     "members": {
       "global": [],
       "inner": [],
@@ -51987,11 +51987,11 @@
     },
     "path": [
       {
-        "name": "Engine#Engine:RELOAD_STARTED",
+        "name": "Engine#Engine:LAYER_ERROR",
         "kind": "event"
       }
     ],
-    "namespace": ".event:Engine#Engine:RELOAD_STARTED"
+    "namespace": ".event:Engine#Engine:LAYER_ERROR"
   },
   {
     "description": {
@@ -52119,6 +52119,123 @@
           "children": [
             {
               "type": "text",
+              "value": "Reload started event, fired every time the reload process starts.",
+              "position": {
+                "start": {
+                  "line": 1,
+                  "column": 1,
+                  "offset": 0
+                },
+                "end": {
+                  "line": 1,
+                  "column": 66,
+                  "offset": 65
+                },
+                "indent": []
+              }
+            }
+          ],
+          "position": {
+            "start": {
+              "line": 1,
+              "column": 1,
+              "offset": 0
+            },
+            "end": {
+              "line": 1,
+              "column": 66,
+              "offset": 65
+            },
+            "indent": []
+          }
+        }
+      ],
+      "position": {
+        "start": {
+          "line": 1,
+          "column": 1,
+          "offset": 0
+        },
+        "end": {
+          "line": 1,
+          "column": 66,
+          "offset": 65
+        }
+      }
+    },
+    "tags": [
+      {
+        "title": "event",
+        "description": "Engine#Engine:RELOAD_STARTED",
+        "lineNumber": 3
+      },
+      {
+        "title": "type",
+        "description": null,
+        "lineNumber": 4,
+        "type": {
+          "type": "NameExpression",
+          "name": "string"
+        }
+      }
+    ],
+    "loc": {
+      "start": {
+        "line": 351,
+        "column": 0
+      },
+      "end": {
+        "line": 356,
+        "column": 3
+      }
+    },
+    "context": {
+      "loc": {
+        "start": {
+          "line": 349,
+          "column": 0
+        },
+        "end": {
+          "line": 349,
+          "column": 24
+        }
+      },
+      "file": "/Users/imedina/Documents/workspace/full-reference-api/cartodb.js/src/engine.js"
+    },
+    "augments": [],
+    "examples": [],
+    "params": [],
+    "properties": [],
+    "returns": [],
+    "sees": [],
+    "throws": [],
+    "todos": [],
+    "kind": "event",
+    "name": "Engine#Engine:RELOAD_STARTED",
+    "members": {
+      "global": [],
+      "inner": [],
+      "instance": [],
+      "events": [],
+      "static": []
+    },
+    "path": [
+      {
+        "name": "Engine#Engine:RELOAD_STARTED",
+        "kind": "event"
+      }
+    ],
+    "namespace": ".event:Engine#Engine:RELOAD_STARTED"
+  },
+  {
+    "description": {
+      "type": "root",
+      "children": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
               "value": "Reload success event, fired every time the reload function fails.",
               "position": {
                 "start": {
@@ -52226,123 +52343,6 @@
       }
     ],
     "namespace": ".event:Engine#Engine:RELOAD_ERROR"
-  },
-  {
-    "description": {
-      "type": "root",
-      "children": [
-        {
-          "type": "paragraph",
-          "children": [
-            {
-              "type": "text",
-              "value": "Layer group error event, fired every time an error with layer group happends (tile or limit).",
-              "position": {
-                "start": {
-                  "line": 1,
-                  "column": 1,
-                  "offset": 0
-                },
-                "end": {
-                  "line": 1,
-                  "column": 94,
-                  "offset": 93
-                },
-                "indent": []
-              }
-            }
-          ],
-          "position": {
-            "start": {
-              "line": 1,
-              "column": 1,
-              "offset": 0
-            },
-            "end": {
-              "line": 1,
-              "column": 94,
-              "offset": 93
-            },
-            "indent": []
-          }
-        }
-      ],
-      "position": {
-        "start": {
-          "line": 1,
-          "column": 1,
-          "offset": 0
-        },
-        "end": {
-          "line": 1,
-          "column": 94,
-          "offset": 93
-        }
-      }
-    },
-    "tags": [
-      {
-        "title": "event",
-        "description": "Engine#Engine:LAYER_ERROR",
-        "lineNumber": 3
-      },
-      {
-        "title": "type",
-        "description": null,
-        "lineNumber": 4,
-        "type": {
-          "type": "NameExpression",
-          "name": "string"
-        }
-      }
-    ],
-    "loc": {
-      "start": {
-        "line": 372,
-        "column": 0
-      },
-      "end": {
-        "line": 377,
-        "column": 4
-      }
-    },
-    "context": {
-      "loc": {
-        "start": {
-          "line": 349,
-          "column": 0
-        },
-        "end": {
-          "line": 349,
-          "column": 24
-        }
-      },
-      "file": "/Users/imedina/Documents/workspace/full-reference-api/cartodb.js/src/engine.js"
-    },
-    "augments": [],
-    "examples": [],
-    "params": [],
-    "properties": [],
-    "returns": [],
-    "sees": [],
-    "throws": [],
-    "todos": [],
-    "kind": "event",
-    "name": "Engine#Engine:LAYER_ERROR",
-    "members": {
-      "global": [],
-      "inner": [],
-      "instance": [],
-      "events": [],
-      "static": []
-    },
-    "path": [
-      {
-        "name": "Engine#Engine:LAYER_ERROR",
-        "kind": "event"
-      }
-    ],
-    "namespace": ".event:Engine#Engine:LAYER_ERROR"
   },
   {
     "description": {
