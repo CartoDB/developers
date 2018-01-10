@@ -63,6 +63,18 @@
 
 # Import API
 
+    - Current Contents:
+        - Intro: https://carto.com/docs/carto-engine/import-api/
+        - Quickstart: https://carto.com/docs/carto-engine/import-api/quickstart/
+        - General Concepts: https://carto.com/docs/carto-engine/import-api/general-concepts/
+        - Standard Tables: https://carto.com/docs/carto-engine/import-api/standard-tables/
+        - Visualizations: https://carto.com/docs/carto-engine/import-api/map-visualizations/
+        - Sync Tables: https://carto.com/docs/carto-engine/import-api/sync-tables/
+        - ArcGIS Layer: https://carto.com/docs/carto-engine/import-api/importing-an-arcgis-layer/
+        - Connectors: https://carto.com/docs/carto-engine/import-api/database-connectors/
+        - Importing Geospatial Data: https://carto.com/docs/carto-engine/import-api/importing-geospatial-data/
+        - Errors: https://carto.com/docs/carto-engine/import-api/import-errors/
+
 # Data Services API
 
 # CartoCSS
