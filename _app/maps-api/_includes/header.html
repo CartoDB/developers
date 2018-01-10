@@ -1,0 +1,32 @@
+<div class="small-header bgSoftGrey">
+    <div class="grid container u-noPadding">
+      <div class="grid-cell grid-cell--col10">
+        <h1 class="title is-subheader u-vspace--12 is-Purple"><a href="{{site.baseurl}}/maps-api/">Maps API</a></h1>
+        <p class="title is-caption is-regular u-vspace--32">The CARTO Maps API allows you to generate maps based on data hosted in your CARTO account.</p>
+      </div>
+      <div class="grid-cell grid-cell--col12">
+        <div class="Navbar-collapse menu-subhome">
+          <ul class="Navbar-list grid-cell--col10">
+            <li class="Navbar-item {% if page.url == "/maps-api/" %}is-currentGreen{%endif%}">
+              <a href="{{site.baseurl}}/maps-api/" class="Navbar-link title is-small">Overview</a>
+            </li>
+
+            <li class="Navbar-item {% if page.url == "/maps-api/guides/quickstart/" %}is-currentGreen{%endif%}">
+              <a href="{{site.baseurl}}/maps-api/guides/quickstart/" class="Navbar-link title is-small">Guides</a>
+            </li>
+
+            <li class="Navbar-item {% if page.url == "/maps-api/reference/" %}is-currentGreen{%endif%}">
+              <a href="{{site.baseurl}}/maps-api/reference/" class="Navbar-link title is-small">Reference</a>
+            </li>
+
+            <li class="Navbar-item {% if page.url == "/maps-api/examples/" %}is-currentGreen{%endif%}">
+              <a href="{{site.baseurl}}/maps-api/examples/" class="Navbar-link title is-small">Examples</a>
+            </li>
+
+            <li class="Navbar-item {% if page.url contains "/maps-api/support/" %}is-currentGreen{%endif%}">
+              <a href="{{site.baseurl}}/maps-api/support/" class="Navbar-link title is-small">Support</a>
+            </li>
+          </ul>
+      </div>
+    </div>
+  </div>
