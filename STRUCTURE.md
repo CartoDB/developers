@@ -99,6 +99,9 @@
 
 # Carto Colors
 
+    - Current Contents: https://github.com/CartoDB/cartocolor
+    We can just start with it.
+
 # Data Observatory
 
 # On-Premise
