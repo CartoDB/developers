@@ -36,6 +36,8 @@
 
 # Auth API
 
+    - Current Contents: None, since it is a new component.
+
 # SQL API
 
 # Maps API
