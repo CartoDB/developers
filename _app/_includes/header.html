@@ -28,8 +28,11 @@
   {% elsif page.url contains "/carto-js/" %}
     {% include_absolute carto-js/_includes/header.html %}
 
-    {% elsif page.url contains "/cartocss/" %}
+  {% elsif page.url contains "/cartocss/" %}
     {% include_absolute cartocss/_includes/header.html %}
+
+  {% elsif page.url contains "/torque-js/" %}
+    {% include_absolute torque-js/_includes/header.html %}
 
   {% elsif page.url contains "/auth-api/" %}
     <div class="small-header bgSoftGrey">
