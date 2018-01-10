@@ -104,4 +104,15 @@
 
 # Data Observatory
 
+    - Current Contents:
+        - Intro: https://carto.com/docs/carto-engine/data/
+        - Overview: https://carto.com/docs/carto-engine/data/overview/
+        - Accesing: https://carto.com/docs/carto-engine/data/accessing/
+        - Measure Functions: https://carto.com/docs/carto-engine/data/measures-functions/
+        - Boundary Functions: https://carto.com/docs/carto-engine/data/boundary-functions/
+        - Discovery Functions: https://carto.com/docs/carto-engine/data/discovery-functions/
+        - Glosary: https://carto.com/docs/carto-engine/data/glossary/
+        - License: https://carto.com/docs/carto-engine/data/license/
+        - Catalog: https://cartodb.github.io/bigmetadata/index.html
+
 # On-Premise
