@@ -50,39 +50,6 @@
     {% include_absolute import-api/_includes/header.html %}
     
   {% elsif page.url contains "/data-services-api/" %}
-    <div class="small-header bgSoftGrey">
-      <div class="grid container u-noPadding">
-        <div class="grid-cell grid-cell--col10">
-          <h1 class="title is-subheader u-vspace--12 is-txtCartoRed"><a href="{{site.baseurl}}/data-services-api/">Data Services API 0.7</a></h1>
-          <p class="title is-caption is-regular u-vspace--32">Geocode your data and perform trade area analysis.</p>
-        </div>
-        <div class="grid-cell grid-cell--col12">
-          <div class="Navbar-collapse menu-subhome">
-            <ul class="Navbar-list grid-cell--col10">
-              <li class="Navbar-item {% if page.url == "/data-services-api/" %}is-currentBlue{%endif%}">
-                <a href="{{site.baseurl}}/data-services-api/" class="Navbar-link title is-small">Overview</a>
-              </li>
-
-              <li class="Navbar-item {% if page.url == "/data-services-api/guides/quickstart/" %}is-currentBlue{%endif%}">
-                <a href="{{site.baseurl}}/data-services-api/guides/quickstart/" class="Navbar-link title is-small">Guides</a>
-              </li>
-
-              <li class="Navbar-item {% if page.url == "/data-services-api/docs/" %}is-currentBlue{%endif%}">
-                <a href="{{site.baseurl}}/data-services-api/docs/" class="Navbar-link title is-small">Reference</a>
-              </li>
-
-              <li class="Navbar-item {% if page.url == "/data-services-api/examples/" %}is-currentBlue{%endif%}">
-                <a href="{{site.baseurl}}/data-services-api/examples/" class="Navbar-link title is-small">Examples</a>
-              </li>
-
-              <li class="Navbar-item {% if page.url contains "/data-services-api/support/" %}is-currentBlue{%endif%}">
-                <a href="{{site.baseurl}}/data-services-api/support/" class="Navbar-link title is-small">Support</a>
-              </li>
-            </ul>
-        </div>
-      </div>
-    </div>    
-
-  </div>
+    {% include_absolute data-services-api/_includes/header.html %}
   {% endif %}
 </header>
