@@ -549,7 +549,10 @@ module.exports = function (grunt) {
           expand: true,
           cwd: '_app/cartojs/guides',
           src: '*.md',
-          dest: '_app/cartojs/guides/'
+          dest: '_app/cartojs/guides/',
+          rename: function(dest, src) {
+            return dest + src.replace(/\.tpl/, '');
+          }
         }],
         options: {
           replacements: [{
