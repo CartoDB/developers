@@ -171,9 +171,7 @@ module.exports = function (grunt) {
           dot: true,
           src: [
             '<%= config.app %>/_data/autodoc.json',
-            'cartodb.js/',
-            '<%= config.app %>/cartojs/guides/quickstart.md',
-            '<%= config.app %>/cartojs/guides/upgrade-considerations.md',
+            'cartodb.js/'
           ]
         }]
       },
@@ -550,11 +548,8 @@ module.exports = function (grunt) {
         }, {
           expand: true,
           cwd: '_app/cartojs/guides',
-          src: '*.tpl.md',
-          dest: '_app/cartojs/guides/',
-          rename: function(dest, src) {
-            return dest + src.replace(/\.tpl/, '');
-          }
+          src: '*.md',
+          dest: '_app/cartojs/guides/'
         }],
         options: {
           replacements: [{
