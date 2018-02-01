@@ -171,7 +171,9 @@ module.exports = function (grunt) {
           dot: true,
           src: [
             '<%= config.app %>/_data/autodoc.json',
-            'cartodb.js/'
+            'cartodb.js/',
+            '<%= config.app %>/cartojs/guides/quickstart.md',
+            '<%= config.app %>/cartojs/guides/upgrade-considerations.md',
           ]
         }]
       },
