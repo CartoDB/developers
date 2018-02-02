@@ -22,7 +22,7 @@
         <div class="content-block">
             <h4 class="title is-subtitle is-middle u-vspace--4 border-top-lite" id="{{id}}">
                 {{ method.name }}{% include api/params_inline.html item=method %}
-                <span class="clip" data-clipboard-text="{{ id | prepend: '#' | prepend: page.url | prepend: site.baseurl }}">
+                <span class="clip" data-clipboard-text="{{ id | prepend: '#' | prepend: page.url | prepend: site.baseurl | prepend: site.url }}">
                     {% include tags/clip.svg %}
                 </span>
             </h4>
