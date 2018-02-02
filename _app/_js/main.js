@@ -27,12 +27,18 @@ $(document).ready(function () {
     if (window.location.hash) {
         if ($(location.hash).length > 0) {
             $(location.hash).addClass('is-active');
+            ///Lazy load for maps
+            var dataSrc = $(location.hash + ' iframe').data('src');
+            $(location.hash + ' iframe').attr('src', dataSrc);
         } else {
             $('.example-missing-note').addClass('is-active');
         }
 
     } else {
-        $('.is-first').addClass('is-active')
+        $('.is-first').addClass('is-active');
+        //Lazy load for maps
+        var dataSrc = $('.is-first iframe').data('src');
+        $('.is-first iframe').attr('src', dataSrc);
     }
 
 	/* Click on example tabs */
@@ -43,13 +49,22 @@ $(document).ready(function () {
     	$('.js-examples').find('[id="' + selectedId + '"]').addClass('is-active')
         $('.example-missing-note').removeClass('is-active');
         window.location.hash = '#' + selectedId;
+
+        //Lazy load for maps
+        var dataSrc = $('.js-examples').find('[id="' + selectedId + '"] iframe').data('src');
+        $('.js-examples').find('[id="' + selectedId + '"] iframe').attr('src', dataSrc);
     })
     /* Click on map type  tabs */
     $(".maptabs" ).tabs({
     	active: 0,
     	classes: {
     		"ui-tabs-active": "is-active"
-    	}
+        },
+        activate: function(event, ui) {
+            //Lazy load for maps
+            var dataSrc = $('.js-examples').find('[id="' +  ui.newPanel.selector.split('#')[1] + '"] iframe').data('src');
+            $('.js-examples').find('[id="' +  ui.newPanel.selector.split('#')[1] + '"] iframe').attr('src', dataSrc);
+        }
     });
 
     /* CLIPBOARD */
