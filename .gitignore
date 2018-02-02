@@ -18,3 +18,5 @@ _app/_includes/examples/*
 _app/_includes/carto-js/examples/*
 _app/maps/
 .vscode/launch.json
+.ruby-version
+.nvmrc
