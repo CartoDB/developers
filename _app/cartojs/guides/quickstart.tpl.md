@@ -187,7 +187,7 @@ const populatedPlaces = new carto.layer.Layer(populatedPlacesSource, populatedPl
 
 The second layer uses a more complex type of data source for the layer. `carto.source.SQL` provides more flexibility for defining the data that you want to display in a layer. For this guide, we are composing a `SELECT` statement that selects populated cities in Europe. (Optionally, you can change this query at runtime).
 
-The `featureOverColumns: ['name']` option we include in the layer creation defines what columns of the dataset will be available in `featureOver` events as we explain below.
+The `featureOverColumns: ['name']` option we include in the layer creation defines what columns of the datasource will be available in `featureOver` events as we explain below.
 
 #### Adding Layers to the Client
 
