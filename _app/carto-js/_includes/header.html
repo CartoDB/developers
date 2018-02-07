@@ -7,23 +7,23 @@
       <div class="grid-cell grid-cell--col12">
         <div class="Navbar-collapse menu-subhome">
           <ul class="Navbar-list grid-cell--col10">
-            <li class="Navbar-item {% if page.url == "/carto-js/" %}is-currentGreen{%endif%}">
+            <li class="Navbar-item {% if page.url == '/carto-js/' %}is-currentGreen{% endif %}">
               <a href="{{site.baseurl}}/carto-js/" class="Navbar-link title is-small">Overview</a>
             </li>
 
-            <li class="Navbar-item {% if page.url == "/carto-js/guides/quickstart/" %}is-currentGreen{%endif%}">
+            <li class="Navbar-item {% if page.url contains '/carto-js/guides/'' %}is-currentGreen{% endif %}">
               <a href="{{site.baseurl}}/carto-js/guides/quickstart/" class="Navbar-link title is-small">Guides</a>
             </li>
 
-            <li class="Navbar-item {% if page.url == "/carto-js/reference/" %}is-currentGreen{%endif%}">
+            <li class="Navbar-item {% if page.url contains '/carto-js/reference/'' %}is-currentGreen{% endif %}">
               <a href="{{site.baseurl}}/carto-js/reference/" class="Navbar-link title is-small">Reference</a>
             </li>
 
-            <li class="Navbar-item {% if page.url == "/carto-js/examples/" %}is-currentGreen{%endif%}">
+            <li class="Navbar-item {% if page.url == '/carto-js/examples/'' %}is-currentGreen{% endif %}">
               <a href="{{site.baseurl}}/carto-js/examples/" class="Navbar-link title is-small">Examples</a>
             </li>
 
-            <li class="Navbar-item {% if page.url contains "/carto-js/support/" %}is-currentGreen{%endif%}">
+            <li class="Navbar-item {% if page.url contains '/carto-js/support/'' %}is-currentGreen{% endif %}">
               <a href="{{site.baseurl}}/carto-js/support/" class="Navbar-link title is-small">Support</a>
             </li>
           </ul>
