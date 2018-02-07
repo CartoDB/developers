@@ -9,7 +9,7 @@
             {% capture id %}{{ include.item.alias | remove: '.' | downcase }}{% endcapture %}
             <h2 id="{{ id }}">
             {{ include.item.alias }}
-                <span class="clip" data-clipboard-text="{{ id | prepend: '#' | prepend: page.url | prepend: site.baseurl }}">
+                <span class="clip" data-clipboard-text="{{ id | prepend: '#' | prepend: page.url | prepend: site.baseurl | prepend: site.url }}">
                     {% include tags/clip.svg %}
                 </span>
             </h2>

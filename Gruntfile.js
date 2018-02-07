@@ -12,7 +12,7 @@ module.exports = function (grunt) {
     tmp: '.tmp',
     dist: '_site',
     baseurl: '/documentation',
-    tag: 'v4.0.0-beta.10',
+    tag: 'v4.0.0-beta.20',
     branch: 'v4'
   }
 
@@ -531,6 +531,24 @@ module.exports = function (grunt) {
     },
 
     'string-replace': {
+      examples: {
+        files: [{
+          expand: true,
+          cwd: 'cartodb.js/examples/public',
+          src: '**/*.html',
+          dest: '_app/_includes/cartojs/examples/public/'
+        }],
+        options: {
+          replacements: [{
+            pattern: '<script src="../../../dist/public/carto.js"></script>',
+            // replacement: '<script src="https://cdn.rawgit.com/CartoDB/cartodb.js/<%= config.tag %>/carto.js"></script>'
+            replacement: '<script src="https://cartodb-libs.global.ssl.fastly.net/carto.js/<%= config.tag %>/carto.min.js"></script>'
+          }, {
+            pattern: '%VERSION%',
+            replacement: '<%= config.tag %>'
+          }]
+        }
+      },
       dist: {
         files: [{
           expand: true,
@@ -539,20 +557,14 @@ module.exports = function (grunt) {
           dest: '_app/_includes/cartojs/examples/public/'
         }, {
           expand: true,
-          cwd: '_app/_includes/api',
-          src: '*.tpl.html',
-          dest: '_app/_includes/api/',
-          rename: function(dest, src) {
-            return dest + src.replace(/\.tpl/, '');
-          }
+          cwd: '_site/documentation/cartojs/examples/',
+          src: '**/*.html',
+          dest: '_site/documentation/cartojs/examples/'
         }, {
           expand: true,
-          cwd: '_app/cartojs/guides',
-          src: '*.tpl.md',
-          dest: '_app/cartojs/guides/',
-          rename: function(dest, src) {
-            return dest + src.replace(/\.tpl/, '');
-          }
+          cwd: '_site/documentation/cartojs/guides/',
+          src: '**/*.html',
+          dest: '_site/documentation/cartojs/guides/'
         }],
         options: {
           replacements: [{
@@ -591,6 +603,7 @@ module.exports = function (grunt) {
       'copy:dist',
       'sass:inline',
       'shell:development',
+      'string-replace:dist',
       'concurrent:server',
       'postcss'
     ])
@@ -643,6 +656,7 @@ module.exports = function (grunt) {
     'copy:dist',
     'sass:inline',
     'shell:production',
+    'string-replace:dist',
     'useminPrepare',
     'concurrent:dist',
     'postcss',
@@ -683,7 +697,7 @@ module.exports = function (grunt) {
   grunt.registerTask('examples', [
     'clean:examples',
     'copy:examples',
-    'string-replace',
+    'string-replace:examples',
     'copy:maps',
   ])
 
