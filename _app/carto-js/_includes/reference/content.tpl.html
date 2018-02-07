@@ -92,10 +92,10 @@ client.addLayer(newLayer)
     </div>
 </div>
 
-{% assign events = site.data.autodoc | where: 'kind', 'event' %}
+{% assign events = site.data.carto-js.autodoc | where: 'kind', 'event' %}
 
 <!-- Client -->
-{% for item in site.data.autodoc %}
+{% for item in site.data.carto-js.autodoc %}
     {% if item.kind == 'namespace' %}
 
       {% for static in item.members.static %}
@@ -108,7 +108,7 @@ client.addLayer(newLayer)
 {% endfor %}
 <!-- EndClient -->
 
-{% for item in site.data.autodoc %}
+{% for item in site.data.carto-js.autodoc %}
     {% assign typedef_tag = item.tags | where: 'title', 'typedef' | first %}
     {% if typedef_tag.size > 0 %}
     {% assign item = item %}
