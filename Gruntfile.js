@@ -50,9 +50,9 @@ module.exports = function (grunt) {
         files: [{
           dot: true,
           src: [
-            '<%= config.app %>/_data/examples.json',
-            '<%= config.app %>/_includes/cartojs/examples',
-            '<%= config.app %>/maps/public/*'
+            '<%= config.app %>/_data/carto-js/examples.json',
+            '<%= config.app %>/carto-js/_inclues/examples/*',
+            '<%= config.app %>/carto-js/examples/maps/*'
           ]
         }]
       }
@@ -161,17 +161,17 @@ module.exports = function (grunt) {
           expand: true,
           cwd: 'cartodb.js/examples/public',
           src: '**/*.html',
-          dest: '_app/_includes/cartojs/examples/public/'
+          dest: '_app/carto-js/_includes/examples/public/'
         }, {
           expand: true,
-          cwd: '_site/documentation/cartojs/examples/',
+          cwd: '_site/documentation/carto-js/examples/',
           src: '**/*.html',
-          dest: '_site/documentation/cartojs/examples/'
+          dest: '_site/documentation/carto-js/examples/'
         }, {
           expand: true,
-          cwd: '_site/documentation/cartojs/guides/',
+          cwd: '_site/documentation/carto-js/guides/',
           src: '**/*.html',
-          dest: '_site/documentation/cartojs/guides/'
+          dest: '_site/documentation/carto-js/guides/'
         }],
         options: {
           replacements: [{
@@ -188,7 +188,7 @@ module.exports = function (grunt) {
           expand: true,
           cwd: 'cartodb.js/examples/public',
           src: '**/*.html',
-          dest: '_app/_includes/cartojs/examples/public/'
+          dest: '_app/_includes/carto-js/examples/public/'
         }],
         options: {
           replacements: [{
