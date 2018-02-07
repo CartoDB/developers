@@ -18,3 +18,4 @@ _app/_includes/examples/*
 _app/_includes/cartojs/examples/*
 _app/maps/
 .vscode/launch.json
+.vscode/settings.json
