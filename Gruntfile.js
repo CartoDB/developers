@@ -33,7 +33,7 @@ module.exports = function (grunt) {
         files: [{
           dot: true,
           src: [
-            '<%= config.app %>/_data/carto-js/autodoc.json',
+            '<%= config.app %>/carto-js/_data/autodoc.json',
             'cartodb.js/'
           ]
         }]
@@ -50,7 +50,7 @@ module.exports = function (grunt) {
         files: [{
           dot: true,
           src: [
-            '<%= config.app %>/_data/carto-js/examples.json',
+            '<%= config.app %>/carto-js/_data/examples.json',
             '<%= config.app %>/carto-js/_inclues/examples/*',
             '<%= config.app %>/carto-js/examples/maps/*'
           ]
@@ -108,7 +108,7 @@ module.exports = function (grunt) {
           expand: true,
           cwd: 'cartodb.js/examples',
           src: '*.json',
-          dest: '<%= config.app %>/_data/carto-js'
+          dest: '<%= config.app %>/carto-js/_data'
         }]
       },
       maps: {
@@ -142,7 +142,7 @@ module.exports = function (grunt) {
         command: "cd cartodb.js && git checkout <%= config.tag %>"
       },
       doc: {
-        command: './node_modules/.bin/documentation build cartodb.js/src/** -f json > _app/_data/carto-js/autodoc.json'
+        command: './node_modules/.bin/documentation build cartodb.js/src/** -f json > _app/carto-js/_data/autodoc.json'
       },
       drafts: {
         command: 'bundle exec jekyll build --drafts --limit 30'

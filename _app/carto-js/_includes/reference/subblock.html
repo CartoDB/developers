@@ -5,10 +5,10 @@
 {% assign nickname = hello | remove: 'carto.' | replace '.', '/' %}
 {% if item.name == "Base" %}
   {% if item.memberof == "carto.dataview" or item.memberof == "carto.layer.metadata" %}
-          {% assign methods = site.data.carto-js.autodoc |  where: 'memberof', item.name %}
+          {% assign methods =  site.data.carto-js._data.autodoc |  where: 'memberof', item.name %}
   {% endif %}
 {% else %}
-    {% assign methods = site.data.carto-js.autodoc |  where: 'memberof', item.name %}
+    {% assign methods =  site.data.carto-js._data.autodoc |  where: 'memberof', item.name %}
 {% endif %}
 
 
@@ -47,7 +47,7 @@
 
 
 
-        {% assign method_desc = site.data.carto-js.autodoc | where: 'name', method.name | first %}
+        {% assign method_desc =  site.data.carto-js._data.autodoc | where: 'name', method.name | first %}
         {% assign desc = method_desc.description.children %}
         {% include_absolute carto-js/_includes/reference/description.html %}
 

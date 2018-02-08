@@ -9,7 +9,7 @@
     </ul>
 
 	<!-- Client -->
-	{% for item in site.data.carto-js.autodoc %}
+	{% for item in  site.data.carto-js._data.autodoc %}
 	    {% if item.kind == 'namespace' %}
 
 	      {% for static in item.members.static %}
@@ -22,7 +22,7 @@
 	{% endfor %}
 	<!-- EndClient -->
 
-	{% for item in site.data.carto-js.autodoc %}
+	{% for item in  site.data.carto-js._data.autodoc %}
 	    {% assign typedef_tag = item.tags | where: 'title', 'typedef' | first %}
     	{% if typedef_tag.size > 0 and typedef_tag.name == 'CartoError' %}
     	<h5 class=" u-tspace--8">

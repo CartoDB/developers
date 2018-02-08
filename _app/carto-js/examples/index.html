@@ -1,13 +1,13 @@
 ---
 layout: default
 ---
-{% assign categories = site.data.carto-js.examples.categories | map: "title" %}
+{% assign categories =  site.data.carto-js._data.examples.categories | map: "title" %}
 <section>
   <div class="grid u-vspace--48">
     <!-- SIDEBAR -->
     <ul class="grid-cell grid-cell--col2 grid-cell--col12--mobile is-MenuLeft" id="js-exampletabs">
       {% for category in categories %}
-        {% assign examples = site.data.carto-js.examples.categories | where: 'title' , category | first %}
+        {% assign examples =  site.data.carto-js._data.examples.categories | where: 'title' , category | first %}
         {% if examples.samples %}
         <li class="u-vspace--8 u-tspace--32 title is-caption">{{ category }}</li>
           <ul class="u-tspace--8 u-lspace--12 circle-list js-exampletabs">
@@ -23,7 +23,7 @@ layout: default
     <!-- End SIDEBAR -->
 
     <!-- CONTENT -->
-    {% assign examples_list = site.data.carto-js.examples.categories | map: "samples" %}
+    {% assign examples_list =  site.data.carto-js._data.examples.categories | map: "samples" %}
     <div class="grid-cell grid-cell--col8 grid-cell--col12--mobile highlight--dark js-examples u-tspace--32 u-lspace--24">
       {% for examples in examples_list %}
         {% if forloop.first %}{% assign first = true %}{% else %}{% assign first = false %}{% endif %}
