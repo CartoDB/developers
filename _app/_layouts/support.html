@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+
+  {% include head.html %}
+
+  <body class="docs-support">
+   {% include header.html %}
+
+   <div class="grid u-vspace--48">
+        {% include_absolute carto-js/_includes/support-menu.html %}
+        <div class="grid-cell grid-cell--col7 grid-cell--col12--mobile guide u-tspace--32 u-lspace--24">
+        {{ content }}
+        </div>
+   </div>
+
+    {% include footer.html %}
+
+    
+    <!-- build:js(.tmp) {{ site.baseurl }}/js/vendor.js -->
+    <script src="{{site.baseurl}}/js/vendor/jquery-min.js"></script>
+    <script src="{{site.baseurl}}/js/vendor/jquery-ui-min.js"></script>
+    <script src="{{site.baseurl}}/js/vendor/underscore-min.js"></script>
+    <script src="{{site.baseurl}}/js/vendor/backbone-min.js"></script>
+    <script src="{{site.baseurl}}/js/vendor/clipboard-min.js"></script>
+    <!-- endbuild -->
+
+
+    <!-- build:js(.tmp) {{ site.baseurl }}/js/hangaralpha.js --> 
+    <script src="{{ site.baseurl }}/js/hangaralpha/main.js"></script>
+    <script src="{{ site.baseurl }}/js/hangaralpha/components/card.js"></script>
+    <script src="{{ site.baseurl }}/js/hangaralpha/components/dropdown.js"></script>
+    <script src="{{ site.baseurl }}/js/hangaralpha/components/navbar.js"></script>
+    <script src="{{ site.baseurl }}/js/hangaralpha/components/navbar_fixed.js"></script>
+    <script src="{{ site.baseurl }}/js/hangaralpha/components/dialog.js"></script>
+    <!-- endbuild -->
+    
+    <!-- build:js(.tmp) {{ site.baseurl }}/js/pshangaralpha.js --> 
+    <script src="{{ site.baseurl }}/js/hangaralpha/vendor/perfect-scrollbar.js"></script>
+    <!-- endbuild -->
+
+
+    <!-- build:js(.tmp) {{ site.baseurl }}/js/main.js -->
+    <script src="{{ site.baseurl }}/js/main.js"></script>
+    <!-- endbuild -->
+    
+  </body>
+
+</html>
