@@ -188,7 +188,7 @@ module.exports = function (grunt) {
           expand: true,
           cwd: 'cartodb.js/examples/public',
           src: '**/*.html',
-          dest: '_app/_includes/carto-js/examples/public/'
+          dest: '_app/carto-js/_includes/examples/public/'
         }],
         options: {
           replacements: [{
@@ -253,10 +253,6 @@ module.exports = function (grunt) {
     'uglify',
     'filerev',
     'usemin'
-  ])
-
-  grunt.registerTask('htmlproof', [
-    'shell:htmlproof'
   ])
 
   grunt.registerTask('dev', [
