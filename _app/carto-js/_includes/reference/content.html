@@ -57,7 +57,7 @@ console.log(carto.version);
 <script src="https://cartodb-libs.global.ssl.fastly.net/carto.js/v4.0.0-beta/carto.min.js"></script>
 
 <!-- CDN: load a specific CARTO.js version-->
-<script src="https://cartodb-libs.global.ssl.fastly.net/carto.js/v4.0.0-beta.4/carto.min.js"></script>
+<script src="https://cartodb-libs.global.ssl.fastly.net/carto.js/%VERSION%/carto.min.js"></script>
 {% endhighlight %}
 {% highlight js %}
 // NPM: load the latest CARTO.js version
@@ -92,10 +92,10 @@ client.addLayer(newLayer)
     </div>
 </div>
 
-{% assign events = site.data.autodoc | where: 'kind', 'event' %}
+{% assign events =  site.data.carto-js._data.autodoc | where: 'kind', 'event' %}
 
 <!-- Client -->
-{% for item in site.data.autodoc %}
+{% for item in site.data.carto-js._data.autodoc %}
     {% if item.kind == 'namespace' %}
 
       {% for static in item.members.static %}
@@ -108,7 +108,7 @@ client.addLayer(newLayer)
 {% endfor %}
 <!-- EndClient -->
 
-{% for item in site.data.autodoc %}
+{% for item in site.data.carto-js._data.autodoc %}
     {% assign typedef_tag = item.tags | where: 'title', 'typedef' | first %}
     {% if typedef_tag.size > 0 %}
     {% assign item = item %}

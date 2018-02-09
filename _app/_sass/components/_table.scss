@@ -69,3 +69,11 @@ table.subparamsTable {
   font-family: $font-family-code;
   font-size: 14px;
 }
+
+/* Support tables */
+
+.docs-support {
+  th, td {
+    padding: 20px;
+  }
+}
