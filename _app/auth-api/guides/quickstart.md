@@ -1,6 +1,6 @@
 ---
 layout: guide
-permalink: '/carto-js/guides/quickstart/'
+permalink: '/auth-api/guides/quickstart/'
 ---
 
 ## Quickstart Guide

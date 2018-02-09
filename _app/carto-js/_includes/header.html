@@ -11,20 +11,24 @@
               <a href="{{site.baseurl}}/carto-js/" class="Navbar-link title is-small">Overview</a>
             </li>
 
-            <li class="Navbar-item {% if page.url contains '/carto-js/guides/'' %}is-currentGreen{% endif %}">
-              <a href="{{site.baseurl}}/carto-js/guides/quickstart/" class="Navbar-link title is-small">Guides</a>
+            {% assign num_guide = site.data.carto-js._data.sidebar_guides.first.filename | split: "-" | first %}
+            {% assign first_guide_path = site.data.carto-js._data.sidebar_guides.first.filename | remove: num_guide | remove_first : "-"| remove: '.md' %}
+            <li class="Navbar-item {% if page.url contains '/carto-js/guides/' %}is-currentGreen{% endif %}">
+              <a href="{{site.baseurl}}/carto-js/guides/{{first_guide_path}}/" class="Navbar-link title is-small">Guides</a>
             </li>
 
-            <li class="Navbar-item {% if page.url contains '/carto-js/reference/'' %}is-currentGreen{% endif %}">
+            <li class="Navbar-item {% if page.url contains '/carto-js/reference/' %}is-currentGreen{% endif %}">
               <a href="{{site.baseurl}}/carto-js/reference/" class="Navbar-link title is-small">Reference</a>
             </li>
 
-            <li class="Navbar-item {% if page.url == '/carto-js/examples/'' %}is-currentGreen{% endif %}">
+            <li class="Navbar-item {% if page.url == '/carto-js/examples/' %}is-currentGreen{% endif %}">
               <a href="{{site.baseurl}}/carto-js/examples/" class="Navbar-link title is-small">Examples</a>
             </li>
 
-            <li class="Navbar-item {% if page.url contains '/carto-js/support/'' %}is-currentGreen{% endif %}">
-              <a href="{{site.baseurl}}/carto-js/support/" class="Navbar-link title is-small">Support</a>
+            {% assign num_support = site.data.carto-js._data.sidebar_guides.first.filename | split: "-" | first %}
+            {% assign first_support_path = site.data.carto-js._data.sidebar_support.first.filename | remove: num_support | remove_first : "-"| remove: '.md' %}
+            <li class="Navbar-item {% if page.url contains '/carto-js/support/' %}is-currentGreen{% endif %}">
+              <a href="{{site.baseurl}}/carto-js/support/{{first_support_path}}/" class="Navbar-link title is-small">Support</a>
             </li>
           </ul>
       </div>

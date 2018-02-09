@@ -1,6 +1,6 @@
 ---
 layout: support
-permalink: '/carto-js/support/browsers/'
+permalink: '/carto-js/support/browser-support/'
 ---
 
 ## Browser Support

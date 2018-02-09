@@ -1,6 +1,6 @@
 ---
 layout: support
-permalink: '/carto-js/support/'
+permalink: '/carto-js/support/support-options/'
 ---
 
 ## Support Options
@@ -20,7 +20,6 @@ If you just want to describe an issue or share an idea, just <a class="typeform-
 If you think you may have found a bug, or if you have a feature request that you would like to share with the CARTO.js team, please [open an issue](https://github.com/cartodb/cartodb.js/issues/new). 
 
 Before opening an issue, review the [contributing guidelines](https://github.com/CartoDB/cartodb.js/blob/develop/CONTRIBUTING.md#filling-a-ticket).
-
 
 
 ### Community support on GIS Stack Exchange

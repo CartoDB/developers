@@ -5,7 +5,7 @@
     {% assign item_slug = item.filename | remove: order | remove_first : "-"| remove: '.md' %}
     {% assign item_name = item_slug | replace: '-', ' ' | capitalize %}
     <li class="u-vspace--16">
-      <a class="title is-small {% if page.url contains item_slug %} is-current{%else%}is-regular{%endif%}" href="{{site.baseurl}}/carto-js/support/{{ item_slug }}/">{{ item_name }}</a>
+      <a class="title is-small {% if page.url contains item_slug %}is-current{%else%}is-regular{% endif %}" href="{{site.baseurl}}/carto-js/support/{% unless forloop.first %}{{ item_slug }}/{% endunless %}">{{ item_name }}</a>
     </li>
   {% endfor %}
   </ul>
