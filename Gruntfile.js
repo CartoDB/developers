@@ -206,9 +206,27 @@ module.exports = function (grunt) {
 
     usemin: require('./grunt-tasks/main/usemin'),
 
-    watch: require('./grunt-tasks/main/watch')
+    watch: require('./grunt-tasks/main/watch'),
 
-  })
+    folder_list : {
+      default_options: {
+        options : {
+          files:  true,
+          folders: true
+        },
+        files : [{
+          src  : ['**/*.md'],
+          dest : '_app/carto-js/_data/sidebar_guides.yml',
+          cwd  : '_app/carto-js/guides/',
+          },{
+            src  : ['**/*.md'],
+            dest : '_app/carto-js/_data/sidebar_support.yml',
+            cwd  : '_app/carto-js/support/'
+        }]
+      }
+    }
+
+});
 
   grunt.registerTask('serve', 'start the server and preview your app', function (target) {
     if (target === 'dist') {
@@ -219,6 +237,7 @@ module.exports = function (grunt) {
       'clean:dist',
       'copy:hangar',
       'copy:dist',
+      'folder_list',
       'shell:development',
       'string-replace:dist',
       'concurrent:server',
@@ -243,6 +262,7 @@ module.exports = function (grunt) {
     'clean:dist',
     'copy:hangar',
     'copy:dist',
+    'folder_list',
     'shell:production',
     'string-replace:dist',
     'useminPrepare',

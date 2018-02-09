@@ -1,6 +1,6 @@
 ---
 layout: support
-permalink: '/carto-js/support/errors/'
+permalink: '/carto-js/support/error-messages/'
 ---
 
 ## Errors

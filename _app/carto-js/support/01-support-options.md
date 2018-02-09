@@ -1,5 +1,6 @@
 ---
 layout: support
+permalink: '/carto-js/support/'
 ---
 
 ## Support Options

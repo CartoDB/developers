@@ -20,6 +20,7 @@
     "grunt-contrib-watch": "^0.6.1",
     "grunt-exec": "^2.0.0",
     "grunt-filerev": "^2.2.0",
+    "grunt-folder-list": "^1.1.0",
     "grunt-postcss": "^0.6.0",
     "grunt-sass": "^2.0.0",
     "grunt-shell": "^1.3.0",
@@ -31,6 +32,7 @@
     "time-grunt": "~1.1.0"
   },
   "devDependencies": {
+    "grunt-file-append": "0.0.7",
     "grunt-gh-pages": "^2.0.0"
   }
 }
