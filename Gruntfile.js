@@ -51,7 +51,7 @@ module.exports = function (grunt) {
           dot: true,
           src: [
             '<%= config.app %>/carto-js/_data/examples.json',
-            '<%= config.app %>/carto-js/_inclues/examples/*',
+            '<%= config.app %>/carto-js/_includes/examples/*',
             '<%= config.app %>/carto-js/examples/maps/*'
           ]
         }]
@@ -132,37 +132,30 @@ module.exports = function (grunt) {
     sass: require('./grunt-tasks/main/sass'),
 
     shell: {
+
       npm: {
         command: 'npm install'
-      },
-      gitclone: {
-        command: 'git clone git://github.com/CartoDB/cartodb.js.git'
-      },
-      gitcheckout: {
-        command: "cd cartodb.js && git checkout <%= config.tag %>"
-      },
-      doc: {
-        command: './node_modules/.bin/documentation build cartodb.js/src/** -f json > _app/carto-js/_data/autodoc.json'
-      },
-      drafts: {
-        command: 'bundle exec jekyll build --drafts --limit 30'
-      },
+      }, 
+
       development: {
         command: 'bundle exec jekyll build --incremental --limit 30'
       },
+
       production: {
         command: 'bundle exec jekyll build --config _config.yml,_config-prod.yml'
-      }
+      },
+
+      'cartojs-gitclone': require('./grunt-tasks/carto-js/shell-gitclone'),
+
+      'cartojs-gitcheckout': require('./grunt-tasks/carto-js/shell-gitcheckout'),
+
+      'cartojs-doc': require('./grunt-tasks/carto-js/shell-doc')
+
     },
 
     'string-replace': {
       dist: {
         files: [{
-          expand: true,
-          cwd: 'cartodb.js/examples/public',
-          src: '**/*.html',
-          dest: '_app/carto-js/_includes/examples/public/'
-        }, {
           expand: true,
           cwd: '_site/documentation/carto-js/examples/',
           src: '**/*.html',
@@ -176,10 +169,10 @@ module.exports = function (grunt) {
         options: {
           replacements: [{
             pattern: '<script src="../../../dist/public/carto.js"></script>',
-            replacement: '<script src="https://cartodb-libs.global.ssl.fastly.net/carto.js/<%= config.tag %>/carto.min.js"></script>'
+            replacement: '<script src="https://cartodb-libs.global.ssl.fastly.net/carto.js/<%= config["carto-js"].tag %>/carto.min.js"></script>'
           }, {
             pattern: '%VERSION%',
-            replacement: '<%= config.tag %>'
+            replacement: '<%= config["carto-js"].tag %>'
           }]
         }
       },
@@ -193,7 +186,7 @@ module.exports = function (grunt) {
         options: {
           replacements: [{
             pattern: '<script src="../../../dist/public/carto.js"></script>',
-            replacement: '<script src="https://cartodb-libs.global.ssl.fastly.net/carto.js/<%= config.tag %>/carto.min.js"></script>'
+            replacement: '<script src="https://cartodb-libs.global.ssl.fastly.net/carto.js/<%= config["carto-js"].tag %>/carto.min.js"></script>'
           }, {
             pattern: '%VERSION%',
             replacement: '<%= config.tag %>'
@@ -292,12 +285,12 @@ module.exports = function (grunt) {
     'copy:maps',
   ])
 
-  /* This task clones cartojs repository and generates the json to be used in full-reference-api/reference/ from _data/autodoc */
+  /* This task clones cartojs repository and generates the json to be used in documentation/reference/ from carto-js/_data/autodoc */
   grunt.registerTask('doc', [
     'clean:doc',
-    'shell:gitclone',
-    'shell:gitcheckout',
-    'shell:doc',
+    'shell:cartojs-gitclone',
+    'shell:cartojs-gitcheckout',
+    'shell:cartojs-doc',
     'examples',
     'clean:postclone'
   ])
