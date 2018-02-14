@@ -16,3 +16,4 @@ _app/carto-js/examples/maps/*
 _app/carto-js/_includes/examples/*
 _app/carto-js/_data/sidebar_guides.yml
 _app/carto-js/_data/sidebar_support.yml
+.vscode
