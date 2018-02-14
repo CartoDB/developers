@@ -18,8 +18,8 @@
   <meta name="description" content="Documentation - CARTO
 ">
 
-  <link rel="stylesheet" href="/documentation/css/main.6c509d82.css">
-  <link rel="canonical" href="https://carto.com/documentation/carto-js/support/">
+  <link rel="stylesheet" href="/documentation/css/main.75b9742f.css">
+  <link rel="canonical" href="https://carto.com/documentation/carto-js/support/browser-support/">
   <link rel="alternate" type="application/rss+xml" title="Documentation — CARTO" href="https://carto.com/documentation/feed.xml">
 
   <meta property="og:title" content="Documentation — CARTO"/>
@@ -34,10 +34,10 @@
 </head>
 
 
-  <body class="">
-   <header class="header js-Header is-bgDocsPurple" >
-  <nav class="Navbar js-Navbar is-bgDocsPurple">
-  <div class="Navbar-inner u-lspace--8 u-rspace--8">
+  <body class="docs-support">
+   <header class="header js-Header is-bgBaseGrey" >
+  <nav class="Navbar js-Navbar is-bgBaseGrey">
+  <div class="Navbar-inner container">
     <div class="Navbar-header">
       <a class="Logo js-Navbar-logo u-rspace--40" href="/documentation/">
         <div class="Logo--negative">
@@ -72,14 +72,20 @@
     <div class="Navbar-collapse">
       <ul class="Navbar-list">
         <li class="Navbar-item">
-          <a href="https://carto.com" class="Navbar-link title is-regular is-small">
-            Home
+          <a href="/documentation/" class="Navbar-link title is-regular is-small">
+            Developer Center
           </a>
         </li>
 
         <li class="Navbar-item">
-          <a href="/documentation/" class="Navbar-link title is-regular is-small is-bold">
-            Documentation
+          <a href="/documentation/fundamentals/" class="Navbar-link title is-regular is-small">
+            Fundamentals
+          </a>
+        </li>
+
+        <li class="Navbar-item">
+          <a href="https://carto.com/blog/inside" class="Navbar-link title is-regular is-small">
+            Blog
           </a>
         </li>
       </ul>
@@ -126,15 +132,16 @@
 
   <div class="Navbar-buttonMenu ctas-menu desktopTablet">
       <ul class="Navbar-list">
-        <li><a class="is-txtWhite is-regular" href="https://carto.com/pricing/"><span>View Plans & Pricing</span></a></li>
-        <li class="u-lspace--24"><a class="typeform-share button button--small is-negative Navbar-link Navbar-button" href="https://cartohq.typeform.com/to/mH6RRl" data-mode="popup" target="_blank"><span>Send Feedback</span></a> <script> (function() { var qs,js,q,s,d=document, gi=d.getElementById, ce=d.createElement, gt=d.getElementsByTagName, id="typef_orm_share", b="https://embed.typeform.com/"; if(!gi.call(d,id)){ js=ce.call(d,"script"); js.id=id; js.src=b+"embed.js"; q=gt.call(d,"script")[0]; q.parentNode.insertBefore(js,q) } })() </script></li>
-        <a href="/request-live-demo/" class="button button--small is-baseGreyOutline Navbar-link Navbar-buttonFixed js-Action--NAVdemo"> <span>Request a Demo</span> </a>
+        <li><a class="is-txtWhite is-regular" href="https://carto.com/pricing/"><span>Request API Key</span></a></li>
+        <li class="u-lspace--24"><input placeholder="Search in docs…" type="search" id="Search" class="Search-input js-Search-input"></li>
       </ul>
   </div>
 
   <!-- End Navbar mobile -->
 </nav>
 
+
+  
 
   
     <div class="small-header bgSoftGrey">
@@ -150,6 +157,8 @@
               <a href="/documentation/carto-js/" class="Navbar-link title is-small">Overview</a>
             </li>
 
+            
+            
             <li class="Navbar-item ">
               <a href="/documentation/carto-js/guides/quickstart/" class="Navbar-link title is-small">Guides</a>
             </li>
@@ -162,8 +171,10 @@
               <a href="/documentation/carto-js/examples/" class="Navbar-link title is-small">Examples</a>
             </li>
 
+            
+            
             <li class="Navbar-item is-currentGreen">
-              <a href="/documentation/carto-js/support/" class="Navbar-link title is-small">Support</a>
+              <a href="/documentation/carto-js/support/support-options/" class="Navbar-link title is-small">Support</a>
             </li>
           </ul>
       </div>
@@ -174,78 +185,77 @@
 </header>
 
 
-    <section>
-  <div class="grid u-vspace--48">
-    <div class="grid-cell grid-cell--col2 grid-cell--col12--mobile is-MenuLeft">
-      <ul class="u-tspace--32">
-        <li class="u-vspace--16">
-          <a class="title is-small  is-current" href="/documentation/carto-js/support/">Support Options</a>
-        </li>
-        <li class="u-vspace--16">   
-          <a class="title is-small is-regular" href="/documentation/carto-js/support/faq/">FAQs</a>
-        </li>
-        <li class="u-vspace--16">
-          <a class="title is-small is-regular" href="/documentation/carto-js/support/errors/">Error Messages</a>
-        </li>
-        <li class="u-vspace--16">
-          <a class="title is-small is-regular" href="/documentation/carto-js/support/browsers/">Browser Support</a>
-        </li>
-        <li class="u-vspace--16">
-          <a class="title is-small is-regular" href="/documentation/carto-js/support/release-announcement/">Release Announcement</a>
-        </li>
-      </ul>
-    </div>
-    <!-- End SIDEBAR -->
-
-
-
-    <!-- CONTENT -->
-    <div class="grid-cell grid-cell--col6 grid-cell--col12--mobile highlight--dark u-tspace--32 u-lspace--24">
-
-      <h2 class="title is-subheader u-vspace--12">Support Options</h2>
-
-      <p class="text is-caption u-vspace--24">Feeling stuck? There are many ways to find help.</p>
-
-      <ul class="circle-list u-vspace--24 u-lspace--24">
-        <li class="text is-caption u-vspace--8">Ask a question on <a href="https://gis.stackexchange.com/questions/tagged/carto">GIS StackExchange</a> using the <tt>carto</tt> tag.</li>
-        <li class="text is-caption u-vspace--8"><a href="https://github.com/CartoDB/cartodb.js/issues">Report an issue</a> in Github.</li>
-        <li class="text is-caption u-vspace--8">Engine Plan customers have additional access to enterprise-level support through CARTO's support representatives.</li>
-      </ul>
-
-      <p class="text is-caption u-vspace--24">If you just want to describe an issue or share an idea, just <a class="typeform-share" href="https://cartohq.typeform.com/to/mH6RRl" data-mode="popup" target="_blank"><span>send your feedback</span></a><script>(function() { var qs,js,q,s,d=document, gi=d.getElementById, ce=d.createElement, gt=d.getElementsByTagName, id="typef_orm_share", b="https://embed.typeform.com/"; if(!gi.call(d,id)){ js=ce.call(d,"script"); js.id=id; js.src=b+"embed.js"; q=gt.call(d,"script")[0]; q.parentNode.insertBefore(js,q) } })() </script>.</p>      
-
-      <h3 class="title is-subtitle u-vspace--12 u-tspace--48">Issues on Github</h3>
-      <img class="left-content" src="/documentation/img/github-icon.8d92e952.png"><p class="text is-caption u-vspace--24 u-tspace--48">If you think you may have found a bug, or if you have a feature request that you would like to share with the CARTO.js team, please <a href="https://github.com/cartodb/cartodb.js/issues/new">open an issue</a>. Before opening an issue, review the <a href="https://github.com/CartoDB/cartodb.js/blob/develop/CONTRIBUTING.md#filling-a-ticket">contributing</a> guidelines.</p>
-
-      <h3 class="title is-subtitle u-vspace--12 u-tspace--72">Community support on GIS Stack Exchange</h3>
-
-      <img class="right-content" src="/documentation/img/gis-stackexchange-icon.0671cc26.png"><p class="text is-caption u-vspace--24">GIS Stack Exchange is the most popular community in the geospatial industry. This is a collaboratively-edited question and answer site for geospatial programmers and technicians. It is a fantastic resource for asking technical questions about developing and maintaining your application.</p>
-
-      <p class="text is-caption u-vspace--24">Members of the CARTO.js team regularly monitor the <code>carto</code> tag. You can look for CARTO topics by adding <code>carto</code> or <code>cartodb.js</code> to your search query. You can also add additional tags to your question in order to attract the attention of experts in related technologies.</p>
-
-
-      <p class="text is-caption u-vspace--24"><strong>When posting a new question, please consider the following:</strong></p>
-
-      <ul class="circle-list u-vspace--24 u-lspace--24">
-        <li class="text is-caption u-vspace--8">Read the GIS Stack Exchange <a href="https://gis.stackexchange.com/help">help</a> and <a href="https://gis.stackexchange.com/help/how-to-ask">how to ask</a> pages for guidelines and tips about posting questions.</li>
-        <li class="text is-caption u-vspace--8">Be very clear about your question in the subject. A clear explanation helps those trying to answer your question, as well as those who may be looking for information in the future.</li>
-        <li class="text is-caption u-vspace--8">Be informative in your post. Details, code snippets, logs, screenshots, etc. help others to understand your problem.</li>
-        <li class="text is-caption u-vspace--8">Use code that demonstrates the problem. It is very hard to debug errors without sample code to reproduce the problem.</li>
-      </ul>
-
-
-      <h3 class="title is-subtitle u-vspace--12 u-tspace--48">Engine Plan Customers</h3>
-
-      <p class="text is-caption u-vspace--8">Engine Plan customers have additional support options beyond general community support. As per your account Terms of Service, you have access to enterprise-level support through CARTO's support representatives available at <tt><a href="mailto:enterprise-support@carto.com">enterprise-support@carto.com</a></tt>.</p> 
-      <p class="text is-caption u-vspace--8">In order to speed up the resolution of your issue, provide as much information as possible (even if it is a link from community support). This allows our engineers to investigate your problem as soon as possible.</p>
-      <p class="text is-caption u-vspace--8">If you are not yet CARTO customer, browse our <a href="https://carto.com/pricing/">plans & pricing</a> and find the right plan for you.</p>
-
-
-    </div>
-  </section>
-
+   <div class="grid u-vspace--48">
+        <div class="grid-cell grid-cell--col2 grid-cell--col12--mobile is-MenuLeft">
+  <ul class="u-tspace--32">
     
-        <section class="section bgSoftGrey footer-doc">
+    
+    
+    
+    <li class="u-vspace--16">
+      <a class="title is-small is-regular" href="/documentation/carto-js/support/">Support options</a>
+    </li>
+  
+    
+    
+    
+    <li class="u-vspace--16">
+      <a class="title is-small is-regular" href="/documentation/carto-js/support/faq/">Faq</a>
+    </li>
+  
+    
+    
+    
+    <li class="u-vspace--16">
+      <a class="title is-small is-regular" href="/documentation/carto-js/support/error-messages/">Error messages</a>
+    </li>
+  
+    
+    
+    
+    <li class="u-vspace--16">
+      <a class="title is-small is-current" href="/documentation/carto-js/support/browser-support/">Browser support</a>
+    </li>
+  
+    
+    
+    
+    <li class="u-vspace--16">
+      <a class="title is-small is-regular" href="/documentation/carto-js/support/release-announcement/">Release announcement</a>
+    </li>
+  
+  </ul>
+</div>
+        <div class="grid-cell grid-cell--col7 grid-cell--col12--mobile guide u-tspace--32 u-lspace--24">
+        <h2 id="browser-support">Browser Support</h2>
+
+<p>CARTO.js works for the last 2 versions in any modern browser.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: center"><img src="https://camo.githubusercontent.com/6bb46f736c023ca3a96263d88cc30ea94a19bd3f/68747470733a2f2f63646e6a732e636c6f7564666c6172652e636f6d2f616a61782f6c6962732f62726f777365722d6c6f676f732f33392e332e302f617263686976652f6368726f6d655f31322d34382f6368726f6d655f31322d34385f34387834382e706e67" alt="Chrome" /></th>
+      <th style="text-align: center"><img src="https://camo.githubusercontent.com/a2f2aef3a61ac88d31266cc5745c92a0943a51fd/68747470733a2f2f63646e6a732e636c6f7564666c6172652e636f6d2f616a61782f6c6962732f62726f777365722d6c6f676f732f33392e332e302f617263686976652f66697265666f785f312e352d332f66697265666f785f312e352d335f34387834382e706e67" alt="Firefox" /></th>
+      <th style="text-align: center"><img src="https://camo.githubusercontent.com/b655db44d3db6b0e2ba05bdad631b0359adb088f/68747470733a2f2f63646e6a732e636c6f7564666c6172652e636f6d2f616a61782f6c6962732f62726f777365722d6c6f676f732f33392e332e302f656467652d74696c652f656467652d74696c655f34387834382e706e67" alt="IE" /></th>
+      <th style="text-align: center"><img src="https://camo.githubusercontent.com/f8b46198612edbe858c531588c179a9a564690cc/68747470733a2f2f63646e6a732e636c6f7564666c6172652e636f6d2f616a61782f6c6962732f62726f777365722d6c6f676f732f33392e332e302f6f706572612f6f706572615f34387834382e706e67" alt="Opera" /></th>
+      <th style="text-align: center"><img src="https://camo.githubusercontent.com/bfd047508bfa78a389415ab494cc8dcc04d94e7d/68747470733a2f2f63646e6a732e636c6f7564666c6172652e636f6d2f616a61782f6c6962732f62726f777365722d6c6f676f732f33392e332e302f7361666172692f7361666172695f34387834382e706e67" alt="Safari" /></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: center">Chrome</td>
+      <td style="text-align: center">Mozilla</td>
+      <td style="text-align: center">IE</td>
+      <td style="text-align: center">Opera</td>
+      <td style="text-align: center">Safari</td>
+    </tr>
+  </tbody>
+</table>
+
+        </div>
+   </div>
+
+    <section class="section bgSoftGrey footer-doc">
   <div class="grid-cell grid-cell--col12 grid-cell--col12--mobile">
     <div class="grid container u-vspace--48">
       <div class="grid-cell grid-cell--col6 grid-cell--col12--mobile u-vspace--24">
@@ -290,7 +300,7 @@
   </div>
 </section>
 
-    
+
     
     <script src="/documentation/js/vendor.3566dd1f.js"></script>
 
@@ -300,7 +310,7 @@
     <script src="/documentation/js/pshangaralpha.489c94d4.js"></script>
 
 
-    <script src="/documentation/js/main.e9bcea63.js"></script>
+    <script src="/documentation/js/main.05e10dc0.js"></script>
     
   </body>
 

@@ -18,7 +18,7 @@
   <meta name="description" content="Documentation - CARTO
 ">
 
-  <link rel="stylesheet" href="/documentation/css/main.6c509d82.css">
+  <link rel="stylesheet" href="/documentation/css/main.75b9742f.css">
   <link rel="canonical" href="https://carto.com/documentation/carto-js/guides/upgrade-considerations/">
   <link rel="alternate" type="application/rss+xml" title="Documentation — CARTO" href="https://carto.com/documentation/feed.xml">
 
@@ -35,9 +35,9 @@
 
 
   <body class="">
-   <header class="header js-Header is-bgDocsPurple" >
-  <nav class="Navbar js-Navbar is-bgDocsPurple">
-  <div class="Navbar-inner u-lspace--8 u-rspace--8">
+   <header class="header js-Header is-bgBaseGrey" >
+  <nav class="Navbar js-Navbar is-bgBaseGrey">
+  <div class="Navbar-inner container">
     <div class="Navbar-header">
       <a class="Logo js-Navbar-logo u-rspace--40" href="/documentation/">
         <div class="Logo--negative">
@@ -72,14 +72,20 @@
     <div class="Navbar-collapse">
       <ul class="Navbar-list">
         <li class="Navbar-item">
-          <a href="https://carto.com" class="Navbar-link title is-regular is-small">
-            Home
+          <a href="/documentation/" class="Navbar-link title is-regular is-small">
+            Developer Center
           </a>
         </li>
 
         <li class="Navbar-item">
-          <a href="/documentation/" class="Navbar-link title is-regular is-small is-bold">
-            Documentation
+          <a href="/documentation/fundamentals/" class="Navbar-link title is-regular is-small">
+            Fundamentals
+          </a>
+        </li>
+
+        <li class="Navbar-item">
+          <a href="https://carto.com/blog/inside" class="Navbar-link title is-regular is-small">
+            Blog
           </a>
         </li>
       </ul>
@@ -126,15 +132,16 @@
 
   <div class="Navbar-buttonMenu ctas-menu desktopTablet">
       <ul class="Navbar-list">
-        <li><a class="is-txtWhite is-regular" href="https://carto.com/pricing/"><span>View Plans & Pricing</span></a></li>
-        <li class="u-lspace--24"><a class="typeform-share button button--small is-negative Navbar-link Navbar-button" href="https://cartohq.typeform.com/to/mH6RRl" data-mode="popup" target="_blank"><span>Send Feedback</span></a> <script> (function() { var qs,js,q,s,d=document, gi=d.getElementById, ce=d.createElement, gt=d.getElementsByTagName, id="typef_orm_share", b="https://embed.typeform.com/"; if(!gi.call(d,id)){ js=ce.call(d,"script"); js.id=id; js.src=b+"embed.js"; q=gt.call(d,"script")[0]; q.parentNode.insertBefore(js,q) } })() </script></li>
-        <a href="/request-live-demo/" class="button button--small is-baseGreyOutline Navbar-link Navbar-buttonFixed js-Action--NAVdemo"> <span>Request a Demo</span> </a>
+        <li><a class="is-txtWhite is-regular" href="https://carto.com/pricing/"><span>Request API Key</span></a></li>
+        <li class="u-lspace--24"><input placeholder="Search in docs…" type="search" id="Search" class="Search-input js-Search-input"></li>
       </ul>
   </div>
 
   <!-- End Navbar mobile -->
 </nav>
 
+
+  
 
   
     <div class="small-header bgSoftGrey">
@@ -150,7 +157,9 @@
               <a href="/documentation/carto-js/" class="Navbar-link title is-small">Overview</a>
             </li>
 
-            <li class="Navbar-item ">
+            
+            
+            <li class="Navbar-item is-currentGreen">
               <a href="/documentation/carto-js/guides/quickstart/" class="Navbar-link title is-small">Guides</a>
             </li>
 
@@ -162,8 +171,10 @@
               <a href="/documentation/carto-js/examples/" class="Navbar-link title is-small">Examples</a>
             </li>
 
+            
+            
             <li class="Navbar-item ">
-              <a href="/documentation/carto-js/support/" class="Navbar-link title is-small">Support</a>
+              <a href="/documentation/carto-js/support/support-options/" class="Navbar-link title is-small">Support</a>
             </li>
           </ul>
       </div>
@@ -178,45 +189,54 @@
          <!-- SIDEBAR -->
 <div class="grid-cell grid-cell--col2 grid-cell--col12--mobile is-MenuLeft">
   <ul class="u-tspace--32">
+  	
+  	
+  	
+  	
     <li class="u-vspace--16">
       <a class="title is-small is-regular" href="/documentation/carto-js/guides/quickstart/">Quickstart</a>
     </li>
+    
+  	
+  	
+  	
     <li class="u-vspace--16">
-      <a class="title is-small  is-current" href="/documentation/carto-js/guides/upgrade-considerations/">Upgrade Considerations</a>
+      <a class="title is-small  is-current" href="/documentation/carto-js/guides/upgrade-considerations/">Upgrade considerations</a>
     </li>
+    
   </ul>
 </div>
         <div class="grid-cell grid-cell--col7 grid-cell--col12--mobile guide u-tspace--32 u-lspace--24">
         <h2 id="upgrade-considerations-guide">Upgrade Considerations Guide</h2>
 
-<p>This document is intended for existing developers who have used <a href="/documentation/carto-js/reference/#versioning">previous versions</a> of CARTO.js.</p>
+<p>This document is intended for existing developers who have used <a href="/documentation/cartojs/docs/#versioning">previous versions</a> of CARTO.js.</p>
 
 <h3 id="about-this-guide">About this Guide</h3>
 
 <p>This guide describes how the CARTO.js library has changed to support additional functionality. It outlines the basic workflow for creating an application and includes an example of updating an old application using the new library.</p>
 
-<p><strong>Note</strong>: A full reference library is in the process of being built. As we continue to enhance CARTO.js, supported code will be maintained in the <a href="/documentation/carto-js/reference/">Reference</a>.</p>
+<p><strong>Note</strong>: A full reference library is in the process of being built. As we continue to enhance CARTO.js, supported code will be maintained in the <a href="/documentation/cartojs/docs/">Reference</a>.</p>
 
 <p>At a high-level, the workflow consists of:</p>
 
 <ol>
   <li>Define the client parameters to manage layers and dataviews:
     <ul>
-      <li><a href="/documentation/carto-js/reference/#cartoclient"><code class="highlighter-rouge">new carto.Client</code></a></li>
-      <li><a href="/documentation/carto-js/reference/#cartoclientaddlayer"><code class="highlighter-rouge">addLayers</code></a></li>
-      <li><a href="/documentation/carto-js/reference/#cartoclientadddataview"><code class="highlighter-rouge">addDataview</code></a> or <a href="/documentation/carto-js/reference/#cartoclientadddataviews"><code class="highlighter-rouge">addDataviews</code></a></li>
-      <li><a href="/documentation/carto-js/reference/#cartoclientgetdataviews"><code class="highlighter-rouge">getDataviews</code></a></li>
+      <li><a href="/documentation/cartojs/docs/#cartoclient"><code class="highlighter-rouge">new carto.Client</code></a></li>
+      <li><a href="/documentation/cartojs/docs/#cartoclientaddlayer"><code class="highlighter-rouge">addLayers</code></a></li>
+      <li><a href="/documentation/cartojs/docs/#cartoclientadddataview"><code class="highlighter-rouge">addDataview</code></a> or <a href="/documentation/cartojs/docs/#cartoclientadddataviews"><code class="highlighter-rouge">addDataviews</code></a></li>
+      <li><a href="/documentation/cartojs/docs/#cartoclientgetdataviews"><code class="highlighter-rouge">getDataviews</code></a></li>
     </ul>
   </li>
   <li>Define the Base data source objects:
     <ul>
-      <li>Add dataset as the source <a href="/documentation/carto-js/reference/#cartosourcedataset"><code class="highlighter-rouge">carto.source.dataset</code></a></li>
-      <li>Add SQL to filter data <a href="/documentation/carto-js/reference/#cartosourcesql"><code class="highlighter-rouge">carto.source.sql</code></a></li>
+      <li>Add dataset as the source <a href="/documentation/cartojs/docs/#cartosourcedataset"><code class="highlighter-rouge">carto.source.dataset</code></a></li>
+      <li>Add SQL to filter data <a href="/documentation/cartojs/docs/#cartosourcesql"><code class="highlighter-rouge">carto.source.sql</code></a></li>
     </ul>
   </li>
   <li>Publish the App:
     <ul>
-      <li><a href="/documentation/carto-js/reference/#cartoclientgetlayers"><code class="highlighter-rouge">getLayers</code></a></li>
+      <li><a href="/documentation/cartojs/docs/#cartoclientgetlayers"><code class="highlighter-rouge">getLayers</code></a></li>
     </ul>
   </li>
 </ol>
@@ -225,7 +245,7 @@
 
 <h4 id="dataset-privacy">Dataset Privacy</h4>
 
-<p>Since we are still working on the Authentication feature, which is directly related to dataset privacy, datasets must be public when testing the Beta library. A future enhancement will include the ability to work with private data. View the <a href="https://cartodb.github.io/documentation/carto-js/support/faq.html">FAQs</a> for temporary limitations and known issues.</p>
+<p>Since we are still working on the Authentication feature, which is directly related to dataset privacy, datasets must be public when testing the Beta library. A future enhancement will include the ability to work with private data. View the <a href="https://cartodb.github.io/documentation/cartojs/support/faq.html">FAQs</a> for temporary limitations and known issues.</p>
 
 <h4 id="map-workflow">Map Workflow</h4>
 
@@ -314,7 +334,7 @@
     <span class="nt">&lt;script </span><span class="na">src=</span><span class="s">"https://unpkg.com/leaflet@1.2.0/dist/leaflet.js"</span><span class="nt">&gt;&lt;/script&gt;</span>
     <span class="nt">&lt;link</span> <span class="na">href=</span><span class="s">"https://unpkg.com/leaflet@1.2.0/dist/leaflet.css"</span> <span class="na">rel=</span><span class="s">"stylesheet"</span><span class="nt">&gt;</span>
     <span class="c">&lt;!-- Include CARTO.js --&gt;</span>
-    <span class="nt">&lt;script </span><span class="na">src=</span><span class="s">"https://cartodb-libs.global.ssl.fastly.net/carto.js/%VERSION%/carto.min.js"</span><span class="nt">&gt;&lt;/script&gt;</span>
+    <span class="nt">&lt;script </span><span class="na">src=</span><span class="s">"https://cartodb-libs.global.ssl.fastly.net/carto.js/v4.0.0-beta.20/carto.min.js"</span><span class="nt">&gt;&lt;/script&gt;</span>
     <span class="nt">&lt;style&gt;</span>
         <span class="nt">body</span> <span class="p">{</span>
             <span class="nl">margin</span><span class="p">:</span> <span class="m">0</span><span class="p">;</span>
@@ -389,7 +409,7 @@
     <script src="/documentation/js/pshangaralpha.489c94d4.js"></script>
 
 
-    <script src="/documentation/js/main.e9bcea63.js"></script>
+    <script src="/documentation/js/main.05e10dc0.js"></script>
     
   </body>
 

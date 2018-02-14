@@ -18,7 +18,7 @@
   <meta name="description" content="Documentation - CARTO
 ">
 
-  <link rel="stylesheet" href="/documentation/css/main.6c509d82.css">
+  <link rel="stylesheet" href="/documentation/css/main.75b9742f.css">
   <link rel="canonical" href="https://carto.com/documentation/maps-api/">
   <link rel="alternate" type="application/rss+xml" title="Documentation — CARTO" href="https://carto.com/documentation/feed.xml">
 
@@ -35,9 +35,9 @@
 
 
   <body class="">
-   <header class="header js-Header is-bgDocsPurple" >
-  <nav class="Navbar js-Navbar is-bgDocsPurple">
-  <div class="Navbar-inner u-lspace--8 u-rspace--8">
+   <header class="header js-Header is-bgBaseGrey" >
+  <nav class="Navbar js-Navbar is-bgBaseGrey">
+  <div class="Navbar-inner container">
     <div class="Navbar-header">
       <a class="Logo js-Navbar-logo u-rspace--40" href="/documentation/">
         <div class="Logo--negative">
@@ -72,14 +72,20 @@
     <div class="Navbar-collapse">
       <ul class="Navbar-list">
         <li class="Navbar-item">
-          <a href="https://carto.com" class="Navbar-link title is-regular is-small">
-            Home
+          <a href="/documentation/" class="Navbar-link title is-regular is-small">
+            Developer Center
           </a>
         </li>
 
         <li class="Navbar-item">
-          <a href="/documentation/" class="Navbar-link title is-regular is-small is-bold">
-            Documentation
+          <a href="/documentation/fundamentals/" class="Navbar-link title is-regular is-small">
+            Fundamentals
+          </a>
+        </li>
+
+        <li class="Navbar-item">
+          <a href="https://carto.com/blog/inside" class="Navbar-link title is-regular is-small">
+            Blog
           </a>
         </li>
       </ul>
@@ -126,9 +132,8 @@
 
   <div class="Navbar-buttonMenu ctas-menu desktopTablet">
       <ul class="Navbar-list">
-        <li><a class="is-txtWhite is-regular" href="https://carto.com/pricing/"><span>View Plans & Pricing</span></a></li>
-        <li class="u-lspace--24"><a class="typeform-share button button--small is-negative Navbar-link Navbar-button" href="https://cartohq.typeform.com/to/mH6RRl" data-mode="popup" target="_blank"><span>Send Feedback</span></a> <script> (function() { var qs,js,q,s,d=document, gi=d.getElementById, ce=d.createElement, gt=d.getElementsByTagName, id="typef_orm_share", b="https://embed.typeform.com/"; if(!gi.call(d,id)){ js=ce.call(d,"script"); js.id=id; js.src=b+"embed.js"; q=gt.call(d,"script")[0]; q.parentNode.insertBefore(js,q) } })() </script></li>
-        <a href="/request-live-demo/" class="button button--small is-baseGreyOutline Navbar-link Navbar-buttonFixed js-Action--NAVdemo"> <span>Request a Demo</span> </a>
+        <li><a class="is-txtWhite is-regular" href="https://carto.com/pricing/"><span>Request API Key</span></a></li>
+        <li class="u-lspace--24"><input placeholder="Search in docs…" type="search" id="Search" class="Search-input js-Search-input"></li>
       </ul>
   </div>
 
@@ -137,38 +142,40 @@
 
 
   
+
+  
     <div class="small-header bgSoftGrey">
-      <div class="grid container u-noPadding">
-        <div class="grid-cell grid-cell--col10">
-          <h1 class="title is-subheader u-vspace--12 is-txtCartoRed"><a href="/documentation/maps-api/">Maps API 2.2</a></h1>
-          <p class="title is-caption is-regular u-vspace--32">Generate maps based on data hosted in your CARTO account.</p>
-        </div>
-        <div class="grid-cell grid-cell--col12">
-          <div class="Navbar-collapse menu-subhome">
-            <ul class="Navbar-list grid-cell--col10">
-              <li class="Navbar-item is-currentBlue">
-                <a href="/documentation/maps-api/" class="Navbar-link title is-small">Overview</a>
-              </li>
+    <div class="grid container u-noPadding">
+      <div class="grid-cell grid-cell--col10">
+        <h1 class="title is-subheader u-vspace--12 is-Purple"><a href="/documentation/maps-api/">Maps API</a></h1>
+        <p class="title is-caption is-regular u-vspace--32">The CARTO Maps API allows you to generate maps based on data hosted in your CARTO account.</p>
+      </div>
+      <div class="grid-cell grid-cell--col12">
+        <div class="Navbar-collapse menu-subhome">
+          <ul class="Navbar-list grid-cell--col10">
+            <li class="Navbar-item is-currentGreen">
+              <a href="/documentation/maps-api/" class="Navbar-link title is-small">Overview</a>
+            </li>
 
-              <li class="Navbar-item ">
-                <a href="/documentation/maps-api/guides/quickstart/" class="Navbar-link title is-small">Guides</a>
-              </li>
+            <li class="Navbar-item ">
+              <a href="/documentation/maps-api/guides/quickstart/" class="Navbar-link title is-small">Guides</a>
+            </li>
 
-              <li class="Navbar-item ">
-                <a href="/documentation/maps-api/docs/" class="Navbar-link title is-small">Reference</a>
-              </li>
+            <li class="Navbar-item ">
+              <a href="/documentation/maps-api/reference/" class="Navbar-link title is-small">Reference</a>
+            </li>
 
-              <li class="Navbar-item ">
-                <a href="/documentation/maps-api/examples/" class="Navbar-link title is-small">Examples</a>
-              </li>
+            <li class="Navbar-item ">
+              <a href="/documentation/maps-api/examples/" class="Navbar-link title is-small">Examples</a>
+            </li>
 
-              <li class="Navbar-item ">
-                <a href="/documentation/maps-api/support/" class="Navbar-link title is-small">Support</a>
-              </li>
-            </ul>
-        </div>
+            <li class="Navbar-item ">
+              <a href="/documentation/maps-api/support/" class="Navbar-link title is-small">Support</a>
+            </li>
+          </ul>
       </div>
     </div>
+  </div>
 
   
 </header>
@@ -178,8 +185,7 @@
    <div class="grid container">
       <div class="grid-cell grid-cell--col10">
         <h2 class="title is-subheader u-vspace--8">What is Auth API?</h2>
-        <p class="text is-body is-txtBaseGrey u-vspace--24">Auth API the core API for creating your apps with CARTO, handling APIs' access, and managing permissions over datasets. It is part of the <a href="https://carto.com/pricing/engine/">CARTO Engine</a> ecosystem.</p>
-        <p class="text is-body is-txtBaseGrey u-vspace--24">To understand the fundamentals of Auth API 1.0, <a href="/documentation/authapi/guides/quickstart/">read the guides</a> or the <a href="/documentation/authapi/support/release-announcement/">release announcement</a>. To view the source code, browse the <a href="https://github.com/CartoDB/cartodb.js">open-source repository</a> in Github and contribute. Otherwise, view <a href="/documentation/authapi/examples/">examples with Leaflet and Google Maps</a>, read the <a href="/documentation/authapi/docs/">full reference API</a>, or find different <a href="/documentation/authapi/support/">support options</a>.</p>
+        <p class="text is-body is-txtBaseGrey u-vspace--24">The CARTO Maps API allows you to generate maps based on data hosted in your CARTO account and apply custom SQL and CartoCSS to the data. The API generates a XYZ-based URL to fetch Web Mercator projected tiles using web clients such as Leaflet, Google Maps, or OpenLayers. Note: You can create Anonymous Maps or Named Maps with the Maps API.</p>
       </div>
     </div>
   </div>
@@ -194,14 +200,14 @@
     </div>
     <ul class="grid container">
       <li class="grid-cell grid-cell--col6 grid-cell--col12--mobile u-vspace--24">
-        <a href="/documentation/authapi/guides/quickstart/">
-          <img src="/documentation/img/authapi/placeholder-cartojs-map1.png">
+        <a href="/documentation/maps-api/guides/quickstart/">
+          <img src="/documentation/img/maps-api/placeholder-cartojs-map1.png">
           <p class="title is-body u-tspace--12 is-Green">Quickstart</p></a>
           <p class="text is-caption is-txtBaseGrey u-vspace--24">Learn how to create a Leaflet map, import data, and create widgets to filter your data with CARTO.js Dataviews.</p>
       </li>
       <li class="grid-cell grid-cell--col6 grid-cell--col12--mobile u-vspace--24">
-        <a href="/documentation/authapi/guides/upgrade-considerations/">
-          <img src="/documentation/img/authapi/placeholder-cartojs-map2.png">
+        <a href="/documentation/maps-api/guides/upgrade-considerations/">
+          <img src="/documentation/img/maps-api/placeholder-cartojs-map2.png">
           <p class="title is-body u-tspace--12 is-Green">Upgrade Considerations</p></a>
           <p class="text is-caption is-txtBaseGrey u-vspace--24">If you have used previous versions of CARTO.js, view this guide to learn more about the basic concepts and workflow changes between the old and new library.</p>
       </li>
@@ -215,7 +221,7 @@
       <div class="grid-cell grid-cell--col5">
         <h2 class="title is-subheader u-vspace--8">Reference</h2>
         <p class="text is-body is-txtBaseGrey u-vspace--24">Browse the interactive API documentation to search for specific Auth API endpoints, resources and sample code that can be used to build your applications.</p>
-        <a href="/documentation/authapi/docs/" target="_blank" class="buttonLink is-Green u-tspace--24">
+        <a href="/documentation/maps-api/docs/" target="_blank" class="buttonLink is-Green u-tspace--24">
           <svg width="8px" height="7px" viewBox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><path class="buttonLink-media" d="M1.52245273,3.04854764 L3.68776506,0.883235307 C3.88225492,0.688745449 3.88821988,0.353713791 3.68525771,0.15075162 C3.4882313,-0.0462747862 3.15435142,-0.053333131 2.95277402,0.148244267 L0.147793654,2.95322464 C0.0109867585,3.09003153 -0.0325396573,3.29637729 0.0243152648,3.47738142 C-0.0325396573,3.65838554 0.0109867585,3.8647313 0.147793654,4.00153819 L2.95277402,6.80651857 C3.15435142,7.00809596 3.4882313,7.00103762 3.68525771,6.80401121 C3.88821988,6.60104904 3.88225492,6.26601738 3.68776506,6.07152753 L1.70421948,4.08798194 L7.99996393,4.08798194 L7.99996393,3.04854764 L1.52245273,3.04854764 Z" id="Combined-Shape" fill="#80D100" transform="translate(3.999982, 3.477381) scale(-1, 1) translate(-3.999982, -3.477381) "></path></g></svg>
           Check Full Reference API
         </a>
@@ -233,10 +239,10 @@
    <div class="grid container">
       <div class="grid-cell grid-cell--col9">
         <h2 class="title is-subheader u-vspace--8">Examples</h2>
-        <p class="text is-body is-txtBaseGrey u-vspace--48">Play with <a href="/documentation/authapi/examples/">real examples</a> and learn by doing.</p>
+        <p class="text is-body is-txtBaseGrey u-vspace--48">Play with <a href="/documentation/maps-api/examples/">real examples</a> and learn by doing.</p>
       </div>
       <div class="grid-cell grid-cell--col12">
-        <iframe src="/documentation/maps/" width="100%" height="400" frameborder="0"></iframe>
+        <iframe src="/documentation/carto-js/examples/maps/" width="100%" height="400" frameborder="0"></iframe>
         <div class="html-sample">
 
         </div>
@@ -258,7 +264,7 @@
         <div class="Feature-inner">
           <h4 class="title is-subtitle u-vspace--8">FAQs</h4>
           <p class="text is-caption is-txtTypo0 u-vspace--24">Frequently asked questions and answers about Auth API.</p>
-          <a href="/documentation/authapi/support/faq" target="_blank" class="buttonLink is-Green">
+          <a href="/documentation/maps-api/support/faq" target="_blank" class="buttonLink is-Green">
             <svg width="8px" height="7px" viewBox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
                 <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
                     <path class="buttonLink-media" d="M1.52245273,3.04854764 L3.68776506,0.883235307 C3.88225492,0.688745449 3.88821988,0.353713791 3.68525771,0.15075162 C3.4882313,-0.0462747862 3.15435142,-0.053333131 2.95277402,0.148244267 L0.147793654,2.95322464 C0.0109867585,3.09003153 -0.0325396573,3.29637729 0.0243152648,3.47738142 C-0.0325396573,3.65838554 0.0109867585,3.8647313 0.147793654,4.00153819 L2.95277402,6.80651857 C3.15435142,7.00809596 3.4882313,7.00103762 3.68525771,6.80401121 C3.88821988,6.60104904 3.88225492,6.26601738 3.68776506,6.07152753 L1.70421948,4.08798194 L7.99996393,4.08798194 L7.99996393,3.04854764 L1.52245273,3.04854764 Z" id="Combined-Shape" fill="#80D100" transform="translate(3.999982, 3.477381) scale(-1, 1) translate(-3.999982, -3.477381) "></path>
@@ -273,7 +279,7 @@
         <div class="Feature-inner">
           <h4 class="title is-subtitle u-vspace--8">Errors</h4>
           <p class="text is-caption is-txtTypo0 u-vspace--24">Known error codes and descriptions to help you troubleshoot Auth API issues.</p>
-          <a href="/documentation/authapi/support/errors" target="_blank" class="buttonLink is-Green">
+          <a href="/documentation/maps-api/support/errors" target="_blank" class="buttonLink is-Green">
             <svg width="8px" height="7px" viewBox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
                 <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
                     <path class="buttonLink-media" d="M1.52245273,3.04854764 L3.68776506,0.883235307 C3.88225492,0.688745449 3.88821988,0.353713791 3.68525771,0.15075162 C3.4882313,-0.0462747862 3.15435142,-0.053333131 2.95277402,0.148244267 L0.147793654,2.95322464 C0.0109867585,3.09003153 -0.0325396573,3.29637729 0.0243152648,3.47738142 C-0.0325396573,3.65838554 0.0109867585,3.8647313 0.147793654,4.00153819 L2.95277402,6.80651857 C3.15435142,7.00809596 3.4882313,7.00103762 3.68525771,6.80401121 C3.88821988,6.60104904 3.88225492,6.26601738 3.68776506,6.07152753 L1.70421948,4.08798194 L7.99996393,4.08798194 L7.99996393,3.04854764 L1.52245273,3.04854764 Z" id="Combined-Shape" fill="#80D100" transform="translate(3.999982, 3.477381) scale(-1, 1) translate(-3.999982, -3.477381) "></path>
@@ -288,7 +294,7 @@
         <div class="Feature-inner">
           <h4 class="title is-subtitle u-vspace--8">Support Options</h4>
           <p class="text is-caption is-txtTypo0 u-vspace--24">Find different options for receiving support.</p>
-          <a href="/documentation/authapi/support/" target="_blank" class="buttonLink is-Green">
+          <a href="/documentation/maps-api/support/" target="_blank" class="buttonLink is-Green">
             <svg width="8px" height="7px" viewBox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
                 <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
                     <path class="buttonLink-media" d="M1.52245273,3.04854764 L3.68776506,0.883235307 C3.88225492,0.688745449 3.88821988,0.353713791 3.68525771,0.15075162 C3.4882313,-0.0462747862 3.15435142,-0.053333131 2.95277402,0.148244267 L0.147793654,2.95322464 C0.0109867585,3.09003153 -0.0325396573,3.29637729 0.0243152648,3.47738142 C-0.0325396573,3.65838554 0.0109867585,3.8647313 0.147793654,4.00153819 L2.95277402,6.80651857 C3.15435142,7.00809596 3.4882313,7.00103762 3.68525771,6.80401121 C3.88821988,6.60104904 3.88225492,6.26601738 3.68776506,6.07152753 L1.70421948,4.08798194 L7.99996393,4.08798194 L7.99996393,3.04854764 L1.52245273,3.04854764 Z" id="Combined-Shape" fill="#80D100" transform="translate(3.999982, 3.477381) scale(-1, 1) translate(-3.999982, -3.477381) "></path>
@@ -359,7 +365,7 @@
     <script src="/documentation/js/pshangaralpha.489c94d4.js"></script>
 
 
-    <script src="/documentation/js/main.e9bcea63.js"></script>
+    <script src="/documentation/js/main.05e10dc0.js"></script>
     
   </body>
 

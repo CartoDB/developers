@@ -18,7 +18,7 @@
   <meta name="description" content="Documentation - CARTO
 ">
 
-  <link rel="stylesheet" href="/documentation/css/main.6c509d82.css">
+  <link rel="stylesheet" href="/documentation/css/main.75b9742f.css">
   <link rel="canonical" href="https://carto.com/documentation/carto-js/support/release-announcement/">
   <link rel="alternate" type="application/rss+xml" title="Documentation — CARTO" href="https://carto.com/documentation/feed.xml">
 
@@ -34,10 +34,10 @@
 </head>
 
 
-  <body class="">
-   <header class="header js-Header is-bgDocsPurple" >
-  <nav class="Navbar js-Navbar is-bgDocsPurple">
-  <div class="Navbar-inner u-lspace--8 u-rspace--8">
+  <body class="docs-support">
+   <header class="header js-Header is-bgBaseGrey" >
+  <nav class="Navbar js-Navbar is-bgBaseGrey">
+  <div class="Navbar-inner container">
     <div class="Navbar-header">
       <a class="Logo js-Navbar-logo u-rspace--40" href="/documentation/">
         <div class="Logo--negative">
@@ -72,14 +72,20 @@
     <div class="Navbar-collapse">
       <ul class="Navbar-list">
         <li class="Navbar-item">
-          <a href="https://carto.com" class="Navbar-link title is-regular is-small">
-            Home
+          <a href="/documentation/" class="Navbar-link title is-regular is-small">
+            Developer Center
           </a>
         </li>
 
         <li class="Navbar-item">
-          <a href="/documentation/" class="Navbar-link title is-regular is-small is-bold">
-            Documentation
+          <a href="/documentation/fundamentals/" class="Navbar-link title is-regular is-small">
+            Fundamentals
+          </a>
+        </li>
+
+        <li class="Navbar-item">
+          <a href="https://carto.com/blog/inside" class="Navbar-link title is-regular is-small">
+            Blog
           </a>
         </li>
       </ul>
@@ -126,15 +132,16 @@
 
   <div class="Navbar-buttonMenu ctas-menu desktopTablet">
       <ul class="Navbar-list">
-        <li><a class="is-txtWhite is-regular" href="https://carto.com/pricing/"><span>View Plans & Pricing</span></a></li>
-        <li class="u-lspace--24"><a class="typeform-share button button--small is-negative Navbar-link Navbar-button" href="https://cartohq.typeform.com/to/mH6RRl" data-mode="popup" target="_blank"><span>Send Feedback</span></a> <script> (function() { var qs,js,q,s,d=document, gi=d.getElementById, ce=d.createElement, gt=d.getElementsByTagName, id="typef_orm_share", b="https://embed.typeform.com/"; if(!gi.call(d,id)){ js=ce.call(d,"script"); js.id=id; js.src=b+"embed.js"; q=gt.call(d,"script")[0]; q.parentNode.insertBefore(js,q) } })() </script></li>
-        <a href="/request-live-demo/" class="button button--small is-baseGreyOutline Navbar-link Navbar-buttonFixed js-Action--NAVdemo"> <span>Request a Demo</span> </a>
+        <li><a class="is-txtWhite is-regular" href="https://carto.com/pricing/"><span>Request API Key</span></a></li>
+        <li class="u-lspace--24"><input placeholder="Search in docs…" type="search" id="Search" class="Search-input js-Search-input"></li>
       </ul>
   </div>
 
   <!-- End Navbar mobile -->
 </nav>
 
+
+  
 
   
     <div class="small-header bgSoftGrey">
@@ -150,6 +157,8 @@
               <a href="/documentation/carto-js/" class="Navbar-link title is-small">Overview</a>
             </li>
 
+            
+            
             <li class="Navbar-item ">
               <a href="/documentation/carto-js/guides/quickstart/" class="Navbar-link title is-small">Guides</a>
             </li>
@@ -162,8 +171,10 @@
               <a href="/documentation/carto-js/examples/" class="Navbar-link title is-small">Examples</a>
             </li>
 
+            
+            
             <li class="Navbar-item is-currentGreen">
-              <a href="/documentation/carto-js/support/" class="Navbar-link title is-small">Support</a>
+              <a href="/documentation/carto-js/support/support-options/" class="Navbar-link title is-small">Support</a>
             </li>
           </ul>
       </div>
@@ -174,58 +185,72 @@
 </header>
 
 
-    <section>
-  <div class="grid u-vspace--48">
-    <div class="grid-cell grid-cell--col2 grid-cell--col12--mobile is-MenuLeft">
-      <ul class="u-tspace--32">
-        <li class="u-vspace--16">
-          <a class="title is-small is-regular" href="/documentation/carto-js/support/">Support Options</a>
-        </li>
-        <li class="u-vspace--16">   
-          <a class="title is-small is-regular" href="/documentation/carto-js/support/faq/">FAQs</a>
-        </li>
-        <li class="u-vspace--16">
-          <a class="title is-small is-regular" href="/documentation/carto-js/support/errors/">Error Messages</a>
-        </li>
-        <li class="u-vspace--16">
-          <a class="title is-small is-regular" href="/documentation/carto-js/support/browsers/">Browser Support</a>
-        </li>
-        <li class="u-vspace--16">
-          <a class="title is-small  is-current" href="/documentation/carto-js/support/release-announcement/">Release Announcement</a>
-        </li>
-      </ul>
-    </div>
-    <!-- End SIDEBAR -->
-
-
-
-    <!-- CONTENT -->
-    <div class="grid-cell grid-cell--col6 grid-cell--col12--mobile highlight--dark u-tspace--32 u-lspace--24">
-
-      <h2 class="title is-subheader u-vspace--12">Beta Release Announcement</h2>
-
-      <p class="text is-caption u-vspace--24">After several months of hard work, CARTO is very proud to announce the <strong>Beta release of CARTO.js 4.0</strong>, which replaces our existing CartoDB.js library. We recognize that you have been anticipating an updated version for some time so before we give you the details, thank you for your patience!</p>
-
-      <p class="text is-caption u-vspace--24">The updated CARTO.js library has been <strong>rebuilt from the ground up</strong>. Case Studies indicated that we could change how we structured the API to make it more intuitive for developers. As a result, we created <strong>a more low-level, programmatic approach</strong> which makes it easier to use and allows you to create fully customized location intelligence apps.</p>
-
-      <p class="text is-caption u-vspace--24">Some of the key features of the Beta release are:</p>
-
-      <ul class="circle-list u-vspace--24 u-lspace--24">
-        <li class="text is-caption u-vspace--8"><strong>A new way of displaying data</strong> hosted on your CARTO account, on top of Leaflet and Google Maps maps, in the form of layers.</li>
-        <li class="text is-caption u-vspace--8"><strong>A mechanism for extracting data</strong> from your CARTO account in predefined ways (eg: a list of categories). This is the same mechanism that Builder uses internally for its powerful widgets. It includes being able to filter this data by a bounding box.</li>
-        <li class="text is-caption u-vspace--8"><strong>A way of getting the metadata</strong> associated to the styles of a particular layer. For example, you will be able to get the names and colors of the categories for a layer styled using a color scheme.</li>
-      </ul>
-
-      <p class="text is-caption u-vspace--24">We know that documentation is critical for any good JS library and used this as an opportunity to begin the redesign of how we provide documentation for all of our Engine products. Browse the interactive API documentation for the Beta release to search for specific CARTO.js methods, arguments, and sample code that can be used to build your applications.</p>
-
-      <p class="text is-caption u-vspace--24">Please test the Beta release and let us know what you think! The goal is to gather as much feedback as possible so that we can ensure CARTO.js 4.0 is rock-solid and super useful for all CARTO users. You can find different <a href="/documentation/carto-js/support/">support options</a> if you need help. Pending that there are no blockers, the Final release is planned for January 2018!</p>
-
-      <p class="text is-caption u-vspace--24"><strong>Happy coding!</strong></p>
-    </div>
-  </section>
-
+   <div class="grid u-vspace--48">
+        <div class="grid-cell grid-cell--col2 grid-cell--col12--mobile is-MenuLeft">
+  <ul class="u-tspace--32">
     
-        <section class="section bgSoftGrey footer-doc">
+    
+    
+    
+    <li class="u-vspace--16">
+      <a class="title is-small is-regular" href="/documentation/carto-js/support/">Support options</a>
+    </li>
+  
+    
+    
+    
+    <li class="u-vspace--16">
+      <a class="title is-small is-regular" href="/documentation/carto-js/support/faq/">Faq</a>
+    </li>
+  
+    
+    
+    
+    <li class="u-vspace--16">
+      <a class="title is-small is-regular" href="/documentation/carto-js/support/error-messages/">Error messages</a>
+    </li>
+  
+    
+    
+    
+    <li class="u-vspace--16">
+      <a class="title is-small is-regular" href="/documentation/carto-js/support/browser-support/">Browser support</a>
+    </li>
+  
+    
+    
+    
+    <li class="u-vspace--16">
+      <a class="title is-small is-current" href="/documentation/carto-js/support/release-announcement/">Release announcement</a>
+    </li>
+  
+  </ul>
+</div>
+        <div class="grid-cell grid-cell--col7 grid-cell--col12--mobile guide u-tspace--32 u-lspace--24">
+        <h2 id="beta-release-announcement">Beta Release Announcement</h2>
+
+<p>After several months of hard work, CARTO is very proud to announce the <strong>Beta release of CARTO.js 4.0</strong>, which replaces our existing CartoDB.js library. We recognize that you have been anticipating an updated version for some time so before we give you the details, thank you for your patience!</p>
+
+<p>The updated CARTO.js library has been <strong>rebuilt from the ground up</strong>. Case Studies indicated that we could change how we structured the API to make it more intuitive for developers. As a result, we created <strong>a more low-level, programmatic approach</strong> which makes it easier to use and allows you to create fully customized location intelligence apps.</p>
+
+<p>Some of the key features of the Beta release are:</p>
+
+<ul>
+  <li><strong>A new way of displaying data</strong> hosted on your CARTO account, on top of Leaflet and Google Maps maps, in the form of layers.</li>
+  <li><strong>A mechanism for extracting data</strong> from your CARTO account in predefined ways (eg: a list of categories). This is the same mechanism that Builder uses internally for its powerful widgets. It includes being able to filter this data by a bounding box.</li>
+  <li><strong>A way of getting the metadata</strong> associated to the styles of a particular layer. For example, you will be able to get the names and colors of the categories for a layer styled using a color scheme.</li>
+</ul>
+
+<p>We know that documentation is critical for any good JS library and used this as an opportunity to begin the redesign of how we provide documentation for all of our Engine products. Browse the interactive API documentation for the Beta release to search for specific CARTO.js methods, arguments, and sample code that can be used to build your applications.</p>
+
+<p>Please test the Beta release and let us know what you think! The goal is to gather as much feedback as possible so that we can ensure CARTO.js 4.0 is rock-solid and super useful for all CARTO users. You can find different <a href="/documentation/carto-js/support">support-options</a> if you need help. Pending that there are no blockers, the Final release is planned for January 2018!</p>
+
+<p><strong>Happy coding!</strong></p>
+
+        </div>
+   </div>
+
+    <section class="section bgSoftGrey footer-doc">
   <div class="grid-cell grid-cell--col12 grid-cell--col12--mobile">
     <div class="grid container u-vspace--48">
       <div class="grid-cell grid-cell--col6 grid-cell--col12--mobile u-vspace--24">
@@ -270,7 +295,7 @@
   </div>
 </section>
 
-    
+
     
     <script src="/documentation/js/vendor.3566dd1f.js"></script>
 
@@ -280,7 +305,7 @@
     <script src="/documentation/js/pshangaralpha.489c94d4.js"></script>
 
 
-    <script src="/documentation/js/main.e9bcea63.js"></script>
+    <script src="/documentation/js/main.05e10dc0.js"></script>
     
   </body>
 
