@@ -79,11 +79,9 @@ section p a {
 }
 
 .box-text {
-  border: 1px solid #f9f9f9;
-  padding: 42px;
-  text-align: center;
+  border: 1px solid #dedede;
+  padding: 16px;
   border-radius: 4px;
-  height: 280px;
 }
 
 .footer-doc span {
@@ -293,4 +291,8 @@ color:$docs-green;
 
 .is-bold {
   font-weight: bold;
+}
+
+.is-BorderTop {
+  border-top: 1px solid #dedede;
 }

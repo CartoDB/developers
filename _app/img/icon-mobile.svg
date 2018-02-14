@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="33px" height="56px" viewBox="0 0 33 56" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 48.2 (47327) - http://www.bohemiancoding.com/sketch -->
+    <title>Mobile</title>
+    <desc>Created with Sketch.</desc>
+    <defs></defs>
+    <g id="Documentation-III" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" transform="translate(-906.000000, -1495.000000)">
+        <g id="Mod---Location-intelligence" transform="translate(0.000000, 1159.000000)" fill="#2E3C43" fill-rule="nonzero">
+            <g id="Card-02-Copy" transform="translate(890.000000, 320.000000)">
+                <g id="Mobile" transform="translate(16.000000, 16.000000)">
+                    <g id="mobilesdk.2f283816">
+                        <path d="M6,0 C2.64471429,0 0,2.61566667 0,6 L0,50 C0,53.3843333 2.64471429,56 6,56 L27,56 C30.3552857,56 33,53.3843333 33,50 L33,6 C33,2.61566667 30.3576429,0 27,0 L6,0 Z M31,11 L31,45 L2,45 L2,11 L31,11 Z M27.8928571,2 C29.376,2 31,3.57033333 31,6 L31,9 L2,9 L2,6 C2,3.57033333 3.62641667,2 6.14285714,2 L27.8928571,2 Z M27.8928571,54 L6.14285714,54 C3.62641667,54 2,52.4296667 2,51 L2,47 L31,47 L31,51 C31,52.4296667 29.376,54 27.8928571,54 Z" id="Shape"></path>
+                        <path d="M22,50 L10,50 C9.52266667,50 9,50.448 9,51 C9,51.552 9.52266667,52 10,52 L22,52 C22.4773333,52 23,51.552 23,51 C23,50.448 22.4796667,50 22,50 Z" id="Shape"></path>
+                        <circle id="Oval" cx="16.5" cy="5.5" r="2.5"></circle>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>
