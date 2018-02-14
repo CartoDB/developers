@@ -1,5 +1,5 @@
-<nav class="Navbar js-Navbar is-bgDocsPurple">
-  <div class="Navbar-inner u-lspace--8 u-rspace--8">
+<nav class="Navbar js-Navbar {% if page.url != "/" %}is-bgBaseGrey{%endif%}">
+  <div class="Navbar-inner container">
     <div class="Navbar-header">
       <a class="Logo js-Navbar-logo u-rspace--40" href="{{site.baseurl}}/">
         <div class="Logo--negative">
@@ -14,14 +14,20 @@
     <div class="Navbar-collapse">
       <ul class="Navbar-list">
         <li class="Navbar-item">
-          <a href="https://carto.com" class="Navbar-link title is-regular is-small">
-            Home
+          <a href="{{site.baseurl}}/" class="Navbar-link title is-regular is-small">
+            Developer Center
           </a>
         </li>
 
         <li class="Navbar-item">
-          <a href="{{site.baseurl}}/" class="Navbar-link title is-regular is-small is-bold">
-            Documentation
+          <a href="{{site.baseurl}}/fundamentals/" class="Navbar-link title is-regular is-small">
+            Fundamentals
+          </a>
+        </li>
+
+        <li class="Navbar-item">
+          <a href="https://carto.com/blog/inside" class="Navbar-link title is-regular is-small">
+            Blog
           </a>
         </li>
       </ul>
@@ -68,9 +74,8 @@
 
   <div class="Navbar-buttonMenu ctas-menu desktopTablet">
       <ul class="Navbar-list">
-        <li><a class="is-txtWhite is-regular" href="https://carto.com/pricing/"><span>View Plans & Pricing</span></a></li>
-        <li class="u-lspace--24"><a class="typeform-share button button--small is-negative Navbar-link Navbar-button" href="https://cartohq.typeform.com/to/mH6RRl" data-mode="popup" target="_blank"><span>Send Feedback</span></a> <script> (function() { var qs,js,q,s,d=document, gi=d.getElementById, ce=d.createElement, gt=d.getElementsByTagName, id="typef_orm_share", b="https://embed.typeform.com/"; if(!gi.call(d,id)){ js=ce.call(d,"script"); js.id=id; js.src=b+"embed.js"; q=gt.call(d,"script")[0]; q.parentNode.insertBefore(js,q) } })() </script></li>
-        <a href="/request-live-demo/" class="button button--small is-baseGreyOutline Navbar-link Navbar-buttonFixed js-Action--NAVdemo"> <span>Request a Demo</span> </a>
+        <li><a class="is-txtWhite is-regular" href="https://carto.com/pricing/"><span>Request API Key</span></a></li>
+        <li class="u-lspace--24"><input placeholder="Search in docs…" type="search" id="Search" class="Search-input js-Search-input"></li>
       </ul>
   </div>
 
