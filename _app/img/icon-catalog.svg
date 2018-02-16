@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="50px" height="55px" viewBox="0 0 50 55" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 48.2 (47327) - http://www.bohemiancoding.com/sketch -->
+    <title>Data Obs</title>
+    <desc>Created with Sketch.</desc>
+    <defs>
+        <rect id="path-1" x="0" y="0" width="11.7241379" height="7.0212766"></rect>
+        <rect id="path-3" x="0.477444883" y="0.369189899" width="7.03448276" height="25.7446809"></rect>
+        <polygon id="path-5" points="0.14573872 2.42400113 18.9043594 0.0835756011 18.9043594 11.7857033 0.14573872 9.44527773"></polygon>
+        <polygon id="path-7" points="0.0369767 2.79319103 25.8300801 0.4527655 25.8300801 21.5165953 0.0369767 19.1761698"></polygon>
+    </defs>
+    <g id="Documentation-III" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" transform="translate(-907.000000, -3497.000000)">
+        <g id="Mod---Location-intelligence" transform="translate(0.000000, 3256.000000)">
+            <g id="Card-02" transform="translate(890.000000, 224.000000)">
+                <g id="Data-Obs" transform="translate(16.000000, 16.000000)">
+                    <g id="dataobservatory.6b9db5ec" transform="translate(0.000000, 1.000000)">
+                        <rect id="Rectangle-2" fill="#2E3C43" fill-rule="nonzero" x="26.3793103" y="47.9787234" width="2.34482759" height="7.0212766"></rect>
+                        <rect id="Rectangle-2" fill="#2E3C43" fill-rule="nonzero" transform="translate(19.773961, 48.950149) rotate(30.000000) translate(-19.773961, -48.950149) " x="18.601547" y="43.0990847" width="2.34482759" height="11.7021277"></rect>
+                        <rect id="Rectangle-2" fill="#2E3C43" fill-rule="nonzero" transform="translate(35.015340, 48.950149) rotate(-30.000000) translate(-35.015340, -48.950149) " x="33.8429263" y="43.0990848" width="2.34482759" height="11.7021277"></rect>
+                        <rect id="Rectangle-2" fill="#2E3C43" fill-rule="nonzero" x="26.3793103" y="29.2553191" width="2.34482759" height="11.7021277"></rect>
+                        <g id="Rectangle-3" transform="translate(21.689655, 40.957447)">
+                            <g id="path-1-Clipped">
+                                <mask id="mask-2" fill="white">
+                                    <use xlink:href="#path-1"></use>
+                                </mask>
+                                <g id="path-1"></g>
+                                <rect id="path-1" stroke="#2E3C43" stroke-width="4" mask="url(#mask-2)" x="0" y="0" width="11.7241379" height="7.0212766"></rect>
+                            </g>
+                        </g>
+                        <g id="Rectangle-6" transform="translate(42.212124, 14.058498) rotate(-25.000000) translate(-42.212124, -14.058498) translate(38.212124, 0.558498)">
+                            <g id="path-3-Clipped">
+                                <mask id="mask-4" fill="white">
+                                    <use xlink:href="#path-3"></use>
+                                </mask>
+                                <g id="path-3"></g>
+                                <rect id="path-3" stroke="#2E3C43" stroke-width="4" mask="url(#mask-4)" x="0.477444883" y="0.369189899" width="7.03448276" height="25.7446809"></rect>
+                            </g>
+                        </g>
+                        <g id="Rectangle-6" transform="translate(11.288756, 28.238622) rotate(-25.000000) translate(-11.288756, -28.238622) translate(1.788756, 22.238622)">
+                            <g id="path-5-Clipped">
+                                <mask id="mask-6" fill="white">
+                                    <use xlink:href="#path-5"></use>
+                                </mask>
+                                <g id="path-5"></g>
+                                <polygon id="path-5" stroke="#2E3C43" stroke-width="4" mask="url(#mask-6)" points="0.14573872 2.42400113 18.9043594 0.0835756011 18.9043594 11.7857033 0.14573872 9.44527773"></polygon>
+                            </g>
+                        </g>
+                        <g id="Rectangle-6" transform="translate(29.413912, 19.747272) rotate(-25.000000) translate(-29.413912, -19.747272) translate(16.413912, 8.747272)">
+                            <g id="path-7-Clipped">
+                                <mask id="mask-8" fill="white">
+                                    <use xlink:href="#path-7"></use>
+                                </mask>
+                                <g id="path-7"></g>
+                                <polygon id="path-7" stroke="#2E3C43" stroke-width="4" mask="url(#mask-8)" points="0.0369767 2.79319103 25.8300801 0.4527655 25.8300801 21.5165953 0.0369767 19.1761698"></polygon>
+                            </g>
+                        </g>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>
