@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="53px" height="53px" viewBox="0 0 53 53" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 48.2 (47327) - http://www.bohemiancoding.com/sketch -->
+    <title>sign-stop</title>
+    <desc>Created with Sketch.</desc>
+    <defs></defs>
+    <g id="Documentation-III" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" transform="translate(-889.000000, -828.000000)">
+        <g id="Mod---Location-intelligence" transform="translate(0.000000, 564.000000)" fill="#2E3C43" fill-rule="nonzero">
+            <g id="Group-10-Copy" transform="translate(889.000000, 264.000000)">
+                <g id="sign-stop">
+                    <path d="M53,15 L38,0 C37.451125,0.117041667 37.1684583,0 37,0 L16,0 C15.70125,0 15.4185833,0.11925 15,0 L0,15 C0.114833333,15.6195417 0,15.9 0,16 L0,37 C0,37.358375 0.117041667,37.6388333 0,38 L15,53 C15.4252083,52.8851667 15.7056667,53 16,53 L37,53 C37.16625,53 37.4445,52.8851667 38,53 L53,38 C52.88075,37.64325 53,37.3605833 53,37 L53,16 C53,15.8977917 52.8829583,15.6173333 53,15 Z M51,37 L37,51 L16,51 L2,37 L2,17 L16,2 L37,2 L51,17 L51,37 Z" id="Shape"></path>
+                    <path d="M25,17.375 L25,31.625 C25,32.936 25.672,34 26.5,34 C27.328,34 28,32.936 28,31.625 L28,17.375 C28,16.064 27.328,15 26.5,15 C25.672,15 25,16.064 25,17.375 Z" id="Shape"></path>
+                    <ellipse id="Oval" cx="26.5" cy="38" rx="1.5" ry="2"></ellipse>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>
