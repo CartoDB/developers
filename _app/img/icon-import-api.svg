@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="55px" height="56px" viewBox="0 0 55 56" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 48.2 (47327) - http://www.bohemiancoding.com/sketch -->
+    <title>DB</title>
+    <desc>Created with Sketch.</desc>
+    <defs></defs>
+    <g id="Documentation-III" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" transform="translate(-266.000000, -2424.000000)" stroke-linejoin="round">
+        <g id="Mod---Location-intelligence" transform="translate(0.000000, 1940.000000)" stroke="#2E3C43" stroke-width="2">
+            <g id="Card-02" transform="translate(250.000000, 468.000000)">
+                <g id="DB" transform="translate(16.000000, 16.000000)">
+                    <g id="importapi.34585027" transform="translate(1.000000, 1.000000)">
+                        <path d="M53,39.5475042 C53,47.2445365 46.8082174,53.4829881 39.173913,53.4829881 C31.5373043,53.4829881 25.3478261,47.2445365 25.3478261,39.5475042 C25.3478261,31.8527945 31.5373043,25.6120203 39.173913,25.6120203 C46.8082174,25.6120203 53,31.8527945 53,39.5475042 Z" id="Stroke-625"></path>
+                        <path d="M39.173913,33.7410526 L39.173913,45.3539558" id="Stroke-626" stroke-linecap="round"></path>
+                        <polyline id="Stroke-627" stroke-linecap="round" points="43.7826087 38.3862139 39.173913 33.7410526 34.5652174 38.3862139"></polyline>
+                        <path d="M43.7826087,9.4106268 C43.7826087,14.5342397 33.979913,18.7009494 21.8913043,18.7009494 C9.80269565,18.7009494 0,14.5342397 0,9.4106268 C0,4.27772359 9.80269565,0.0645622984 21.8913043,0.0645622984 C33.979913,0.0645622984 43.7826087,4.27772359 43.7826087,9.4106268 Z" id="Stroke-628" stroke-linecap="round"></path>
+                        <path d="M21.8913043,27.991272 C9.80269565,27.991272 0,23.8245623 0,18.7009494" id="Stroke-629" stroke-linecap="round"></path>
+                        <path d="M18.4347826,38.3237365 C7.98917391,37.6199945 0,33.7784462 0,29.1518655" id="Stroke-630" stroke-linecap="round"></path>
+                        <path d="M19.5869565,48.8173881 C8.5813913,48.325001 0,44.4044849 0,39.6037107 L0,9.35442035" id="Stroke-631" stroke-linecap="round"></path>
+                        <path d="M43.7826087,9.35395583 L43.7826087,19.8055687" id="Stroke-632" stroke-linecap="round"></path>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>
