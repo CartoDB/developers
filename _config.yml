@@ -32,3 +32,15 @@ feedback-form: "https://docs.google.com/forms/d/e/1FAIpQLSfTpQ0L_dqBCiTVduyeQvRk
 url-library: "https://cartodb-libs.global.ssl.fastly.net/v4.0.0-beta.1/carto.min.js"
 
 data_dir: /
+
+authapi_docs: '/documentation/auth-api'
+cartojs_docs: '/documentation/carto-js'
+cartocss_docs: '/documentation/cartocss'
+dataobservatory_docs: '/documentation/data-observatory'
+dataservicesapi_docs: '/documentation/data-services-api'
+importapi_docs: '/documentation/import-api'
+mapsapi_docs: '/documentation/maps-api'
+mobilesdk_docs: '/documentation/mobile-sdk'
+torque_docs: '/documentation/torque-sdk'
+cartogl_docs: '/documentation/carto-gl'
+

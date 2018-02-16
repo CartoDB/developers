@@ -11,5 +11,13 @@ module.exports = {
       data: '/_data',
       branch: 'v4',
       tag: 'v4.0.0-beta.20'
+    },
+    /* auth-api config */
+    'auth-api': {
+      repo: '',
+      path: '/auth-api',
+      data: '/_data',
+      branch: '',
+      tag: ''
     }
   }

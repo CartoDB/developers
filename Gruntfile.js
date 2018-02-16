@@ -118,6 +118,44 @@ module.exports = function (grunt) {
           src: '**/*.html',
           dest: '<%= config.app %>/carto-js/examples/maps/public'
         }]
+      },
+      images: {
+        files: [{
+          expand: true,
+          cwd: 'cartodb.js/docs/img',
+          src: '**.*',
+          dest: '<%= config.app %>/carto-js/img/'
+        }]
+
+      },
+      reference: {
+        files: [{
+          expand: true,
+          cwd: 'cartodb.js/docs/reference',
+          src: '**/*.md',
+          dest: '<%= config.app %>/carto-js/_includes/reference/imported_content/'
+        }]
+      },
+      guides: {
+        files: [{
+          expand: true,
+          cwd: 'cartodb.js/docs/guides',
+          src: '**/*.md',
+          dest: '<%= config.app %>/carto-js/_includes/guides/imported_content/'
+        },{
+          expand: true,
+          cwd: 'cartodb.js/docs/guides',
+          src: '**/*.html',
+          dest: '<%= config.app %>/carto-js/guides/'
+        }]
+      },
+      support: {
+        files: [{
+          expand: true,
+          cwd: 'cartodb.js/docs/support',
+          src: '**/*.md',
+          dest: '<%= config.app %>/carto-js/_includes/support/imported_content/'
+        }]
       }
     },
 
@@ -207,19 +245,78 @@ module.exports = function (grunt) {
           files:  true,
           folders: true
         },
+        cartojs: {
+
+        
         files : [{
           src  : ['**/*.md'],
           dest : '_app/carto-js/_data/sidebar_guides.yml',
-          cwd  : '_app/carto-js/guides/',
+          cwd  : '_app/carto-js/_includes/guides/imported_content/',
           },{
             src  : ['**/*.md'],
             dest : '_app/carto-js/_data/sidebar_support.yml',
-            cwd  : '_app/carto-js/support/'
+            cwd  : '_app/carto-js/_includes/support/imported_content/'
+        },{
+            src  : ['**/*.md'],
+            dest : '_app/carto-js/_data/sidebar_reference.yml',
+            cwd  : '_app/carto-js/_includes/reference/imported_content/'
         }]
+
+
+}
+
       }
     }
 
 });
+
+
+
+/* CARTOJS TASK ROUTINE */
+  grunt.registerTask('cartojsbuild', [
+    'cartojsdocs',
+    'folder_list',
+    ])
+
+  grunt.registerTask('cartojsexamples', [
+    'clean:examples',
+    'copy:examples',
+    'string-replace:examples',
+    'copy:maps',
+  ])
+
+  grunt.registerTask('cartojsdoc', [
+    'clean:doc',
+    'shell:cartojs-gitclone',
+    // 'shell:cartojs-gitcheckout',
+    'shell:cartojs-doc',
+    'cartojsexamples',
+    'copy:reference',
+    'copy:guides',
+    'copy:support',
+    'clean:postclone'
+  ])
+
+/* End of CAROTJS TASK ROUTINE */
+
+
+/* DOCUMENTATION MAIN ROUTINE */
+  grunt.registerTask('build', [
+    'cartojsbuild',
+    'clean:dist',
+    'copy:hangar',
+    'copy:dist',
+    'shell:production',
+    'string-replace:dist',
+    'useminPrepare',
+    'concurrent:dist',
+    'postcss',
+    'concat',
+    'cssmin',
+    'uglify',
+    'filerev',
+    'usemin'
+  ])
 
   grunt.registerTask('serve', 'start the server and preview your app', function (target) {
     if (target === 'dist') {
@@ -250,23 +347,6 @@ module.exports = function (grunt) {
     grunt.task.run([target ? ('serve:' + target) : 'serve'])
   })
 
-  grunt.registerTask('build', [
-    'doc',
-    'clean:dist',
-    'copy:hangar',
-    'copy:dist',
-    'folder_list',
-    'shell:production',
-    'string-replace:dist',
-    'useminPrepare',
-    'concurrent:dist',
-    'postcss',
-    'concat',
-    'cssmin',
-    'uglify',
-    'filerev',
-    'usemin'
-  ])
 
   grunt.registerTask('dev', [
     'serve:dev',
@@ -277,22 +357,6 @@ module.exports = function (grunt) {
     'build',
     'gh-pages'
     ])
-
-  grunt.registerTask('examples', [
-    'clean:examples',
-    'copy:examples',
-    'string-replace:examples',
-    'copy:maps',
-  ])
-
-  /* This task clones cartojs repository and generates the json to be used in documentation/reference/ from carto-js/_data/autodoc */
-  grunt.registerTask('doc', [
-    'clean:doc',
-    'shell:cartojs-gitclone',
-    'shell:cartojs-gitcheckout',
-    'shell:cartojs-doc',
-    'examples',
-    'clean:postclone'
-  ])
-
 }
+
+/* End of DOCUMENTATION MAIN ROUTINE */
