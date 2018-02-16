@@ -70,6 +70,10 @@ section p a {
   background: #f9f9f9;
 }
 
+.bgWhite {
+  background: #fff;
+}
+
 .bgBaseGrey {
   background: #2E3C43;
 }
@@ -90,12 +94,14 @@ section p a {
 
 .small-header {
   padding: 32px 0 0 0;
-  border-bottom: 1px solid #f1f1f1;
+  border-bottom: 1px solid #dedede;
   background: #f9f9f9;
 }
 
 .is-MenuLeft {
-  border-right: 1px solid #f1f1f1;
+  padding: 0 24px;
+  position: absolute;
+  left: 0;
 }
 
 .is-MenuLeft a {
@@ -304,4 +310,8 @@ color:$docs-green;
 .is-Border {
   border: 1px solid #dedede;
   border-radius: 4px;
+}
+
+.is-borderLeft {
+  border-left: 1px solid #dedede;
 }
