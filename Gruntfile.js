@@ -29,33 +29,9 @@ module.exports = function (grunt) {
             ]
           }]
       },
-      doc: {
-        files: [{
-          dot: true,
-          src: [
-            '<%= config.app %>/carto-js/_data/autodoc.json',
-            'cartodb.js/'
-          ]
-        }]
-      },
-      postclone: {
-        files: [{
-          dot: true,
-          src: [
-            'cartodb.js/'
-          ]
-        }]
-      },
-      examples: {
-        files: [{
-          dot: true,
-          src: [
-            '<%= config.app %>/carto-js/_data/examples.json',
-            '<%= config.app %>/carto-js/_includes/examples/*',
-            '<%= config.app %>/carto-js/examples/maps/*'
-          ]
-        }]
-      }
+      'cartojs-doc': require('./grunt-tasks/carto-js/clean-doc'),
+      'cartojs-postclone': require('./grunt-tasks/carto-js/clean-postclone'),
+      'cartojs-examples': require('./grunt-tasks/carto-js/clean-examples'),
     },
 
     concurrent: require('./grunt-tasks/main/concurrent'),
@@ -103,60 +79,12 @@ module.exports = function (grunt) {
           dest: '<%= config.tmp %><%= config.baseurl %>/js/hangaralpha'
         }]
       },
-      examples: {
-        files: [{
-          expand: true,
-          cwd: 'cartodb.js/examples',
-          src: '*.json',
-          dest: '<%= config.app %>/carto-js/_data'
-        }]
-      },
-      maps: {
-        files: [{
-          expand: true,
-          cwd: '<%= config.app %>/carto-js/_includes/examples/public',
-          src: '**/*.html',
-          dest: '<%= config.app %>/carto-js/examples/maps/public'
-        }]
-      },
-      images: {
-        files: [{
-          expand: true,
-          cwd: 'cartodb.js/docs/img',
-          src: '**.*',
-          dest: '<%= config.app %>/carto-js/img/'
-        }]
-
-      },
-      reference: {
-        files: [{
-          expand: true,
-          cwd: 'cartodb.js/docs/reference',
-          src: '**/*.md',
-          dest: '<%= config.app %>/carto-js/_includes/reference/imported_content/'
-        }]
-      },
-      guides: {
-        files: [{
-          expand: true,
-          cwd: 'cartodb.js/docs/guides',
-          src: '**/*.md',
-          dest: '<%= config.app %>/carto-js/_includes/guides/imported_content/'
-        },{
-          expand: true,
-          cwd: 'cartodb.js/docs/guides',
-          src: '**/*.html',
-          dest: '<%= config.app %>/carto-js/guides/'
-        }]
-      },
-      support: {
-        files: [{
-          expand: true,
-          cwd: 'cartodb.js/docs/support',
-          src: '**/*.md',
-          dest: '<%= config.app %>/carto-js/_includes/support/imported_content/'
-        }]
-      }
+      'cartojs-examples': require('./grunt-tasks/carto-js/copy-examples'),
+      'cartojs-maps': require('./grunt-tasks/carto-js/copy-maps'),
+      'cartojs-images': require('./grunt-tasks/carto-js/copy-images'),
+      'cartojs-reference': require('./grunt-tasks/carto-js/copy-reference'),
+      'cartojs-guides': require('./grunt-tasks/carto-js/copy-guides'),
+      'cartojs-support': require('./grunt-tasks/carto-js/copy-support'),
     },
 
     filerev: require('./grunt-tasks/main/filerev'),
@@ -272,22 +200,22 @@ module.exports = function (grunt) {
     ])
 
   grunt.registerTask('cartojsexamples', [
-    'clean:examples',
-    'copy:examples',
+    'clean:cartojs-examples',
+    'copy:cartojs-examples',
     'string-replace:examples',
-    'copy:maps',
+    'copy:cartojs-maps',
   ])
 
   grunt.registerTask('cartojsdoc', [
-    'clean:doc',
+    'clean:cartojs-doc',
     'shell:cartojs-gitclone',
     // 'shell:cartojs-gitcheckout',
     'shell:cartojs-doc',
     'cartojsexamples',
-    'copy:reference',
-    'copy:guides',
-    'copy:support',
-    'clean:postclone'
+    'copy:cartojs-reference',
+    'copy:cartojs-guides',
+    'copy:cartojs-support',
+    'clean:cartojs-postclone'
   ])
 
 /* End of CAROTJS TASK ROUTINE */
