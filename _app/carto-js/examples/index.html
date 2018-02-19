@@ -31,19 +31,24 @@ layout: default
         {% for sample in examples %}
           <div id="example-{{ sample.title | replace: ' ', '-' | downcase }}" class="example {% if forloop.first and first %}is-first{% endif %} {% if sample.file.leaflet != empty %}maptabs{% endif %}">
             
-            <div class="menu-map is-bgBaseGrey">
-              <h2 class="title is-subheader is-txtWhite">{{ sample.title }}</h2>
-              <p class="is-txtWhite">{{ sample.desc }}</p>
+            <div class="menu-map is-bgBaseGrey grid grid-cell">
+
+              <div class="grid-cell--col8 u-tspace--8 u-vspace--8">
+                <h2 class="title is-caption is-txtWhite">{{ sample.title }}</h2>
+                <p class="is-txtWhite">{{ sample.desc }}</p>
+              </div>
 
               {% if sample.file.leaflet %}
-                <ul class="maptabs u-tspace--24">
+              <div class="grid-cell--4 u-tspace--12 u-vspace--8">
+                <ul class="maptabs">
                   <li class="maptab js-maptab">
-                    <a href="#example-{{ sample.title | replace: ' ', '-' | downcase }}-leaflet">Leaflet</a>
+                    <a href="#example-{{ sample.title | replace: ' ', '-' | downcase }}-leaflet">LEAFLET</a>
                   </li>
                   <li class="maptab js-maptab">
-                    <a href="#example-{{ sample.title | replace: ' ', '-' | downcase }}-gmaps">GMaps</a>
+                    <a href="#example-{{ sample.title | replace: ' ', '-' | downcase }}-gmaps">GOOGLE MAPS</a>
                   </li>
                 </ul>
+              </div>
             </div>
             {% include_absolute carto-js/_includes/map.html file=sample.file.leaflet type="leaflet" title=sample.title first=forloop.first %}
             {% include_absolute carto-js/_includes/map.html file=sample.file.gmaps type="gmaps" title=sample.title first=forloop.first %}
