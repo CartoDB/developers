@@ -7,10 +7,10 @@
     <link href="https://fonts.googleapis.com/css?family=Montserrat:400,600,700|Open+Sans:300,400,600" rel="stylesheet">
     <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700' rel='stylesheet' type='text/css'>
     <!-- Include Leaflet -->
-    <script src="https://unpkg.com/leaflet@1.2.0/dist/leaflet.js"></script>
-    <link href="https://unpkg.com/leaflet@1.2.0/dist/leaflet.css" rel="stylesheet">
+    <script src="https://unpkg.com/leaflet@1.3.1/dist/leaflet.js"></script>
+    <link href="https://unpkg.com/leaflet@1.3.1/dist/leaflet.css" rel="stylesheet">
     <!-- Include CARTO.js -->
-    <script src="https://cartodb-libs.global.ssl.fastly.net/carto.js/v4.0.0-beta.20/carto.min.js"></script>
+    <script src="https://cartodb-libs.global.ssl.fastly.net/carto.js/v4.0.0-beta.25/carto.min.js"></script>
     <style>
       * {
         box-sizing: border-box;
@@ -145,25 +145,25 @@
       const popup = L.popup({ closeButton: false });
 
       function openPopup(featureEvent) {
+        let content = '';
+        content += `<div class="popup-container">`;
+        if (featureEvent.data.name) {
+          content += `<h2>${featureEvent.data.name}</h2>`;
+        }
+        if (featureEvent.data.pop_max || featureEvent.data.pop_min) {
+          content += `<ul>`;
+          if (featureEvent.data.pop_max) {
+            content += `<li><h3>Max:</h3> <h4>${featureEvent.data.pop_max}</h4></li>`;
+          }
+          if (featureEvent.data.pop_min) {
+            content += `<li><h3>Min:</h3> <h4>${featureEvent.data.pop_min}<h4></li>`;
+          }
+          content += `</ul>`;
+        }
+        content += `</div>`;
+        popup.setContent(content);
         popup.setLatLng(featureEvent.latLng);
         if (!popup.isOpen()) {
-          let content = '';
-          content += `<div class="popup-container">`;
-          if (featureEvent.data.name) {
-            content += `<h2>${featureEvent.data.name}</h2>`;
-          }
-          if (featureEvent.data.pop_max || featureEvent.data.pop_min) {
-            content += `<ul>`;
-            if (featureEvent.data.pop_max) {
-              content += `<li><h3>Max:</h3> <h4>${featureEvent.data.pop_max}</h4></li>`;
-            }
-            if (featureEvent.data.pop_min) {
-              content += `<li><h3>Min:</h3> <h4>${featureEvent.data.pop_min}<h4></li>`;
-            }
-            content += `</ul>`;
-          }
-          content += `</div>`;
-          popup.setContent(content);
           popup.openOn(map);
         }
       }

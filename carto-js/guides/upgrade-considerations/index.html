@@ -14,17 +14,16 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>Documentation — CARTO</title>
+  <title>Prueba titulo</title>
   <meta name="description" content="Documentation - CARTO
 ">
 
-  <link rel="stylesheet" href="/documentation/css/main.7e0c909e.css">
+  <link rel="stylesheet" href="/documentation/css/main.977f8415.css">
   <link rel="canonical" href="https://carto.com/documentation/carto-js/guides/upgrade-considerations/">
   <link rel="alternate" type="application/rss+xml" title="Documentation — CARTO" href="https://carto.com/documentation/feed.xml">
 
-  <meta property="og:title" content="Documentation — CARTO"/>
-  <meta property="og:description" content="Documentation - CARTO
-">
+  <meta property="og:title" content="Prueba titulo — Documentation — CARTO"/>
+  <meta property="og:description" content="Prueba descripcion">
   <meta property="og:type" content="website"/>
   <meta property="og:url" content="/documentation/"/>
 <!--   <meta property="og:image" content="/documentation/img/carto-icon.png"/> -->
@@ -187,6 +186,8 @@
 
 
    <div class="grid grid-wrapper u-vspace--48">
+    
+         
          <!-- SIDEBAR -->
 <div class="grid-cell grid-cell--col2 sidebar desktopTablet bgSoftGrey">
   <ul class="u-tspace--32">
@@ -205,40 +206,48 @@
       <a class="title is-small  is-current" href="/documentation/carto-js/guides/upgrade-considerations/">Upgrade considerations</a>
     </li>
     
+  	
+  	
+  	
+    <li class="u-vspace--16">
+      <a class="title is-small is-regular" href="/documentation/carto-js/guides/glossary/">Glossary</a>
+    </li>
+    
   </ul>
 </div>
-        <div class="grid-cell grid-cell--col10 content grid-cell--col12--tablet is-borderLeft bgWhite">
-          <div class="u-tspace--32 u-lspace--24">
-          <h2 id="upgrade-considerations-guide">Upgrade Considerations Guide</h2>
 
-<p>This document is intended for existing developers who have used <a href="/documentation/cartojs/docs/#versioning">previous versions</a> of CARTO.js.</p>
+        <div class="grid-cell grid-cell--col10 content grid-cell--col12--tablet is-borderLeft bgWhite">
+            <div class="u-tspace--32 u-lspace--24">
+                <h2 id="upgrade-considerations-guide">Upgrade Considerations Guide</h2>
+
+<p>This document is intended for existing developers who have used <a href="{{site.cartojs_docs}}/reference/#versioning">previous versions</a> of CARTO.js.</p>
 
 <h3 id="about-this-guide">About this Guide</h3>
 
 <p>This guide describes how the CARTO.js library has changed to support additional functionality. It outlines the basic workflow for creating an application and includes an example of updating an old application using the new library.</p>
 
-<p><strong>Note</strong>: A full reference library is in the process of being built. As we continue to enhance CARTO.js, supported code will be maintained in the <a href="/documentation/cartojs/docs/">Reference</a>.</p>
+<p><strong>Note</strong>: A full reference library is in the process of being built. As we continue to enhance CARTO.js, supported code will be maintained in the <a href="https://carto.com/cartojs/reference/">Reference</a>.</p>
 
 <p>At a high-level, the workflow consists of:</p>
 
 <ol>
   <li>Define the client parameters to manage layers and dataviews:
     <ul>
-      <li><a href="/documentation/cartojs/docs/#cartoclient"><code class="highlighter-rouge">new carto.Client</code></a></li>
-      <li><a href="/documentation/cartojs/docs/#cartoclientaddlayer"><code class="highlighter-rouge">addLayers</code></a></li>
-      <li><a href="/documentation/cartojs/docs/#cartoclientadddataview"><code class="highlighter-rouge">addDataview</code></a> or <a href="/documentation/cartojs/docs/#cartoclientadddataviews"><code class="highlighter-rouge">addDataviews</code></a></li>
-      <li><a href="/documentation/cartojs/docs/#cartoclientgetdataviews"><code class="highlighter-rouge">getDataviews</code></a></li>
+      <li><a href="{{site.cartojs_docs}}/reference/#cartoclient"><code class="highlighter-rouge">new carto.Client</code></a></li>
+      <li><a href="{{site.cartojs_docs}}/reference/#cartoclientaddlayer"><code class="highlighter-rouge">addLayers</code></a></li>
+      <li><a href="{{site.cartojs_docs}}/reference/#cartoclientadddataview"><code class="highlighter-rouge">addDataview</code></a> or <a href="{{site.cartojs_docs}}/reference/#cartoclientadddataviews"><code class="highlighter-rouge">addDataviews</code></a></li>
+      <li><a href="{{site.cartojs_docs}}/reference/#cartoclientgetdataviews"><code class="highlighter-rouge">getDataviews</code></a></li>
     </ul>
   </li>
   <li>Define the Base data source objects:
     <ul>
-      <li>Add dataset as the source <a href="/documentation/cartojs/docs/#cartosourcedataset"><code class="highlighter-rouge">carto.source.dataset</code></a></li>
-      <li>Add SQL to filter data <a href="/documentation/cartojs/docs/#cartosourcesql"><code class="highlighter-rouge">carto.source.sql</code></a></li>
+      <li>Add dataset as the source <a href="{{site.cartojs_docs}}/reference/#cartosourcedataset"><code class="highlighter-rouge">carto.source.dataset</code></a></li>
+      <li>Add SQL to filter data <a href="{{site.cartojs_docs}}/reference/#cartosourcesql"><code class="highlighter-rouge">carto.source.sql</code></a></li>
     </ul>
   </li>
   <li>Publish the App:
     <ul>
-      <li><a href="/documentation/cartojs/docs/#cartoclientgetlayers"><code class="highlighter-rouge">getLayers</code></a></li>
+      <li><a href="{{site.cartojs_docs}}/reference/#cartoclientgetlayers"><code class="highlighter-rouge">getLayers</code></a></li>
     </ul>
   </li>
 </ol>
@@ -247,7 +256,7 @@
 
 <h4 id="dataset-privacy">Dataset Privacy</h4>
 
-<p>Since we are still working on the Authentication feature, which is directly related to dataset privacy, datasets must be public when testing the Beta library. A future enhancement will include the ability to work with private data. View the <a href="https://cartodb.github.io/documentation/cartojs/support/faq.html">FAQs</a> for temporary limitations and known issues.</p>
+<p>Since we are still working on the Authentication feature, which is directly related to dataset privacy, datasets must be public when testing the Beta library. A future enhancement will include the ability to work with private data. View the <a href="https://carto.com//documentation/carto-js/support/faq/">FAQs</a> for temporary limitations and known issues.</p>
 
 <h4 id="map-workflow">Map Workflow</h4>
 
@@ -336,7 +345,7 @@
     <span class="nt">&lt;script </span><span class="na">src=</span><span class="s">"https://unpkg.com/leaflet@1.2.0/dist/leaflet.js"</span><span class="nt">&gt;&lt;/script&gt;</span>
     <span class="nt">&lt;link</span> <span class="na">href=</span><span class="s">"https://unpkg.com/leaflet@1.2.0/dist/leaflet.css"</span> <span class="na">rel=</span><span class="s">"stylesheet"</span><span class="nt">&gt;</span>
     <span class="c">&lt;!-- Include CARTO.js --&gt;</span>
-    <span class="nt">&lt;script </span><span class="na">src=</span><span class="s">"https://cartodb-libs.global.ssl.fastly.net/carto.js/v4.0.0-beta.20/carto.min.js"</span><span class="nt">&gt;&lt;/script&gt;</span>
+    <span class="nt">&lt;script </span><span class="na">src=</span><span class="s">"https://cartodb-libs.global.ssl.fastly.net/carto.js/v4.0.0-beta.25/carto.min.js"</span><span class="nt">&gt;&lt;/script&gt;</span>
     <span class="nt">&lt;style&gt;</span>
         <span class="nt">body</span> <span class="p">{</span>
             <span class="nl">margin</span><span class="p">:</span> <span class="m">0</span><span class="p">;</span>
@@ -400,7 +409,7 @@
 
 <p>For more details about how to use CARTO.js, view the Examples section for specific features of CARTO.js in action.</p>
 
-          </div>
+            </div>
         </div>
    </div>
     
