@@ -385,7 +385,7 @@ client.addDataview(countriesDataview);
 ### Conclusion
 
 <div class="example-map">
-  <iframe src="{{site.baseurl}}/carto-js/guides/quickstart-example.html" width="100%" height="600" frameBorder="0" style="padding-top: 20px;padding-bottom: 0;" class="u-vspace--24"></iframe>
+  <iframe src="{{site.baseurl}}/carto-js/guides/quickstart-example.html" width="100%" height="600" frameBorder="0" style="padding-bottom: 0;" class="u-vspace--24"></iframe>
   <a href="{{site.baseurl}}/cartojs/guides/quickstart-example.html" class="buttonLink is-DocsGreen u-vspace--32" target="_blank">
     <svg width="8px" height="7px" viewbox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
       <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
