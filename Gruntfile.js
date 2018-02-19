@@ -274,7 +274,7 @@ module.exports = function (grunt) {
 
 /* CARTOJS TASK ROUTINE */
   grunt.registerTask('cartojsbuild', [
-    'cartojsdocs',
+    'cartojsdoc',
     'folder_list',
     ])
 
@@ -298,6 +298,8 @@ module.exports = function (grunt) {
   ])
 
 /* End of CAROTJS TASK ROUTINE */
+
+
 
 
 /* DOCUMENTATION MAIN ROUTINE */
