@@ -5,7 +5,7 @@ _site
 .grunt
 _app/.jekyll-metadata
 node_modules
-_app/_includes/api/content.html
+.vscode
 _app/_includes/hangaralpha/*
 _app/_data/hangaralpha/*
 cartodb.js/*
@@ -16,4 +16,7 @@ _app/carto-js/examples/maps/*
 _app/carto-js/_includes/examples/*
 _app/carto-js/_data/sidebar_guides.yml
 _app/carto-js/_data/sidebar_support.yml
-.vscode
+_app/carto-js/_data/sidebar_reference.yml
+_app/carto-js/_includes/*/imported_content/*
+_app/carto-js/guides/*
+!_app/carto-js/guides/index.html

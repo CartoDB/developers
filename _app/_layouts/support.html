@@ -7,11 +7,12 @@
    {% include header.html %}
 
    <div class="grid grid-wrapper u-vspace--48">
-        {% include_absolute carto-js/_includes/sidebar_support.html %}
+        
+        {% assign tech = page.path | split: '/' | first %} 
+        {% include_absolute {{tech}}/_includes/support/sidebar_support.html %}
+
         <div class="grid-cell grid-cell--col10 content grid-cell--col12--tablet is-borderLeft bgWhite">
-            <div class="u-tspace--32 u-lspace--24">
-            {{ content }}
-            </div>
+            {{ page.imported_content | markdownify }}
         </div>
    </div>
 
