@@ -29,6 +29,7 @@ module Jekyll
 
       # Cartojs guides generator
       pageGenerator site, 'carto-js'
+      pageGenerator site, 'fundamentals'
     end
 
     def pageGenerator site, tech_name
