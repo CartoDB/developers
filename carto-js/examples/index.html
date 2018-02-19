@@ -190,7 +190,7 @@
 <section>
   <div class="grid u-vspace--48">
     <!-- SIDEBAR -->
-    <ul class="grid-cell grid-cell--col2 grid-cell--col12--mobile is-MenuLeft" id="js-exampletabs">
+    <ul class="grid-cell grid-cell--col2 sidebar desktopTablet bgSoftGrey" id="js-exampletabs">
       
         
         
@@ -305,31 +305,34 @@
 
     <!-- CONTENT -->
     
-    <div class="grid-cell grid-cell--col8 grid-cell--col12--mobile highlight--dark js-examples u-tspace--32 u-lspace--24">
+    <div class="grid-cell--col10 grid-cell--col12--tablet is-borderLeft bgWhite highlight--dark js-examples">
       
         
 
         
           <div id="example-add-a-layer" class="example is-first maptabs">
-            <h2 class="title is-subheader">Add a layer</h2>
-            <p>Add one CARTO layer to your map</p>
+            
+            <div class="menu-map is-bgBaseGrey">
+              <h2 class="title is-subheader is-txtWhite">Add a layer</h2>
+              <p class="is-txtWhite">Add one CARTO layer to your map</p>
 
-          
-            <ul class="maptabs u-tspace--24">
-              <li class="maptab js-maptab">
-                <a href="#example-add-a-layer-leaflet">Leaflet</a>
-              </li>
-              <li class="maptab js-maptab">
-                <a href="#example-add-a-layer-gmaps">GMaps</a>
-              </li>
-            </ul>
+              
+                <ul class="maptabs u-tspace--24">
+                  <li class="maptab js-maptab">
+                    <a href="#example-add-a-layer-leaflet">Leaflet</a>
+                  </li>
+                  <li class="maptab js-maptab">
+                    <a href="#example-add-a-layer-gmaps">GMaps</a>
+                  </li>
+                </ul>
+            </div>
             <div id="example-add-a-layer-leaflet" class="js-examples">
   <div class="example-note Content-note u-vspace--24 u-tspace--24" style="display: none;">
     This example can not be properly rendered in browsers not compatible with ES6.
   </div>
 
   <div class="example-map">
-    <iframe id="example-add-a-layer-leaflet-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-top: 20px;padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/layers/single-layer-leaflet.html"></iframe>
+    <iframe id="example-add-a-layer-leaflet-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/layers/single-layer-leaflet.html"></iframe>
     <a href="/documentation/carto-js/examples/maps/public/layers/single-layer-leaflet.html" class="buttonLink is-DocsGreen u-vspace--32" target="_blank">
       <svg width="8px" height="7px" viewbox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
         <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
@@ -415,7 +418,7 @@
   </div>
 
   <div class="example-map">
-    <iframe id="example-add-a-layer-gmaps-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-top: 20px;padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/layers/single-layer-gmaps.html"></iframe>
+    <iframe id="example-add-a-layer-gmaps-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/layers/single-layer-gmaps.html"></iframe>
     <a href="/documentation/carto-js/examples/maps/public/layers/single-layer-gmaps.html" class="buttonLink is-DocsGreen u-vspace--32" target="_blank">
       <svg width="8px" height="7px" viewbox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
         <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
@@ -505,25 +508,28 @@
           </div>
       
           <div id="example-add-more-layers" class="example  maptabs">
-            <h2 class="title is-subheader">Add more layers</h2>
-            <p>Add multiple CARTO layers to your map</p>
+            
+            <div class="menu-map is-bgBaseGrey">
+              <h2 class="title is-subheader is-txtWhite">Add more layers</h2>
+              <p class="is-txtWhite">Add multiple CARTO layers to your map</p>
 
-          
-            <ul class="maptabs u-tspace--24">
-              <li class="maptab js-maptab">
-                <a href="#example-add-more-layers-leaflet">Leaflet</a>
-              </li>
-              <li class="maptab js-maptab">
-                <a href="#example-add-more-layers-gmaps">GMaps</a>
-              </li>
-            </ul>
+              
+                <ul class="maptabs u-tspace--24">
+                  <li class="maptab js-maptab">
+                    <a href="#example-add-more-layers-leaflet">Leaflet</a>
+                  </li>
+                  <li class="maptab js-maptab">
+                    <a href="#example-add-more-layers-gmaps">GMaps</a>
+                  </li>
+                </ul>
+            </div>
             <div id="example-add-more-layers-leaflet" class="js-examples">
   <div class="example-note Content-note u-vspace--24 u-tspace--24" style="display: none;">
     This example can not be properly rendered in browsers not compatible with ES6.
   </div>
 
   <div class="example-map">
-    <iframe id="example-add-more-layers-leaflet-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-top: 20px;padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/layers/multilayer-leaflet.html"></iframe>
+    <iframe id="example-add-more-layers-leaflet-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/layers/multilayer-leaflet.html"></iframe>
     <a href="/documentation/carto-js/examples/maps/public/layers/multilayer-leaflet.html" class="buttonLink is-DocsGreen u-vspace--32" target="_blank">
       <svg width="8px" height="7px" viewbox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
         <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
@@ -627,7 +633,7 @@
   </div>
 
   <div class="example-map">
-    <iframe id="example-add-more-layers-gmaps-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-top: 20px;padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/layers/multilayer-gmaps.html"></iframe>
+    <iframe id="example-add-more-layers-gmaps-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/layers/multilayer-gmaps.html"></iframe>
     <a href="/documentation/carto-js/examples/maps/public/layers/multilayer-gmaps.html" class="buttonLink is-DocsGreen u-vspace--32" target="_blank">
       <svg width="8px" height="7px" viewbox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
         <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
@@ -735,25 +741,28 @@
           </div>
       
           <div id="example-change-the-source" class="example  maptabs">
-            <h2 class="title is-subheader">Change the source</h2>
-            <p>Update the source of your layers</p>
+            
+            <div class="menu-map is-bgBaseGrey">
+              <h2 class="title is-subheader is-txtWhite">Change the source</h2>
+              <p class="is-txtWhite">Update the source of your layers</p>
 
-          
-            <ul class="maptabs u-tspace--24">
-              <li class="maptab js-maptab">
-                <a href="#example-change-the-source-leaflet">Leaflet</a>
-              </li>
-              <li class="maptab js-maptab">
-                <a href="#example-change-the-source-gmaps">GMaps</a>
-              </li>
-            </ul>
+              
+                <ul class="maptabs u-tspace--24">
+                  <li class="maptab js-maptab">
+                    <a href="#example-change-the-source-leaflet">Leaflet</a>
+                  </li>
+                  <li class="maptab js-maptab">
+                    <a href="#example-change-the-source-gmaps">GMaps</a>
+                  </li>
+                </ul>
+            </div>
             <div id="example-change-the-source-leaflet" class="js-examples">
   <div class="example-note Content-note u-vspace--24 u-tspace--24" style="display: none;">
     This example can not be properly rendered in browsers not compatible with ES6.
   </div>
 
   <div class="example-map">
-    <iframe id="example-change-the-source-leaflet-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-top: 20px;padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/layers/change-source-leaflet.html"></iframe>
+    <iframe id="example-change-the-source-leaflet-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/layers/change-source-leaflet.html"></iframe>
     <a href="/documentation/carto-js/examples/maps/public/layers/change-source-leaflet.html" class="buttonLink is-DocsGreen u-vspace--32" target="_blank">
       <svg width="8px" height="7px" viewbox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
         <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
@@ -918,7 +927,7 @@
   </div>
 
   <div class="example-map">
-    <iframe id="example-change-the-source-gmaps-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-top: 20px;padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/layers/change-source-gmaps.html"></iframe>
+    <iframe id="example-change-the-source-gmaps-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/layers/change-source-gmaps.html"></iframe>
     <a href="/documentation/carto-js/examples/maps/public/layers/change-source-gmaps.html" class="buttonLink is-DocsGreen u-vspace--32" target="_blank">
       <svg width="8px" height="7px" viewbox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
         <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
@@ -1085,25 +1094,28 @@
           </div>
       
           <div id="example-change-the-style" class="example  maptabs">
-            <h2 class="title is-subheader">Change the style</h2>
-            <p>Update the style of your layers</p>
+            
+            <div class="menu-map is-bgBaseGrey">
+              <h2 class="title is-subheader is-txtWhite">Change the style</h2>
+              <p class="is-txtWhite">Update the style of your layers</p>
 
-          
-            <ul class="maptabs u-tspace--24">
-              <li class="maptab js-maptab">
-                <a href="#example-change-the-style-leaflet">Leaflet</a>
-              </li>
-              <li class="maptab js-maptab">
-                <a href="#example-change-the-style-gmaps">GMaps</a>
-              </li>
-            </ul>
+              
+                <ul class="maptabs u-tspace--24">
+                  <li class="maptab js-maptab">
+                    <a href="#example-change-the-style-leaflet">Leaflet</a>
+                  </li>
+                  <li class="maptab js-maptab">
+                    <a href="#example-change-the-style-gmaps">GMaps</a>
+                  </li>
+                </ul>
+            </div>
             <div id="example-change-the-style-leaflet" class="js-examples">
   <div class="example-note Content-note u-vspace--24 u-tspace--24" style="display: none;">
     This example can not be properly rendered in browsers not compatible with ES6.
   </div>
 
   <div class="example-map">
-    <iframe id="example-change-the-style-leaflet-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-top: 20px;padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/layers/change-style-leaflet.html"></iframe>
+    <iframe id="example-change-the-style-leaflet-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/layers/change-style-leaflet.html"></iframe>
     <a href="/documentation/carto-js/examples/maps/public/layers/change-style-leaflet.html" class="buttonLink is-DocsGreen u-vspace--32" target="_blank">
       <svg width="8px" height="7px" viewbox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
         <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
@@ -1274,7 +1286,7 @@
   </div>
 
   <div class="example-map">
-    <iframe id="example-change-the-style-gmaps-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-top: 20px;padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/layers/change-style-gmaps.html"></iframe>
+    <iframe id="example-change-the-style-gmaps-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/layers/change-style-gmaps.html"></iframe>
     <a href="/documentation/carto-js/examples/maps/public/layers/change-style-gmaps.html" class="buttonLink is-DocsGreen u-vspace--32" target="_blank">
       <svg width="8px" height="7px" viewbox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
         <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
@@ -1452,25 +1464,28 @@
 
         
           <div id="example-detect-feature-click" class="example  maptabs">
-            <h2 class="title is-subheader">Detect feature click</h2>
-            <p>Interact with the features on the click event</p>
+            
+            <div class="menu-map is-bgBaseGrey">
+              <h2 class="title is-subheader is-txtWhite">Detect feature click</h2>
+              <p class="is-txtWhite">Interact with the features on the click event</p>
 
-          
-            <ul class="maptabs u-tspace--24">
-              <li class="maptab js-maptab">
-                <a href="#example-detect-feature-click-leaflet">Leaflet</a>
-              </li>
-              <li class="maptab js-maptab">
-                <a href="#example-detect-feature-click-gmaps">GMaps</a>
-              </li>
-            </ul>
+              
+                <ul class="maptabs u-tspace--24">
+                  <li class="maptab js-maptab">
+                    <a href="#example-detect-feature-click-leaflet">Leaflet</a>
+                  </li>
+                  <li class="maptab js-maptab">
+                    <a href="#example-detect-feature-click-gmaps">GMaps</a>
+                  </li>
+                </ul>
+            </div>
             <div id="example-detect-feature-click-leaflet" class="js-examples">
   <div class="example-note Content-note u-vspace--24 u-tspace--24" style="display: none;">
     This example can not be properly rendered in browsers not compatible with ES6.
   </div>
 
   <div class="example-map">
-    <iframe id="example-detect-feature-click-leaflet-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-top: 20px;padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/layers/feature-click-leaflet.html"></iframe>
+    <iframe id="example-detect-feature-click-leaflet-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/layers/feature-click-leaflet.html"></iframe>
     <a href="/documentation/carto-js/examples/maps/public/layers/feature-click-leaflet.html" class="buttonLink is-DocsGreen u-vspace--32" target="_blank">
       <svg width="8px" height="7px" viewbox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
         <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
@@ -1610,7 +1625,7 @@
   </div>
 
   <div class="example-map">
-    <iframe id="example-detect-feature-click-gmaps-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-top: 20px;padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/layers/feature-click-gmaps.html"></iframe>
+    <iframe id="example-detect-feature-click-gmaps-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/layers/feature-click-gmaps.html"></iframe>
     <a href="/documentation/carto-js/examples/maps/public/layers/feature-click-gmaps.html" class="buttonLink is-DocsGreen u-vspace--32" target="_blank">
       <svg width="8px" height="7px" viewbox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
         <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
@@ -1753,25 +1768,28 @@
           </div>
       
           <div id="example-detect-feature-over/out" class="example  maptabs">
-            <h2 class="title is-subheader">Detect feature over/out</h2>
-            <p>Interact with the features on the over/out events</p>
+            
+            <div class="menu-map is-bgBaseGrey">
+              <h2 class="title is-subheader is-txtWhite">Detect feature over/out</h2>
+              <p class="is-txtWhite">Interact with the features on the over/out events</p>
 
-          
-            <ul class="maptabs u-tspace--24">
-              <li class="maptab js-maptab">
-                <a href="#example-detect-feature-over/out-leaflet">Leaflet</a>
-              </li>
-              <li class="maptab js-maptab">
-                <a href="#example-detect-feature-over/out-gmaps">GMaps</a>
-              </li>
-            </ul>
+              
+                <ul class="maptabs u-tspace--24">
+                  <li class="maptab js-maptab">
+                    <a href="#example-detect-feature-over/out-leaflet">Leaflet</a>
+                  </li>
+                  <li class="maptab js-maptab">
+                    <a href="#example-detect-feature-over/out-gmaps">GMaps</a>
+                  </li>
+                </ul>
+            </div>
             <div id="example-detect-feature-over/out-leaflet" class="js-examples">
   <div class="example-note Content-note u-vspace--24 u-tspace--24" style="display: none;">
     This example can not be properly rendered in browsers not compatible with ES6.
   </div>
 
   <div class="example-map">
-    <iframe id="example-detect-feature-over/out-leaflet-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-top: 20px;padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/layers/feature-over-out-leaflet.html"></iframe>
+    <iframe id="example-detect-feature-over/out-leaflet-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/layers/feature-over-out-leaflet.html"></iframe>
     <a href="/documentation/carto-js/examples/maps/public/layers/feature-over-out-leaflet.html" class="buttonLink is-DocsGreen u-vspace--32" target="_blank">
       <svg width="8px" height="7px" viewbox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
         <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
@@ -1914,7 +1932,7 @@
   </div>
 
   <div class="example-map">
-    <iframe id="example-detect-feature-over/out-gmaps-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-top: 20px;padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/layers/feature-over-out-gmaps.html"></iframe>
+    <iframe id="example-detect-feature-over/out-gmaps-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/layers/feature-over-out-gmaps.html"></iframe>
     <a href="/documentation/carto-js/examples/maps/public/layers/feature-over-out-gmaps.html" class="buttonLink is-DocsGreen u-vspace--32" target="_blank">
       <svg width="8px" height="7px" viewbox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
         <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
@@ -2062,25 +2080,28 @@
           </div>
       
           <div id="example-change-the-feature-columns" class="example  maptabs">
-            <h2 class="title is-subheader">Change the feature columns</h2>
-            <p>Change the columns returned in the feature event</p>
+            
+            <div class="menu-map is-bgBaseGrey">
+              <h2 class="title is-subheader is-txtWhite">Change the feature columns</h2>
+              <p class="is-txtWhite">Change the columns returned in the feature event</p>
 
-          
-            <ul class="maptabs u-tspace--24">
-              <li class="maptab js-maptab">
-                <a href="#example-change-the-feature-columns-leaflet">Leaflet</a>
-              </li>
-              <li class="maptab js-maptab">
-                <a href="#example-change-the-feature-columns-gmaps">GMaps</a>
-              </li>
-            </ul>
+              
+                <ul class="maptabs u-tspace--24">
+                  <li class="maptab js-maptab">
+                    <a href="#example-change-the-feature-columns-leaflet">Leaflet</a>
+                  </li>
+                  <li class="maptab js-maptab">
+                    <a href="#example-change-the-feature-columns-gmaps">GMaps</a>
+                  </li>
+                </ul>
+            </div>
             <div id="example-change-the-feature-columns-leaflet" class="js-examples">
   <div class="example-note Content-note u-vspace--24 u-tspace--24" style="display: none;">
     This example can not be properly rendered in browsers not compatible with ES6.
   </div>
 
   <div class="example-map">
-    <iframe id="example-change-the-feature-columns-leaflet-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-top: 20px;padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/layers/change-feature-columns-leaflet.html"></iframe>
+    <iframe id="example-change-the-feature-columns-leaflet-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/layers/change-feature-columns-leaflet.html"></iframe>
     <a href="/documentation/carto-js/examples/maps/public/layers/change-feature-columns-leaflet.html" class="buttonLink is-DocsGreen u-vspace--32" target="_blank">
       <svg width="8px" height="7px" viewbox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
         <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
@@ -2274,7 +2295,7 @@
   </div>
 
   <div class="example-map">
-    <iframe id="example-change-the-feature-columns-gmaps-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-top: 20px;padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/layers/change-feature-columns-gmaps.html"></iframe>
+    <iframe id="example-change-the-feature-columns-gmaps-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/layers/change-feature-columns-gmaps.html"></iframe>
     <a href="/documentation/carto-js/examples/maps/public/layers/change-feature-columns-gmaps.html" class="buttonLink is-DocsGreen u-vspace--32" target="_blank">
       <svg width="8px" height="7px" viewbox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
         <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
@@ -2476,17 +2497,19 @@
 
         
           <div id="example-formula-widget" class="example  maptabs">
-            <h2 class="title is-subheader">Formula widget</h2>
-            <p>Create a widget with the formula dataview</p>
+            
+            <div class="menu-map is-bgBaseGrey">
+              <h2 class="title is-subheader is-txtWhite">Formula widget</h2>
+              <p class="is-txtWhite">Create a widget with the formula dataview</p>
 
-          
+              
             <div id="example-formula-widget-na" class="js-examples">
   <div class="example-note Content-note u-vspace--24 u-tspace--24" style="display: none;">
     This example can not be properly rendered in browsers not compatible with ES6.
   </div>
 
   <div class="example-map">
-    <iframe id="example-formula-widget-na-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-top: 20px;padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/dataviews/formula.html"></iframe>
+    <iframe id="example-formula-widget-na-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/dataviews/formula.html"></iframe>
     <a href="/documentation/carto-js/examples/maps/public/dataviews/formula.html" class="buttonLink is-DocsGreen u-vspace--32" target="_blank">
       <svg width="8px" height="7px" viewbox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
         <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
@@ -2651,17 +2674,19 @@
           </div>
       
           <div id="example-category-widget" class="example  maptabs">
-            <h2 class="title is-subheader">Category widget</h2>
-            <p>Create a widget with the category dataview</p>
+            
+            <div class="menu-map is-bgBaseGrey">
+              <h2 class="title is-subheader is-txtWhite">Category widget</h2>
+              <p class="is-txtWhite">Create a widget with the category dataview</p>
 
-          
+              
             <div id="example-category-widget-na" class="js-examples">
   <div class="example-note Content-note u-vspace--24 u-tspace--24" style="display: none;">
     This example can not be properly rendered in browsers not compatible with ES6.
   </div>
 
   <div class="example-map">
-    <iframe id="example-category-widget-na-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-top: 20px;padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/dataviews/category.html"></iframe>
+    <iframe id="example-category-widget-na-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/dataviews/category.html"></iframe>
     <a href="/documentation/carto-js/examples/maps/public/dataviews/category.html" class="buttonLink is-DocsGreen u-vspace--32" target="_blank">
       <svg width="8px" height="7px" viewbox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
         <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
@@ -2840,17 +2865,19 @@
           </div>
       
           <div id="example-histogram-widget" class="example  maptabs">
-            <h2 class="title is-subheader">Histogram widget</h2>
-            <p>Create a widget with the histogram dataview</p>
+            
+            <div class="menu-map is-bgBaseGrey">
+              <h2 class="title is-subheader is-txtWhite">Histogram widget</h2>
+              <p class="is-txtWhite">Create a widget with the histogram dataview</p>
 
-          
+              
             <div id="example-histogram-widget-na" class="js-examples">
   <div class="example-note Content-note u-vspace--24 u-tspace--24" style="display: none;">
     This example can not be properly rendered in browsers not compatible with ES6.
   </div>
 
   <div class="example-map">
-    <iframe id="example-histogram-widget-na-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-top: 20px;padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/dataviews/histogram.html"></iframe>
+    <iframe id="example-histogram-widget-na-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/dataviews/histogram.html"></iframe>
     <a href="/documentation/carto-js/examples/maps/public/dataviews/histogram.html" class="buttonLink is-DocsGreen u-vspace--32" target="_blank">
       <svg width="8px" height="7px" viewbox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
         <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
@@ -3009,17 +3036,19 @@
           </div>
       
           <div id="example-time-series-widget" class="example  maptabs">
-            <h2 class="title is-subheader">Time Series widget</h2>
-            <p>Create a widget with the time series dataview</p>
+            
+            <div class="menu-map is-bgBaseGrey">
+              <h2 class="title is-subheader is-txtWhite">Time Series widget</h2>
+              <p class="is-txtWhite">Create a widget with the time series dataview</p>
 
-          
+              
             <div id="example-time-series-widget-na" class="js-examples">
   <div class="example-note Content-note u-vspace--24 u-tspace--24" style="display: none;">
     This example can not be properly rendered in browsers not compatible with ES6.
   </div>
 
   <div class="example-map">
-    <iframe id="example-time-series-widget-na-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-top: 20px;padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/dataviews/time-series.html"></iframe>
+    <iframe id="example-time-series-widget-na-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/dataviews/time-series.html"></iframe>
     <a href="/documentation/carto-js/examples/maps/public/dataviews/time-series.html" class="buttonLink is-DocsGreen u-vspace--32" target="_blank">
       <svg width="8px" height="7px" viewbox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
         <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
@@ -3194,25 +3223,28 @@
           </div>
       
           <div id="example-bounding-box-filter" class="example  maptabs">
-            <h2 class="title is-subheader">Bounding Box filter</h2>
-            <p>Apply a map bounding box filter to the widgets</p>
+            
+            <div class="menu-map is-bgBaseGrey">
+              <h2 class="title is-subheader is-txtWhite">Bounding Box filter</h2>
+              <p class="is-txtWhite">Apply a map bounding box filter to the widgets</p>
 
-          
-            <ul class="maptabs u-tspace--24">
-              <li class="maptab js-maptab">
-                <a href="#example-bounding-box-filter-leaflet">Leaflet</a>
-              </li>
-              <li class="maptab js-maptab">
-                <a href="#example-bounding-box-filter-gmaps">GMaps</a>
-              </li>
-            </ul>
+              
+                <ul class="maptabs u-tspace--24">
+                  <li class="maptab js-maptab">
+                    <a href="#example-bounding-box-filter-leaflet">Leaflet</a>
+                  </li>
+                  <li class="maptab js-maptab">
+                    <a href="#example-bounding-box-filter-gmaps">GMaps</a>
+                  </li>
+                </ul>
+            </div>
             <div id="example-bounding-box-filter-leaflet" class="js-examples">
   <div class="example-note Content-note u-vspace--24 u-tspace--24" style="display: none;">
     This example can not be properly rendered in browsers not compatible with ES6.
   </div>
 
   <div class="example-map">
-    <iframe id="example-bounding-box-filter-leaflet-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-top: 20px;padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/filters/bounding-box-leaflet.html"></iframe>
+    <iframe id="example-bounding-box-filter-leaflet-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/filters/bounding-box-leaflet.html"></iframe>
     <a href="/documentation/carto-js/examples/maps/public/filters/bounding-box-leaflet.html" class="buttonLink is-DocsGreen u-vspace--32" target="_blank">
       <svg width="8px" height="7px" viewbox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
         <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
@@ -3406,7 +3438,7 @@
   </div>
 
   <div class="example-map">
-    <iframe id="example-bounding-box-filter-gmaps-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-top: 20px;padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/filters/bounding-box-gmaps.html"></iframe>
+    <iframe id="example-bounding-box-filter-gmaps-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/filters/bounding-box-gmaps.html"></iframe>
     <a href="/documentation/carto-js/examples/maps/public/filters/bounding-box-gmaps.html" class="buttonLink is-DocsGreen u-vspace--32" target="_blank">
       <svg width="8px" height="7px" viewbox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
         <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
@@ -3604,17 +3636,19 @@
           </div>
       
           <div id="example-status-and-error-handling" class="example  maptabs">
-            <h2 class="title is-subheader">Status and error handling</h2>
-            <p>Manage the status and erros in dataviews</p>
+            
+            <div class="menu-map is-bgBaseGrey">
+              <h2 class="title is-subheader is-txtWhite">Status and error handling</h2>
+              <p class="is-txtWhite">Manage the status and erros in dataviews</p>
 
-          
+              
             <div id="example-status-and-error-handling-na" class="js-examples">
   <div class="example-note Content-note u-vspace--24 u-tspace--24" style="display: none;">
     This example can not be properly rendered in browsers not compatible with ES6.
   </div>
 
   <div class="example-map">
-    <iframe id="example-status-and-error-handling-na-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-top: 20px;padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/dataviews/error-handling.html"></iframe>
+    <iframe id="example-status-and-error-handling-na-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/dataviews/error-handling.html"></iframe>
     <a href="/documentation/carto-js/examples/maps/public/dataviews/error-handling.html" class="buttonLink is-DocsGreen u-vspace--32" target="_blank">
       <svg width="8px" height="7px" viewbox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
         <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
@@ -3810,25 +3844,28 @@
 
         
           <div id="example-guide" class="example  maptabs">
-            <h2 class="title is-subheader">Guide</h2>
-            <p>Full reference guide example</p>
+            
+            <div class="menu-map is-bgBaseGrey">
+              <h2 class="title is-subheader is-txtWhite">Guide</h2>
+              <p class="is-txtWhite">Full reference guide example</p>
 
-          
-            <ul class="maptabs u-tspace--24">
-              <li class="maptab js-maptab">
-                <a href="#example-guide-leaflet">Leaflet</a>
-              </li>
-              <li class="maptab js-maptab">
-                <a href="#example-guide-gmaps">GMaps</a>
-              </li>
-            </ul>
+              
+                <ul class="maptabs u-tspace--24">
+                  <li class="maptab js-maptab">
+                    <a href="#example-guide-leaflet">Leaflet</a>
+                  </li>
+                  <li class="maptab js-maptab">
+                    <a href="#example-guide-gmaps">GMaps</a>
+                  </li>
+                </ul>
+            </div>
             <div id="example-guide-leaflet" class="js-examples">
   <div class="example-note Content-note u-vspace--24 u-tspace--24" style="display: none;">
     This example can not be properly rendered in browsers not compatible with ES6.
   </div>
 
   <div class="example-map">
-    <iframe id="example-guide-leaflet-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-top: 20px;padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/misc/guide-leaflet.html"></iframe>
+    <iframe id="example-guide-leaflet-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/misc/guide-leaflet.html"></iframe>
     <a href="/documentation/carto-js/examples/maps/public/misc/guide-leaflet.html" class="buttonLink is-DocsGreen u-vspace--32" target="_blank">
       <svg width="8px" height="7px" viewbox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
         <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
@@ -4124,7 +4161,7 @@
   </div>
 
   <div class="example-map">
-    <iframe id="example-guide-gmaps-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-top: 20px;padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/misc/guide-gmaps.html"></iframe>
+    <iframe id="example-guide-gmaps-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/misc/guide-gmaps.html"></iframe>
     <a href="/documentation/carto-js/examples/maps/public/misc/guide-gmaps.html" class="buttonLink is-DocsGreen u-vspace--32" target="_blank">
       <svg width="8px" height="7px" viewbox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
         <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
@@ -4414,25 +4451,28 @@
           </div>
       
           <div id="example-pop-ups" class="example  maptabs">
-            <h2 class="title is-subheader">Pop-Ups</h2>
-            <p>Create pop-up information windows and interact with your map</p>
+            
+            <div class="menu-map is-bgBaseGrey">
+              <h2 class="title is-subheader is-txtWhite">Pop-Ups</h2>
+              <p class="is-txtWhite">Create pop-up information windows and interact with your map</p>
 
-          
-            <ul class="maptabs u-tspace--24">
-              <li class="maptab js-maptab">
-                <a href="#example-pop-ups-leaflet">Leaflet</a>
-              </li>
-              <li class="maptab js-maptab">
-                <a href="#example-pop-ups-gmaps">GMaps</a>
-              </li>
-            </ul>
+              
+                <ul class="maptabs u-tspace--24">
+                  <li class="maptab js-maptab">
+                    <a href="#example-pop-ups-leaflet">Leaflet</a>
+                  </li>
+                  <li class="maptab js-maptab">
+                    <a href="#example-pop-ups-gmaps">GMaps</a>
+                  </li>
+                </ul>
+            </div>
             <div id="example-pop-ups-leaflet" class="js-examples">
   <div class="example-note Content-note u-vspace--24 u-tspace--24" style="display: none;">
     This example can not be properly rendered in browsers not compatible with ES6.
   </div>
 
   <div class="example-map">
-    <iframe id="example-pop-ups-leaflet-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-top: 20px;padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/misc/popups-leaflet.html"></iframe>
+    <iframe id="example-pop-ups-leaflet-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/misc/popups-leaflet.html"></iframe>
     <a href="/documentation/carto-js/examples/maps/public/misc/popups-leaflet.html" class="buttonLink is-DocsGreen u-vspace--32" target="_blank">
       <svg width="8px" height="7px" viewbox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
         <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
@@ -4659,7 +4699,7 @@
   </div>
 
   <div class="example-map">
-    <iframe id="example-pop-ups-gmaps-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-top: 20px;padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/misc/popups-gmaps.html"></iframe>
+    <iframe id="example-pop-ups-gmaps-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/misc/popups-gmaps.html"></iframe>
     <a href="/documentation/carto-js/examples/maps/public/misc/popups-gmaps.html" class="buttonLink is-DocsGreen u-vspace--32" target="_blank">
       <svg width="8px" height="7px" viewbox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
         <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
@@ -4881,25 +4921,28 @@
           </div>
       
           <div id="example-legends" class="example  maptabs">
-            <h2 class="title is-subheader">Legends</h2>
-            <p>Create dynamic legends</p>
+            
+            <div class="menu-map is-bgBaseGrey">
+              <h2 class="title is-subheader is-txtWhite">Legends</h2>
+              <p class="is-txtWhite">Create dynamic legends</p>
 
-          
-            <ul class="maptabs u-tspace--24">
-              <li class="maptab js-maptab">
-                <a href="#example-legends-leaflet">Leaflet</a>
-              </li>
-              <li class="maptab js-maptab">
-                <a href="#example-legends-gmaps">GMaps</a>
-              </li>
-            </ul>
+              
+                <ul class="maptabs u-tspace--24">
+                  <li class="maptab js-maptab">
+                    <a href="#example-legends-leaflet">Leaflet</a>
+                  </li>
+                  <li class="maptab js-maptab">
+                    <a href="#example-legends-gmaps">GMaps</a>
+                  </li>
+                </ul>
+            </div>
             <div id="example-legends-leaflet" class="js-examples">
   <div class="example-note Content-note u-vspace--24 u-tspace--24" style="display: none;">
     This example can not be properly rendered in browsers not compatible with ES6.
   </div>
 
   <div class="example-map">
-    <iframe id="example-legends-leaflet-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-top: 20px;padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/misc/legends-leaflet.html"></iframe>
+    <iframe id="example-legends-leaflet-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/misc/legends-leaflet.html"></iframe>
     <a href="/documentation/carto-js/examples/maps/public/misc/legends-leaflet.html" class="buttonLink is-DocsGreen u-vspace--32" target="_blank">
       <svg width="8px" height="7px" viewbox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
         <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
@@ -5226,7 +5269,7 @@
   </div>
 
   <div class="example-map">
-    <iframe id="example-legends-gmaps-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-top: 20px;padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/misc/legends-gmaps.html"></iframe>
+    <iframe id="example-legends-gmaps-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/misc/legends-gmaps.html"></iframe>
     <a href="/documentation/carto-js/examples/maps/public/misc/legends-gmaps.html" class="buttonLink is-DocsGreen u-vspace--32" target="_blank">
       <svg width="8px" height="7px" viewbox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
         <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
@@ -5557,25 +5600,28 @@
           </div>
       
           <div id="example-most/less-populated-places" class="example  maptabs">
-            <h2 class="title is-subheader">Most/less populated places</h2>
-            <p>Filter the 20 most/less populated places in the world</p>
+            
+            <div class="menu-map is-bgBaseGrey">
+              <h2 class="title is-subheader is-txtWhite">Most/less populated places</h2>
+              <p class="is-txtWhite">Filter the 20 most/less populated places in the world</p>
 
-          
-            <ul class="maptabs u-tspace--24">
-              <li class="maptab js-maptab">
-                <a href="#example-most/less-populated-places-leaflet">Leaflet</a>
-              </li>
-              <li class="maptab js-maptab">
-                <a href="#example-most/less-populated-places-gmaps">GMaps</a>
-              </li>
-            </ul>
+              
+                <ul class="maptabs u-tspace--24">
+                  <li class="maptab js-maptab">
+                    <a href="#example-most/less-populated-places-leaflet">Leaflet</a>
+                  </li>
+                  <li class="maptab js-maptab">
+                    <a href="#example-most/less-populated-places-gmaps">GMaps</a>
+                  </li>
+                </ul>
+            </div>
             <div id="example-most/less-populated-places-leaflet" class="js-examples">
   <div class="example-note Content-note u-vspace--24 u-tspace--24" style="display: none;">
     This example can not be properly rendered in browsers not compatible with ES6.
   </div>
 
   <div class="example-map">
-    <iframe id="example-most/less-populated-places-leaflet-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-top: 20px;padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/misc/populated-places-leaflet.html"></iframe>
+    <iframe id="example-most/less-populated-places-leaflet-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/misc/populated-places-leaflet.html"></iframe>
     <a href="/documentation/carto-js/examples/maps/public/misc/populated-places-leaflet.html" class="buttonLink is-DocsGreen u-vspace--32" target="_blank">
       <svg width="8px" height="7px" viewbox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
         <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
@@ -5777,7 +5823,7 @@
   </div>
 
   <div class="example-map">
-    <iframe id="example-most/less-populated-places-gmaps-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-top: 20px;padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/misc/populated-places-gmaps.html"></iframe>
+    <iframe id="example-most/less-populated-places-gmaps-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/misc/populated-places-gmaps.html"></iframe>
     <a href="/documentation/carto-js/examples/maps/public/misc/populated-places-gmaps.html" class="buttonLink is-DocsGreen u-vspace--32" target="_blank">
       <svg width="8px" height="7px" viewbox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
         <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
@@ -5983,25 +6029,28 @@
           </div>
       
           <div id="example-edit-sql-&-cartocss" class="example  maptabs">
-            <h2 class="title is-subheader">Edit SQL & CartoCSS</h2>
-            <p>Edit manually the SQL query and the CartoCSS style</p>
+            
+            <div class="menu-map is-bgBaseGrey">
+              <h2 class="title is-subheader is-txtWhite">Edit SQL & CartoCSS</h2>
+              <p class="is-txtWhite">Edit manually the SQL query and the CartoCSS style</p>
 
-          
-            <ul class="maptabs u-tspace--24">
-              <li class="maptab js-maptab">
-                <a href="#example-edit-sql-&-cartocss-leaflet">Leaflet</a>
-              </li>
-              <li class="maptab js-maptab">
-                <a href="#example-edit-sql-&-cartocss-gmaps">GMaps</a>
-              </li>
-            </ul>
+              
+                <ul class="maptabs u-tspace--24">
+                  <li class="maptab js-maptab">
+                    <a href="#example-edit-sql-&-cartocss-leaflet">Leaflet</a>
+                  </li>
+                  <li class="maptab js-maptab">
+                    <a href="#example-edit-sql-&-cartocss-gmaps">GMaps</a>
+                  </li>
+                </ul>
+            </div>
             <div id="example-edit-sql-&-cartocss-leaflet" class="js-examples">
   <div class="example-note Content-note u-vspace--24 u-tspace--24" style="display: none;">
     This example can not be properly rendered in browsers not compatible with ES6.
   </div>
 
   <div class="example-map">
-    <iframe id="example-edit-sql-&-cartocss-leaflet-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-top: 20px;padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/misc/edit-sql-cartocss-leaflet.html"></iframe>
+    <iframe id="example-edit-sql-&-cartocss-leaflet-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/misc/edit-sql-cartocss-leaflet.html"></iframe>
     <a href="/documentation/carto-js/examples/maps/public/misc/edit-sql-cartocss-leaflet.html" class="buttonLink is-DocsGreen u-vspace--32" target="_blank">
       <svg width="8px" height="7px" viewbox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
         <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
@@ -6227,7 +6276,7 @@ FROM ne_10m_populated_places_simple
   </div>
 
   <div class="example-map">
-    <iframe id="example-edit-sql-&-cartocss-gmaps-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-top: 20px;padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/misc/edit-sql-cartocss-gmaps.html"></iframe>
+    <iframe id="example-edit-sql-&-cartocss-gmaps-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/misc/edit-sql-cartocss-gmaps.html"></iframe>
     <a href="/documentation/carto-js/examples/maps/public/misc/edit-sql-cartocss-gmaps.html" class="buttonLink is-DocsGreen u-vspace--32" target="_blank">
       <svg width="8px" height="7px" viewbox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
         <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
@@ -6455,25 +6504,28 @@ FROM ne_10m_populated_places_simple
           </div>
       
           <div id="example-error-handling" class="example  maptabs">
-            <h2 class="title is-subheader">Error handling</h2>
-            <p>Handle common errors in maps</p>
+            
+            <div class="menu-map is-bgBaseGrey">
+              <h2 class="title is-subheader is-txtWhite">Error handling</h2>
+              <p class="is-txtWhite">Handle common errors in maps</p>
 
-          
-            <ul class="maptabs u-tspace--24">
-              <li class="maptab js-maptab">
-                <a href="#example-error-handling-leaflet">Leaflet</a>
-              </li>
-              <li class="maptab js-maptab">
-                <a href="#example-error-handling-gmaps">GMaps</a>
-              </li>
-            </ul>
+              
+                <ul class="maptabs u-tspace--24">
+                  <li class="maptab js-maptab">
+                    <a href="#example-error-handling-leaflet">Leaflet</a>
+                  </li>
+                  <li class="maptab js-maptab">
+                    <a href="#example-error-handling-gmaps">GMaps</a>
+                  </li>
+                </ul>
+            </div>
             <div id="example-error-handling-leaflet" class="js-examples">
   <div class="example-note Content-note u-vspace--24 u-tspace--24" style="display: none;">
     This example can not be properly rendered in browsers not compatible with ES6.
   </div>
 
   <div class="example-map">
-    <iframe id="example-error-handling-leaflet-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-top: 20px;padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/misc/error-handling-leaflet.html"></iframe>
+    <iframe id="example-error-handling-leaflet-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/misc/error-handling-leaflet.html"></iframe>
     <a href="/documentation/carto-js/examples/maps/public/misc/error-handling-leaflet.html" class="buttonLink is-DocsGreen u-vspace--32" target="_blank">
       <svg width="8px" height="7px" viewbox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
         <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
@@ -6780,7 +6832,7 @@ FROM ne_10m_populated_places_simple
   </div>
 
   <div class="example-map">
-    <iframe id="example-error-handling-gmaps-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-top: 20px;padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/misc/error-handling-gmaps.html"></iframe>
+    <iframe id="example-error-handling-gmaps-iframe" src="" width="100%" height="600" frameBorder="0" style="padding-bottom: 0;" class="u-vspace--24" data-src="/documentation/carto-js/examples/maps/public/misc/error-handling-gmaps.html"></iframe>
     <a href="/documentation/carto-js/examples/maps/public/misc/error-handling-gmaps.html" class="buttonLink is-DocsGreen u-vspace--32" target="_blank">
       <svg width="8px" height="7px" viewbox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
         <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
