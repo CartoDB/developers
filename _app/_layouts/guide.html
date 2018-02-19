@@ -3,13 +3,13 @@
 
   {% include head.html %}
 
-  <body class="">
+  <body>
    {% include header.html %}
 
-   <div class="grid u-vspace--48 bgSoftGrey">
+   <div class="grid grid-wrapper u-vspace--48">
         {% include_absolute carto-js/_includes/sidebar_guides.html %}
-        <div class="container is-borderLeft bgWhite">
-          <div class="grid-cell grid-cell--col10 grid-cell--col12--mobile guide u-tspace--32 u-lspace--24">
+        <div class="grid-cell grid-cell--col10 content grid-cell--col12--tablet is-borderLeft bgWhite">
+          <div class="u-tspace--32 u-lspace--24">
           {{ content }}
           </div>
         </div>
