@@ -19,8 +19,6 @@ module Jekyll
       self.data['guide'] = guide
       self.data['tech'] = tech
       self.data['imported_content'] = content
-      puts 'hey'
-      puts self.data
     end
   end
 
@@ -36,17 +34,12 @@ module Jekyll
     def pageGenerator site, tech_name
       site.data[tech_name]['_data']['sidebar_guides'].each do |guide|
 
-
-
         order = guide['filename'].split('-').first
         guide_file = guide['filename'].sub(order + '-', '')
         guide_name = guide_file.sub('.md', '')
 
-file_namename = File.join('_app', tech_name, '_includes/guides/imported_content', guide['filename'])
-
-file_content = File.read(file_namename);
-
-
+        file_namename = File.join('_app', tech_name, '_includes/guides/imported_content', guide['filename'])
+        file_content = File.read(file_namename);
 
         site.pages << GuidePage.new(site, site.source, File.join(tech_name, 'guides', guide_name), tech_name , guide['filename'] , guide == site.data['carto-js']['_data']['sidebar_guides'].first, file_content )
     end
