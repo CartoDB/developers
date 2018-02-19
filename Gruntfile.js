@@ -245,9 +245,6 @@ module.exports = function (grunt) {
           files:  true,
           folders: true
         },
-        cartojs: {
-
-        
         files : [{
           src  : ['**/*.md'],
           dest : '_app/carto-js/_data/sidebar_guides.yml',
@@ -261,10 +258,6 @@ module.exports = function (grunt) {
             dest : '_app/carto-js/_data/sidebar_reference.yml',
             cwd  : '_app/carto-js/_includes/reference/imported_content/'
         }]
-
-
-}
-
       }
     }
 
