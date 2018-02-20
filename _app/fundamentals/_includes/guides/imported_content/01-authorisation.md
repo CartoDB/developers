@@ -1,8 +1,8 @@
-# Authorisation
+## Authorisation
 
 A brief overview of authorisation as a transversal layer for any Engine component.
 
-## API Keys
+### API Keys
 
 A brief overview of the role of API Keys.
 
@@ -10,7 +10,7 @@ A brief overview of basic operations.
 
 Links to Auth API for a deeper understanding.
 
-## Grants
+### Grants
 
 A brief overview about the role of grants over tables.
 
