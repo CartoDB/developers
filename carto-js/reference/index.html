@@ -11271,7 +11271,7 @@ of dataview that triggered the event.
 <p>
     
     
-    An histogram is used to represent the distribution of numerical data.
+    A histogram is used to represent the distribution of numerical data.
     
     
 </p>
@@ -12390,7 +12390,7 @@ of dataview that triggered the event.
             <td class="tdParams"><span class="params">options.offset</span></td>
             <td class="tdParams">
                 <span class="params--light"></span>
-                <p class="text is-small u-tspace--4">Amount of hours to displace the aggregation from UTC</p>
+                <p class="text is-small u-tspace--4">Number of hours to offset the aggregation from UTC</p>
             </td>
         </tr>
     
@@ -12398,7 +12398,7 @@ of dataview that triggered the event.
             <td class="tdParams"><span class="params">options.useLocalTimezone</span></td>
             <td class="tdParams">
                 <span class="params--light"></span>
-                <p class="text is-small u-tspace--4">Indicates to use the user local timezone or not</p>
+                <p class="text is-small u-tspace--4">Indicates whether to use the local user timezone, or not</p>
             </td>
         </tr>
     
@@ -13712,7 +13712,7 @@ of dataview that triggered the event.
 <p>
     
     
-    Set the local timezone flag. If enabled, the time offset is overriden by the use local timezone.
+    Set the local timezone flag. If enabled, the time offset is overriden by the user's local timezone.
     
     
 </p>
@@ -14611,13 +14611,7 @@ bounds will be taken into account.
 <p>
     
     
-    When this filter is included into a dataview only the data inside a custom 
-    
-    
-    
-    
-    
-     will be taken into account.
+    When this filter is included into a dataview only the data inside a custom bounding box will be taken into account.
     
     
 </p>
@@ -14641,7 +14635,7 @@ bounds will be taken into account.
 <p>
     
     
-    This filter could be usefull if you want give the users to ability to select a portion of the map and update the dataviews accordingly.
+    This filter could be useful if you want give the users to ability to select a portion of the map and update the dataviews accordingly.
     
     
 </p>
@@ -16965,7 +16959,23 @@ are required:
 <p>
     
     
-    Return true if the layer is not visible and false when visible.
+    Return 
+    
+    
+    
+    	<code>true</code>
+    
+    
+    
+     if the layer is not visible and 
+    
+    
+    
+    	<code>false</code>
+    
+    
+    
+     when visible.
     
     
 </p>
@@ -18335,7 +18345,7 @@ are required:
     
     
     Adding a Turbocarto ramp (with ranges) in the style generates a response
-from the server with the resulting information after computing the ramp.
+from the server with the resulting information, after computing the ramp.
 This information is wrapped in a metadata object of type 'buckets', that
 contains a list of buckets with the range (min, max) and the value. And
 also the total min, max range and the average of the total values.
@@ -18369,7 +18379,7 @@ with numeric values (the size) in its buckets:
 <p>
     
     
-    Another example, this ramp will generate a metadata of type 'buckets'
+    In another example, this ramp will generate a metadata of type 'buckets'
 with string values (the color) in its buckets:
     
     
@@ -19232,7 +19242,7 @@ value in this case:
   	
     
     
-     object are availiable in all source objects.
+     object are available in all source objects.
     
     
 </p>
@@ -23427,18 +23437,6 @@ through any async action or by listening to 'error' events on particular objects
 
 
 
-    
-
-    
-    
-    
-    
-
-
-
-
-
-
 
 
     
@@ -23449,6 +23447,18 @@ through any async action or by listening to 'error' events on particular objects
     
 
 
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
 
 
 
