@@ -5,31 +5,12 @@
     <div class="Navbar-header">
       <a class="Logo js-Navbar-logo u-rspace--40" href="{{site.baseurl}}/">
         <div class="Logo--negative">
-          {% include hangaralpha/logos/logo_carto_negative.svg %}
+          <img src="{{site.baseurl}}/img/logo-developer-center.svg" class="u-rspace--4">
         </div>
         <div class="Logo--positive">
           {% include hangaralpha/logos/logo_carto_positive.svg %}
         </div>
       </a>
-
-
-    <div class="Navbar-collapse">
-      <ul class="Navbar-list">
-        <li class="Navbar-item">
-          <a href="{{site.baseurl}}/" class="Navbar-link title {% if page.url == {{site.baseurl}} %}is-bold{% else %}is-regular{% endif %} is-small">
-            Docs
-            <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"> <polygon id="Chevron" fill="#FFFFFF" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon> </svg>
-          </a>
-        </li>
-
-        <li class="Navbar-item">
-          <a href="{{site.baseurl}}/fundamentals/" class="Navbar-link title {% if page.url contains "/fundamentals/" %}is-bold{% else %}is-regular{% endif %} is-small">
-            Fundamentals
-            <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"> <polygon id="Chevron" fill="#FFFFFF" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon> </svg>
-          </a>
-        </li>
-      </ul>
-    </div>
 
   <div class="Navbar-buttonMenu js-Navbar-button">
       <span></span>
@@ -72,6 +53,19 @@
 
   <div class="Navbar-buttonMenu ctas-menu desktopTablet">
       <ul class="Navbar-list u-tspace--8">
+        <li class="Navbar-item">
+          <a href="{{site.baseurl}}/" class="Navbar-link title {% if page.url == {{site.baseurl}} %}is-bold{% else %}is-regular{% endif %} is-small">
+          Docs
+          <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"> <polygon id="Chevron" fill="#FFFFFF" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon> </svg>
+          </a>
+        </li>
+    
+        <li class="Navbar-item">
+          <a href="{{site.baseurl}}/fundamentals/" class="Navbar-link title {% if page.url contains "/fundamentals/" %}is-bold{% else %}is-regular{% endif %} is-small">
+            Fundamentals
+            <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"> <polygon id="Chevron" fill="#FFFFFF" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon> </svg>
+          </a>
+        </li>
         <li><a class="is-txtWhite is-regular" href="https://carto.com/pricing/"><span>Request API Key</span></a></li>
         <li class="u-lspace--24"><input placeholder="Search in docs…" type="search" id="Search" class="Search-input js-Search-input"></li>
       </ul>
