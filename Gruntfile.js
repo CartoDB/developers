@@ -54,11 +54,6 @@ module.exports = function (grunt) {
       hangar: {
         files: [{
           expand: true,
-          cwd: 'node_modules/hangar-alpha/src/templates',
-          src: '*.html',
-          dest: '<%= config.app %>/_includes/hangaralpha'
-        },{
-          expand: true,
           cwd: 'node_modules/hangar-alpha/src/data',
           src: '**/*.yml',
           dest: '<%= config.app %>/_data/hangaralpha'
