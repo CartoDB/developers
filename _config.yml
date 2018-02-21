@@ -42,6 +42,7 @@ dataservicesapi_docs: '/documentation/data-services-api'
 importapi_docs: '/documentation/import-api'
 mapsapi_docs: '/documentation/maps-api'
 mobilesdk_docs: '/documentation/mobile-sdk'
+sqlapi_docs: /documentation/sql-api'
 torque_docs: '/documentation/torque-sdk'
 cartogl_docs: '/documentation/carto-gl'
 

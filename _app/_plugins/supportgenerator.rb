@@ -28,11 +28,14 @@ module Jekyll
     
     def generate(site)
 
-      # Cartojs guides generator
+      # Support pages generator according to technology
+      pageGenerator site, 'fundamentals'
       pageGenerator site, 'carto-js'
+      pageGenerator site, 'auth-api'
     end
 
     def pageGenerator site, tech_name
+
       site.data[tech_name]['_data']['sidebar_support'].each do |guide|
 
         order = guide['filename'].split('-').first
@@ -49,7 +52,7 @@ module Jekyll
           guide['filename'], 
           guide == site.data[tech_name]['_data']['sidebar_guides'].first, 
           file_content)
-    end
+    end if site.data[tech_name]['_data']['sidebar_support']
     end
     
 

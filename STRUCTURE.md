@@ -11,6 +11,9 @@
         - Advanced Interactions: https://carto.com/docs/carto-engine/torque/torque-interaction-methods/
         - Time Slider: https://carto.com/docs/carto-engine/torque/torque-time-slider/
 
+    - Repository: https://github.com/CartoDB/torque
+    - TO DO: PR (@ivan)
+
 
 # Mobile SDK
 
@@ -28,11 +31,19 @@
         - Package Manager: https://carto.com/docs/carto-engine/mobile-sdk/packagemanager/
         - Custom Offline Data: https://carto.com/docs/carto-engine/mobile-sdk/custom-offline-data/
 
+    - Repository: https://github.com/CartoDB/mobile-sdk
+    - TO DO: PR (@jaak)
+    - Reference: (2 links to Android and iOS API reference github pages)
+
 
 # CARTOFrames
 
     - Current Contents: https://cartoframes.readthedocs.io/en/v0.5.1b10/
     We can start just with it and think how could it be integrated.
+
+    - Repository: https://github.com/CartoDB/cartoframes (Sphinx)
+    - External link from home.
+
 
 # Auth API
 
@@ -50,6 +61,9 @@
         - Libraries: https://carto.com/docs/carto-engine/sql-api/libraries-support/
         - Questions: https://carto.com/docs/carto-engine/sql-api/tips-and-tricks/ 
 
+    - Repository: https://github.com/CartoDB/CartoDB-SQL-API
+    - TO DO: PR (@dagaubert)
+
 # Maps API
 
     - Current Contents:
@@ -60,6 +74,9 @@
         - Named Maps: https://carto.com/docs/carto-engine/maps-api/named-maps/
         - API Refernce: https://carto.com/docs/carto-engine/maps-api/static-maps-api/
         - MapConfig: https://carto.com/docs/carto-engine/maps-api/mapconfig/
+
+    - Repository: https://github.com/CartoDB/Windshaft-cartodb
+    - TO DO: PR (@dagaubert)
 
 # Import API
 
@@ -75,6 +92,11 @@
         - Importing Geospatial Data: https://carto.com/docs/carto-engine/import-api/importing-geospatial-data/
         - Errors: https://carto.com/docs/carto-engine/import-api/import-errors/
 
+    - Repository: Content directly added to https://github.com/CartoDB/docs/ repository
+                Related to: https://github.com/CartoDB/cartodb
+
+    - TO DO: (@javitonino) about where content should be placed
+
 # Data Services API
 
     - Current Contents:
@@ -86,6 +108,33 @@
         - Demographic Functions: https://carto.com/docs/carto-engine/dataservices-api/demographic-functions/
         - Segmentation Functions: https://carto.com/docs/carto-engine/dataservices-api/segmentation-functions/
         - Quota: https://carto.com/docs/carto-engine/dataservices-api/quota-information/
+
+    - Repository: https://github.com/CartoDB/dataservices-api
+    - TO DO: PR @dagaubert
+
+
+# On-Premise
+
+    - Current Contents: https://github.com/CartoDB/onpremises/tree/master/doc
+
+    - Repository: https://github.com/CartoDB/onpremises
+    - TO DO: Accept @luisico PR and check if content fits in current structure
+
+# Data Observatory
+
+    - Current Contents:
+        - Intro: https://carto.com/docs/carto-engine/data/
+        - Overview: https://carto.com/docs/carto-engine/data/overview/
+        - Accesing: https://carto.com/docs/carto-engine/data/accessing/
+        - Measure Functions: https://carto.com/docs/carto-engine/data/measures-functions/
+        - Boundary Functions: https://carto.com/docs/carto-engine/data/boundary-functions/
+        - Discovery Functions: https://carto.com/docs/carto-engine/data/discovery-functions/
+        - Glosary: https://carto.com/docs/carto-engine/data/glossary/
+        - License: https://carto.com/docs/carto-engine/data/license/
+        - Catalog: https://cartodb.github.io/bigmetadata/index.html
+
+    - Repository: https://github.com/CartoDB/observatory-extension
+    - TO DO: PR @nacho
 
 # CartoCSS
 
@@ -102,19 +151,12 @@
     - Current Contents: https://github.com/CartoDB/cartocolor
     We can just start with it.
 
-# Data Observatory
+    - Repository: https://github.com/CartoDB/CartoColor
+    - TO DO: PR @mamata
 
-    - Current Contents:
-        - Intro: https://carto.com/docs/carto-engine/data/
-        - Overview: https://carto.com/docs/carto-engine/data/overview/
-        - Accesing: https://carto.com/docs/carto-engine/data/accessing/
-        - Measure Functions: https://carto.com/docs/carto-engine/data/measures-functions/
-        - Boundary Functions: https://carto.com/docs/carto-engine/data/boundary-functions/
-        - Discovery Functions: https://carto.com/docs/carto-engine/data/discovery-functions/
-        - Glosary: https://carto.com/docs/carto-engine/data/glossary/
-        - License: https://carto.com/docs/carto-engine/data/license/
-        - Catalog: https://cartodb.github.io/bigmetadata/index.html
 
-# On-Premise
+# Carto-Python (Libraries?)
 
-    - Current Contents: https://github.com/CartoDB/onpremises/tree/master/doc
+    - Repository: https://github.com/CartoDB/carto-python (Sphinx) 
+    - TO DO: Consider conversion to fit documentation structure
+

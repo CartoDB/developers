@@ -14,10 +14,11 @@ module.exports = {
     },
     /* auth-api config */
     'auth-api': {
-      repo: '',
+      repo: 'git://github.com/CartoDB/cartodb.git',
+      folder: 'cartodb',
       path: '/auth-api',
       data: '/_data',
-      branch: '',
+      branch: '13178AuthApiDocumentation',
       tag: ''
     }
   }

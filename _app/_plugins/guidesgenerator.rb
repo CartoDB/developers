@@ -27,9 +27,10 @@ module Jekyll
     
     def generate(site)
 
-      # Cartojs guides generator
-      pageGenerator site, 'carto-js'
+      # Guides generator according to technology
       pageGenerator site, 'fundamentals'
+      pageGenerator site, 'carto-js'
+      pageGenerator site, 'auth-api'
     end
 
     def pageGenerator site, tech_name
@@ -45,10 +46,8 @@ module Jekyll
         file_content = File.read(file_namename);
 
         site.pages << GuidePage.new(site, site.source, File.join(tech_name, guides_default , guide_name), tech_name , guide['filename'] , guide == site.data['carto-js']['_data']['sidebar_guides'].first, file_content )
-    end
-    end
-    
-
+      end if site.data[tech_name]['_data'][sidebar]
+    end 
   end
 
 end

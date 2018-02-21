@@ -14,10 +14,11 @@ _app/carto-js/_data/examples.json
 _app/carto-js/_data/examples.json
 _app/carto-js/examples/maps/*
 _app/carto-js/_includes/examples/*
-_app/carto-js/_data/sidebar_guides.yml
-_app/carto-js/_data/sidebar_support.yml
-_app/carto-js/_data/sidebar_reference.yml
-_app/carto-js/_includes/*/imported_content/*
 _app/carto-js/guides/*
 !_app/carto-js/guides/index.html
 _app/fundamentals/_data/sidebar.yml
+_app/fundamentals/_data/sidebar_guides.yml
+_app/*/_data/sidebar_guides.yml
+_app/*/_data/sidebar_support.yml
+_app/*/_data/sidebar_reference.yml
+_app/*/_includes/*/imported_content/*

@@ -1,4 +1,5 @@
-<header class="header js-Header is-bgBaseGrey" {% if page.url == "/" %}style="background-image:url('{{site.baseurl}}/img/global-home-background.png');background-repeat: repeat;background-position: 90% 65%;"{%endif%}>
+<header class="header js-Header is-bgBaseGrey" style="{% if page.url == '/' %}background-image:url('{{site.baseurl}}/img/global-home-background.png');background-repeat: repeat;background-position: 90% 65%;{%endif%}">
+  
   {% include navbar.html %}
 
   {% if page.url == "/" %}
@@ -33,45 +34,11 @@
 
     </div>
   </div>
-  {%endif%}
-
-  {% if page.url contains "/auth-api/" %}
-    {% include_absolute auth-api/_includes/header.html %}
-
-  {% elsif page.url contains "/cartocss/" %}
-    {% include_absolute cartocss/_includes/header.html %}
-
-  {% elsif page.url contains "/carto-js/" %}
-    {% include_absolute carto-js/_includes/header.html %}
-
-  {% elsif page.url contains "/data-observatory/" %}
-    {% include_absolute data-observatory/_includes/header.html %}
-
-  {% elsif page.url contains "/data-services-api/" %}
-    {% include_absolute data-services-api/_includes/header.html %}
-
-  {% elsif page.url contains "/fundamentals/" %}
-    {% include_absolute fundamentals/_includes/header.html %}
-
-  {% elsif page.url contains "/import-api/" %}
-    {% include_absolute import-api/_includes/header.html %}
-
-  {% elsif page.url contains "/maps-api/" %}
-    {% include_absolute maps-api/_includes/header.html %}
-
-  {% elsif page.url contains "/mobile-sdk/" %}
-    {% include_absolute mobile-sdk/_includes/header.html %}
-
-  {% elsif page.url contains "/on-premise/" %}
-    {% include_absolute on-premise/_includes/header.html %}
-
-  {% elsif page.url contains "/python-sdk/" %}
-    {% include_absolute python-sdk/_includes/header.html %}
-
-  {% elsif page.url contains "/sql-api/" %}
-    {% include_absolute sql-api/_includes/header.html %}
-
-  {% elsif page.url contains "/torque-js/" %}
-    {% include_absolute torque-js/_includes/header.html %}
+  {% else %}
+    {% assign tech = page.path | split: '/' | first %} 
+    {% if site.data._data.technologies contains tech %}
+      {% include_absolute {{tech}}/_includes/header.html %}
+    {% endif %}
   {% endif %}
 </header>
+

@@ -80,6 +80,10 @@ module.exports = function (grunt) {
       'cartojs-reference': require('./grunt-tasks/carto-js/copy-reference'),
       'cartojs-guides': require('./grunt-tasks/carto-js/copy-guides'),
       'cartojs-support': require('./grunt-tasks/carto-js/copy-support'),
+
+      // 'authapi-reference': require('./grunt-tasks/auth-api/copy-reference'),
+      'authapi-guides': require('./grunt-tasks/auth-api/copy-guides'),
+      'authapi-support': require('./grunt-tasks/auth-api/copy-support')
     },
 
     filerev: require('./grunt-tasks/main/filerev'),
@@ -110,7 +114,9 @@ module.exports = function (grunt) {
 
       'cartojs-gitcheckout': require('./grunt-tasks/carto-js/shell-gitcheckout'),
 
-      'cartojs-doc': require('./grunt-tasks/carto-js/shell-doc')
+      'cartojs-doc': require('./grunt-tasks/carto-js/shell-doc'),
+
+      'authapi-gitclone': require('./grunt-tasks/auth-api/shell-gitclone'),
 
     },
 
@@ -184,7 +190,14 @@ module.exports = function (grunt) {
           src  : ['**/*.md'],
           dest : '_app/fundamentals/_data/sidebar.yml',
           cwd  : '_app/fundamentals/_includes/imported_content/'
-
+        },{
+          src  : ['**/*.md'],
+          dest : '_app/auth-api/_data/sidebar_guides.yml',
+          cwd  : '_app/auth-api/_includes/guides/imported_content/',
+        },{
+            src  : ['**/*.md'],
+            dest : '_app/auth-api/_data/sidebar_support.yml',
+            cwd  : '_app/auth-api/_includes/support/imported_content/'
         }]
       }
     }
@@ -220,6 +233,23 @@ module.exports = function (grunt) {
 
 /* End of CAROTJS TASK ROUTINE */
 
+/* AUTHAPI TASK ROUTINE */
+  grunt.registerTask('authapibuild', [
+    'authapidoc'
+  ])
+
+  grunt.registerTask('authapidoc', [
+    // 'clean:cartojs-doc',
+    // 'shell:authapi-gitclone',
+    // 'shell:cartojs-gitcheckout',
+    // 'shell:cartojs-doc',
+    // 'cartojsexamples',
+    // 'copy:authapi-reference',
+    'copy:authapi-guides',
+    'copy:authapi-support',
+    // 'clean:cartojs-postclone'
+  ])
+/* End of AUTHAPI TASK ROUTINE */
 
 
 

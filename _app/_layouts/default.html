@@ -4,13 +4,11 @@
   {% include head.html %}
 
   <body class="">
-   {% include header.html %}
+    {% include header.html %}   
 
     {{ content }}
 
-    {% unless page.url contains '/reference/' %}
-        {% include footer.html %}
-    {% endunless %}
+    {% include footer.html %}
     
     <!-- build:js(.tmp) {{ site.baseurl }}/js/vendor.js -->
     <script src="{{site.baseurl}}/js/vendor/jquery-min.js"></script>
