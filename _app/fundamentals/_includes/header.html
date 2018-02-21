@@ -1,8 +1,10 @@
 s<div class="small-header bgSoftGrey">
   <div class="grid container u-noPadding">
     <div class="grid-cell grid-cell--col10">
-      <h1 class="title is-subheader u-vspace--12 is-Purple"><a href="{{site.baseurl}}/fundamentals/" class="is-txtBaseGrey">Fundamentals</a></h1>
-      <p class="title is-caption is-regular u-vspace--32">Integrate interactive maps and location data into your web applications and websites.</p>
+    {% assign num_guide = site.data.fundamentals._data.sidebar.first.filename | split: "-" | first %}
+    {% assign first_guide_path = site.data.fundamentals._data.sidebar.first.filename | remove: num_guide | remove_first : "-"| remove: '.md' %}
+        <h1 class="title is-subheader u-vspace--12 is-Purple"><a href="{{site.baseurl}}/fundamentals/{{first_guide_path}}/" class="is-txtBaseGrey">Fundamentals</a></h1>
+        <p class="title is-caption is-regular u-vspace--32">Integrate interactive maps and location data into your web applications and websites.</p>
     </div>
   </div>
 </div>
