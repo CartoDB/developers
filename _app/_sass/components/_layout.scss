@@ -149,9 +149,9 @@ header .Navbar .Navbar-link {
   font-weight: bold;
 }
 
-.menu-subhome .is-current a {
-  color: #6cb043;
-  font-weight: bold;
+.sidebar .is-current {  
+  border-left: 2px solid #555;
+  padding-left: 8px;
 }
 
 .is-currentBlack {
