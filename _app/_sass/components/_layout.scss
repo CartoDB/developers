@@ -113,7 +113,7 @@ header .Navbar .Navbar-link {
 }
 
 .Navbar-link {
-  color: #909090;
+  color: $docs-green;
 }
 
 .Navbar-link:hover {
@@ -152,6 +152,15 @@ header .Navbar .Navbar-link {
 .menu-subhome .is-current a {
   color: #6cb043;
   font-weight: bold;
+}
+
+.is-currentBlack {
+  border-bottom: 3px solid #333;
+  font-weight: bold;
+}
+
+.is-currentBlack a {
+  color: #333;
 }
 
 .is-Purple {
