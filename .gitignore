@@ -20,4 +20,4 @@ _app/carto-js/_data/sidebar_reference.yml
 _app/carto-js/_includes/*/imported_content/*
 _app/carto-js/guides/*
 !_app/carto-js/guides/index.html
-_app/fundamentals/_data/sidebar_guides.yml
+_app/fundamentals/_data/sidebar.yml
