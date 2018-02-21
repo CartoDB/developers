@@ -11,8 +11,10 @@
         {% assign tech = page.path | split: '/' | first %} 
         {% include_absolute {{tech}}/_includes/support/sidebar_support.html %}
 
-        <div class="grid-cell grid-cell--col10 content grid-cell--col12--tablet is-borderLeft bgWhite">
-            {{ page.imported_content | markdownify }}
+        <div class="grid-cell grid-cell--col10 content-guide grid-cell--col12--tablet is-borderLeft bgWhite">
+            <div class="u-tspace--32 u-lspace--24">
+              {{ page.imported_content | markdownify }}
+            </div>
         </div>
    </div>
 

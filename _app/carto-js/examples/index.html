@@ -10,10 +10,10 @@ layout: default
         {% assign examples =  site.data.carto-js._data.examples.categories | where: 'title' , category | first %}
         {% if examples.samples %}
         <li class="u-vspace--8 u-tspace--32 title is-caption">{{ category }}</li>
-          <ul class="u-tspace--8 u-lspace--12 circle-list js-exampletabs">
+          <ul class="u-tspace--8 u-lspace--4 circle-list js-exampletabs">
             {% for example in examples.samples %}
-            <li class="u-vspace--8">
-              <a class="title is-small is-regular js-exampletab" href="#example-{{ example.title | replace: ' ', '-' | downcase }}">{{example.title}}</a>
+            <li class="u-vspace--4">
+              <a class="title is-sidebar is-regular js-exampletab" href="#example-{{ example.title | replace: ' ', '-' | downcase }}">{{example.title}}</a>
             </li>
             {% endfor %}
           </ul>
