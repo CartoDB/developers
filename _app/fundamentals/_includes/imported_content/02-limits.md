@@ -18,4 +18,3 @@ A brief overview of how you can perceive limits depending on your account and th
 ### Support
 
 A brief overview of support if you are facing limits issues.
-

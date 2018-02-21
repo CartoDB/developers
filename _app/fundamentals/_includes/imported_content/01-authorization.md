@@ -1,6 +1,6 @@
-## Authorisation
+## Authorization
 
-A brief overview of authorisation as a transversal layer for any Engine component.
+A brief overview of authorization as a transversal layer for any Engine component.
 
 ### API Keys
 

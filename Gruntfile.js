@@ -54,11 +54,6 @@ module.exports = function (grunt) {
       hangar: {
         files: [{
           expand: true,
-          cwd: 'node_modules/hangar-alpha/src/templates',
-          src: '*.html',
-          dest: '<%= config.app %>/_includes/hangaralpha'
-        },{
-          expand: true,
           cwd: 'node_modules/hangar-alpha/src/data',
           src: '**/*.yml',
           dest: '<%= config.app %>/_data/hangaralpha'
@@ -187,8 +182,8 @@ module.exports = function (grunt) {
             cwd  : '_app/carto-js/_includes/reference/imported_content/'
         },{
           src  : ['**/*.md'],
-          dest : '_app/fundamentals/_data/sidebar_guides.yml',
-          cwd  : '_app/fundamentals/_includes/guides/imported_content/'
+          dest : '_app/fundamentals/_data/sidebar.yml',
+          cwd  : '_app/fundamentals/_includes/imported_content/'
 
         }]
       }
