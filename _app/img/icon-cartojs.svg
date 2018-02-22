@@ -1,31 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg width="56px" height="56px" viewBox="0 0 56 56" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <!-- Generator: Sketch 48.2 (47327) - http://www.bohemiancoding.com/sketch -->
     <title>Image</title>
     <desc>Created with Sketch.</desc>
     <defs></defs>
-    <g id="Documentation-III" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" transform="translate(-266.000000, -1495.000000)" stroke-linecap="round" stroke-linejoin="round">
-        <g id="Mod---Location-intelligence" transform="translate(0.000000, 1159.000000)" stroke="#2E3C43" stroke-width="2">
-            <g id="Card-02" transform="translate(250.000000, 320.000000)">
+    <g id="Documentation-III" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" transform="translate(-266.000000, -1375.000000)">
+        <g id="Mod---Location-intelligence" transform="translate(0.000000, 1070.000000)">
+            <g id="Card-02" transform="translate(250.000000, 289.000000)">
                 <g id="Image" transform="translate(16.000000, 16.000000)">
-                    <g id="cartojs.9cab9f51">
-                        <path d="M45.4347826,43.4208287 C45.4347826,44.7455599 44.3586957,45.8294309 43.0434783,45.8294309 L11.9565217,45.8294309 C10.6413043,45.8294309 9.56521739,44.7455599 9.56521739,43.4208287 L9.56521739,12.1090008 C9.56521739,10.7842696 10.6413043,9.70039864 11.9565217,9.70039864 L43.0434783,9.70039864 C44.3586957,9.70039864 45.4347826,10.7842696 45.4347826,12.1090008 L45.4347826,43.4208287 Z" id="Stroke-948"></path>
-                        <path d="M27.3043478,0.0659900538 L27.3043478,9.70039864" id="Stroke-949"></path>
-                        <path d="M16.7391304,0.0659900538 L16.7391304,9.70039864" id="Stroke-950"></path>
-                        <path d="M38.2608696,0.0659900538 L38.2608696,9.70039864" id="Stroke-951"></path>
-                        <path d="M0,27.9692158 L9.56521739,27.9692158" id="Stroke-952"></path>
-                        <path d="M0,38.6036244 L9.56521739,38.6036244" id="Stroke-953"></path>
-                        <path d="M0,16.9262051 L9.56521739,16.9262051" id="Stroke-954"></path>
-                        <path d="M28.6956522,55.4638395 L28.6956522,45.8294309" id="Stroke-955"></path>
-                        <path d="M38.2608696,55.4638395 L38.2608696,45.8294309" id="Stroke-956"></path>
-                        <path d="M16.7391304,55.4638395 L16.7391304,45.8294309" id="Stroke-957"></path>
-                        <path d="M55,27.5606137 L45.4347826,27.5606137" id="Stroke-958"></path>
-                        <path d="M55,16.9262051 L45.4347826,16.9262051" id="Stroke-959"></path>
-                        <path d="M55,38.6036244 L45.4347826,38.6036244" id="Stroke-960"></path>
-                        <path d="M40.6521739,36.1950223 C40.6521739,38.8468933 38.5,41.0122266 35.8695652,41.0122266 L19.1304348,41.0122266 C16.5,41.0122266 14.3478261,38.8468933 14.3478261,36.1950223 L14.3478261,19.3348072 C14.3478261,16.6853449 16.5,14.5176029 19.1304348,14.5176029 L35.8695652,14.5176029 C38.5,14.5176029 40.6521739,16.6853449 40.6521739,19.3348072 L40.6521739,36.1950223 Z" id="Stroke-961"></path>
-                        <polyline id="Stroke-962" points="33.9218478 32.5821191 33.9218478 23.150033 29.7872826 29.1474524 34.6751087 29.1474524"></polyline>
-                        <path d="M23.9130435,27.0122266 C25.9934783,27.0122266 26.3569565,28.7994094 26.3569565,29.7917535 C26.3569565,30.7889148 25.9934783,32.5833234 23.9130435,32.5833234 C21.8326087,32.5833234 21.4691304,30.7889148 21.4691304,29.7917535 C21.4691304,28.7994094 21.8326087,27.0122266 23.9130435,27.0122266 Z" id="Stroke-963"></path>
-                        <path d="M25.0783261,23.0464632 C22.0055,23.0464632 21.4698478,25.6959255 21.4698478,27.1627642 L21.4698478,29.7929578" id="Stroke-964"></path>
+                    <g id="Computer-Chip-64-Bit" transform="translate(1.000000, 1.000000)">
+                        <path d="M38,36 C38,37.1 37.1,38 36,38 L10,38 C8.9,38 8,37.1 8,36 L8,10 C8,8.9 8.9,8 10,8 L36,8 C37.1,8 38,8.9 38,10 L38,36 Z M23,0 L23,8 L23,0 Z M14,0 L14,8 L14,0 Z M32,0 L32,8 L32,0 Z M0,23 L8,23 L0,23 Z M0,32 L8,32 L0,32 Z M0,14 L8,14 L0,14 Z M23,46 L23,38 L23,46 Z M32,46 L32,38 L32,46 Z M14,46 L14,38 L14,46 Z M46,23 L38,23 L46,23 Z M46,14 L38,14 L46,14 Z M46,32 L38,32 L46,32 Z" id="Shape" stroke="#2E3C43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M34,30 C34,32.202 32.2,34 30,34 L16,34 C13.8,34 12,32.202 12,30 L12,16 C12,13.8 13.8,12 16,12 L30,12 C32.2,12 34,13.8 34,16 L34,30 Z" id="Shape" stroke="#2E3C43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <circle id="Oval-2" fill="#2E3C43" cx="23" cy="23" r="2"></circle>
+                        <circle id="Oval-2" stroke="#2E3C43" stroke-width="2" cx="23" cy="23" r="6"></circle>
                     </g>
                 </g>
             </g>
