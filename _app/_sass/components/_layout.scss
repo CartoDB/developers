@@ -83,9 +83,10 @@ section p a {
 }
 
 .box-text {
-  border: 1px solid #dedede;
+  border: 1px solid rgba(0,0,0,0.12);
   padding: 16px;
   border-radius: 4px;
+  position: relative;
 }
 
 .footer-doc span {
@@ -361,9 +362,10 @@ color:$docs-green;
 }
 
 .tip {
-  border: 1px solid #5d5d5d;
+  border-top: 1px solid #5d5d5d;
+  border-bottom: 1px solid #5d5d5d;
   padding: 15px;
-  background:rgba(0, 0, 0, 0.05);
+  background:rgba(0, 0, 0, 0.03);
   color: #fff;
 }
 
@@ -395,4 +397,29 @@ color:$docs-green;
 
 .is-inlineBlock {
   display: inline-block;
+}
+
+.is-uppercase {
+  text-transform: uppercase;
+}
+
+.is-light {
+  font-weight: 400;
+}
+
+.is-txtSoftGrey {
+  color: #747D82;
+}
+
+.box-link {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+}
+
+.box-link:hover {
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.15);
+  text-decoration: none;
 }
