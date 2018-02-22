@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="43px" height="48px" viewBox="0 0 43 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 48.2 (47327) - http://www.bohemiancoding.com/sketch -->
+    <title>icon</title>
+    <desc>Created with Sketch.</desc>
+    <defs></defs>
+    <g id="Documentation-III" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" transform="translate(-588.000000, -1603.000000)" stroke-linecap="round" stroke-linejoin="round">
+        <g id="Mod---Location-intelligence" transform="translate(0.000000, 1070.000000)" stroke="#2E3C43" stroke-width="2">
+            <g id="Card-02" transform="translate(570.000000, 517.000000)">
+                <g id="icon" transform="translate(16.000000, 16.000000)">
+                    <g id="torquejs.83ed3f87" transform="translate(3.428571, 0.857143)">
+                        <path d="M22.4245952,45.7227015 C32.4736429,44.5917687 40.2845952,36.095273 40.2845952,25.776347 C40.2845952,22.533001 39.5146905,19.468106 38.1427381,16.7578823" id="Stroke-6140" stroke-dasharray="2.788295950208391"></path>
+                        <path d="M22.391919,5.82285439 C21.6533476,5.74032083 20.9035857,5.70016936 20.1426333,5.70016936 C9.0170619,5.70016936 -0.000223809524,14.6874052 -0.000223809524,25.7759009 C-0.000223809524,36.1104413 7.83758571,44.6247821 17.9157286,45.7289473" id="Stroke-6141"></path>
+                        <polyline id="Stroke-6142" points="16.7156619 0.123131153 24.6183762 5.69972324 16.7156619 11.2919298"></polyline>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

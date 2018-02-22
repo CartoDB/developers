@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="42px" height="48px" viewBox="0 0 42 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 48.2 (47327) - http://www.bohemiancoding.com/sketch -->
+    <title>Data Services</title>
+    <desc>Created with Sketch.</desc>
+    <defs></defs>
+    <g id="Documentation-III" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" transform="translate(-587.000000, -2467.000000)" stroke-linecap="round" stroke-linejoin="round">
+        <g id="Mod---Location-intelligence" transform="translate(0.000000, 1915.000000)" stroke="#2E3C43" stroke-width="2">
+            <g id="Card-02-Copy-2" transform="translate(570.000000, 536.000000)">
+                <g id="Data-Services" transform="translate(16.000000, 16.000000)">
+                    <g id="Location-Map" transform="translate(2.000000, 1.000000)">
+                        <path d="M30.356,10.176 C30.356,15.796 20.18,27.988 20.18,27.988 C20.18,27.988 10,15.796 10,10.176 C10,4.554 14.554,0 20.18,0 C25.8,0 30.356,4.554 30.356,10.176 Z" id="Shape"></path>
+                        <path d="M22.87832,7.47768 C24.36856,8.96792 24.36856,11.38408 22.87832,12.87432 C21.38808,14.36456 18.97192,14.36456 17.48168,12.87432 C15.99144,11.38408 15.99144,8.96792 17.48168,7.47768 C18.97192,5.98744 21.38808,5.98744 22.87832,7.47768" id="Shape"></path>
+                        <path d="M30.122,8 L36,8 L40,46 L0,46 L4,8 L10.234,8 M1.264,34 L38.736,34 M26.058,20 L37.264,20 M2.736,20 L14.298,20 M10,46 L11.944,16 M30.356,46 L28.414,16" id="Shape"></path>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

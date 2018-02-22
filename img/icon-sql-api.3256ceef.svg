@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="48px" height="38px" viewBox="0 0 48 38" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 48.2 (47327) - http://www.bohemiancoding.com/sketch -->
+    <title>SQL API</title>
+    <desc>Created with Sketch.</desc>
+    <defs></defs>
+    <g id="Documentation-III" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" transform="translate(-586.000000, -2229.000000)" stroke-linecap="round" stroke-linejoin="round">
+        <g id="Mod---Location-intelligence" transform="translate(0.000000, 1915.000000)" stroke="#2E3C43">
+            <g id="Card-02" transform="translate(570.000000, 288.000000)">
+                <g id="SQL-API" transform="translate(16.000000, 16.000000)">
+                    <g id="sqlapi.333487b1" transform="translate(1.000000, 11.000000)">
+                        <path d="M46,32 C46,34.208 44.21,36 42,36 L4,36 C1.792,36 0,34.208 0,32 L0,4 C0,1.792 1.792,0 4,0 L42,0 C44.21,0 46,1.792 46,4 L46,32 Z" id="Stroke-11" stroke-width="1.71428571"></path>
+                        <path d="M0,10 L46,10" id="Stroke-13" stroke-width="2"></path>
+                        <path d="M6,5 C6,5.552 5.552,6 5,6 C4.448,6 4,5.552 4,5 C4,4.448 4.448,4 5,4 C5.552,4 6,4.448 6,5 Z" id="Stroke-15" stroke-width="1.71428571"></path>
+                        <path d="M12,5 C12,5.552 11.552,6 11,6 C10.448,6 10,5.552 10,5 C10,4.448 10.448,4 11,4 C11.552,4 12,4.448 12,5 Z" id="Stroke-17" stroke-width="1.71428571"></path>
+                        <path d="M18,5 C18,5.552 17.552,6 17,6 C16.448,6 16,5.552 16,5 C16,4.448 16.448,4 17,4 C17.552,4 18,4.448 18,5 Z" id="Stroke-19" stroke-width="1.71428571"></path>
+                        <polyline id="Stroke-21" stroke-width="2" points="10 18 15 23 10 28"></polyline>
+                        <path d="M22,24 L30,24" id="Stroke-23" stroke-width="2"></path>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>
