@@ -1,4 +1,4 @@
-<header class="header js-Header is-bgBaseGrey" {% if page.url == "/" %}style="background-image:url('{{site.baseurl}}/img/global-home-background.png');background-repeat: repeat;background-position: 90% 65%;"{%endif%}>
+<header class="header js-Header is-bgBaseGrey">
   {% include navbar.html %}
 
   {% if page.url == "/" %}
@@ -14,9 +14,9 @@
     </p>
   </div>
 
-  <div class="header-inner">
+  <div class="header-inner u-tspace--48" {% if page.url == "/" %}style="background-image:url('{{site.baseurl}}/img/global-home-background.png');background-repeat: no-repeat;background-position: 295% 25%;"{%endif%}>
     <div class="grid container">
-      <div class="grid-cell grid-cell--col10">
+      <div class="grid-cell grid-cell--col8">
         <h1 class="title is-display is-txtWhite u-vspace--24">Developer Center</h1>
         <p class="text is-body is-txtWhite">Build the next generation of intelligence location experiences. Our Engine ecosystem gives you all the necessary tools for mapping, data and insights.</p>
         <div class="u-flex u-alignCenter u-tspace--48">
