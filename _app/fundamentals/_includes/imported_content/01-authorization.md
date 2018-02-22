@@ -1,17 +1,21 @@
-## Authorization
+## API authorization
 
-A brief overview of authorization as a transversal layer for any Engine component.
+Every call to CARTO's APIs must be authorized, the only exception to that rule being some API calls that retrieve public user data. Once an API call has proven to be legit, by confirming the API key is valid, it still needs to be authorized to actually perform the requested operations on the selected resources.
+
+Authorization is achieved by using API keys attached to the requests to be authorized.
 
 ### API Keys
 
-A brief overview of the role of API Keys.
+API keys are long strings of randomly generated characters. They are attached to API requests that require authorization, like most of the requests accepted by CARTO's APIs.
 
-A brief overview of basic operations.
+API keys can be managed from your user profile in Builder or from the Auth API. A variety of API keys can be created, each of those defining a different set of permissions around APIs and resources. There is also a master API key that governs API key management and provides unrestricted access to all the APIs and resources.
 
-Links to Auth API for a deeper understanding.
+API keys are sensitive. Please make sure you always transmit API keys over encrypted channels and never expose them to a different audience than what they were designed for. Depending on the type of access grant an API key is authorized for, misuse can be potentially dangerous. In particular, your master API key should be kept as secure and safe as possible, not using it unless absolutely necessary.
 
-### Grants
+### User identification
 
-A brief overview about the role of grants over tables.
+API endpoints include the name of the user account where the resource to be accessed lives. API endpoints are similar to `https://{user name}.carto.com/api/...` or `https://{organization name}.carto.com/user/{user name}/api/...`.
 
-Links to Auth API for a deeper understading.
+So API keys refer to the CARTO account that holds the resource to be used. API keys will not identify or authenticate the user who is actually requesting access to the resource.
+
+End user authentication and authorization needs to be performed outside CARTO, typically from the backend of the end user application. That backend will then communicate with CARTO using the appropriate API key or keys.
