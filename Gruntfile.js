@@ -278,9 +278,7 @@ module.exports = function (grunt) {
   grunt.registerTask('dataobservatorydoc', [
     // 'clean:cartojs-doc',
     'shell:dataobservatory-gitclone',
-    'copy:dataobservatory-guides',
-    'copy:dataobservatory-support',
-    'copy:dataobservatory-reference'
+    'copy:dataobservatory-copy',
     // 'clean:cartojs-postclone'
   ])
 /* End of DATA OBSERVATORY TASK ROUTINE */
