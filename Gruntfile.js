@@ -81,9 +81,17 @@ module.exports = function (grunt) {
       'cartojs-guides': require('./grunt-tasks/carto-js/copy-guides'),
       'cartojs-support': require('./grunt-tasks/carto-js/copy-support'),
 
+      // 'authapi-guides': require('./grunt-tasks/auth-api/copy-guides'),
+      // 'authapi-support': require('./grunt-tasks/auth-api/copy-support'),
       // 'authapi-reference': require('./grunt-tasks/auth-api/copy-reference'),
-      'authapi-guides': require('./grunt-tasks/auth-api/copy-guides'),
-      'authapi-support': require('./grunt-tasks/auth-api/copy-support')
+      'authapi-copy': require('./grunt-tasks/auth-api/copy'),
+
+      // 'dataobservatory-guides': require('./grunt-tasks/data-observatory/copy-guides'),
+      // 'dataobservatory-support': require('./grunt-tasks/data-observatory/copy-support'),
+      // 'dataobservatory-reference': require('./grunt-tasks/data-observatory/copy-reference'),
+      'dataobservatory-copy': require('./grunt-tasks/data-observatory/copy'),
+
+      'torquejs-copy': require('./grunt-tasks/torque-js/copy')
     },
 
     filerev: require('./grunt-tasks/main/filerev'),
@@ -117,6 +125,10 @@ module.exports = function (grunt) {
       'cartojs-doc': require('./grunt-tasks/carto-js/shell-doc'),
 
       'authapi-gitclone': require('./grunt-tasks/auth-api/shell-gitclone'),
+
+      'dataobservatory-gitclone': require('./grunt-tasks/data-observatory/shell-gitclone'),
+
+      'torquejs-gitclone': require('./grunt-tasks/torque-js/shell-gitclone'),
 
     },
 
@@ -198,6 +210,30 @@ module.exports = function (grunt) {
             src  : ['**/*.md'],
             dest : '_app/auth-api/_data/sidebar_support.yml',
             cwd  : '_app/auth-api/_includes/support/imported_content/'
+        },{
+          src  : ['**/*.md'],
+          dest : '_app/data-observatory/_data/sidebar_guides.yml',
+          cwd  : '_app/data-observatory/_includes/guides/imported_content/',
+        },{
+            src  : ['**/*.md'],
+            dest : '_app/data-observatory/_data/sidebar_support.yml',
+            cwd  : '_app/data-observatory/_includes/support/imported_content/'
+        },{
+            src  : ['**/*.md'],
+            dest : '_app/data-observatory/_data/sidebar_reference.yml',
+            cwd  : '_app/data-observatory/_includes/reference/imported_content/'
+        },{
+            src  : ['**/*.md'],
+            dest : '_app/torque-js/_data/sidebar_guides.yml',
+            cwd  : '_app/torque-js/_includes/guides/imported_content/'
+        },{
+            src  : ['**/*.md'],
+            dest : '_app/torque-js/_data/sidebar_reference.yml',
+            cwd  : '_app/torque-js/_includes/reference/imported_content/'
+        },{
+            src  : ['**/*.md'],
+            dest : '_app/torque-js/_data/sidebar_support.yml',
+            cwd  : '_app/torque-js/_includes/support/imported_content/'
         }]
       }
     }
@@ -207,11 +243,6 @@ module.exports = function (grunt) {
 
 
 /* CARTOJS TASK ROUTINE */
-  grunt.registerTask('cartojsbuild', [
-    'cartojsdoc',
-    'folder_list',
-    ])
-
   grunt.registerTask('cartojsexamples', [
     'clean:cartojs-examples',
     'copy:cartojs-examples',
@@ -234,31 +265,54 @@ module.exports = function (grunt) {
 /* End of CAROTJS TASK ROUTINE */
 
 /* AUTHAPI TASK ROUTINE */
-  grunt.registerTask('authapibuild', [
-    'authapidoc'
-  ])
 
   grunt.registerTask('authapidoc', [
     // 'clean:cartojs-doc',
-    // 'shell:authapi-gitclone',
-    // 'shell:cartojs-gitcheckout',
-    // 'shell:cartojs-doc',
-    // 'cartojsexamples',
-    // 'copy:authapi-reference',
+    'shell:authapi-gitclone',
     'copy:authapi-guides',
     'copy:authapi-support',
+    'copy:authapi-reference'
     // 'clean:cartojs-postclone'
   ])
 /* End of AUTHAPI TASK ROUTINE */
 
+/* DATA OBSERVATORY TASK ROUTINE */
+  grunt.registerTask('dataobservatorydoc', [
+    // 'clean:cartojs-doc',
+    'shell:dataobservatory-gitclone',
+    'copy:dataobservatory-guides',
+    'copy:dataobservatory-support',
+    'copy:dataobservatory-reference'
+    // 'clean:cartojs-postclone'
+  ])
+/* End of DATA OBSERVATORY TASK ROUTINE */
+
+/* TORQUEJS TASK ROUTINE */
+  grunt.registerTask('toquejsdoc', [
+    // 'clean:cartojs-doc',
+    'shell:toquejs-gitclone',
+    'copy:toquejs-copy',
+    // 'clean:cartojs-postclone'
+  ])
+/* End of TORQUEJS TASK ROUTINE */
+
+
+ grunt.registerTask('doc', [
+  'cartojsdoc',
+  'authapidoc',
+  'dataobservatorydoc',
+  'toquejsdoc',
+  'folder_list',
+  ])
 
 
 /* DOCUMENTATION MAIN ROUTINE */
   grunt.registerTask('build', [
-    'cartojsbuild',
+    'doc',
     'clean:dist',
     'copy:hangar',
     'copy:dist',
+    // 'folder_list',
     'shell:production',
     'string-replace:dist',
     'useminPrepare',
@@ -280,7 +334,7 @@ module.exports = function (grunt) {
       'clean:dist',
       'copy:hangar',
       'copy:dist',
-      'folder_list',
+      // 'folder_list',
       'shell:development',
       'string-replace:dist',
       'concurrent:server',

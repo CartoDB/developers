@@ -12,7 +12,7 @@
         {% if tech == 'fundamentals' %}
             {% include_absolute {{tech}}/_includes/sidebar.html %}
         {% else %}
-            {% include_absolute {{tech}}/_includes/guides/sidebar_guides.html %}
+            {% include sidebar_guides.html tech=tech%}
         {% endif %}
 
         <div class="grid-cell grid-cell--col10 content-guide grid-cell--col12--tablet is-borderLeft bgWhite">

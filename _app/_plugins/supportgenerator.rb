@@ -29,9 +29,10 @@ module Jekyll
     def generate(site)
 
       # Support pages generator according to technology
-      pageGenerator site, 'fundamentals'
       pageGenerator site, 'carto-js'
       pageGenerator site, 'auth-api'
+      pageGenerator site, 'data-observatory'
+      pageGenerator site, 'torque-js'
     end
 
     def pageGenerator site, tech_name
@@ -50,7 +51,7 @@ module Jekyll
           File.join( tech_name, 'support', guide_name), 
           tech_name , 
           guide['filename'], 
-          guide == site.data[tech_name]['_data']['sidebar_guides'].first, 
+          guide == site.data[tech_name]['_data']['sidebar_support'].first, 
           file_content)
     end if site.data[tech_name]['_data']['sidebar_support']
     end

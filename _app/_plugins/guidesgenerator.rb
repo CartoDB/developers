@@ -31,6 +31,8 @@ module Jekyll
       pageGenerator site, 'fundamentals'
       pageGenerator site, 'carto-js'
       pageGenerator site, 'auth-api'
+      pageGenerator site, 'data-observatory'
+      pageGenerator site, 'torque-js'
     end
 
     def pageGenerator site, tech_name

@@ -9,7 +9,7 @@
    <div class="grid grid-wrapper u-vspace--48">
         
         {% assign tech = page.path | split: '/' | first %} 
-        {% include_absolute {{tech}}/_includes/support/sidebar_support.html %}
+        {% include sidebar_support.html tech=tech%}
 
         <div class="grid-cell grid-cell--col10 content-guide grid-cell--col12--tablet is-borderLeft bgWhite">
             <div class="u-tspace--32 u-lspace--24">

@@ -1,0 +1,21 @@
+---
+layout: reference
+permalink: '/data-observatory/reference/'
+---
+
+<div class="grid grid-wrapper">
+  <!-- SIDEBAR -->
+  <div class="grid-cell grid-cell--col2 sidebar desktopTablet">
+  </div>
+
+  <!-- CONTENT -->
+  <div class="grid-cell grid-cell--col10 content grid-cell--col12--tablet">
+  	{% for item in site.data['data-observatory']._data.sidebar_reference%}
+  		{% capture include_reference %}
+  			{% include_absolute data-observatory/_includes/reference/imported_content/{{item.filename}} %}
+  		{% endcapture %}
+		{{ include_reference | markdownify }}
+  	{% endfor %}
+  </div>
+
+</div>
