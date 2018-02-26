@@ -32,6 +32,12 @@ module.exports = function (grunt) {
       'cartojs-doc': require('./grunt-tasks/carto-js/clean-doc'),
       'cartojs-postclone': require('./grunt-tasks/carto-js/clean-postclone'),
       'cartojs-examples': require('./grunt-tasks/carto-js/clean-examples'),
+
+      'authapi-predoc': require('./grunt-tasks/auth-api/clean-preclone'),
+      'authapi-postdoc': require('./grunt-tasks/auth-api/clean-postclone'),
+
+      'dataobservatory-predoc': require('./grunt-tasks/auth-api/clean-preclone'),
+      'dataobservatory-postdoc': require('./grunt-tasks/auth-api/clean-postclone'),
     },
 
     concurrent: require('./grunt-tasks/main/concurrent'),
@@ -267,19 +273,19 @@ module.exports = function (grunt) {
 /* AUTHAPI TASK ROUTINE */
 
   grunt.registerTask('authapidoc', [
-    // 'clean:cartojs-doc',
+    'clean:authapi-preclone',
     'shell:authapi-gitclone',
     'copy:authapi-copy',
-    // 'clean:cartojs-postclone'
+    'clean:authapi-postclone',
   ])
 /* End of AUTHAPI TASK ROUTINE */
 
 /* DATA OBSERVATORY TASK ROUTINE */
   grunt.registerTask('dataobservatorydoc', [
-    // 'clean:cartojs-doc',
+    'clean:dataobservatory-preclone',
     'shell:dataobservatory-gitclone',
     'copy:dataobservatory-copy',
-    // 'clean:cartojs-postclone'
+    'clean:dataobservatory-postclone'
   ])
 /* End of DATA OBSERVATORY TASK ROUTINE */
 

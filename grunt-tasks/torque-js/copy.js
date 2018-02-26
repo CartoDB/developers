@@ -13,7 +13,7 @@ module.exports = {
 		expand: true,
 		cwd: 'torquejs-repo/docs/reference',
 		src: '**/*.md',
-		dest: '<%= config.app %>/torque-js/reference/imported_content/'
+		dest: '<%= config.app %>/torque-js/_includes/reference/imported_content/'
 	},{
 		expand: true,
 		cwd: 'torquejs-repo/docs/reference',
