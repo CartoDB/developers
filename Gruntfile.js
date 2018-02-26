@@ -284,10 +284,10 @@ module.exports = function (grunt) {
 /* End of DATA OBSERVATORY TASK ROUTINE */
 
 /* TORQUEJS TASK ROUTINE */
-  grunt.registerTask('toquejsdoc', [
+  grunt.registerTask('torquejsdoc', [
     // 'clean:cartojs-doc',
-    'shell:toquejs-gitclone',
-    'copy:toquejs-copy',
+    'shell:torquejs-gitclone',
+    'copy:torquejs-copy',
     // 'clean:cartojs-postclone'
   ])
 /* End of TORQUEJS TASK ROUTINE */
@@ -297,7 +297,7 @@ module.exports = function (grunt) {
   'cartojsdoc',
   'authapidoc',
   'dataobservatorydoc',
-  'toquejsdoc',
+  'torquejsdoc',
   'folder_list',
   ])
 
