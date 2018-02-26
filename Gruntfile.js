@@ -269,9 +269,7 @@ module.exports = function (grunt) {
   grunt.registerTask('authapidoc', [
     // 'clean:cartojs-doc',
     'shell:authapi-gitclone',
-    'copy:authapi-guides',
-    'copy:authapi-support',
-    'copy:authapi-reference'
+    'copy:authapi-copy',
     // 'clean:cartojs-postclone'
   ])
 /* End of AUTHAPI TASK ROUTINE */
