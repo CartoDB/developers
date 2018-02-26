@@ -33,11 +33,11 @@ module.exports = function (grunt) {
       'cartojs-postclone': require('./grunt-tasks/carto-js/clean-postclone'),
       'cartojs-examples': require('./grunt-tasks/carto-js/clean-examples'),
 
-      'authapi-predoc': require('./grunt-tasks/auth-api/clean-preclone'),
-      'authapi-postdoc': require('./grunt-tasks/auth-api/clean-postclone'),
+      'authapi-preclone': require('./grunt-tasks/auth-api/clean-preclone'),
+      'authapi-postclone': require('./grunt-tasks/auth-api/clean-postclone'),
 
-      'dataobservatory-predoc': require('./grunt-tasks/auth-api/clean-preclone'),
-      'dataobservatory-postdoc': require('./grunt-tasks/auth-api/clean-postclone'),
+      'dataobservatory-preclone': require('./grunt-tasks/auth-api/clean-preclone'),
+      'dataobservatory-postclone': require('./grunt-tasks/auth-api/clean-postclone'),
     },
 
     concurrent: require('./grunt-tasks/main/concurrent'),
@@ -314,7 +314,6 @@ module.exports = function (grunt) {
     'clean:dist',
     'copy:hangar',
     'copy:dist',
-    // 'folder_list',
     'shell:production',
     'string-replace:dist',
     'useminPrepare',
@@ -336,7 +335,6 @@ module.exports = function (grunt) {
       'clean:dist',
       'copy:hangar',
       'copy:dist',
-      // 'folder_list',
       'shell:development',
       'string-replace:dist',
       'concurrent:server',
