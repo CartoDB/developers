@@ -18,7 +18,7 @@ section p a {
 }
 
 .header-inner {
-  padding: 64px 0 200px;
+  padding: 0px 0 120px;
   @media (max-width: $layout-mobile) {
     padding: 32px 0 64px 0;
   }
@@ -420,4 +420,8 @@ color:$docs-green;
 .box-link:hover {
   box-shadow: 0 1px 5px rgba(0, 0, 0, 0.15);
   text-decoration: none;
+}
+
+.is-txtCenter {
+  text-align: center;
 }
