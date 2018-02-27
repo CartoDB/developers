@@ -82,6 +82,11 @@ module.exports = function (grunt) {
           cwd: 'node_modules/hangar-alpha/src/js',
           src: '**/*.js',
           dest: '<%= config.tmp %><%= config.baseurl %>/js/hangaralpha'
+        },{
+          expand: true,
+          cwd: 'node_modules/hangar-alpha/src/templates',
+          src: '**/*.html',
+          dest: '<%= config.app %>/_includes/hangaralpha'
         }]
       },
       'cartojs-examples': require('./grunt-tasks/carto-js/copy-examples'),
