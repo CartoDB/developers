@@ -36,8 +36,12 @@ module.exports = function (grunt) {
       'authapi-preclone': require('./grunt-tasks/auth-api/clean-preclone'),
       'authapi-postclone': require('./grunt-tasks/auth-api/clean-postclone'),
 
-      'dataobservatory-preclone': require('./grunt-tasks/auth-api/clean-preclone'),
-      'dataobservatory-postclone': require('./grunt-tasks/auth-api/clean-postclone'),
+      'dataobservatory-preclone': require('./grunt-tasks/data-observatory/clean-preclone'),
+      'dataobservatory-postclone': require('./grunt-tasks/data-observatory/clean-postclone'),
+
+
+      'torquejs-preclone': require('./grunt-tasks/torque-js/clean-preclone'),
+      'torquejs-postclone': require('./grunt-tasks/torque-js/clean-postclone'),
     },
 
     concurrent: require('./grunt-tasks/main/concurrent'),
@@ -291,10 +295,10 @@ module.exports = function (grunt) {
 
 /* TORQUEJS TASK ROUTINE */
   grunt.registerTask('torquejsdoc', [
-    // 'clean:cartojs-doc',
+    'clean:torquejs-preclone',
     'shell:torquejs-gitclone',
     'copy:torquejs-copy',
-    // 'clean:cartojs-postclone'
+    'clean:torquejs-postclone'
   ])
 /* End of TORQUEJS TASK ROUTINE */
 

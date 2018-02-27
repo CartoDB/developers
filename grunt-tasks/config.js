@@ -20,5 +20,23 @@ module.exports = {
       data: '/_data',
       branch: '13178AuthApiDocumentation',
       tag: ''
+    },
+     /* data-observatory config */
+    'data-observatory': {
+      repo: 'git://github.com/CartoDB/observatory-extension.git',
+      folder: 'data-observatory',
+      path: '/data-observatory',
+      data: '/_data',
+      branch: 'developer-documentation',
+      tag: ''
+    },
+    /* torque-js config */
+    'torque-js': {
+      repo: 'git://github.com/CartoDB/torque.git',
+      folder: 'torque-js',
+      path: '/torque-js',
+      data: '/_data',
+      branch: 'developer-documentation',
+      tag: ''
     }
   }

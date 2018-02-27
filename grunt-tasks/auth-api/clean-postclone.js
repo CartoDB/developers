@@ -3,7 +3,7 @@ module.exports = {
         dot: true,
         src: [
             'authapi-repo',
-            'test-authapi-repo.tar.gz',
+            'test-authapi.tar.gz',
         ]
     }]
 }
