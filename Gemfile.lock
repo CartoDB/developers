@@ -8,6 +8,7 @@ GEM
       tzinfo (~> 1.1)
     addressable (2.5.2)
       public_suffix (>= 2.0.2, < 4.0)
+    byebug (10.0.0)
     colorator (1.1.0)
     colorize (0.8.1)
     concurrent-ruby (1.0.5)
@@ -91,13 +92,14 @@ PLATFORMS
   ruby
 
 DEPENDENCIES
+  byebug
   html-proofer
   jekyll (= 3.4.5)
   jekyll-avatar
   jekyll-gist
   jekyll-paginate
   jekyll-redirect-from
-  kramdown
+  kramdown (= 1.16.2)
 
 BUNDLED WITH
-   1.16.0
+   1.16.1

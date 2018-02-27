@@ -145,6 +145,10 @@ module.exports = function (grunt) {
 
       'torquejs-gitclone': require('./grunt-tasks/torque-js/shell-gitclone'),
 
+      'onpremise-gitclone': require('./grunt-tasks/on-premise/shell-gitclone'),
+
+      'onpremise-doc': require('./grunt-tasks/on-premise/shell-doc'),
+
     },
 
     'string-replace': {
