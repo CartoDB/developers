@@ -1,5 +1,5 @@
-<header class="header js-Header is-bgBaseGrey" style="{% if page.url == '/' %}background-image:url('{{site.baseurl}}/img/global-home-background.png');background-repeat: repeat;background-position: 90% 65%;{%endif%}">
-  
+<header class="header js-Header is-bgBaseGrey" style="{% if page.url == '/'' %} background-image:url('{{site.baseurl}}/img/global-home-background.png');background-repeat: no-repeat;background-position: 51% 250%;padding-bottom:150px; {%endif%}">
+
   {% include navbar.html %}
 
   {% if page.url == "/" %}
