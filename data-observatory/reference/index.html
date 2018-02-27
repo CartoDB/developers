@@ -1,0 +1,2572 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-20934186-25"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'UA-20934186-25');
+  </script>
+
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Documentation — CARTO</title>
+  <meta name="description" content="Documentation - CARTO
+">
+
+  <link rel="stylesheet" href="/documentation/css/main.f48b4874.css">
+  <link rel="canonical" href="https://carto.com/documentation/data-observatory/reference/">
+  <link rel="alternate" type="application/rss+xml" title="Documentation — CARTO" href="https://carto.com/documentation/feed.xml">
+
+  <meta property="og:title" content="Documentation — CARTO"/>
+  <meta property="og:description" content="Documentation - CARTO
+">
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="/documentation/"/>
+<!--   <meta property="og:image" content="/documentation/img/carto-icon.png"/> -->
+  <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700' rel='stylesheet' type='text/css'>
+  <link href='https://fonts.googleapis.com/css?family=Montserrat:400,500,600,700' rel='stylesheet' type='text/css'>
+  <link href='https://fonts.googleapis.com/css?family=Overpass+Mono:300,400,600,700' rel='stylesheet' type='text/css'>
+</head>
+
+
+  <body class="">
+   <header class="header js-Header is-bgBaseGrey" style="">
+
+  <div class="grid">
+<div class="grid-cell grid-cell--col2"></div>
+<nav class="Navbar js-Navbar grid-cell grid-cell--col8 is-bgBaseGrey">
+  <div class="Navbar-inner">
+    <div class="Navbar-header">
+      <a class="Logo js-Navbar-logo u-rspace--40" href="/documentation/">
+        <div class="Logo--negative">
+          <img src="/documentation/img/logo-developer-center.ae2b8606.svg" class="u-rspace--4">
+        </div>
+        <div class="Logo--positive">
+          <svg width="92px" height="36px" viewBox="0 0 92 36" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+    <g id="Logo-Scale-Positive" transform="translate(-162.000000, -282.000000)" fill="#162945">
+      <g id="logo_carto_p_36" transform="translate(162.000000, 282.000000)">
+          <path d="M74,36 C83.9411255,36 92,27.9411255 92,18 C92,8.0588745 83.9411255,0 74,0 C64.0588745,0 56,8.0588745 56,18 C56,27.9411255 64.0588745,36 74,36 Z" id="halo" fill-opacity="0.100000001"></path>
+          <path d="M6.25280899,23.981602 C8.76747566,23.981602 10.220757,22.882802 11.2984713,21.390402 L8.9144367,19.684802 C8.22861851,20.521202 7.52647133,21.078802 6.33445401,21.078802 C4.73421159,21.078802 3.60751029,19.734002 3.60751029,18.012002 L3.60751029,17.979202 C3.60751029,16.306402 4.73421159,14.928802 6.33445401,14.928802 C7.4284973,14.928802 8.1796315,15.470002 8.83279168,16.273602 L11.2168263,14.420402 C10.204428,13.026402 8.70215964,12.042402 6.36711202,12.042402 C2.9053631,12.042402 0.358038428,14.666402 0.358038428,18.012002 L0.358038428,18.044802 C0.358038428,21.472402 2.98700813,23.981602 6.25280899,23.981602 L6.25280899,23.981602 Z M16.732047,23.752002 L20.0468349,23.752002 L20.8632851,21.685602 L25.2884453,21.685602 L26.1048955,23.752002 L29.5013284,23.752002 L24.6352851,12.190002 L21.5817613,12.190002 L16.732047,23.752002 Z M21.7940384,19.209202 L23.0840297,15.962002 L24.357692,19.209202 L21.7940384,19.209202 Z M35.6697093,23.752002 L38.8375361,23.752002 L38.8375361,20.275202 L40.2418305,20.275202 L42.5442201,23.752002 L46.1855881,23.752002 L43.4586443,19.750402 C44.8792677,19.143602 45.810021,17.979202 45.810021,16.208002 L45.810021,16.175202 C45.810021,15.043602 45.4671119,14.174402 44.7976227,13.502002 C44.0301595,12.731202 42.8218132,12.272002 41.0746097,12.272002 L35.6697093,12.272002 L35.6697093,23.752002 Z M38.8375361,17.782402 L38.8375361,15.010802 L40.9276487,15.010802 C41.9727049,15.010802 42.6421941,15.470002 42.6421941,16.388402 L42.6421941,16.421202 C42.6421941,17.257602 42.005363,17.782402 40.9439777,17.782402 L38.8375361,17.782402 Z M55.2605317,23.752002 L58.4283585,23.752002 L58.4283585,15.060002 L61.8574495,15.060002 L61.8574495,12.272002 L51.8477698,12.272002 L51.8477698,15.060002 L55.2605317,15.060002 L55.2605317,23.752002 Z M74,24 C77.3137085,24 80,21.3137085 80,18 C80,14.6862915 77.3137085,12 74,12 C70.6862915,12 68,14.6862915 68,18 C68,21.3137085 70.6862915,24 74,24 Z" id="logotype"></path>
+      </g>
+    </g>
+  </g>
+</svg>
+
+        </div>
+      </a>
+
+  <div class="Navbar-buttonMenu js-Navbar-button">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+
+<!--Navbar mobile -->
+  <div class="NavbarMobile js-Navbar js-Navbar-mobile">
+    <ul class="NavbarMobile-collapse js-ScrollbarY">
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/" class="Navbar-link">
+          <span class="title u-negative">Overview</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/guides/quickstart/" class="Navbar-link">
+          <span class="title u-negative">Guides</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/reference/" class="Navbar-link">
+          <span class="title u-negative">Reference</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/examples/" class="Navbar-link">
+          <span class="title u-negative">Examples</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/support/" class="Navbar-link">
+          <span class="title u-negative">Support</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <div class="Navbar-buttonMenu ctas-menu desktopTablet">
+      <ul class="Navbar-list u-tspace--8">
+        <li class="Navbar-item">
+          <a href="/documentation/" class="Navbar-link title is-regular is-small">
+          Docs
+          <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"> <polygon id="Chevron" fill="#FFFFFF" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon> </svg>
+          </a>
+        </li>
+    
+        <li class="Navbar-item">
+          <a href="/documentation/fundamentals/" class="Navbar-link title is-regular is-small">
+            Fundamentals
+            <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"> <polygon id="Chevron" fill="#FFFFFF" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon> </svg>
+          </a>
+        </li>
+        <li><a class="is-txtWhite is-regular" href="https://carto.com/pricing/"><span>Request API Key</span></a></li>
+        <li class="u-lspace--24"><input placeholder="Search in docs…" type="search" id="Search" class="Search-input js-Search-input"></li>
+      </ul>
+  </div>
+
+  <!-- End Navbar mobile -->
+</nav>
+</div>
+
+  
+     
+    
+      <div class="small-header bgSoftGrey">
+    <div class="grid container u-noPadding">
+      <div class="grid-cell grid-cell--col10">
+        <h1 class="title is-subheader u-vspace--12"><a href="/documentation/data-observatory/"><img src="/documentation/img/icon-catalog.03edecb3.svg" width="48" height="48" class="u-rspace--8"/> Data Observatory v1</a></h1>
+        <p class="is-caption is-txtSoftGrey u-vspace--40">Access to a catalog of analyzed data methods, and apply the results to your own datasets.</p>
+      </div>
+      <div class="grid-cell grid-cell--col12">
+        <div class="Navbar-collapse menu-subhome">
+          <ul class="Navbar-list grid-cell--col10">
+            <li class="Navbar-item ">
+              <a href="/documentation/data-observatory/" class="Navbar-link title is-caption is-regular">Overview</a>
+            </li>
+
+            <li class="Navbar-item ">
+              <a href="/documentation/data-observatory/guides/quickstart/" class="Navbar-link title is-caption is-regular">Guides</a>
+            </li>
+
+            <li class="Navbar-item is-currentBlack">
+              <a href="/documentation/data-observatory/reference/" class="Navbar-link title is-caption is-regular">Catalog</a>
+            </li>
+
+            <li class="Navbar-item ">
+              <a href="/documentation/data-observatory/examples/" class="Navbar-link title is-caption is-regular">Examples</a>
+            </li>
+
+            <li class="Navbar-item ">
+              <a href="/documentation/data-observatory/support/" class="Navbar-link title is-caption is-regular">Support</a>
+            </li>
+          </ul>
+      </div>
+    </div>
+  </div>
+    
+  
+</header>
+
+
+
+   <div class="grid grid-wrapper">
+    <div class="grid grid-wrapper">
+  <!-- SIDEBAR -->
+  <div class="grid-cell grid-cell--col2 sidebar desktopTablet">
+  </div>
+
+  <!-- CONTENT -->
+  <div class="grid-cell grid-cell--col10 content grid-cell--col12--tablet">
+  	
+  		
+		
+  			# Measures Functions
+
+<p><a href="https://carto.com/docs/carto-engine/data/overview/#measures-methods">Data Observatory Measures</a> are the numerical location data you can access. The measure functions allow you to access individual measures to augment your own data or integrate in your analysis workflows. Measures are used by sending an identifier or a geometry (point or polygon) and receiving back a measure (an absolute value) for that location.</p>
+
+<p>There are hundreds of measures and the list is growing with each release. You can currently discover and learn about measures contained in the Data Observatory by downloading our <a href="https://cartodb.github.io/bigmetadata/index.html">Data Catalog</a>.</p>
+
+<p>You can <a href="https://carto.com/docs/carto-engine/data/accessing">access</a> measures through CARTO Builder. The same methods will work if you are using the CARTO Engine to develop your application. We <a href="https://carto.com/docs/carto-engine/data/accessing/#best-practices">encourage you</a> to use table modifying methods (UPDATE and INSERT) over dynamic methods (SELECT).</p>
+
+<h2 id="obs_getuscensusmeasurepoint-geometry-measure_name-text">OBS_GetUSCensusMeasure(point geometry, measure_name text)</h2>
+
+<p>The <code class="highlighter-rouge">OBS_GetUSCensusMeasure(point, measure_name)</code> function returns a measure based on a subset of the US Census variables at a point location. The <code class="highlighter-rouge">OBS_GetUSCensusMeasure</code> function is limited to only a subset of all measures that are available in the Data Observatory. To access the full list, use measure IDs with the <code class="highlighter-rouge">OBS_GetMeasure</code> function below.</p>
+
+<h4 id="arguments">Arguments</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>point</td>
+      <td>a WGS84 point geometry (the_geom)</td>
+    </tr>
+    <tr>
+      <td>measure_name</td>
+      <td>a human-readable name of a US Census variable. The list of measure_names is <a href="https://carto.com/docs/carto-engine/data/glossary/#obsgetuscensusmeasure-names-table">available in the Glossary</a>.</td>
+    </tr>
+    <tr>
+      <td>normalize</td>
+      <td>for measures that are <strong>sums</strong> (e.g. population) the default normalization is ‘area’ and response comes back as a rate per square kilometer. Other options are ‘denominator’, which will use the denominator specified in the <a href="https://cartodb.github.io/bigmetadata/index.html">Data Catalog</a> (optional)</td>
+    </tr>
+    <tr>
+      <td>boundary_id</td>
+      <td>source of geometries to pull measure from (e.g., ‘us.census.tiger.census_tract’)</td>
+    </tr>
+    <tr>
+      <td>time_span</td>
+      <td>time span of interest (e.g., 2010 - 2014)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="returns">Returns</h4>
+
+<p>A NUMERIC value</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>value</td>
+      <td>the raw or normalized measure</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="example">Example</h4>
+
+<p>Add a measure to an empty numeric column based on point locations in your table.</p>
+
+<pre><code class="language-SQL">UPDATE tablename
+SET total_population = OBS_GetUSCensusMeasure(the_geom, 'Total Population')
+</code></pre>
+
+<h2 id="obs_getuscensusmeasurepolygon-geometry-measure_name-text">OBS_GetUSCensusMeasure(polygon geometry, measure_name text)</h2>
+
+<p>The <code class="highlighter-rouge">OBS_GetUSCensusMeasure(polygon, measure_name)</code> function returns a measure based on a subset of the US Census variables within a given polygon. The <code class="highlighter-rouge">OBS_GetUSCensusMeasure</code> function is limited to only a subset of all measures that are available in the Data Observatory. To access the full list, use the <code class="highlighter-rouge">OBS_GetMeasure</code> function below.</p>
+
+<h4 id="arguments-1">Arguments</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>polygon</td>
+      <td>a WGS84 polygon geometry (the_geom)</td>
+    </tr>
+    <tr>
+      <td>measure_name</td>
+      <td>a human readable string name of a US Census variable. The list of measure_names is <a href="https://carto.com/docs/carto-engine/data/glossary/#obsgetuscensusmeasure-names-table">available in the Glossary</a>.</td>
+    </tr>
+    <tr>
+      <td>normalize</td>
+      <td>for measures that are <strong>sums</strong> (e.g. population) the default normalization is ‘none’ and response comes back as a raw value. Other options are ‘denominator’, which will use the denominator specified in the <a href="https://cartodb.github.io/bigmetadata/index.html">Data Catalog</a> (optional)</td>
+    </tr>
+    <tr>
+      <td>boundary_id</td>
+      <td>source of geometries to pull measure from (e.g., ‘us.census.tiger.census_tract’)</td>
+    </tr>
+    <tr>
+      <td>time_span</td>
+      <td>time span of interest (e.g., 2010 - 2014)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="returns-1">Returns</h4>
+
+<p>A NUMERIC value</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>value</td>
+      <td>the raw or normalized measure</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="example-1">Example</h4>
+
+<p>Add a measure to an empty numeric column based on polygons in your table</p>
+
+<pre><code class="language-SQL">UPDATE tablename
+SET local_male_population = OBS_GetUSCensusMeasure(the_geom, 'Male Population')
+</code></pre>
+
+<h2 id="obs_getmeasurepoint-geometry-measure_id-text">OBS_GetMeasure(point geometry, measure_id text)</h2>
+
+<p>The <code class="highlighter-rouge">OBS_GetMeasure(point, measure_id)</code> function returns any Data Observatory measure at a point location. You can browse all available Measures in the <a href="https://cartodb.github.io/bigmetadata/index.html">Catalog</a>.</p>
+
+<h4 id="arguments-2">Arguments</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>point</td>
+      <td>a WGS84 point geometry (the_geom)</td>
+    </tr>
+    <tr>
+      <td>measure_id</td>
+      <td>a measure identifier from the Data Observatory (<a href="https://cartodb.github.io/bigmetadata/observatory.pdf">see available measures</a>). It is important to note that these are different than ‘measure_name’ used in the Census based functions above.</td>
+    </tr>
+    <tr>
+      <td>normalize</td>
+      <td>for measures that are <strong>sums</strong> (e.g. population) the default normalization is ‘area’ and response comes back as a rate per square kilometer. The other option is ‘denominator’, which will use the denominator specified in the <a href="https://cartodb.github.io/bigmetadata/index.html">Data Catalog</a>. (optional)</td>
+    </tr>
+    <tr>
+      <td>boundary_id</td>
+      <td>source of geometries to pull measure from (e.g., ‘us.census.tiger.census_tract’)</td>
+    </tr>
+    <tr>
+      <td>time_span</td>
+      <td>time span of interest (e.g., 2010 - 2014)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="returns-2">Returns</h4>
+
+<p>A NUMERIC value</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>value</td>
+      <td>the raw or normalized measure</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="example-2">Example</h4>
+
+<p>Add a measure to an empty numeric column based on point locations in your table</p>
+
+<pre><code class="language-SQL">UPDATE tablename
+SET median_home_value_sqft = OBS_GetMeasure(the_geom, 'us.zillow.AllHomes_MedianValuePerSqft')
+</code></pre>
+
+<h2 id="obs_getmeasurepolygon-geometry-measure_id-text">OBS_GetMeasure(polygon geometry, measure_id text)</h2>
+
+<p>The <code class="highlighter-rouge">OBS_GetMeasure(polygon, measure_id)</code> function returns any Data Observatory measure calculated within a polygon.</p>
+
+<h4 id="arguments-3">Arguments</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>polygon_geometry</td>
+      <td>a WGS84 polygon geometry (the_geom)</td>
+    </tr>
+    <tr>
+      <td>measure_id</td>
+      <td>a measure identifier from the Data Observatory (<a href="https://cartodb.github.io/bigmetadata/observatory.pdf">see available measures</a>)</td>
+    </tr>
+    <tr>
+      <td>normalize</td>
+      <td>for measures that are <strong>sums</strong> (e.g. population) the default normalization is ‘none’ and response comes back as a raw value. Other options are ‘denominator’, which will use the denominator specified in the <a href="https://cartodb.github.io/bigmetadata/index.html">Data Catalog</a> (optional)</td>
+    </tr>
+    <tr>
+      <td>boundary_id</td>
+      <td>source of geometries to pull measure from (e.g., ‘us.census.tiger.census_tract’)</td>
+    </tr>
+    <tr>
+      <td>time_span</td>
+      <td>time span of interest (e.g., 2010 - 2014)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="returns-3">Returns</h4>
+
+<p>A NUMERIC value</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>value</td>
+      <td>the raw or normalized measure</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="example-3">Example</h4>
+
+<p>Add a measure to an empty column based on polygons in your table</p>
+
+<pre><code class="language-SQL">UPDATE tablename
+SET household_count = OBS_GetMeasure(the_geom, 'us.census.acs.B11001001')
+</code></pre>
+
+<h4 id="errors">Errors</h4>
+
+<ul>
+  <li>If an unrecognized normalization type is input, raises error: <code class="highlighter-rouge">'Only valid inputs for "normalize" are "area" (default) and "denominator".</code></li>
+</ul>
+
+<h2 id="obs_getmeasurebyidgeom_ref-text-measure_id-text-boundary_id-text">OBS_GetMeasureById(geom_ref text, measure_id text, boundary_id text)</h2>
+
+<p>The <code class="highlighter-rouge">OBS_GetMeasureById(geom_ref, measure_id, boundary_id)</code> function returns any Data Observatory measure that corresponds to the boundary in <code class="highlighter-rouge">boundary_id</code> that has a geometry reference of <code class="highlighter-rouge">geom_ref</code>.</p>
+
+<h4 id="arguments-4">Arguments</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>geom_ref</td>
+      <td>a geometry reference (e.g., a US Census geoid)</td>
+    </tr>
+    <tr>
+      <td>measure_id</td>
+      <td>a measure identifier from the Data Observatory (<a href="https://cartodb.github.io/bigmetadata/observatory.pdf">see available measures</a>)</td>
+    </tr>
+    <tr>
+      <td>boundary_id</td>
+      <td>source of geometries to pull measure from (e.g., ‘us.census.tiger.census_tract’)</td>
+    </tr>
+    <tr>
+      <td>time_span (optional)</td>
+      <td>time span of interest (e.g., 2010 - 2014). If <code class="highlighter-rouge">NULL</code> is passed, the measure from the most recent data will be used.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="returns-4">Returns</h4>
+
+<p>A NUMERIC value</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>value</td>
+      <td>the raw measure associated with <code class="highlighter-rouge">geom_ref</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="example-4">Example</h4>
+
+<p>Add a measure to an empty column based on county geoids in your table</p>
+
+<pre><code class="language-SQL">UPDATE tablename
+SET household_count = OBS_GetMeasureById(geoid_column, 'us.census.acs.B11001001', 'us.census.tiger.county')
+</code></pre>
+
+<h4 id="errors-1">Errors</h4>
+
+<ul>
+  <li>Returns <code class="highlighter-rouge">NULL</code> if there is a mismatch between the geometry reference and the boundary id such as using the geoid of a county with the boundary of block groups</li>
+</ul>
+
+<h2 id="obs_getcategorypoint-geometry-category_id-text">OBS_GetCategory(point geometry, category_id text)</h2>
+
+<p>The <code class="highlighter-rouge">OBS_GetCategory(point, category_id)</code> function returns any Data Observatory Category value at a point location. The Categories available are currently limited to Segmentation categories. See the Segmentation section of the <a href="https://cartodb.github.io/bigmetadata/index.html">Catalog</a> for more detail.</p>
+
+<h4 id="arguments-5">Arguments</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>point</td>
+      <td>a WGS84 point geometry (the_geom)</td>
+    </tr>
+    <tr>
+      <td>category_id</td>
+      <td>a category identifier from the Data Observatory (<a href="https://cartodb.github.io/bigmetadata/observatory.pdf">see available measures</a>).</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="returns-5">Returns</h4>
+
+<p>A TEXT value</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>value</td>
+      <td>a text based category found at the supplied point</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="example-5">Example</h4>
+
+<p>Add the Category to an empty column text column based on point locations in your table</p>
+
+<pre><code class="language-SQL">UPDATE tablename
+SET segmentation = OBS_GetCategory(the_geom, 'us.census.spielman_singleton_segments.X55')
+</code></pre>
+
+<h2 id="obs_getmetaextent-geometry-metadata-json-max_timespan_rank-max_score_rank-target_geoms">OBS_GetMeta(extent geometry, metadata json, max_timespan_rank, max_score_rank, target_geoms)</h2>
+
+<p>The <code class="highlighter-rouge">OBS_GetMeta(extent, metadata)</code> function returns a completed Data
+Observatory metadata JSON Object for use in <code class="highlighter-rouge">OBS_GetData(geomvals,
+metadata)</code> or <code class="highlighter-rouge">OBS_GetData(ids, metadata)</code>.  It is not possible to pass
+metadata to those functions if it is not processed by <code class="highlighter-rouge">OBS_GetMeta(extent,
+metadata)</code> first.</p>
+
+<p><code class="highlighter-rouge">OBS_GetMeta</code> makes it possible to automatically select appropriate timespans
+and boundaries for the measurement you want.</p>
+
+<h4 id="arguments-6">Arguments</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>extent</td>
+      <td>A geometry of the extent of the input geometries</td>
+    </tr>
+    <tr>
+      <td>metadata</td>
+      <td>A JSON array composed of metadata input objects.  Each indicates one desired measure for an output column, and optionally additional parameters about that column</td>
+    </tr>
+    <tr>
+      <td>num_timespan_options</td>
+      <td>How many historical time periods to include.  Defaults to 1</td>
+    </tr>
+    <tr>
+      <td>num_score_options</td>
+      <td>How many alternative boundary levels to include.  Defaults to 1</td>
+    </tr>
+    <tr>
+      <td>target_geoms</td>
+      <td>Target number of geometries.  Boundaries with close to this many objects within <code class="highlighter-rouge">extent</code> will be ranked highest.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The schema of the metadata input objects are as follows:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Metadata Input Key</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>numer_id</td>
+      <td>The identifier for the desired measurement.  If left blank, but a <code class="highlighter-rouge">geom_id</code> is specified, the column will return a geometry instead of a measurement.</td>
+    </tr>
+    <tr>
+      <td>geom_id</td>
+      <td>Identifier for a desired geographic boundary level to use when calculating measures.  Will be automatically assigned if undefined.  If defined but <code class="highlighter-rouge">numer_id</code> is blank, then the column will return a geometry instead of a measurement.</td>
+    </tr>
+    <tr>
+      <td>normalization</td>
+      <td>The desired normalization.  One of ‘area’, ‘prenormalized’, or ‘denominated’.  ‘Area’ will normalize the measure per square kilometer, ‘prenormalized’ will return the original value, and ‘denominated’ will normalize by a denominator.  Ignored if this metadata object specifies a geometry.</td>
+    </tr>
+    <tr>
+      <td>denom_id</td>
+      <td>Identifier for a desired normalization column in case <code class="highlighter-rouge">normalization</code> is ‘denominated’.  Will be automatically assigned if necessary.  Ignored if this metadata object specifies a geometry.</td>
+    </tr>
+    <tr>
+      <td>numer_timespan</td>
+      <td>The desired timespan for the measurement.  Defaults to most recent timespan available if left unspecified.</td>
+    </tr>
+    <tr>
+      <td>geom_timespan</td>
+      <td>The desired timespan for the geometry.  Defaults to timespan matching numer_timespan if left unspecified.</td>
+    </tr>
+    <tr>
+      <td>target_area</td>
+      <td>Instead of aiming to have <code class="highlighter-rouge">target_geoms</code> in the area of the geometry passed as <code class="highlighter-rouge">extent</code>, fill this area.  Unit is square degrees WGS84.  Set this to <code class="highlighter-rouge">0</code> if you want to use the smallest source geometry for this element of metadata, for example if you’re passing in points.</td>
+    </tr>
+    <tr>
+      <td>target_geoms</td>
+      <td>Override global <code class="highlighter-rouge">target_geoms</code> for this element of metadata</td>
+    </tr>
+    <tr>
+      <td>max_timespan_rank</td>
+      <td>Only include timespans of this recency (for example, <code class="highlighter-rouge">1</code> is only the most recent timespan). No limit by default</td>
+    </tr>
+    <tr>
+      <td>max_score_rank</td>
+      <td>Only include boundaries of this relevance (for example, <code class="highlighter-rouge">1</code> is the most relevant boundary).  Is <code class="highlighter-rouge">1</code> by default</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="returns-6">Returns</h4>
+
+<p>A JSON array composed of metadata output objects.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>meta</td>
+      <td>A JSON array with completed metadata for the requested data, including all keys below</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The schema of the metadata output objects are as follows.  You should pass this
+array as-is to <code class="highlighter-rouge">OBS_GetData</code>.  If you modify any values the function will
+fail.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Metadata Output Key</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>suggested_name</td>
+      <td>A suggested column name for adding this to an existing table</td>
+    </tr>
+    <tr>
+      <td>numer_id</td>
+      <td>Identifier for desired measurement</td>
+    </tr>
+    <tr>
+      <td>numer_timespan</td>
+      <td>Timespan that will be used of the desired measurement</td>
+    </tr>
+    <tr>
+      <td>numer_name</td>
+      <td>Human-readable name of desired measure</td>
+    </tr>
+    <tr>
+      <td>numer_description</td>
+      <td>Long human-readable description of the desired measure</td>
+    </tr>
+    <tr>
+      <td>numer_t_description</td>
+      <td>Further information about the source table</td>
+    </tr>
+    <tr>
+      <td>numer_type</td>
+      <td>PostgreSQL/PostGIS type of desired measure</td>
+    </tr>
+    <tr>
+      <td>numer_colname</td>
+      <td>Internal identifier for column name</td>
+    </tr>
+    <tr>
+      <td>numer_tablename</td>
+      <td>Internal identifier for table</td>
+    </tr>
+    <tr>
+      <td>numer_geomref_colname</td>
+      <td>Internal identifier for geomref column name</td>
+    </tr>
+    <tr>
+      <td>denom_id</td>
+      <td>Identifier for desired normalization</td>
+    </tr>
+    <tr>
+      <td>denom_timespan</td>
+      <td>Timespan that will be used of the desired normalization</td>
+    </tr>
+    <tr>
+      <td>denom_name</td>
+      <td>Human-readable name of desired measure’s normalization</td>
+    </tr>
+    <tr>
+      <td>denom_description</td>
+      <td>Long human-readable description of the desired measure’s normalization</td>
+    </tr>
+    <tr>
+      <td>denom_t_description</td>
+      <td>Further information about the source table</td>
+    </tr>
+    <tr>
+      <td>denom_type</td>
+      <td>PostgreSQL/PostGIS type of desired measure’s normalization</td>
+    </tr>
+    <tr>
+      <td>denom_colname</td>
+      <td>Internal identifier for normalization column name</td>
+    </tr>
+    <tr>
+      <td>denom_tablename</td>
+      <td>Internal identifier for normalization table</td>
+    </tr>
+    <tr>
+      <td>denom_geomref_colname</td>
+      <td>Internal identifier for normalization geomref column name</td>
+    </tr>
+    <tr>
+      <td>geom_id</td>
+      <td>Identifier for desired boundary geometry</td>
+    </tr>
+    <tr>
+      <td>geom_timespan</td>
+      <td>Timespan that will be used of the desired boundary geometry</td>
+    </tr>
+    <tr>
+      <td>geom_name</td>
+      <td>Human-readable name of desired boundary geometry</td>
+    </tr>
+    <tr>
+      <td>geom_description</td>
+      <td>Long human-readable description of the desired boundary geometry</td>
+    </tr>
+    <tr>
+      <td>geom_t_description</td>
+      <td>Further information about the source table</td>
+    </tr>
+    <tr>
+      <td>geom_type</td>
+      <td>PostgreSQL/PostGIS type of desired boundary geometry</td>
+    </tr>
+    <tr>
+      <td>geom_colname</td>
+      <td>Internal identifier for boundary geometry column name</td>
+    </tr>
+    <tr>
+      <td>geom_tablename</td>
+      <td>Internal identifier for boundary geometry table</td>
+    </tr>
+    <tr>
+      <td>geom_geomref_colname</td>
+      <td>Internal identifier for boundary geometry ref column name</td>
+    </tr>
+    <tr>
+      <td>timespan_rank</td>
+      <td>Ranking of this measurement by time, most recent is 1, second most recent 2, etc.</td>
+    </tr>
+    <tr>
+      <td>score</td>
+      <td>The score of this measurement’s boundary compared to the <code class="highlighter-rouge">extent</code> and <code class="highlighter-rouge">target_geoms</code> passed in.  Between 0 and 100.</td>
+    </tr>
+    <tr>
+      <td>score_rank</td>
+      <td>The ranking of this measurement’s boundary, highest ranked is 1, second is 2, etc.</td>
+    </tr>
+    <tr>
+      <td>numer_aggregate</td>
+      <td>The aggregate type of the numerator, either <code class="highlighter-rouge">sum</code>, <code class="highlighter-rouge">average</code>, <code class="highlighter-rouge">median</code>, or blank</td>
+    </tr>
+    <tr>
+      <td>denom_aggregate</td>
+      <td>The aggregate type of the denominator, either <code class="highlighter-rouge">sum</code>, <code class="highlighter-rouge">average</code>, <code class="highlighter-rouge">median</code>, or blank</td>
+    </tr>
+    <tr>
+      <td>normalization</td>
+      <td>The sort of normalization that will be used for this measure, either <code class="highlighter-rouge">area</code>, <code class="highlighter-rouge">predenominated</code>, or <code class="highlighter-rouge">denominated</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="examples">Examples</h4>
+
+<p>Obtain metadata that can augment with one additional column of US population
+data, using a boundary relevant for the geometry provided and latest timespan.
+Limit to only the most recent column most relevant to the extent &amp; density of
+input geometries in <code class="highlighter-rouge">tablename</code>.</p>
+
+<pre><code class="language-SQL">SELECT OBS_GetMeta(
+  ST_SetSRID(ST_Extent(the_geom), 4326),
+  '[{"numer_id": "us.census.acs.B01003001"}]',
+  1, 1,
+  COUNT(*)
+) FROM tablename
+</code></pre>
+
+<p>Obtain metadata that can augment with one additional column of US population
+data, using census tract boundaries.</p>
+
+<pre><code class="language-SQL">SELECT OBS_GetMeta(
+  ST_SetSRID(ST_Extent(the_geom), 4326),
+  '[{"numer_id": "us.census.acs.B01003001", "geom_id": "us.census.tiger.census_tract"}]',
+  1, 1,
+  COUNT(*)
+) FROM tablename
+</code></pre>
+
+<p>Obtain metadata that can augment with two additional columns, one for total
+population and one for male population.</p>
+
+<pre><code class="language-SQL">SELECT OBS_GetMeta(
+  ST_SetSRID(ST_Extent(the_geom), 4326),
+  '[{"numer_id": "us.census.acs.B01003001"}, {"numer_id": "us.census.acs.B01001002"}]',
+  1, 1,
+  COUNT(*)
+) FROM tablename
+</code></pre>
+
+<h2 id="obs_metadatavalidationextent-geometry-geometry_type-text-metadata-json-target_geoms">OBS_MetadataValidation(extent geometry, geometry_type text, metadata json, target_geoms)</h2>
+
+<p>The <code class="highlighter-rouge">OBS_MetadataValidation</code> function performs a validation check over the known issues using the extent, type of geometry, and metadata that is being used in the <code class="highlighter-rouge">OBS_GetMeta</code> function.</p>
+
+<h4 id="arguments-7">Arguments</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>extent</td>
+      <td>A geometry of the extent of the input geometries</td>
+    </tr>
+    <tr>
+      <td>geometry_type</td>
+      <td>The geometry type of the source data</td>
+    </tr>
+    <tr>
+      <td>metadata</td>
+      <td>A JSON array composed of metadata input objects. Each indicates one desired measure for an output column, and optional additional parameters about that column</td>
+    </tr>
+    <tr>
+      <td>target_geoms</td>
+      <td>Target number of geometries. Boundaries with close to this many objects within <code class="highlighter-rouge">extent</code> will be ranked highest</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The schema of the metadata input objects are as follows:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Metadata Input Key</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>numer_id</td>
+      <td>The identifier for the desired measurement. If left blank, a <code class="highlighter-rouge">geom_id</code> is specified and the column returns a geometry, instead of a measurement</td>
+    </tr>
+    <tr>
+      <td>geom_id</td>
+      <td>Identifier for a desired geographic boundary level used to calculate measures. If undefined, this is automatically assigned. If defined, <code class="highlighter-rouge">numer_id</code> is blank and the column returns a geometry, instead of a measurement</td>
+    </tr>
+    <tr>
+      <td>normalization</td>
+      <td>The desired normalization. One of ‘area’, ‘prenormalized’, or ‘denominated’.  ‘Area’ will normalize the measure per square kilometer, ‘prenormalized’ will return the original value, and ‘denominated’ will normalize by a denominator. If the metadata object specifies a geometry, this is ignored</td>
+    </tr>
+    <tr>
+      <td>denom_id</td>
+      <td>When <code class="highlighter-rouge">normalization</code> is ‘denominated’, this is the identifier for a desired normalization column. This is automatically assigned. If the metadata object specifies a geometry, this is ignored</td>
+    </tr>
+    <tr>
+      <td>numer_timespan</td>
+      <td>The desired timespan for the measurement. If left unspecified, it defaults to the most recent timespan available</td>
+    </tr>
+    <tr>
+      <td>geom_timespan</td>
+      <td>The desired timespan for the geometry. If left unspecified, it defaults to the timespan matching <code class="highlighter-rouge">numer_timespan</code></td>
+    </tr>
+    <tr>
+      <td>target_area</td>
+      <td>Instead of aiming to have <code class="highlighter-rouge">target_geoms</code> in the area of the geometry passed as <code class="highlighter-rouge">extent</code>, fill this area. Unit is square degrees WGS84. Set this to <code class="highlighter-rouge">0</code> if you want to use the smallest source geometry for this element of metadata. For example, if you are passing in points</td>
+    </tr>
+    <tr>
+      <td>target_geoms</td>
+      <td>Override global <code class="highlighter-rouge">target_geoms</code> for this element of metadata</td>
+    </tr>
+    <tr>
+      <td>max_timespan_rank</td>
+      <td>Only include timespans of this recency (For example, <code class="highlighter-rouge">1</code> is only the most recent timespan). There is no limit by default</td>
+    </tr>
+    <tr>
+      <td>max_score_rank</td>
+      <td>Only include boundaries of this relevance (for example, <code class="highlighter-rouge">1</code> is the most relevant boundary). The default is <code class="highlighter-rouge">1</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="returns-7">Returns</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>valid</td>
+      <td>A boolean field that represents if the validation was successful or not</td>
+    </tr>
+    <tr>
+      <td>errors</td>
+      <td>A text array with all possible errors</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="examples-1">Examples</h4>
+
+<p>Validate metadata with two additional columns of US census data; using a boundary relevant for the geometry provided and the latest timespan. Limited to the most recent column, and the most relevant, based on the extent and density of input geometries in <code class="highlighter-rouge">tablename</code>.</p>
+
+<pre><code class="language-SQL">SELECT OBS_MetadataValidation(
+  ST_SetSRID(ST_Extent(the_geom), 4326),
+  ST_GeometryType(the_geom),
+  '[{"numer_id": "us.census.acs.B01003001"}, {"numer_id": "us.census.acs.B01001002"}]',
+  COUNT(*)::INTEGER
+) FROM tablename
+GROUP BY ST_GeometryType(the_geom)
+</code></pre>
+
+<h2 id="obs_getdatageomvals-arraygeomval-metadata-json">OBS_GetData(geomvals array[geomval], metadata json)</h2>
+
+<p>The <code class="highlighter-rouge">OBS_GetData(geomvals, metadata)</code> function returns a measure and/or
+geometry corresponding to the <code class="highlighter-rouge">metadata</code> JSON array for each every Geometry of
+the <code class="highlighter-rouge">geomval</code> element in the <code class="highlighter-rouge">geomvals</code> array. The metadata argument must be
+obtained from <code class="highlighter-rouge">OBS_GetMeta(extent, metadata)</code>.</p>
+
+<h4 id="arguments-8">Arguments</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>geomvals</td>
+      <td>An array of <code class="highlighter-rouge">geomval</code> elements, which are obtained by casting together a <code class="highlighter-rouge">Geometry</code> and a <code class="highlighter-rouge">Numeric</code>.  This should be obtained by using <code class="highlighter-rouge">ARRAY_AGG((the_geom, cartodb_id)::geomval)</code> from the CARTO table one wishes to obtain data for.</td>
+    </tr>
+    <tr>
+      <td>metadata</td>
+      <td>A JSON array composed of metadata output objects from <code class="highlighter-rouge">OBS_GetMeta(extent, metadata)</code>.  The schema of the elements of the <code class="highlighter-rouge">metadata</code> JSON array corresponds to that of the output of <code class="highlighter-rouge">OBS_GetMeta(extent, metadata)</code>, and this argument must be obtained from that function in order for the call to be valid.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="returns-8">Returns</h4>
+
+<p>A TABLE with the following schema, where each element of the input <code class="highlighter-rouge">geomvals</code>
+array corresponds to one row:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Column</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>id</td>
+      <td>Numeric</td>
+      <td>ID corresponding to the <code class="highlighter-rouge">val</code> component of an element of the input <code class="highlighter-rouge">geomvals</code> array</td>
+    </tr>
+    <tr>
+      <td>data</td>
+      <td>JSON</td>
+      <td>A JSON array with elements corresponding to the input <code class="highlighter-rouge">metadata</code> JSON array</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Each <code class="highlighter-rouge">data</code> object has the following keys:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>value</td>
+      <td>The value of the measurement or geometry for the geometry corresponding to this row and measurement corresponding to this position in the <code class="highlighter-rouge">metadata</code> JSON array</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>To determine the appropriate cast for <code class="highlighter-rouge">value</code>, one can use the <code class="highlighter-rouge">numer_type</code>
+or <code class="highlighter-rouge">geom_type</code> key corresponding to that value in the input <code class="highlighter-rouge">metadata</code> JSON
+array.</p>
+
+<h4 id="examples-2">Examples</h4>
+
+<p>Obtain population densities for every geometry in a table, keyed by cartodb_id:</p>
+
+<pre><code class="language-SQL">WITH meta AS (
+  SELECT OBS_GetMeta(
+    ST_SetSRID(ST_Extent(the_geom), 4326),
+    '[{"numer_id": "us.census.acs.B01003001"}]',
+    1, 1, COUNT(*)
+) meta FROM tablename)
+SELECT id AS cartodb_id, (data-&gt;0-&gt;&gt;'value')::Numeric AS pop_density
+FROM OBS_GetData((SELECT ARRAY_AGG((the_geom, cartodb_id)::geomval) FROM tablename),
+                 (SELECT meta FROM meta))
+</code></pre>
+
+<p>Update a table with a blank numeric column called <code class="highlighter-rouge">pop_density</code> with population
+densities:</p>
+
+<pre><code class="language-SQL">WITH meta AS (
+  SELECT OBS_GetMeta(
+    ST_SetSRID(ST_Extent(the_geom), 4326),
+    '[{"numer_id": "us.census.acs.B01003001"}]',
+    1, 1, COUNT(*)
+) meta FROM tablename),
+data AS (
+  SELECT id AS cartodb_id, (data-&gt;0-&gt;&gt;'value')::Numeric AS pop_density
+  FROM OBS_GetData((SELECT ARRAY_AGG((the_geom, cartodb_id)::geomval) FROM tablename),
+                   (SELECT meta FROM meta)))
+UPDATE tablename
+SET pop_density = data.pop_density
+FROM data
+WHERE cartodb_id = data.id
+</code></pre>
+
+<p>Update a table with two measurements at once, population density and household
+density.  The table should already have a Numeric column <code class="highlighter-rouge">pop_density</code> and
+<code class="highlighter-rouge">household_density</code>.</p>
+
+<pre><code class="language-SQL">WITH meta AS (
+  SELECT OBS_GetMeta(
+    ST_SetSRID(ST_Extent(the_geom),4326),
+    '[{"numer_id": "us.census.acs.B01003001"},{"numer_id": "us.census.acs.B11001001"}]',
+    1, 1, COUNT(*)
+) meta from tablename),
+data AS (
+  SELECT id,
+     data-&gt;0-&gt;&gt;'value' AS pop_density,
+     data-&gt;1-&gt;&gt;'value' AS household_density
+  FROM OBS_GetData((SELECT ARRAY_AGG((the_geom, cartodb_id)::geomval) FROM tablename),
+                   (SELECT meta FROM meta)))
+UPDATE tablename
+SET pop_density = data.pop_density,
+    household_density = data.household_density
+FROM data
+WHERE cartodb_id = data.id
+</code></pre>
+
+<h2 id="obs_getdataids-arraytext-metadata-json">OBS_GetData(ids array[text], metadata json)</h2>
+
+<p>The <code class="highlighter-rouge">OBS_GetData(ids, metadata)</code> function returns a measure and/or
+geometry corresponding to the <code class="highlighter-rouge">metadata</code> JSON array for each every id of
+the <code class="highlighter-rouge">ids</code> array. The metadata argument must be obtained from
+<code class="highlighter-rouge">OBS_GetMeta(extent, metadata)</code>.  When obtaining metadata, one must include
+the <code class="highlighter-rouge">geom_id</code> corresponding to the boundary that the <code class="highlighter-rouge">ids</code> refer to.</p>
+
+<h4 id="arguments-9">Arguments</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>ids</td>
+      <td>An array of <code class="highlighter-rouge">TEXT</code> elements.  This should be obtained by using <code class="highlighter-rouge">ARRAY_AGG(col_of_geom_refs)</code> from the CARTO table one wishes to obtain data for.</td>
+    </tr>
+    <tr>
+      <td>metadata</td>
+      <td>A JSON array composed of metadata output objects from <code class="highlighter-rouge">OBS_GetMeta(extent, metadata)</code>.  The schema of the elements of the <code class="highlighter-rouge">metadata</code> JSON array corresponds to that of the output of <code class="highlighter-rouge">OBS_GetMeta(extent, metadata)</code>, and this argument must be obtained from that function in order for the call to be valid.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>For this function to work, the <code class="highlighter-rouge">metadata</code> argument must include a <code class="highlighter-rouge">geom_id</code>
+that corresponds to the ids found in <code class="highlighter-rouge">col_of_geom_refs</code>.</p>
+
+<h4 id="returns-9">Returns</h4>
+
+<p>A TABLE with the following schema, where each element of the input <code class="highlighter-rouge">ids</code> array
+corresponds to one row:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Column</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>id</td>
+      <td>Text</td>
+      <td>ID corresponding to an element of the input <code class="highlighter-rouge">ids</code> array</td>
+    </tr>
+    <tr>
+      <td>data</td>
+      <td>JSON</td>
+      <td>A JSON array with elements corresponding to the input <code class="highlighter-rouge">metadata</code> JSON array</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Each <code class="highlighter-rouge">data</code> object has the following keys:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>value</td>
+      <td>The value of the measurement or geometry for the geometry corresponding to this row and measurement corresponding to this position in the <code class="highlighter-rouge">metadata</code> JSON array</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>To determine the appropriate cast for <code class="highlighter-rouge">value</code>, one can use the <code class="highlighter-rouge">numer_type</code>
+or <code class="highlighter-rouge">geom_type</code> key corresponding to that value in the input <code class="highlighter-rouge">metadata</code> JSON
+array.</p>
+
+<h4 id="examples-3">Examples</h4>
+
+<p>Obtain population densities for every row of a table with FIPS code county IDs
+(USA).</p>
+
+<pre><code class="language-SQL">WITH meta AS (
+  SELECT OBS_GetMeta(
+    ST_SetSRID(ST_Extent(the_geom), 4326),
+    '[{"numer_id": "us.census.acs.B01003001", "geom_id": "us.census.tiger.county"}]'
+) meta FROM tablename)
+SELECT id AS fips, (data-&gt;0-&gt;&gt;'value')::Numeric AS pop_density
+FROM OBS_GetData((SELECT ARRAY_AGG(fips) FROM tablename),
+                 (SELECT meta FROM meta))
+</code></pre>
+
+<p>Update a table with population densities for every FIPS code county ID (USA).
+This table has a blank column called <code class="highlighter-rouge">pop_density</code> and fips codes stored in a
+column <code class="highlighter-rouge">fips</code>.</p>
+
+<pre><code class="language-SQL">WITH meta AS (
+  SELECT OBS_GetMeta(
+    ST_SetSRID(ST_Extent(the_geom), 4326),
+    '[{"numer_id": "us.census.acs.B01003001", "geom_id": "us.census.tiger.county"}]'
+) meta FROM tablename),
+data as (
+  SELECT id AS fips, (data-&gt;0-&gt;&gt;'value') AS pop_density
+  FROM OBS_GetData((SELECT ARRAY_AGG(fips) FROM tablename),
+                   (SELECT meta FROM meta)))
+UPDATE tablename
+SET pop_density = data.pop_density
+FROM data
+WHERE fips = data.id
+</code></pre>
+
+
+  	
+  		
+		
+  			# Boundary Functions
+
+<p>Use the following functions to retrieve <a href="https://carto.com/docs/carto-engine/data/overview/#boundary-data">Boundary</a> data. Data ranges from small areas (e.g. US Census Block Groups) to large areas (e.g. Countries). You can access boundaries by point location lookup, bounding box lookup, direct ID access and several other methods described below.</p>
+
+<p>You can <a href="https://carto.com/docs/carto-engine/data/accessing">access</a> boundaries through CARTO Builder. The same methods will work if you are using the CARTO Engine to develop your application. We <a href="https://carto.com/docs/carto-engine/data/accessing/#best-practices">encourage you</a> to use table modifying methods (UPDATE and INSERT) over dynamic methods (SELECT).</p>
+
+<h2 id="obs_getboundariesbygeometrygeom-geometry-geometry_id-text">OBS_GetBoundariesByGeometry(geom geometry, geometry_id text)</h2>
+
+<p>The <code class="highlighter-rouge">OBS_GetBoundariesByGeometry(geometry, geometry_id)</code> method returns a set of boundary geometries that intersect a supplied geometry. This can be used to find all boundaries that are within or overlap a bounding box. You have the ability to choose whether to retrieve all boundaries that intersect your supplied bounding box or only those that fall entirely inside of your bounding box.</p>
+
+<h4 id="arguments">Arguments</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>geom</td>
+      <td>a WGS84 geometry</td>
+    </tr>
+    <tr>
+      <td>geometry_id</td>
+      <td>a string identifier for a boundary geometry</td>
+    </tr>
+    <tr>
+      <td>timespan (optional)</td>
+      <td>year(s) to request from (‘NULL’ (default) gives most recent)</td>
+    </tr>
+    <tr>
+      <td>overlap_type (optional)</td>
+      <td>one of ‘<a href="http://postgis.net/docs/manual-2.2/ST_Intersects.html">intersects</a>’ (default), ‘<a href="http://postgis.net/docs/manual-2.2/ST_Contains.html">contains</a>’, or ‘<a href="http://postgis.net/docs/manual-2.2/ST_Within.html">within</a>’.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="returns">Returns</h4>
+
+<p>A table with the following columns:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Column Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>the_geom</td>
+      <td>a boundary geometry (e.g., US Census tract boundaries)</td>
+    </tr>
+    <tr>
+      <td>geom_refs</td>
+      <td>a string identifier for the geometry (e.g., geoids of US Census tracts)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>If geometries are not found for the requested <code class="highlighter-rouge">geom</code>, <code class="highlighter-rouge">geometry_id</code>, <code class="highlighter-rouge">timespan</code>, or <code class="highlighter-rouge">overlap_type</code>, then null values are returned.</p>
+
+<h4 id="example">Example</h4>
+
+<p>Insert all Census Tracts from Lower Manhattan and nearby areas within the supplied bounding box to a table named <code class="highlighter-rouge">manhattan_census_tracts</code> which has columns <code class="highlighter-rouge">the_geom</code> (geometry) and <code class="highlighter-rouge">geom_refs</code> (text).</p>
+
+<div class="language-sql highlighter-rouge"><pre class="highlight"><code><span class="k">INSERT</span> <span class="k">INTO</span> <span class="n">manhattan_census_tracts</span><span class="p">(</span><span class="n">the_geom</span><span class="p">,</span> <span class="n">geom_refs</span><span class="p">)</span>
+<span class="k">SELECT</span> <span class="o">*</span>
+<span class="k">FROM</span> <span class="n">OBS_GetBoundariesByGeometry</span><span class="p">(</span>
+       <span class="n">ST_MakeEnvelope</span><span class="p">(</span><span class="o">-</span><span class="mi">74</span><span class="p">.</span><span class="mi">0251922607</span><span class="p">,</span><span class="mi">40</span><span class="p">.</span><span class="mi">6945658517</span><span class="p">,</span>
+                      <span class="o">-</span><span class="mi">73</span><span class="p">.</span><span class="mi">9651107788</span><span class="p">,</span><span class="mi">40</span><span class="p">.</span><span class="mi">7377626342</span><span class="p">,</span>
+                      <span class="mi">4326</span><span class="p">),</span>
+       <span class="s1">'us.census.tiger.census_tract'</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<h4 id="errors">Errors</h4>
+
+<ul>
+  <li>If an <code class="highlighter-rouge">overlap_type</code> other than the valid ones listed above is entered, then an error is thrown</li>
+</ul>
+
+<h2 id="obs_getpointsbygeometrypolygon-geometry-geometry_id-text">OBS_GetPointsByGeometry(polygon geometry, geometry_id text)</h2>
+
+<p>The <code class="highlighter-rouge">OBS_GetPointsByGeometry(polygon, geometry_id)</code> method returns point geometries and their geographical identifiers that intersect (or are contained by) a bounding box polygon and lie on the surface of a boundary corresponding to the boundary with same geographical identifiers (e.g., a point that is on a census tract with the same geoid). This is a useful alternative to <code class="highlighter-rouge">OBS_GetBoundariesByGeometry</code> listed above because it returns much less data for each location.</p>
+
+<h4 id="arguments-1">Arguments</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>polygon</td>
+      <td>a bounding box or other geometry</td>
+    </tr>
+    <tr>
+      <td>geometry_id</td>
+      <td>a string identifier for a boundary geometry</td>
+    </tr>
+    <tr>
+      <td>timespan (optional)</td>
+      <td>year(s) to request from (<code class="highlighter-rouge">NULL</code> (default) gives most recent)</td>
+    </tr>
+    <tr>
+      <td>overlap_type (optional)</td>
+      <td>one of ‘<a href="http://postgis.net/docs/manual-2.2/ST_Intersects.html">intersects</a>’ (default), ‘<a href="http://postgis.net/docs/manual-2.2/ST_Contains.html">contains</a>’, or ‘<a href="http://postgis.net/docs/manual-2.2/ST_Within.html">within</a>’.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="returns-1">Returns</h4>
+
+<p>A table with the following columns:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Column Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>the_geom</td>
+      <td>a point geometry on a boundary (e.g., a point that lies on a US Census tract)</td>
+    </tr>
+    <tr>
+      <td>geom_refs</td>
+      <td>a string identifier for the geometry (e.g., the geoid of a US Census tract)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>If geometries are not found for the requested geometry, <code class="highlighter-rouge">geometry_id</code>, <code class="highlighter-rouge">timespan</code>, or <code class="highlighter-rouge">overlap_type</code>, then NULL values are returned.</p>
+
+<h4 id="example-1">Example</h4>
+
+<p>Insert points that lie on Census Tracts from Lower Manhattan and nearby areas within the supplied bounding box to a table named <code class="highlighter-rouge">manhattan_tract_points</code> which has columns <code class="highlighter-rouge">the_geom</code> (geometry) and <code class="highlighter-rouge">geom_refs</code> (text).</p>
+
+<div class="language-sql highlighter-rouge"><pre class="highlight"><code><span class="k">INSERT</span> <span class="k">INTO</span> <span class="n">manhattan_tract_points</span> <span class="p">(</span><span class="n">the_geom</span><span class="p">,</span> <span class="n">geom_refs</span><span class="p">)</span>
+<span class="k">SELECT</span> <span class="o">*</span>
+<span class="k">FROM</span> <span class="n">OBS_GetPointsByGeometry</span><span class="p">(</span>
+       <span class="n">ST_MakeEnvelope</span><span class="p">(</span><span class="o">-</span><span class="mi">74</span><span class="p">.</span><span class="mi">0251922607</span><span class="p">,</span><span class="mi">40</span><span class="p">.</span><span class="mi">6945658517</span><span class="p">,</span>
+                       <span class="o">-</span><span class="mi">73</span><span class="p">.</span><span class="mi">9651107788</span><span class="p">,</span><span class="mi">40</span><span class="p">.</span><span class="mi">7377626342</span><span class="p">,</span>
+                       <span class="mi">4326</span><span class="p">),</span>
+       <span class="s1">'us.census.tiger.census_tract'</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<h4 id="errors-1">Errors</h4>
+
+<ul>
+  <li>If a geometry other than a point is passed as the first argument, an error is thrown: <code class="highlighter-rouge">Invalid geometry type (ST_Point), expecting 'ST_MultiPolygon' or 'ST_Polygon'</code></li>
+</ul>
+
+<h2 id="obs_getboundarypoint_geometry-boundary_id">OBS_GetBoundary(point_geometry, boundary_id)</h2>
+
+<p>The <code class="highlighter-rouge">OBS_GetBoundary(point_geometry, boundary_id)</code> method returns a boundary geometry defined as overlapping the point geometry and from the desired boundary set (e.g. Census Tracts). See the <a href="https://carto.com/docs/carto-engine/data/glossary/#boundary-ids">Boundary ID Glossary</a>. This is a useful method for performing aggregations of points.</p>
+
+<h4 id="arguments-2">Arguments</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>point_geometry</td>
+      <td>a WGS84 polygon geometry (the_geom)</td>
+    </tr>
+    <tr>
+      <td>boundary_id</td>
+      <td>a boundary identifier from the <a href="https://carto.com/docs/carto-engine/data/glossary/#boundary-ids">Boundary ID Glossary</a></td>
+    </tr>
+    <tr>
+      <td>timespan (optional)</td>
+      <td>year(s) to request from (<code class="highlighter-rouge">NULL</code> (default) gives most recent)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="returns-2">Returns</h4>
+
+<p>A boundary geometry. If no value is found at the requested <code class="highlighter-rouge">boundary_id</code> or <code class="highlighter-rouge">timespan</code>, a null value is returned.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Value</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>geom</td>
+      <td>WKB geometry</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="example-2">Example</h4>
+
+<p>Overwrite a point geometry with a boundary geometry that contains it in your table</p>
+
+<pre><code class="language-SQL">UPDATE tablename
+SET the_geom = OBS_GetBoundary(the_geom, 'us.census.tiger.block_group')
+</code></pre>
+
+<h4 id="errors-2">Errors</h4>
+
+<ul>
+  <li>If a geometry other than a point is passed, an error is thrown: <code class="highlighter-rouge">Invalid geometry type (ST_Line), expecting 'ST_Point'</code></li>
+</ul>
+
+<h2 id="obs_getboundaryidpoint_geometry-boundary_id">OBS_GetBoundaryId(point_geometry, boundary_id)</h2>
+
+<p>The <code class="highlighter-rouge">OBS_GetBoundaryId(point_geometry, boundary_id)</code> returns a unique geometry_id for the boundary geometry that contains a given point geometry. See the <a href="https://carto.com/docs/carto-engine/data/glossary/#boundary-ids">Boundary ID Glossary</a>. The method can be combined with <code class="highlighter-rouge">OBS_GetBoundaryById(geometry_id)</code> to create a point aggregation workflow.</p>
+
+<h4 id="arguments-3">Arguments</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>point_geometry</td>
+      <td>a WGS84 point geometry (the_geom)</td>
+    </tr>
+    <tr>
+      <td>boundary_id</td>
+      <td>a boundary identifier from the <a href="https://carto.com/docs/carto-engine/data/glossary/#boundary-ids">Boundary ID Glossary</a></td>
+    </tr>
+    <tr>
+      <td>timespan (optional)</td>
+      <td>year(s) to request from (<code class="highlighter-rouge">NULL</code> (default) gives most recent)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="returns-3">Returns</h4>
+
+<p>A TEXT boundary geometry id. If no value is found at the requested <code class="highlighter-rouge">boundary_id</code> or <code class="highlighter-rouge">timespan</code>, a null value is returned.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Value</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>geometry_id</td>
+      <td>a string identifier of a geometry in the Boundaries</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="example-3">Example</h4>
+
+<p>Write the US Census block group geoid that contains the point geometry for every row as a new column in your table.</p>
+
+<pre><code class="language-SQL">UPDATE tablename
+SET geometry_id = OBS_GetBoundaryId(the_geom, 'us.census.tiger.block_group')
+</code></pre>
+
+<h4 id="errors-3">Errors</h4>
+
+<ul>
+  <li>If a geometry other than a point is passed, an error is thrown: <code class="highlighter-rouge">Invalid geometry type (ST_Line), expecting 'ST_Point'</code></li>
+</ul>
+
+<h2 id="obs_getboundarybyidgeometry_id-boundary_id">OBS_GetBoundaryById(geometry_id, boundary_id)</h2>
+
+<p>The <code class="highlighter-rouge">OBS_GetBoundaryById(geometry_id, boundary_id)</code> returns the boundary geometry for a unique geometry_id. A geometry_id can be found using the <code class="highlighter-rouge">OBS_GetBoundaryId(point_geometry, boundary_id)</code> method described above.</p>
+
+<h4 id="arguments-4">Arguments</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>geometry_id</td>
+      <td>a string identifier for a Boundary geometry</td>
+    </tr>
+    <tr>
+      <td>boundary_id</td>
+      <td>a boundary identifier from the <a href="https://carto.com/docs/carto-engine/data/glossary/#boundary-ids">Boundary ID Glossary</a></td>
+    </tr>
+    <tr>
+      <td>timespan (optional)</td>
+      <td>year(s) to request from (<code class="highlighter-rouge">NULL</code> (default) gives most recent)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="returns-4">Returns</h4>
+
+<p>A boundary geometry. If a geometry is not found for the requested <code class="highlighter-rouge">geometry_id</code>, <code class="highlighter-rouge">boundary_id</code>, or <code class="highlighter-rouge">timespan</code>, then a null value is returned.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>geom</td>
+      <td>a WGS84 polygon geometry</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="example-4">Example</h4>
+
+<p>Use a table of <code class="highlighter-rouge">geometry_id</code>s (e.g., geoid from the U.S. Census) to select the unique boundaries that they correspond to and insert into a table called, <code class="highlighter-rouge">overlapping_polygons</code>. This is a useful method for creating new choropleths of aggregate data.</p>
+
+<pre><code class="language-SQL">INSERT INTO overlapping_polygons (the_geom, geometry_id, point_count)
+SELECT
+  OBS_GetBoundaryById(geometry_id, 'us.census.tiger.county') As the_geom,
+  geometry_id,
+  count(*)
+FROM tablename
+GROUP BY geometry_id
+</code></pre>
+
+<h2 id="obs_getboundariesbypointandradiuspoint-geometry-radius-numeric-boundary_id-text">OBS_GetBoundariesByPointAndRadius(point geometry, radius numeric, boundary_id text)</h2>
+
+<p>The <code class="highlighter-rouge">OBS_GetBoundariesByPointAndRadius(point, radius, boundary_id)</code> method returns boundary geometries and their geographical identifiers that intersect (or are contained by) a circle centered on a point with a radius.</p>
+
+<h4 id="arguments-5">Arguments</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>point</td>
+      <td>a WGS84 point geometry</td>
+    </tr>
+    <tr>
+      <td>radius</td>
+      <td>a radius (in meters) from the center point</td>
+    </tr>
+    <tr>
+      <td>geometry_id</td>
+      <td>a string identifier for a boundary geometry</td>
+    </tr>
+    <tr>
+      <td>timespan (optional)</td>
+      <td>year(s) to request from (<code class="highlighter-rouge">NULL</code> (default) gives most recent)</td>
+    </tr>
+    <tr>
+      <td>overlap_type (optional)</td>
+      <td>one of ‘<a href="http://postgis.net/docs/manual-2.2/ST_Intersects.html">intersects</a>’ (default), ‘<a href="http://postgis.net/docs/manual-2.2/ST_Contains.html">contains</a>’, or ‘<a href="http://postgis.net/docs/manual-2.2/ST_Within.html">within</a>’.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="returns-5">Returns</h4>
+
+<p>A table with the following columns:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Column Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>the_geom</td>
+      <td>a boundary geometry (e.g., a US Census tract)</td>
+    </tr>
+    <tr>
+      <td>geom_refs</td>
+      <td>a string identifier for the geometry (e.g., the geoid of a US Census tract)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>If geometries are not found for the requested point and radius, <code class="highlighter-rouge">geometry_id</code>, <code class="highlighter-rouge">timespan</code>, or <code class="highlighter-rouge">overlap_type</code>, then null values are returned.</p>
+
+<h4 id="example-5">Example</h4>
+
+<p>Insert into table <code class="highlighter-rouge">denver_census_tracts</code> the census tract boundaries and geom_refs of census tracts which intersect within 10 miles of downtown Denver, Colorado.</p>
+
+<div class="language-sql highlighter-rouge"><pre class="highlight"><code><span class="k">INSERT</span> <span class="k">INTO</span> <span class="n">denver_census_tracts</span><span class="p">(</span><span class="n">the_geom</span><span class="p">,</span> <span class="n">geom_refs</span><span class="p">)</span>
+<span class="k">SELECT</span> <span class="o">*</span>
+<span class="k">FROM</span> <span class="n">OBS_GetBoundariesByPointAndRadius</span><span class="p">(</span>
+  <span class="n">CDB_LatLng</span><span class="p">(</span><span class="mi">39</span><span class="p">.</span><span class="mi">7392</span><span class="p">,</span> <span class="o">-</span><span class="mi">104</span><span class="p">.</span><span class="mi">9903</span><span class="p">),</span> <span class="c1">-- Denver, Colorado</span>
+  <span class="mi">10000</span> <span class="o">*</span> <span class="mi">1</span><span class="p">.</span><span class="mi">609</span><span class="p">,</span> <span class="c1">-- 10 miles (10km * conversion to miles)</span>
+  <span class="s1">'us.census.tiger.census_tract'</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<h4 id="errors-4">Errors</h4>
+
+<ul>
+  <li>If a geometry other than a point is passed, an error is thrown. E.g., <code class="highlighter-rouge">Invalid geometry type (ST_Line), expecting 'ST_Point'</code></li>
+</ul>
+
+<h2 id="obs_getpointsbypointandradiuspoint-geometry-radius-numeric-boundary_id-text">OBS_GetPointsByPointAndRadius(point geometry, radius numeric, boundary_id text)</h2>
+
+<p>The <code class="highlighter-rouge">OBS_GetPointsByPointAndRadius(point, radius, boundary_id)</code> method returns point geometries on boundaries (e.g., a point that lies on a Census tract) and their geographical identifiers that intersect (or are contained by) a circle centered on a point with a radius.</p>
+
+<h4 id="arguments-6">Arguments</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>point</td>
+      <td>a WGS84 point geometry</td>
+    </tr>
+    <tr>
+      <td>radius</td>
+      <td>radius (in meters)</td>
+    </tr>
+    <tr>
+      <td>geometry_id</td>
+      <td>a string identifier for a boundary geometry</td>
+    </tr>
+    <tr>
+      <td>timespan (optional)</td>
+      <td>year(s) to request from (<code class="highlighter-rouge">NULL</code> (default) gives most recent)</td>
+    </tr>
+    <tr>
+      <td>overlap_type (optional)</td>
+      <td>one of ‘<a href="http://postgis.net/docs/manual-2.2/ST_Intersects.html">intersects</a>’ (default), ‘<a href="http://postgis.net/docs/manual-2.2/ST_Contains.html">contains</a>’, or ‘<a href="http://postgis.net/docs/manual-2.2/ST_Within.html">within</a>’.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="returns-6">Returns</h4>
+
+<p>A table with the following columns:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Column Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>the_geom</td>
+      <td>a point geometry (e.g., a point on a US Census tract)</td>
+    </tr>
+    <tr>
+      <td>geom_refs</td>
+      <td>a string identifier for the geometry (e.g., the geoid of a US Census tract)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>If geometries are not found for the requested point and radius, <code class="highlighter-rouge">geometry_id</code>, <code class="highlighter-rouge">timespan</code>, or <code class="highlighter-rouge">overlap_type</code>, then null values are returned.</p>
+
+<h4 id="example-6">Example</h4>
+
+<p>Insert into table <code class="highlighter-rouge">denver_tract_points</code> points on US census tracts and their corresponding geoids for census tracts which intersect within 10 miles of downtown Denver, Colorado, USA.</p>
+
+<div class="language-sql highlighter-rouge"><pre class="highlight"><code><span class="k">INSERT</span> <span class="k">INTO</span> <span class="n">denver_tract_points</span><span class="p">(</span><span class="n">the_geom</span><span class="p">,</span> <span class="n">geom_refs</span><span class="p">)</span>
+<span class="k">SELECT</span> <span class="o">*</span>
+<span class="k">FROM</span> <span class="n">OBS_GetPointsByPointAndRadius</span><span class="p">(</span>
+  <span class="n">CDB_LatLng</span><span class="p">(</span><span class="mi">39</span><span class="p">.</span><span class="mi">7392</span><span class="p">,</span> <span class="o">-</span><span class="mi">104</span><span class="p">.</span><span class="mi">9903</span><span class="p">),</span> <span class="c1">-- Denver, Colorado</span>
+  <span class="mi">10000</span> <span class="o">*</span> <span class="mi">1</span><span class="p">.</span><span class="mi">609</span><span class="p">,</span> <span class="c1">-- 10 miles (10km * conversion to miles)</span>
+  <span class="s1">'us.census.tiger.census_tract'</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<h4 id="errors-5">Errors</h4>
+
+<ul>
+  <li>If a geometry other than a point is passed, an error is thrown. E.g., <code class="highlighter-rouge">Invalid geometry type (ST_Line), expecting 'ST_Point'</code></li>
+</ul>
+
+
+  	
+  		
+		
+  			# Discovery Functions
+
+<p>If you are using the <a href="/documentation/data-observatory/guides/overview/#discovery-methods">discovery methods</a> from the Data Observatory, use the following functions to retrieve <a href="/documentation/data-observatory/guides/overview/#boundary-data">boundary</a> and <a href="/documentation/data-observatory/guides/overview/#measures-data">measures</a> data.</p>
+
+<h2 id="obs_searchsearch_term">OBS_Search(search_term)</h2>
+
+<p>Use arbitrary text to search all available measures</p>
+
+<h4 id="arguments">Arguments</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>search_term</td>
+      <td>a string to search for available measures</td>
+    </tr>
+    <tr>
+      <td>boundary_id</td>
+      <td>a string identifier for a boundary geometry (optional)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="returns">Returns</h4>
+
+<p>A TABLE containing the following properties</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>id</td>
+      <td>the unique id of the measure for use with the <code class="highlighter-rouge">OBS_GetMeasure</code> function</td>
+    </tr>
+    <tr>
+      <td>name</td>
+      <td>the human readable name of the measure</td>
+    </tr>
+    <tr>
+      <td>description</td>
+      <td>a brief description of the measure</td>
+    </tr>
+    <tr>
+      <td>aggregate</td>
+      <td><strong>sum</strong> are raw count values, <strong>median</strong> are statistical medians, <strong>average</strong> are statistical averages, <strong>undefined</strong> other (e.g. an index value)</td>
+    </tr>
+    <tr>
+      <td>source</td>
+      <td>where the data came from (e.g. US Census Bureau)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="example">Example</h4>
+
+<pre><code class="language-SQL">SELECT * FROM OBS_Search('home value')
+</code></pre>
+
+<h2 id="obs_getavailableboundariespoint_geometry">OBS_GetAvailableBoundaries(point_geometry)</h2>
+
+<p>Returns available <code class="highlighter-rouge">boundary_id</code>s at a given point geometry.</p>
+
+<h4 id="arguments-1">Arguments</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>point_geometry</td>
+      <td>a WGS84 point geometry (e.g. the_geom)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="returns-1">Returns</h4>
+
+<p>A TABLE containing the following properties</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>boundary_id</td>
+      <td>a boundary identifier from the <a href="/documentation/data-observatory/guides/glossary/#boundary-ids">Boundary ID Glossary</a></td>
+    </tr>
+    <tr>
+      <td>description</td>
+      <td>a brief description of the boundary dataset</td>
+    </tr>
+    <tr>
+      <td>time_span</td>
+      <td>the timespan attached the boundary. this does not mean that the boundary is invalid outside of the timespan, but is the explicit timespan published with the geometry.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="example-1">Example</h4>
+
+<pre><code class="language-SQL">SELECT * FROM OBS_GetAvailableBoundaries(CDB_LatLng(40.7, -73.9))
+</code></pre>
+
+<h2 id="obs_getavailablenumeratorsbounds-filter_tags-denom_id-geom_id-timespan">OBS_GetAvailableNumerators(bounds, filter_tags, denom_id, geom_id, timespan)</h2>
+
+<p>Return available numerators within a boundary and with the specified
+<code class="highlighter-rouge">filter_tags</code>.</p>
+
+<h4 id="arguments-2">Arguments</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>bounds</td>
+      <td>Geometry(Geometry, 4326)</td>
+      <td>a geometry which some of the numerator’s data must intersect with</td>
+    </tr>
+    <tr>
+      <td>filter_tags</td>
+      <td>Text[]</td>
+      <td>a list of filters.  Only numerators for which all of these apply are returned  <code class="highlighter-rouge">NULL</code> to ignore (optional)</td>
+    </tr>
+    <tr>
+      <td>denom_id</td>
+      <td>Text</td>
+      <td>the ID of a denominator to check whether the numerator is valid against.  Will not reduce length of returned table, but will change values for <code class="highlighter-rouge">valid_denom</code> (optional)</td>
+    </tr>
+    <tr>
+      <td>geom_id</td>
+      <td>Text</td>
+      <td>the ID of a geometry to check whether the numerator is valid against.  Will not reduce length of returned table, but will change values for <code class="highlighter-rouge">valid_geom</code> (optional)</td>
+    </tr>
+    <tr>
+      <td>timespan</td>
+      <td>Text</td>
+      <td>the ID of a timespan to check whether the numerator is valid against.  Will not reduce length of returned table, but will change values for <code class="highlighter-rouge">valid_timespan</code> (optional)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="returns-2">Returns</h4>
+
+<p>A TABLE containing the following properties</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>numer_id</td>
+      <td>Text</td>
+      <td>The ID of the numerator</td>
+    </tr>
+    <tr>
+      <td>numer_name</td>
+      <td>Text</td>
+      <td>A human readable name for the numerator</td>
+    </tr>
+    <tr>
+      <td>numer_description</td>
+      <td>Text</td>
+      <td>Description of the numerator.  Is sometimes NULL</td>
+    </tr>
+    <tr>
+      <td>numer_weight</td>
+      <td>Numeric</td>
+      <td>Numeric “weight” of the numerator.  Ignored.</td>
+    </tr>
+    <tr>
+      <td>numer_license</td>
+      <td>Text</td>
+      <td>ID of the license for the numerator</td>
+    </tr>
+    <tr>
+      <td>numer_source</td>
+      <td>Text</td>
+      <td>ID of the source for the numerator</td>
+    </tr>
+    <tr>
+      <td>numer_type</td>
+      <td>Text</td>
+      <td>Postgres type of the numerator</td>
+    </tr>
+    <tr>
+      <td>numer_aggregate</td>
+      <td>Text</td>
+      <td>Aggregate type of the numerator.  If <code class="highlighter-rouge">'SUM'</code>, this can be normalized by area</td>
+    </tr>
+    <tr>
+      <td>numer_extra</td>
+      <td>JSONB</td>
+      <td>Extra information about the numerator column.  Ignored.</td>
+    </tr>
+    <tr>
+      <td>numer_tags</td>
+      <td>Text[]</td>
+      <td>Array of all tags applying to this numerator</td>
+    </tr>
+    <tr>
+      <td>valid_denom</td>
+      <td>Boolean</td>
+      <td>True if the <code class="highlighter-rouge">denom_id</code> argument is a valid denominator for this numerator, False otherwise</td>
+    </tr>
+    <tr>
+      <td>valid_geom</td>
+      <td>Boolean</td>
+      <td>True if the <code class="highlighter-rouge">geom_id</code> argument is a valid geometry for this numerator, False otherwise</td>
+    </tr>
+    <tr>
+      <td>valid_timespan</td>
+      <td>Boolean</td>
+      <td>True if the <code class="highlighter-rouge">timespan</code> argument is a valid timespan for this numerator, False otherwise</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="examples">Examples</h4>
+
+<p>Obtain all numerators that are available within a small rectangle.</p>
+
+<pre><code class="language-SQL">SELECT * FROM OBS_GetAvailableNumerators(
+  ST_MakeEnvelope(-74, 41, -73, 40, 4326))
+</code></pre>
+
+<p>Obtain all numerators that are available within a small rectangle and are for
+the United States only.</p>
+
+<pre><code class="language-SQL">SELECT * FROM OBS_GetAvailableNumerators(
+  ST_MakeEnvelope(-74, 41, -73, 40, 4326), '{section/tags.united_states}');
+</code></pre>
+
+<p>Obtain all numerators that are available within a small rectangle and are
+employment related for the United States only.</p>
+
+<pre><code class="language-SQL">SELECT * FROM OBS_GetAvailableNumerators(
+  ST_MakeEnvelope(-74, 41, -73, 40, 4326), '{section/tags.united_states, subsection/tags.employment}');
+</code></pre>
+
+<p>Obtain all numerators that are available within a small rectangle and are
+related to both employment and age &amp; gender for the United States only.</p>
+
+<pre><code class="language-SQL">SELECT * FROM OBS_GetAvailableNumerators(
+  ST_MakeEnvelope(-74, 41, -73, 40, 4326), '{section/tags.united_states, subsection/tags.employment, subsection/tags.age_gender}');
+</code></pre>
+
+<p>Obtain all numerators that work with US population (<code class="highlighter-rouge">us.census.acs.B01003001</code>)
+as a denominator.</p>
+
+<pre><code class="language-SQL">SELECT * FROM OBS_GetAvailableNumerators(
+  ST_MakeEnvelope(-74, 41, -73, 40, 4326), NULL, 'us.census.acs.B01003001')
+WHERE valid_denom IS True;
+</code></pre>
+
+<p>Obtain all numerators that work with US states (<code class="highlighter-rouge">us.census.tiger.state</code>)
+as a geometry.</p>
+
+<pre><code class="language-SQL">SELECT * FROM OBS_GetAvailableNumerators(
+  ST_MakeEnvelope(-74, 41, -73, 40, 4326), NULL, NULL, 'us.census.tiger.state')
+WHERE valid_geom IS True;
+</code></pre>
+
+<p>Obtain all numerators available in the timespan <code class="highlighter-rouge">2011 - 2015</code>.</p>
+
+<pre><code class="language-SQL">SELECT * FROM OBS_GetAvailableNumerators(
+  ST_MakeEnvelope(-74, 41, -73, 40, 4326), NULL, NULL, NULL, '2011 - 2015')
+WHERE valid_timespan IS True;
+</code></pre>
+
+<h2 id="obs_getavailabledenominatorsbounds-filter_tags-numer_id-geom_id-timespan">OBS_GetAvailableDenominators(bounds, filter_tags, numer_id, geom_id, timespan)</h2>
+
+<p>Return available denominators within a boundary and with the specified
+<code class="highlighter-rouge">filter_tags</code>.</p>
+
+<h4 id="arguments-3">Arguments</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>bounds</td>
+      <td>Geometry(Geometry, 4326)</td>
+      <td>a geometry which some of the denominator’s data must intersect with</td>
+    </tr>
+    <tr>
+      <td>filter_tags</td>
+      <td>Text[]</td>
+      <td>a list of filters.  Only denominators for which all of these apply are returned  <code class="highlighter-rouge">NULL</code> to ignore (optional)</td>
+    </tr>
+    <tr>
+      <td>numer_id</td>
+      <td>Text</td>
+      <td>the ID of a numerator to check whether the denominator is valid against.  Will not reduce length of returned table, but will change values for <code class="highlighter-rouge">valid_numer</code> (optional)</td>
+    </tr>
+    <tr>
+      <td>geom_id</td>
+      <td>Text</td>
+      <td>the ID of a geometry to check whether the denominator is valid against.  Will not reduce length of returned table, but will change values for <code class="highlighter-rouge">valid_geom</code> (optional)</td>
+    </tr>
+    <tr>
+      <td>timespan</td>
+      <td>Text</td>
+      <td>the ID of a timespan to check whether the denominator is valid against.  Will not reduce length of returned table, but will change values for <code class="highlighter-rouge">valid_timespan</code> (optional)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="returns-3">Returns</h4>
+
+<p>A TABLE containing the following properties</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>denom_id</td>
+      <td>Text</td>
+      <td>The ID of the denominator</td>
+    </tr>
+    <tr>
+      <td>denom_name</td>
+      <td>Text</td>
+      <td>A human readable name for the denominator</td>
+    </tr>
+    <tr>
+      <td>denom_description</td>
+      <td>Text</td>
+      <td>Description of the denominator.  Is sometimes NULL</td>
+    </tr>
+    <tr>
+      <td>denom_weight</td>
+      <td>Numeric</td>
+      <td>Numeric “weight” of the denominator.  Ignored.</td>
+    </tr>
+    <tr>
+      <td>denom_license</td>
+      <td>Text</td>
+      <td>ID of the license for the denominator</td>
+    </tr>
+    <tr>
+      <td>denom_source</td>
+      <td>Text</td>
+      <td>ID of the source for the denominator</td>
+    </tr>
+    <tr>
+      <td>denom_type</td>
+      <td>Text</td>
+      <td>Postgres type of the denominator</td>
+    </tr>
+    <tr>
+      <td>denom_aggregate</td>
+      <td>Text</td>
+      <td>Aggregate type of the denominator.  If <code class="highlighter-rouge">'SUM'</code>, this can be normalized by area</td>
+    </tr>
+    <tr>
+      <td>denom_extra</td>
+      <td>JSONB</td>
+      <td>Extra information about the denominator column.  Ignored.</td>
+    </tr>
+    <tr>
+      <td>denom_tags</td>
+      <td>Text[]</td>
+      <td>Array of all tags applying to this denominator</td>
+    </tr>
+    <tr>
+      <td>valid_numer</td>
+      <td>Boolean</td>
+      <td>True if the <code class="highlighter-rouge">numer_id</code> argument is a valid numerator for this denominator, False otherwise</td>
+    </tr>
+    <tr>
+      <td>valid_geom</td>
+      <td>Boolean</td>
+      <td>True if the <code class="highlighter-rouge">geom_id</code> argument is a valid geometry for this denominator, False otherwise</td>
+    </tr>
+    <tr>
+      <td>valid_timespan</td>
+      <td>Boolean</td>
+      <td>True if the <code class="highlighter-rouge">timespan</code> argument is a valid timespan for this denominator, False otherwise</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="examples-1">Examples</h4>
+
+<p>Obtain all denominators that are available within a small rectangle.</p>
+
+<pre><code class="language-SQL">SELECT * FROM OBS_GetAvailableDenominators(
+  ST_MakeEnvelope(-74, 41, -73, 40, 4326));
+</code></pre>
+
+<p>Obtain all denominators that are available within a small rectangle and are for
+the United States only.</p>
+
+<pre><code class="language-SQL">SELECT * FROM OBS_GetAvailableDenominators(
+  ST_MakeEnvelope(-74, 41, -73, 40, 4326), '{section/tags.united_states}');
+</code></pre>
+
+<p>Obtain all denominators for male population (<code class="highlighter-rouge">us.census.acs.B01001002</code>).</p>
+
+<pre><code class="language-SQL">SELECT * FROM OBS_GetAvailableDenominators(
+  ST_MakeEnvelope(-74, 41, -73, 40, 4326), NULL, 'us.census.acs.B01001002')
+WHERE valid_numer IS True;
+</code></pre>
+
+<p>Obtain all denominators that work with US states (<code class="highlighter-rouge">us.census.tiger.state</code>)
+as a geometry.</p>
+
+<pre><code class="language-SQL">SELECT * FROM OBS_GetAvailableDenominators(
+  ST_MakeEnvelope(-74, 41, -73, 40, 4326), NULL, NULL, 'us.census.tiger.state')
+WHERE valid_geom IS True;
+</code></pre>
+
+<p>Obtain all denominators available in the timespan <code class="highlighter-rouge">2011 - 2015</code>.</p>
+
+<pre><code class="language-SQL">SELECT * FROM OBS_GetAvailableDenominators(
+  ST_MakeEnvelope(-74, 41, -73, 40, 4326), NULL, NULL, NULL, '2011 - 2015')
+WHERE valid_timespan IS True;
+</code></pre>
+
+<h2 id="obs_getavailablegeometriesbounds-filter_tags-numer_id-denom_id-timespan-number_geometries">OBS_GetAvailableGeometries(bounds, filter_tags, numer_id, denom_id, timespan, number_geometries)</h2>
+
+<p>Return available geometries within a boundary and with the specified
+<code class="highlighter-rouge">filter_tags</code>.</p>
+
+<h4 id="arguments-4">Arguments</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>bounds</td>
+      <td>Geometry(Geometry, 4326)</td>
+      <td>a geometry which must intersect the geometry</td>
+    </tr>
+    <tr>
+      <td>filter_tags</td>
+      <td>Text[]</td>
+      <td>a list of filters.  Only geometries for which all of these apply are returned  <code class="highlighter-rouge">NULL</code> to ignore (optional)</td>
+    </tr>
+    <tr>
+      <td>numer_id</td>
+      <td>Text</td>
+      <td>the ID of a numerator to check whether the geometry is valid against.  Will not reduce length of returned table, but will change values for <code class="highlighter-rouge">valid_numer</code> (optional)</td>
+    </tr>
+    <tr>
+      <td>denom_id</td>
+      <td>Text</td>
+      <td>the ID of a denominator to check whether the geometry is valid against.  Will not reduce length of returned table, but will change values for <code class="highlighter-rouge">valid_denom</code> (optional)</td>
+    </tr>
+    <tr>
+      <td>timespan</td>
+      <td>Text</td>
+      <td>the ID of a timespan to check whether the geometry is valid against.  Will not reduce length of returned table, but will change values for <code class="highlighter-rouge">valid_timespan</code> (optional)</td>
+    </tr>
+    <tr>
+      <td>number_geometries</td>
+      <td>Integer</td>
+      <td>an additional variable that is used to adjust the calculation of the <a href="/documentation/data-observatory/guides/discovery-functions/#returns-4">score</a> (optional)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="returns-4">Returns</h4>
+
+<p>A TABLE containing the following properties</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>geom_id</td>
+      <td>Text</td>
+      <td>The ID of the geometry</td>
+    </tr>
+    <tr>
+      <td>geom_name</td>
+      <td>Text</td>
+      <td>A human readable name for the geometry</td>
+    </tr>
+    <tr>
+      <td>geom_description</td>
+      <td>Text</td>
+      <td>Description of the geometry.  Is sometimes NULL</td>
+    </tr>
+    <tr>
+      <td>geom_weight</td>
+      <td>Numeric</td>
+      <td>Numeric “weight” of the geometry.  Ignored.</td>
+    </tr>
+    <tr>
+      <td>geom_aggregate</td>
+      <td>Text</td>
+      <td>Aggregate type of the geometry.  Ignored.</td>
+    </tr>
+    <tr>
+      <td>geom_license</td>
+      <td>Text</td>
+      <td>ID of the license for the geometry</td>
+    </tr>
+    <tr>
+      <td>geom_source</td>
+      <td>Text</td>
+      <td>ID of the source for the geometry</td>
+    </tr>
+    <tr>
+      <td>geom_type</td>
+      <td>Text</td>
+      <td>Postgres type of the geometry</td>
+    </tr>
+    <tr>
+      <td>geom_extra</td>
+      <td>JSONB</td>
+      <td>Extra information about the geometry column.  Ignored.</td>
+    </tr>
+    <tr>
+      <td>geom_tags</td>
+      <td>Text[]</td>
+      <td>Array of all tags applying to this geometry</td>
+    </tr>
+    <tr>
+      <td>valid_numer</td>
+      <td>Boolean</td>
+      <td>True if the <code class="highlighter-rouge">numer_id</code> argument is a valid numerator for this geometry, False otherwise</td>
+    </tr>
+    <tr>
+      <td>valid_denom</td>
+      <td>Boolean</td>
+      <td>True if the <code class="highlighter-rouge">geom_id</code> argument is a valid geometry for this geometry, False otherwise</td>
+    </tr>
+    <tr>
+      <td>valid_timespan</td>
+      <td>Boolean</td>
+      <td>True if the <code class="highlighter-rouge">timespan</code> argument is a valid timespan for this geometry, False otherwise</td>
+    </tr>
+    <tr>
+      <td>score</td>
+      <td>Numeric</td>
+      <td>Score between 0 and 100 for this geometry, higher numbers mean that this geometry is a better choice for the passed extent</td>
+    </tr>
+    <tr>
+      <td>numtiles</td>
+      <td>Numeric</td>
+      <td>How many raster tiles were read for score, numgeoms, and percentfill estimates</td>
+    </tr>
+    <tr>
+      <td>numgeoms</td>
+      <td>Numeric</td>
+      <td>About how many of these geometries fit inside the passed extent</td>
+    </tr>
+    <tr>
+      <td>percentfill</td>
+      <td>Numeric</td>
+      <td>About what percentage of the passed extent is filled with these geometries</td>
+    </tr>
+    <tr>
+      <td>estnumgeoms</td>
+      <td>Numeric</td>
+      <td>Ignored</td>
+    </tr>
+    <tr>
+      <td>meanmediansize</td>
+      <td>Numeric</td>
+      <td>Ignored</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="examples-2">Examples</h4>
+
+<p>Obtain all geometries that are available within a small rectangle.</p>
+
+<pre><code class="language-SQL">SELECT * FROM OBS_GetAvailableGeometries(
+  ST_MakeEnvelope(-74, 41, -73, 40, 4326));
+</code></pre>
+
+<p>Obtain all geometries that are available within a small rectangle and are for
+the United States only.</p>
+
+<pre><code class="language-SQL">SELECT * FROM OBS_GetAvailableGeometries(
+  ST_MakeEnvelope(-74, 41, -73, 40, 4326), '{section/tags.united_states}');
+</code></pre>
+
+<p>Obtain all geometries that work with total population (<code class="highlighter-rouge">us.census.acs.B01003001</code>).</p>
+
+<pre><code class="language-SQL">SELECT * FROM OBS_GetAvailableGeometries(
+  ST_MakeEnvelope(-74, 41, -73, 40, 4326), NULL, 'us.census.acs.B01003001')
+WHERE valid_numer IS True;
+</code></pre>
+
+<p>Obtain all geometries with timespan  <code class="highlighter-rouge">2015</code>.</p>
+
+<pre><code class="language-SQL">SELECT * FROM OBS_GetAvailableGeometries(
+  ST_MakeEnvelope(-74, 41, -73, 40, 4326), NULL, NULL, NULL, '2015')
+WHERE valid_timespan IS True;
+</code></pre>
+
+<h2 id="obs_getavailabletimespansbounds-filter_tags-numer_id-denom_id-geom_id">OBS_GetAvailableTimespans(bounds, filter_tags, numer_id, denom_id, geom_id)</h2>
+
+<p>Return available timespans within a boundary and with the specified
+<code class="highlighter-rouge">filter_tags</code>.</p>
+
+<h4 id="arguments-5">Arguments</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>bounds</td>
+      <td>Geometry(Geometry, 4326)</td>
+      <td>a geometry which some of the timespan’s data must intersect with</td>
+    </tr>
+    <tr>
+      <td>filter_tags</td>
+      <td>Text[]</td>
+      <td>a list of filters.  Ignore</td>
+    </tr>
+    <tr>
+      <td>numer_id</td>
+      <td>Text</td>
+      <td>the ID of a numerator to check whether the timespans is valid against.  Will not reduce length of returned table, but will change values for <code class="highlighter-rouge">valid_numer</code> (optional)</td>
+    </tr>
+    <tr>
+      <td>denom_id</td>
+      <td>Text</td>
+      <td>the ID of a denominator to check whether the timespans is valid against.  Will not reduce length of returned table, but will change values for <code class="highlighter-rouge">valid_denom</code> (optional)</td>
+    </tr>
+    <tr>
+      <td>geom_id</td>
+      <td>Text</td>
+      <td>the ID of a geometry to check whether the timespans is valid against.  Will not reduce length of returned table, but will change values for <code class="highlighter-rouge">valid_geom</code> (optional)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="returns-5">Returns</h4>
+
+<p>A TABLE containing the following properties</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>timespan_id</td>
+      <td>Text</td>
+      <td>The ID of the timespan</td>
+    </tr>
+    <tr>
+      <td>timespan_name</td>
+      <td>Text</td>
+      <td>A human readable name for the timespan</td>
+    </tr>
+    <tr>
+      <td>timespan_description</td>
+      <td>Text</td>
+      <td>Ignored</td>
+    </tr>
+    <tr>
+      <td>timespan_weight</td>
+      <td>Numeric</td>
+      <td>Ignored</td>
+    </tr>
+    <tr>
+      <td>timespan_aggregate</td>
+      <td>Text</td>
+      <td>Ignored</td>
+    </tr>
+    <tr>
+      <td>timespan_license</td>
+      <td>Text</td>
+      <td>Ignored</td>
+    </tr>
+    <tr>
+      <td>timespan_source</td>
+      <td>Text</td>
+      <td>Ignored</td>
+    </tr>
+    <tr>
+      <td>timespan_type</td>
+      <td>Text</td>
+      <td>Ignored</td>
+    </tr>
+    <tr>
+      <td>timespan_extra</td>
+      <td>JSONB</td>
+      <td>Ignored</td>
+    </tr>
+    <tr>
+      <td>timespan_tags</td>
+      <td>JSONB</td>
+      <td>Ignored</td>
+    </tr>
+    <tr>
+      <td>valid_numer</td>
+      <td>Boolean</td>
+      <td>True if the <code class="highlighter-rouge">numer_id</code> argument is a valid numerator for this timespan, False otherwise</td>
+    </tr>
+    <tr>
+      <td>valid_denom</td>
+      <td>Boolean</td>
+      <td>True if the <code class="highlighter-rouge">timespan</code> argument is a valid timespan for this timespan, False otherwise</td>
+    </tr>
+    <tr>
+      <td>valid_geom</td>
+      <td>Boolean</td>
+      <td>True if the <code class="highlighter-rouge">geom_id</code> argument is a valid geometry for this timespan, False otherwise</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="examples-3">Examples</h4>
+
+<p>Obtain all timespans that are available within a small rectangle.</p>
+
+<pre><code class="language-SQL">SELECT * FROM OBS_GetAvailableTimespans(
+  ST_MakeEnvelope(-74, 41, -73, 40, 4326));
+</code></pre>
+
+<p>Obtain all timespans for total population (<code class="highlighter-rouge">us.census.acs.B01003001</code>).</p>
+
+<pre><code class="language-SQL">SELECT * FROM OBS_GetAvailableTimespans(
+  ST_MakeEnvelope(-74, 41, -73, 40, 4326), NULL, 'us.census.acs.B01003001')
+WHERE valid_numer IS True;
+</code></pre>
+
+<p>Obtain all timespans that work with US states (<code class="highlighter-rouge">us.census.tiger.state</code>)
+as a geometry.</p>
+
+<pre><code class="language-SQL">SELECT * FROM OBS_GetAvailableTimespans(
+  ST_MakeEnvelope(-74, 41, -73, 40, 4326), NULL, NULL, NULL, 'us.census.tiger.state')
+WHERE valid_geom IS True;
+</code></pre>
+
+
+  	
+  </div>
+
+</div>
+   </div>
+    
+    <script src="/documentation/js/vendor.3566dd1f.js"></script>
+
+
+    <script src="/documentation/js/hangaralpha.da9fc0c4.js"></script>
+    
+    <script src="/documentation/js/pshangaralpha.489c94d4.js"></script>
+
+
+    <script src="/documentation/js/main.05e10dc0.js"></script>
+    
+  </body>
+
+</html>

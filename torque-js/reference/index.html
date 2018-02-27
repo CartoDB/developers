@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-20934186-25"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'UA-20934186-25');
+  </script>
+
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Documentation — CARTO</title>
+  <meta name="description" content="Documentation - CARTO
+">
+
+  <link rel="stylesheet" href="/documentation/css/main.f48b4874.css">
+  <link rel="canonical" href="https://carto.com/documentation/torque-js/reference/">
+  <link rel="alternate" type="application/rss+xml" title="Documentation — CARTO" href="https://carto.com/documentation/feed.xml">
+
+  <meta property="og:title" content="Documentation — CARTO"/>
+  <meta property="og:description" content="Documentation - CARTO
+">
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="/documentation/"/>
+<!--   <meta property="og:image" content="/documentation/img/carto-icon.png"/> -->
+  <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700' rel='stylesheet' type='text/css'>
+  <link href='https://fonts.googleapis.com/css?family=Montserrat:400,500,600,700' rel='stylesheet' type='text/css'>
+  <link href='https://fonts.googleapis.com/css?family=Overpass+Mono:300,400,600,700' rel='stylesheet' type='text/css'>
+</head>
+
+
+  <body class="">
+   <header class="header js-Header is-bgBaseGrey" style="">
+
+  <div class="grid">
+<div class="grid-cell grid-cell--col2"></div>
+<nav class="Navbar js-Navbar grid-cell grid-cell--col8 is-bgBaseGrey">
+  <div class="Navbar-inner">
+    <div class="Navbar-header">
+      <a class="Logo js-Navbar-logo u-rspace--40" href="/documentation/">
+        <div class="Logo--negative">
+          <img src="/documentation/img/logo-developer-center.ae2b8606.svg" class="u-rspace--4">
+        </div>
+        <div class="Logo--positive">
+          <svg width="92px" height="36px" viewBox="0 0 92 36" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+    <g id="Logo-Scale-Positive" transform="translate(-162.000000, -282.000000)" fill="#162945">
+      <g id="logo_carto_p_36" transform="translate(162.000000, 282.000000)">
+          <path d="M74,36 C83.9411255,36 92,27.9411255 92,18 C92,8.0588745 83.9411255,0 74,0 C64.0588745,0 56,8.0588745 56,18 C56,27.9411255 64.0588745,36 74,36 Z" id="halo" fill-opacity="0.100000001"></path>
+          <path d="M6.25280899,23.981602 C8.76747566,23.981602 10.220757,22.882802 11.2984713,21.390402 L8.9144367,19.684802 C8.22861851,20.521202 7.52647133,21.078802 6.33445401,21.078802 C4.73421159,21.078802 3.60751029,19.734002 3.60751029,18.012002 L3.60751029,17.979202 C3.60751029,16.306402 4.73421159,14.928802 6.33445401,14.928802 C7.4284973,14.928802 8.1796315,15.470002 8.83279168,16.273602 L11.2168263,14.420402 C10.204428,13.026402 8.70215964,12.042402 6.36711202,12.042402 C2.9053631,12.042402 0.358038428,14.666402 0.358038428,18.012002 L0.358038428,18.044802 C0.358038428,21.472402 2.98700813,23.981602 6.25280899,23.981602 L6.25280899,23.981602 Z M16.732047,23.752002 L20.0468349,23.752002 L20.8632851,21.685602 L25.2884453,21.685602 L26.1048955,23.752002 L29.5013284,23.752002 L24.6352851,12.190002 L21.5817613,12.190002 L16.732047,23.752002 Z M21.7940384,19.209202 L23.0840297,15.962002 L24.357692,19.209202 L21.7940384,19.209202 Z M35.6697093,23.752002 L38.8375361,23.752002 L38.8375361,20.275202 L40.2418305,20.275202 L42.5442201,23.752002 L46.1855881,23.752002 L43.4586443,19.750402 C44.8792677,19.143602 45.810021,17.979202 45.810021,16.208002 L45.810021,16.175202 C45.810021,15.043602 45.4671119,14.174402 44.7976227,13.502002 C44.0301595,12.731202 42.8218132,12.272002 41.0746097,12.272002 L35.6697093,12.272002 L35.6697093,23.752002 Z M38.8375361,17.782402 L38.8375361,15.010802 L40.9276487,15.010802 C41.9727049,15.010802 42.6421941,15.470002 42.6421941,16.388402 L42.6421941,16.421202 C42.6421941,17.257602 42.005363,17.782402 40.9439777,17.782402 L38.8375361,17.782402 Z M55.2605317,23.752002 L58.4283585,23.752002 L58.4283585,15.060002 L61.8574495,15.060002 L61.8574495,12.272002 L51.8477698,12.272002 L51.8477698,15.060002 L55.2605317,15.060002 L55.2605317,23.752002 Z M74,24 C77.3137085,24 80,21.3137085 80,18 C80,14.6862915 77.3137085,12 74,12 C70.6862915,12 68,14.6862915 68,18 C68,21.3137085 70.6862915,24 74,24 Z" id="logotype"></path>
+      </g>
+    </g>
+  </g>
+</svg>
+
+        </div>
+      </a>
+
+  <div class="Navbar-buttonMenu js-Navbar-button">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+
+<!--Navbar mobile -->
+  <div class="NavbarMobile js-Navbar js-Navbar-mobile">
+    <ul class="NavbarMobile-collapse js-ScrollbarY">
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/" class="Navbar-link">
+          <span class="title u-negative">Overview</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/guides/quickstart/" class="Navbar-link">
+          <span class="title u-negative">Guides</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/reference/" class="Navbar-link">
+          <span class="title u-negative">Reference</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/examples/" class="Navbar-link">
+          <span class="title u-negative">Examples</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/support/" class="Navbar-link">
+          <span class="title u-negative">Support</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <div class="Navbar-buttonMenu ctas-menu desktopTablet">
+      <ul class="Navbar-list u-tspace--8">
+        <li class="Navbar-item">
+          <a href="/documentation/" class="Navbar-link title is-regular is-small">
+          Docs
+          <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"> <polygon id="Chevron" fill="#FFFFFF" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon> </svg>
+          </a>
+        </li>
+    
+        <li class="Navbar-item">
+          <a href="/documentation/fundamentals/" class="Navbar-link title is-regular is-small">
+            Fundamentals
+            <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"> <polygon id="Chevron" fill="#FFFFFF" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon> </svg>
+          </a>
+        </li>
+        <li><a class="is-txtWhite is-regular" href="https://carto.com/pricing/"><span>Request API Key</span></a></li>
+        <li class="u-lspace--24"><input placeholder="Search in docs…" type="search" id="Search" class="Search-input js-Search-input"></li>
+      </ul>
+  </div>
+
+  <!-- End Navbar mobile -->
+</nav>
+</div>
+
+  
+     
+    
+      <div class="small-header bgSoftGrey">
+    <div class="grid container u-noPadding">
+      <div class="grid-cell grid-cell--col10">
+        <h1 class="title is-subheader u-vspace--12">
+            <svg width="28px" height="28px" viewBox="0 0 43 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+              <g id="Documentation-III" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" transform="translate(-588.000000, -1603.000000)" stroke-linecap="round" stroke-linejoin="round">
+                  <g id="Mod---Location-intelligence" transform="translate(0.000000, 1070.000000)" stroke="#747D82" stroke-width="2">
+                      <g id="Card-02" transform="translate(570.000000, 517.000000)">
+                          <g id="icon" transform="translate(16.000000, 16.000000)">
+                              <g id="torquejs.83ed3f87" transform="translate(3.428571, 0.857143)">
+                                  <path d="M22.4245952,45.7227015 C32.4736429,44.5917687 40.2845952,36.095273 40.2845952,25.776347 C40.2845952,22.533001 39.5146905,19.468106 38.1427381,16.7578823" id="Stroke-6140" stroke-dasharray="2.788295950208391"></path>
+                                  <path d="M22.391919,5.82285439 C21.6533476,5.74032083 20.9035857,5.70016936 20.1426333,5.70016936 C9.0170619,5.70016936 -0.000223809524,14.6874052 -0.000223809524,25.7759009 C-0.000223809524,36.1104413 7.83758571,44.6247821 17.9157286,45.7289473" id="Stroke-6141"></path>
+                                  <polyline id="Stroke-6142" points="16.7156619 0.123131153 24.6183762 5.69972324 16.7156619 11.2919298"></polyline>
+                              </g>
+                          </g>
+                      </g>
+                  </g>
+              </g>
+          </svg>
+          <a href="/documentation/torque-js/" class="u-lspace--8">Torque.js v2</a>
+        </h1>
+        <p class="is-caption is-txtSoftGrey u-vspace--40">Torque.js is an efficient and stylish rendering method to animate your data.</p>
+      </div>
+      <div class="grid-cell grid-cell--col12">
+        <div class="Navbar-collapse menu-subhome">
+          <ul class="Navbar-list grid-cell--col10">
+            <!-- OVERVIEW TAB -->
+            <li class="Navbar-item ">
+              <a href="/documentation/torque-js/" class="Navbar-link title is-small">Overview</a>
+            </li>
+
+            <!-- GUIDES TAB -->
+            
+            
+            
+            <li class="Navbar-item ">
+              <a href="/documentation/torque-js/guides/getting-started/" class="Navbar-link title is-small">Guides</a>
+            </li>
+            
+            
+            <!-- REFERENCE TAB -->
+            <li class="Navbar-item is-currentGreen">
+              <a href="/documentation/torque-js/reference/" class="Navbar-link title is-small">Reference</a>
+            </li>
+
+            <!-- EXAMPLES TAB -->
+            
+            
+            <!-- SUPPORT TAB -->
+            
+            
+            
+            <li class="Navbar-item ">
+              <a href="/documentation/torque-js/support/support-options/" class="Navbar-link title is-small">Support</a>
+            </li>
+            
+          </ul>
+      </div>
+    </div>
+  </div>
+    
+  
+</header>
+
+
+
+   <div class="grid grid-wrapper">
+    <div class="grid grid-wrapper">
+  <!-- SIDEBAR -->
+  <div class="grid-cell grid-cell--col2 sidebar desktopTablet">
+  </div>
+
+  <!-- CONTENT -->
+  <div class="grid-cell grid-cell--col10 content grid-cell--col12--tablet">
+  	
+  		
+		
+  			## Torque API
+
+<h4 id="ltorquelayeroptions">L.TorqueLayer(options)</h4>
+
+<p>A layer to be added to a Leaflet map. It works as a regular tiled layer within the Leaflet tile pane, but instead of containing <code class="highlighter-rouge">&lt;img&gt;</code> elements, it’s composed of a single <a href="https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API"><code class="highlighter-rouge">&lt;canvas&gt;</code></a> where all markers are drawn.</p>
+
+<div class="language-javascript highlighter-rouge"><pre class="highlight"><code><span class="kd">var</span> <span class="nx">torqueLayer</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">L</span><span class="p">.</span><span class="nx">TorqueLayer</span><span class="p">({</span>
+  <span class="na">user</span><span class="p">:</span> <span class="s1">'viz2'</span><span class="p">,</span>
+  <span class="na">table</span><span class="p">:</span> <span class="s1">'ow'</span><span class="p">,</span>
+  <span class="na">cartocss</span><span class="p">:</span> <span class="s1">'&lt;cartocss here&gt;'</span>
+<span class="p">});</span>
+
+<span class="nx">map</span><span class="p">.</span><span class="nx">addLayer</span><span class="p">(</span><span class="nx">torqueLayer</span><span class="p">);</span>
+</code></pre>
+</div>
+
+<h5 id="options">Options</h5>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>cartocss</td>
+      <td>A string object, the CartoCSS style for the map. Default value is  <code class="highlighter-rouge">null</code></td>
+    </tr>
+    <tr>
+      <td>loop</td>
+      <td>A boolean object that defines the animation loop. Default value is <code class="highlighter-rouge">true</code>. If <code class="highlighter-rouge">false</code>, the animation is paused when it reaches the last frame</td>
+    </tr>
+    <tr>
+      <td>resolution</td>
+      <td>Spatial resolution in pixels. A resolution of 1 means no spatial aggregation of the data. Its value must be a power of 2</td>
+    </tr>
+    <tr>
+      <td>steps</td>
+      <td>Number of steps that the animation is divided into</td>
+    </tr>
+    <tr>
+      <td>animationDuration</td>
+      <td>Duration, in seconds, of the animation</td>
+    </tr>
+    <tr>
+      <td>zIndex</td>
+      <td>Z-Index CSS property of the layer</td>
+    </tr>
+    <tr>
+      <td>attribution</td>
+      <td>Attribution to be added in the bottom right of the map</td>
+    </tr>
+    <tr>
+      <td>maxZoom</td>
+      <td>Maximum zoom for the layer.</td>
+    </tr>
+    <tr>
+      <td>tileSize</td>
+      <td>Size, in pixels of the tiles</td>
+    </tr>
+  </tbody>
+</table>
+
+<h6 id="using-a-carto-table-directly">Using a CARTO table directly</h6>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>user</td>
+      <td>A string object, your CARTO <a href="https://carto.com/docs/carto-editor/your-account/#account">account name</a>. Default value is  <code class="highlighter-rouge">null</code></td>
+    </tr>
+    <tr>
+      <td>table</td>
+      <td>A string object, the CARTO table name where data is found (also known as a dataset.) Default value is  <code class="highlighter-rouge">null</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<h6 id="using-a-custom-sql-query">Using a custom SQL query</h6>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>query</td>
+      <td>A string object, the SQL query to be performed to fetch the data. Default value is <code class="highlighter-rouge">null</code>.<br /><br />You must use this param or table, but not at the same time</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Tip:</strong> For a Torque category layer that is created dynamically with <code class="highlighter-rouge">cartodb.createLayer</code>, the SQL query must explicitly include how to build the torque_category column. You must include both the <code class="highlighter-rouge">sql</code> and <code class="highlighter-rouge">table_name</code> parameters. See this <a href="https://gist.github.com/danicarrion/dcaf6f00a71aa55134b4">createLayer with torque category layer</a> example.</p>
+
+<h6 id="providing-a-tilejson-file">Providing a TileJSON file</h6>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>tileJSON</td>
+      <td>A URL pointing to a valid <a href="https://github.com/mapbox/tilejson-spec">TileJSON</a> file from which to get the Torque tile templates</td>
+    </tr>
+  </tbody>
+</table>
+
+<h5 id="time-methods">Time Methods</h5>
+
+<table>
+  <thead>
+    <tr>
+      <th>Method</th>
+      <th>Options</th>
+      <th>Returns</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="highlighter-rouge">setStep(step)</code></td>
+      <td><code class="highlighter-rouge">time numeric</code></td>
+      <td><code class="highlighter-rouge">this</code></td>
+      <td>the value must be between 0 and the total number of <code class="highlighter-rouge">steps</code> in the animation</td>
+    </tr>
+    <tr>
+      <td><code class="highlighter-rouge">play()</code></td>
+      <td> </td>
+      <td><code class="highlighter-rouge">this</code></td>
+      <td>starts the animation</td>
+    </tr>
+    <tr>
+      <td><code class="highlighter-rouge">stop()</code></td>
+      <td> </td>
+      <td><code class="highlighter-rouge">this</code></td>
+      <td>stops the animation and set time to step 0</td>
+    </tr>
+    <tr>
+      <td><code class="highlighter-rouge">pause()</code></td>
+      <td> </td>
+      <td><code class="highlighter-rouge">this</code></td>
+      <td>stops the animation but keep the current time (play enables the animation again)</td>
+    </tr>
+    <tr>
+      <td><code class="highlighter-rouge">toggle()</code></td>
+      <td> </td>
+      <td><code class="highlighter-rouge">this</code></td>
+      <td>toggles (pause/play) the animation</td>
+    </tr>
+    <tr>
+      <td><code class="highlighter-rouge">getStep()</code></td>
+      <td> </td>
+      <td>current animation step (integer)</td>
+      <td>gets the current animation step. A step is considered an animation frame</td>
+    </tr>
+    <tr>
+      <td><code class="highlighter-rouge">getTime()</code></td>
+      <td> </td>
+      <td>current animation time (Date)</td>
+      <td>gets the real animation time</td>
+    </tr>
+    <tr>
+      <td><code class="highlighter-rouge">isRunning()</code></td>
+      <td> </td>
+      <td><code class="highlighter-rouge">true</code>/<code class="highlighter-rouge">false</code></td>
+      <td>describes whether the Torque layer is playing or is stopped</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Note:</strong> Torque.js interprets the beginning and ending date/time from your “Time Column” as one block, then divides that up into <a href="https://carto.com/docs/carto-engine/cartocss/properties-for-torque/#torque-frame-count-number">Steps</a>, depending on the number you set. It does not necessarily draw one frame for each row.</p>
+
+<h5 id="layer-control-methods">Layer Control Methods</h5>
+
+<table>
+  <thead>
+    <tr>
+      <th>Method</th>
+      <th>Options</th>
+      <th>Returns</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="highlighter-rouge">hide()</code></td>
+      <td>none</td>
+      <td><code class="highlighter-rouge">this</code></td>
+      <td>hides the Torque layer</td>
+    </tr>
+    <tr>
+      <td><code class="highlighter-rouge">show()</code></td>
+      <td>none</td>
+      <td><code class="highlighter-rouge">this</code></td>
+      <td>shows the Torque layer</td>
+    </tr>
+  </tbody>
+</table>
+
+<h5 id="style-methods">Style Methods</h5>
+
+<table>
+  <thead>
+    <tr>
+      <th>Method</th>
+      <th>Options</th>
+      <th>Returns</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="highlighter-rouge">setCartoCSS(cartocss)</code></td>
+      <td><code class="highlighter-rouge">cartocss string</code></td>
+      <td><code class="highlighter-rouge">this</code></td>
+      <td>style the map rendering using client-side CartoCSS (not available with <a href="https://carto.com/docs/carto-engine/maps-api/named-maps/">Named maps</a>)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Torque supports a limited subset of CartoCSS rules defined in the <a href="https://github.com/cartodb/torque-reference">torque-reference</a>. To see the full list of supported rules, read the <a href="https://carto.com/docs/carto-engine/cartocss/properties-for-torque/">Torque CartoCSS documentation</a>. <code class="highlighter-rouge">value</code> and <code class="highlighter-rouge">zoom</code> variables can be used. <code class="highlighter-rouge">value</code> is the value of aggregation. <code class="highlighter-rouge">zoom</code> is the current zoom being rendered.</p>
+
+<p>TorqueLayer currently expects <code class="highlighter-rouge">marker</code> styling.</p>
+
+<h5 id="example">Example</h5>
+
+<p>This is how a minimal example of a stylesheet for a Torque visualisation would look like.</p>
+
+<div class="language-css highlighter-rouge"><pre class="highlight"><code><span class="nt">Map</span> <span class="p">{</span>
+  <span class="py">-torque-time-attribute</span><span class="p">:</span> <span class="s1">"date"</span><span class="p">;</span>
+  <span class="py">-torque-aggregation-function</span><span class="p">:</span> <span class="s1">"count(cartodb_id)"</span><span class="p">;</span>
+  <span class="py">-torque-frame-count</span><span class="p">:</span> <span class="m">760</span><span class="p">;</span>
+  <span class="py">-torque-animation-duration</span><span class="p">:</span> <span class="m">15</span><span class="p">;</span>
+  <span class="py">-torque-resolution</span><span class="p">:</span> <span class="m">2</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="nf">#layer</span> <span class="p">{</span>
+  <span class="py">marker-width</span><span class="p">:</span> <span class="m">3</span><span class="p">;</span>
+  <span class="py">marker-fill-opacity</span><span class="p">:</span> <span class="m">0.8</span><span class="p">;</span>
+  <span class="py">marker-fill</span><span class="p">:</span> <span class="m">#FEE391</span><span class="p">;</span> 
+<span class="p">}</span>
+<span class="nf">#layer</span><span class="o">[</span><span class="nt">value</span> <span class="o">=</span> <span class="nt">4</span><span class="o">]</span> <span class="p">{</span> <span class="err">//</span> <span class="err">Use</span> <span class="err">of</span> <span class="err">the</span> <span class="err">value</span> <span class="err">variable,</span> <span class="err">generated</span> <span class="err">by</span> <span class="err">the</span> <span class="err">function</span> <span class="err">specified</span> <span class="err">in</span> <span class="err">-torque-aggregation-function</span>
+  <span class="py">marker-fill</span><span class="p">:</span> <span class="m">#FABADA</span><span class="p">;</span> 
+<span class="p">}</span>
+<span class="nf">#layer</span><span class="o">[</span><span class="nt">zoom</span> <span class="o">=</span> <span class="nt">12</span><span class="o">]</span> <span class="p">{</span> <span class="err">//</span> <span class="err">Use</span> <span class="err">of</span> <span class="err">the</span> <span class="err">zoom</span> <span class="err">variable</span>
+  <span class="py">marker-width</span><span class="p">:</span> <span class="m">10</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre>
+</div>
+
+<h4 id="data-methods">Data Methods</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Method</th>
+      <th>Options</th>
+      <th>Returns</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="highlighter-rouge">setSQL(sql statement)</code></td>
+      <td><code class="highlighter-rouge">SQL string</code></td>
+      <td><code class="highlighter-rouge">this</code></td>
+      <td>Change the SQL on the data table (not available with named maps)</td>
+    </tr>
+    <tr>
+      <td><code class="highlighter-rouge">error(callback)</code></td>
+      <td><code class="highlighter-rouge">callback function with a list of errors as argument</code></td>
+      <td><code class="highlighter-rouge">this</code></td>
+      <td>specifies a callback function to run if there are query errors</td>
+    </tr>
+  </tbody>
+</table>
+
+<h5 id="example-1">Example</h5>
+
+<p>SQL Example to limit the data used in the Torque map.</p>
+
+<div class="language-js highlighter-rouge"><pre class="highlight"><code><span class="nx">torqueLayer</span><span class="p">.</span><span class="nx">setSQL</span><span class="p">(</span><span class="s2">"SELECT * FROM table LIMIT 100"</span><span class="p">);</span>
+</code></pre>
+</div>
+
+<h4 id="events">Events</h4>
+
+<p>Events in Torque follow the format:</p>
+
+<div class="language-js highlighter-rouge"><pre class="highlight"><code><span class="nx">torqueLayer</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'event-type'</span><span class="p">,</span> <span class="kd">function</span><span class="p">([</span><span class="nx">callback_obj</span><span class="p">])</span> <span class="p">{</span>
+  <span class="c1">// do something</span>
+<span class="p">});</span>
+</code></pre>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Events</th>
+      <th>Callback Object</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="highlighter-rouge">change:steps</code></td>
+      <td>current step</td>
+      <td>When a map changes steps, this event is triggered</td>
+    </tr>
+    <tr>
+      <td><code class="highlighter-rouge">change:time</code></td>
+      <td>current time, step number</td>
+      <td>When a map changes time, this event is triggered</td>
+    </tr>
+    <tr>
+      <td><code class="highlighter-rouge">play</code></td>
+      <td>none</td>
+      <td>Triggered when the Torque layer is played</td>
+    </tr>
+    <tr>
+      <td><code class="highlighter-rouge">pause</code></td>
+      <td>none</td>
+      <td>Triggered when the Torque layer is paused</td>
+    </tr>
+    <tr>
+      <td><code class="highlighter-rouge">stop</code></td>
+      <td>none</td>
+      <td>Triggered when the Torque layer is stopped</td>
+    </tr>
+    <tr>
+      <td><code class="highlighter-rouge">load</code></td>
+      <td>none</td>
+      <td>Triggered when the Torque layer is loaded</td>
+    </tr>
+  </tbody>
+</table>
+
+<h5 id="example-2">Example</h5>
+
+<p>An event example to print the current step to the console log.</p>
+
+<div class="language-js highlighter-rouge"><pre class="highlight"><code><span class="nx">torqueLayer</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'change:steps'</span><span class="p">,</span> <span class="kd">function</span><span class="p">(</span><span class="nx">step</span><span class="p">)</span> <span class="p">{</span>
+  <span class="c1">// do something with step</span>
+  <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'Current step is '</span> <span class="o">+</span> <span class="nx">step</span><span class="p">);</span>
+<span class="p">});</span>
+</code></pre>
+</div>
+
+<h3 id="google-maps-layers">Google Maps Layers</h3>
+
+<h4 id="gmapstorquelayeroptions">GMapsTorqueLayer(<em>options</em>)</h4>
+
+<p>This class does exactly the same as <code class="highlighter-rouge">L.TorqueLayer</code> but using Google Maps instead. The main difference is that this class
+is not a layer but is an overlay, so in order to add it to the a map use, <code class="highlighter-rouge">layer.setMap</code> instead of <code class="highlighter-rouge">overlayMapTypes</code>. See the <a href="https://developers.google.com/maps/documentation/javascript/reference#OverlayView">Overlay View</a> reference in Google Maps API doc.</p>
+
+<h5 id="options-1">Options</h5>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>map</td>
+      <td>A google.maps.Map instance</td>
+    </tr>
+  </tbody>
+</table>
+
+
+  	
+  </div>
+
+</div>
+   </div>
+    
+    <script src="/documentation/js/vendor.3566dd1f.js"></script>
+
+
+    <script src="/documentation/js/hangaralpha.da9fc0c4.js"></script>
+    
+    <script src="/documentation/js/pshangaralpha.489c94d4.js"></script>
+
+
+    <script src="/documentation/js/main.05e10dc0.js"></script>
+    
+  </body>
+
+</html>

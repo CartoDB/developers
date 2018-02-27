@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-20934186-25"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'UA-20934186-25');
+  </script>
+
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Prueba titulo</title>
+  <meta name="description" content="Documentation - CARTO
+">
+
+  <link rel="stylesheet" href="/documentation/css/main.f48b4874.css">
+  <link rel="canonical" href="https://carto.com/documentation/data-observatory/guides/accessing-the-data-observatory/">
+  <link rel="alternate" type="application/rss+xml" title="Documentation — CARTO" href="https://carto.com/documentation/feed.xml">
+
+  <meta property="og:title" content="Prueba titulo — Documentation — CARTO"/>
+  <meta property="og:description" content="Prueba descripcion">
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="/documentation/"/>
+<!--   <meta property="og:image" content="/documentation/img/carto-icon.png"/> -->
+  <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700' rel='stylesheet' type='text/css'>
+  <link href='https://fonts.googleapis.com/css?family=Montserrat:400,500,600,700' rel='stylesheet' type='text/css'>
+  <link href='https://fonts.googleapis.com/css?family=Overpass+Mono:300,400,600,700' rel='stylesheet' type='text/css'>
+</head>
+
+
+  <body>
+   <header class="header js-Header is-bgBaseGrey" style="">
+
+  <div class="grid">
+<div class="grid-cell grid-cell--col2"></div>
+<nav class="Navbar js-Navbar grid-cell grid-cell--col8 is-bgBaseGrey">
+  <div class="Navbar-inner">
+    <div class="Navbar-header">
+      <a class="Logo js-Navbar-logo u-rspace--40" href="/documentation/">
+        <div class="Logo--negative">
+          <img src="/documentation/img/logo-developer-center.ae2b8606.svg" class="u-rspace--4">
+        </div>
+        <div class="Logo--positive">
+          <svg width="92px" height="36px" viewBox="0 0 92 36" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+    <g id="Logo-Scale-Positive" transform="translate(-162.000000, -282.000000)" fill="#162945">
+      <g id="logo_carto_p_36" transform="translate(162.000000, 282.000000)">
+          <path d="M74,36 C83.9411255,36 92,27.9411255 92,18 C92,8.0588745 83.9411255,0 74,0 C64.0588745,0 56,8.0588745 56,18 C56,27.9411255 64.0588745,36 74,36 Z" id="halo" fill-opacity="0.100000001"></path>
+          <path d="M6.25280899,23.981602 C8.76747566,23.981602 10.220757,22.882802 11.2984713,21.390402 L8.9144367,19.684802 C8.22861851,20.521202 7.52647133,21.078802 6.33445401,21.078802 C4.73421159,21.078802 3.60751029,19.734002 3.60751029,18.012002 L3.60751029,17.979202 C3.60751029,16.306402 4.73421159,14.928802 6.33445401,14.928802 C7.4284973,14.928802 8.1796315,15.470002 8.83279168,16.273602 L11.2168263,14.420402 C10.204428,13.026402 8.70215964,12.042402 6.36711202,12.042402 C2.9053631,12.042402 0.358038428,14.666402 0.358038428,18.012002 L0.358038428,18.044802 C0.358038428,21.472402 2.98700813,23.981602 6.25280899,23.981602 L6.25280899,23.981602 Z M16.732047,23.752002 L20.0468349,23.752002 L20.8632851,21.685602 L25.2884453,21.685602 L26.1048955,23.752002 L29.5013284,23.752002 L24.6352851,12.190002 L21.5817613,12.190002 L16.732047,23.752002 Z M21.7940384,19.209202 L23.0840297,15.962002 L24.357692,19.209202 L21.7940384,19.209202 Z M35.6697093,23.752002 L38.8375361,23.752002 L38.8375361,20.275202 L40.2418305,20.275202 L42.5442201,23.752002 L46.1855881,23.752002 L43.4586443,19.750402 C44.8792677,19.143602 45.810021,17.979202 45.810021,16.208002 L45.810021,16.175202 C45.810021,15.043602 45.4671119,14.174402 44.7976227,13.502002 C44.0301595,12.731202 42.8218132,12.272002 41.0746097,12.272002 L35.6697093,12.272002 L35.6697093,23.752002 Z M38.8375361,17.782402 L38.8375361,15.010802 L40.9276487,15.010802 C41.9727049,15.010802 42.6421941,15.470002 42.6421941,16.388402 L42.6421941,16.421202 C42.6421941,17.257602 42.005363,17.782402 40.9439777,17.782402 L38.8375361,17.782402 Z M55.2605317,23.752002 L58.4283585,23.752002 L58.4283585,15.060002 L61.8574495,15.060002 L61.8574495,12.272002 L51.8477698,12.272002 L51.8477698,15.060002 L55.2605317,15.060002 L55.2605317,23.752002 Z M74,24 C77.3137085,24 80,21.3137085 80,18 C80,14.6862915 77.3137085,12 74,12 C70.6862915,12 68,14.6862915 68,18 C68,21.3137085 70.6862915,24 74,24 Z" id="logotype"></path>
+      </g>
+    </g>
+  </g>
+</svg>
+
+        </div>
+      </a>
+
+  <div class="Navbar-buttonMenu js-Navbar-button">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+
+<!--Navbar mobile -->
+  <div class="NavbarMobile js-Navbar js-Navbar-mobile">
+    <ul class="NavbarMobile-collapse js-ScrollbarY">
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/" class="Navbar-link">
+          <span class="title u-negative">Overview</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/guides/quickstart/" class="Navbar-link">
+          <span class="title u-negative">Guides</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/reference/" class="Navbar-link">
+          <span class="title u-negative">Reference</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/examples/" class="Navbar-link">
+          <span class="title u-negative">Examples</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/support/" class="Navbar-link">
+          <span class="title u-negative">Support</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <div class="Navbar-buttonMenu ctas-menu desktopTablet">
+      <ul class="Navbar-list u-tspace--8">
+        <li class="Navbar-item">
+          <a href="/documentation/" class="Navbar-link title is-regular is-small">
+          Docs
+          <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"> <polygon id="Chevron" fill="#FFFFFF" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon> </svg>
+          </a>
+        </li>
+    
+        <li class="Navbar-item">
+          <a href="/documentation/fundamentals/" class="Navbar-link title is-regular is-small">
+            Fundamentals
+            <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"> <polygon id="Chevron" fill="#FFFFFF" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon> </svg>
+          </a>
+        </li>
+        <li><a class="is-txtWhite is-regular" href="https://carto.com/pricing/"><span>Request API Key</span></a></li>
+        <li class="u-lspace--24"><input placeholder="Search in docs…" type="search" id="Search" class="Search-input js-Search-input"></li>
+      </ul>
+  </div>
+
+  <!-- End Navbar mobile -->
+</nav>
+</div>
+
+  
+     
+    
+      <div class="small-header bgSoftGrey">
+    <div class="grid container u-noPadding">
+      <div class="grid-cell grid-cell--col10">
+        <h1 class="title is-subheader u-vspace--12"><a href="/documentation/data-observatory/"><img src="/documentation/img/icon-catalog.03edecb3.svg" width="48" height="48" class="u-rspace--8"/> Data Observatory v1</a></h1>
+        <p class="is-caption is-txtSoftGrey u-vspace--40">Access to a catalog of analyzed data methods, and apply the results to your own datasets.</p>
+      </div>
+      <div class="grid-cell grid-cell--col12">
+        <div class="Navbar-collapse menu-subhome">
+          <ul class="Navbar-list grid-cell--col10">
+            <li class="Navbar-item ">
+              <a href="/documentation/data-observatory/" class="Navbar-link title is-caption is-regular">Overview</a>
+            </li>
+
+            <li class="Navbar-item ">
+              <a href="/documentation/data-observatory/guides/quickstart/" class="Navbar-link title is-caption is-regular">Guides</a>
+            </li>
+
+            <li class="Navbar-item ">
+              <a href="/documentation/data-observatory/reference/" class="Navbar-link title is-caption is-regular">Catalog</a>
+            </li>
+
+            <li class="Navbar-item ">
+              <a href="/documentation/data-observatory/examples/" class="Navbar-link title is-caption is-regular">Examples</a>
+            </li>
+
+            <li class="Navbar-item ">
+              <a href="/documentation/data-observatory/support/" class="Navbar-link title is-caption is-regular">Support</a>
+            </li>
+          </ul>
+      </div>
+    </div>
+  </div>
+    
+  
+</header>
+
+   
+
+   <div class="grid grid-wrapper u-vspace--48">
+    
+         
+        
+             <!-- SIDEBAR GUIDES PAGE-->
+<div class="grid-cell grid-cell--col2 sidebar desktopTablet bgSoftGrey">
+  <ul class="u-tspace--32">
+  	
+  	
+  	
+  	
+    <li class="u-vspace--16">
+      <a class="title is-sidebar is-regular" href="/documentation/data-observatory/guides/overview/">Overview</a>
+    </li>
+    
+  	
+  	
+  	
+    <li class="u-vspace--16">
+      <a class="title is-sidebar  is-current" href="/documentation/data-observatory/guides/accessing-the-data-observatory/">Accessing the data observatory</a>
+    </li>
+    
+  	
+  	
+  	
+    <li class="u-vspace--16">
+      <a class="title is-sidebar is-regular" href="/documentation/data-observatory/guides/glossary/">Glossary</a>
+    </li>
+    
+  </ul>
+</div>
+        
+
+        <div class="grid-cell grid-cell--col10 content-guide grid-cell--col12--tablet is-borderLeft bgWhite">
+            <div class="u-tspace--32 u-lspace--24">
+                <h2 id="accessing-the-data-observatory">Accessing the Data Observatory</h2>
+
+<p>The workflow for accessing the Data Observatory includes using a SQL query to apply a specific method of data enrichment or analysis to your data. You can access the Data Observatory by applying a custom query in CARTO Builder, or directly through the SQL API.</p>
+
+<h4 id="prerequisites">Prerequisites</h4>
+
+<p>You must have an Enterprise account and be familiar with using SQL requests.</p>
+
+<ul>
+  <li>
+    <p>The Data Observatory catalog includes data that is managed by CARTO, on a SaaS cloud platform. For Enterprise users, the Data Observatory can be enabled by contacting CARTO</p>
+
+    <p><strong>Note:</strong> The following error appears if the Data Observatory has not been enabled for your account, <code class="highlighter-rouge">You have reached the limit of your quota</code>. <a href="mailto:sales@carto.com">Contact Sales</a> if this error message appears.</p>
+  </li>
+  <li>
+    <p>A set of Data Observatory functions (prefaced with “OBS” for Observatory), allow you to retrieve boundaries and measures data through a SQL request. These functions should be used with UPDATE and INSERT statements, not SELECT statements, as we are currently not supporting dynamic use of the Data Observatory</p>
+  </li>
+</ul>
+
+<p><strong>Tip:</strong> See the recommended <a href="#best-practices">Best Practices</a> for using the Data Observatory.</p>
+
+<h3 id="enrich-from-data-observatory">Enrich from Data Observatory</h3>
+
+<p>As an alternative to using SQL queries, you can apply the <em>Enrich from Data Observatory</em> ANALYSIS to a selected map layer in CARTO Builder. This enables you add a new column with contextual demographic and economic measures, without having to apply the code yourself. For details, see the <a href="https://carto.com/learn/guides/analysis/enrich-from-data-observatory">Enrich from Data Observatory Guide</a> in our Learn hub.</p>
+
+<h3 id="apply-obs-functions-to-a-dataset">Apply OBS Functions to a Dataset</h3>
+
+<p>This procedure describes how to access the Data Observatory functions by applying SQL queries in a selected dataset.</p>
+
+<p>1) Review the <a href="#prerequisites">prerequisites</a> section before attempting to access any of the Data Observatory functions</p>
+
+<p>2) <a href="https://cartodb.github.io/bigmetadata/index.html">View the Data Observatory Catalog</a></p>
+
+<p>An overview for each of the analyzed methods of data appears, and indicates the unique function signature needed to access the catalog item. You can copy the OBS function from the Data Observatory catalog and modify the placeholder parameters shown in curly brackets (e.g. “{table_name}”).</p>
+
+<p>3) From <em>Your datasets</em> dashboard in CARTO, click <em>NEW DATASET</em> and <em>CREATE EMPTY DATASET</em>.</p>
+
+<p>This creates an untitled table. You can get population measurements from the Data Observatory to build your dataset and create a map.</p>
+
+<p>4) 	The SQL view is available when you are viewing your dataset in table view (Data View). Click the slider to switch between viewing your data by METADATA (table) to <em>SQL</em> (opens the SQL view).</p>
+
+<p>5) Apply the OBS function to modify your table.</p>
+
+<p>For example, the following image displays a SQL query using the Boundary method, <a href="https://carto.com/docs/carto-engine/data/boundary-functions/#obsgetboundariesbygeometrygeom-geometry-geometryid-text"><code class="highlighter-rouge">OBS_GetBoundariesByGeometry(geom geometry, geometry_id text)</code></a> function. The SQL query inserts the boundary data as a single polygon geometry for each row of data.</p>
+
+<p><img src="../img/obs_getboundary.jpg" alt="Query OBS Function in empty dataset" /></p>
+
+<p><strong>Tip:</strong> Want to insert population data to create a dataset? Replace <code class="highlighter-rouge"><span class="p">{</span><span class="err">my</span><span class="w"> </span><span class="err">table</span><span class="w"> </span><span class="err">name</span><span class="p">}</span></code> with your dataset name, and apply the SQL query:</p>
+
+<div class="language-sql highlighter-rouge"><pre class="highlight"><code><span class="k">INSERT</span> <span class="k">INTO</span> <span class="err">{</span><span class="n">my</span> <span class="k">table</span> <span class="n">name</span><span class="err">}</span> <span class="p">(</span><span class="n">the_geom</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+<span class="k">SELECT</span> <span class="o">*</span> 
+<span class="k">FROM</span> <span class="n">OBS_GetBoundariesByGeometry</span><span class="p">(</span>
+  <span class="n">st_makeenvelope</span><span class="p">(</span><span class="o">-</span><span class="mi">73</span><span class="p">.</span><span class="mi">97257804870605</span><span class="p">,</span><span class="mi">40</span><span class="p">.</span><span class="mi">671134192879286</span><span class="p">,</span><span class="o">-</span><span class="mi">73</span><span class="p">.</span><span class="mi">89052391052246</span><span class="p">,</span><span class="mi">40</span><span class="p">.</span><span class="mi">722868115036974</span><span class="p">,</span> <span class="mi">4326</span><span class="p">),</span>
+  <span class="s1">'us.census.tiger.census_tract'</span>
+<span class="p">)</span> <span class="k">As</span> <span class="n">m</span><span class="p">(</span><span class="n">the_geom</span><span class="p">,</span> <span class="n">geoid</span><span class="p">);</span>
+</code></pre>
+</div>
+
+<p>Another example shows how to get the local male population into your dataset. Before applying the SQL query, click <em>ADD COLUMN</em> to create and name a column to store the <a href="{{ site.dataobservatory_docs}}/reference/#obsgetmeasurepolygon-geometry-measureid-text"><code class="highlighter-rouge">OBS_GetMeasure</code></a> data.</p>
+
+<p><img src="../img/local_male_pop.jpg" alt="Query local male population and apply to data" /></p>
+
+<p><strong>Tip:</strong> Want to update your dataset to include the local male population from the Data Observatory? Replace <code class="highlighter-rouge"><span class="p">{</span><span class="err">my</span><span class="w"> </span><span class="err">table</span><span class="w"> </span><span class="err">name</span><span class="p">}</span></code> with your dataset name, and apply the SQL query:</p>
+
+<div class="language-sql highlighter-rouge"><pre class="highlight"><code><span class="k">UPDATE</span> <span class="err">{</span><span class="n">my</span> <span class="k">table</span> <span class="n">name</span><span class="err">}</span>
+<span class="k">SET</span> <span class="n">local_male_population</span> <span class="o">=</span> <span class="n">OBS_GetMeasure</span><span class="p">(</span><span class="n">the_geom</span><span class="p">,</span> <span class="s1">'us.census.acs.B01001002'</span><span class="p">)</span>
+</code></pre>
+</div>
+<p>6) Click <em>CREATE MAP</em> from your dataset, to visualize the Data Observatory results. You can add custom styling, and add widgets to better visualize your data</p>
+
+<p><img src="../img/visualize_obs_data.jpg" alt="Visualize Data Observatory results" /></p>
+
+<h3 id="sql-api-and-obs-functions">SQL API and OBS Functions</h3>
+
+<p>This procedure describes how to access the Data Observatory functions directly through the SQL API.</p>
+
+<ol>
+  <li>
+    <p>In order to use the SQL API, you must be <a href="{{ site.bdataobservatory_docs }}/guides/authentication/#authentication">authenticated</a> using API keys</p>
+
+    <p><strong>Note:</strong> Review the <a href="#prerequisites">prerequisites</a> section before attempting to access any of the Data Observatory functions and <a href="https://cartodb.github.io/bigmetadata/index.html">view the Data Observatory Catalog</a> to identify the OBS function you are looking for.</p>
+  </li>
+  <li>
+    <p>Query the Data Observatory directly with a specified <code class="highlighter-rouge">OBS</code> function to apply the results (Measures/Boundaries data) to your table, with the INSERT or UPDATE function</p>
+  </li>
+</ol>
+
+<div class="language-sql highlighter-rouge"><pre class="highlight"><code><span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="err">{</span><span class="n">username</span><span class="err">}</span><span class="p">.</span><span class="n">carto</span><span class="p">.</span><span class="n">com</span><span class="o">/</span><span class="n">api</span><span class="o">/</span><span class="n">v2</span><span class="o">/</span><span class="k">sql</span><span class="o">?</span><span class="n">q</span><span class="o">=</span><span class="k">UPDATE</span> <span class="err">{</span><span class="n">tablename</span><span class="err">}</span>
+<span class="k">SET</span> <span class="n">local_male_population</span> <span class="o">=</span> <span class="n">OBS_GetMeasure</span><span class="p">(</span><span class="n">the_geom</span><span class="p">,</span> <span class="s1">'us.census.acs.B01001002'</span><span class="p">)</span><span class="o">&amp;</span><span class="n">api_key</span><span class="o">=</span><span class="err">{</span><span class="n">api_key</span><span class="err">}</span>
+</code></pre>
+</div>
+<h3 id="tips">Tips</h3>
+
+<p>Other useful tips about OBS functions:</p>
+
+<ul>
+  <li>Some Data Observatory functions return geometries, enabling you to apply an UPDATE statement with an OBS function, to update <code class="highlighter-rouge">the_geom</code> column</li>
+  <li>To include <a href="{{ site.dataobservatory_docs }}/guides/overview/#water-clipping-levels">water clipping levels</a> as part of your results, append <code class="highlighter-rouge">_clipped</code> as part of the OBS function. For example:</li>
+</ul>
+
+<div class="language-sql highlighter-rouge"><pre class="highlight"><code><span class="k">UPDATE</span> <span class="err">{</span><span class="n">tablename</span><span class="err">}</span>
+<span class="k">SET</span> <span class="n">local_male_population</span> <span class="o">=</span> <span class="n">OBS_GetMeasure</span><span class="p">(</span><span class="n">the_geom</span><span class="p">,</span> <span class="s1">'us.census.acs.B01001002'</span><span class="p">,</span><span class="s1">'area'</span><span class="p">,</span><span class="s1">'us.census.tiger.census_tract_clipped'</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<h3 id="best-practices">Best Practices</h3>
+
+<p>The following usage notes are recommended when using the Data Observatory functions in SQL queries:</p>
+
+<ul>
+  <li>
+    <p>It is discouraged to use the SELECT operation with the Data Observatory functions in your map layers. The results may be visible, but CARTO may not support dynamic rendering of the Data Observatory in the future, so your visualizations may break</p>
+
+    <p>The Data Observatory is <strong>recommended</strong> to be used with INSERT or UPDATE operations, for applying analyzed measures and boundaries data to your tables. While SELECT (retrieve) is standard for SQL API requests, be mindful of quota consumption and use INSERT (to insert a new record) or UPDATE (to update an existing record), for best practices.</p>
+
+    <p><strong>Exception:</strong> <a href="{{ site.dataobservatory_docs }}/guides/overview/#discovery-methods">Discovery Methods</a> are the exception. You can use SELECT as these functions are not actually retrieving data, they are retrieving ids that you can use for other functions.</p>
+  </li>
+  <li>
+    <p>You can reduce storage space for unneeded geometries and optimize query optimizations by applying the PostGIS <a href="http://www.postgis.org/docs/ST_Simplify.html"><code class="highlighter-rouge">ST_Simplify</code></a> function. For example, you can simplify the <code class="highlighter-rouge">the_geom</code> for a large table of polygons and reduce the size of them for quicker rendering. For other tips, see the <a href="{{ site.baseurl }}/faqs/postgresql-and-postgis/#what-are-the-most-common-postgis-functions">most commonly used PostGIS functions</a> that you can apply with CARTO</p>
+  </li>
+  <li>
+    <p>Only point or polygon geometries are supported for OBS functions. If you attempt to apply Measures or Boundary results to line geometries, an error appears</p>
+  </li>
+  <li>
+    <p>The Data Observatory is optimal for modifying existing tables with analytical results, not for building new tables of data</p>
+
+    <p><strong>Exception:</strong> Exceptions apply for the following boundary functions, since they were designed to return multiple responses of geographical identifiers, as opposed to a single geometry. Create an empty dataset and build a new dataset from a SQL query, using any one of these boundary functions.</p>
+
+    <ul>
+      <li><a href="{{ site.dataobservatory_docs }}/reference/#boundary-functions#obsgetboundariesbygeometrygeom-geometry-geometryid-text"><code class="highlighter-rouge">OBS_GetBoundariesByGeometry(geom geometry, geometry_id text)</code></a></li>
+      <li><a href="{{ site.dataobservatory_docs }}/reference/#boundary-functions#obsgetpointsbygeometrypolygon-geometry-geometryid-text"><code class="highlighter-rouge">OBS_GetPointsByGeometry(polygon geometry, geometry_id text)</code></a></li>
+      <li><a href="{{ site.dataobservatory_docs }}/reference/#boundary-functions#obsgetboundariesbypointandradiuspoint-geometry-radius-numeric-boundaryid-text"><code class="highlighter-rouge">OBS_GetBoundariesByPointAndRadius(point geometry, radius numeric, boundary_id text</code></a></li>
+      <li><a href="{{ site.dataobservatory_docs }}/reference/#boundary-functions#obsgetpointsbypointandradiuspoint-geometry-radius-numeric-boundaryid-text"><code class="highlighter-rouge">OBS_GetPointsByPointAndRadius(point geometry, radius numeric, boundary_id text</code></a></li>
+    </ul>
+  </li>
+  <li>
+    <p>For optimal performance, each SQL request should not exceed 100 rows. As an alternative, you can use a <a href="/docs/carto-engine/sql-api/batch-queries">SQL Batch Query</a> for queries with long-running CPU processing times</p>
+  </li>
+</ul>
+
+<h3 id="examples">Examples</h3>
+
+<p>View our <a href="https://carto.com/blog/categories/data-observatory/">CARTO Blogs</a> for examples that highlight the benefits of using the Data Observatory.</p>
+
+            </div>
+        </div>
+   </div>
+    
+    <script src="/documentation/js/vendor.3566dd1f.js"></script>
+
+
+    <script src="/documentation/js/hangaralpha.da9fc0c4.js"></script>
+    
+    <script src="/documentation/js/pshangaralpha.489c94d4.js"></script>
+
+
+    <script src="/documentation/js/main.05e10dc0.js"></script>
+    
+  </body>
+
+</html>

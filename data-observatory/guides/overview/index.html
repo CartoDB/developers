@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-20934186-25"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'UA-20934186-25');
+  </script>
+
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Prueba titulo</title>
+  <meta name="description" content="Documentation - CARTO
+">
+
+  <link rel="stylesheet" href="/documentation/css/main.f48b4874.css">
+  <link rel="canonical" href="https://carto.com/documentation/data-observatory/guides/overview/">
+  <link rel="alternate" type="application/rss+xml" title="Documentation — CARTO" href="https://carto.com/documentation/feed.xml">
+
+  <meta property="og:title" content="Prueba titulo — Documentation — CARTO"/>
+  <meta property="og:description" content="Prueba descripcion">
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="/documentation/"/>
+<!--   <meta property="og:image" content="/documentation/img/carto-icon.png"/> -->
+  <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700' rel='stylesheet' type='text/css'>
+  <link href='https://fonts.googleapis.com/css?family=Montserrat:400,500,600,700' rel='stylesheet' type='text/css'>
+  <link href='https://fonts.googleapis.com/css?family=Overpass+Mono:300,400,600,700' rel='stylesheet' type='text/css'>
+</head>
+
+
+  <body>
+   <header class="header js-Header is-bgBaseGrey" style="">
+
+  <div class="grid">
+<div class="grid-cell grid-cell--col2"></div>
+<nav class="Navbar js-Navbar grid-cell grid-cell--col8 is-bgBaseGrey">
+  <div class="Navbar-inner">
+    <div class="Navbar-header">
+      <a class="Logo js-Navbar-logo u-rspace--40" href="/documentation/">
+        <div class="Logo--negative">
+          <img src="/documentation/img/logo-developer-center.ae2b8606.svg" class="u-rspace--4">
+        </div>
+        <div class="Logo--positive">
+          <svg width="92px" height="36px" viewBox="0 0 92 36" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+    <g id="Logo-Scale-Positive" transform="translate(-162.000000, -282.000000)" fill="#162945">
+      <g id="logo_carto_p_36" transform="translate(162.000000, 282.000000)">
+          <path d="M74,36 C83.9411255,36 92,27.9411255 92,18 C92,8.0588745 83.9411255,0 74,0 C64.0588745,0 56,8.0588745 56,18 C56,27.9411255 64.0588745,36 74,36 Z" id="halo" fill-opacity="0.100000001"></path>
+          <path d="M6.25280899,23.981602 C8.76747566,23.981602 10.220757,22.882802 11.2984713,21.390402 L8.9144367,19.684802 C8.22861851,20.521202 7.52647133,21.078802 6.33445401,21.078802 C4.73421159,21.078802 3.60751029,19.734002 3.60751029,18.012002 L3.60751029,17.979202 C3.60751029,16.306402 4.73421159,14.928802 6.33445401,14.928802 C7.4284973,14.928802 8.1796315,15.470002 8.83279168,16.273602 L11.2168263,14.420402 C10.204428,13.026402 8.70215964,12.042402 6.36711202,12.042402 C2.9053631,12.042402 0.358038428,14.666402 0.358038428,18.012002 L0.358038428,18.044802 C0.358038428,21.472402 2.98700813,23.981602 6.25280899,23.981602 L6.25280899,23.981602 Z M16.732047,23.752002 L20.0468349,23.752002 L20.8632851,21.685602 L25.2884453,21.685602 L26.1048955,23.752002 L29.5013284,23.752002 L24.6352851,12.190002 L21.5817613,12.190002 L16.732047,23.752002 Z M21.7940384,19.209202 L23.0840297,15.962002 L24.357692,19.209202 L21.7940384,19.209202 Z M35.6697093,23.752002 L38.8375361,23.752002 L38.8375361,20.275202 L40.2418305,20.275202 L42.5442201,23.752002 L46.1855881,23.752002 L43.4586443,19.750402 C44.8792677,19.143602 45.810021,17.979202 45.810021,16.208002 L45.810021,16.175202 C45.810021,15.043602 45.4671119,14.174402 44.7976227,13.502002 C44.0301595,12.731202 42.8218132,12.272002 41.0746097,12.272002 L35.6697093,12.272002 L35.6697093,23.752002 Z M38.8375361,17.782402 L38.8375361,15.010802 L40.9276487,15.010802 C41.9727049,15.010802 42.6421941,15.470002 42.6421941,16.388402 L42.6421941,16.421202 C42.6421941,17.257602 42.005363,17.782402 40.9439777,17.782402 L38.8375361,17.782402 Z M55.2605317,23.752002 L58.4283585,23.752002 L58.4283585,15.060002 L61.8574495,15.060002 L61.8574495,12.272002 L51.8477698,12.272002 L51.8477698,15.060002 L55.2605317,15.060002 L55.2605317,23.752002 Z M74,24 C77.3137085,24 80,21.3137085 80,18 C80,14.6862915 77.3137085,12 74,12 C70.6862915,12 68,14.6862915 68,18 C68,21.3137085 70.6862915,24 74,24 Z" id="logotype"></path>
+      </g>
+    </g>
+  </g>
+</svg>
+
+        </div>
+      </a>
+
+  <div class="Navbar-buttonMenu js-Navbar-button">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+
+<!--Navbar mobile -->
+  <div class="NavbarMobile js-Navbar js-Navbar-mobile">
+    <ul class="NavbarMobile-collapse js-ScrollbarY">
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/" class="Navbar-link">
+          <span class="title u-negative">Overview</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/guides/quickstart/" class="Navbar-link">
+          <span class="title u-negative">Guides</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/reference/" class="Navbar-link">
+          <span class="title u-negative">Reference</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/examples/" class="Navbar-link">
+          <span class="title u-negative">Examples</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/support/" class="Navbar-link">
+          <span class="title u-negative">Support</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <div class="Navbar-buttonMenu ctas-menu desktopTablet">
+      <ul class="Navbar-list u-tspace--8">
+        <li class="Navbar-item">
+          <a href="/documentation/" class="Navbar-link title is-regular is-small">
+          Docs
+          <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"> <polygon id="Chevron" fill="#FFFFFF" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon> </svg>
+          </a>
+        </li>
+    
+        <li class="Navbar-item">
+          <a href="/documentation/fundamentals/" class="Navbar-link title is-regular is-small">
+            Fundamentals
+            <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"> <polygon id="Chevron" fill="#FFFFFF" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon> </svg>
+          </a>
+        </li>
+        <li><a class="is-txtWhite is-regular" href="https://carto.com/pricing/"><span>Request API Key</span></a></li>
+        <li class="u-lspace--24"><input placeholder="Search in docs…" type="search" id="Search" class="Search-input js-Search-input"></li>
+      </ul>
+  </div>
+
+  <!-- End Navbar mobile -->
+</nav>
+</div>
+
+  
+     
+    
+      <div class="small-header bgSoftGrey">
+    <div class="grid container u-noPadding">
+      <div class="grid-cell grid-cell--col10">
+        <h1 class="title is-subheader u-vspace--12"><a href="/documentation/data-observatory/"><img src="/documentation/img/icon-catalog.03edecb3.svg" width="48" height="48" class="u-rspace--8"/> Data Observatory v1</a></h1>
+        <p class="is-caption is-txtSoftGrey u-vspace--40">Access to a catalog of analyzed data methods, and apply the results to your own datasets.</p>
+      </div>
+      <div class="grid-cell grid-cell--col12">
+        <div class="Navbar-collapse menu-subhome">
+          <ul class="Navbar-list grid-cell--col10">
+            <li class="Navbar-item ">
+              <a href="/documentation/data-observatory/" class="Navbar-link title is-caption is-regular">Overview</a>
+            </li>
+
+            <li class="Navbar-item ">
+              <a href="/documentation/data-observatory/guides/quickstart/" class="Navbar-link title is-caption is-regular">Guides</a>
+            </li>
+
+            <li class="Navbar-item ">
+              <a href="/documentation/data-observatory/reference/" class="Navbar-link title is-caption is-regular">Catalog</a>
+            </li>
+
+            <li class="Navbar-item ">
+              <a href="/documentation/data-observatory/examples/" class="Navbar-link title is-caption is-regular">Examples</a>
+            </li>
+
+            <li class="Navbar-item ">
+              <a href="/documentation/data-observatory/support/" class="Navbar-link title is-caption is-regular">Support</a>
+            </li>
+          </ul>
+      </div>
+    </div>
+  </div>
+    
+  
+</header>
+
+   
+
+   <div class="grid grid-wrapper u-vspace--48">
+    
+         
+        
+             <!-- SIDEBAR GUIDES PAGE-->
+<div class="grid-cell grid-cell--col2 sidebar desktopTablet bgSoftGrey">
+  <ul class="u-tspace--32">
+  	
+  	
+  	
+  	
+    <li class="u-vspace--16">
+      <a class="title is-sidebar  is-current" href="/documentation/data-observatory/guides/overview/">Overview</a>
+    </li>
+    
+  	
+  	
+  	
+    <li class="u-vspace--16">
+      <a class="title is-sidebar is-regular" href="/documentation/data-observatory/guides/accessing-the-data-observatory/">Accessing the data observatory</a>
+    </li>
+    
+  	
+  	
+  	
+    <li class="u-vspace--16">
+      <a class="title is-sidebar is-regular" href="/documentation/data-observatory/guides/glossary/">Glossary</a>
+    </li>
+    
+  </ul>
+</div>
+        
+
+        <div class="grid-cell grid-cell--col10 content-guide grid-cell--col12--tablet is-borderLeft bgWhite">
+            <div class="u-tspace--32 u-lspace--24">
+                <h2 id="overview">Overview</h2>
+
+<p>For Enterprise account plans, the <a href="https://carto.com/data">Data Observatory</a> provides access to a searchable catalog of advanced location data, such as census block, population segments, boundaries and so on. A set of SQL functions allow you to augment your own data and broaden your analysis by discovering boundaries and measures of data from this catalog.</p>
+
+<p>This section describes the Data Observatory methods and the type of data that it returns.</p>
+
+<h3 id="methods-overview">Methods Overview</h3>
+
+<p>There are several methods for accessing different categories of data into your visualizations. You can discover and retrieve data by requesting OBS functions from the Data Observatory. These Data Observatory functions are designed for specific, targeted methods of data analysis. The response for these functions are classified into two primary types of data results; measures and boundaries.</p>
+
+<ul>
+  <li>
+    <p>Boundaries are the geospatial boundaries you need to map or aggregate your data. Examples include Country Borders, Zip Code Tabulation Areas, and Counties</p>
+  </li>
+  <li>
+    <p>Measures are the various dimensions of information that CARTO can tell you about a place. Examples include, Population, Household Income, and Median Age</p>
+  </li>
+</ul>
+
+<p>Depending on the OBS function, you will get one, or both, types of data in your result. See <a href="#measures-and-boundary-results">Measures and Boundary Data</a> for details about available data.</p>
+
+<h4 id="measures-methods">Measures Methods</h4>
+
+<p>Use location-based measures to analyze your data by accessing population and industry measurements at point locations, or within a region or polygon. These include variables for demographic, economic, and other types of information.</p>
+
+<ul>
+  <li>See <a href="{{ site.dataobservatory_docs }}/reference/#measures-functions">Measures Functions</a> for specific OBS functions</li>
+  <li>Returns Measures data results</li>
+</ul>
+
+<h4 id="boundary-methods">Boundary Methods</h4>
+
+<p>Use global boundaries to analyze your data by accessing multi-scaled geometries for visualizations. Examples include US Block Groups and Census Tracts. These enable you to aggregate your data into geometric polygons. You can also use your own data to query specific boundaries.</p>
+
+<ul>
+  <li>See <a href="{{ site.dataobservatory_docs }}/reference/#boundary-functions">Boundary Functions</a> for specific OBS functions</li>
+  <li>Returns Boundary data results</li>
+</ul>
+
+<h4 id="discovery-methods">Discovery Methods</h4>
+
+<p>Discovery Methods provide easier ways for you to find Measures and Boundaries of interest in the Data Observatory. The Discovery functions allow you to perform targeted searches for Measures, or use your own data to discover what is available at a given location. As this is a <strong>retrieval tool</strong> of the Data Observatory, the query results do not change your table. The response back displays one or more identifiers as matches to your search criteria. Each unique identifier can <em>then</em> be used as part of other OBS functions to access any of the other Data Observatory methods.</p>
+
+<ul>
+  <li>See <a href="{{ site.dataobservatory_docs }}/reference/#discovery-functions">Discovery Functions</a> for specific OBS functions</li>
+  <li>Returns Boundary or Measures matches for your data</li>
+</ul>
+
+<h3 id="measures-and-boundary-results">Measures and Boundary Results</h3>
+
+<p>The response from the Data Observatory methods are classified as either Measures or Boundary. Depending on your OBS function, you will get one, or both, types of data in your result.</p>
+
+<h4 id="measures-data">Measures Data</h4>
+
+<p>Measures provide details about local populations, markets, industries and other dimensions. You can search for available Measures using the Discovery methods, or by viewing the Data Catalog. Measures can be requested for Point locations, or can be summarized for Polygons (regions). In general, Point location requests will return raw aggregate values (e.g. Median Rent), or will provide amounts per square kilometer (e.g. Population). The total square kilometers of the area searched will be returned, allowing you to get raw counts, if needed. Alternatively, if you search over a polygon, raw counts will be returned.</p>
+
+<p>The following table indicates where Measures data results are available. Measures can include raw measures and when indicated, can provide geometries.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Data Category</th>
+      <th>Examples</th>
+      <th>Type of Data Response</th>
+      <th>Availability</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Housing</td>
+      <td>Vacant Housing Units, Median Rent, Units for Sale, Mortgage Count</td>
+      <td>Point measurement, Area measurement, With Geo Border</td>
+      <td>United States</td>
+    </tr>
+    <tr>
+      <td>Income</td>
+      <td>Median Household Income, Gini Index</td>
+      <td>Point measurement, Area measurement, With Geo Border</td>
+      <td>United States</td>
+    </tr>
+    <tr>
+      <td>Education</td>
+      <td>Students Enrolled in School, Population Completed H.S</td>
+      <td>Point measurement, Area measurement, With Geo Border</td>
+      <td>United States</td>
+    </tr>
+    <tr>
+      <td>Languages</td>
+      <td>Speaks Spanish at Home, Speaks only English at Home</td>
+      <td>Point measurement, Area measurement, With Geo Border</td>
+      <td>United States</td>
+    </tr>
+    <tr>
+      <td>Employment</td>
+      <td>Workers over the Age of 16</td>
+      <td>Point measurement, Area measurement, With Geo Border</td>
+      <td>United States</td>
+    </tr>
+    <tr>
+      <td>Jobs and Workforce</td>
+      <td>Origin-Destination of Workforce, Job Wages by job type</td>
+      <td>Point measurement, Area measurement, With Geo Border</td>
+      <td>United States</td>
+    </tr>
+    <tr>
+      <td>Transportation</td>
+      <td>Commuters by Public Transportation, Work at Home</td>
+      <td>Point measurement, Area measurement, With Geo Border</td>
+      <td>United States</td>
+    </tr>
+    <tr>
+      <td>Race, Age and Gender</td>
+      <td>Asian Population, Median Age, Job wages by race</td>
+      <td>Point measurement, Area measurement, With Geo Border</td>
+      <td>United States, Spain</td>
+    </tr>
+    <tr>
+      <td>Population</td>
+      <td>Population per Square Kilometer</td>
+      <td>Point measurement, Area measurement</td>
+      <td>United States, Spain</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="boundary-data">Boundary Data</h4>
+
+<p>The following table indicates where Boundary data results are available.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Boundary Name</th>
+      <th>Availability</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Countries</td>
+      <td>Global</td>
+    </tr>
+    <tr>
+      <td>First-level administrative subdivisions</td>
+      <td>Global</td>
+    </tr>
+    <tr>
+      <td>Second-level administrative subdivisions</td>
+      <td>United States</td>
+    </tr>
+    <tr>
+      <td>Zip Code Tabulation Areas (ZCTA)</td>
+      <td>United States</td>
+    </tr>
+    <tr>
+      <td>Congressional Districts</td>
+      <td>United States</td>
+    </tr>
+    <tr>
+      <td>Digital Marketing Areas</td>
+      <td>United States</td>
+    </tr>
+    <tr>
+      <td>Census Public Use Microdata Areas</td>
+      <td>United States</td>
+    </tr>
+    <tr>
+      <td>Census Tracts</td>
+      <td>United States</td>
+    </tr>
+    <tr>
+      <td>Census Block Groups</td>
+      <td>United States</td>
+    </tr>
+    <tr>
+      <td>US Census Blocks</td>
+      <td>United States</td>
+    </tr>
+    <tr>
+      <td>Disputed Areas</td>
+      <td>Global</td>
+    </tr>
+    <tr>
+      <td>Marine Area</td>
+      <td>Global</td>
+    </tr>
+    <tr>
+      <td>Oceans</td>
+      <td>Global</td>
+    </tr>
+    <tr>
+      <td>Continents</td>
+      <td>Global</td>
+    </tr>
+    <tr>
+      <td>Timezones</td>
+      <td>Global</td>
+    </tr>
+  </tbody>
+</table>
+
+<h5 id="water-clipping-levels">Water Clipping Levels</h5>
+
+<p>Many geometries come with various degrees of water accuracy (how closely they follow features such as coastlines). Water clipping refers to how the level of accuracy is returned by the Data Observatory. Data results can either include no clip (no water areas are clipped in the geometry), or high clip (coastlines and inland waterways are clipped out of the final geometry). For example, US Census data might only show coastlines as a straight border line, and not as an inland water area. To find out which levels of water clipping are available for Boundary layers, refer to the <a href="https://cartodb.github.io/bigmetadata/index.html">Data Catalog</a>.</p>
+
+<p><strong>Note:</strong> While high clip water levels may be better for some kinds of maps and analysis, this type of data consumes more account storage space and may be subject to quota limitations.</p>
+
+<p>For details about how to access any of this data, see <a href="{{ site.dataobservatory_docs }}/guides/accesssing-the-data-observatory/">Accessing the Data Observatory</a>.</p>
+
+            </div>
+        </div>
+   </div>
+    
+    <script src="/documentation/js/vendor.3566dd1f.js"></script>
+
+
+    <script src="/documentation/js/hangaralpha.da9fc0c4.js"></script>
+    
+    <script src="/documentation/js/pshangaralpha.489c94d4.js"></script>
+
+
+    <script src="/documentation/js/main.05e10dc0.js"></script>
+    
+  </body>
+
+</html>

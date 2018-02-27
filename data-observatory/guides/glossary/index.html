@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-20934186-25"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'UA-20934186-25');
+  </script>
+
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Prueba titulo</title>
+  <meta name="description" content="Documentation - CARTO
+">
+
+  <link rel="stylesheet" href="/documentation/css/main.f48b4874.css">
+  <link rel="canonical" href="https://carto.com/documentation/data-observatory/guides/glossary/">
+  <link rel="alternate" type="application/rss+xml" title="Documentation — CARTO" href="https://carto.com/documentation/feed.xml">
+
+  <meta property="og:title" content="Prueba titulo — Documentation — CARTO"/>
+  <meta property="og:description" content="Prueba descripcion">
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="/documentation/"/>
+<!--   <meta property="og:image" content="/documentation/img/carto-icon.png"/> -->
+  <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700' rel='stylesheet' type='text/css'>
+  <link href='https://fonts.googleapis.com/css?family=Montserrat:400,500,600,700' rel='stylesheet' type='text/css'>
+  <link href='https://fonts.googleapis.com/css?family=Overpass+Mono:300,400,600,700' rel='stylesheet' type='text/css'>
+</head>
+
+
+  <body>
+   <header class="header js-Header is-bgBaseGrey" style="">
+
+  <div class="grid">
+<div class="grid-cell grid-cell--col2"></div>
+<nav class="Navbar js-Navbar grid-cell grid-cell--col8 is-bgBaseGrey">
+  <div class="Navbar-inner">
+    <div class="Navbar-header">
+      <a class="Logo js-Navbar-logo u-rspace--40" href="/documentation/">
+        <div class="Logo--negative">
+          <img src="/documentation/img/logo-developer-center.ae2b8606.svg" class="u-rspace--4">
+        </div>
+        <div class="Logo--positive">
+          <svg width="92px" height="36px" viewBox="0 0 92 36" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+    <g id="Logo-Scale-Positive" transform="translate(-162.000000, -282.000000)" fill="#162945">
+      <g id="logo_carto_p_36" transform="translate(162.000000, 282.000000)">
+          <path d="M74,36 C83.9411255,36 92,27.9411255 92,18 C92,8.0588745 83.9411255,0 74,0 C64.0588745,0 56,8.0588745 56,18 C56,27.9411255 64.0588745,36 74,36 Z" id="halo" fill-opacity="0.100000001"></path>
+          <path d="M6.25280899,23.981602 C8.76747566,23.981602 10.220757,22.882802 11.2984713,21.390402 L8.9144367,19.684802 C8.22861851,20.521202 7.52647133,21.078802 6.33445401,21.078802 C4.73421159,21.078802 3.60751029,19.734002 3.60751029,18.012002 L3.60751029,17.979202 C3.60751029,16.306402 4.73421159,14.928802 6.33445401,14.928802 C7.4284973,14.928802 8.1796315,15.470002 8.83279168,16.273602 L11.2168263,14.420402 C10.204428,13.026402 8.70215964,12.042402 6.36711202,12.042402 C2.9053631,12.042402 0.358038428,14.666402 0.358038428,18.012002 L0.358038428,18.044802 C0.358038428,21.472402 2.98700813,23.981602 6.25280899,23.981602 L6.25280899,23.981602 Z M16.732047,23.752002 L20.0468349,23.752002 L20.8632851,21.685602 L25.2884453,21.685602 L26.1048955,23.752002 L29.5013284,23.752002 L24.6352851,12.190002 L21.5817613,12.190002 L16.732047,23.752002 Z M21.7940384,19.209202 L23.0840297,15.962002 L24.357692,19.209202 L21.7940384,19.209202 Z M35.6697093,23.752002 L38.8375361,23.752002 L38.8375361,20.275202 L40.2418305,20.275202 L42.5442201,23.752002 L46.1855881,23.752002 L43.4586443,19.750402 C44.8792677,19.143602 45.810021,17.979202 45.810021,16.208002 L45.810021,16.175202 C45.810021,15.043602 45.4671119,14.174402 44.7976227,13.502002 C44.0301595,12.731202 42.8218132,12.272002 41.0746097,12.272002 L35.6697093,12.272002 L35.6697093,23.752002 Z M38.8375361,17.782402 L38.8375361,15.010802 L40.9276487,15.010802 C41.9727049,15.010802 42.6421941,15.470002 42.6421941,16.388402 L42.6421941,16.421202 C42.6421941,17.257602 42.005363,17.782402 40.9439777,17.782402 L38.8375361,17.782402 Z M55.2605317,23.752002 L58.4283585,23.752002 L58.4283585,15.060002 L61.8574495,15.060002 L61.8574495,12.272002 L51.8477698,12.272002 L51.8477698,15.060002 L55.2605317,15.060002 L55.2605317,23.752002 Z M74,24 C77.3137085,24 80,21.3137085 80,18 C80,14.6862915 77.3137085,12 74,12 C70.6862915,12 68,14.6862915 68,18 C68,21.3137085 70.6862915,24 74,24 Z" id="logotype"></path>
+      </g>
+    </g>
+  </g>
+</svg>
+
+        </div>
+      </a>
+
+  <div class="Navbar-buttonMenu js-Navbar-button">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+
+<!--Navbar mobile -->
+  <div class="NavbarMobile js-Navbar js-Navbar-mobile">
+    <ul class="NavbarMobile-collapse js-ScrollbarY">
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/" class="Navbar-link">
+          <span class="title u-negative">Overview</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/guides/quickstart/" class="Navbar-link">
+          <span class="title u-negative">Guides</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/reference/" class="Navbar-link">
+          <span class="title u-negative">Reference</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/examples/" class="Navbar-link">
+          <span class="title u-negative">Examples</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/support/" class="Navbar-link">
+          <span class="title u-negative">Support</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <div class="Navbar-buttonMenu ctas-menu desktopTablet">
+      <ul class="Navbar-list u-tspace--8">
+        <li class="Navbar-item">
+          <a href="/documentation/" class="Navbar-link title is-regular is-small">
+          Docs
+          <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"> <polygon id="Chevron" fill="#FFFFFF" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon> </svg>
+          </a>
+        </li>
+    
+        <li class="Navbar-item">
+          <a href="/documentation/fundamentals/" class="Navbar-link title is-regular is-small">
+            Fundamentals
+            <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"> <polygon id="Chevron" fill="#FFFFFF" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon> </svg>
+          </a>
+        </li>
+        <li><a class="is-txtWhite is-regular" href="https://carto.com/pricing/"><span>Request API Key</span></a></li>
+        <li class="u-lspace--24"><input placeholder="Search in docs…" type="search" id="Search" class="Search-input js-Search-input"></li>
+      </ul>
+  </div>
+
+  <!-- End Navbar mobile -->
+</nav>
+</div>
+
+  
+     
+    
+      <div class="small-header bgSoftGrey">
+    <div class="grid container u-noPadding">
+      <div class="grid-cell grid-cell--col10">
+        <h1 class="title is-subheader u-vspace--12"><a href="/documentation/data-observatory/"><img src="/documentation/img/icon-catalog.03edecb3.svg" width="48" height="48" class="u-rspace--8"/> Data Observatory v1</a></h1>
+        <p class="is-caption is-txtSoftGrey u-vspace--40">Access to a catalog of analyzed data methods, and apply the results to your own datasets.</p>
+      </div>
+      <div class="grid-cell grid-cell--col12">
+        <div class="Navbar-collapse menu-subhome">
+          <ul class="Navbar-list grid-cell--col10">
+            <li class="Navbar-item ">
+              <a href="/documentation/data-observatory/" class="Navbar-link title is-caption is-regular">Overview</a>
+            </li>
+
+            <li class="Navbar-item ">
+              <a href="/documentation/data-observatory/guides/quickstart/" class="Navbar-link title is-caption is-regular">Guides</a>
+            </li>
+
+            <li class="Navbar-item ">
+              <a href="/documentation/data-observatory/reference/" class="Navbar-link title is-caption is-regular">Catalog</a>
+            </li>
+
+            <li class="Navbar-item ">
+              <a href="/documentation/data-observatory/examples/" class="Navbar-link title is-caption is-regular">Examples</a>
+            </li>
+
+            <li class="Navbar-item ">
+              <a href="/documentation/data-observatory/support/" class="Navbar-link title is-caption is-regular">Support</a>
+            </li>
+          </ul>
+      </div>
+    </div>
+  </div>
+    
+  
+</header>
+
+   
+
+   <div class="grid grid-wrapper u-vspace--48">
+    
+         
+        
+             <!-- SIDEBAR GUIDES PAGE-->
+<div class="grid-cell grid-cell--col2 sidebar desktopTablet bgSoftGrey">
+  <ul class="u-tspace--32">
+  	
+  	
+  	
+  	
+    <li class="u-vspace--16">
+      <a class="title is-sidebar is-regular" href="/documentation/data-observatory/guides/overview/">Overview</a>
+    </li>
+    
+  	
+  	
+  	
+    <li class="u-vspace--16">
+      <a class="title is-sidebar is-regular" href="/documentation/data-observatory/guides/accessing-the-data-observatory/">Accessing the data observatory</a>
+    </li>
+    
+  	
+  	
+  	
+    <li class="u-vspace--16">
+      <a class="title is-sidebar  is-current" href="/documentation/data-observatory/guides/glossary/">Glossary</a>
+    </li>
+    
+  </ul>
+</div>
+        
+
+        <div class="grid-cell grid-cell--col10 content-guide grid-cell--col12--tablet is-borderLeft bgWhite">
+            <div class="u-tspace--32 u-lspace--24">
+                <h2 id="glossary">Glossary</h2>
+
+<p>A list of boundary ids and measure_names for Data Observatory functions. For US based boundaries, the Shoreline Clipped version provides a high-quality shoreline clipping for mapping uses.</p>
+
+<h3 id="boundary-ids">Boundary IDs</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>Boundary Name</th>
+      <th>Boundary ID</th>
+      <th>Shoreline Clipped Boundary ID</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>US States</td>
+      <td>us.census.tiger.state</td>
+      <td>us.census.tiger.state_clipped</td>
+    </tr>
+    <tr>
+      <td>US County</td>
+      <td>us.census.tiger.county</td>
+      <td>us.census.tiger.county_clipped</td>
+    </tr>
+    <tr>
+      <td>US Census Zip Code Tabulation Areas</td>
+      <td>us.census.tiger.zcta5</td>
+      <td>us.census.tiger.zcta5_clipped</td>
+    </tr>
+    <tr>
+      <td>US Census Tracts</td>
+      <td>us.census.tiger.census_tract</td>
+      <td>us.census.tiger.census_tract_clipped</td>
+    </tr>
+    <tr>
+      <td>US Elementary School District</td>
+      <td>us.census.tiger.school_district_elementary</td>
+      <td>us.census.tiger.school_district_elementary_clipped</td>
+    </tr>
+    <tr>
+      <td>US Secondary School District</td>
+      <td>us.census.tiger.school_district_secondary</td>
+      <td>us.census.tiger.school_district_secondary_clipped</td>
+    </tr>
+    <tr>
+      <td>US Unified School District</td>
+      <td>us.census.tiger.school_district_unified</td>
+      <td>us.census.tiger.school_district_unified_clipped</td>
+    </tr>
+    <tr>
+      <td>US Congressional Districts</td>
+      <td>us.census.tiger.congressional_district</td>
+      <td>us.census.tiger.congressional_district_clipped</td>
+    </tr>
+    <tr>
+      <td>US Census Blocks</td>
+      <td>us.census.tiger.block</td>
+      <td>us.census.tiger.block_clipped</td>
+    </tr>
+    <tr>
+      <td>US Census Block Groups</td>
+      <td>us.census.tiger.block_group</td>
+      <td>us.census.tiger.block_group_clipped</td>
+    </tr>
+    <tr>
+      <td>US Census PUMAs</td>
+      <td>us.census.tiger.puma</td>
+      <td>us.census.tiger.puma_clipped</td>
+    </tr>
+    <tr>
+      <td>US Incorporated Places</td>
+      <td>us.census.tiger.place</td>
+      <td>us.census.tiger.place_clipped</td>
+    </tr>
+    <tr>
+      <td>ES Sección Censal</td>
+      <td>es.ine.geom</td>
+      <td>none</td>
+    </tr>
+    <tr>
+      <td>Regions (First-level Administrative)</td>
+      <td>whosonfirst.wof_region_geom</td>
+      <td>none</td>
+    </tr>
+    <tr>
+      <td>Continents</td>
+      <td>whosonfirst.wof_continent_geom</td>
+      <td>none</td>
+    </tr>
+    <tr>
+      <td>Countries</td>
+      <td>whosonfirst.wof_country_geom</td>
+      <td>none</td>
+    </tr>
+    <tr>
+      <td>Marine Areas</td>
+      <td>whosonfirst.wof_marinearea_geom</td>
+      <td>none</td>
+    </tr>
+    <tr>
+      <td>Disputed Areas</td>
+      <td>whosonfirst.wof_disputed_geom</td>
+      <td>none</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="obs_getuscensusmeasure-names-table">OBS_GetUSCensusMeasure Names Table</h3>
+
+<p>This list contains human readable names accepted in the <code class="highlighter-rouge">OBS_GetUSCensusMeasure</code> function. For the more comprehensive list of columns available to the <code class="highlighter-rouge">OBS_GetMeasure</code> function, see the <a href="https://cartodb.github.io/bigmetadata/index.html">Data Observatory Catalog</a>.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Measure ID</th>
+      <th>Measure Name</th>
+      <th>Measure Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>us.census.acs.B01002001</td>
+      <td>Median Age</td>
+      <td>The median age of all people in a given geographic area.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B15003021</td>
+      <td>Population Completed Associate’s Degree</td>
+      <td>The number of people in a geographic area over the age of 25 who obtained a associate’s degree, and did not complete a more advanced degree.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B15003022</td>
+      <td>Population Completed Bachelor’s Degree</td>
+      <td>The number of people in a geographic area over the age of 25 who obtained a bachelor’s degree, and did not complete a more advanced degree.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B15003023</td>
+      <td>Population Completed Master’s Degree</td>
+      <td>The number of people in a geographic area over the age of 25 who obtained a master’s degree, but did not complete a more advanced degree.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B14001007</td>
+      <td>Students Enrolled in Grades 9 to 12</td>
+      <td>The total number of people in each geography currently enrolled in grades 9 through 12 inclusive. This corresponds roughly to high school.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B05001006</td>
+      <td>Not a U.S. Citizen Population</td>
+      <td>The number of people within each geography who indicated that they are not U.S. citizens.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B19001012</td>
+      <td>Households with income of $60,000 To $74,999</td>
+      <td>The number of households in a geographic area whose annual income was between $60,000 and $74,999.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B01003001</td>
+      <td>Total Population</td>
+      <td>The total number of all people living in a given geographic area. This is a very useful catch-all denominator when calculating rates.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B01001002</td>
+      <td>Male Population</td>
+      <td>The number of people within each geography who are male.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B01001026</td>
+      <td>Female Population</td>
+      <td>The number of people within each geography who are female.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B03002003</td>
+      <td>White Population</td>
+      <td>The number of people identifying as white, non-Hispanic in each geography.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B03002004</td>
+      <td>Black or African American Population</td>
+      <td>The number of people identifying as black or African American, non-Hispanic in each geography.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B03002006</td>
+      <td>Asian Population</td>
+      <td>The number of people identifying as Asian, non-Hispanic in each geography.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B03002012</td>
+      <td>Hispanic Population</td>
+      <td>The number of people identifying as Hispanic or Latino in each geography.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B03002005</td>
+      <td>American Indian and Alaska Native Population</td>
+      <td>The number of people identifying as American Indian or Alaska native in each geography.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B03002008</td>
+      <td>Other Race population</td>
+      <td>The number of people identifying as another race in each geography.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B03002009</td>
+      <td>Two or more races population</td>
+      <td>The number of people identifying as two or more races in each geography.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B03002002</td>
+      <td>Population not Hispanic</td>
+      <td>The number of people not identifying as Hispanic or Latino in each geography.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B23025001</td>
+      <td>Population age 16 and over</td>
+      <td>The number of people in each geography who are age 16 or over.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B08006001</td>
+      <td>Workers over the Age of 16</td>
+      <td>The number of people in each geography who work. Workers include those employed at private for-profit companies, the self-employed, government workers and non-profit employees.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B08006002</td>
+      <td>Commuters by Car, Truck, or Van</td>
+      <td>The number of workers age 16 years and over within a geographic area who primarily traveled to work by car, truck or van. This is the principal mode of travel or type of conveyance, by distance rather than time, that the worker usually used to get from home to work.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B08006003</td>
+      <td>Commuters who drove alone</td>
+      <td>The number of workers age 16 years and over within a geographic area who primarily traveled by car driving alone. This is the principal mode of travel or type of conveyance, by distance rather than time, that the worker usually used to get from home to work.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B11001001</td>
+      <td>Households</td>
+      <td>A count of the number of households in each geography. A household consists of one or more people who live in the same dwelling and also share at meals or living accommodation, and may consist of a single family or some other grouping of people.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B08006004</td>
+      <td>Commuters by Carpool</td>
+      <td>The number of workers age 16 years and over within a geographic area who primarily traveled to work by carpool. This is the principal mode of travel or type of conveyance, by distance rather than time, that the worker usually used to get from home to work.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B08301010</td>
+      <td>Commuters by Public Transportation</td>
+      <td>The number of workers age 16 years and over within a geographic area who primarily traveled to work by public transportation. This is the principal mode of travel or type of conveyance, by distance rather than time, that the worker usually used to get from home to work.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B08006009</td>
+      <td>Commuters by Bus</td>
+      <td>The number of workers age 16 years and over within a geographic area who primarily traveled to work by bus. This is the principal mode of travel or type of conveyance, by distance rather than time, that the worker usually used to get from home to work. This is a subset of workers who commuted by public transport.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B08006011</td>
+      <td>Commuters by Subway or Elevated</td>
+      <td>The number of workers age 16 years and over within a geographic area who primarily traveled to work by subway or elevated train. This is the principal mode of travel or type of conveyance, by distance rather than time, that the worker usually used to get from home to work. This is a subset of workers who commuted by public transport.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B08006015</td>
+      <td>Walked to Work</td>
+      <td>The number of workers age 16 years and over within a geographic area who primarily walked to work. This would mean that of any way of getting to work, they travelled the most distance walking.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B08006017</td>
+      <td>Worked at Home</td>
+      <td>The count within a geographical area of workers over the age of 16 who worked at home.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B09001001</td>
+      <td>Children under 18 Years of Age</td>
+      <td>The number of people within each geography who are under 18 years of age.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B14001001</td>
+      <td>Population 3 Years and Over</td>
+      <td>The total number of people in each geography age 3 years and over. This denominator is mostly used to calculate rates of school enrollment.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B14001002</td>
+      <td>Students Enrolled in School</td>
+      <td>The total number of people in each geography currently enrolled at any level of school, from nursery or pre-school to advanced post-graduate education. Only includes those over the age of 3.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B14001005</td>
+      <td>Students Enrolled in Grades 1 to 4</td>
+      <td>The total number of people in each geography currently enrolled in grades 1 through 4 inclusive. This corresponds roughly to elementary school.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B14001006</td>
+      <td>Students Enrolled in Grades 5 to 8</td>
+      <td>The total number of people in each geography currently enrolled in grades 5 through 8 inclusive. This corresponds roughly to middle school.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B14001008</td>
+      <td>Students Enrolled as Undergraduate in College</td>
+      <td>The number of people in a geographic area who are enrolled in college at the undergraduate level. Enrollment refers to being registered or listed as a student in an educational program leading to a college degree. This may be a public school or college, a private school or college.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B15003001</td>
+      <td>Population 25 Years and Over</td>
+      <td>The number of people in a geographic area who are over the age of 25. This is used mostly as a denominator of educational attainment.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B15003017</td>
+      <td>Population Completed High School</td>
+      <td>The number of people in a geographic area over the age of 25 who completed high school, and did not complete a more advanced degree.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B15003019</td>
+      <td>Population completed less than one year of college, no degree</td>
+      <td>The number of people in a geographic area over the age of 25 who attended college for less than one year and no further.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B15003020</td>
+      <td>Population completed more than one year of college, no degree</td>
+      <td>The number of people in a geographic area over the age of 25 who attended college for more than one year but did not obtain a degree.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B16001001</td>
+      <td>Population 5 Years and Over</td>
+      <td>The number of people in a geographic area who are over the age of 5. This is primarily used as a denominator of measures of language spoken at home.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B16001002</td>
+      <td>Speaks only English at Home</td>
+      <td>The number of people in a geographic area over age 5 who speak only English at home.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B16001003</td>
+      <td>Speaks Spanish at Home</td>
+      <td>The number of people in a geographic area over age 5 who speak Spanish at home, possibly in addition to other languages.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B17001001</td>
+      <td>Population for Whom Poverty Status Determined</td>
+      <td>The number of people in each geography who could be identified as either living in poverty or not. This should be used as the denominator when calculating poverty rates, as it excludes people for whom it was not possible to determine poverty.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B17001002</td>
+      <td>Income In The Past 12 Months Below Poverty Level</td>
+      <td>The number of people in a geographic area who are part of a family (which could be just them as an individual) determined to be in poverty following the Office of Management and Budget’s Directive 14. (https://www.census.gov/hhes/povmeas/methodology/ombdir14.html)</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B08134010</td>
+      <td>Number of workers with a commute of over 60 minutes</td>
+      <td>The number of workers over the age of 16 who do not work from home and commute in over 60 minutes in a geographic area.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B12005002</td>
+      <td>Never Married</td>
+      <td>The number of people in a geographic area who have never been married.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B12005005</td>
+      <td>Currently married</td>
+      <td>The number of people in a geographic area who are currently married.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B12005008</td>
+      <td>Married but separated</td>
+      <td>The number of people in a geographic area who are married but separated.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B12005012</td>
+      <td>Widowed</td>
+      <td>The number of people in a geographic area who are widowed.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B12005015</td>
+      <td>Divorced</td>
+      <td>The number of people in a geographic area who are divorced.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B19013001</td>
+      <td>Median Household Income in the past 12 Months</td>
+      <td>Within a geographic area, the median income received by every household on a regular basis before payments for personal income taxes, social security, union dues, medicare deductions, etc. It includes income received from wages, salary, commissions, bonuses, and tips; self-employment income from own nonfarm or farm businesses, including proprietorships and partnerships; interest, dividends, net rental income, royalty income, or income from estates and trusts; Social Security or Railroad Retirement income; Supplemental Security Income (SSI); any cash public assistance or welfare payments from the state or local welfare office; retirement, survivor, or disability benefits; and any other sources of income received regularly such as Veterans’ (VA) payments, unemployment and/or worker’s compensation, child support, and alimony.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B25001001</td>
+      <td>Housing Units</td>
+      <td>A count of housing units in each geography. A housing unit is a house, an apartment, a mobile home or trailer, a group of rooms, or a single room occupied as separate living quarters, or if vacant, intended for occupancy as separate living quarters.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B25002003</td>
+      <td>Vacant Housing Units</td>
+      <td>The count of vacant housing units in a geographic area. A housing unit is vacant if no one is living in it at the time of enumeration, unless its occupants are only temporarily absent. Units temporarily occupied at the time of enumeration entirely by people who have a usual residence elsewhere are also classified as vacant.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B25004002</td>
+      <td>Vacant Housing Units for Rent</td>
+      <td>The count of vacant housing units in a geographic area that are for rent. A housing unit is vacant if no one is living in it at the time of enumeration, unless its occupants are only temporarily absent. Units temporarily occupied at the time of enumeration entirely by people who have a usual residence elsewhere are also classified as vacant.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B19001013</td>
+      <td>Households with income of $75,000 To $99,999</td>
+      <td>The number of households in a geographic area whose annual income was between $75,000 and $99,999.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B19001014</td>
+      <td>Households with income of $100,000 To $124,999</td>
+      <td>The number of households in a geographic area whose annual income was between $100,000 and $124,999.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B25004004</td>
+      <td>Vacant Housing Units for Sale</td>
+      <td>The count of vacant housing units in a geographic area that are for sale. A housing unit is vacant if no one is living in it at the time of enumeration, unless its occupants are only temporarily absent. Units temporarily occupied at the time of enumeration entirely by people who have a usual residence elsewhere are also classified as vacant.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B25058001</td>
+      <td>Median Rent</td>
+      <td>The median contract rent within a geographic area. The contract rent is the monthly rent agreed to or contracted for, regardless of any furnishings, utilities, fees, meals, or services that may be included. For vacant units, it is the monthly rent asked for the rental unit at the time of interview.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B25071001</td>
+      <td>Percent of Household Income Spent on Rent</td>
+      <td>Within a geographic area, the median percentage of household income which was spent on gross rent. Gross rent is the amount of the contract rent plus the estimated average monthly cost of utilities (electricity, gas, water, sewer etc.) and fuels (oil, coal, wood, etc.) if these are paid by the renter. Household income is the sum of the income of all people 15 years and older living in the household.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B25075025</td>
+      <td>Owner-occupied Housing Units valued at $1,000,000 or more.</td>
+      <td>The count of owner occupied housing units in a geographic area that are valued at $1,000,000 or more. Value is the respondent’s estimate of how much the property (house and lot, mobile home and lot, or condominium unit) would sell for if it were for sale.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B25081002</td>
+      <td>Owner-occupied Housing Units with a Mortgage</td>
+      <td>The count of housing units within a geographic area that are mortagaged. Mortgage refers to all forms of debt where the property is pledged as security for repayment of the debt, including deeds of trust, trust deed, contracts to purchase, land contracts, junior mortgages, and home equity loans.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B23025002</td>
+      <td>Population in Labor Force</td>
+      <td>The number of people in each geography who are either in the civilian labor force or are members of the U.S. Armed Forces (people on active duty with the United States Army, Air Force, Navy, Marine Corps, or Coast Guard).</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B23025003</td>
+      <td>Population in Civilian Labor Force</td>
+      <td>The number of civilians 16 years and over in each geography who can be classified as either employed or unemployed below.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B08135001</td>
+      <td>Aggregate travel time to work</td>
+      <td>The total number of minutes every worker over the age of 16 who did not work from home spent spent commuting to work in one day in a geographic area.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B19001002</td>
+      <td>Households with income less than $10,000</td>
+      <td>The number of households in a geographic area whose annual income was less than $10,000.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B19001003</td>
+      <td>Households with income of $10,000 to $14,999</td>
+      <td>The number of households in a geographic area whose annual income was between $10,000 and $14,999.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B19001004</td>
+      <td>Households with income of $15,000 to $19,999</td>
+      <td>The number of households in a geographic area whose annual income was between $15,000 and $19,999.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B23025004</td>
+      <td>Employed Population</td>
+      <td>The number of civilians 16 years old and over in each geography who either (1) were at work, that is, those who did any work at all during the reference week as paid employees, worked in their own business or profession, worked on their own farm, or worked 15 hours or more as unpaid workers on a family farm or in a family business; or (2) were with a job but not at work, that is, those who did not work during the reference week but had jobs or businesses from which they were temporarily absent due to illness, bad weather, industrial dispute, vacation, or other personal reasons. Excluded from the employed are people whose only activity consisted of work around the house or unpaid volunteer work for religious, charitable, and similar organizations; also excluded are all institutionalized people and people on active duty in the United States Armed Forces.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B23025005</td>
+      <td>Unemployed Population</td>
+      <td>The number of civilians in each geography who are 16 years old and over and are classified as unemployed.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B23025006</td>
+      <td>Population in Armed Forces</td>
+      <td>The number of people in each geography who are members of the U.S. Armed Forces (people on active duty with the United States Army, Air Force, Navy, Marine Corps, or Coast Guard).</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B23025007</td>
+      <td>Population Not in Labor Force</td>
+      <td>The number of people in each geography who are 16 years old and over who are not classified as members of the labor force. This category consists mainly of students, homemakers, retired workers, seasonal workers interviewed in an off season who were not looking for work, institutionalized people, and people doing only incidental unpaid family work.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B12005001</td>
+      <td>Population 15 Years and Over</td>
+      <td>The number of people in a geographic area who are over the age of 15. This is used mostly as a denominator of marital status.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B08134001</td>
+      <td>Workers age 16 and over who do not work from home</td>
+      <td>The number of workers over the age of 16 who do not work from home in a geographic area.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B08134002</td>
+      <td>Number of workers with less than 10 minute commute</td>
+      <td>The number of workers over the age of 16 who do not work from home and commute in less than 10 minutes in a geographic area.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B08303004</td>
+      <td>Number of workers with a commute between 10 and 14 minutes</td>
+      <td>The number of workers over the age of 16 who do not work from home and commute in between 10 and 14 minutes in a geographic area.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B08303005</td>
+      <td>Number of workers with a commute between 15 and 19 minutes</td>
+      <td>The number of workers over the age of 16 who do not work from home and commute in between 15 and 19 minutes in a geographic area.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B08303006</td>
+      <td>Number of workers with a commute between 20 and 24 minutes</td>
+      <td>The number of workers over the age of 16 who do not work from home and commute in between 20 and 24 minutes in a geographic area.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B08303007</td>
+      <td>Number of workers with a commute between 25 and 29 minutes</td>
+      <td>The number of workers over the age of 16 who do not work from home and commute in between 25 and 29 minutes in a geographic area.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B08303008</td>
+      <td>Number of workers with a commute between 30 and 34 minutes</td>
+      <td>The number of workers over the age of 16 who do not work from home and commute in between 30 and 34 minutes in a geographic area.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B08134008</td>
+      <td>Number of workers with a commute between 35 and 44 minutes</td>
+      <td>The number of workers over the age of 16 who do not work from home and commute in between 35 and 44 minutes in a geographic area.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B08303011</td>
+      <td>Number of workers with a commute between 45 and 59 minutes</td>
+      <td>The number of workers over the age of 16 who do not work from home and commute in between 45 and 59 minutes in a geographic area.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B19001005</td>
+      <td>Households with income of $20,000 To $24,999</td>
+      <td>The number of households in a geographic area whose annual income was between $20,000 and $24,999.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B19001006</td>
+      <td>Households with income of $25,000 To $29,999</td>
+      <td>The number of households in a geographic area whose annual income was between $20,000 and $24,999.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B19001007</td>
+      <td>Households with income of $30,000 To $34,999</td>
+      <td>The number of households in a geographic area whose annual income was between $30,000 and $34,999.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B19001008</td>
+      <td>Households with income of $35,000 To $39,999</td>
+      <td>The number of households in a geographic area whose annual income was between $35,000 and $39,999.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B19001009</td>
+      <td>Households with income of $40,000 To $44,999</td>
+      <td>The number of households in a geographic area whose annual income was between $40,000 and $44,999.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B19001010</td>
+      <td>Households with income of $45,000 To $49,999</td>
+      <td>The number of households in a geographic area whose annual income was between $45,000 and $49,999.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B19001011</td>
+      <td>Households with income of $50,000 To $59,999</td>
+      <td>The number of households in a geographic area whose annual income was between $50,000 and $59,999.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B19001015</td>
+      <td>Households with income of $125,000 To $149,999</td>
+      <td>The number of households in a geographic area whose annual income was between $125,000 and $149,999.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B19001016</td>
+      <td>Households with income of $150,000 To $199,999</td>
+      <td>The number of households in a geographic area whose annual income was between $150,000 and $1999,999.</td>
+    </tr>
+    <tr>
+      <td>us.census.acs.B19001017</td>
+      <td>Households with income of $200,000 Or More</td>
+      <td>The number of households in a geographic area whose annual income was more than $200,000.</td>
+    </tr>
+  </tbody>
+</table>
+
+            </div>
+        </div>
+   </div>
+    
+    <script src="/documentation/js/vendor.3566dd1f.js"></script>
+
+
+    <script src="/documentation/js/hangaralpha.da9fc0c4.js"></script>
+    
+    <script src="/documentation/js/pshangaralpha.489c94d4.js"></script>
+
+
+    <script src="/documentation/js/main.05e10dc0.js"></script>
+    
+  </body>
+
+</html>

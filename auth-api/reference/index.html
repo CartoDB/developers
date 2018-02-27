@@ -35,7 +35,8 @@
 
 
   <body class="">
-   <header class="header js-Header is-bgBaseGrey" >
+   <header class="header js-Header is-bgBaseGrey" style="">
+
   <div class="grid">
 <div class="grid-cell grid-cell--col2"></div>
 <nav class="Navbar js-Navbar grid-cell grid-cell--col8 is-bgBaseGrey">
@@ -124,9 +125,9 @@
 </div>
 
   
-
-  
-    <div class="small-header bgSoftGrey">
+     
+    
+      <div class="small-header bgSoftGrey">
     <div class="grid container u-noPadding">
       <div class="grid-cell grid-cell--col10">
         <h1 class="title is-subheader u-vspace--12">
@@ -151,34 +152,47 @@
       <div class="grid-cell grid-cell--col12">
         <div class="Navbar-collapse menu-subhome">
           <ul class="Navbar-list grid-cell--col10">
+            <!-- OVERVIEW TAB -->
             <li class="Navbar-item ">
-              <a href="/documentation/auth-api/" class="Navbar-link title is-caption is-regular">Overview</a>
+              <a href="/documentation/auth-api/" class="Navbar-link title is-small">Overview</a>
             </li>
 
+            <!-- GUIDES TAB -->
+            
+            
+            
             <li class="Navbar-item ">
-              <a href="/documentation/auth-api/guides/quickstart/" class="Navbar-link title is-caption is-regular">Guides</a>
+              <a href="/documentation/auth-api/guides/CARTO-Authorization/" class="Navbar-link title is-small">Guides</a>
+            </li>
+            
+            
+            <!-- REFERENCE TAB -->
+            <li class="Navbar-item is-currentGreen">
+              <a href="/documentation/auth-api/reference/" class="Navbar-link title is-small">Reference</a>
             </li>
 
-            <li class="Navbar-item is-currentBlack">
-              <a href="/documentation/auth-api/reference/" class="Navbar-link title is-caption is-regular">Reference</a>
-            </li>
-
+            <!-- EXAMPLES TAB -->
+            
+            
+            <!-- SUPPORT TAB -->
+            
+            
+            
             <li class="Navbar-item ">
-              <a href="/documentation/auth-api/examples/" class="Navbar-link title is-caption is-regular">Examples</a>
+              <a href="/documentation/auth-api/support/support-options/" class="Navbar-link title is-small">Support</a>
             </li>
-
-            <li class="Navbar-item ">
-              <a href="/documentation/auth-api/support/" class="Navbar-link title is-caption is-regular">Support</a>
-            </li>
+            
           </ul>
       </div>
     </div>
   </div>
-
+    
   
 </header>
 
 
+
+   <div class="grid grid-wrapper">
     <section>
     <style type="text/css" scoped>
       /*.redoc-wrap .menu-content .scrollbar-container {*/
@@ -190,8 +204,7 @@
     <redoc spec-url='./swagger.yaml' path-in-middle-panel=true no-auto-auth=true></redoc>
     <script src="https://unpkg.com/redoc@2.0.0-alpha.5/bundles/redoc.standalone.js"> </script> 
 </section>
-
-    
+   </div>
     
     <script src="/documentation/js/vendor.3566dd1f.js"></script>
 
