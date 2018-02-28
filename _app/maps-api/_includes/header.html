@@ -7,25 +7,40 @@
       <div class="grid-cell grid-cell--col12">
         <div class="Navbar-collapse menu-subhome">
           <ul class="Navbar-list grid-cell--col10">
-            <li class="Navbar-item {% if page.url == "/maps-api/" %}is-currentBlack{%endif%}">
-              <a href="{{site.baseurl}}/maps-api/" class="Navbar-link title is-caption is-regular">Overview</a>
+            <!-- OVERVIEW TAB -->
+            <li class="Navbar-item {% if page.url == '/maps-api/' %}is-currentGreen{% endif %}">
+              <a href="{{site.baseurl}}/maps-api/" class="Navbar-link title is-small">Overview</a>
             </li>
 
-            <li class="Navbar-item {% if page.url == "/maps-api/guides/quickstart/" %}is-currentBlack{%endif%}">
-              <a href="{{site.baseurl}}/maps-api/guides/quickstart/" class="Navbar-link title is-caption is-regular">Guides</a>
+            <!-- GUIDES TAB -->
+            {% if site.data.maps-api._data.sidebar_guides %}
+            {% assign num_guide = site.data.maps-api._data.sidebar_guides.first.filename | split: "-" | first %}
+            {% assign first_guide_path = site.data.maps-api._data.sidebar_guides.first.filename | remove: num_guide | remove_first : "-"| remove: '.md' %}
+            <li class="Navbar-item {% if page.url contains '/maps-api/guides/' %}is-currentGreen{% endif %}">
+              <a href="{{site.baseurl}}/maps-api/guides/{{first_guide_path}}/" class="Navbar-link title is-small">Guides</a>
+            </li>
+            {% endif %}
+            
+            <!-- REFERENCE TAB -->
+            <li class="Navbar-item {% if page.url == '/maps-api/reference/' %}is-currentGreen{%endif%}">
+              <a href="{{site.baseurl}}/maps-api/reference/" class="Navbar-link title is-small">Reference</a>
             </li>
 
-            <li class="Navbar-item {% if page.url == "/maps-api/reference/" %}is-currentBlack{%endif%}">
-              <a href="{{site.baseurl}}/maps-api/reference/" class="Navbar-link title is-caption is-regular">Reference</a>
+            <!-- EXAMPLES TAB -->
+            {% if site.data.maps-api._data.examples %}
+            <li class="Navbar-item {% if page.url == '/maps-api/examples/' %}is-currentGreen{%endif%}">
+              <a href="{{site.baseurl}}/maps-api/examples/" class="Navbar-link title is-small">Examples</a>
             </li>
-
-            <li class="Navbar-item {% if page.url == "/maps-api/examples/" %}is-currentBlack{%endif%}">
-              <a href="{{site.baseurl}}/maps-api/examples/" class="Navbar-link title is-caption is-regular">Examples</a>
+            {% endif %}
+            
+            <!-- SUPPORT TAB -->
+            {% if site.data.maps-api._data.sidebar_support %}
+            {% assign num_support = site.data.maps-api._data.sidebar_support.first.filename | split: "-" | first %}
+            {% assign first_support_path = site.data.maps-api._data.sidebar_support.first.filename | remove: num_support | remove_first : "-"| remove: '.md' %}
+            <li class="Navbar-item {% if page.url contains '/maps-api/support/' %}is-currentGreen{% endif %}">
+              <a href="{{site.baseurl}}/maps-api/support/{{first_support_path}}/" class="Navbar-link title is-small">Support</a>
             </li>
-
-            <li class="Navbar-item {% if page.url contains "/maps-api/support/" %}is-currentBlack{%endif%}">
-              <a href="{{site.baseurl}}/maps-api/support/" class="Navbar-link title is-caption is-regular">Support</a>
-            </li>
+            {% endif %}
           </ul>
       </div>
     </div>

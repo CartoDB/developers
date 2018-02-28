@@ -1,6 +1,8 @@
   - auth-api
   - carto-js
   - fundamentals
+  - data-services-api
   - data-observatory
+  - maps-api
   - tools
   - torque-js

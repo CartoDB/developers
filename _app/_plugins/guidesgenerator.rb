@@ -28,12 +28,9 @@ module Jekyll
     def generate(site)
 
       # Guides generator according to technology
-      pageGenerator site, 'fundamentals'
-      pageGenerator site, 'carto-js'
-      pageGenerator site, 'auth-api'
-      pageGenerator site, 'data-observatory'
-      pageGenerator site, 'torque-js'
-      pageGenerator site, 'tools'
+      site.data['_data']['technologies'].each do |tech|
+        pageGenerator site, tech
+      end
 
     end
 

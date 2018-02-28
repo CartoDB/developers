@@ -1,0 +1,85 @@
+module.exports = {
+	default_options: {
+        options : {
+          files:  true,
+          folders: true
+        },
+        files : [{
+          src  : ['**/*.md'],
+          dest : '_app/carto-js/_data/sidebar_guides.yml',
+          cwd  : '_app/carto-js/_includes/guides/imported_content/',
+          },{
+            src  : ['**/*.md'],
+            dest : '_app/carto-js/_data/sidebar_support.yml',
+            cwd  : '_app/carto-js/_includes/support/imported_content/'
+        },{
+            src  : ['**/*.md'],
+            dest : '_app/carto-js/_data/sidebar_reference.yml',
+            cwd  : '_app/carto-js/_includes/reference/imported_content/'
+        },{
+          src  : ['**/*.md'],
+          dest : '_app/fundamentals/_data/sidebar.yml',
+          cwd  : '_app/fundamentals/_includes/imported_content/'
+        },{
+          src  : ['**/*.md'],
+          dest : '_app/auth-api/_data/sidebar_guides.yml',
+          cwd  : '_app/auth-api/_includes/guides/imported_content/',
+        },{
+            src  : ['**/*.md'],
+            dest : '_app/auth-api/_data/sidebar_support.yml',
+            cwd  : '_app/auth-api/_includes/support/imported_content/'
+        },{
+          src  : ['**/*.md'],
+          dest : '_app/data-observatory/_data/sidebar_guides.yml',
+          cwd  : '_app/data-observatory/_includes/guides/imported_content/',
+        },{
+            src  : ['**/*.md'],
+            dest : '_app/data-observatory/_data/sidebar_support.yml',
+            cwd  : '_app/data-observatory/_includes/support/imported_content/'
+        },{
+            src  : ['**/*.md'],
+            dest : '_app/data-observatory/_data/sidebar_reference.yml',
+            cwd  : '_app/data-observatory/_includes/reference/imported_content/'
+        },{
+            src  : ['**/*.md'],
+            dest : '_app/torque-js/_data/sidebar_guides.yml',
+            cwd  : '_app/torque-js/_includes/guides/imported_content/'
+        },{
+            src  : ['**/*.md'],
+            dest : '_app/torque-js/_data/sidebar_reference.yml',
+            cwd  : '_app/torque-js/_includes/reference/imported_content/'
+        },{
+            src  : ['**/*.md'],
+            dest : '_app/torque-js/_data/sidebar_support.yml',
+            cwd  : '_app/torque-js/_includes/support/imported_content/'
+        },{
+            src  : ['**/*.md'],
+            dest : '_app/tools/_data/sidebar.yml',
+            cwd  : '_app/tools/_includes/imported_content/'
+        },{
+            src  : ['**/*.md'],
+            dest : '_app/data-services-api/_data/sidebar_guides.yml',
+            cwd  : '_app/data-services-api/_includes/guides/imported_content/'
+        },{
+            src  : ['**/*.md'],
+            dest : '_app/data-services-api/_data/sidebar_reference.yml',
+            cwd  : '_app/data-services-api/_includes/reference/imported_content/'
+        },{
+            src  : ['**/*.md'],
+            dest : '_app/data-services-api/_data/sidebar_support.yml',
+            cwd  : '_app/data-services-api/_includes/support/imported_content/'
+        },{
+            src  : ['**/*.md'],
+            dest : '_app/maps-api/_data/sidebar_guides.yml',
+            cwd  : '_app/maps-api/_includes/guides/imported_content/'
+        },{
+            src  : ['**/*.md'],
+            dest : '_app/maps-api/_data/sidebar_reference.yml',
+            cwd  : '_app/maps-api/_includes/reference/imported_content/'
+        },{
+            src  : ['**/*.md'],
+            dest : '_app/maps-api/_data/sidebar_support.yml',
+            cwd  : '_app/maps-api/_includes/support/imported_content/'
+        }]
+      }
+}

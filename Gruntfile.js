@@ -36,9 +36,14 @@ module.exports = function (grunt) {
       'authapi-preclone': require('./grunt-tasks/auth-api/clean-preclone'),
       'authapi-postclone': require('./grunt-tasks/auth-api/clean-postclone'),
 
+      'dataservicesapi-preclone': require('./grunt-tasks/data-services-api/clean-preclone'),
+      'dataservicesapi-postclone': require('./grunt-tasks/data-services-api/clean-postclone'),
+
       'dataobservatory-preclone': require('./grunt-tasks/data-observatory/clean-preclone'),
       'dataobservatory-postclone': require('./grunt-tasks/data-observatory/clean-postclone'),
 
+      'mapsapi-preclone': require('./grunt-tasks/maps-api/clean-preclone'),
+      'mapsapi-postclone': require('./grunt-tasks/maps-api/clean-postclone'),
 
       'torquejs-preclone': require('./grunt-tasks/torque-js/clean-preclone'),
       'torquejs-postclone': require('./grunt-tasks/torque-js/clean-postclone'),
@@ -96,15 +101,13 @@ module.exports = function (grunt) {
       'cartojs-guides': require('./grunt-tasks/carto-js/copy-guides'),
       'cartojs-support': require('./grunt-tasks/carto-js/copy-support'),
 
-      // 'authapi-guides': require('./grunt-tasks/auth-api/copy-guides'),
-      // 'authapi-support': require('./grunt-tasks/auth-api/copy-support'),
-      // 'authapi-reference': require('./grunt-tasks/auth-api/copy-reference'),
       'authapi-copy': require('./grunt-tasks/auth-api/copy'),
 
-      // 'dataobservatory-guides': require('./grunt-tasks/data-observatory/copy-guides'),
-      // 'dataobservatory-support': require('./grunt-tasks/data-observatory/copy-support'),
-      // 'dataobservatory-reference': require('./grunt-tasks/data-observatory/copy-reference'),
       'dataobservatory-copy': require('./grunt-tasks/data-observatory/copy'),
+
+      'dataservicesapi-copy': require('./grunt-tasks/data-services-api/copy'),
+
+      'mapsapi-copy': require('./grunt-tasks/maps-api/copy'),
 
       'torquejs-copy': require('./grunt-tasks/torque-js/copy')
     },
@@ -142,6 +145,10 @@ module.exports = function (grunt) {
       'authapi-gitclone': require('./grunt-tasks/auth-api/shell-gitclone'),
 
       'dataobservatory-gitclone': require('./grunt-tasks/data-observatory/shell-gitclone'),
+
+      'dataservicesapi-gitclone': require('./grunt-tasks/data-services-api/shell-gitclone'),
+
+      'mapsapi-gitclone': require('./grunt-tasks/maps-api/shell-gitclone'),
 
       'torquejs-gitclone': require('./grunt-tasks/torque-js/shell-gitclone'),
 
@@ -195,67 +202,7 @@ module.exports = function (grunt) {
 
     watch: require('./grunt-tasks/main/watch'),
 
-    folder_list : {
-      default_options: {
-        options : {
-          files:  true,
-          folders: true
-        },
-        files : [{
-          src  : ['**/*.md'],
-          dest : '_app/carto-js/_data/sidebar_guides.yml',
-          cwd  : '_app/carto-js/_includes/guides/imported_content/',
-          },{
-            src  : ['**/*.md'],
-            dest : '_app/carto-js/_data/sidebar_support.yml',
-            cwd  : '_app/carto-js/_includes/support/imported_content/'
-        },{
-            src  : ['**/*.md'],
-            dest : '_app/carto-js/_data/sidebar_reference.yml',
-            cwd  : '_app/carto-js/_includes/reference/imported_content/'
-        },{
-          src  : ['**/*.md'],
-          dest : '_app/fundamentals/_data/sidebar.yml',
-          cwd  : '_app/fundamentals/_includes/imported_content/'
-        },{
-          src  : ['**/*.md'],
-          dest : '_app/auth-api/_data/sidebar_guides.yml',
-          cwd  : '_app/auth-api/_includes/guides/imported_content/',
-        },{
-            src  : ['**/*.md'],
-            dest : '_app/auth-api/_data/sidebar_support.yml',
-            cwd  : '_app/auth-api/_includes/support/imported_content/'
-        },{
-          src  : ['**/*.md'],
-          dest : '_app/data-observatory/_data/sidebar_guides.yml',
-          cwd  : '_app/data-observatory/_includes/guides/imported_content/',
-        },{
-            src  : ['**/*.md'],
-            dest : '_app/data-observatory/_data/sidebar_support.yml',
-            cwd  : '_app/data-observatory/_includes/support/imported_content/'
-        },{
-            src  : ['**/*.md'],
-            dest : '_app/data-observatory/_data/sidebar_reference.yml',
-            cwd  : '_app/data-observatory/_includes/reference/imported_content/'
-        },{
-            src  : ['**/*.md'],
-            dest : '_app/torque-js/_data/sidebar_guides.yml',
-            cwd  : '_app/torque-js/_includes/guides/imported_content/'
-        },{
-            src  : ['**/*.md'],
-            dest : '_app/torque-js/_data/sidebar_reference.yml',
-            cwd  : '_app/torque-js/_includes/reference/imported_content/'
-        },{
-            src  : ['**/*.md'],
-            dest : '_app/torque-js/_data/sidebar_support.yml',
-            cwd  : '_app/torque-js/_includes/support/imported_content/'
-        },{
-            src  : ['**/*.md'],
-            dest : '_app/tools/_data/sidebar.yml',
-            cwd  : '_app/tools/_includes/imported_content/'
-        }]
-      }
-    }
+    folder_list : require('./grunt-tasks/main/folder_list')
 
 });
 
@@ -293,6 +240,15 @@ module.exports = function (grunt) {
   ])
 /* End of AUTHAPI TASK ROUTINE */
 
+/* DATA SERVICES API TASK ROUTINE */
+  grunt.registerTask('dataservicesapidoc', [
+    'clean:dataservicesapi-preclone',
+    'shell:dataservicesapi-gitclone',
+    'copy:dataservicesapi-copy',
+    'clean:dataservicesapi-postclone'
+  ])
+/* End of DATA SERVICES API TASK ROUTINE */
+
 /* DATA OBSERVATORY TASK ROUTINE */
   grunt.registerTask('dataobservatorydoc', [
     'clean:dataobservatory-preclone',
@@ -301,6 +257,15 @@ module.exports = function (grunt) {
     'clean:dataobservatory-postclone'
   ])
 /* End of DATA OBSERVATORY TASK ROUTINE */
+
+/* MAPS API TASK ROUTINE */
+  grunt.registerTask('mapsapidoc', [
+    'clean:mapsapi-preclone',
+    'shell:mapsapi-gitclone',
+    'copy:mapsapi-copy',
+    'clean:mapsapi-postclone'
+  ])
+/* End of MAPS API TASK ROUTINE */
 
 /* TORQUEJS TASK ROUTINE */
   grunt.registerTask('torquejsdoc', [
@@ -315,7 +280,9 @@ module.exports = function (grunt) {
  grunt.registerTask('doc', [
   'cartojsdoc',
   'authapidoc',
+  'dataservicesapidoc',
   'dataobservatorydoc',
+  'mapsapidoc',
   'torquejsdoc',
   'folder_list',
   ])

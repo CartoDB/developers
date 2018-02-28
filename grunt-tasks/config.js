@@ -27,7 +27,25 @@ module.exports = {
       folder: 'data-observatory',
       path: '/data-observatory',
       data: '/_data',
-      branch: 'developer-documentation',
+      branch: 'developer-center',
+      tag: ''
+    },
+    /* data-services-api config */
+    'data-services-api': {
+      repo: 'git://github.com/CartoDB/dataservices-api.git',
+      folder: 'data-services-api',
+      path: '/data-services-api',
+      data: '/_data',
+      branch: 'developer-center',
+      tag: ''
+    },
+    /* maps-api config */
+    'maps-api': {
+      repo: 'git://github.com/CartoDB/Windshaft-cartodb.git',
+      folder: 'maps-api',
+      path: '/maps-api',
+      data: '/_data',
+      branch: 'developer-center',
       tag: ''
     },
     /* torque-js config */
@@ -36,7 +54,7 @@ module.exports = {
       folder: 'torque-js',
       path: '/torque-js',
       data: '/_data',
-      branch: 'developer-documentation',
+      branch: 'developer-center',
       tag: ''
     }
   }
