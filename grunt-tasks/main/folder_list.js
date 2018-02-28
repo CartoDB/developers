@@ -80,6 +80,18 @@ module.exports = {
             src  : ['**/*.md'],
             dest : '_app/maps-api/_data/sidebar_support.yml',
             cwd  : '_app/maps-api/_includes/support/imported_content/'
+        },{
+            src  : ['**/*.md'],
+            dest : '_app/sql-api/_data/sidebar_guides.yml',
+            cwd  : '_app/sql-api/_includes/guides/imported_content/'
+        },{
+            src  : ['**/*.md'],
+            dest : '_app/sql-api/_data/sidebar_reference.yml',
+            cwd  : '_app/sql-api/_includes/reference/imported_content/'
+        },{
+            src  : ['**/*.md'],
+            dest : '_app/sql-api/_data/sidebar_support.yml',
+            cwd  : '_app/sql-api/_includes/support/imported_content/'
         }]
       }
 }

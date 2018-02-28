@@ -45,6 +45,9 @@ module.exports = function (grunt) {
       'mapsapi-preclone': require('./grunt-tasks/maps-api/clean-preclone'),
       'mapsapi-postclone': require('./grunt-tasks/maps-api/clean-postclone'),
 
+      'sqlapi-preclone': require('./grunt-tasks/sql-api/clean-preclone'),
+      'sqlapi-postclone': require('./grunt-tasks/sql-api/clean-postclone'),
+
       'torquejs-preclone': require('./grunt-tasks/torque-js/clean-preclone'),
       'torquejs-postclone': require('./grunt-tasks/torque-js/clean-postclone'),
     },
@@ -109,6 +112,8 @@ module.exports = function (grunt) {
 
       'mapsapi-copy': require('./grunt-tasks/maps-api/copy'),
 
+      'sqlapi-copy': require('./grunt-tasks/sql-api/copy'),
+
       'torquejs-copy': require('./grunt-tasks/torque-js/copy')
     },
 
@@ -149,6 +154,8 @@ module.exports = function (grunt) {
       'dataservicesapi-gitclone': require('./grunt-tasks/data-services-api/shell-gitclone'),
 
       'mapsapi-gitclone': require('./grunt-tasks/maps-api/shell-gitclone'),
+
+      'sqlapi-gitclone': require('./grunt-tasks/sql-api/shell-gitclone'),
 
       'torquejs-gitclone': require('./grunt-tasks/torque-js/shell-gitclone'),
 
@@ -267,6 +274,15 @@ module.exports = function (grunt) {
   ])
 /* End of MAPS API TASK ROUTINE */
 
+/* SQL API TASK ROUTINE */
+  grunt.registerTask('sqlapidoc', [
+    'clean:sqlapi-preclone',
+    'shell:sqlapi-gitclone',
+    'copy:sqlapi-copy',
+    'clean:sqlapi-postclone'
+  ])
+/* End of SQL API TASK ROUTINE */
+
 /* TORQUEJS TASK ROUTINE */
   grunt.registerTask('torquejsdoc', [
     'clean:torquejs-preclone',
@@ -283,6 +299,7 @@ module.exports = function (grunt) {
   'dataservicesapidoc',
   'dataobservatorydoc',
   'mapsapidoc',
+  'sqlapidoc',
   'torquejsdoc',
   'folder_list',
   ])

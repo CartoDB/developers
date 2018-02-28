@@ -48,6 +48,15 @@ module.exports = {
       branch: 'developer-center',
       tag: ''
     },
+    /* sql-api config */
+    'sql-api': {
+      repo: 'git://github.com/CartoDB/CartoDB-SQL-API.git',
+      folder: 'sql-api',
+      path: '/sql-api',
+      data: '/_data',
+      branch: 'developer-center',
+      tag: ''
+    },
     /* torque-js config */
     'torque-js': {
       repo: 'git://github.com/CartoDB/torque.git',
