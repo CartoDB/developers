@@ -33,16 +33,18 @@ module Jekyll
       pageGenerator site, 'auth-api'
       pageGenerator site, 'data-observatory'
       pageGenerator site, 'torque-js'
+      pageGenerator site, 'tools'
+
     end
 
     def pageGenerator site, tech_name
-      sidebar = tech_name == 'fundamentals' ? 'sidebar' : 'sidebar_guides'
+      sidebar = (tech_name == 'fundamentals' or tech_name == 'tools') ? 'sidebar' : 'sidebar_guides'
       site.data[tech_name]['_data'][sidebar].each do |guide|
 
         order = guide['filename'].split('-').first
         guide_file = guide['filename'].sub(order + '-', '')
         guide_name = guide_file.sub('.md', '')
-        guides_default = tech_name == 'fundamentals' ? '' : 'guides'
+        guides_default = (tech_name == 'fundamentals' or tech_name == 'tools') ? '' : 'guides'
 
         file_namename = File.join('_app', tech_name, '_includes/'+ guides_default +'/imported_content', guide['filename'])
         file_content = File.read(file_namename);

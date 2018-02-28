@@ -9,7 +9,7 @@
    <div class="grid grid-wrapper u-vspace--48">
     
         {% assign tech = page.path | split: '/' | first %} 
-        {% if tech == 'fundamentals' %}
+        {% if tech == 'fundamentals' or tech == 'tools' %}
             {% include_absolute {{tech}}/_includes/sidebar.html %}
         {% else %}
             {% include sidebar_guides.html tech=tech%}
