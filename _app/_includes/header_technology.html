@@ -17,8 +17,7 @@
             </li>
             <!-- GUIDES TAB -->
             {% if site.data[include.tech]._data.sidebar_guides %}
-            {% assign num_guide = site.data[include.tech]._data.sidebar_guides.first.filename | split: "-" | first %}
-            {% assign first_guide_path = site.data[include.tech]._data.sidebar_guides.first.filename | remove: num_guide | remove_first : "-"| remove: '.md' %}
+            {% assign first_guide_path = site.data[include.tech]._data.sidebar_guides.first.filename | get_guide_slug | remove: '.md' %}
             {% assign g_tag = include.tech | prepend: '/' | append: '/guides/' %}
             <li class="Navbar-item {% if page.url contains g_tag %}is-currentBlack{% endif %}">
               <a href="{{site.baseurl}}/{{include.tech}}/guides/{{first_guide_path}}/" class="Navbar-link title is-caption is-regular">Guides</a>
@@ -26,10 +25,12 @@
             {% endif %}
             
             <!-- REFERENCE TAB -->
+            {% if site.data[include.tech]._data.sidebar_support %}
             {% assign r_tag = include.tech | prepend: '/' | append: '/reference/' %}
             <li class="Navbar-item {% if page.url contains r_tag %}is-currentBlack{%endif%}">
               <a href="{{site.baseurl}}/{{include.tech}}/reference/" class="Navbar-link title is-caption is-regular">Reference</a>
             </li>
+            {% endif %}
 
             <!-- EXAMPLES TAB -->
             {% assign e_tag = include.tech | prepend: '/' | append: '/examples/' %}
@@ -40,10 +41,9 @@
             {% endif %}
             
             <!-- SUPPORT TAB -->
-            {% assign s_tag = include.tech | prepend: '/' | append: '/support/' %}
             {% if site.data[include.tech]._data.sidebar_support %}
-            {% assign num_support = site.data[include.tech]._data.sidebar_support.first.filename | split: "-" | first %}
-            {% assign first_support_path = site.data.[include.tech]._data.sidebar_support.first.filename | remove: num_support | remove_first : "-"| remove: '.md' %}
+            {% assign first_guide_path = site.data[include.tech]._data.sidebar_support.first.filename | get_guide_slug | remove: '.md' %}
+            {% assign s_tag = include.tech | prepend: '/' | append: '/support/' %}
             <li class="Navbar-item {% if page.url contains '/support/' %}is-currentBlack{% endif %}">
               <a href="{{site.baseurl}}/{{include.tech}}/support/{{first_support_path}}/" class="Navbar-link title is-caption is-regular">Support</a>
             </li>

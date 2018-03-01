@@ -48,6 +48,15 @@ module.exports = {
       branch: 'developer-center',
       tag: ''
     },
+    /* python-sdk config */
+    'python-sdk': {
+      repo: 'git://github.com/CartoDB/carto-python.git',
+      folder: 'python-sdk',
+      path: '/python-sdk',
+      data: '/_data',
+      branch: 'master',
+      tag: ''
+    },
     /* sql-api config */
     'sql-api': {
       repo: 'git://github.com/CartoDB/CartoDB-SQL-API.git',

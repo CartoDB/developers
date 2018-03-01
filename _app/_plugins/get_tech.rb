@@ -1,4 +1,4 @@
-module FilterPageName
+module GetTech
   # Filters path name from filename in imported .md files
   # Usage: {{ path | get_tech }}
   def get_tech path
@@ -6,4 +6,4 @@ module FilterPageName
   end
 end
 
-Liquid::Template.register_filter(FilterPageName)
+Liquid::Template.register_filter(GetTech)

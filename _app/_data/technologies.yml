@@ -46,7 +46,7 @@
   header_title: Python SDK v2
   header_subtitle: Create custom map applications using our Python library.
   guide: true
-  support: true
+  support: false
 -
   slug: sql-api
   icon_path: 'img/icon-sql-api.svg'
