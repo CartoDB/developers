@@ -317,6 +317,7 @@ module.exports = function (grunt) {
   'dataservicesapidoc',
   'dataobservatorydoc',
   'mapsapidoc',
+  'pythonsdkdoc',
   'sqlapidoc',
   'torquejsdoc',
   'folder_list',
