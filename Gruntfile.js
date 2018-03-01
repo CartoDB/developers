@@ -165,7 +165,7 @@ module.exports = function (grunt) {
 
       'sqlapi-gitclone': require('./grunt-tasks/sql-api/shell-gitclone'),
 
-      'torquejs-gitclone': require('./grunt-tasks/torque-js/shell-gitclone'),
+      'torquejs-gitclone': require('./grunt-tasks/torque-js/shell-gitclone')
 
     },
 
