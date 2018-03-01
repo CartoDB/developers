@@ -12,7 +12,8 @@ JEKYLL_TPL_ERB = "project_tpl.erb"
 FILTER_FILE = "_app/_sphinx/pandoc-sourcecode-remove-filter.py"
 # JEKYLL_PROJECT_BASE_PATH = "../../_app/#{PROJECT_NAME}/guides"
 JEKYLL_PROJECT_BASE_PATH = "_app/#{PROJECT_NAME}/_includes/guides/imported_content"
-PANDOC_COMMAND = "pandoc -f rst -t gfm --base-header-level=2 --filter=#{FILTER_FILE} %s -o %s"
+# PANDOC_COMMAND = "pandoc -f rst -t gfm --base-header-level=2 --filter=#{FILTER_FILE} %s -o %s"
+PANDOC_COMMAND = "./node_modules/grunt-pandoc/tasks/pandoc -f rst -t gfm --base-header-level=2 --filter=#{FILTER_FILE} %s -o %s"
 
 
 def create_file_entry(relative_path)
