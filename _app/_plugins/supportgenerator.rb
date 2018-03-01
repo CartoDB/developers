@@ -29,8 +29,8 @@ module Jekyll
     def generate(site)
 
       # Support pages generator according to technology
-      site.data['_data']['technologies'].each do |tech|
-        pageGenerator site, tech
+      site.data['_data']['technologies'].select { |tech|  tech['support'] }.each do |tech|
+         pageGenerator site, tech['slug']
       end
     end
 

@@ -36,9 +36,7 @@
   </div>
   {% else %}
     {% assign tech = page.path | split: '/' | first %} 
-    {% if site.data._data.technologies contains tech %}
-      {% include_absolute {{tech}}/_includes/header.html %}
-    {% endif %}
+      {% include header_technology.html tech = tech %}
   {% endif %}
 </header>
 

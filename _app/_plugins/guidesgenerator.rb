@@ -28,10 +28,9 @@ module Jekyll
     def generate(site)
 
       # Guides generator according to technology
-      site.data['_data']['technologies'].each do |tech|
-        pageGenerator site, tech
+      site.data['_data']['technologies'].select { |tech|  tech['guide'] }.each do |tech|
+         pageGenerator site, tech['slug']
       end
-
     end
 
     def pageGenerator site, tech_name

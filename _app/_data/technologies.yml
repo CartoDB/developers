@@ -1,9 +1,70 @@
-  - auth-api
-  - carto-js
-  - fundamentals
-  - data-services-api
-  - data-observatory
-  - maps-api
-  - sql-api
-  - tools
-  - torque-js
+-
+  slug: auth-api
+  icon_path: 'img/icon-auth-api.svg'
+  header_title: Auth API v1
+  header_subtitle: Create your projects and apps using CARTO API Keys credentials.
+  guide: true
+  support: true
+-
+  slug: carto-js
+  icon_path: 'img/icon-cartojs.svg'
+  header_title: CARTO.js v4
+  header_subtitle: Integrate interactive maps and location data into your web applications and websites.
+  guide: true
+  support: true
+-
+  slug: fundamentals
+  icon_path: 'img/icon-cartojs.svg'
+  header_title: Fundamentals
+  header_subtitle: Integrate interactive maps and location data into your web applications and websites.
+  guide: true
+  support: false
+-
+  slug: data-services-api
+  icon_path: 'img/icon-data-services-api.svg'
+  header_title: Data Services API v2
+  header_subtitle: Geocode your data and perform trade area analysis.
+  guide: true
+  support: true
+-
+  slug: data-observatory
+  icon_path: 'img/icon-catalog.svg'
+  header_title: Data Observatory v1
+  header_subtitle: Access to a catalog of analyzed data methods, and apply the results to your own datasets.
+  guide: true
+  support: true
+-
+  slug: maps-api
+  icon_path: 'img/icon-maps-api.svg'
+  header_title: Maps API v2
+  header_subtitle: The CARTO Maps API allows you to generate maps based on data hosted in your CARTO account.
+  guide: true
+  support: true
+-
+  slug: python-sdk
+  icon_path: 'img/python-sdk.svg'
+  header_title: Python SDK v2
+  header_subtitle: Create custom map applications using our Python library.
+  guide: true
+  support: true
+-
+  slug: sql-api
+  icon_path: 'img/icon-sql-api.svg'
+  header_title: SQL API v2
+  header_subtitle: Interact with your tables and data inside CARTO, as if you were running SQL statements.
+  guide: true
+  support: true
+-
+  slug: tools
+  icon_path: 'img/icon-cartojs.svg'
+  header_title: Tools
+  header_subtitle: A set of programs, helpers, and utilities to achieve your goals.
+  guide: true
+  support: false
+-
+  slug: torque-js
+  icon_path: 'img/icon-torquejs.svg'
+  header_title: Torque.js v2
+  header_subtitle: Torque.js is an efficient and stylish rendering method to animate your data.
+  guide: true
+  support: true
