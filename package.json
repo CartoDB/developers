@@ -21,7 +21,7 @@
     "grunt-exec": "^2.0.0",
     "grunt-filerev": "^2.2.0",
     "grunt-folder-list": "^1.1.0",
-    "grunt-pandoc": "^0.2.3",
+    "grunt-move": "^0.1.5",
     "grunt-postcss": "^0.6.0",
     "grunt-sass": "^2.1.0",
     "grunt-shell": "^1.3.0",

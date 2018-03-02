@@ -7,6 +7,7 @@
         </h1>
         <p class="is-caption is-txtSoftGrey u-vspace--40">{{tech_info.header_subtitle}}</p>
       </div>
+      {% if tech_info.sub_navbar %}
       <div class="grid-cell grid-cell--col12">
         <div class="Navbar-collapse menu-subhome">
           <ul class="Navbar-list grid-cell--col10">
@@ -25,7 +26,7 @@
             {% endif %}
             
             <!-- REFERENCE TAB -->
-            {% if site.data[include.tech]._data.sidebar_support %}
+            {% if site.data[include.tech]._data.sidebar_reference %}
             {% assign r_tag = include.tech | prepend: '/' | append: '/reference/' %}
             <li class="Navbar-item {% if page.url contains r_tag %}is-currentBlack{%endif%}">
               <a href="{{site.baseurl}}/{{include.tech}}/reference/" class="Navbar-link title is-caption is-regular">Reference</a>
@@ -42,7 +43,7 @@
             
             <!-- SUPPORT TAB -->
             {% if site.data[include.tech]._data.sidebar_support %}
-            {% assign first_guide_path = site.data[include.tech]._data.sidebar_support.first.filename | get_guide_slug | remove: '.md' %}
+            {% assign first_support_path = site.data[include.tech]._data.sidebar_support.first.filename | get_guide_slug | remove: '.md' %}
             {% assign s_tag = include.tech | prepend: '/' | append: '/support/' %}
             <li class="Navbar-item {% if page.url contains '/support/' %}is-currentBlack{% endif %}">
               <a href="{{site.baseurl}}/{{include.tech}}/support/{{first_support_path}}/" class="Navbar-link title is-caption is-regular">Support</a>
@@ -50,5 +51,6 @@
             {% endif %}
           </ul>
       </div>
+      {% endif %}
     </div>
   </div>
