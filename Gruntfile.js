@@ -352,7 +352,7 @@ module.exports = function (grunt) {
 
 /* DOCUMENTATION MAIN ROUTINE */
   grunt.registerTask('build', [
-    // 'doc',
+    'doc',
     'clean:dist',
     'copy:hangar',
     'copy:dist',
