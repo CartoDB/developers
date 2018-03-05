@@ -345,7 +345,7 @@ module.exports = function (grunt) {
   'sqlapidoc',
   'torquejsdoc',
   'toolsdoc',
-  'clean:cartodb',
+  'clean:cartodb-postclone',
   'folder_list',
   ])
 
