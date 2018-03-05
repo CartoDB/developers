@@ -18,7 +18,7 @@ module.exports = {
       folder: 'cartodb',
       path: '/auth-api',
       data: '/_data',
-      branch: '13178AuthApiDocumentation',
+      branch: 'developer-center',
       tag: ''
     },
      /* data-observatory config */
@@ -39,6 +39,15 @@ module.exports = {
       branch: 'developer-center',
       tag: ''
     },
+    /* import-api config */
+    'import-api': {
+      repo: 'git://github.com/CartoDB/cartodb.git',
+      folder: 'import-api',
+      path: '/import-api',
+      data: '/_data',
+      branch: 'developer-center',
+      tag: ''
+    },
     /* maps-api config */
     'maps-api': {
       repo: 'git://github.com/CartoDB/Windshaft-cartodb.git',
@@ -46,6 +55,15 @@ module.exports = {
       path: '/maps-api',
       data: '/_data',
       branch: 'developer-center',
+      tag: ''
+    },
+    /* python-sdk config */
+    'python-sdk': {
+      repo: 'git://github.com/CartoDB/carto-python.git',
+      folder: 'python-sdk',
+      path: '/python-sdk',
+      data: '/_data',
+      branch: 'master',
       tag: ''
     },
     /* sql-api config */
@@ -65,5 +83,21 @@ module.exports = {
       data: '/_data',
       branch: 'developer-center',
       tag: ''
-    }
+    },
+    /* TOOLS */
+    'cartocss': {
+      repo: 'git://github.com/CartoDB/cartodb.git',
+      folder: 'tools',
+      path: '/tools',
+      data: '/_data',
+      branch: 'developer-center',
+    },
+    'turbocarto': {
+      repo: 'git@github.com:CartoDB/turbo-carto.git',
+      folder: 'tools',
+      path: '/tools',
+      data: '/_data',
+      branch: 'developer-center',
+    },
+
   }

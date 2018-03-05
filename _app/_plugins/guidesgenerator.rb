@@ -28,18 +28,16 @@ module Jekyll
     def generate(site)
 
       # Guides generator according to technology
-      site.data['_data']['technologies'].each do |tech|
-        pageGenerator site, tech
+      site.data['_data']['technologies'].select { |tech|  tech['guide'] }.each do |tech|
+         pageGenerator site, tech['slug']
       end
-
     end
 
     def pageGenerator site, tech_name
       sidebar = (tech_name == 'fundamentals' or tech_name == 'tools') ? 'sidebar' : 'sidebar_guides'
       site.data[tech_name]['_data'][sidebar].each do |guide|
-
         order = guide['filename'].split('-').first
-        guide_file = guide['filename'].sub(order + '-', '')
+        guide_file = guide['filename'].sub(order + '-', '') unless order.nil?
         guide_name = guide_file.sub('.md', '')
         guides_default = (tech_name == 'fundamentals' or tech_name == 'tools') ? '' : 'guides'
 

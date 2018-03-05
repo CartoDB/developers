@@ -33,8 +33,9 @@ module.exports = function (grunt) {
       'cartojs-postclone': require('./grunt-tasks/carto-js/clean-postclone'),
       'cartojs-examples': require('./grunt-tasks/carto-js/clean-examples'),
 
+      'cartodb-postclone': require('./grunt-tasks/main/clean-cartodb-postclone'),
+
       'authapi-preclone': require('./grunt-tasks/auth-api/clean-preclone'),
-      'authapi-postclone': require('./grunt-tasks/auth-api/clean-postclone'),
 
       'dataservicesapi-preclone': require('./grunt-tasks/data-services-api/clean-preclone'),
       'dataservicesapi-postclone': require('./grunt-tasks/data-services-api/clean-postclone'),
@@ -42,14 +43,29 @@ module.exports = function (grunt) {
       'dataobservatory-preclone': require('./grunt-tasks/data-observatory/clean-preclone'),
       'dataobservatory-postclone': require('./grunt-tasks/data-observatory/clean-postclone'),
 
+      'importapi-preclone': require('./grunt-tasks/import-api/clean-preclone'),
+
       'mapsapi-preclone': require('./grunt-tasks/maps-api/clean-preclone'),
       'mapsapi-postclone': require('./grunt-tasks/maps-api/clean-postclone'),
+
+      'pythonsdk-preclone': require('./grunt-tasks/python-sdk/clean-preclone'),
+      'pythonsdk-postclone': require('./grunt-tasks/python-sdk/clean-postclone'),
 
       'sqlapi-preclone': require('./grunt-tasks/sql-api/clean-preclone'),
       'sqlapi-postclone': require('./grunt-tasks/sql-api/clean-postclone'),
 
+      'tools-clean': require('./grunt-tasks/tools/clean'),
+
       'torquejs-preclone': require('./grunt-tasks/torque-js/clean-preclone'),
       'torquejs-postclone': require('./grunt-tasks/torque-js/clean-postclone'),
+
+      'turbocarto-postclone': require('./grunt-tasks/tools/turbocarto/clean-postclone')
+    },
+
+    concat: {
+      'cartocss-concat': require('./grunt-tasks/tools/cartocss/concat'),
+
+      'turbocarto-concat': require('./grunt-tasks/tools/turbocarto/concat'),
     },
 
     concurrent: require('./grunt-tasks/main/concurrent'),
@@ -110,7 +126,11 @@ module.exports = function (grunt) {
 
       'dataservicesapi-copy': require('./grunt-tasks/data-services-api/copy'),
 
+      'importapi-copy': require('./grunt-tasks/import-api/copy'),
+
       'mapsapi-copy': require('./grunt-tasks/maps-api/copy'),
+
+      'pythonsdk-copy': require('./grunt-tasks/python-sdk/copy'),
 
       'sqlapi-copy': require('./grunt-tasks/sql-api/copy'),
 
@@ -122,6 +142,8 @@ module.exports = function (grunt) {
     'gh-pages': require('./grunt-tasks/main/gh-pages'),
 
     htmlmin: require('./grunt-tasks/main/htmlmin'),
+
+    move: require('./grunt-tasks/python-sdk/move'),
 
     postcss: require('./grunt-tasks/main/postcss'),
 
@@ -147,7 +169,7 @@ module.exports = function (grunt) {
 
       'cartojs-doc': require('./grunt-tasks/carto-js/shell-doc'),
 
-      'authapi-gitclone': require('./grunt-tasks/auth-api/shell-gitclone'),
+      'cartodb-gitclone': require('./grunt-tasks/main/shell-cartodb-gitclone'),
 
       'dataobservatory-gitclone': require('./grunt-tasks/data-observatory/shell-gitclone'),
 
@@ -155,10 +177,14 @@ module.exports = function (grunt) {
 
       'mapsapi-gitclone': require('./grunt-tasks/maps-api/shell-gitclone'),
 
+      'pythonsdk-gitclone': require('./grunt-tasks/python-sdk/shell-gitclone'),
+      'pythonsdk-convertformat': require('./grunt-tasks/python-sdk/shell-convertformat'),
+
       'sqlapi-gitclone': require('./grunt-tasks/sql-api/shell-gitclone'),
 
       'torquejs-gitclone': require('./grunt-tasks/torque-js/shell-gitclone'),
 
+      'turbocarto-gitclone': require('./grunt-tasks/tools/turbocarto/shell-gitclone'),
     },
 
     'string-replace': {
@@ -235,17 +261,11 @@ module.exports = function (grunt) {
     'clean:cartojs-postclone'
   ])
 
-/* End of CAROTJS TASK ROUTINE */
-
 /* AUTHAPI TASK ROUTINE */
-
   grunt.registerTask('authapidoc', [
     'clean:authapi-preclone',
-    'shell:authapi-gitclone',
-    'copy:authapi-copy',
-    'clean:authapi-postclone',
+    'copy:authapi-copy'
   ])
-/* End of AUTHAPI TASK ROUTINE */
 
 /* DATA SERVICES API TASK ROUTINE */
   grunt.registerTask('dataservicesapidoc', [
@@ -254,7 +274,6 @@ module.exports = function (grunt) {
     'copy:dataservicesapi-copy',
     'clean:dataservicesapi-postclone'
   ])
-/* End of DATA SERVICES API TASK ROUTINE */
 
 /* DATA OBSERVATORY TASK ROUTINE */
   grunt.registerTask('dataobservatorydoc', [
@@ -263,7 +282,12 @@ module.exports = function (grunt) {
     'copy:dataobservatory-copy',
     'clean:dataobservatory-postclone'
   ])
-/* End of DATA OBSERVATORY TASK ROUTINE */
+
+/* IMPORT API TASK ROUTINE */
+  grunt.registerTask('importapidoc', [
+    'clean:importapi-preclone',
+    'copy:importapi-copy'
+  ])
 
 /* MAPS API TASK ROUTINE */
   grunt.registerTask('mapsapidoc', [
@@ -272,7 +296,16 @@ module.exports = function (grunt) {
     'copy:mapsapi-copy',
     'clean:mapsapi-postclone'
   ])
-/* End of MAPS API TASK ROUTINE */
+
+/* PYTHON SDK TASK ROUTINE */
+  grunt.registerTask('pythonsdkdoc', [
+    'clean:pythonsdk-preclone',
+    'shell:pythonsdk-gitclone',
+    'copy:pythonsdk-copy',
+    'shell:pythonsdk-convertformat',
+    'move',
+    'clean:pythonsdk-postclone'
+  ])
 
 /* SQL API TASK ROUTINE */
   grunt.registerTask('sqlapidoc', [
@@ -281,7 +314,15 @@ module.exports = function (grunt) {
     'copy:sqlapi-copy',
     'clean:sqlapi-postclone'
   ])
-/* End of SQL API TASK ROUTINE */
+
+/* TOOLS TASK ROUTINE */
+  grunt.registerTask('toolsdoc', [
+    'clean:tools-clean',
+    'concat:cartocss-concat',
+    'shell:turbocarto-gitclone',
+    'concat:turbocarto-concat',
+    'clean:turbocarto-postclone',
+  ])
 
 /* TORQUEJS TASK ROUTINE */
   grunt.registerTask('torquejsdoc', [
@@ -290,17 +331,21 @@ module.exports = function (grunt) {
     'copy:torquejs-copy',
     'clean:torquejs-postclone'
   ])
-/* End of TORQUEJS TASK ROUTINE */
 
-
+/* DOCUMENTATION IMPORT TASK ROUTINE */
  grunt.registerTask('doc', [
   'cartojsdoc',
+  'shell:cartodb-gitclone',
   'authapidoc',
   'dataservicesapidoc',
   'dataobservatorydoc',
+  'importapidoc',
   'mapsapidoc',
+  // 'pythonsdkdoc',
   'sqlapidoc',
   'torquejsdoc',
+  'toolsdoc',
+  'clean:cartodb-postclone',
   'folder_list',
   ])
 
@@ -316,7 +361,7 @@ module.exports = function (grunt) {
     'useminPrepare',
     'concurrent:dist',
     'postcss',
-    'concat',
+    'concat:generated',
     'cssmin',
     'uglify',
     'filerev',
@@ -361,6 +406,8 @@ module.exports = function (grunt) {
     'build',
     'gh-pages'
     ])
+
+  grunt.loadNpmTasks('grunt-move');
 }
 
 /* End of DOCUMENTATION MAIN ROUTINE */

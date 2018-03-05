@@ -97,7 +97,7 @@ DEPENDENCIES
   jekyll-gist
   jekyll-paginate
   jekyll-redirect-from
-  kramdown
+  kramdown (= 1.16.2)
 
 BUNDLED WITH
-   1.16.0
+   1.16.1
