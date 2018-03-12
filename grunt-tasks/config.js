@@ -99,5 +99,12 @@ module.exports = {
       data: '/_data',
       branch: 'developer-center',
     },
+    'cartocolors': {
+      repo: 'https://github.com/CartoDB/CartoColor.wiki.git',
+      folder: 'tools',
+      path: '/tools',
+      data: '/_data',
+      branch: '',
+    }
 
   }
