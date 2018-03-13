@@ -29,6 +29,8 @@ module.exports = function (grunt) {
             ]
           }]
       },
+      'cartocolors-postclone': require('./grunt-tasks/tools/cartocolors/clean-postclone'),
+
       'cartojs-doc': require('./grunt-tasks/carto-js/clean-doc'),
       'cartojs-postclone': require('./grunt-tasks/carto-js/clean-postclone'),
       'cartojs-examples': require('./grunt-tasks/carto-js/clean-examples'),
@@ -63,6 +65,8 @@ module.exports = function (grunt) {
     },
 
     concat: {
+      'cartocolors-concat': require('./grunt-tasks/tools/cartocolors/concat'),
+
       'cartocss-concat': require('./grunt-tasks/tools/cartocss/concat'),
 
       'turbocarto-concat': require('./grunt-tasks/tools/turbocarto/concat'),
@@ -162,6 +166,8 @@ module.exports = function (grunt) {
       production: {
         command: 'bundle exec jekyll build --config _config.yml,_config-prod.yml'
       },
+
+      'cartocolors-gitclone': require('./grunt-tasks/tools/cartocolors/shell-gitclone'),
 
       'cartojs-gitclone': require('./grunt-tasks/carto-js/shell-gitclone'),
 
@@ -319,6 +325,9 @@ module.exports = function (grunt) {
   grunt.registerTask('toolsdoc', [
     'clean:tools-clean',
     'concat:cartocss-concat',
+    'shell:cartocolors-gitclone',
+    'concat:cartocolors-concat',
+    'clean:cartocolors-postclone',    
     'shell:turbocarto-gitclone',
     'concat:turbocarto-concat',
     'clean:turbocarto-postclone',
