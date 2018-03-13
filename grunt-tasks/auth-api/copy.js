@@ -17,7 +17,7 @@ module.exports = {
 	},{
 		expand: true,
 		cwd: 'cartodb-repo/docs/auth-api/reference',
-		src: '**/*.yaml',
+		src: '*.yaml',
 		dest: '<%= config.app %>/auth-api/reference/'
     },{
 		expand: true,
