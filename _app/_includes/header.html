@@ -35,7 +35,7 @@
     </div>
   </div>
   {% else %}
-    {% assign tech = page.path | split: '/' | first %} 
+    {% assign tech = page.path | get_tech %} 
       {% include header_technology.html tech = tech %}
   {% endif %}
 </header>

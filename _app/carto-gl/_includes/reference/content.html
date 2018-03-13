@@ -13,9 +13,13 @@
 
 {% for item in site.data.carto-gl._data.autodoc %}
     {% assign typedef_tag = item.tags | where: 'title', 'typedef' | first %}
+    {% assign namespace_tag = item.tags | where: 'title', 'namespace' | first %}
     {% if typedef_tag.size > 0 %}
     {% assign item = item %}
     {% include_absolute carto-gl/_includes/reference/block_typedef.html %}
+    {% elsif namespace_tag.size > 0 %}
+    {% assign item = item %}
+    {% include_absolute carto-gl/_includes/reference/block_namespace.html %}
     {% else %}
     {% assign item = item %}
     {% include_absolute carto-gl/_includes/reference/block.html %}
