@@ -258,6 +258,7 @@ module.exports = function (grunt) {
     'clean:cartogl-preclone',
     'shell:cartogl-gitclone',
     'copy:cartogl-copy',
+    'shell:cartogl-doc',
     'clean:cartogl-postclone'
   ])
 
