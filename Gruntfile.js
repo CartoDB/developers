@@ -368,7 +368,7 @@ module.exports = function (grunt) {
   'dataobservatorydoc',
   'importapidoc',
   'mapsapidoc',
-  // 'pythonsdkdoc',
+  'pythonsdkdoc',
   'sqlapidoc',
   'torquejsdoc',
   'toolsdoc',
