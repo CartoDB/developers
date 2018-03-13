@@ -108,6 +108,14 @@ module.exports = {
             src  : ['**/*.md'],
             dest : '_app/import-api/_data/sidebar_guides.yml',
             cwd  : '_app/import-api/_includes/guides/imported_content/'
+        },{
+            src  : ['**/*.md'],
+            dest : '_app/carto-gl/_data/sidebar_support.yml',
+            cwd  : '_app/carto-gl/_includes/support/imported_content/'
+        },{
+            src  : ['**/*.md'],
+            dest : '_app/carto-gl/_data/sidebar_guides.yml',
+            cwd  : '_app/carto-gl/_includes/guides/imported_content/'
         }]
       }
 }

@@ -31,6 +31,9 @@ module.exports = function (grunt) {
       },
       'cartocolors-postclone': require('./grunt-tasks/tools/cartocolors/clean-postclone'),
 
+      'cartogl-preclone': require('./grunt-tasks/carto-gl/clean-preclone'),
+      'cartogl-postclone': require('./grunt-tasks/carto-gl/clean-postclone'),
+
       'cartojs-doc': require('./grunt-tasks/carto-js/clean-doc'),
       'cartojs-postclone': require('./grunt-tasks/carto-js/clean-postclone'),
       'cartojs-examples': require('./grunt-tasks/carto-js/clean-examples'),
@@ -117,6 +120,8 @@ module.exports = function (grunt) {
           dest: '<%= config.app %>/_includes/hangaralpha'
         }]
       },
+      'cartogl-copy': require('./grunt-tasks/carto-gl/copy'),
+
       'cartojs-examples': require('./grunt-tasks/carto-js/copy-examples'),
       'cartojs-maps': require('./grunt-tasks/carto-js/copy-maps'),
       'cartojs-images': require('./grunt-tasks/carto-js/copy-images'),
@@ -168,6 +173,9 @@ module.exports = function (grunt) {
       },
 
       'cartocolors-gitclone': require('./grunt-tasks/tools/cartocolors/shell-gitclone'),
+
+      'cartogl-gitclone': require('./grunt-tasks/carto-gl/shell-gitclone'),
+      'cartogl-doc': require('./grunt-tasks/carto-gl/shell-doc'),
 
       'cartojs-gitclone': require('./grunt-tasks/carto-js/shell-gitclone'),
 
@@ -244,6 +252,14 @@ module.exports = function (grunt) {
     folder_list : require('./grunt-tasks/main/folder_list')
 
 });
+
+  /* CARTOGL TASK ROUTINE */
+  grunt.registerTask('cartogldoc', [
+    'clean:cartogl-preclone',
+    'shell:cartogl-gitclone',
+    'copy:cartogl-copy',
+    'clean:cartogl-postclone'
+  ])
 
 
 
@@ -343,6 +359,7 @@ module.exports = function (grunt) {
 
 /* DOCUMENTATION IMPORT TASK ROUTINE */
  grunt.registerTask('doc', [
+  'cartogldoc',
   'cartojsdoc',
   'shell:cartodb-gitclone',
   'authapidoc',

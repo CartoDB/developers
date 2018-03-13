@@ -21,6 +21,15 @@ module.exports = {
       branch: 'developer-center',
       tag: ''
     },
+    /* carto-gl config */
+    'carto-gl': {
+      repo: 'git://github.com/CartoDB/renderer-prototype.git',
+      folder: 'carto-gl',
+      path: '/carto-gl',
+      data: '/_data',
+      branch: 'master',
+      tag: ''
+    },
      /* data-observatory config */
     'data-observatory': {
       repo: 'git://github.com/CartoDB/observatory-extension.git',

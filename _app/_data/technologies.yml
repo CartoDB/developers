@@ -7,6 +7,14 @@
   guide: true
   support: true
 -
+  slug: carto-gl
+  icon_path: ''
+  header_title: CARTO GL
+  header_subtitle: CARTO GL is a JavaScript library to create custom location intelligence applications that leverage the power of CARTO
+  sub_navbar: true
+  guide: true
+  support: false
+-
   slug: carto-js
   icon_path: 'img/icon-cartojs.svg'
   header_title: CARTO.js v4
