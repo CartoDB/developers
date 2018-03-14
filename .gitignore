@@ -13,7 +13,6 @@ _app/*/_data/autodoc.json
 _app/*/_data/examples.json
 _app/*/_data/examples.json
 _app/*/examples/maps/*
-_app/carto-gl/examples/*
 _app/*/_includes/examples/*
 _app/carto-js/guides/*
 !_app/carto-js/guides/index.html

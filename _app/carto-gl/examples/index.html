@@ -1,0 +1,49 @@
+---
+layout: default
+---
+{% assign categories =  site.data.carto-gl._data.examples.categories | map: "title" %}
+<section>
+  <div class="grid u-vspace--48">
+    <!-- SIDEBAR -->
+    <ul class="grid-cell grid-cell--col2 sidebar desktopTablet bgSoftGrey" id="js-exampletabs">
+      {% for category in categories %}
+        {% assign examples =  site.data.carto-gl._data.examples.categories | where: 'title' , category | first %}
+        {% if examples.samples %}
+        <li class="u-vspace--8 u-tspace--32 title is-caption">{{ category }}</li>
+          <ul class="u-tspace--8 u-lspace--4 circle-list js-exampletabs">
+            {% for example in examples.samples %}
+            <li class="u-vspace--4">
+              <a class="title is-sidebar is-regular js-exampletab" href="#example-{{ example.title | replace: ' ', '-' | downcase }}">{{example.title}}</a>
+            </li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      {% endfor %}
+      </ul>
+    <!-- End SIDEBAR -->
+    <!-- CONTENT -->
+    {% assign examples_list =  site.data.carto-gl._data.examples.categories | map: "samples" %}
+    <div class="grid-cell--col10 grid-cell--col12--tablet is-borderLeft bgWhite highlight--dark js-examples">
+      {% for examples in examples_list %}
+        {% if forloop.first %}{% assign first = true %}{% else %}{% assign first = false %}{% endif %}
+
+        {% for sample in examples %}
+          <div id="example-{{ sample.title | replace: ' ', '-' | downcase }}" class="example {% if forloop.first and first %}is-first{% endif %}">
+            
+            <div class="menu-map is-bgBaseGrey grid grid-cell">
+
+              <div class="grid-cell--col8 u-tspace--8 u-vspace--8">
+                <h2 class="title is-caption is-txtWhite">{{ sample.title }}</h2>
+                <p class="is-txtWhite">{{ sample.desc }}</p>
+              </div>
+
+            {% include_absolute carto-gl/_includes/reference/map.html file=sample.file type="na" title=sample.title first=forloop.first %}
+
+          </div>
+        </div>
+      {% endfor %}
+    {% endfor %}
+    </div>
+    <!-- End CONTENT -->
+    </div>
+</section>
