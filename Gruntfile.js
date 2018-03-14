@@ -329,7 +329,7 @@ module.exports = function (grunt) {
     'shell:pythonsdk-gitclone',
     'copy:pythonsdk-copy',
     'shell:pythonsdk-convertformat',
-    'move',
+    // 'move',
     'clean:pythonsdk-postclone'
   ])
 
