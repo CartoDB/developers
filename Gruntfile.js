@@ -73,6 +73,8 @@ module.exports = function (grunt) {
       'cartocss-concat': require('./grunt-tasks/tools/cartocss/concat'),
 
       'turbocarto-concat': require('./grunt-tasks/tools/turbocarto/concat'),
+
+      'cartogl-concat-wiki': require('./grunt-tasks/carto-gl/concat-wiki'),
     },
 
     concurrent: require('./grunt-tasks/main/concurrent'),
@@ -175,6 +177,7 @@ module.exports = function (grunt) {
       'cartocolors-gitclone': require('./grunt-tasks/tools/cartocolors/shell-gitclone'),
 
       'cartogl-gitclone': require('./grunt-tasks/carto-gl/shell-gitclone'),
+      'cartogl-gitclone-wiki': require('./grunt-tasks/carto-gl/shell-gitclone-wiki'),
       'cartogl-doc': require('./grunt-tasks/carto-gl/shell-doc'),
 
       'cartojs-gitclone': require('./grunt-tasks/carto-js/shell-gitclone'),
@@ -257,12 +260,12 @@ module.exports = function (grunt) {
   grunt.registerTask('cartogldoc', [
     'clean:cartogl-preclone',
     'shell:cartogl-gitclone',
+    'shell:cartogl-gitclone-wiki',
     'copy:cartogl-copy',
+    'concat:cartogl-concat-wiki',
     'shell:cartogl-doc',
     'clean:cartogl-postclone'
   ])
-
-
 
 /* CARTOJS TASK ROUTINE */
   grunt.registerTask('cartojsexamples', [

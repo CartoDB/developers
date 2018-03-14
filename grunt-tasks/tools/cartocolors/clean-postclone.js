@@ -3,6 +3,7 @@ module.exports = {
         dot: true,
         src: [
             'CartoColor.wiki',
+            'renderer-prototype.wiki'
         ]
     }]
 }

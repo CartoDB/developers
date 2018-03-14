@@ -34,6 +34,5 @@ module.exports = {
         cwd: 'cartogl-repo/docs/examples',
         src: '*.json',
         dest: '<%= config.app %>/carto-gl/_data'
-
     }]
 }
