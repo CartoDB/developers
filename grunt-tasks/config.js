@@ -74,6 +74,15 @@ module.exports = {
       branch: 'developer-center',
       tag: ''
     },
+    /* mobile-sdk config */
+    'mobile-sdk': {
+      repo: 'git://github.com/CartoDB/mobile-sdk.git',
+      folder: 'mobile-sdk',
+      path: '/mobile-sdk',
+      data: '/_data',
+      branch: 'master',
+      tag: ''
+    },
     /* python-sdk config */
     'python-sdk': {
       repo: 'git://github.com/CartoDB/carto-python.git',

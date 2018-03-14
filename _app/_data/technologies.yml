@@ -71,6 +71,14 @@
   guide: true
   support: true
 -
+  slug: mobile-sdk
+  icon_path: ''
+  header_title: Mobile SDK
+  header_subtitle: Mobile SDK is
+  sub_navbar: true
+  guide: true
+  support: true
+-
   slug: python-sdk
   icon_path: 'img/python-sdk.svg'
   header_title: Python SDK v2

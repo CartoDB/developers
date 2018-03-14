@@ -48,6 +48,9 @@ module.exports = function (grunt) {
       'mapsapi-preclone': require('./grunt-tasks/maps-api/clean-preclone'),
       'mapsapi-postclone': require('./grunt-tasks/maps-api/clean-postclone'),
 
+      'mobilesdk-preclone': require('./grunt-tasks/mobile-sdk/clean-preclone'),
+      'mobilesdk-postclone': require('./grunt-tasks/mobile-sdk/clean-postclone'),
+
       'pythonsdk-preclone': require('./grunt-tasks/python-sdk/clean-preclone'),
       'pythonsdk-postclone': require('./grunt-tasks/python-sdk/clean-postclone'),
 
@@ -98,6 +101,8 @@ module.exports = function (grunt) {
       'importapi-copy': require('./grunt-tasks/import-api/copy'),
 
       'mapsapi-copy': require('./grunt-tasks/maps-api/copy'),
+
+      'mobilesdk-copy': require('./grunt-tasks/mobile-sdk/copy'),
 
       'sqlapi-copy': require('./grunt-tasks/sql-api/copy'),
 
@@ -152,6 +157,8 @@ module.exports = function (grunt) {
       'dataservicesapi-gitclone': require('./grunt-tasks/data-services-api/shell-gitclone'),
 
       'mapsapi-gitclone': require('./grunt-tasks/maps-api/shell-gitclone'),
+
+      'mobilesdk-gitclone': require('./grunt-tasks/mobile-sdk/shell-gitclone'),
 
       'pythonsdk-gitclone': require('./grunt-tasks/python-sdk/shell-gitclone'),
       'pythonsdk-convertformat': require('./grunt-tasks/python-sdk/shell-convertformat'),
@@ -257,6 +264,14 @@ module.exports = function (grunt) {
     'clean:mapsapi-postclone'
   ])
 
+/* MOBILE SDK TASK ROUTINE */
+  grunt.registerTask('mobilesdkdoc', [
+    'clean:mobilesdk-preclone',
+    'shell:mobilesdk-gitclone',
+    'copy:mobilesdk-copy',
+    'clean:mobilesdk-postclone'
+  ])
+
 /* PYTHON SDK TASK ROUTINE */
   grunt.registerTask('pythonsdkdoc', [
     'clean:pythonsdk-preclone',
@@ -305,6 +320,7 @@ module.exports = function (grunt) {
   'dataobservatorydoc',
   'importapidoc',
   'mapsapidoc',
+  'mobilesdkdoc',
   'pythonsdkdoc',
   'sqlapidoc',
   'torquejsdoc',
