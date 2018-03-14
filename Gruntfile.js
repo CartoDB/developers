@@ -141,8 +141,6 @@ module.exports = function (grunt) {
 
       'mapsapi-copy': require('./grunt-tasks/maps-api/copy'),
 
-      'pythonsdk-copy': require('./grunt-tasks/python-sdk/copy'),
-
       'sqlapi-copy': require('./grunt-tasks/sql-api/copy'),
 
       'torquejs-copy': require('./grunt-tasks/torque-js/copy')
@@ -327,7 +325,6 @@ module.exports = function (grunt) {
   grunt.registerTask('pythonsdkdoc', [
     'clean:pythonsdk-preclone',
     'shell:pythonsdk-gitclone',
-    'copy:pythonsdk-copy',
     'shell:pythonsdk-convertformat',
     // 'move',
     'clean:pythonsdk-postclone'
