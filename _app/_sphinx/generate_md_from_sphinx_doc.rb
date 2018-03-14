@@ -39,7 +39,7 @@ def create_file_entry(relative_path)
       @full_project_page.squeeze!('/')
       # renderer = ERB.new(File.read("_app/_tools/sphinx/project_tpl.erb"))
       # File.open(markdown_template_filename, 'w') { |file| file.write(renderer.result()) }
-      # system(PANDOC_COMMAND % [source_absolute_path, markdown_filename])
+      system(PANDOC_COMMAND % [source_absolute_path, markdown_filename])
     end
   end
 end
