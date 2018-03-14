@@ -178,6 +178,15 @@ module.exports = function (grunt) {
 });
   /* CARTOFRAMES TASK ROUTINE */
   grunt.registerTask('cartoframesdoc', [
+    'clean:cartoframes-preclone',
+    'shell:cartoframes-gitclone',
+    'shell:cartoframes-convertformat',
+    // 'move',
+    'clean:cartoframes-postclone'
+  ])
+
+  /* CARTOGL TASK ROUTINE */
+  grunt.registerTask('cartogldoc', [
     'clean:cartogl-preclone',
     'shell:cartogl-gitclone',
     'shell:cartogl-gitclone-wiki',
@@ -185,15 +194,6 @@ module.exports = function (grunt) {
     'concat:cartogl-concat-wiki',
     'shell:cartogl-doc',
     'clean:cartogl-postclone'
-  ])
-
-  /* CARTOGL TASK ROUTINE */
-  grunt.registerTask('cartogldoc', [
-    'clean:cartoframes-preclone',
-    'shell:cartoframes-gitclone',
-    'shell:cartoframes-convertformat',
-    // 'move',
-    'clean:cartoframes-postclone'
   ])
 
 /* CARTOJS TASK ROUTINE */
