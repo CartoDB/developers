@@ -4,6 +4,7 @@ module.exports = {
         src: [
             'cartogl-repo',
             'test-cartogl.tar.gz',
+            'renderer-prototype.wiki',
         ]
     }]
 }

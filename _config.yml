@@ -15,7 +15,7 @@ markdown: kramdown
 encoding: utf-8
 highlighter: rouge
 
-gems:
+plugins:
   - jekyll-redirect-from
   - jekyll-paginate
   - jekyll-gist

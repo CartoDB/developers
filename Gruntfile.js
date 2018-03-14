@@ -80,6 +80,7 @@ module.exports = function (grunt) {
       hangar: require('./grunt-tasks/main/copy-hangar'),
 
       'cartogl-copy': require('./grunt-tasks/carto-gl/copy'),
+      'cartogl-copy-examples': require('./grunt-tasks/carto-gl/copy-examples'),
 
       'cartojs-examples': require('./grunt-tasks/carto-js/copy-examples'),
       'cartojs-maps': require('./grunt-tasks/carto-js/copy-maps'),
@@ -163,8 +164,10 @@ module.exports = function (grunt) {
     },
 
     'string-replace': {
-      dist: require('./grunt-tasks/carto-js/string-replace-dist'),
-      examples: require('./grunt-tasks/carto-js/string-replace-examples'),
+      'cartogs-examples': require('./grunt-tasks/carto-gl/string-replace-examples'),
+
+      'cartojs-dist': require('./grunt-tasks/carto-js/string-replace-dist'),
+      'cartojs-examples': require('./grunt-tasks/carto-js/string-replace-examples'),
     },
 
     useminPrepare: require('./grunt-tasks/main/useminPrepare'),
@@ -193,6 +196,8 @@ module.exports = function (grunt) {
     'copy:cartogl-copy',
     'concat:cartogl-concat-wiki',
     'shell:cartogl-doc',
+    'string-replace:cartogs-examples',
+    'copy:cartogl-copy-examples',
     'clean:cartogl-postclone'
   ])
 
@@ -200,7 +205,7 @@ module.exports = function (grunt) {
   grunt.registerTask('cartojsexamples', [
     'clean:cartojs-examples',
     'copy:cartojs-examples',
-    'string-replace:examples',
+    'string-replace:cartojs-examples',
     'copy:cartojs-maps',
   ])
 
@@ -316,7 +321,7 @@ module.exports = function (grunt) {
     'copy:hangar',
     'copy:dist',
     'shell:production',
-    'string-replace:dist',
+    'string-replace:cartojs-dist',
     'useminPrepare',
     'concurrent:dist',
     'postcss',
@@ -337,7 +342,7 @@ module.exports = function (grunt) {
       'copy:hangar',
       'copy:dist',
       'shell:development',
-      'string-replace:dist',
+      'string-replace:cartojs-dist',
       'concurrent:server',
       'postcss'
     ])
