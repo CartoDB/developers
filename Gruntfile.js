@@ -31,6 +31,9 @@ module.exports = function (grunt) {
       },
       'cartocolors-postclone': require('./grunt-tasks/tools/cartocolors/clean-postclone'),
 
+      'cartoframes-preclone': require('./grunt-tasks/carto-frames/clean-preclone'),
+      'cartoframes-postclone': require('./grunt-tasks/carto-frames/clean-postclone'),
+
       'cartogl-preclone': require('./grunt-tasks/carto-gl/clean-preclone'),
       'cartogl-postclone': require('./grunt-tasks/carto-gl/clean-postclone'),
 
@@ -174,6 +177,9 @@ module.exports = function (grunt) {
 
       'cartocolors-gitclone': require('./grunt-tasks/tools/cartocolors/shell-gitclone'),
 
+      'cartoframes-gitclone': require('./grunt-tasks/carto-frames/shell-gitclone'),
+      'cartoframes-convertformat': require('./grunt-tasks/carto-frames/shell-convertformat'),
+
       'cartogl-gitclone': require('./grunt-tasks/carto-gl/shell-gitclone'),
       'cartogl-gitclone-wiki': require('./grunt-tasks/carto-gl/shell-gitclone-wiki'),
       'cartogl-doc': require('./grunt-tasks/carto-gl/shell-doc'),
@@ -253,9 +259,8 @@ module.exports = function (grunt) {
     folder_list : require('./grunt-tasks/main/folder_list')
 
 });
-
-  /* CARTOGL TASK ROUTINE */
-  grunt.registerTask('cartogldoc', [
+  /* CARTOFRAMES TASK ROUTINE */
+  grunt.registerTask('cartoframesdoc', [
     'clean:cartogl-preclone',
     'shell:cartogl-gitclone',
     'shell:cartogl-gitclone-wiki',
@@ -263,6 +268,15 @@ module.exports = function (grunt) {
     'concat:cartogl-concat-wiki',
     'shell:cartogl-doc',
     'clean:cartogl-postclone'
+  ])
+
+  /* CARTOGL TASK ROUTINE */
+  grunt.registerTask('cartogldoc', [
+    'clean:cartoframes-preclone',
+    'shell:cartoframes-gitclone',
+    'shell:cartoframes-convertformat',
+    // 'move',
+    'clean:cartoframes-postclone'
   ])
 
 /* CARTOJS TASK ROUTINE */
@@ -361,6 +375,7 @@ module.exports = function (grunt) {
 /* DOCUMENTATION IMPORT TASK ROUTINE */
  grunt.registerTask('doc', [
   // 'cartogldoc',
+  'cartoframesdoc'
   'cartojsdoc',
   'shell:cartodb-gitclone',
   'authapidoc',

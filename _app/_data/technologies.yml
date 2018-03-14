@@ -7,6 +7,14 @@
   guide: true
   support: true
 -
+  slug: carto-frames
+  icon_path: ''
+  header_title: CARTO Frames
+  header_subtitle: CARTO Frames is ...
+  sub_navbar: true
+  guide: true
+  support: false
+-
   slug: carto-gl
   icon_path: ''
   header_title: CARTO GL

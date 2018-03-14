@@ -21,6 +21,14 @@ module.exports = {
       branch: 'developer-center',
       tag: ''
     },
+    /* cartoframes config */
+    'carto-frames': {
+      repo: 'git://github.com/CartoDB/cartoframes.git',
+      path: '/carto-frames',
+      data: '/_data',
+      branch: 'master',
+      tag: ''
+    },
     /* carto-gl config */
     'carto-gl': {
       repo: 'git://github.com/CartoDB/renderer-prototype.git',
