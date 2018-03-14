@@ -125,5 +125,5 @@ module.exports = {
             dest : '_app/carto-frames/_data/sidebar_guides.yml',
             cwd  : '_app/carto-frames/_includes/guides/imported_content/'
         }]
-      }
+    }
 }

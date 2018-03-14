@@ -18,17 +18,9 @@ module.exports = function (grunt) {
     browserSync: require('./grunt-tasks/main/browserSync'),
 
     clean: {
-      dist: {        
-        files: [{
-          dot: true,
-          src: [
-            '<%= config.tmp %>',
-            '.grunt/',
-            '<%= config.dist %>/*',
-            '!<%= config.dist %>/.git*'
-            ]
-          }]
-      },
+
+      dist: require('./grunt-tasks/main/clean-dist'),
+
       'cartocolors-postclone': require('./grunt-tasks/tools/cartocolors/clean-postclone'),
 
       'cartoframes-preclone': require('./grunt-tasks/carto-frames/clean-preclone'),
@@ -83,48 +75,10 @@ module.exports = function (grunt) {
     concurrent: require('./grunt-tasks/main/concurrent'),
 
     copy: {
-      dist: {
-        files: [{
-          expand: true,
-          cwd: '<%= config.app %>/_js/',
-          src: '**/*.js',
-          dest: '<%= config.tmp %><%= config.baseurl %>/js'
-        },{
-          expand: true,
-          cwd: '<%= config.app %>/_sass/',
-          src: '**/*.scss',
-          dest: '<%= config.tmp %><%= config.baseurl %>/sass'
-        }]
+      dist: require('./grunt-tasks/main/copy-dist'),
 
-      },
-      hangar: {
-        files: [{
-          expand: true,
-          cwd: 'node_modules/hangar-alpha/src/data',
-          src: '**/*.yml',
-          dest: '<%= config.app %>/_data/hangaralpha'
-        },{
-          expand: true,
-          cwd: 'node_modules/hangar-alpha/src/img',
-          src: '**/*.svg',
-          dest: '<%= config.app %>/_includes/hangaralpha'
-        }, {
-          expand: true,
-          cwd: 'node_modules/hangar-alpha/src/scss',
-          src: '**/*.scss',
-          dest: '<%= config.tmp %><%= config.baseurl %>/sass/hangaralpha'
-        },{
-          expand: true,
-          cwd: 'node_modules/hangar-alpha/src/js',
-          src: '**/*.js',
-          dest: '<%= config.tmp %><%= config.baseurl %>/js/hangaralpha'
-        },{
-          expand: true,
-          cwd: 'node_modules/hangar-alpha/src/templates',
-          src: '**/*.html',
-          dest: '<%= config.app %>/_includes/hangaralpha'
-        }]
-      },
+      hangar: require('./grunt-tasks/main/copy-hangar'),
+
       'cartogl-copy': require('./grunt-tasks/carto-gl/copy'),
 
       'cartojs-examples': require('./grunt-tasks/carto-js/copy-examples'),
@@ -209,45 +163,8 @@ module.exports = function (grunt) {
     },
 
     'string-replace': {
-      dist: {
-        files: [{
-          expand: true,
-          cwd: '_site/documentation/carto-js/examples/',
-          src: '**/*.html',
-          dest: '_site/documentation/carto-js/examples/'
-        }, {
-          expand: true,
-          cwd: '_site/documentation/carto-js/guides/',
-          src: '**/*.html',
-          dest: '_site/documentation/carto-js/guides/'
-        }],
-        options: {
-          replacements: [{
-            pattern: '<script src="../../../dist/public/carto.js"></script>',
-            replacement: '<script src="https://cartodb-libs.global.ssl.fastly.net/carto.js/<%= config["carto-js"].tag %>/carto.min.js"></script>'
-          }, {
-            pattern: '%VERSION%',
-            replacement: '<%= config["carto-js"].tag %>'
-          }]
-        }
-      },
-      examples: {
-        files: [{
-          expand: true,
-          cwd: 'cartodb.js/examples/public',
-          src: '**/*.html',
-          dest: '_app/carto-js/_includes/examples/public/'
-        }],
-        options: {
-          replacements: [{
-            pattern: '<script src="../../../dist/public/carto.js"></script>',
-            replacement: '<script src="https://cartodb-libs.global.ssl.fastly.net/carto.js/<%= config["carto-js"].tag %>/carto.min.js"></script>'
-          }, {
-            pattern: '%VERSION%',
-            replacement: '<%= config.tag %>'
-          }]
-        }
-      }
+      dist: require('./grunt-tasks/carto-js/string-replace-dist'),
+      examples: require('./grunt-tasks/carto-js/string-replace-examples'),
     },
 
     useminPrepare: require('./grunt-tasks/main/useminPrepare'),
