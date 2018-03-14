@@ -296,7 +296,7 @@ module.exports = function (grunt) {
 
 /* DOCUMENTATION IMPORT TASK ROUTINE */
  grunt.registerTask('doc', [
-  // 'cartogldoc',
+  'cartogldoc',
   'cartoframesdoc',
   'cartojsdoc',
   'shell:cartodb-gitclone',
