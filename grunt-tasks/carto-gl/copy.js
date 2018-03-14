@@ -28,7 +28,7 @@ module.exports = {
 		expand: true,
 		cwd: 'cartogl-repo/docs/images',
 		src: '**/*.*',
-		dest: '<%= config.app %>/carto-gl/_includes/img/'
+		dest: '<%= config.app %>/carto-gl/img/'
     },{
     	expand: true,
         cwd: 'cartogl-repo/docs/examples',
