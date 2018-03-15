@@ -35,5 +35,8 @@
   "devDependencies": {
     "grunt-file-append": "0.0.7",
     "grunt-gh-pages": "^2.0.0"
+  },
+  "scripts": {
+    "build": "grunt build"
   }
 }
