@@ -56,9 +56,6 @@ module.exports = function (grunt) {
       // examples: {
       //   command: 'git clone git://github.com/CartoDB/cartodb.js.git -b 1890-examples'
       // },
-      'test-pandoc': {
-        command: 'pandoc sample.txt --filter ./caps.py'
-      },
       npm: {
         command: 'npm install'
       },
@@ -667,8 +664,7 @@ module.exports = function (grunt) {
     'cssmin',
     'uglify',
     'filerev',
-    'usemin',
-    'shell:test-pandoc'
+    'usemin'
   ])
 
   grunt.registerTask('htmlproof', [
