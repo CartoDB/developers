@@ -2,12 +2,13 @@
 layout: default
 ---
 
-<section>
-    <style type="text/css" scoped>
-      .redoc-wrap .menu-content {
-        top:100px !important;
-      }
-    </style>
-    <redoc spec-url='./swagger.yaml' path-in-middle-panel=true no-auto-auth=true></redoc>
-    <script src="https://unpkg.com/redoc@2.0.0-alpha.5/bundles/redoc.standalone.js"> </script> 
+<style>
+  .swaggerWrapper {
+    width: 100%;
+  }
+</style>
+
+<section class="swaggerWrapper">
+    <redoc spec-url='./swagger.yaml'></redoc>
+    <script src="https://rawgit.com/CartoDB/ReDoc/react-rewrite/bundles/redoc.standalone.js"> </script>
 </section>
