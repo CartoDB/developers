@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-20934186-25"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'UA-20934186-25');
+  </script>
+
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Prueba titulo</title>
+  <meta name="description" content="Documentation - CARTO
+">
+
+  <link rel="stylesheet" href="/documentation/css/main.f48b4874.css">
+  <link rel="canonical" href="https://carto.com/documentation/sql-api/support/tips-and-tricks/">
+  <link rel="alternate" type="application/rss+xml" title="Documentation — CARTO" href="https://carto.com/documentation/feed.xml">
+
+  <meta property="og:title" content="Prueba titulo — Documentation — CARTO"/>
+  <meta property="og:description" content="Prueba descripcion">
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="/documentation/"/>
+<!--   <meta property="og:image" content="/documentation/img/carto-icon.png"/> -->
+  <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700' rel='stylesheet' type='text/css'>
+  <link href='https://fonts.googleapis.com/css?family=Montserrat:400,500,600,700' rel='stylesheet' type='text/css'>
+  <link href='https://fonts.googleapis.com/css?family=Overpass+Mono:300,400,600,700' rel='stylesheet' type='text/css'>
+</head>
+
+
+  <body class="docs-support">
+   <header class="header js-Header is-bgBaseGrey" style="">
+
+  <div class="grid">
+<div class="grid-cell grid-cell--col2"></div>
+<nav class="Navbar js-Navbar grid-cell grid-cell--col8 is-bgBaseGrey">
+  <div class="Navbar-inner">
+    <div class="Navbar-header">
+      <a class="Logo js-Navbar-logo u-rspace--40" href="/documentation/">
+        <div class="Logo--negative">
+          <img src="/documentation/img/logo-developer-center.ae2b8606.svg" class="u-rspace--4">
+        </div>
+        <div class="Logo--positive">
+          <svg width="92px" height="36px" viewBox="0 0 92 36" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+    <g id="Logo-Scale-Positive" transform="translate(-162.000000, -282.000000)" fill="#162945">
+      <g id="logo_carto_p_36" transform="translate(162.000000, 282.000000)">
+          <path d="M74,36 C83.9411255,36 92,27.9411255 92,18 C92,8.0588745 83.9411255,0 74,0 C64.0588745,0 56,8.0588745 56,18 C56,27.9411255 64.0588745,36 74,36 Z" id="halo" fill-opacity="0.100000001"></path>
+          <path d="M6.25280899,23.981602 C8.76747566,23.981602 10.220757,22.882802 11.2984713,21.390402 L8.9144367,19.684802 C8.22861851,20.521202 7.52647133,21.078802 6.33445401,21.078802 C4.73421159,21.078802 3.60751029,19.734002 3.60751029,18.012002 L3.60751029,17.979202 C3.60751029,16.306402 4.73421159,14.928802 6.33445401,14.928802 C7.4284973,14.928802 8.1796315,15.470002 8.83279168,16.273602 L11.2168263,14.420402 C10.204428,13.026402 8.70215964,12.042402 6.36711202,12.042402 C2.9053631,12.042402 0.358038428,14.666402 0.358038428,18.012002 L0.358038428,18.044802 C0.358038428,21.472402 2.98700813,23.981602 6.25280899,23.981602 L6.25280899,23.981602 Z M16.732047,23.752002 L20.0468349,23.752002 L20.8632851,21.685602 L25.2884453,21.685602 L26.1048955,23.752002 L29.5013284,23.752002 L24.6352851,12.190002 L21.5817613,12.190002 L16.732047,23.752002 Z M21.7940384,19.209202 L23.0840297,15.962002 L24.357692,19.209202 L21.7940384,19.209202 Z M35.6697093,23.752002 L38.8375361,23.752002 L38.8375361,20.275202 L40.2418305,20.275202 L42.5442201,23.752002 L46.1855881,23.752002 L43.4586443,19.750402 C44.8792677,19.143602 45.810021,17.979202 45.810021,16.208002 L45.810021,16.175202 C45.810021,15.043602 45.4671119,14.174402 44.7976227,13.502002 C44.0301595,12.731202 42.8218132,12.272002 41.0746097,12.272002 L35.6697093,12.272002 L35.6697093,23.752002 Z M38.8375361,17.782402 L38.8375361,15.010802 L40.9276487,15.010802 C41.9727049,15.010802 42.6421941,15.470002 42.6421941,16.388402 L42.6421941,16.421202 C42.6421941,17.257602 42.005363,17.782402 40.9439777,17.782402 L38.8375361,17.782402 Z M55.2605317,23.752002 L58.4283585,23.752002 L58.4283585,15.060002 L61.8574495,15.060002 L61.8574495,12.272002 L51.8477698,12.272002 L51.8477698,15.060002 L55.2605317,15.060002 L55.2605317,23.752002 Z M74,24 C77.3137085,24 80,21.3137085 80,18 C80,14.6862915 77.3137085,12 74,12 C70.6862915,12 68,14.6862915 68,18 C68,21.3137085 70.6862915,24 74,24 Z" id="logotype"></path>
+      </g>
+    </g>
+  </g>
+</svg>
+
+        </div>
+      </a>
+
+  <div class="Navbar-buttonMenu js-Navbar-button">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+
+<!--Navbar mobile -->
+  <div class="NavbarMobile js-Navbar js-Navbar-mobile">
+    <ul class="NavbarMobile-collapse js-ScrollbarY">
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/" class="Navbar-link">
+          <span class="title u-negative">Overview</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/guides/quickstart/" class="Navbar-link">
+          <span class="title u-negative">Guides</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/reference/" class="Navbar-link">
+          <span class="title u-negative">Reference</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/examples/" class="Navbar-link">
+          <span class="title u-negative">Examples</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/support/" class="Navbar-link">
+          <span class="title u-negative">Support</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <div class="Navbar-buttonMenu ctas-menu desktopTablet">
+      <ul class="Navbar-list u-tspace--8">
+        <li class="Navbar-item">
+          <a href="/documentation/" class="Navbar-link title is-regular is-small">
+          Docs
+          <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"> <polygon id="Chevron" fill="#FFFFFF" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon> </svg>
+          </a>
+        </li>
+    
+        <li class="Navbar-item">
+          <a href="/documentation/fundamentals/" class="Navbar-link title is-regular is-small">
+            Fundamentals
+            <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"> <polygon id="Chevron" fill="#FFFFFF" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon> </svg>
+          </a>
+        </li>
+        <li><a class="is-txtWhite is-regular" href="https://carto.com/pricing/"><span>Request API Key</span></a></li>
+        <li class="u-lspace--24"><input placeholder="Search in docs…" type="search" id="Search" class="Search-input js-Search-input"></li>
+      </ul>
+  </div>
+
+  <!-- End Navbar mobile -->
+</nav>
+</div>
+
+  
+     
+      
+<div class="small-header bgSoftGrey">
+    <div class="grid container u-noPadding">
+      <div class="grid-cell grid-cell--col10">
+        <h1 class="title is-subheader u-vspace--12">
+          <a href="/documentation/sql-api/" class="u-lspace--8">SQL API v2</a>
+        </h1>
+        <p class="is-caption is-txtSoftGrey u-vspace--40">Interact with your tables and data inside CARTO, as if you were running SQL statements.</p>
+      </div>
+      
+      <div class="grid-cell grid-cell--col12">
+        <div class="Navbar-collapse menu-subhome">
+          <ul class="Navbar-list grid-cell--col10">
+            <!-- OVERVIEW TAB -->
+            
+            <li class="Navbar-item ">
+              <a href="/documentation/sql-api/" class="Navbar-link title is-caption is-regular">Overview</a>
+            </li>
+            <!-- GUIDES TAB -->
+            
+            
+            
+            <li class="Navbar-item ">
+              <a href="/documentation/sql-api/guides/introduction/" class="Navbar-link title is-caption is-regular">Guides</a>
+            </li>
+            
+            
+            <!-- REFERENCE TAB -->
+            
+            
+            <li class="Navbar-item ">
+              <a href="/documentation/sql-api/reference/" class="Navbar-link title is-caption is-regular">Reference</a>
+            </li>
+            
+
+            <!-- EXAMPLES TAB -->
+            
+            
+            
+            <!-- SUPPORT TAB -->
+            
+            
+            
+            <li class="Navbar-item is-currentBlack">
+              <a href="/documentation/sql-api/support/version-number/" class="Navbar-link title is-caption is-regular">Support</a>
+            </li>
+            
+          </ul>
+      </div>
+      
+    </div>
+  </div>
+  
+</header>
+
+
+
+   <div class="grid grid-wrapper u-vspace--48">
+        
+         
+         <!-- SIDEBAR SUPPORT PAGE-->
+<div class="grid-cell grid-cell--col2 sidebar desktopTablet bgSoftGrey">
+  <ul class="u-tspace--32">
+    
+    
+    
+    
+    <li class="u-vspace--16">
+      <a class="title is-sidebar is-regular" href="/documentation/sql-api/support/version-number/">Version number</a>
+    </li>
+  
+    
+    
+    
+    <li class="u-vspace--16">
+      <a class="title is-sidebar is-regular" href="/documentation/sql-api/support/libraries-support/">Libraries support</a>
+    </li>
+  
+    
+    
+    
+    <li class="u-vspace--16">
+      <a class="title is-sidebar is-current" href="/documentation/sql-api/support/tips-and-tricks/">Tips and tricks</a>
+    </li>
+  
+  </ul>
+</div>
+
+        <div class="grid-cell grid-cell--col10 content-guide grid-cell--col12--tablet is-borderLeft bgWhite">
+            <div class="u-tspace--32 u-lspace--24">
+              <h2 id="other-tips-and-questions">Other Tips and Questions</h2>
+
+<h3 id="what-does-carto-do-to-prevent-sql-injection">What does CARTO do to prevent SQL injection?</h3>
+
+<p>CARTO uses the database access mechanism for security. Every writable connection is verified by an API Key. If you have the correct API Key, you can write-access to the database. If you do not have the correct API Key, your client is “logged in” as a low privilege user, and you have read-only access to the database (if the database allows you to read).</p>
+
+<p>SQL injection works by tricking a database user, so that running a query retrieves database wide results, even though the database is protected.</p>
+
+<p>Because CARTO enforces roles and access at the database level, the idea of a “SQL injection attack” is not possible with CARTO. Injection is possible, but clients will still run into our security wall at the database level. The SQL API already lets you <em>attempt</em> to run any query you want. The database will reject your SQL API request if it finds your user/role does not have the requisite permissions. In other words, you can ask any question of the database you like; the CARTO Engine does not guarantee it will be answered.</p>
+
+<p>If a user’s API Key found its way out into the wild, that could be a problem, but it is not something CARTO can prevent. <em>This is why it is very important for all CARTO users to secure their API Keys</em>. In the event a user’s API Key is compromised, the user (or the CARTO Enterprise administrator), can regenerate the API Key in their account settings.</p>
+
+<p><strong>Note:</strong> While the SQL API is SQL injection secure, if you build additional layers to allow another person to run queries (i.e., building a proxy so that others can indirectly perform authenticated queries through the SQL API), the security of those newly added layers are the responsibility of the creator.</p>
+
+<h3 id="what-levels-of-database-access-can-rolesusers-have">What levels of database access can roles/users have?</h3>
+
+<p>There are three levels of access with CARTO:</p>
+
+<ol>
+  <li><strong>API Key level:</strong> Do whatever you want in your account on the tables you own (or have been shared with you in Enterprise/multi-user accounts).</li>
+  <li><strong>“publicuser” level:</strong> Do whatever has been granted to you. The publicuser level is normally read-only, but you could GRANT INSERT/UPDATE/DELETE permissions to publicuser if needed for some reason - for API Key-less write operations. Use with caution.</li>
+  <li><strong>postgres superadmin level:</strong> This third access level, the actual PostgreSQL system user, is only accessible from a direct database connection via the command line, which is only available currently via <a href="https://carto.com/on-premises/">CARTO On-Premises</a>.</li>
+</ol>
+
+<h3 id="if-a-user-has-write-access-and-makes-a-drop-table-query-is-that-data-gone">If a user has write access and makes a <code class="highlighter-rouge">DROP TABLE</code> query, is that data gone?</h3>
+
+<p>Yes. Grant write access with caution and keep backups of your data elsewhere / as duplicate CARTO tables.</p>
+
+<h3 id="is-there-a-permission-available-where-a-user-can-write-but-not-drop-or-delete">Is there a permission available where a user can write but not <code class="highlighter-rouge">DROP</code> or <code class="highlighter-rouge">DELETE</code>?</h3>
+
+<p>Yes. Create the table, and GRANT INSERT/UPDATE to the user.</p>
+
+<h3 id="is-there-an-actual-postgresql-account-for-each-carto-loginusername">Is there an actual PostgreSQL account for each CARTO login/username?</h3>
+
+<p>Yes, there is. Unfortunately, the names are different - though there is a way to determine the name of the PostgreSQL user account. Every CARTO user gets their own PostgreSQL database. But there is a system database too, with the name mappings in <code class="highlighter-rouge">username</code> and <code class="highlighter-rouge">database_name</code> columns. <code class="highlighter-rouge">database_name</code> is the name of the database that user belongs to. It will be <code class="highlighter-rouge">cartodb_user_ID</code>. <code class="highlighter-rouge">id</code> holds long hashkey. The <code class="highlighter-rouge">database_name</code> is derived from this ID hash too, but in case of an Enterprise/multi-user account it will come from the user ID of the owner of the organization - and <code class="highlighter-rouge">database_name</code> will hold the same value for every user in an Enterprise/multi-user account.</p>
+
+<p>You can also just do <code class="highlighter-rouge">select user</code> using the SQL API (without an API Key to get the publicuser name and with an API Key to get the CARTO user’s PostgreSQL user name), to determine the name of the corresponding PostgreSQL user.</p>
+
+<h3 id="can-i-configure-my-carto-database-permissions-exactly-the-same-way-i-do-on-my-own-postgresql-instance">Can I configure my CARTO database permissions exactly the same way I do on my own PostgreSQL instance?</h3>
+
+<p>Yes, through using GRANT statements to the SQL API. There are a few caveats to be aware of, including the aforementioned naming differences. Also, you will be limited to permissions a user has with their own tables. Users do not have PostgreSQL superuser privileges. So they cannot be creating languages, or C functions, or anything that requires superuser or CREATEUSER privileges.</p>
+
+<h3 id="how-can-i-export-carto-datasets-with-the-sql-api">How can I export CARTO datasets with the SQL API?</h3>
+
+<p>You can use the SQL API to run any query and export the results in different formats, such as a CSV or GeoPackage. This is helpful for accessing your datasets offline.</p>
+
+<p><strong>Note:</strong> View the <a href="{{ site.sqlapi_docs }}/guides/making-calls/#response-formats">response formats</a> that are available with the SQL API and ensure that your dataset does not exceed the maximum file size for <a href="https://carto.com/docs/faqs/carto-engine-usage-limits/#sql-api-limits">SQL API exports</a>.</p>
+
+<h4 id="export-datasets-as-a-geopackage">Export Datasets as a GeoPackage</h4>
+
+<p>You can easily export CARTO datasets using the <a href="http://www.geopackage.org/">GeoPackage</a> file format, which is an “open, standards-based, platform-independent, portable, self-describing, compact format for transferring geospatial information- ©”. A .gpkg file itself is a <a href="http://www.geopackage.org/spec/#table_column_data_types">type</a> of database, more complex than a plain file.</p>
+
+<p><em><strong>Tip:</strong> GeoPackage is the recommended format since it exports your dataset in smaller pieces;  typically avoiding error messages that might appear due to long file names and/or large datasets.</em>. If exporting a map with the SQL API, the <code class="highlighter-rouge">GPKG</code> format does not include any visualization or styling, which helps reduce the file size during the export process.</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>https://<span class="o">{</span>username<span class="o">}</span>.carto.com/api/v2/sql?q<span class="o">=</span>SELECT <span class="k">*</span> FROM <span class="o">{</span>table_name<span class="o">}</span>&amp;format<span class="o">=</span>gpkg&amp;filename<span class="o">={</span>file_name<span class="o">}</span>.gpkg
+</code></pre></div></div>
+
+<p>The response is <code class="highlighter-rouge">file_name.gpkg</code> that you can download for use offline.</p>
+
+<h5 id="example-of-gpkg-file">Example of <code class="highlighter-rouge">GPKG</code> File</h5>
+
+<ul>
+  <li>From your Internet browser, copy and paste the following link into a new tab and press Enter.</li>
+</ul>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>https://builder-demo.carto.com/api/v2/sql?q<span class="o">=</span>SELECT+<span class="k">*</span>+FROM+san_francisco_airbnbs&amp;format<span class="o">=</span>gpkg&amp;filename<span class="o">=</span>san_francisco_airbnbs.gpkg
+</code></pre></div></div>
+
+<p>A gpkg file is downloaded, based on your web browser process, and available for use offline.</p>
+
+<h4 id="download-datasets-as-a-url">Download Datasets as a URL</h4>
+
+<p>You can use your table URL to run a response query and export downloads in different formats. For example, the following sample code shows the CSV export format for an SQL API request.</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>https://<span class="o">{</span>username<span class="o">}</span>.carto.com/api/v2/sql?format<span class="o">=</span>csv&amp;q<span class="o">=</span>SELECT+<span class="k">*</span>+FROM+tm_world_borders_sim
+</code></pre></div></div>
+
+<p>The response creates a direct dataset URL that you can download for use offline.</p>
+
+<h4 id="why-cant-i-see-my-created-tables-in-my-carto-account">Why can’t I see my created tables in my CARTO account?</h4>
+
+<p>The SQL API automatically displays tables in CARTO if you follow these steps:</p>
+
+<ul>
+  <li>
+    <p>Create a table that has been “cartodbfied”, which prepares your table to be compatible with CARTO. View <a href="{{site.sqlapi_docs}}/guides/creating-tables/#creating-tables-with-the-sql-api">Creating Tables with the SQL API</a> to learn about this function.</p>
+  </li>
+  <li>
+    <p>After creating your “cartodbfied” table, you must login to your CARTO account and open <em>Your datasets</em> dashboard. Logging in initiates a check between the database and your account.</p>
+  </li>
+</ul>
+
+<p><strong>Note:</strong> There is an expected refresh time while the database is checking your account and your tables may not appear at this time, especially if there are a lot of tables or tables with a large amount of rows.</p>
+
+<ul>
+  <li>Once the database updates, CARTO will display your created or changed tables as connected datasets!</li>
+</ul>
+
+<h4 id="what-happens-if-i-remove-a-table-that-is-used-in-an-existing-map">What happens if I remove a table that is used in an existing map?</h4>
+
+<p>If you <a href="{{ site.sqlapi_docs }}/guides/creating-tables/#remove-a-table">drop</a> a table using the SQL API, be mindful that there is no warning that the table may be used in an existing map. This is by design. Any maps using a removed table will be missing data and thus, will be deleted.</p>
+
+<p>If you are unsure about which tables are connected to maps, it is suggested to remove tables from <em>Your datasets</em> dashboard in CARTO, which automatically notifies you of any connected maps in use.</p>
+
+            </div>
+        </div>
+   </div>
+
+    <footer class="Footer-container">
+  <div class="grid Footer mobile--flex container">
+    <div class="grid-cell grid-cell--col12 u-vspace--8">
+      <p class="title is-small">Products</p>
+    </div>
+    <ul class="grid-cell grid-cell--col6">
+      
+    </ul>
+    <ul class="grid-cell grid-cell--col6">
+      
+    </ul>
+
+
+    <div class="grid-cell grid-cell--col12 u-tspace--32 u-vspace--8">
+      <p class="title is-small">Resources</p>
+    </div>
+    <ul class="grid-cell grid-cell--col6">
+      
+    </ul>
+    <ul class="grid-cell grid-cell--col6">
+      
+        <li class="FooterElement"><a href="https://github.com/CartoDB/cartodb" title="Source Code" class="FooterLink">Source Code</a></li>
+    </ul>
+
+
+    <div class="grid-cell grid-cell--col12 u-tspace--32 u-vspace--8 ">
+      <p class="title is-small">About us</p>
+    </div>
+    <ul class="grid-cell grid-cell--col6">
+      
+    </ul>
+    <ul class="grid-cell grid-cell--col6">
+      
+    </ul>
+  </div>
+
+  <div class="grid Footer desktop--flex u-inner">
+    <div class="Footer-logo grid-cell grid-cell--col6 grid-cell--col3--tablet">
+      <svg width="82px" height="32px" viewBox="388 665 82 32" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <g id="logo" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" transform="translate(388.000000, 665.000000)">
+    <path d="M66,32 C74.836556,32 82,24.836556 82,16 C82,7.163444 74.836556,0 66,0 C57.163444,0 50,7.163444 50,16 C50,24.836556 57.163444,32 66,32 Z" id="Symbol" fill-opacity="0.100000001" fill="#162945"></path>
+    <path d="M5.7551281,21.4831351 C7.99692789,21.4831351 9.29251349,20.4759018 10.2532848,19.1078685 L8.12794217,17.5444018 C7.51654222,18.3111018 6.89058514,18.8222351 5.8279138,18.8222351 C4.40131393,18.8222351 3.39687117,17.5895018 3.39687117,16.0110018 L3.39687117,15.9809351 C3.39687117,14.4475351 4.40131393,13.1847351 5.8279138,13.1847351 C6.80324229,13.1847351 7.4728708,13.6808351 8.05515646,14.4174685 L10.1804991,12.7187018 C9.27795635,11.4408685 7.93869933,10.5388685 5.85702809,10.5388685 C2.77091408,10.5388685 0.5,12.9442018 0.5,16.0110018 L0.5,16.0410685 C0.5,19.1830351 2.84369979,21.4831351 5.7551281,21.4831351 L5.7551281,21.4831351 Z M15.0972624,21.2726685 L18.0523621,21.2726685 L18.7802192,19.3784685 L22.7252045,19.3784685 L23.4530616,21.2726685 L26.4809471,21.2726685 L22.1429189,10.6741685 L19.4207334,10.6741685 L15.0972624,21.2726685 Z M19.6099763,17.1084351 L20.7599904,14.1318351 L21.8954475,17.1084351 L19.6099763,17.1084351 Z M31.979996,21.2726685 L34.8040814,21.2726685 L34.8040814,18.0856018 L36.0559956,18.0856018 L38.1085526,21.2726685 L41.3547951,21.2726685 L38.9237525,17.6045351 C40.1902238,17.0483018 41.0199809,15.9809351 41.0199809,14.3573351 L41.0199809,14.3272685 C41.0199809,13.2899685 40.7142809,12.4932018 40.1174381,11.8768351 C39.4332524,11.1702685 38.356024,10.7493351 36.7984098,10.7493351 L31.979996,10.7493351 L31.979996,21.2726685 Z M34.8040814,15.8005351 L34.8040814,13.2599018 L36.6673956,13.2599018 C37.5990526,13.2599018 38.1958954,13.6808351 38.1958954,14.5227018 L38.1958954,14.5527685 C38.1958954,15.3194685 37.6281669,15.8005351 36.6819527,15.8005351 L34.8040814,15.8005351 Z M49.4450152,21.2726685 L52.2691007,21.2726685 L52.2691007,13.3050018 L55.3261004,13.3050018 L55.3261004,10.7493351 L46.4025727,10.7493351 L46.4025727,13.3050018 L49.4450152,13.3050018 L49.4450152,21.2726685 Z M66,21.5 C69.0375661,21.5 71.5,19.0375661 71.5,16 C71.5,12.9624339 69.0375661,10.5 66,10.5 C62.9624339,10.5 60.5,12.9624339 60.5,16 C60.5,19.0375661 62.9624339,21.5 66,21.5 Z" id="Logotype" fill="#162945"></path>
+  </g>
+</svg>
+    </div>
+
+    <ul class="grid-cell grid-cell--col2 grid-cell--col3--tablet">
+      <li class="FooterElement title is-small">Products</li>
+      
+    </ul>
+
+    <ul class="grid-cell grid-cell--col2 grid-cell--col3--tablet">
+      <li class="FooterElement title is-small">Resources</li>
+      
+      <li class="FooterElement"><a href="https://github.com/CartoDB/cartodb" title="Source Code" class="FooterLink">Source Code</a></li>
+    </ul>
+
+    <ul class="grid-cell grid-cell--col2 grid-cell--col3--tablet">
+      <li class="FooterElement title is-small">About us</li>
+      
+    </ul>
+  </div>
+
+  <div class="Footer-social grid u-inner">
+    <div class="grid-cell grid-cell--col6 grid-cell--col3--tablet grid-cell--col6--mobile">
+      <p class="text is-small desktop">© CARTO 2017</p>
+
+      <a href="/" class="mobile">
+        <svg width="64px" height="26px" viewBox="0 0 64 26" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+    <g id="Logo" fill="#2E3C43">
+      <path d="M51.4782609,25.0434783 C58.3938264,25.0434783 64,19.4373047 64,12.5217391 C64,5.60617357 58.3938264,0 51.4782609,0 C44.5626953,0 38.9565217,5.60617357 38.9565217,12.5217391 C38.9565217,19.4373047 44.5626953,25.0434783 51.4782609,25.0434783 Z" id="Halo" opacity="0.1"></path>
+      <path d="M4.10070996,16.6828535 C5.85004329,16.6828535 6.86102165,15.9184709 7.61073593,14.8802796 L5.95227706,13.6937753 C5.47518615,14.2756187 4.98673593,14.6635144 4.15750649,14.6635144 C3.04429437,14.6635144 2.26050216,13.7280014 2.26050216,12.5300883 L2.26050216,12.5072709 C2.26050216,11.343584 3.04429437,10.3852535 4.15750649,10.3852535 C4.91858009,10.3852535 5.44110823,10.7617405 5.89548052,11.3207666 L7.55393939,10.031584 C6.84966234,9.06184484 5.80460606,8.3773231 4.18022511,8.3773231 C1.77205195,8.3773231 0,10.2027144 0,12.5300883 L0,12.5529057 C0,14.9373231 1.82884848,16.6828535 4.10070996,16.6828535 L4.10070996,16.6828535 Z M11.3906147,16.5231318 L13.6965541,16.5231318 L14.2645194,15.0856361 L17.3428917,15.0856361 L17.9108571,16.5231318 L20.273593,16.5231318 L16.8885194,8.48000136 L14.764329,8.48000136 L11.3906147,16.5231318 Z M14.9119999,13.3629231 L15.8093852,11.1040014 L16.6954112,13.3629231 L14.9119999,13.3629231 Z M24.5646406,16.5231318 L26.7683462,16.5231318 L26.7683462,14.1044883 L27.7452466,14.1044883 L29.346909,16.5231318 L31.8800345,16.5231318 L29.9830302,13.7394101 C30.9712899,13.3172883 31.6187705,12.5072709 31.6187705,11.2751318 L31.6187705,11.2523144 C31.6187705,10.4651144 31.380225,9.86045353 30.9144934,9.39269701 C30.380606,8.85648832 29.5400172,8.53704484 28.3245713,8.53704484 L24.5646406,8.53704484 L24.5646406,16.5231318 Z M26.7683462,12.3703666 L26.7683462,10.442297 L28.2223376,10.442297 C28.9493332,10.442297 29.4150648,10.7617405 29.4150648,11.4006274 L29.4150648,11.4234448 C29.4150648,12.0052883 28.9720518,12.3703666 28.2336969,12.3703666 L26.7683462,12.3703666 Z M38.1930388,16.5231318 L38.1930388,10.4765231 L35.8189436,10.4765231 L35.8189436,8.53704484 L42.782199,8.53704484 L42.782199,10.4765231 L40.3967444,10.4765231 L40.3967444,16.5231318 L38.1930388,16.5231318 Z M51.2291907,16.6956522 C48.9240021,16.6956522 47.0552776,14.8269277 47.0552776,12.5217391 C47.0552776,10.2165506 48.9240021,8.34782609 51.2291907,8.34782609 C53.5343792,8.34782609 55.4031037,10.2165506 55.4031037,12.5217391 C55.4031037,14.8269277 53.5343792,16.6956522 51.2291907,16.6956522 Z"></path>
+    </g>
+  </g>
+</svg>
+      </a>
+
+    </div>
+    <div class="grid-cell grid-cell--col6 grid-cell--col9--tablet grid-cell--col6--mobile">
+
+      <!-- Facebook -->
+      <a href="" target="_blank" rel="nofollow" class="Footer-icon u-rspace--16">
+        <svg width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+    <path d="M15.1169495,0 L0.88311046,0 C0.395244536,0 0,0.395243055 0,0.883047202 L0,15.1169528 C0,15.604637 0.395244536,16 0.88311046,16 L8.54610649,16 L8.54610649,9.80398211 L6.46101621,9.80398211 L6.46101621,7.38924067 L8.54610649,7.38924067 L8.54610649,5.60845879 C8.54610649,3.54184058 9.80827523,2.4165399 11.6518905,2.4165399 C12.534941,2.4165399 13.2938968,2.48230384 13.515169,2.51167879 L13.515169,4.67139763 L12.2364543,4.67199712 C11.2338653,4.67199712 11.03975,5.14841098 11.03975,5.84753498 L11.03975,7.38924067 L13.4308805,7.38924067 L13.1195048,9.80398211 L11.03975,9.80398211 L11.03975,16 L15.1169495,16 C15.6046356,16 16,15.604637 16,15.1169528 L16,0.883047202 C16,0.395243055 15.6046356,0 15.1169495,0" id="Facebook" fill="#2E3C43"></path>
+  </g>
+</svg>
+      </a>
+
+
+      <!-- Twitter -->
+      <a href="" target="_blank" rel="nofollow" class="Footer-icon u-rspace--16">
+        <svg width="16px" height="13px" viewBox="0 0 16 13" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+    <path d="M0,11.3482487 C0.256805296,11.3780914 0.518116976,11.3933585 0.783057171,11.3933585 C2.32096273,11.3933585 3.7363766,10.8767565 4.85981199,10.0101072 C3.42338783,9.98400922 2.21111233,9.04978171 1.79342331,7.76596783 C1.99381104,7.80370334 2.19946596,7.82392496 2.41097333,7.82392496 C2.71038443,7.82392496 3.00037309,7.78446111 3.27584769,7.71060321 C1.77411025,7.41378894 0.64265701,6.10773704 0.64265701,4.54208788 C0.64265701,4.52849157 0.64265701,4.51495288 0.642891108,4.50147179 C1.08551154,4.74349756 1.591631,4.88885128 2.12976334,4.90561622 C1.24897034,4.32616011 0.669402685,3.33708648 0.669402685,2.21602499 C0.669402685,1.62383674 0.83128132,1.06875028 1.11383738,0.591496908 C2.73285782,2.54648435 5.15161491,3.83294836 7.87979078,3.96770157 C7.8238414,3.73120651 7.79475475,3.48457183 7.79475475,3.23131183 C7.79475475,1.44679671 9.26453784,0 11.0774498,0 C12.0215663,0 12.8746772,0.392449297 13.4734994,1.02047187 C14.2212078,0.875521429 14.9237353,0.606591112 15.5579648,0.236322228 C15.3128644,0.990859581 14.7924065,1.6241248 14.1146348,2.02406359 C14.7786532,1.94594244 15.4113025,1.77224388 16,1.51523913 C15.5598961,2.16325289 15.0033286,2.73239655 14.3620176,3.18798801 C14.3683383,3.32654358 14.3714986,3.46590572 14.3714986,3.6060168 C14.3714986,7.87612095 11.0697831,12.8 5.0319324,12.8 C3.17817038,12.8 1.45269395,12.2650776 0,11.3482487 Z" id="Twitter" fill="#2E3C43"></path>
+  </g>
+</svg>
+      </a>
+
+      <!-- Linkedin -->
+      <a href="" target="_blank" rel="nofollow" class="Footer-icon u-rspace--16">
+        <svg width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+    <path d="M6.11489139e-15,14.8538596 L0,14.8538596 L0,1.14614038 C0,0.513101458 0.52935165,0 1.18237072,0 L14.8176293,0 C15.4706268,0 16,0.513101458 16,1.14614038 L16,14.8538596 C16,15.4866847 15.4706268,16 14.8176293,16 L1.18237072,16 C0.52935165,16 6.11489139e-15,15.4866847 6.11489139e-15,14.8538596 Z M4.8500952,2.60634161 L4.8500952,2.60634161 L2.4334384,2.60634161 L2.4334384,9.83123772 L4.8500952,9.83123772 L4.8500952,2.60634161 Z M3.64175604,10.8176753 L3.64171301,10.8176753 L3.62600716,10.8176753 C2.81500446,10.8176753 2.29057972,11.3724662 2.29057972,12.0657946 C2.29057972,12.7747298 2.83107607,13.3141277 3.65774158,13.3141277 C4.48449316,13.3141277 4.99331964,12.7747298 5.00902548,12.0657946 C5.00902548,11.3724662 4.48449316,10.8176753 3.64175604,10.8176753 Z M6.18730838,2.60634161 L6.18737293,2.60634161 C6.18737293,2.60634161 6.21908583,9.15330242 6.18737293,9.83123772 L8.60400822,9.83123772 L8.60400822,8.78344179 L8.58787207,8.78344179 C8.90586172,9.27666056 9.47820007,10.000775 10.7819146,10.000775 C12.3718844,10.000775 13.5641304,8.96815831 13.5641304,6.74899451 L13.5641304,2.60634161 L11.1476888,2.60634161 L11.1476888,6.47149214 C11.1476888,7.44275044 10.7978786,8.10529269 9.92340709,8.10529269 C9.25580094,8.10529269 8.85816328,7.65846684 8.6834626,7.22703403 C8.61964952,7.07267601 8.60394367,6.85695961 8.60394367,6.64102941 L8.60394367,2.60634161 L6.18730838,2.60634161 Z" id="Linkedin" fill="#2E3C43" transform="translate(8.000000, 8.000000) scale(1, -1) translate(-8.000000, -8.000000) "></path>
+  </g>
+</svg>
+      </a>
+      
+    </div>
+  </div>
+</footer>
+
+    
+    <script src="/documentation/js/vendor.6f9bf2f7.js"></script>
+
+
+    <script src="/documentation/js/hangaralpha.50e6b0df.js"></script>
+    
+    <script src="/documentation/js/pshangaralpha.f796547c.js"></script>
+
+
+    <script src="/documentation/js/main.4715290c.js"></script>
+    
+  </body>
+
+</html>

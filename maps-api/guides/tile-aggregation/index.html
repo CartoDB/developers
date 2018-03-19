@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-20934186-25"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'UA-20934186-25');
+  </script>
+
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Prueba titulo</title>
+  <meta name="description" content="Documentation - CARTO
+">
+
+  <link rel="stylesheet" href="/documentation/css/main.f48b4874.css">
+  <link rel="canonical" href="https://carto.com/documentation/maps-api/guides/tile-aggregation/">
+  <link rel="alternate" type="application/rss+xml" title="Documentation — CARTO" href="https://carto.com/documentation/feed.xml">
+
+  <meta property="og:title" content="Prueba titulo — Documentation — CARTO"/>
+  <meta property="og:description" content="Prueba descripcion">
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="/documentation/"/>
+<!--   <meta property="og:image" content="/documentation/img/carto-icon.png"/> -->
+  <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700' rel='stylesheet' type='text/css'>
+  <link href='https://fonts.googleapis.com/css?family=Montserrat:400,500,600,700' rel='stylesheet' type='text/css'>
+  <link href='https://fonts.googleapis.com/css?family=Overpass+Mono:300,400,600,700' rel='stylesheet' type='text/css'>
+</head>
+
+
+  <body>
+   <header class="header js-Header is-bgBaseGrey" style="">
+
+  <div class="grid">
+<div class="grid-cell grid-cell--col2"></div>
+<nav class="Navbar js-Navbar grid-cell grid-cell--col8 is-bgBaseGrey">
+  <div class="Navbar-inner">
+    <div class="Navbar-header">
+      <a class="Logo js-Navbar-logo u-rspace--40" href="/documentation/">
+        <div class="Logo--negative">
+          <img src="/documentation/img/logo-developer-center.ae2b8606.svg" class="u-rspace--4">
+        </div>
+        <div class="Logo--positive">
+          <svg width="92px" height="36px" viewBox="0 0 92 36" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+    <g id="Logo-Scale-Positive" transform="translate(-162.000000, -282.000000)" fill="#162945">
+      <g id="logo_carto_p_36" transform="translate(162.000000, 282.000000)">
+          <path d="M74,36 C83.9411255,36 92,27.9411255 92,18 C92,8.0588745 83.9411255,0 74,0 C64.0588745,0 56,8.0588745 56,18 C56,27.9411255 64.0588745,36 74,36 Z" id="halo" fill-opacity="0.100000001"></path>
+          <path d="M6.25280899,23.981602 C8.76747566,23.981602 10.220757,22.882802 11.2984713,21.390402 L8.9144367,19.684802 C8.22861851,20.521202 7.52647133,21.078802 6.33445401,21.078802 C4.73421159,21.078802 3.60751029,19.734002 3.60751029,18.012002 L3.60751029,17.979202 C3.60751029,16.306402 4.73421159,14.928802 6.33445401,14.928802 C7.4284973,14.928802 8.1796315,15.470002 8.83279168,16.273602 L11.2168263,14.420402 C10.204428,13.026402 8.70215964,12.042402 6.36711202,12.042402 C2.9053631,12.042402 0.358038428,14.666402 0.358038428,18.012002 L0.358038428,18.044802 C0.358038428,21.472402 2.98700813,23.981602 6.25280899,23.981602 L6.25280899,23.981602 Z M16.732047,23.752002 L20.0468349,23.752002 L20.8632851,21.685602 L25.2884453,21.685602 L26.1048955,23.752002 L29.5013284,23.752002 L24.6352851,12.190002 L21.5817613,12.190002 L16.732047,23.752002 Z M21.7940384,19.209202 L23.0840297,15.962002 L24.357692,19.209202 L21.7940384,19.209202 Z M35.6697093,23.752002 L38.8375361,23.752002 L38.8375361,20.275202 L40.2418305,20.275202 L42.5442201,23.752002 L46.1855881,23.752002 L43.4586443,19.750402 C44.8792677,19.143602 45.810021,17.979202 45.810021,16.208002 L45.810021,16.175202 C45.810021,15.043602 45.4671119,14.174402 44.7976227,13.502002 C44.0301595,12.731202 42.8218132,12.272002 41.0746097,12.272002 L35.6697093,12.272002 L35.6697093,23.752002 Z M38.8375361,17.782402 L38.8375361,15.010802 L40.9276487,15.010802 C41.9727049,15.010802 42.6421941,15.470002 42.6421941,16.388402 L42.6421941,16.421202 C42.6421941,17.257602 42.005363,17.782402 40.9439777,17.782402 L38.8375361,17.782402 Z M55.2605317,23.752002 L58.4283585,23.752002 L58.4283585,15.060002 L61.8574495,15.060002 L61.8574495,12.272002 L51.8477698,12.272002 L51.8477698,15.060002 L55.2605317,15.060002 L55.2605317,23.752002 Z M74,24 C77.3137085,24 80,21.3137085 80,18 C80,14.6862915 77.3137085,12 74,12 C70.6862915,12 68,14.6862915 68,18 C68,21.3137085 70.6862915,24 74,24 Z" id="logotype"></path>
+      </g>
+    </g>
+  </g>
+</svg>
+
+        </div>
+      </a>
+
+  <div class="Navbar-buttonMenu js-Navbar-button">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+
+<!--Navbar mobile -->
+  <div class="NavbarMobile js-Navbar js-Navbar-mobile">
+    <ul class="NavbarMobile-collapse js-ScrollbarY">
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/" class="Navbar-link">
+          <span class="title u-negative">Overview</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/guides/quickstart/" class="Navbar-link">
+          <span class="title u-negative">Guides</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/reference/" class="Navbar-link">
+          <span class="title u-negative">Reference</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/examples/" class="Navbar-link">
+          <span class="title u-negative">Examples</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/support/" class="Navbar-link">
+          <span class="title u-negative">Support</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <div class="Navbar-buttonMenu ctas-menu desktopTablet">
+      <ul class="Navbar-list u-tspace--8">
+        <li class="Navbar-item">
+          <a href="/documentation/" class="Navbar-link title is-regular is-small">
+          Docs
+          <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"> <polygon id="Chevron" fill="#FFFFFF" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon> </svg>
+          </a>
+        </li>
+    
+        <li class="Navbar-item">
+          <a href="/documentation/fundamentals/" class="Navbar-link title is-regular is-small">
+            Fundamentals
+            <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"> <polygon id="Chevron" fill="#FFFFFF" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon> </svg>
+          </a>
+        </li>
+        <li><a class="is-txtWhite is-regular" href="https://carto.com/pricing/"><span>Request API Key</span></a></li>
+        <li class="u-lspace--24"><input placeholder="Search in docs…" type="search" id="Search" class="Search-input js-Search-input"></li>
+      </ul>
+  </div>
+
+  <!-- End Navbar mobile -->
+</nav>
+</div>
+
+  
+     
+      
+<div class="small-header bgSoftGrey">
+    <div class="grid container u-noPadding">
+      <div class="grid-cell grid-cell--col10">
+        <h1 class="title is-subheader u-vspace--12">
+          <a href="/documentation/maps-api/" class="u-lspace--8">Maps API v2</a>
+        </h1>
+        <p class="is-caption is-txtSoftGrey u-vspace--40">The CARTO Maps API allows you to generate maps based on data hosted in your CARTO account.</p>
+      </div>
+      
+      <div class="grid-cell grid-cell--col12">
+        <div class="Navbar-collapse menu-subhome">
+          <ul class="Navbar-list grid-cell--col10">
+            <!-- OVERVIEW TAB -->
+            
+            <li class="Navbar-item ">
+              <a href="/documentation/maps-api/" class="Navbar-link title is-caption is-regular">Overview</a>
+            </li>
+            <!-- GUIDES TAB -->
+            
+            
+            
+            <li class="Navbar-item is-currentBlack">
+              <a href="/documentation/maps-api/guides/quickstart/" class="Navbar-link title is-caption is-regular">Guides</a>
+            </li>
+            
+            
+            <!-- REFERENCE TAB -->
+            
+            
+            <li class="Navbar-item ">
+              <a href="/documentation/maps-api/reference/" class="Navbar-link title is-caption is-regular">Reference</a>
+            </li>
+            
+
+            <!-- EXAMPLES TAB -->
+            
+            
+            
+            <!-- SUPPORT TAB -->
+            
+            
+            
+            <li class="Navbar-item ">
+              <a href="/documentation/maps-api/support/metrics/" class="Navbar-link title is-caption is-regular">Support</a>
+            </li>
+            
+          </ul>
+      </div>
+      
+    </div>
+  </div>
+  
+</header>
+
+   
+
+   <div class="grid grid-wrapper u-vspace--48">
+    
+         
+        
+             <!-- SIDEBAR GUIDES PAGE-->
+<div class="grid-cell grid-cell--col2 sidebar desktopTablet bgSoftGrey">
+  <ul class="u-tspace--32">
+  	
+  	
+  	
+    <li class="u-vspace--16">
+      <a class="title is-sidebar is-regular" href="/documentation/maps-api/guides/quickstart/">Quickstart</a>
+    </li>
+    
+  	
+  	
+    <li class="u-vspace--16">
+      <a class="title is-sidebar is-regular" href="/documentation/maps-api/guides/general-concepts/">General concepts</a>
+    </li>
+    
+  	
+  	
+    <li class="u-vspace--16">
+      <a class="title is-sidebar is-regular" href="/documentation/maps-api/guides/anonymous-maps/">Anonymous maps</a>
+    </li>
+    
+  	
+  	
+    <li class="u-vspace--16">
+      <a class="title is-sidebar is-regular" href="/documentation/maps-api/guides/named-maps/">Named maps</a>
+    </li>
+    
+  	
+  	
+    <li class="u-vspace--16">
+      <a class="title is-sidebar is-regular" href="/documentation/maps-api/guides/static-maps-API/">Static maps api</a>
+    </li>
+    
+  	
+  	
+    <li class="u-vspace--16">
+      <a class="title is-sidebar  is-current" href="/documentation/maps-api/guides/tile-aggregation/">Tile aggregation</a>
+    </li>
+    
+  	
+  	
+    <li class="u-vspace--16">
+      <a class="title is-sidebar is-regular" href="/documentation/maps-api/guides/MapConfig-file-format/">Mapconfig file format</a>
+    </li>
+    
+  	
+  	
+    <li class="u-vspace--16">
+      <a class="title is-sidebar is-regular" href="/documentation/maps-api/guides/MapConfig-aggregation-extension/">Mapconfig aggregation extension</a>
+    </li>
+    
+  	
+  	
+    <li class="u-vspace--16">
+      <a class="title is-sidebar is-regular" href="/documentation/maps-api/guides/MapConfig-analyses-extension/">Mapconfig analyses extension</a>
+    </li>
+    
+  	
+  	
+    <li class="u-vspace--16">
+      <a class="title is-sidebar is-regular" href="/documentation/maps-api/guides/MapConfig-dataviews-extension/">Mapconfig dataviews extension</a>
+    </li>
+    
+  	
+  	
+    <li class="u-vspace--16">
+      <a class="title is-sidebar is-regular" href="/documentation/maps-api/guides/Mapconfig-named-maps-extension/">Mapconfig named maps extension</a>
+    </li>
+    
+  </ul>
+</div>
+        
+
+        <div class="grid-cell grid-cell--col10 content-guide grid-cell--col12--tablet is-borderLeft bgWhite">
+            <div class="u-tspace--32 u-lspace--24">
+                <h2 id="tile-aggregation">Tile Aggregation</h2>
+
+<p>To be able to represent a large amount of data (say, hundred of thousands to millions of points) in a tile. This can be useful both for raster tiles (where the aggregation reduces the number of features to be rendered) and vector tiles (the tile contais less features).</p>
+
+<p>Aggregation is available only for point geometries. During aggregation the points are grouped using a grid; all the points laying in the same cell of the grid are summarized in a single aggregated result point.</p>
+<ul>
+  <li>The position of the aggregated point is controlled by the <code class="highlighter-rouge">placement</code> parameter.</li>
+  <li>The aggregated rows always contain at least a column, named <code class="highlighter-rouge">_cdb_feature_count</code>, which contains the number of the original points that the aggregated point represents.</li>
+</ul>
+
+<h4 id="special-default-aggregation">Special default aggregation</h4>
+
+<p>When no placement or columns are specified a special default aggregation is performed.</p>
+
+<p>This special mode performs only spatial aggregation (using a grid defined by the requested tile and the resolution, parameter, as all the other cases), and returns a <em>random</em> record from each group (grid cell) with all its columns and an additional <code class="highlighter-rouge">_cdb_features_count</code> with the number of features in the group.</p>
+
+<p>Regarding the randomness of the sample: currently we use the row with the minimum <code class="highlighter-rouge">cartodb_id</code> value in each group.</p>
+
+<p>The rationale behind having this special aggregation with all the original columns is to provide a mostly transparent way to handle large datasets without having to provide special map configurations for those cases (i.e. preserving the logic used to produce the maps with smaller datasets). <a href="https://carto.com/docs/tips-and-tricks/back-end-data-performance/">Overviews have been used so far with this intent</a>, but they are inflexible.</p>
+
+<h4 id="user-defined-aggregations">User defined aggregations</h4>
+
+<p>When either a explicit placement or columns are requested we no longer use the special, query; we use one determined by the placement (which will default to “centroid”), and it will have as columns only the aggregated columns specified, in addition to <code class="highlighter-rouge">_cdb_features_count</code>, which is always present.</p>
+
+<p>We might decide in the future to allow sampling column values for any of the different placement modes.</p>
+
+<h4 id="behaviour-for-raster-and-vector-tiles">Behaviour for raster and vector tiles</h4>
+
+<p>The vector tiles from a vector-only map will be aggregated by default.
+However, Raster tiles (or vector tiles from a map which defines CartoCSS styles) will be aggregated only upon request.</p>
+
+<p>Aggregation that would otherwise occur can be disabled by passing an <code class="highlighter-rouge">aggregation=false</code> parameter to the map instantiation HTTP call.</p>
+
+<p>To control how aggregation is performed, an aggregation option can be added to the layer:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+    </span><span class="s2">"layers"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="s2">"options"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                </span><span class="s2">"sql"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SELECT * FROM data"</span><span class="p">,</span><span class="w">
+                </span><span class="s2">"aggregation"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                    </span><span class="s2">"placement"</span><span class="p">:</span><span class="w"> </span><span class="s2">"centroid"</span><span class="p">,</span><span class="w">
+                    </span><span class="s2">"columns"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                        </span><span class="s2">"value"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                            </span><span class="s2">"aggregate_function"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sum"</span><span class="p">,</span><span class="w">
+                            </span><span class="s2">"aggregated_column"</span><span class="p">:</span><span class="w"> </span><span class="s2">"value"</span><span class="w">
+                        </span><span class="p">}</span><span class="w">
+                    </span><span class="p">}</span><span class="w">
+                </span><span class="p">}</span><span class="w">
+            </span><span class="p">}</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Even if aggregation is explicitly requested it may not be activated, e.g., if the geometries are not points
+or the whole dataset is too small. The map instantiation response contains metadata that informs if any particular
+layer will be aggregated when tiles are requested, both for vector (mvt) and raster (png) tiles.</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="s2">"layergroupid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"7b97b6e76590fef889b63edd2efb1c79:1513608333045"</span><span class="p">,</span><span class="w">
+  </span><span class="s2">"metadata"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="s2">"layers"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+      </span><span class="p">{</span><span class="w">
+        </span><span class="s2">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mapnik"</span><span class="p">,</span><span class="w">
+        </span><span class="s2">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"layer0"</span><span class="p">,</span><span class="w">
+        </span><span class="s2">"meta"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+          </span><span class="s2">"stats"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+            </span><span class="s2">"estimatedFeatureCount"</span><span class="p">:</span><span class="w"> </span><span class="mi">6232136</span><span class="w">
+          </span><span class="p">},</span><span class="w">
+          </span><span class="s2">"aggregation"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+            </span><span class="s2">"png"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+            </span><span class="s2">"mvt"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w">
+          </span><span class="p">}</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="aggregation-parameters">Aggregation parameters</h3>
+
+<p>The aggregation parameters for a layer are defined inside an <code class="highlighter-rouge">aggregation</code> option of the layer:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+    </span><span class="s2">"layers"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="s2">"options"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                </span><span class="s2">"sql"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SELECT * FROM data"</span><span class="p">,</span><span class="w">
+                </span><span class="s2">"aggregation"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="s2">"..."</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">}</span><span class="w">
+            </span><span class="p">}</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h4 id="placement"><code class="highlighter-rouge">placement</code></h4>
+
+<p>Determines the kind of aggregated geometry generated:</p>
+
+<h5 id="point-sample"><code class="highlighter-rouge">point-sample</code></h5>
+
+<p>This is the default placement. It will place the aggregated point at a random sample of the grouped points,
+like the default aggregation does. No other attribute is sampled, though, the point will contain the aggregated attributes determined by the <code class="highlighter-rouge">columns</code> parameter.</p>
+
+<h5 id="point-grid"><code class="highlighter-rouge">point-grid</code></h5>
+
+<p>Generates points at the center of the aggregation grid cells (squares).</p>
+
+<h5 id="centroid"><code class="highlighter-rouge">centroid</code></h5>
+
+<p>Generates points with the averaged coordinated of the grouped points (i.e. the points inside each grid cell).</p>
+
+<h4 id="columns"><code class="highlighter-rouge">columns</code></h4>
+
+<p>The aggregated attributes defined by <code class="highlighter-rouge">columns</code> are computed by a applying an <em>aggregate function</em> to all the points in each group.
+Valid aggregate functions are <code class="highlighter-rouge">sum</code>, <code class="highlighter-rouge">avg</code> (average), <code class="highlighter-rouge">min</code> (minimum), <code class="highlighter-rouge">max</code> (maximum) and <code class="highlighter-rouge">mode</code> (the most frequent value in the group).
+The values to be aggregated are defined by the <em>aggregated column</em> of the source data. The column keys define the name of the resulting column in the aggregated dataset.</p>
+
+<p>For example here we define three aggregate attributes named <code class="highlighter-rouge">total</code>, <code class="highlighter-rouge">max_price</code> and <code class="highlighter-rouge">price</code> which are all computed with the same column, <code class="highlighter-rouge">price</code>,
+of the original dataset applying three different aggregate functions.</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+    </span><span class="s2">"columns"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="s2">"total"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">"aggregate_function"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sum"</span><span class="p">,</span><span class="w"> </span><span class="s2">"aggregated_column"</span><span class="p">:</span><span class="w"> </span><span class="s2">"price"</span><span class="w"> </span><span class="p">},</span><span class="w">
+        </span><span class="s2">"max_price"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">"aggregate_function"</span><span class="p">:</span><span class="w"> </span><span class="s2">"max"</span><span class="p">,</span><span class="w"> </span><span class="s2">"aggregated_column"</span><span class="p">:</span><span class="w"> </span><span class="s2">"price"</span><span class="w"> </span><span class="p">},</span><span class="w">
+        </span><span class="s2">"price"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">"aggregate_function"</span><span class="p">:</span><span class="w"> </span><span class="s2">"avg"</span><span class="p">,</span><span class="w"> </span><span class="s2">"aggregated_column"</span><span class="p">:</span><span class="w"> </span><span class="s2">"price"</span><span class="w"> </span><span class="p">}</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<blockquote>
+  <p>Note that you can use the original column names as names of the result, but all the result column names must be unique.  In particular, the names <code class="highlighter-rouge">cartodb_id</code>, <code class="highlighter-rouge">the_geom</code>, <code class="highlighter-rouge">the_geom_webmercator</code> and <code class="highlighter-rouge">_cdb_feature_count</code> cannot be used for aggregated columns, as they correspond to columns always present in the result.</p>
+</blockquote>
+
+<h4 id="resolution"><code class="highlighter-rouge">resolution</code></h4>
+
+<p>Defines the cell-size of the spatial aggregation grid. This is equivalent to the <a href="https://carto.com/docs/carto-engine/cartocss/properties-for-torque/#-torque-resolution-float">CartoCSS <code class="highlighter-rouge">-torque-resolution</code></a> property of Torque maps.</p>
+
+<p>The aggregation cells are <code class="highlighter-rouge">resolution</code>×<code class="highlighter-rouge">resolution</code> pixels in size, where pixels here are defined to be 1/256 of the (linear) size of a tile.
+The default value is 1, so that aggregation coincides with raster pixels. A value of 2 would make each cell to be 4 (2×2) pixels, and a value of
+0.5 would yield 4 cells per pixel. In teneral values less than 1 produce sub-pixel precision.</p>
+
+<blockquote>
+  <p>Note that is independent of the number of pixels for raster tile or the coordinate resolution (mvt_extent) of vector tiles.</p>
+</blockquote>
+
+<h4 id="threshold"><code class="highlighter-rouge">threshold</code></h4>
+
+<p>This is the minimum number of (estimated) rows in the dataset (query results) for aggregation to be applied. If the number of rows estimate is less than the threshold aggregation will be disabled for the layer; the instantiation response will reflect that and tiles will be generated without aggregation.</p>
+
+<h4 id="example">Example</h4>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+    </span><span class="s2">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.7.0"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"extent"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">-20037508.5</span><span class="p">,</span><span class="w"> </span><span class="mf">-20037508.5</span><span class="p">,</span><span class="w"> </span><span class="mf">20037508.5</span><span class="p">,</span><span class="w"> </span><span class="mf">20037508.5</span><span class="p">],</span><span class="w">
+    </span><span class="s2">"srid"</span><span class="p">:</span><span class="w"> </span><span class="mi">3857</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"maxzoom"</span><span class="p">:</span><span class="w"> </span><span class="mi">18</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"minzoom"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"layers"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="s2">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mapnik"</span><span class="p">,</span><span class="w">
+            </span><span class="s2">"options"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                </span><span class="s2">"sql"</span><span class="p">:</span><span class="w"> </span><span class="s2">"select * from table"</span><span class="p">,</span><span class="w">
+                </span><span class="s2">"cartocss"</span><span class="p">:</span><span class="w"> </span><span class="s2">"#table { marker-width: [total]; marker-fill: ramp(value, (red, green, blue), jenks); }"</span><span class="p">,</span><span class="w">
+                </span><span class="s2">"cartocss_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.3.0"</span><span class="p">,</span><span class="w">
+                </span><span class="s2">"aggregation"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                    </span><span class="s2">"placement"</span><span class="p">:</span><span class="w"> </span><span class="s2">"centroid"</span><span class="p">,</span><span class="w">
+                    </span><span class="s2">"columns"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                        </span><span class="s2">"value"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                            </span><span class="s2">"aggregate_function"</span><span class="p">:</span><span class="w"> </span><span class="s2">"avg"</span><span class="p">,</span><span class="w">
+                            </span><span class="s2">"aggregated_column"</span><span class="p">:</span><span class="w"> </span><span class="s2">"value"</span><span class="w">
+                        </span><span class="p">},</span><span class="w">
+                        </span><span class="s2">"total"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                            </span><span class="s2">"aggregate_function"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sum"</span><span class="p">,</span><span class="w">
+                            </span><span class="s2">"aggregated_column"</span><span class="p">:</span><span class="w"> </span><span class="s2">"value"</span><span class="w">
+                        </span><span class="p">}</span><span class="w">
+                    </span><span class="p">},</span><span class="w">
+                    </span><span class="s2">"resolution"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w">
+                    </span><span class="s2">"threshold"</span><span class="p">:</span><span class="w"> </span><span class="mi">500000</span><span class="w">
+                </span><span class="p">}</span><span class="w">
+            </span><span class="p">}</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+            </div>
+        </div>
+   </div>
+    
+    <script src="/documentation/js/vendor.6f9bf2f7.js"></script>
+
+
+    <script src="/documentation/js/hangaralpha.50e6b0df.js"></script>
+    
+    <script src="/documentation/js/pshangaralpha.f796547c.js"></script>
+
+
+    <script src="/documentation/js/main.4715290c.js"></script>
+    
+  </body>
+
+</html>

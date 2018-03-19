@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-20934186-25"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'UA-20934186-25');
+  </script>
+
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Prueba titulo</title>
+  <meta name="description" content="Documentation - CARTO
+">
+
+  <link rel="stylesheet" href="/documentation/css/main.f48b4874.css">
+  <link rel="canonical" href="https://carto.com/documentation/mobile-sdk/guides/custom-offline-data/">
+  <link rel="alternate" type="application/rss+xml" title="Documentation — CARTO" href="https://carto.com/documentation/feed.xml">
+
+  <meta property="og:title" content="Prueba titulo — Documentation — CARTO"/>
+  <meta property="og:description" content="Prueba descripcion">
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="/documentation/"/>
+<!--   <meta property="og:image" content="/documentation/img/carto-icon.png"/> -->
+  <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700' rel='stylesheet' type='text/css'>
+  <link href='https://fonts.googleapis.com/css?family=Montserrat:400,500,600,700' rel='stylesheet' type='text/css'>
+  <link href='https://fonts.googleapis.com/css?family=Overpass+Mono:300,400,600,700' rel='stylesheet' type='text/css'>
+</head>
+
+
+  <body>
+   <header class="header js-Header is-bgBaseGrey" style="">
+
+  <div class="grid">
+<div class="grid-cell grid-cell--col2"></div>
+<nav class="Navbar js-Navbar grid-cell grid-cell--col8 is-bgBaseGrey">
+  <div class="Navbar-inner">
+    <div class="Navbar-header">
+      <a class="Logo js-Navbar-logo u-rspace--40" href="/documentation/">
+        <div class="Logo--negative">
+          <img src="/documentation/img/logo-developer-center.ae2b8606.svg" class="u-rspace--4">
+        </div>
+        <div class="Logo--positive">
+          <svg width="92px" height="36px" viewBox="0 0 92 36" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+    <g id="Logo-Scale-Positive" transform="translate(-162.000000, -282.000000)" fill="#162945">
+      <g id="logo_carto_p_36" transform="translate(162.000000, 282.000000)">
+          <path d="M74,36 C83.9411255,36 92,27.9411255 92,18 C92,8.0588745 83.9411255,0 74,0 C64.0588745,0 56,8.0588745 56,18 C56,27.9411255 64.0588745,36 74,36 Z" id="halo" fill-opacity="0.100000001"></path>
+          <path d="M6.25280899,23.981602 C8.76747566,23.981602 10.220757,22.882802 11.2984713,21.390402 L8.9144367,19.684802 C8.22861851,20.521202 7.52647133,21.078802 6.33445401,21.078802 C4.73421159,21.078802 3.60751029,19.734002 3.60751029,18.012002 L3.60751029,17.979202 C3.60751029,16.306402 4.73421159,14.928802 6.33445401,14.928802 C7.4284973,14.928802 8.1796315,15.470002 8.83279168,16.273602 L11.2168263,14.420402 C10.204428,13.026402 8.70215964,12.042402 6.36711202,12.042402 C2.9053631,12.042402 0.358038428,14.666402 0.358038428,18.012002 L0.358038428,18.044802 C0.358038428,21.472402 2.98700813,23.981602 6.25280899,23.981602 L6.25280899,23.981602 Z M16.732047,23.752002 L20.0468349,23.752002 L20.8632851,21.685602 L25.2884453,21.685602 L26.1048955,23.752002 L29.5013284,23.752002 L24.6352851,12.190002 L21.5817613,12.190002 L16.732047,23.752002 Z M21.7940384,19.209202 L23.0840297,15.962002 L24.357692,19.209202 L21.7940384,19.209202 Z M35.6697093,23.752002 L38.8375361,23.752002 L38.8375361,20.275202 L40.2418305,20.275202 L42.5442201,23.752002 L46.1855881,23.752002 L43.4586443,19.750402 C44.8792677,19.143602 45.810021,17.979202 45.810021,16.208002 L45.810021,16.175202 C45.810021,15.043602 45.4671119,14.174402 44.7976227,13.502002 C44.0301595,12.731202 42.8218132,12.272002 41.0746097,12.272002 L35.6697093,12.272002 L35.6697093,23.752002 Z M38.8375361,17.782402 L38.8375361,15.010802 L40.9276487,15.010802 C41.9727049,15.010802 42.6421941,15.470002 42.6421941,16.388402 L42.6421941,16.421202 C42.6421941,17.257602 42.005363,17.782402 40.9439777,17.782402 L38.8375361,17.782402 Z M55.2605317,23.752002 L58.4283585,23.752002 L58.4283585,15.060002 L61.8574495,15.060002 L61.8574495,12.272002 L51.8477698,12.272002 L51.8477698,15.060002 L55.2605317,15.060002 L55.2605317,23.752002 Z M74,24 C77.3137085,24 80,21.3137085 80,18 C80,14.6862915 77.3137085,12 74,12 C70.6862915,12 68,14.6862915 68,18 C68,21.3137085 70.6862915,24 74,24 Z" id="logotype"></path>
+      </g>
+    </g>
+  </g>
+</svg>
+
+        </div>
+      </a>
+
+  <div class="Navbar-buttonMenu js-Navbar-button">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+
+<!--Navbar mobile -->
+  <div class="NavbarMobile js-Navbar js-Navbar-mobile">
+    <ul class="NavbarMobile-collapse js-ScrollbarY">
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/" class="Navbar-link">
+          <span class="title u-negative">Overview</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/guides/quickstart/" class="Navbar-link">
+          <span class="title u-negative">Guides</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/reference/" class="Navbar-link">
+          <span class="title u-negative">Reference</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/examples/" class="Navbar-link">
+          <span class="title u-negative">Examples</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/support/" class="Navbar-link">
+          <span class="title u-negative">Support</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <div class="Navbar-buttonMenu ctas-menu desktopTablet">
+      <ul class="Navbar-list u-tspace--8">
+        <li class="Navbar-item">
+          <a href="/documentation/" class="Navbar-link title is-regular is-small">
+          Docs
+          <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"> <polygon id="Chevron" fill="#FFFFFF" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon> </svg>
+          </a>
+        </li>
+    
+        <li class="Navbar-item">
+          <a href="/documentation/fundamentals/" class="Navbar-link title is-regular is-small">
+            Fundamentals
+            <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"> <polygon id="Chevron" fill="#FFFFFF" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon> </svg>
+          </a>
+        </li>
+        <li><a class="is-txtWhite is-regular" href="https://carto.com/pricing/"><span>Request API Key</span></a></li>
+        <li class="u-lspace--24"><input placeholder="Search in docs…" type="search" id="Search" class="Search-input js-Search-input"></li>
+      </ul>
+  </div>
+
+  <!-- End Navbar mobile -->
+</nav>
+</div>
+
+  
+     
+      
+<div class="small-header bgSoftGrey">
+    <div class="grid container u-noPadding">
+      <div class="grid-cell grid-cell--col10">
+        <h1 class="title is-subheader u-vspace--12">
+          <a href="/documentation/mobile-sdk/" class="u-lspace--8">Mobile SDK</a>
+        </h1>
+        <p class="is-caption is-txtSoftGrey u-vspace--40">Mobile SDK is</p>
+      </div>
+      
+      <div class="grid-cell grid-cell--col12">
+        <div class="Navbar-collapse menu-subhome">
+          <ul class="Navbar-list grid-cell--col10">
+            <!-- OVERVIEW TAB -->
+            
+            <li class="Navbar-item ">
+              <a href="/documentation/mobile-sdk/" class="Navbar-link title is-caption is-regular">Overview</a>
+            </li>
+            <!-- GUIDES TAB -->
+            
+            
+            
+            <li class="Navbar-item is-currentBlack">
+              <a href="/documentation/mobile-sdk/guides/getting-started/" class="Navbar-link title is-caption is-regular">Guides</a>
+            </li>
+            
+            
+            <!-- REFERENCE TAB -->
+            
+            
+            <li class="Navbar-item ">
+              <a href="/documentation/mobile-sdk/reference/" class="Navbar-link title is-caption is-regular">Reference</a>
+            </li>
+            
+
+            <!-- EXAMPLES TAB -->
+            
+            
+            
+            <!-- SUPPORT TAB -->
+            
+            
+            
+            <li class="Navbar-item ">
+              <a href="/documentation/mobile-sdk/support/support-options/" class="Navbar-link title is-caption is-regular">Support</a>
+            </li>
+            
+          </ul>
+      </div>
+      
+    </div>
+  </div>
+  
+</header>
+
+   
+
+   <div class="grid grid-wrapper u-vspace--48">
+    
+         
+        
+             <!-- SIDEBAR GUIDES PAGE-->
+<div class="grid-cell grid-cell--col2 sidebar desktopTablet bgSoftGrey">
+  <ul class="u-tspace--32">
+  	
+  	
+  	
+    <li class="u-vspace--16">
+      <a class="title is-sidebar is-regular" href="/documentation/mobile-sdk/guides/getting-started/">Getting started</a>
+    </li>
+    
+  	
+  	
+    <li class="u-vspace--16">
+      <a class="title is-sidebar is-regular" href="/documentation/mobile-sdk/guides/data-sources/">Data sources</a>
+    </li>
+    
+  	
+  	
+    <li class="u-vspace--16">
+      <a class="title is-sidebar is-regular" href="/documentation/mobile-sdk/guides/vector-elements/">Vector elements</a>
+    </li>
+    
+  	
+  	
+    <li class="u-vspace--16">
+      <a class="title is-sidebar is-regular" href="/documentation/mobile-sdk/guides/map-listeners/">Map listeners</a>
+    </li>
+    
+  	
+  	
+    <li class="u-vspace--16">
+      <a class="title is-sidebar is-regular" href="/documentation/mobile-sdk/guides/package-manager/">Package manager</a>
+    </li>
+    
+  	
+  	
+    <li class="u-vspace--16">
+      <a class="title is-sidebar is-regular" href="/documentation/mobile-sdk/guides/mobile-geocoding/">Mobile geocoding</a>
+    </li>
+    
+  	
+  	
+    <li class="u-vspace--16">
+      <a class="title is-sidebar is-regular" href="/documentation/mobile-sdk/guides/mobile-routing/">Mobile routing</a>
+    </li>
+    
+  	
+  	
+    <li class="u-vspace--16">
+      <a class="title is-sidebar is-regular" href="/documentation/mobile-sdk/guides/CARTO-integrations/">Carto integrations</a>
+    </li>
+    
+  	
+  	
+    <li class="u-vspace--16">
+      <a class="title is-sidebar  is-current" href="/documentation/mobile-sdk/guides/custom-offline-data/">Custom offline data</a>
+    </li>
+    
+  	
+  	
+    <li class="u-vspace--16">
+      <a class="title is-sidebar is-regular" href="/documentation/mobile-sdk/guides/clustering/">Clustering</a>
+    </li>
+    
+  	
+  	
+    <li class="u-vspace--16">
+      <a class="title is-sidebar is-regular" href="/documentation/mobile-sdk/guides/ground-overlays/">Ground overlays</a>
+    </li>
+    
+  	
+  	
+    <li class="u-vspace--16">
+      <a class="title is-sidebar is-regular" href="/documentation/mobile-sdk/guides/pro-extensions/">Pro extensions</a>
+    </li>
+    
+  	
+  	
+    <li class="u-vspace--16">
+      <a class="title is-sidebar is-regular" href="/documentation/mobile-sdk/guides/keys/">Keys</a>
+    </li>
+    
+  </ul>
+</div>
+        
+
+        <div class="grid-cell grid-cell--col10 content-guide grid-cell--col12--tablet is-borderLeft bgWhite">
+            <div class="u-tspace--32 u-lspace--24">
+                <h2 id="custom-offline-data">Custom Offline Data</h2>
+
+<h3 id="types">Types</h3>
+
+<p>CARTO Mobile SDK supports several different types of custom sources:</p>
+
+<ul>
+  <li>Bundled MBtiles</li>
+  <li>Bundled GeoJson</li>
+  <li>Tile Download</li>
+</ul>
+
+<h3 id="mbtiles">MBTiles</h3>
+
+<p>MBTiles is a file format for storing tilesets. It is designed so that you can package thousands of files that make up a tileset and move them around; eventually uploading to <a href="https://www.mapbox.com/help/define-mbtiles/">Mapbox</a> or to use in a web or mobile application. MBTiles is an open specification and is based on the SQLite database. MBTiles can contain raster or vector tilesets.</p>
+
+<p>The following example displays how you can load MBtiles from bundled assets and render it on the map:</p>
+
+<div class="js-TabPanes">
+  <ul class="Tabs">
+    <li class="Tab js-Tabpanes-navItem--lang is-active">
+      <a href="#/0" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--java">Java</a>
+    </li>
+    <li class="Tab js-Tabpanes-navItem--lang">
+      <a href="#/1" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--csharp">C#</a>
+    </li>
+    <li class="Tab js-Tabpanes-navItem--lang">
+      <a href="#/2" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--objective-c">Objective-C</a>
+    </li>
+    <li class="Tab js-Tabpanes-navItem--lang">
+      <a href="#/3" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--swift">Swift</a>
+    </li>
+    <li class="Tab js-Tabpanes-navItem--lang">
+      <a href="#/3" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--kotlin">Kotlin</a>
+    </li>
+  </ul>
+
+   <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--java is-active">
+    {% highlight java %}
+
+    // Copy this method to your class
+    protected TileDataSource createTileDataSource() {
+
+        // Offline map data source
+        String mbTileFile = "rome_ntvt.mbtiles";
+
+        try {
+            String localDir = getExternalFilesDir(null).toString();
+            copyAssetToSDCard(getAssets(), mbTileFile, localDir);
+
+            String path = localDir + "/" + mbTileFile;
+            Log.i(MapApplication.LOG_TAG,"copy done to " + path);
+            MBTilesTileDataSource vectorTileDataSource = new MBTilesTileDataSource(0, 19, path);
+
+            return vectorTileDataSource;
+
+        } catch (IOException e) {
+            Log.e(MapApplication.LOG_TAG, "mbTileFile cannot be copied: " + mbTileFile);
+            Log.e(MapApplication.LOG_TAG, e.getLocalizedMessage());
+        }
+
+      return null;
+    }
+
+    // This one as well
+    public void copyAssetToSDCard(AssetManager assetManager, String fileName, String toDir) throws IOException {
+
+        InputStream in = assetManager.open(fileName);
+        File outFile = new File(toDir, fileName);
+
+        // Note: Remember to check if storage is available and has enough space
+
+        if (outFile.exists()) {
+            // File already exists, no need to recreate
+            return;
+        }
+
+        OutputStream out = new FileOutputStream(outFile);
+        copyFile(in, out);
+        in.close();
+        in = null;
+        out.flush();
+        out.close();
+        out = null;
+    }
+
+    // Initialize your layer:
+    addBaseLayer(CartoBaseMapStyle.CARTO_BASEMAP_STYLE_VOYAGER);
+
+    TileDataSource source = createTileDataSource();
+
+    // Get decoder from current layer,
+    // we do not need a style asset to create a decoder from scratch
+    MBVectorTileDecoder decoder = (MBVectorTileDecoder)((VectorTileLayer)mapView.getLayers().get(0)).getTileDecoder();
+
+    // Remove default baselayer
+    mapView.getLayers().clear();
+
+    // Add new layer
+    VectorTileLayer layer = new VectorTileLayer(source, decoder);
+    mapView.getLayers().insert(0, layer);
+
+    {% endhighlight %}
+  </div>
+
+  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--csharp">
+    {% highlight csharp %}
+      
+    // Copy this method to your class
+    TileDataSource CreateTileDataSource()
+    {
+        // offline map data source
+        string fileName = "<bundled-asset-name>";
+
+        try
+        {
+            string directory = GetExternalFilesDir(null).ToString();
+            string path = directory + "/" + fileName;
+
+            Assets.CopyAssetToSDCard(fileName, path);
+            Log.Debug("Copy done to " + path);
+
+            MBTilesTileDataSource source = new MBTilesTileDataSource(0, 14, path);
+
+            return new MemoryCacheTileDataSource(source);
+        }
+        catch (IOException e)
+        {
+            Log.Debug("MbTileFile cannot be copied: " + fileName);
+            Log.Debug("Message" + e.LocalizedMessage);
+        }
+
+        return null;
+    }
+
+    // Call it:
+    AddOnlineBaseLayer(CartoBaseMapStyle.CartoBasemapStyleDefault);
+
+    // Get decoder from current layer,
+    // we do not need a style asset to create a decoder from scratch
+    MBVectorTileDecoder decoder = (MBVectorTileDecoder)(MapView.Layers[0] as VectorTileLayer).TileDecoder;
+
+    // Remove default baselayer
+    MapView.Layers.Clear();
+
+    // Do the actual copying and source creation on another thread so it does not block the main thread
+    System.Threading.Tasks.Task.Run(delegate
+    {
+        TileDataSource source = CreateTileDataSource();
+
+        var layer = new VectorTileLayer(source, decoder);
+
+        // However, actual layer insertion should be done on the main thread
+        RunOnUiThread(delegate
+        {
+            MapView.Layers.Insert(0, layer);
+        });
+    });
+      
+    {% endhighlight %}
+  &lt;/div&gt;
+
+  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--objective-c">
+    {% highlight objc %}
+
+    // Copy this function to your class
+    - (NTTileDataSource*)createTileDataSource
+    {
+        NSString* name = @"<your-file-name>";
+        NSString* extension = @"mbtiles";
+        
+        // file-based local offline datasource
+        NSString* source = [[NSBundle mainBundle] pathForResource:name ofType:extension];
+        
+        NTTileDataSource* vectorTileDataSource = [[NTMBTilesTileDataSource alloc] initWithMinZoom:0 maxZoom:14 path:source];
+        return vectorTileDataSource;
+    }
+
+    // Call it and create the layer:
+
+    // Get the base projection set in the base class
+    NTProjection* projection = [[self.mapView getOptions] getBaseProjection];
+    NTTileDataSource* source= [self createTileDataSource];
+
+    NTCartoOnlineVectorTileLayer* baseLayer = [[NTCartoOnlineVectorTileLayer alloc] initWithStyle:NT_CARTO_BASEMAP_STYLE_VOYAGER];
+    NTVectorTileDecoder* decoder = [baseLayer getTileDecoder];
+        
+    NTVectorTileLayer* layer = [[NTVectorTileLayer alloc] initWithDataSource:source decoder:decoder];
+    [[self.mapView getLayers] add:layer];
+        
+    {% endhighlight %}
+  &lt;/div&gt;
+
+  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--swift">
+    {% highlight swift %}
+      
+    let baseLayer = NTCartoOnlineVectorTileLayer(style: .CARTO_BASEMAP_STYLE_VOYAGER);
+    let decoder = baseLayer?.getTileDecoder()
+        
+    // Do the actual copying and source creation on another thread so it does not block the main thread
+    DispatchQueue.global().async {
+        
+        let path = Bundle.main.path(forResource: "&lt;your-file-name", ofType: "mbtiles")
+        let source = NTMBTilesTileDataSource(minZoom: 0, maxZoom: 14, path: path)
+        let layer = NTVectorTileLayer(dataSource: source, decoder: decoder)
+        
+        DispatchQueue.main.async {
+            // But add the layer on the main thread
+            self.contentView.map.getLayers().add(layer)
+        }
+    }
+
+    {% endhighlight %}
+  </div>
+
+  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--kotlin">
+    {% highlight kotlin %}
+      
+    val baseLayer = CartoOnlineVectorTileLayer(CartoBaseMapStyle.CARTO_BASEMAP_STYLE_VOYAGER)
+    val decoder = baseLayer.tileDecoder
+
+    // Do the actual copying and source creation on another thread so it does not block the main thread
+    // This requires the anko coroutines library:
+    // compile "org.jetbrains.anko:anko-sdk25-coroutines:$anko_version"
+    doAsync {
+
+        val filename = "<your-file-name>.mbtiles"
+        val directory = getExternalFilesDir(null).toString()
+        val path = directory + "/" + filename
+
+        // Copy assets to SD card
+        val input = assets.open(filename)
+        val outFile = File(filename, directory)
+
+        if (!outFile.exists()) {
+            val output = FileOutputStream(outFile)
+            input.copyTo(output)
+            input.close()
+            output.close()
+        }
+
+        val source = MBTilesTileDataSource(0, 14, path)
+        val layer = VectorTileLayer(source, decoder)
+        
+        runOnUiThread {
+            contentView!!.map.layers.add(layer)
+        }
+    }
+
+    {% endhighlight %}
+  &lt;/div&gt;
+&lt;/div&gt;
+
+### GeoJson
+
+[GeoJSON](http://geojson.org/) is a format for encoding a variety of geographic data structures. GeoJSON supports the following geometry types: Point, LineString, Polygon, MultiPoint, MultiLineString, and MultiPolygon. Geometric objects with additional properties are Feature objects. Sets of features are contained by FeatureCollection objects.
+
+The following example displays how you can load GeoJSON from bundled assets and render it on the map (make sure you have cities15000.geojson as a bundled Asset (Android) or Resource (iOS):
+
+<div class="js-TabPanes">
+  <ul class="Tabs">
+    <li class="Tab js-Tabpanes-navItem--lang is-active">
+      <a href="#/0" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--java">Java</a>
+    </li>
+    <li class="Tab js-Tabpanes-navItem--lang">
+      <a href="#/1" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--csharp">C#</a>
+    </li>
+    <li class="Tab js-Tabpanes-navItem--lang">
+      <a href="#/2" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--objective-c">Objective-C</a>
+    </li>
+    <li class="Tab js-Tabpanes-navItem--lang">
+      <a href="#/3" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--swift">Swift</a>
+    </li>
+    <li class="Tab js-Tabpanes-navItem--lang">
+      <a href="#/3" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--kotlin">Kotlin</a>
+    </li>
+  </ul>
+
+  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--java is-active">
+  {% highlight java %}
+
+    // Initialize a local vector data source
+    final Projection projection = mapView.getOptions().getBaseProjection();
+    final LocalVectorDataSource source = new LocalVectorDataSource(projection);
+    VectorLayer layer = new VectorLayer(source);
+    mapView.getLayers().add(layer);
+
+    // As the file to load is rather large, we do not want to block our main thread
+    thread = new Thread(new Runnable() {
+        @Override
+        public void run() {
+
+            // Create a basic style
+            MarkerStyle style = new MarkerStyleBuilder().buildStyle();
+
+            // Read GeoJSON, parse it using SDK GeoJSON parser
+            GeoJSONGeometryReader reader = new GeoJSONGeometryReader();
+
+            // Set target projection to base (mercator)
+            reader.setTargetProjection(projection);
+
+            String fileName = "cities15000.geojson";
+            String json;
+
+            try {
+                InputStream is = getAssets().open(fileName);
+                int size = is.available();
+                byte[] buffer = new byte[size];
+                is.read(buffer);
+                is.close();
+
+                json = new String(buffer, "UTF-8");
+
+            } catch (IOException ex) {
+                return;
+            }
+
+            // Read features from local asset
+            FeatureCollection features = reader.readFeatureCollection(json);
+
+            VectorElementVector elements = new VectorElementVector();
+
+            for (int i = 0; i &lt; features.getFeatureCount(); i++) {
+                // This data set features point geometry,
+                // however, it can also be LineGeometry or PolygonGeometry
+                PointGeometry geometry = (PointGeometry) features.getFeature(i).getGeometry();
+                elements.add(new Marker(geometry, style));
+            }
+
+            source.addAll(elements);
+        }
+    });
+
+    thread.start();
+
+    {% endhighlight %}
+  </div>
+
+  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--csharp">
+    {% highlight csharp %}
+      
+    // Read json from assets and add to map
+    string json;
+
+    using (System.IO.StreamReader sr = new System.IO.StreamReader (Assets.Open ("cities15000.geojson")))
+    {
+        json = sr.ReadToEnd ();
+    }
+
+    // Initialize a local vector data source
+    var projection = MapView.Options.BaseProjection;
+    var source = new LocalVectorDataSource(projection);
+
+    VectorLayer layer = new VectorLayer(source);
+
+    new System.Threading.Thread((obj) =&gt;
+    {
+        // Create basic style. Use the MarkerStyleBuilder to modify your markers
+        MarkerStyle style = new MarkerStyleBuilder().BuildStyle();
+
+        // Read GeoJSON, parse it using SDK GeoJSON parser
+        GeoJSONGeometryReader reader = new GeoJSONGeometryReader();
+
+        // Set target projection to base (mercator)
+        reader.TargetProjection = projection;
+        
+        // Read features from local asset
+        FeatureCollection features = reader.ReadFeatureCollection(json);
+        
+        VectorElementVector elements = new VectorElementVector();
+
+        for (int i = 0; i &lt; features.FeatureCount; i++)
+        {
+            // This data set features point geometry,
+            // however, it can also be LineGeometry or PolygonGeometry
+            PointGeometry geometry = (PointGeometry)features.GetFeature(i).Geometry;
+            elements.Add(new Marker(geometry, style));
+        }
+
+        source.AddAll(elements);
+        
+        // Add the clustered vector layer to the map
+        MapView.Layers.Add(layer);
+
+    }).Start();
+
+    {% endhighlight %}
+  </div>
+
+  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--objective-c">
+    {% highlight objc %}
+
+    // Initialize a local vector data source
+    NTProjection* projection = [[self.mapView getOptions] getBaseProjection];
+    NTLocalVectorDataSource* source = [[NTLocalVectorDataSource alloc] initWithProjection:projection];
+    NTVectorLayer* layer = [[NTVectorLayer alloc] initWithDataSource:source];
+    [[[self mapView] getLayers] add:layer];
+        
+    dispatch_queue_t queue = dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0ul);
+    dispatch_async(queue, ^{
+        // Read .geojson
+        NSString* fullpath = [[NSBundle mainBundle] pathForResource:@"cities15000" ofType:@"geojson"];
+        NSString* json = [NSString stringWithContentsOfFile:fullpath encoding:NSUTF8StringEncoding error:nil];
+        
+        // .geojson parsing
+        NTGeoJSONGeometryReader* geoJsonReader = [[NTGeoJSONGeometryReader alloc] init];
+        [geoJsonReader setTargetProjection:projection];
+        
+        NTFeatureCollection* features = [geoJsonReader readFeatureCollection:json];
+        
+        // Initialize basic style, as it will later be overridden
+        NTMarkerStyle* style = [[[NTMarkerStyleBuilder alloc] init] buildStyle];
+        
+        NTVectorElementVector* elements = [[NTVectorElementVector alloc] init];
+        
+        for (int i = 0; i &lt; [features getFeatureCount]; i++) {
+            NTPointGeometry* geometry = (NTPointGeometry *)[[features getFeature:i] getGeometry];
+        
+            NTMarker* marker = [[NTMarker alloc] initWithGeometry:geometry style:style];
+            [elements add:marker];
+        }
+        
+        // To avoid flickering, add all the sources
+        [source addAll:elements];
+    });
+
+    {% endhighlight %}
+  </div>
+
+  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--swift">
+    {% highlight swift %}
+
+    let projection = contentView.map.getOptions().getBaseProjection()
+    let source = NTLocalVectorDataSource(projection: projection)
+    let layer = NTVectorLayer(dataSource: source)
+        
+    contentView.map.getLayers().add(layer)
+        
+    DispatchQueue.global().async {
+
+        let path = Bundle.main.path(forResource: "cities15000", ofType: "geojson")
+        
+        guard let json = try? NSString(contentsOfFile: path!, encoding: String.Encoding.utf8.rawValue) else {
+            return
+        }
+        
+        // Create default style
+        let mBuilder = NTMarkerStyleBuilder()
+        let style = mBuilder?.buildStyle()
+        
+        // Read GeoJSON, parse it using SDK GeoJSON parser
+        let reader = NTGeoJSONGeometryReader()
+        reader?.setTargetProjection(self.contentView.map.getOptions().getBaseProjection())
+        
+        let features = reader?.readFeatureCollection(json as String!)
+        
+        let elements = NTVectorElementVector()
+        let total = Int((features?.getFeatureCount())!)
+        
+        
+        for i in stride(from: 0, to: total, by: 1) {
+            // This data set features point geometry, however, it can also be LineGeometry or PolygonGeometry
+            let geometry = features?.getFeature(Int32(i)).getGeometry() as? NTPointGeometry
+            elements?.add(NTMarker(geometry: geometry, style: style))
+        }
+        
+        DispatchQueue.main.async(execute: {
+            source?.addAll(elements)
+        })
+    }
+
+    {% endhighlight %}
+  </div>
+
+  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--kotlin">
+    {% highlight kotlin %}
+      
+    val source = LocalVectorDataSource(contentView!!.map.options.baseProjection)
+    val layer = VectorLayer(source)
+    contentView!!.map.layers.add(layer)
+
+    // Kotlin Anko library: https://github.com/Kotlin/anko
+    doAsync {
+
+        val filename = "cities15000.geojson"
+
+        val stream = assets.open(filename)
+        val size = stream.available()
+        val buffer = ByteArray(size)
+
+        stream.read(buffer)
+        stream.close()
+
+        val json = String(buffer, charset("UTF-8"))
+
+        // Basic style builder
+        val mBuilder = MarkerStyleBuilder()
+        val style = mBuilder.buildStyle()
+
+        // Read GeoJSON, parse it using SDK GeoJSON parser
+        val reader = GeoJSONGeometryReader()
+        reader.targetProjection = contentView?.projection
+
+        val features = reader.readFeatureCollection(json)
+
+        val elements = VectorElementVector()
+        val total = features.featureCount
+
+        for(i in 0..total - 1) {
+            // This data set features point geometry, however, it can also be LineGeometry or PolygonGeometry
+            val geometry = features.getFeature(i).geometry as PointGeometry
+            elements.add(Marker(geometry, style))
+        }
+
+        source.addAll(elements)
+    }
+
+    {% endhighlight %}
+  </div>
+</div>
+
+
+### Tile Download
+
+CARTO Mobile SDK enables you to download tiles to your app and keep them in your cache, indefinitely. The specified download location will always be available to you offline. 
+
+`PersistentCacheTileDataSource`'s function `startDownloadArea` is used to achieve this, as shown in the following example:
+
+<div class="js-TabPanes">
+  <ul class="Tabs">
+    <li class="Tab js-Tabpanes-navItem--lang is-active">
+      <a href="#/0" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--java">Java</a>
+    </li>
+    <li class="Tab js-Tabpanes-navItem--lang">
+      <a href="#/1" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--csharp">C#</a>
+    </li>
+    <li class="Tab js-Tabpanes-navItem--lang">
+      <a href="#/2" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--objective-c">Objective-C</a>
+    </li>
+    <li class="Tab js-Tabpanes-navItem--lang">
+      <a href="#/3" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--swift">Swift</a>
+    </li>
+    <li class="Tab js-Tabpanes-navItem--lang">
+      <a href="#/3" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--kotlin">Kotlin</a>
+    </li>
+  </ul>
+
+  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--java is-active">
+    {% highlight java %}
+
+    Projection projection = contentView.mapView.getOptions().getBaseProjection();
+
+    String url = "http://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png";
+    String path = getExternalFilesDir(null).getAbsolutePath() + "/cache.db";
+
+    // Approximately downtown Washington DC
+    MapPos min = projection.fromWgs84(new MapPos(-77.08, 38.85));
+    MapPos max = projection.fromWgs84(new MapPos(-76.94, 38.93));
+    MapBounds bounds = new MapBounds(min, max);
+
+    // This source can be anything, even aero picture etc.,
+    // using the most basic variant for this example
+    HTTPTileDataSource source = new HTTPTileDataSource(0, 24, url);
+    PersistentCacheTileDataSource cache = new PersistentCacheTileDataSource(source, path);
+
+    // Only uses cached tiles, does not download any new tiles during zoom
+    cache.setCacheOnlyMode(true);
+
+    cache.startDownloadArea(bounds, 0, 10, new TileDownloadListener() {
+        @Override
+        public void onDownloadProgress(float progress) {
+
+        }
+
+        @Override
+        public void onDownloadCompleted() {
+
+        }
+    });
+
+    RasterTileLayer layer = new RasterTileLayer(cache);
+
+    contentView.mapView.getLayers().add(layer);
+
+    {% endhighlight %}
+  </div>
+
+  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--csharp">
+    {% highlight csharp %}
+      
+    Projection projection = ContentView.MapView.Options.BaseProjection;
+
+    string url = "http://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png";
+    string path = GetExternalFilesDir(null).AbsolutePath + "/cache.db";
+
+    // Approximately downtown Washington DC
+    MapPos min = projection.FromWgs84(new MapPos(-77.08, 38.85));
+    MapPos max = projection.FromWgs84(new MapPos(-76.94, 38.93));
+    var bounds = new MapBounds(min, max);
+
+    // This source can be anything, even aero picture etc.,
+    // using the most basic variant for this example
+    var source = new HTTPTileDataSource(0, 24, url);
+    var cache = new PersistentCacheTileDataSource(source, path);
+
+    // Only uses cached tiles, does not download any new tiles during zoom
+    cache.CacheOnlyMode = true;
+
+    var listener = new DownloadListener();
+    cache.StartDownloadArea(bounds, 0, 10, listener);
+
+    var layer = new RasterTileLayer(cache);
+
+    ContentView.MapView.Layers.Add(layer);
+
+    /*
+     * DownloadListener implementation
+     */
+    public class DownloadListener : TileDownloadListener
+    {
+        public override void OnDownloadProgress(float progress)
+        {
+            
+        }
+
+        public override void OnDownloadCompleted()
+        {
+            
+        }
+    }
+
+    {% endhighlight %}
+  </div>
+
+  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--objective-c">
+    {% highlight objc %}
+
+    NTProjection* projection = [[mapView getOptions] getBaseProjection];
+        
+    NSString* url = @"http://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png";
+        
+    // Create folder for the database file
+    NSArray* paths = NSSearchPathForDirectoriesInDomains(NSApplicationSupportDirectory, NSUserDomainMask,YES);
+    NSString* appSupportDir = [paths objectAtIndex: 0];
+    NSString* path = [appSupportDir stringByAppendingString:@"/cache.db"];
+        
+    // Approximately downtown Washington DC
+    NTMapPos* min = [projection fromWgs84:[[NTMapPos alloc] initWithX:-77.08 y:38.85]];
+    NTMapPos* max = [projection fromWgs84:[[NTMapPos alloc] initWithX:-76.948 y:38.93]];
+    NTMapBounds* bounds = [[NTMapBounds alloc] initWithMin:min max:max];
+        
+    // This source can be anything, even aero picture etc.,
+    // using the most basic variant for this example
+    NTHTTPTileDataSource* source = [[NTHTTPTileDataSource alloc] initWithMinZoom:0 maxZoom:24 baseURL:url];
+    NTPersistentCacheTileDataSource* cache = [[NTPersistentCacheTileDataSource alloc] initWithDataSource:source databasePath:path];
+        
+    // Only uses cached tiles, does not download any new tiles during zoom
+    [cache setCacheOnlyMode:YES];
+        
+    DownloadListener* listener = [[DownloadListener alloc] init];
+    [cache startDownloadArea:bounds minZoom:0 maxZoom:10 tileDownloadListener:listener];
+        
+    NTRasterTileLayer* layer = [[NTRasterTileLayer alloc] initWithDataSource:cache];
+    [[mapView getLayers] add:layer];
+
+    /*
+     * DownloadListener implementation
+     */
+    @interface DownloadListener : NTTileDownloadListener
+
+    @end
+
+    @implementation DownloadListener
+
+    -(void)onDownloadProgress:(float)progress {
+        
+    }
+
+    -(void)onDownloadCompleted {
+        
+    }
+
+    @end
+
+    {% endhighlight %}
+  </div>
+
+  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--swift">
+    {% highlight swift %}
+      
+    let projection = contentView.map.getOptions().getBaseProjection()
+        
+    let url = "http://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png"
+        
+    let documentDir = NSSearchPathForDirectoriesInDomains(.documentDirectory, .userDomainMask, true)[0]
+    let path = documentDir + "/cache.db"
+        
+    // Approximately downtown Washington DC
+    let min = projection?.fromWgs84(NTMapPos(x: -77.08, y: 38.85))
+    let max = projection?.fromWgs84(NTMapPos(x: -76.94, y: 38.93))
+    let bounds = NTMapBounds(min: min, max: max)
+        
+    // This source can be anything, even aero picture etc.,
+    // using the most basic variant for this example
+    let source = NTHTTPTileDataSource(minZoom: 0, maxZoom: 24, baseURL: url)
+    let cache = NTPersistentCacheTileDataSource(dataSource: source, databasePath: path)
+        
+    // Only uses cached tiles, does not download any new tiles during zoom
+    cache?.setCacheOnlyMode(true)
+        
+    let listener = DownloadListener()
+    cache?.startDownloadArea(bounds, minZoom: 0, maxZoom: 10, tileDownloadListener: listener)
+        
+    let layer = NTRasterTileLayer(dataSource: cache)
+        
+    contentView.map.getLayers().add(layer)
+
+    /*
+     * DownloadListener implementation
+     */
+    class DownloadListener : NTTileDownloadListener {
+        
+        override func onDownloadProgress(_ progress: Float) {
+        
+        }
+        
+        override func onDownloadCompleted() {
+            
+        }
+    }
+
+    {% endhighlight %}
+  </div>
+
+  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--kotlin">
+    {% highlight kotlin %}
+      
+    val projection = contentView!!.map.options.baseProjection
+
+    val url = "http://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png"
+    val path = getExternalFilesDir(null).absolutePath + "/cache.db"
+
+    // Approximately downtown Washington DC
+    val min = projection.fromWgs84(MapPos(-77.08, 38.85))
+    val max = projection.fromWgs84(MapPos(-76.94, 38.93))
+    val bounds = MapBounds(min, max)
+
+    // This source can be anything, even aero picture etc.,
+    // using the most basic variant for this example
+    val source = HTTPTileDataSource(0, 24, url)
+    val cache = PersistentCacheTileDataSource(source, path)
+
+    // Only uses cached tiles, does not download any new tiles during zoom
+    cache.isCacheOnlyMode = true
+
+    cache.startDownloadArea(bounds, 0, 10, object: TileDownloadListener() {
+        override fun onDownloadProgress(progress: Float) {
+            print("Download progress: " + progress.toString())
+        }
+
+        override fun onDownloadCompleted() {
+            print("Download complete")
+        }
+    })
+
+    val layer = RasterTileLayer(cache)
+
+    contentView!!.map.layers.add(layer)
+
+    {% endhighlight %}
+  </div>
+</div>
+</your-file-name></div></your-file-name></div></bundled-asset-name></div></div>
+
+            </div>
+        </div>
+   </div>
+    
+    <script src="/documentation/js/vendor.6f9bf2f7.js"></script>
+
+
+    <script src="/documentation/js/hangaralpha.50e6b0df.js"></script>
+    
+    <script src="/documentation/js/pshangaralpha.f796547c.js"></script>
+
+
+    <script src="/documentation/js/main.4715290c.js"></script>
+    
+  </body>
+
+</html>

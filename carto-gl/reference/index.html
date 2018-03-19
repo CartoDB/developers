@@ -1,0 +1,4520 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-20934186-25"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'UA-20934186-25');
+  </script>
+
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Documentation — CARTO</title>
+  <meta name="description" content="Documentation - CARTO
+">
+
+  <link rel="stylesheet" href="/documentation/css/main.f48b4874.css">
+  <link rel="canonical" href="https://carto.com/documentation/carto-gl/reference/">
+  <link rel="alternate" type="application/rss+xml" title="Documentation — CARTO" href="https://carto.com/documentation/feed.xml">
+
+  <meta property="og:title" content="Documentation — CARTO"/>
+  <meta property="og:description" content="Documentation - CARTO
+">
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="/documentation/"/>
+<!--   <meta property="og:image" content="/documentation/img/carto-icon.png"/> -->
+  <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700' rel='stylesheet' type='text/css'>
+  <link href='https://fonts.googleapis.com/css?family=Montserrat:400,500,600,700' rel='stylesheet' type='text/css'>
+  <link href='https://fonts.googleapis.com/css?family=Overpass+Mono:300,400,600,700' rel='stylesheet' type='text/css'>
+</head>
+
+
+  <body class="">
+   <header class="header js-Header is-bgBaseGrey" style="">
+
+  <div class="grid">
+<div class="grid-cell grid-cell--col2"></div>
+<nav class="Navbar js-Navbar grid-cell grid-cell--col8 is-bgBaseGrey">
+  <div class="Navbar-inner">
+    <div class="Navbar-header">
+      <a class="Logo js-Navbar-logo u-rspace--40" href="/documentation/">
+        <div class="Logo--negative">
+          <img src="/documentation/img/logo-developer-center.ae2b8606.svg" class="u-rspace--4">
+        </div>
+        <div class="Logo--positive">
+          <svg width="92px" height="36px" viewBox="0 0 92 36" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+    <g id="Logo-Scale-Positive" transform="translate(-162.000000, -282.000000)" fill="#162945">
+      <g id="logo_carto_p_36" transform="translate(162.000000, 282.000000)">
+          <path d="M74,36 C83.9411255,36 92,27.9411255 92,18 C92,8.0588745 83.9411255,0 74,0 C64.0588745,0 56,8.0588745 56,18 C56,27.9411255 64.0588745,36 74,36 Z" id="halo" fill-opacity="0.100000001"></path>
+          <path d="M6.25280899,23.981602 C8.76747566,23.981602 10.220757,22.882802 11.2984713,21.390402 L8.9144367,19.684802 C8.22861851,20.521202 7.52647133,21.078802 6.33445401,21.078802 C4.73421159,21.078802 3.60751029,19.734002 3.60751029,18.012002 L3.60751029,17.979202 C3.60751029,16.306402 4.73421159,14.928802 6.33445401,14.928802 C7.4284973,14.928802 8.1796315,15.470002 8.83279168,16.273602 L11.2168263,14.420402 C10.204428,13.026402 8.70215964,12.042402 6.36711202,12.042402 C2.9053631,12.042402 0.358038428,14.666402 0.358038428,18.012002 L0.358038428,18.044802 C0.358038428,21.472402 2.98700813,23.981602 6.25280899,23.981602 L6.25280899,23.981602 Z M16.732047,23.752002 L20.0468349,23.752002 L20.8632851,21.685602 L25.2884453,21.685602 L26.1048955,23.752002 L29.5013284,23.752002 L24.6352851,12.190002 L21.5817613,12.190002 L16.732047,23.752002 Z M21.7940384,19.209202 L23.0840297,15.962002 L24.357692,19.209202 L21.7940384,19.209202 Z M35.6697093,23.752002 L38.8375361,23.752002 L38.8375361,20.275202 L40.2418305,20.275202 L42.5442201,23.752002 L46.1855881,23.752002 L43.4586443,19.750402 C44.8792677,19.143602 45.810021,17.979202 45.810021,16.208002 L45.810021,16.175202 C45.810021,15.043602 45.4671119,14.174402 44.7976227,13.502002 C44.0301595,12.731202 42.8218132,12.272002 41.0746097,12.272002 L35.6697093,12.272002 L35.6697093,23.752002 Z M38.8375361,17.782402 L38.8375361,15.010802 L40.9276487,15.010802 C41.9727049,15.010802 42.6421941,15.470002 42.6421941,16.388402 L42.6421941,16.421202 C42.6421941,17.257602 42.005363,17.782402 40.9439777,17.782402 L38.8375361,17.782402 Z M55.2605317,23.752002 L58.4283585,23.752002 L58.4283585,15.060002 L61.8574495,15.060002 L61.8574495,12.272002 L51.8477698,12.272002 L51.8477698,15.060002 L55.2605317,15.060002 L55.2605317,23.752002 Z M74,24 C77.3137085,24 80,21.3137085 80,18 C80,14.6862915 77.3137085,12 74,12 C70.6862915,12 68,14.6862915 68,18 C68,21.3137085 70.6862915,24 74,24 Z" id="logotype"></path>
+      </g>
+    </g>
+  </g>
+</svg>
+
+        </div>
+      </a>
+
+  <div class="Navbar-buttonMenu js-Navbar-button">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+
+<!--Navbar mobile -->
+  <div class="NavbarMobile js-Navbar js-Navbar-mobile">
+    <ul class="NavbarMobile-collapse js-ScrollbarY">
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/" class="Navbar-link">
+          <span class="title u-negative">Overview</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/guides/quickstart/" class="Navbar-link">
+          <span class="title u-negative">Guides</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/reference/" class="Navbar-link">
+          <span class="title u-negative">Reference</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/examples/" class="Navbar-link">
+          <span class="title u-negative">Examples</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/support/" class="Navbar-link">
+          <span class="title u-negative">Support</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <div class="Navbar-buttonMenu ctas-menu desktopTablet">
+      <ul class="Navbar-list u-tspace--8">
+        <li class="Navbar-item">
+          <a href="/documentation/" class="Navbar-link title is-regular is-small">
+          Docs
+          <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"> <polygon id="Chevron" fill="#FFFFFF" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon> </svg>
+          </a>
+        </li>
+    
+        <li class="Navbar-item">
+          <a href="/documentation/fundamentals/" class="Navbar-link title is-regular is-small">
+            Fundamentals
+            <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"> <polygon id="Chevron" fill="#FFFFFF" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon> </svg>
+          </a>
+        </li>
+        <li><a class="is-txtWhite is-regular" href="https://carto.com/pricing/"><span>Request API Key</span></a></li>
+        <li class="u-lspace--24"><input placeholder="Search in docs…" type="search" id="Search" class="Search-input js-Search-input"></li>
+      </ul>
+  </div>
+
+  <!-- End Navbar mobile -->
+</nav>
+</div>
+
+  
+     
+      
+<div class="small-header bgSoftGrey">
+    <div class="grid container u-noPadding">
+      <div class="grid-cell grid-cell--col10">
+        <h1 class="title is-subheader u-vspace--12">
+          <a href="/documentation/carto-gl/" class="u-lspace--8">CARTO GL</a>
+        </h1>
+        <p class="is-caption is-txtSoftGrey u-vspace--40">CARTO GL is a JavaScript library to create custom location intelligence applications that leverage the power of CARTO</p>
+      </div>
+      
+      <div class="grid-cell grid-cell--col12">
+        <div class="Navbar-collapse menu-subhome">
+          <ul class="Navbar-list grid-cell--col10">
+            <!-- OVERVIEW TAB -->
+            
+            <li class="Navbar-item ">
+              <a href="/documentation/carto-gl/" class="Navbar-link title is-caption is-regular">Overview</a>
+            </li>
+            <!-- GUIDES TAB -->
+            
+            
+            
+            <li class="Navbar-item ">
+              <a href="/documentation/carto-gl/guides/styling-guide/" class="Navbar-link title is-caption is-regular">Guides</a>
+            </li>
+            
+            
+            <!-- REFERENCE TAB -->
+            
+            
+            <li class="Navbar-item is-currentBlack">
+              <a href="/documentation/carto-gl/reference/" class="Navbar-link title is-caption is-regular">Reference</a>
+            </li>
+            
+
+            <!-- EXAMPLES TAB -->
+            
+            
+            <li class="Navbar-item ">
+              <a href="/documentation/carto-gl/examples/" class="Navbar-link title is-caption is-regular">Examples</a>
+            </li>
+            
+            
+            <!-- SUPPORT TAB -->
+            
+          </ul>
+      </div>
+      
+    </div>
+  </div>
+  
+</header>
+
+
+
+   <div class="grid grid-wrapper">
+    <div class="grid grid-wrapper">
+  <!-- SIDEBAR -->
+  <div class="grid-cell grid-cell--col2 sidebar desktopTablet">
+    <nav class="sidebar-nav list--level1 u-tspace--20 u-lspace--16">
+	<h5 class="u-tspace--8"><a class="sidebar-title title is-small is-bold" href="#intro">Topics</a></h5>
+	<ul class="sidebar-list list--level2">               
+		<li class="u-lspace--16 u-tspace--8"><a class="title is-small is-regular" href="#introduction">Introduction</a></li>
+    </ul>
+
+	<!-- Client -->
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+
+	      
+			
+				
+				
+
+
+
+
+
+
+	        
+	        
+			
+	        
+			
+	        
+			
+				
+				
+
+
+
+
+
+
+	        
+	        
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+	
+	    
+
+	      
+	    
+	
+	    
+	
+	<!-- EndClient -->
+
+	
+	    
+    	
+    	<h5 class=" u-tspace--8">
+	  		<a class="title is-small is-bold" href="#cartoerror">CartoError</a>
+    	</h5>
+	
+
+	
+	    
+    	
+			
+		
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+
+
+    <!-- Format ID -->
+    
+    
+    <!-- End Format ID -->
+
+	<h5 class=" u-tspace--8">
+	  	<a class="title is-small is-bold" href="#cartosourcebase">carto.source.Base</a>
+    </h5>
+
+    
+    
+
+    
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+
+
+    <!-- Format ID -->
+    
+    
+    <!-- End Format ID -->
+
+	<h5 class=" u-tspace--8">
+	  	<a class="title is-small is-bold" href="#cartosourcedataset">carto.source.Dataset</a>
+    </h5>
+
+    
+    
+
+    
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+
+
+    <!-- Format ID -->
+    
+    
+    <!-- End Format ID -->
+
+	<h5 class=" u-tspace--8">
+	  	<a class="title is-small is-bold" href="#cartosourcegeojson">carto.source.GeoJSON</a>
+    </h5>
+
+    
+    
+
+    
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+
+
+    <!-- Format ID -->
+    
+    
+    <!-- End Format ID -->
+
+	<h5 class=" u-tspace--8">
+	  	<a class="title is-small is-bold" href="#cartosourcesql">carto.source.SQL</a>
+    </h5>
+
+    
+    
+
+    
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+
+
+
+    
+
+	
+	    
+    	
+			
+		
+
+
+
+    
+
+	
+</nav>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="grid-cell grid-cell--col10 content grid-cell--col12--tablet">
+      <div class="wrap-block">
+    <div id="introduction" class="content-block">
+        <h2>Introduction</h2>
+        <p class="text is-caption u-vspace--24">CARTO.gl is a ..</p>
+    </div>
+    <div class="console-block u-tspace--24 desktop">
+    </div>
+</div>
+
+
+
+
+
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+
+
+
+    <div class="wrap-block u-tspace--32">
+        <div class="content-block content-block--parent">
+            <!-- NAME -->
+            <h2 id="cartoerror">
+            CartoError
+            </h2>
+                        
+            <!-- DESCRIPTION -->
+            
+            
+<p>
+    
+    
+    Represents an error in the carto library.
+    
+    
+</p>
+ 
+
+            <!-- PARAMS -->
+            
+            
+
+            <!-- PROPERTIES -->
+            
+            
+<h5 class="title is-small title--bPadding">Arguments</h5>
+<div class="paramsTable-wrapper">
+<table class="paramsTable">
+    <thead>
+        <tr>
+            <th><h5 class="title is-small is-regular">Name</h5></th>
+            <th><h5 class="title is-small is-regular">Description</h5></th>
+        </tr>
+    </thead>
+    <tbody>
+
+    
+    <!-- Remove nulls in params hack -->
+    
+    <!-- End of remove nulls in params hack -->
+        <tr>
+            <td class="tdParams"><span class="params">message</span></td>
+            <td class="tdParams">
+
+                
+                    <!-- Remove nulls in params hack -->
+                    
+                        <span class="params--light">string</span>
+                        <p class="text is-small u-tspace--4"></p>
+                    
+                    <!-- End of remove nulls in params hack -->
+                
+            </td>
+        </tr>
+
+    
+    
+    <!-- Remove nulls in params hack -->
+    
+    <!-- End of remove nulls in params hack -->
+        <tr>
+            <td class="tdParams"><span class="params">name</span></td>
+            <td class="tdParams">
+
+                
+                    <!-- Remove nulls in params hack -->
+                    
+                        <span class="params--light">string</span>
+                        <p class="text is-small u-tspace--4"></p>
+                    
+                    <!-- End of remove nulls in params hack -->
+                
+            </td>
+        </tr>
+
+    
+    
+    <!-- Remove nulls in params hack -->
+    
+    <!-- End of remove nulls in params hack -->
+        <tr>
+            <td class="tdParams"><span class="params">origin</span></td>
+            <td class="tdParams">
+
+                
+                    <!-- Remove nulls in params hack -->
+                    
+                        <span class="params--light">string</span>
+                        <p class="text is-small u-tspace--4"></p>
+                    
+                    <!-- End of remove nulls in params hack -->
+                
+            </td>
+        </tr>
+
+    
+    
+    <!-- Remove nulls in params hack -->
+    
+    <!-- End of remove nulls in params hack -->
+        <tr>
+            <td class="tdParams"><span class="params">originalError</span></td>
+            <td class="tdParams">
+
+                
+                    <!-- Remove nulls in params hack -->
+                    
+                        <span class="params--light">object</span>
+                        <p class="text is-small u-tspace--4"></p>
+                    
+                    <!-- End of remove nulls in params hack -->
+                
+            </td>
+        </tr>
+
+    
+    
+    <!-- Remove nulls in params hack -->
+    
+    <!-- End of remove nulls in params hack -->
+        <tr>
+            <td class="tdParams"><span class="params">stack</span></td>
+            <td class="tdParams">
+
+                
+                    <!-- Remove nulls in params hack -->
+                    
+                        <span class="params--light">object</span>
+                        <p class="text is-small u-tspace--4"></p>
+                    
+                    <!-- End of remove nulls in params hack -->
+                
+            </td>
+        </tr>
+
+    
+    
+    <!-- Remove nulls in params hack -->
+    
+    <!-- End of remove nulls in params hack -->
+        <tr>
+            <td class="tdParams"><span class="params">type</span></td>
+            <td class="tdParams">
+
+                
+                    <!-- Remove nulls in params hack -->
+                    
+                        <span class="params--light">string</span>
+                        <p class="text is-small u-tspace--4"></p>
+                    
+                    <!-- End of remove nulls in params hack -->
+                
+            </td>
+        </tr>
+
+    
+    
+    </tbody>
+</table>
+</div>
+
+
+            <!-- Returns and Type -->
+            
+            
+
+
+
+            <!-- Extends -->
+            
+             
+        </div>
+
+        <div class="console-block console-block--parent u-tspace--24 desktop">
+
+            
+
+        </div>
+    </div> 
+
+<!--EVENTS -->
+
+
+
+
+<!-- EVENTS -->
+
+
+
+<!-- METHODS -->
+
+
+
+
+
+
+
+
+
+
+<!-- METHODS -->
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+
+    <!-- Format ID -->
+    
+    
+    <!-- End Format ID -->
+
+    <div class="wrap-block u-tspace--32">
+        <div class="content-block content-block--parent">
+            <!-- NAME -->
+            <h2 id="cartosourcebase">
+            
+            carto.source.Base
+            </h2>
+                        
+            <!-- DESCRIPTION -->
+            
+            
+<p>
+    
+    
+    Base data source object.
+    
+    
+</p>
+
+<p>
+    
+    
+    The methods listed in the 
+    
+    
+    
+      <a href="#cartosourcebase" class="is-semibold is-DocsGreen">source.Base</a>
+  	
+    
+    
+     object are availiable in all source objects.
+    
+    
+</p>
+
+<p>
+    
+    
+    Use a source to reference the data used in a 
+    
+    
+    
+      <a href="#cartolayerbase" class="is-semibold is-DocsGreen">layer</a>
+  	
+    
+    
+    .
+    
+    
+</p>
+
+<p>
+    
+    
+      <a href="#cartosourcebase" class="is-semibold is-DocsGreen">carto.source.Base</a>
+  	
+    
+    
+     should not be used directly use 
+    
+    
+    
+      <a href="#cartosourcedataset" class="is-semibold is-DocsGreen">carto.source.Dataset</a>
+  	
+    
+    
+    , 
+    
+    
+    
+      <a href="#cartosourcesql" class="is-semibold is-DocsGreen">carto.source.SQL</a>
+  	
+    
+    
+     of 
+    
+    
+    
+      <a href="#cartosourcegeojson" class="is-semibold is-DocsGreen">carto.source.GeoJSON</a>
+  	
+    
+    
+     instead.
+    
+    
+</p>
+ 
+
+            <!-- PARAMS -->
+            
+            
+
+            <!-- Returns and Type -->
+            
+            
+
+
+
+            <!-- Extends -->
+            
+            
+        </div>
+
+        <div class="console-block console-block--parent u-tspace--24 desktop">
+
+            
+
+        </div>
+    </div> 
+
+<!--EVENTS -->
+
+
+
+
+<!-- EVENTS -->
+
+
+
+<!-- METHODS -->
+
+
+
+
+
+
+
+
+
+
+<!-- METHODS -->
+
+
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+
+    <!-- Format ID -->
+    
+    
+    <!-- End Format ID -->
+
+    <div class="wrap-block u-tspace--32">
+        <div class="content-block content-block--parent">
+            <!-- NAME -->
+            <h2 id="cartosourcedataset">
+            
+            carto.source.Dataset
+            </h2>
+                        
+            <!-- DESCRIPTION -->
+            
+            
+<p>
+    
+    
+    A dataset defines the data that will be displayed in a layer and is equivalent
+to a table in the server.
+    
+    
+</p>
+
+<p>
+    
+    
+    If you have a table named 
+    
+    
+    
+    	<code>european_cities</code>
+    
+    
+    
+     in your CARTO account you could load all the
+data in a layer using a 
+    
+    
+    
+    	<code>carto.Dataset</code>
+    
+    
+    
+    . 
+    
+    
+</p>
+
+<p>
+    
+    
+    If you want to load data applying a SQL query see 
+    
+    
+    
+      <a href="#cartosourcesql" class="is-semibold is-DocsGreen">carto.source.SQL</a>
+  	
+    
+    
+    .
+    
+    
+</p>
+
+<p>
+    
+    
+    Since tables in the server are protected you must provide valid credentials in order to get access to the data.
+This can be done 
+    
+    
+    
+      <a href="#cartosetdefaultauth" class="is-semibold is-DocsGreen">setting the default auth</a>
+  	
+    
+    
+     in the carto object or providing an 
+    
+    
+    
+    	<code>auth</code>
+    
+    
+    
+     
+object with your username and apiKey.
+    
+    
+</p>
+
+<p>
+    
+    
+    If your server is not hosted by CARTO you must add a third parameter that includes the serverURL.
+    
+    
+</p>
+ 
+
+            <!-- PARAMS -->
+            
+            
+
+    <h5 class="title title--bPadding u-vspace--12">
+        Parameters
+    </h5>
+
+<div class="paramsTable-wrapper">
+<table class="paramsTable">
+    <thead>
+        <tr>
+            <th><span class="title is-small is-regular">Name</span></th>
+            <th><span class="title is-small is-regular">Description</span></th>
+        </tr>
+    </thead>
+    <tbody>
+
+    
+    <!-- Remove nulls in params hack -->
+    
+    <!-- End of remove nulls in params hack -->
+        <tr>
+            <td class="tdParams"><span class="params">tableName</span></td>
+            <td class="tdParams">
+
+                
+                    <!-- Remove nulls in params hack -->
+                    
+                        <span class="params--light">string</span>
+                        <p class="text is-small u-tspace--4">The name of an existing table</p>
+                    
+                    <!-- End of remove nulls in params hack -->
+                
+            </td>
+        </tr>
+
+    
+    
+    <!-- Remove nulls in params hack -->
+    
+    <!-- End of remove nulls in params hack -->
+        <tr>
+            <td class="tdParams"><span class="params">auth</span></td>
+            <td class="tdParams tdParams--noPadding">
+
+                
+                    
+                    <table class="paramsTable subparamsTable">
+    <thead>
+        <tr>
+            <th><span class="title is-small is-regular">Name</span></th>
+            <th><span class="title is-small is-regular">Description</span></th>
+        </tr>
+    </thead>
+    <tbody>
+    
+        <tr>
+            <td class="tdParams"><span class="params">auth.apiKey</span></td>
+            <td class="tdParams">
+                <span class="params--light">string</span>
+                <p class="text is-small u-tspace--4">API key used to authenticate against CARTO</p>
+            </td>
+        </tr>
+    
+        <tr>
+            <td class="tdParams"><span class="params">auth.user</span></td>
+            <td class="tdParams">
+                <span class="params--light">string</span>
+                <p class="text is-small u-tspace--4">Name of the user</p>
+            </td>
+        </tr>
+    
+    </tbody>
+</table>
+                
+            </td>
+        </tr>
+
+    
+    
+    <!-- Remove nulls in params hack -->
+    
+    <!-- End of remove nulls in params hack -->
+        <tr>
+            <td class="tdParams"><span class="params">config</span></td>
+            <td class="tdParams tdParams--noPadding">
+
+                
+                    
+                    <table class="paramsTable subparamsTable">
+    <thead>
+        <tr>
+            <th><span class="title is-small is-regular">Name</span></th>
+            <th><span class="title is-small is-regular">Description</span></th>
+        </tr>
+    </thead>
+    <tbody>
+    
+        <tr>
+            <td class="tdParams"><span class="params">config.serverURL</span></td>
+            <td class="tdParams">
+                <span class="params--light">string</span>
+                <p class="text is-small u-tspace--4">URL of the CARTO Maps API server</p>
+            </td>
+        </tr>
+    
+    </tbody>
+</table>
+                
+            </td>
+        </tr>
+
+    
+    
+    </tbody>
+</table>
+</div>
+
+
+            <!-- Returns and Type -->
+            
+            
+
+
+
+            <!-- Extends -->
+            
+            
+    <!-- Format ID -->
+    
+    
+    <!-- End Format ID -->
+    <h3 class="title is-subheader title--bPadding u-vspace--12 u-tspace--48">Extends</h3>
+
+    <a href="#cartosourcebase" class="title is-caption is-semibold is-DocsGreen">
+	    carto.source.Base
+    </a>
+
+        </div>
+
+        <div class="console-block console-block--parent u-tspace--24 ">
+
+            
+            
+                
+                <code class="example-title">Example</code>
+
+<div id="cartosourcedataset-1">
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">source</span><span class="p">.</span><span class="nx">Dataset</span><span class="p">(</span><span class="s1">'european_cities'</span><span class="p">,</span> <span class="p">{</span>
+  <span class="na">apiKey</span><span class="p">:</span> <span class="s1">'YOUR_API_KEY_HERE'</span><span class="p">,</span>
+  <span class="na">user</span><span class="p">:</span> <span class="s1">'YOUR_USERNAME_HERE'</span>
+<span class="p">});</span>
+	</code></pre></figure>
+</div>
+
+<div class="example-clip clip u-tspace--16" data-clipboard-target="#cartosourcedataset-">
+	<span class="example-clipText title is-small is-txtWhite">CLICK TO COPY</span>
+</div>
+            
+            
+
+        </div>
+    </div> 
+
+<!--EVENTS -->
+
+
+
+
+<!-- EVENTS -->
+
+
+<div class="wrap-block">
+<div class="content-block content-block--title">
+    <h3 class="title is-subheader istitle--bPadding u-vspace--12 u-tspace--48 border-top-middle">Events</h3>
+</div>
+</div>
+
+  
+
+    <div class="wrap-block">
+        <div class="content-block">
+            
+            <h4 class="title is-subtitle is-middle u-vspace--4" id="#">
+                
+                
+                <!-- Remove nulls in params hack -->
+
+<!-- End of remove nulls in params hack -->
+
+(
+
+
+  <span class="params">tableName</span>
+  
+  ,
+  
+
+  <span class="params">auth</span>
+  
+  ,
+  
+
+  <span class="params">config</span>
+  
+
+
+)
+
+
+            </h4>
+
+            <!-- Description -->
+            
+             
+
+            <!-- Returns and Type -->
+            
+            <h5 class="title is-middle u-vspace--4 u-tspace--12 is-regular">Type</h5>
+            
+                <p></p>
+            
+        </div>
+
+        <div class="console-block u-tspace--24 desktop">
+        </div>
+    </div>
+
+
+
+
+
+<!-- METHODS -->
+
+
+
+
+
+
+
+
+
+
+<!-- METHODS -->
+
+
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+
+    <!-- Format ID -->
+    
+    
+    <!-- End Format ID -->
+
+    <div class="wrap-block u-tspace--32">
+        <div class="content-block content-block--parent">
+            <!-- NAME -->
+            <h2 id="cartosourcegeojson">
+            
+            carto.source.GeoJSON
+            </h2>
+                        
+            <!-- DESCRIPTION -->
+            
+            
+<p>
+    
+    
+    Create a carto.source.GeoJSON.
+    
+    
+</p>
+ 
+
+            <!-- PARAMS -->
+            
+            
+
+    <h5 class="title title--bPadding u-vspace--12">
+        Parameters
+    </h5>
+
+<div class="paramsTable-wrapper">
+<table class="paramsTable">
+    <thead>
+        <tr>
+            <th><span class="title is-small is-regular">Name</span></th>
+            <th><span class="title is-small is-regular">Description</span></th>
+        </tr>
+    </thead>
+    <tbody>
+
+    
+    <!-- Remove nulls in params hack -->
+    
+    <!-- End of remove nulls in params hack -->
+        <tr>
+            <td class="tdParams"><span class="params">data</span></td>
+            <td class="tdParams">
+
+                
+                    <!-- Remove nulls in params hack -->
+                    
+                        <span class="params--light">object</span>
+                        <p class="text is-small u-tspace--4">A GeoJSON data object</p>
+                    
+                    <!-- End of remove nulls in params hack -->
+                
+            </td>
+        </tr>
+
+    
+    
+    </tbody>
+</table>
+</div>
+
+
+            <!-- Returns and Type -->
+            
+            
+
+
+
+            <!-- Extends -->
+            
+            
+    <!-- Format ID -->
+    
+    
+    <!-- End Format ID -->
+    <h3 class="title is-subheader title--bPadding u-vspace--12 u-tspace--48">Extends</h3>
+
+    <a href="#cartosourcebase" class="title is-caption is-semibold is-DocsGreen">
+	    carto.source.Base
+    </a>
+
+        </div>
+
+        <div class="console-block console-block--parent u-tspace--24 ">
+
+            
+            
+                
+                <code class="example-title">Example</code>
+
+<div id="cartosourcegeojson-1">
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">source</span><span class="p">.</span><span class="nx">GeoJSON</span><span class="p">({</span>
+  <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"Feature"</span><span class="p">,</span>
+  <span class="s2">"geometry"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"Point"</span><span class="p">,</span>
+    <span class="s2">"coordinates"</span><span class="p">:</span> <span class="p">[</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span> <span class="p">]</span>
+  <span class="p">},</span>
+  <span class="s2">"properties"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="s2">"cartodb_id"</span><span class="p">:</span> <span class="mi">1</span>
+  <span class="p">}</span>
+<span class="p">});</span>
+	</code></pre></figure>
+</div>
+
+<div class="example-clip clip u-tspace--16" data-clipboard-target="#cartosourcegeojson-">
+	<span class="example-clipText title is-small is-txtWhite">CLICK TO COPY</span>
+</div>
+            
+            
+
+        </div>
+    </div> 
+
+<!--EVENTS -->
+
+
+
+
+<!-- EVENTS -->
+
+
+<div class="wrap-block">
+<div class="content-block content-block--title">
+    <h3 class="title is-subheader istitle--bPadding u-vspace--12 u-tspace--48 border-top-middle">Events</h3>
+</div>
+</div>
+
+  
+
+    <div class="wrap-block">
+        <div class="content-block">
+            
+            <h4 class="title is-subtitle is-middle u-vspace--4" id="#">
+                
+                
+                <!-- Remove nulls in params hack -->
+
+<!-- End of remove nulls in params hack -->
+
+(
+
+
+  <span class="params">data</span>
+  
+
+
+)
+
+
+            </h4>
+
+            <!-- Description -->
+            
+             
+
+            <!-- Returns and Type -->
+            
+            <h5 class="title is-middle u-vspace--4 u-tspace--12 is-regular">Type</h5>
+            
+                <p></p>
+            
+        </div>
+
+        <div class="console-block u-tspace--24 desktop">
+        </div>
+    </div>
+
+
+
+
+
+<!-- METHODS -->
+
+
+
+
+
+
+
+
+
+
+<!-- METHODS -->
+
+
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+
+    <!-- Format ID -->
+    
+    
+    <!-- End Format ID -->
+
+    <div class="wrap-block u-tspace--32">
+        <div class="content-block content-block--parent">
+            <!-- NAME -->
+            <h2 id="cartosourcesql">
+            
+            carto.source.SQL
+            </h2>
+                        
+            <!-- DESCRIPTION -->
+            
+            
+<p>
+    
+    
+    A SQL defines the data that will be displayed in a layer.
+    
+    
+</p>
+
+<p>
+    
+    
+    Imagine you have a table named 
+    
+    
+    
+    	<code>european_cities</code>
+    
+    
+    
+     and you only want to download data from european cities with population > 100000
+    
+    
+</p>
+
+<p>
+    
+</p>
+
+<p>
+    
+    
+    This only downloads the data you need from the server reducing data usage. 
+    
+    
+</p>
+
+<p>
+    
+    
+    If you need all the data see 
+    
+    
+    
+      <a href="#cartosourcedataset" class="is-semibold is-DocsGreen">carto.source.Dataset</a>
+  	
+    
+</p>
+
+<p>
+    
+    
+    Since tables in the server are protected you must provide valid credentials in order to get access to the data.
+This can be done 
+    
+    
+    
+      <a href="#cartosetdefaultauth" class="is-semibold is-DocsGreen">setting the default auth</a>
+  	
+    
+    
+     in the carto object or providing an 
+    
+    
+    
+    	<code>auth</code>
+    
+    
+    
+     
+object with your username and apiKey.
+    
+    
+</p>
+
+<p>
+    
+    
+    If your server is not hosted by CARTO you must add a third parameter that includes the serverURL.
+    
+    
+</p>
+ 
+
+            <!-- PARAMS -->
+            
+            
+
+    <h5 class="title title--bPadding u-vspace--12">
+        Parameters
+    </h5>
+
+<div class="paramsTable-wrapper">
+<table class="paramsTable">
+    <thead>
+        <tr>
+            <th><span class="title is-small is-regular">Name</span></th>
+            <th><span class="title is-small is-regular">Description</span></th>
+        </tr>
+    </thead>
+    <tbody>
+
+    
+    <!-- Remove nulls in params hack -->
+    
+    <!-- End of remove nulls in params hack -->
+        <tr>
+            <td class="tdParams"><span class="params">query</span></td>
+            <td class="tdParams">
+
+                
+                    <!-- Remove nulls in params hack -->
+                    
+                        <span class="params--light">string</span>
+                        <p class="text is-small u-tspace--4">A SQL query containing a SELECT statement</p>
+                    
+                    <!-- End of remove nulls in params hack -->
+                
+            </td>
+        </tr>
+
+    
+    
+    <!-- Remove nulls in params hack -->
+    
+    <!-- End of remove nulls in params hack -->
+        <tr>
+            <td class="tdParams"><span class="params">auth</span></td>
+            <td class="tdParams tdParams--noPadding">
+
+                
+                    
+                    <table class="paramsTable subparamsTable">
+    <thead>
+        <tr>
+            <th><span class="title is-small is-regular">Name</span></th>
+            <th><span class="title is-small is-regular">Description</span></th>
+        </tr>
+    </thead>
+    <tbody>
+    
+        <tr>
+            <td class="tdParams"><span class="params">auth.apiKey</span></td>
+            <td class="tdParams">
+                <span class="params--light">string</span>
+                <p class="text is-small u-tspace--4">API key used to authenticate against CARTO</p>
+            </td>
+        </tr>
+    
+        <tr>
+            <td class="tdParams"><span class="params">auth.user</span></td>
+            <td class="tdParams">
+                <span class="params--light">string</span>
+                <p class="text is-small u-tspace--4">Name of the user</p>
+            </td>
+        </tr>
+    
+    </tbody>
+</table>
+                
+            </td>
+        </tr>
+
+    
+    
+    <!-- Remove nulls in params hack -->
+    
+    <!-- End of remove nulls in params hack -->
+        <tr>
+            <td class="tdParams"><span class="params">config</span></td>
+            <td class="tdParams tdParams--noPadding">
+
+                
+                    
+                    <table class="paramsTable subparamsTable">
+    <thead>
+        <tr>
+            <th><span class="title is-small is-regular">Name</span></th>
+            <th><span class="title is-small is-regular">Description</span></th>
+        </tr>
+    </thead>
+    <tbody>
+    
+        <tr>
+            <td class="tdParams"><span class="params">config.serverURL</span></td>
+            <td class="tdParams">
+                <span class="params--light">string</span>
+                <p class="text is-small u-tspace--4">URL of the CARTO Maps API server</p>
+            </td>
+        </tr>
+    
+    </tbody>
+</table>
+                
+            </td>
+        </tr>
+
+    
+    
+    </tbody>
+</table>
+</div>
+
+
+            <!-- Returns and Type -->
+            
+            
+
+
+
+            <!-- Extends -->
+            
+            
+    <!-- Format ID -->
+    
+    
+    <!-- End Format ID -->
+    <h3 class="title is-subheader title--bPadding u-vspace--12 u-tspace--48">Extends</h3>
+
+    <a href="#cartosourcebase" class="title is-caption is-semibold is-DocsGreen">
+	    carto.source.Base
+    </a>
+
+        </div>
+
+        <div class="console-block console-block--parent u-tspace--24 ">
+
+            
+            
+                
+                <code class="example-title">Example</code>
+
+<div id="cartosourcesql-1">
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">source</span><span class="p">.</span><span class="nx">SQL</span><span class="p">(</span><span class="s1">'SELECT * FROM european_cities'</span><span class="p">,</span> <span class="p">{</span>
+  <span class="na">apiKey</span><span class="p">:</span> <span class="s1">'YOUR_API_KEY_HERE'</span><span class="p">,</span>
+  <span class="na">user</span><span class="p">:</span> <span class="s1">'YOUR_USERNAME_HERE'</span>
+<span class="p">});</span>
+	</code></pre></figure>
+</div>
+
+<div class="example-clip clip u-tspace--16" data-clipboard-target="#cartosourcesql-">
+	<span class="example-clipText title is-small is-txtWhite">CLICK TO COPY</span>
+</div>
+            
+            
+
+        </div>
+    </div> 
+
+<!--EVENTS -->
+
+
+
+
+<!-- EVENTS -->
+
+
+<div class="wrap-block">
+<div class="content-block content-block--title">
+    <h3 class="title is-subheader istitle--bPadding u-vspace--12 u-tspace--48 border-top-middle">Events</h3>
+</div>
+</div>
+
+  
+
+    <div class="wrap-block">
+        <div class="content-block">
+            
+            <h4 class="title is-subtitle is-middle u-vspace--4" id="#">
+                
+                
+                <!-- Remove nulls in params hack -->
+
+<!-- End of remove nulls in params hack -->
+
+(
+
+
+  <span class="params">query</span>
+  
+  ,
+  
+
+  <span class="params">auth</span>
+  
+  ,
+  
+
+  <span class="params">config</span>
+  
+
+
+)
+
+
+            </h4>
+
+            <!-- Description -->
+            
+             
+
+            <!-- Returns and Type -->
+            
+            <h5 class="title is-middle u-vspace--4 u-tspace--12 is-regular">Type</h5>
+            
+                <p></p>
+            
+        </div>
+
+        <div class="console-block u-tspace--24 desktop">
+        </div>
+    </div>
+
+
+
+
+
+<!-- METHODS -->
+
+
+
+
+
+
+
+
+
+
+<!-- METHODS -->
+
+
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+
+
+
+    <!-- Format ID -->
+    
+    
+    <!-- End Format ID -->
+
+    <div class="wrap-block u-tspace--32">
+        <div class="content-block content-block--parent">
+            <!-- NAME -->
+            <h2 id="carto">
+            carto
+            </h2>
+                        
+            <!-- DESCRIPTION -->
+            
+            
+<p>
+    
+    
+    The carto-gl functionality is exposed through the 
+    
+    
+    
+    
+    
+     namespace including:
+    
+    
+</p>
+
+<p>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+</p>
+ 
+
+            <!-- PARAMS -->
+            
+            
+
+            <!-- Returns and Type -->
+            
+            
+
+
+
+            <!-- Extends -->
+            
+            
+        </div>
+
+        <div class="console-block console-block--parent u-tspace--24 desktop">
+
+            
+
+        </div>
+    </div> 
+
+<!--EVENTS -->
+
+
+
+
+<!-- EVENTS -->
+
+
+
+<!-- METHODS -->
+
+
+
+
+
+
+
+
+
+
+<!-- METHODS -->
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+
+
+
+    <!-- Format ID -->
+    
+    
+    <!-- End Format ID -->
+
+    <div class="wrap-block u-tspace--32">
+        <div class="content-block content-block--parent">
+            <!-- NAME -->
+            <h2 id="cartostyleexpressions">
+            carto.style.expressions
+            </h2>
+                        
+            <!-- DESCRIPTION -->
+            
+            
+<p>
+    
+    
+    Expressions are used to define styles, a style is composed of an expression for every configurable attribute.
+ Remember a style has the following attributes:
+    
+    
+</p>
+
+<p>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+</p>
+
+<p>
+    
+    
+    For example the point radius could be styled using the 
+    
+    
+    
+    	<code>number</code>
+    
+    
+    
+     expression:
+    
+    
+</p>
+
+<p>
+    
+</p>
+
+<p>
+    
+    
+    You can evaluate dataset properties inside an expression. Imagine we are representing cities in a map,
+we can set the point width depending on the population using the 
+    
+    
+    
+    	<code>property</code>
+    
+    
+    
+     expression.
+    
+    
+</p>
+
+<p>
+    
+</p>
+
+<p>
+    
+    
+    Multiple expressions can be combined to form more powerful ones,
+for example lets divide the population between a number using the 
+    
+    
+    
+    	<code>div</code>
+    
+    
+    
+     expression to make points smaller:
+    
+    
+</p>
+
+<p>
+    
+</p>
+
+<p>
+    
+    
+    Although expression combination is very powerful, you must be aware of the different types to produce valid combinations.
+For example, the previous example is valid since we assumed that 'population' is a numeric property, it won't be valid if
+it was a categorical property. Each expression defines some restrictions regarding their parameters, particularly, the
+type of their parameters.
+    
+    
+</p>
+
+<p>
+    
+    
+    The most important types are:
+    
+    
+</p>
+
+<p>
+    
+    
+    
+    
+    
+    
+    
+</p>
+ 
+
+            <!-- PARAMS -->
+            
+            
+
+            <!-- Returns and Type -->
+            
+            
+
+
+
+            <!-- Extends -->
+            
+            
+        </div>
+
+        <div class="console-block console-block--parent u-tspace--24 desktop">
+
+            
+
+        </div>
+    </div> 
+
+<!--EVENTS -->
+
+
+
+
+<!-- EVENTS -->
+
+
+
+<!-- METHODS -->
+
+
+
+
+
+
+
+
+
+
+<!-- METHODS -->
+
+
+
+<div class="wrap-block">
+<div class="content-block content-block--title">
+<h3 class="title is-subheader title--bPadding u-tspace--24 border-top-middle">Methods</h3>
+</div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+    
+
+  </div>
+
+  <!-- CONSOLE -->
+  <div class="console desktop" id="console">
+  </div>
+</div>
+   </div>
+    
+    <script src="/documentation/js/vendor.6f9bf2f7.js"></script>
+
+
+    <script src="/documentation/js/hangaralpha.50e6b0df.js"></script>
+    
+    <script src="/documentation/js/pshangaralpha.f796547c.js"></script>
+
+
+    <script src="/documentation/js/main.4715290c.js"></script>
+    
+  </body>
+
+</html>

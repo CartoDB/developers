@@ -1,0 +1,1970 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-20934186-25"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'UA-20934186-25');
+  </script>
+
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Documentation — CARTO</title>
+  <meta name="description" content="Documentation - CARTO
+">
+
+  <link rel="stylesheet" href="/documentation/css/main.f48b4874.css">
+  <link rel="canonical" href="https://carto.com/documentation/data-services-api/reference/">
+  <link rel="alternate" type="application/rss+xml" title="Documentation — CARTO" href="https://carto.com/documentation/feed.xml">
+
+  <meta property="og:title" content="Documentation — CARTO"/>
+  <meta property="og:description" content="Documentation - CARTO
+">
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="/documentation/"/>
+<!--   <meta property="og:image" content="/documentation/img/carto-icon.png"/> -->
+  <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700' rel='stylesheet' type='text/css'>
+  <link href='https://fonts.googleapis.com/css?family=Montserrat:400,500,600,700' rel='stylesheet' type='text/css'>
+  <link href='https://fonts.googleapis.com/css?family=Overpass+Mono:300,400,600,700' rel='stylesheet' type='text/css'>
+</head>
+
+
+  <body class="">
+   <header class="header js-Header is-bgBaseGrey" style="">
+
+  <div class="grid">
+<div class="grid-cell grid-cell--col2"></div>
+<nav class="Navbar js-Navbar grid-cell grid-cell--col8 is-bgBaseGrey">
+  <div class="Navbar-inner">
+    <div class="Navbar-header">
+      <a class="Logo js-Navbar-logo u-rspace--40" href="/documentation/">
+        <div class="Logo--negative">
+          <img src="/documentation/img/logo-developer-center.ae2b8606.svg" class="u-rspace--4">
+        </div>
+        <div class="Logo--positive">
+          <svg width="92px" height="36px" viewBox="0 0 92 36" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+    <g id="Logo-Scale-Positive" transform="translate(-162.000000, -282.000000)" fill="#162945">
+      <g id="logo_carto_p_36" transform="translate(162.000000, 282.000000)">
+          <path d="M74,36 C83.9411255,36 92,27.9411255 92,18 C92,8.0588745 83.9411255,0 74,0 C64.0588745,0 56,8.0588745 56,18 C56,27.9411255 64.0588745,36 74,36 Z" id="halo" fill-opacity="0.100000001"></path>
+          <path d="M6.25280899,23.981602 C8.76747566,23.981602 10.220757,22.882802 11.2984713,21.390402 L8.9144367,19.684802 C8.22861851,20.521202 7.52647133,21.078802 6.33445401,21.078802 C4.73421159,21.078802 3.60751029,19.734002 3.60751029,18.012002 L3.60751029,17.979202 C3.60751029,16.306402 4.73421159,14.928802 6.33445401,14.928802 C7.4284973,14.928802 8.1796315,15.470002 8.83279168,16.273602 L11.2168263,14.420402 C10.204428,13.026402 8.70215964,12.042402 6.36711202,12.042402 C2.9053631,12.042402 0.358038428,14.666402 0.358038428,18.012002 L0.358038428,18.044802 C0.358038428,21.472402 2.98700813,23.981602 6.25280899,23.981602 L6.25280899,23.981602 Z M16.732047,23.752002 L20.0468349,23.752002 L20.8632851,21.685602 L25.2884453,21.685602 L26.1048955,23.752002 L29.5013284,23.752002 L24.6352851,12.190002 L21.5817613,12.190002 L16.732047,23.752002 Z M21.7940384,19.209202 L23.0840297,15.962002 L24.357692,19.209202 L21.7940384,19.209202 Z M35.6697093,23.752002 L38.8375361,23.752002 L38.8375361,20.275202 L40.2418305,20.275202 L42.5442201,23.752002 L46.1855881,23.752002 L43.4586443,19.750402 C44.8792677,19.143602 45.810021,17.979202 45.810021,16.208002 L45.810021,16.175202 C45.810021,15.043602 45.4671119,14.174402 44.7976227,13.502002 C44.0301595,12.731202 42.8218132,12.272002 41.0746097,12.272002 L35.6697093,12.272002 L35.6697093,23.752002 Z M38.8375361,17.782402 L38.8375361,15.010802 L40.9276487,15.010802 C41.9727049,15.010802 42.6421941,15.470002 42.6421941,16.388402 L42.6421941,16.421202 C42.6421941,17.257602 42.005363,17.782402 40.9439777,17.782402 L38.8375361,17.782402 Z M55.2605317,23.752002 L58.4283585,23.752002 L58.4283585,15.060002 L61.8574495,15.060002 L61.8574495,12.272002 L51.8477698,12.272002 L51.8477698,15.060002 L55.2605317,15.060002 L55.2605317,23.752002 Z M74,24 C77.3137085,24 80,21.3137085 80,18 C80,14.6862915 77.3137085,12 74,12 C70.6862915,12 68,14.6862915 68,18 C68,21.3137085 70.6862915,24 74,24 Z" id="logotype"></path>
+      </g>
+    </g>
+  </g>
+</svg>
+
+        </div>
+      </a>
+
+  <div class="Navbar-buttonMenu js-Navbar-button">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+
+<!--Navbar mobile -->
+  <div class="NavbarMobile js-Navbar js-Navbar-mobile">
+    <ul class="NavbarMobile-collapse js-ScrollbarY">
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/" class="Navbar-link">
+          <span class="title u-negative">Overview</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/guides/quickstart/" class="Navbar-link">
+          <span class="title u-negative">Guides</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/reference/" class="Navbar-link">
+          <span class="title u-negative">Reference</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/examples/" class="Navbar-link">
+          <span class="title u-negative">Examples</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/support/" class="Navbar-link">
+          <span class="title u-negative">Support</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <div class="Navbar-buttonMenu ctas-menu desktopTablet">
+      <ul class="Navbar-list u-tspace--8">
+        <li class="Navbar-item">
+          <a href="/documentation/" class="Navbar-link title is-regular is-small">
+          Docs
+          <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"> <polygon id="Chevron" fill="#FFFFFF" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon> </svg>
+          </a>
+        </li>
+    
+        <li class="Navbar-item">
+          <a href="/documentation/fundamentals/" class="Navbar-link title is-regular is-small">
+            Fundamentals
+            <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"> <polygon id="Chevron" fill="#FFFFFF" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon> </svg>
+          </a>
+        </li>
+        <li><a class="is-txtWhite is-regular" href="https://carto.com/pricing/"><span>Request API Key</span></a></li>
+        <li class="u-lspace--24"><input placeholder="Search in docs…" type="search" id="Search" class="Search-input js-Search-input"></li>
+      </ul>
+  </div>
+
+  <!-- End Navbar mobile -->
+</nav>
+</div>
+
+  
+     
+      
+<div class="small-header bgSoftGrey">
+    <div class="grid container u-noPadding">
+      <div class="grid-cell grid-cell--col10">
+        <h1 class="title is-subheader u-vspace--12">
+          <a href="/documentation/data-services-api/" class="u-lspace--8">Data Services API v2</a>
+        </h1>
+        <p class="is-caption is-txtSoftGrey u-vspace--40">Geocode your data and perform trade area analysis.</p>
+      </div>
+      
+      <div class="grid-cell grid-cell--col12">
+        <div class="Navbar-collapse menu-subhome">
+          <ul class="Navbar-list grid-cell--col10">
+            <!-- OVERVIEW TAB -->
+            
+            <li class="Navbar-item ">
+              <a href="/documentation/data-services-api/" class="Navbar-link title is-caption is-regular">Overview</a>
+            </li>
+            <!-- GUIDES TAB -->
+            
+            
+            
+            <li class="Navbar-item ">
+              <a href="/documentation/data-services-api/guides/overview/" class="Navbar-link title is-caption is-regular">Guides</a>
+            </li>
+            
+            
+            <!-- REFERENCE TAB -->
+            
+            
+            <li class="Navbar-item is-currentBlack">
+              <a href="/documentation/data-services-api/reference/" class="Navbar-link title is-caption is-regular">Reference</a>
+            </li>
+            
+
+            <!-- EXAMPLES TAB -->
+            
+            
+            
+            <!-- SUPPORT TAB -->
+            
+            
+            
+            <li class="Navbar-item ">
+              <a href="/documentation/data-services-api/support/quota-information/" class="Navbar-link title is-caption is-regular">Support</a>
+            </li>
+            
+          </ul>
+      </div>
+      
+    </div>
+  </div>
+  
+</header>
+
+
+
+   <div class="grid grid-wrapper">
+    <div class="grid grid-wrapper">
+  <!-- SIDEBAR -->
+  <div class="grid-cell grid-cell--col2 sidebar desktopTablet">
+  </div>
+
+  <!-- CONTENT -->
+  <div class="grid-cell grid-cell--col10 content grid-cell--col12--tablet">
+  	
+  		
+		
+  			## Geocoding Functions
+
+<p>The <a href="https://carto.com/data/geocoder-api/">geocoder</a> functions allow you to match your data with geometries on your map. This geocoding service can be used programatically to geocode datasets via the CARTO SQL API. It is fed from <em>Open Data</em> and it serves geometries for countries, provinces, states, cities, postal codes, IP addresses and street addresses. CARTO provides functions for several different categories of geocoding through the Data Services API.</p>
+
+<p><em><strong>This service is subject to quota limitations and extra fees may apply</strong>. View the <a href="https://carto.com/docs/carto-engine/dataservices-api/quota-information/">Quota Information</a> section for details and recommendations about to quota consumption.</em></p>
+
+<p>The following example displays how to geocode a single country:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>https://<span class="o">{</span>username<span class="o">}</span>.carto.com/api/v2/sql?q<span class="o">=</span>SELECT cdb_geocode_admin0_polygon<span class="o">(</span><span class="s1">'USA'</span><span class="o">)</span>&amp;api_key<span class="o">={</span>api_key<span class="o">}</span>
+</code></pre></div></div>
+
+<p>In order to geocode an existent CARTO dataset, an SQL UPDATE statement must be used to populate the geometry column in the dataset with the results of the Data Services API. For example, if the column where you are storing the country names for each one of our rows is called <code class="highlighter-rouge">country_column</code>, run the following statement in order to geocode the dataset:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>https://<span class="o">{</span>username<span class="o">}</span>.carto.com/api/v2/sql?q<span class="o">=</span>UPDATE <span class="o">{</span>tablename<span class="o">}</span> SET the_geom <span class="o">=</span> cdb_geocode_admin0_polygon<span class="o">(</span><span class="s1">'USA'</span><span class="o">)</span>&amp;api_key<span class="o">={</span>api_key<span class="o">}</span>
+</code></pre></div></div>
+
+<p>Notice that you can make use of Postgres or PostGIS functions in your Data Services API requests, as the result is a geometry that can be handled by the system. For example, suppose you need to retrieve the centroid of a specific country, you can wrap the resulting geometry from the geocoder functions inside the PostGIS <code class="highlighter-rouge">ST_Centroid</code> function:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>https://<span class="o">{</span>username<span class="o">}</span>.carto.com/api/v2/sql?q<span class="o">=</span>UPDATE <span class="o">{</span>tablename<span class="o">}</span> SET the_geom <span class="o">=</span> ST_Centroid<span class="o">(</span>cdb_geocode_admin0_polygon<span class="o">(</span><span class="s1">'USA'</span><span class="o">))</span>&amp;api_key<span class="o">={</span>api_key<span class="o">}</span>
+</code></pre></div></div>
+
+<p>The following geocoding functions are available, grouped by categories.</p>
+
+<h3 id="country-geocoder">Country Geocoder</h3>
+
+<p>This function geocodes your data into country border geometries. It recognizes the names of the different countries either by different synonyms (such as their English name or their endonym), or by ISO (ISO2 or ISO3) codes.</p>
+
+<h4 id="cdb_geocode_admin0polygon_country_name-text">cdb_geocode_admin0<em>polygon(_country_name text</em>)</h4>
+
+<p>Geocodes the text name of a country into a country_name geometry, displayed as polygon data.</p>
+
+<h5 id="arguments">Arguments</h5>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="highlighter-rouge">country_name</code></td>
+      <td><code class="highlighter-rouge">text</code></td>
+      <td>Name of the country</td>
+    </tr>
+  </tbody>
+</table>
+
+<h5 id="returns">Returns</h5>
+
+<p>Geometry (polygon, EPSG 4326) or null</p>
+
+<h5 id="example">Example</h5>
+
+<h6 id="update-the-geometry-of-a-table-to-geocode-it">Update the geometry of a table to geocode it</h6>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>UPDATE <span class="o">{</span>tablename<span class="o">}</span> SET the_geom <span class="o">=</span> cdb_geocode_admin0_polygon<span class="o">({</span>country_column<span class="o">})</span>
+</code></pre></div></div>
+
+<h6 id="insert-a-geocoded-row-into-a-table">Insert a geocoded row into a table</h6>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>INSERT INTO <span class="o">{</span>tablename<span class="o">}</span> <span class="o">(</span>the_geom<span class="o">)</span> SELECT cdb_geocode_admin0_polygon<span class="o">(</span><span class="s1">'France'</span><span class="o">)</span>
+</code></pre></div></div>
+
+<h3 id="level-1-administrative-regions-geocoder">Level-1 Administrative Regions Geocoder</h3>
+
+<p>This function geocodes your data into polygon geometries for <a href="https://en.wikipedia.org/wiki/Table_of_administrative_divisions_by_country">Level 1</a>, or <a href="https://en.wikipedia.org/wiki/NUTS_1_statistical_regions_of_England">NUTS-1</a>, administrative divisions (or units) of countries. For example, a “state” in the United States, “départements” in France, or an autonomous community in Spain.</p>
+
+<h4 id="cdb_geocode_admin1polygon_admin1_name-text">cdb_geocode_admin1<em>polygon(_admin1_name text</em>)</h4>
+
+<p>Geocodes the name of the province/state into a Level-1 administrative region, displayed as a polygon geometry.</p>
+
+<h5 id="arguments-1">Arguments</h5>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="highlighter-rouge">admin1_name</code></td>
+      <td><code class="highlighter-rouge">text</code></td>
+      <td>Name of the province/state</td>
+    </tr>
+  </tbody>
+</table>
+
+<h5 id="returns-1">Returns</h5>
+
+<p>Geometry (polygon, EPSG 4326) or null</p>
+
+<h5 id="example-1">Example</h5>
+
+<h6 id="update-the-geometry-of-a-table-to-geocode-it-1">Update the geometry of a table to geocode it</h6>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>UPDATE <span class="o">{</span>tablename<span class="o">}</span> SET the_geom <span class="o">=</span> cdb_geocode_admin1_polygon<span class="o">({</span>province_column<span class="o">})</span>
+</code></pre></div></div>
+
+<h6 id="insert-a-geocoded-row-into-a-table-1">Insert a geocoded row into a table</h6>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>INSERT INTO <span class="o">{</span>tablename<span class="o">}</span> <span class="o">(</span>the_geom<span class="o">)</span> SELECT cdb_geocode_admin1_polygon<span class="o">(</span><span class="s1">'Alicante'</span><span class="o">)</span>
+</code></pre></div></div>
+
+<h4 id="cdb_geocode_admin1polygon_admin1_name-text-country_name-text">cdb_geocode_admin1<em>polygon(_admin1_name text, country_name text</em>)</h4>
+
+<p>Geocodes the name of the province/state for a specified country into a Level-1 administrative region, displayed as a polygon geometry.</p>
+
+<h5 id="arguments-2">Arguments</h5>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="highlighter-rouge">admin1_name</code></td>
+      <td><code class="highlighter-rouge">text</code></td>
+      <td>Name of the province/state</td>
+    </tr>
+    <tr>
+      <td><code class="highlighter-rouge">country_name</code></td>
+      <td><code class="highlighter-rouge">text</code></td>
+      <td>Name of the country in which the province/state is located</td>
+    </tr>
+  </tbody>
+</table>
+
+<h5 id="returns-2">Returns</h5>
+
+<p>Geometry (polygon, EPSG 4326) or null</p>
+
+<h5 id="example-2">Example</h5>
+
+<h6 id="update-the-geometry-of-a-table-to-geocode-it-2">Update the geometry of a table to geocode it</h6>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>UPDATE <span class="o">{</span>tablename<span class="o">}</span> SET the_geom <span class="o">=</span> cdb_geocode_admin1_polygon<span class="o">({</span>province_column<span class="o">}</span>, <span class="o">{</span>country_column<span class="o">})</span>
+</code></pre></div></div>
+<h6 id="insert-a-geocoded-row-into-a-table-2">Insert a geocoded row into a table</h6>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>INSERT INTO <span class="o">{</span>tablename<span class="o">}</span> <span class="o">(</span>the_geom<span class="o">)</span> SELECT cdb_geocode_admin1_polygon<span class="o">(</span><span class="s1">'Alicante'</span>, <span class="s1">'Spain'</span><span class="o">)</span>
+</code></pre></div></div>
+
+<h3 id="city-geocoder">City Geocoder</h3>
+
+<p>This function geocodes your data into point geometries for names of cities. It is recommended to use geocoding functions that require more defined parameters — this returns more accurate results when several cities have the same name. <em>If there are duplicate results for a city name, the city name with the highest population will be returned.</em></p>
+
+<h4 id="cdb_geocode_namedplace_pointcity_name-text">cdb_geocode_namedplace_point(<em>city_name text</em>)</h4>
+
+<p>Geocodes the text name of a city into a named place geometry, displayed as point data.</p>
+
+<h5 id="arguments-3">Arguments</h5>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="highlighter-rouge">city_name</code></td>
+      <td><code class="highlighter-rouge">text</code></td>
+      <td>Name of the city</td>
+    </tr>
+  </tbody>
+</table>
+
+<h5 id="returns-3">Returns</h5>
+
+<p>Geometry (point, EPSG 4326) or null</p>
+
+<h5 id="example-3">Example</h5>
+
+<h6 id="select">Select</h6>
+
+<h6 id="update-the-geometry-of-a-table-to-geocode-it-3">Update the geometry of a table to geocode it</h6>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>UPDATE <span class="o">{</span>tablename<span class="o">}</span> SET the_geom <span class="o">=</span> cdb_geocode_namedplace_point<span class="o">({</span>city_column<span class="o">})</span>
+</code></pre></div></div>
+
+<h6 id="insert-a-geocoded-row-into-a-table-3">Insert a geocoded row into a table</h6>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>INSERT INTO <span class="o">{</span>tablename<span class="o">}</span> <span class="o">(</span>the_geom<span class="o">)</span> SELECT cdb_geocode_namedplace_point<span class="o">(</span><span class="s1">'Barcelona'</span><span class="o">)</span>
+</code></pre></div></div>
+
+<h4 id="cdb_geocode_namedplace_pointcity_name-text-country_name-text">cdb_geocode_namedplace_point(<em>city_name text, country_name text</em>)</h4>
+
+<p>Geocodes the text name of a city for a specified country into a named place point geometry.</p>
+
+<h5 id="arguments-4">Arguments</h5>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="highlighter-rouge">city_name</code></td>
+      <td><code class="highlighter-rouge">text</code></td>
+      <td>Name of the city</td>
+    </tr>
+    <tr>
+      <td><code class="highlighter-rouge">country_name</code></td>
+      <td><code class="highlighter-rouge">text</code></td>
+      <td>Name of the country in which the city is located</td>
+    </tr>
+  </tbody>
+</table>
+
+<h5 id="returns-4">Returns</h5>
+
+<p>Geometry (point, EPSG 4326) or null</p>
+
+<h5 id="example-4">Example</h5>
+
+<h6 id="update-the-geometry-of-a-table-to-geocode-it-4">Update the geometry of a table to geocode it</h6>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>UPDATE <span class="o">{</span>tablename<span class="o">}</span> SET the_geom <span class="o">=</span> cdb_geocode_namedplace_point<span class="o">({</span>city_column<span class="o">}</span>, <span class="s1">'Spain'</span><span class="o">)</span>
+</code></pre></div></div>
+
+<h6 id="insert-a-geocoded-row-into-a-table-4">Insert a geocoded row into a table</h6>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>INSERT INTO <span class="o">{</span>tablename<span class="o">}</span> <span class="o">(</span>the_geom<span class="o">)</span> SELECT cdb_geocode_namedplace_point<span class="o">(</span><span class="s1">'Barcelona'</span>, <span class="s1">'Spain'</span><span class="o">)</span>
+</code></pre></div></div>
+
+<h4 id="cdb_geocode_namedplace_pointcity_name-text-admin1_name-text-country_name-text">cdb_geocode_namedplace_point(<em>city_name text, admin1_name text, country_name text</em>)</h4>
+
+<p>Geocodes your data into a named place point geometry, containing the text name of a city, for a specified province/state and country. This is recommended for the most accurate geocoding of city data.</p>
+<h5 id="arguments-5">Arguments</h5>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="highlighter-rouge">city_name</code></td>
+      <td><code class="highlighter-rouge">text</code></td>
+      <td>Name of the city</td>
+    </tr>
+    <tr>
+      <td><code class="highlighter-rouge">admin1_name</code></td>
+      <td><code class="highlighter-rouge">text</code></td>
+      <td>Name of the province/state in which the city is located</td>
+    </tr>
+    <tr>
+      <td><code class="highlighter-rouge">country_name</code></td>
+      <td><code class="highlighter-rouge">text</code></td>
+      <td>Name of the country in which the city is located</td>
+    </tr>
+  </tbody>
+</table>
+
+<h5 id="returns-5">Returns</h5>
+
+<p>Geometry (point, EPSG 4326) or null</p>
+
+<h5 id="example-5">Example</h5>
+
+<h6 id="update-the-geometry-of-a-table-to-geocode-it-5">Update the geometry of a table to geocode it</h6>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>UPDATE <span class="o">{</span>tablename<span class="o">}</span> SET the_geom <span class="o">=</span> cdb_geocode_namedplace_point<span class="o">({</span>city_column<span class="o">}</span>, <span class="o">{</span>province_column<span class="o">}</span>, <span class="s1">'USA'</span><span class="o">)</span>
+</code></pre></div></div>
+
+<h6 id="insert-a-geocoded-row-into-a-table-5">Insert a geocoded row into a table</h6>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>INSERT INTO <span class="o">{</span>tablename<span class="o">}</span> <span class="o">(</span>the_geom<span class="o">)</span> SELECT cdb_geocode_namedplace_point<span class="o">(</span><span class="s1">'New York'</span>, <span class="s1">'New York'</span>, <span class="s1">'USA'</span><span class="o">)</span>
+</code></pre></div></div>
+
+<h3 id="postal-code-geocoder">Postal Code Geocoder</h3>
+
+<p>These functions geocode your data into point, or polygon, geometries for postal codes. The postal code geocoder covers the United States, France, Australia and Canada; a request for a different country will return an empty response.</p>
+
+<p><strong>Note:</strong> For the USA, US Census Zip Code Tabulation Areas (ZCTA) are used to reference geocodes for USPS postal codes service areas. This is not a CARTO restriction, this is a US Government licensing protection of their zip code data source; which is not publicly available. Additionally, zip codes are considered service areas and are not actually geometric areas. As a solution, the US Census provides ZCTA data, which tabulates GIS postal codes for USPS locations by aggregating census blocks. For details about how ZCTAs are created, see <a href="https://www.census.gov/geo/reference/zctas.html">ZIP Code™ Tabulation Areas (ZCTAs™)</a>. If you are geocoding data and your zip codes fail, ensure you are using ZCTAs for the postal code.</p>
+
+<h4 id="cdb_geocode_postalcode_polygonpostal_code-text-country_name-text">cdb_geocode_postalcode_polygon(<em>postal_code text, country_name text</em>)</h4>
+
+<p>Geocodes the postal code for a specified country into a <strong>polygon</strong> geometry.</p>
+
+<h5 id="arguments-6">Arguments</h5>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="highlighter-rouge">postal_code</code></td>
+      <td><code class="highlighter-rouge">text</code></td>
+      <td>Postal code</td>
+    </tr>
+    <tr>
+      <td><code class="highlighter-rouge">country_name</code></td>
+      <td><code class="highlighter-rouge">text</code></td>
+      <td>Name of the country in which the postal code is located</td>
+    </tr>
+  </tbody>
+</table>
+
+<h5 id="returns-6">Returns</h5>
+
+<p>Geometry (polygon, EPSG 4326) or null</p>
+
+<h5 id="example-6">Example</h5>
+
+<h6 id="update-the-geometry-of-a-table-to-geocode-it-6">Update the geometry of a table to geocode it</h6>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>UPDATE <span class="o">{</span>tablename<span class="o">}</span> SET the_geom <span class="o">=</span> cdb_geocode_postalcode_polygon<span class="o">({</span>postal_code_column<span class="o">}</span>, <span class="s1">'USA'</span><span class="o">)</span>
+</code></pre></div></div>
+
+<h6 id="insert-a-geocoded-row-into-a-table-6">Insert a geocoded row into a table</h6>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>INSERT INTO <span class="o">{</span>tablename<span class="o">}</span> <span class="o">(</span>the_geom<span class="o">)</span> SELECT cdb_geocode_postalcode_polygon<span class="o">(</span><span class="s1">'11211'</span>, <span class="s1">'USA'</span><span class="o">)</span>
+</code></pre></div></div>
+
+<h4 id="cdb_geocode_postalcode_pointcode-text-country_name-text">cdb_geocode_postalcode_point(<em>code text, country_name text</em>)</h4>
+
+<p>Geocodes the postal code for a specified country into a <strong>point</strong> geometry.</p>
+
+<h5 id="arguments-7">Arguments</h5>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="highlighter-rouge">postal_code</code></td>
+      <td><code class="highlighter-rouge">text</code></td>
+      <td>Postal code</td>
+    </tr>
+    <tr>
+      <td><code class="highlighter-rouge">country_name</code></td>
+      <td><code class="highlighter-rouge">text</code></td>
+      <td>Name of the country in which the postal code is located</td>
+    </tr>
+  </tbody>
+</table>
+
+<h5 id="returns-7">Returns</h5>
+
+<p>Geometry (point, EPSG 4326) or null</p>
+
+<h5 id="example-7">Example</h5>
+
+<h6 id="update-the-geometry-of-a-table-to-geocode-it-7">Update the geometry of a table to geocode it</h6>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>UPDATE <span class="o">{</span>tablename<span class="o">}</span> SET the_geom <span class="o">=</span> cdb_geocode_postalcode_point<span class="o">({</span>postal_code_column<span class="o">}</span>, <span class="s1">'USA'</span><span class="o">)</span>
+</code></pre></div></div>
+
+<h6 id="insert-a-geocoded-row-into-a-table-7">Insert a geocoded row into a table</h6>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>INSERT INTO <span class="o">{</span>tablename<span class="o">}</span> <span class="o">(</span>the_geom<span class="o">)</span> SELECT cdb_geocode_postalcode_point<span class="o">(</span><span class="s1">'11211'</span>, <span class="s1">'USA'</span><span class="o">)</span>
+</code></pre></div></div>
+
+<h3 id="ip-addresses-geocoder">IP Addresses Geocoder</h3>
+
+<p>This function geocodes your data into point geometries for IP addresses. This is useful if you are analyzing location based data, based on a set of user’s IP addresses.</p>
+
+<h4 id="cdb_geocode_ipaddress_pointip_address-text">cdb_geocode_ipaddress_point(<em>ip_address text</em>)</h4>
+
+<p>Geocodes a postal code from a specified country into an IP address, displayed as a point geometry.</p>
+
+<h5 id="arguments-8">Arguments</h5>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="highlighter-rouge">ip_address</code></td>
+      <td><code class="highlighter-rouge">text</code></td>
+      <td>IPv4 or IPv6 address</td>
+    </tr>
+  </tbody>
+</table>
+
+<h5 id="returns-8">Returns</h5>
+
+<p>Geometry (point, EPSG 4326) or null</p>
+
+<h5 id="example-8">Example</h5>
+
+<h6 id="update-the-geometry-of-a-table-to-geocode-it-8">Update the geometry of a table to geocode it</h6>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>UPDATE <span class="o">{</span>tablename<span class="o">}</span> SET the_geom <span class="o">=</span> cdb_geocode_ipaddress_point<span class="o">(</span><span class="s1">'102.23.34.1'</span><span class="o">)</span>
+</code></pre></div></div>
+
+<h6 id="insert-a-geocoded-row-into-a-table-8">Insert a geocoded row into a table</h6>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>INSERT INTO <span class="o">{</span>tablename<span class="o">}</span> <span class="o">(</span>the_geom<span class="o">)</span> SELECT cdb_geocode_ipaddress_point<span class="o">(</span><span class="s1">'102.23.34.1'</span><span class="o">)</span>
+</code></pre></div></div>
+
+<h3 id="street-level-geocoder">Street-Level Geocoder</h3>
+
+<p>This function geocodes your data into a point geometry for a street address. CARTO uses several different service providers for street-level geocoding, depending on your platform. If you access CARTO on a Google Cloud Platform, <a href="https://developers.google.com/maps/documentation/geocoding/intro">Google Maps geocoding</a> is applied. All other platform users are provided with <a href="https://www.mapbox.com/">Mapbox geocoding services</a>. <a href="mailto:sales@carto.com">Contact us</a> if you have any specific questions or requirements about the location data service provider being used with your account._.</p>
+
+<p><strong>This service is subject to quota limitations, and extra fees may apply</strong>. View the <a href="https://carto.com/docs/carto-engine/dataservices-api/quota-information/">Quota information</a> for details and recommendations about quota consumption.</p>
+
+<h4 id="cdb_geocode_street_pointsearch_text-text-city-text-state-text-country-text">cdb_geocode_street_point(<em>search_text text, [city text], [state text], [country text]</em>)</h4>
+
+<p>Geocodes a complete address into a single street geometry, displayed as point data.</p>
+
+<h5 id="arguments-9">Arguments</h5>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="highlighter-rouge">searchtext</code></td>
+      <td><code class="highlighter-rouge">text</code></td>
+      <td>searchtext contains free-form text containing address elements. You can specify the searchtext parameter by itself, or with other parameters, to narrow your search. For example, you can specify the state or country parameters, along with a free-form address in the searchtext field.</td>
+    </tr>
+    <tr>
+      <td><code class="highlighter-rouge">city</code></td>
+      <td><code class="highlighter-rouge">text</code></td>
+      <td>(Optional) Name of the city.</td>
+    </tr>
+    <tr>
+      <td><code class="highlighter-rouge">state</code></td>
+      <td><code class="highlighter-rouge">text</code></td>
+      <td>(Optional) Name of the state.</td>
+    </tr>
+    <tr>
+      <td><code class="highlighter-rouge">country</code></td>
+      <td><code class="highlighter-rouge">text</code></td>
+      <td>(Optional) Name of the country.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h5 id="returns-9">Returns</h5>
+
+<p>Geometry (point, EPSG 4326) or null</p>
+
+<h5 id="example-9">Example</h5>
+
+<h6 id="update-the-geometry-of-a-table-to-geocode-it-9">Update the geometry of a table to geocode it</h6>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>UPDATE <span class="o">{</span>tablename<span class="o">}</span> SET the_geom <span class="o">=</span> cdb_geocode_street_point<span class="o">({</span>street_name_column<span class="o">})</span>
+</code></pre></div></div>
+
+<h6 id="insert-a-geocoded-row-into-a-table-9">Insert a geocoded row into a table</h6>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>INSERT INTO <span class="o">{</span>tablename<span class="o">}</span> <span class="o">(</span>the_geom<span class="o">)</span> SELECT cdb_geocode_street_point<span class="o">(</span><span class="s1">'651 Lombard Street'</span>, <span class="s1">'San Francisco'</span>, <span class="s1">'California'</span>, <span class="s1">'United States'</span><span class="o">)</span>
+</code></pre></div></div>
+
+
+  	
+  		
+		
+  			## Isoline Functions
+
+<p><a href="https://carto.com/data/isolines/">Isolines</a> are contoured lines that display equally calculated levels over a given surface area. This enables you to view polygon dimensions by forward or reverse measurements. Isoline functions are calculated as the intersection of areas from the origin point, measured by distance (isodistance) or time (isochrone). For example, the distance of a road from a sidewalk. Isoline services through CARTO are available by requesting a single function in the Data Services API.</p>
+
+<p><em><strong>This service is subject to quota limitations and extra fees may apply</strong>. View the <a href="https://carto.com/docs/carto-engine/dataservices-api/quota-information/">Quota Information</a> section for details and recommendations about to quota consumption.</em></p>
+
+<p>You can use the isoline functions to retrieve, for example, isochrone lines from a certain location, specifying the mode and the ranges that will define each of the isolines. The following query calculates isolines for areas that are 5, 10 and 15 minutes (300, 600 and 900 seconds, respectively) away from the location by following a path defined by car routing and inserts them into a table.</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>https://<span class="o">{</span>username<span class="o">}</span>.carto.com/api/v2/sql?q<span class="o">=</span>INSERT INTO <span class="o">{</span>table<span class="o">}</span> <span class="o">(</span>the_geom<span class="o">)</span> SELECT  the_geom FROM cdb_isodistance<span class="o">(</span><span class="s1">'POINT(-3.70568 40.42028)'</span>::geometry, <span class="s1">'car'</span>, ARRAY[300, 600, 900]::integer[]<span class="o">)</span>&amp;api_key<span class="o">={</span>api_key<span class="o">}</span>
+</code></pre></div></div>
+
+<p>The following functions provide an isoline generator service, based on time or distance. This service uses the isolines service defined for your account. The default service limits the usage of displayed polygons represented on top of <a href="https://www.mapbox.com/">Mapbox</a> maps.</p>
+
+<h3 id="cdb_isodistancesource-geometry-mode-text-range-integer-options-text">cdb_isodistance(<em>source geometry, mode text, range integer[], [options text[]]</em>)</h3>
+
+<p>Displays a contoured line on a map, connecting geometries to a defined area, measured by an equal range of distance (in meters).</p>
+
+<h5 id="arguments">Arguments</h5>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Description</th>
+      <th>Accepted values</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="highlighter-rouge">source</code></td>
+      <td><code class="highlighter-rouge">geometry</code></td>
+      <td>Source point, in 4326 projection, which defines the start location.</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><code class="highlighter-rouge">mode</code></td>
+      <td><code class="highlighter-rouge">text</code></td>
+      <td>Type of transport used to calculate the isolines.</td>
+      <td><code class="highlighter-rouge">car</code> or <code class="highlighter-rouge">walk</code></td>
+    </tr>
+    <tr>
+      <td><code class="highlighter-rouge">range</code></td>
+      <td><code class="highlighter-rouge">integer[]</code></td>
+      <td>Range of the isoline, in meters.</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><code class="highlighter-rouge">options</code></td>
+      <td><code class="highlighter-rouge">text[]</code></td>
+      <td>(Optional) Multiple options to add more capabilities to the analysis. See <a href="#optional-isoline-parameters">Optional isolines parameters</a> for details.</td>
+      <td> </td>
+    </tr>
+  </tbody>
+</table>
+
+<h5 id="returns">Returns</h5>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="highlighter-rouge">center</code></td>
+      <td><code class="highlighter-rouge">geometry</code></td>
+      <td>Source point, in 4326 projection, which defines the start location.</td>
+    </tr>
+    <tr>
+      <td><code class="highlighter-rouge">data_range</code></td>
+      <td><code class="highlighter-rouge">integer</code></td>
+      <td>The range that belongs to the generated isoline.</td>
+    </tr>
+    <tr>
+      <td><code class="highlighter-rouge">the_geom</code></td>
+      <td><code class="highlighter-rouge">geometry(MultiPolygon)</code></td>
+      <td>MultiPolygon geometry of the generated isoline in the 4326 projection.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h5 id="examples">Examples</h5>
+
+<h6 id="calculate-and-insert-isodistance-polygons-from-a-point-into-another-table">Calculate and insert isodistance polygons from a point into another table</h6>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>INSERT INTO <span class="o">{</span>table<span class="o">}</span> <span class="o">(</span>the_geom<span class="o">)</span> SELECT  the_geom FROM cdb_isodistance<span class="o">(</span><span class="s1">'POINT(-3.70568 40.42028)'</span>::geometry, <span class="s1">'walk'</span>, ARRAY[300, 600, 900]::integer[]<span class="o">)</span>
+</code></pre></div></div>
+
+<p>or equivalently:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>INSERT INTO <span class="o">{</span>table<span class="o">}</span> <span class="o">(</span>the_geom<span class="o">)</span> SELECT <span class="o">(</span>cdb_isodistance<span class="o">(</span><span class="s1">'POINT(-3.70568 40.42028)'</span>::geometry, <span class="s1">'walk'</span>, ARRAY[300, 600, 900]::integer[]<span class="o">))</span>.the_geom
+</code></pre></div></div>
+
+<h6 id="calculate-and-insert-the-generated-isolines-from-points_table-table-to-another-table">Calculate and insert the generated isolines from <code class="highlighter-rouge">points_table</code> table to another table</h6>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>INSERT INTO <span class="o">{</span>table<span class="o">}</span> <span class="o">(</span>the_geom<span class="o">)</span> SELECT <span class="o">(</span>cdb_isodistance<span class="o">(</span>the_geom, <span class="s1">'walk'</span>, string_to_array<span class="o">(</span>distance, <span class="s1">','</span><span class="o">)</span>::integer[]<span class="o">))</span>.the_geom FROM <span class="o">{</span>points_table<span class="o">}</span>
+</code></pre></div></div>
+
+<h3 id="cdb_isochronesource-geometry-mode-text-range-integer-options-text">cdb_isochrone(<em>source geometry, mode text, range integer[], [options text[]]</em>)</h3>
+
+<p>Displays a contoured line on a map, connecting geometries to a defined area, measured by an equal range of time (in seconds).</p>
+
+<h5 id="arguments-1">Arguments</h5>
+
+<p>This function uses the same parameters and information as the <code class="highlighter-rouge">cdb_isodistance</code> function, with the exception that the range is measured in seconds instead of meters.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Description</th>
+      <th>Accepted values</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="highlighter-rouge">source</code></td>
+      <td><code class="highlighter-rouge">geometry</code></td>
+      <td>Source point, in 4326 projection, which defines the start location.</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><code class="highlighter-rouge">mode</code></td>
+      <td><code class="highlighter-rouge">text</code></td>
+      <td>Type of transport used to calculate the isolines.</td>
+      <td><code class="highlighter-rouge">car</code> or <code class="highlighter-rouge">walk</code></td>
+    </tr>
+    <tr>
+      <td><code class="highlighter-rouge">range</code></td>
+      <td><code class="highlighter-rouge">integer[]</code></td>
+      <td>Range of the isoline, in seconds.</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><code class="highlighter-rouge">options</code></td>
+      <td><code class="highlighter-rouge">text[]</code></td>
+      <td>(Optional) Multiple options to add more capabilities to the analysis. See <a href="#optional-isoline-parameters">Optional isolines parameters</a> for details.</td>
+      <td> </td>
+    </tr>
+  </tbody>
+</table>
+
+<h5 id="examples-1">Examples</h5>
+
+<h6 id="calculate-and-insert-isochrone-polygons-from-a-point-into-another-table">Calculate and insert isochrone polygons from a point into another table</h6>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>INSERT INTO <span class="o">{</span>table<span class="o">}</span> <span class="o">(</span>the_geom<span class="o">)</span> SELECT  the_geom FROM cdb_isochrone<span class="o">(</span><span class="s1">'POINT(-3.70568 40.42028)'</span>::geometry, <span class="s1">'car'</span>, ARRAY[300, 900, 12000]::integer[], ARRAY[<span class="s1">'mode_traffic=enabled'</span>,<span class="s1">'quality=3'</span><span class="o">]</span>::text[]<span class="o">)</span>
+</code></pre></div></div>
+
+<p>or equivalently:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>INSERT INTO <span class="o">{</span>table<span class="o">}</span> <span class="o">(</span>the_geom<span class="o">)</span> SELECT <span class="o">(</span>cdb_isochrone<span class="o">(</span><span class="s1">'POINT(-3.70568 40.42028)'</span>::geometry, <span class="s1">'car'</span>, ARRAY[300, 900, 12000]::integer[], ARRAY[<span class="s1">'mode_traffic=enabled'</span>,<span class="s1">'quality=3'</span><span class="o">]</span>::text[]<span class="o">))</span>.the_geom
+</code></pre></div></div>
+
+<h6 id="calculate-and-insert-the-generated-isolines-from-points_table-table-into-another-table">Calculate and insert the generated isolines from <code class="highlighter-rouge">points_table</code> table into another table</h6>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>INSERT INTO <span class="o">{</span>table<span class="o">}</span> <span class="o">(</span>the_geom<span class="o">)</span> SELECT <span class="o">(</span>cdb_isochrone<span class="o">(</span>the_geom, <span class="s1">'walk'</span>, string_to_array<span class="o">(</span>time_distance, <span class="s1">','</span><span class="o">)</span>::integer[]<span class="o">))</span>.the_geom FROM <span class="o">{</span>points_table<span class="o">}</span>
+</code></pre></div></div>
+
+<h4 id="optional-isoline-parameters">Optional isoline parameters</h4>
+
+<p>The optional value parameters must be passed using the format: <code class="highlighter-rouge">option=value</code>.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Description</th>
+      <th>Accepted values</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="highlighter-rouge">is_destination</code></td>
+      <td><code class="highlighter-rouge">boolean</code></td>
+      <td>If true, the source point is the destination instead of the starting location</td>
+      <td><code class="highlighter-rouge">true</code> or <code class="highlighter-rouge">false</code>. <code class="highlighter-rouge">false</code> by default</td>
+    </tr>
+    <tr>
+      <td><code class="highlighter-rouge">mode_type</code></td>
+      <td><code class="highlighter-rouge">text</code></td>
+      <td>Type of route calculation</td>
+      <td><code class="highlighter-rouge">shortest</code> or <code class="highlighter-rouge">fastest</code>. <code class="highlighter-rouge">shortest</code> by default</td>
+    </tr>
+    <tr>
+      <td><code class="highlighter-rouge">mode_traffic</code></td>
+      <td><code class="highlighter-rouge">text</code></td>
+      <td>Use traffic data to calculate the route</td>
+      <td><code class="highlighter-rouge">enabled</code> or <code class="highlighter-rouge">disabled</code>. <code class="highlighter-rouge">disabled</code> by default</td>
+    </tr>
+    <tr>
+      <td><code class="highlighter-rouge">resolution</code></td>
+      <td><code class="highlighter-rouge">text</code></td>
+      <td>Allows you to specify the level of detail needed for the isoline polygon. Unit is meters per pixel. Higher resolution may increase the response time of the service.</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><code class="highlighter-rouge">maxpoints</code></td>
+      <td><code class="highlighter-rouge">text</code></td>
+      <td>Allows you to limit the amount of points in the returned isoline. If the isoline consists of multiple components, the sum of points from all components is considered. Each component will have at least two points. It is possible that more points than specified could be returned, in case when <code class="highlighter-rouge">2 * number of components</code> is higher than the <code class="highlighter-rouge">maxpoints</code> value itself. Increasing the number of <code class="highlighter-rouge">maxpoints</code> may increase the response time of the service.</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><code class="highlighter-rouge">quality</code></td>
+      <td><code class="highlighter-rouge">text</code></td>
+      <td>Allows you to reduce the quality of the isoline in favor of the response time.</td>
+      <td><code class="highlighter-rouge">1</code>, <code class="highlighter-rouge">2</code>, <code class="highlighter-rouge">3</code>. Default value is <code class="highlighter-rouge">1</code>, corresponding to the best quality option.</td>
+    </tr>
+  </tbody>
+</table>
+
+
+  	
+  		
+		
+  			### Demographic Functions
+
+<p>The Demographic Snapshot enables you to collect demographic reports around a point location. For example, you can take the coordinates of a coffee shop and find the average population characteristics, such as total population, educational attainment, housing and income information around that location. You can use raw street addresses by combining the Demographic Snapshot with CARTO’s geocoding features. If you need help creating coordinates from addresses, see the <a href="https://carto.com/docs/carto-engine/dataservices-api/geocoding-functions/">Geocoding Functions</a> documentation.</p>
+
+<p><em><strong>Note:</strong> The Demographic Snapshot functions are only available for the United States.</em></p>
+
+<h4 id="obs_getdemographicsnapshot-point-geometry-">OBS_GetDemographicSnapshot( point geometry )</h4>
+
+<p>Fields returned include information about income, education, transportation, race, and more. Not all fields will have information for every coordinate queried.</p>
+
+<h5 id="arguments">Arguments</h5>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Description</th>
+      <th>Example Values</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>point geometry</td>
+      <td>A point geometry. You can use the helper function, <code class="highlighter-rouge">CDB_LatLng</code> to quickly generate one from latitude and longitude</td>
+      <td><code class="highlighter-rouge">CDB_LatLng(40.760410,-73.964242)</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<h5 id="returns">Returns</h5>
+
+<p>The Demographic Snapshot contains a broad subset of demographic measures in the Data Observatory. Over 80 measurements are returned by a single API request. For each demographic measure, the API returns the following values.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Value</th>
+      <th>Name</th>
+      <th>Tablename</th>
+      <th>Aggregate</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>The value of the measure at the point you requested</td>
+      <td>The name of the measure</td>
+      <td>The table it was drawn from</td>
+      <td>Indicated if the measure is a count or median.</td>
+      <td>postgresql</td>
+      <td>A description of the measure</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>For example the “Female Population” measure returns</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="err">obs_getdemographicsnapshot</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+   </span><span class="s2">"value"</span><span class="p">:</span><span class="w"> </span><span class="mf">32.5395066379175</span><span class="p">,</span><span class="w">
+   </span><span class="s2">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Female Population"</span><span class="p">,</span><span class="w">
+   </span><span class="s2">"tablename"</span><span class="p">:</span><span class="w"> </span><span class="s2">"obs_1a098da56badf5f32e336002b0a81708c40d29cd"</span><span class="p">,</span><span class="w">
+   </span><span class="s2">"aggregate"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sum"</span><span class="p">,</span><span class="w">
+   </span><span class="s2">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Numeric"</span><span class="p">,</span><span class="w">
+   </span><span class="s2">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The number of people within each geography who are female."</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p><strong>For details, see the <a href="#glossary-of-demographic-measures">Glossary of Demographic Measures</a>.</strong></p>
+
+<h5 id="examples">Examples</h5>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>https://<span class="o">{</span>username<span class="o">}</span>.carto.com/api/v2/sql?q<span class="o">=</span>SELECT <span class="k">*</span> FROM
+OBS_GetDemographicSnapshot<span class="o">()</span>
+</code></pre></div></div>
+
+<p>####### Get the Geographic Snapshot of a Demographic</p>
+
+<p><strong>Get the Demographic Snapshot at Camp David</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>https://<span class="o">{</span>username<span class="o">}</span>.carto.com/api/v2/sql?q<span class="o">=</span>SELECT <span class="k">*</span> FROM
+OBS_GetDemographicSnapshot<span class="o">(</span>CDB_LatLng<span class="o">(</span>39.648333, <span class="nt">-77</span>.465<span class="o">))</span>
+</code></pre></div></div>
+
+<p><strong>Get the Demographic Snapshot in the Upper West Side</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>https://<span class="o">{</span>username<span class="o">}</span>.carto.com/api/v2/sql?q<span class="o">=</span>SELECT <span class="k">*</span> FROM
+OBS_GetDemographicSnapshot<span class="o">(</span>CDB_LatLng<span class="o">(</span>40.80, <span class="nt">-73</span>.960<span class="o">))</span>
+</code></pre></div></div>
+
+<h4 id="glossary-of-demographic-measures">Glossary of Demographic Measures</h4>
+
+<p>This list contains the demographic measures and response names for results from the <code class="highlighter-rouge">OBS_GetDemographicSnapshot</code> function.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Measure name</th>
+      <th>Measure Description</th>
+      <th>Response Mame</th>
+      <th>Response Units</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Total Population</td>
+      <td>The total number of all people living in a given geographic area. This is a very useful catch-all denominator when calculating rates.</td>
+      <td>total_pop</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Male Population</td>
+      <td>The number of people within each geography who are male.</td>
+      <td>male_pop</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Female Population</td>
+      <td>The number of people within each geography who are female.</td>
+      <td>female_pop</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Population not Hispanic</td>
+      <td>The number of people not identifying as Hispanic or Latino in each geography.</td>
+      <td>not_hispanic_pop</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>White Population</td>
+      <td>The number of people identifying as white, non-Hispanic in each geography.</td>
+      <td>white_pop</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Black or African American Population</td>
+      <td>The number of people identifying as black or African American, non-Hispanic in each geography.</td>
+      <td>black_pop</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>American Indian and Alaska Native Population</td>
+      <td>The number of people identifying as American Indian or Alaska native in each geography.</td>
+      <td>amerindian_pop</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Asian Population</td>
+      <td>The number of people identifying as Asian, non-Hispanic in each geography.</td>
+      <td>asian_pop</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Other Race population</td>
+      <td>The number of people identifying as another race in each geography.</td>
+      <td>other_race_pop</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Two or more races population</td>
+      <td>The number of people identifying as two or more races in each geography</td>
+      <td>two_or_more_races_pop</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Hispanic Population</td>
+      <td>The number of people identifying as Hispanic or Latino in each geography.</td>
+      <td>hispanic_pop</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Not a U.S. Citizen Population</td>
+      <td>The number of people within each geography who indicated that they are not U.S. citizens.</td>
+      <td>not_us_citizen_pop</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Median Age</td>
+      <td>The median age of all people in a given geographic area.</td>
+      <td>median_age</td>
+      <td>Years</td>
+    </tr>
+    <tr>
+      <td>Children under 18 Years of Age</td>
+      <td>The number of people within each geography who are under 18 years of age.</td>
+      <td>children</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Population 15 Years and Over</td>
+      <td>The number of people in a geographic area who are over the age of 15. This is used mostly as a denominator of marital status.</td>
+      <td>pop_15_and_over</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Population 3 Years and Over</td>
+      <td>The total number of people in each geography age 3 years and over. This denominator is mostly used to calculate rates of school enrollment.</td>
+      <td>population_3_years_over</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Population 5 Years and Over</td>
+      <td>The number of people in a geographic area who are over the age of 5. This is primarily used as a denominator of measures of language spoken at home.</td>
+      <td>pop_5_years_over</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Workers over the Age of 16</td>
+      <td>The number of people in each geography who work. Workers include those employed at private for-profit companies, the self-employed, government workers and non-profit employees.</td>
+      <td>workers_16_and_over</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Workers age 16 and over who do not work from home</td>
+      <td>The number of workers over the age of 16 who do not work from home in a geographic area</td>
+      <td>commuters_16_over</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Commuters by Car, Truck, or Van</td>
+      <td>The number of workers age 16 years and over within a geographic area who primarily traveled to work by car, truck or  van. This is the principal mode of travel or type of conveyance, by distance rather than time, that the worker usually used to get from home to work.</td>
+      <td>commuters_by_car_truck_van</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Commuters who drove alone</td>
+      <td>The number of workers age 16 years and over within a geographic area who primarily traveled by car driving alone. This is the principal mode of travel or type of conveyance, by distance rather than time, that the worker usually used to get from home to work.</td>
+      <td>commuters_drove_alone</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Commuters by Carpool</td>
+      <td>The number of workers age 16 years and over within a geographic area who primarily traveled to work by carpool. This is the principal mode of travel or type of conveyance, by distance rather than time, that the worker usually used to get from home to work.</td>
+      <td>commuters_by_carpool</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Commuters by Public Transportation</td>
+      <td>The number of workers age 16 years and over within a geographic area who primarily traveled to work by public transportation.  This is the principal mode of travel or type of conveyance, by distance rather than time, that the worker usually used to get from home to work.</td>
+      <td>commuters_by_public_transportation</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Commuters by Bus</td>
+      <td>The number of workers age 16 years and over within a geographic area who primarily traveled to work by bus.  This is the principal mode of travel or type of conveyance, by distance rather than time, that the worker usually used to get from home to work. This is a subset of workers who commuted by public transport.</td>
+      <td>commuters_by_bus</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Commuters by Subway or Elevated</td>
+      <td>The number of workers age 16 years and over within a geographic area who primarily traveled to work by subway or elevated train. This is the principal mode of travel or type of conveyance, by distance rather than time, that the worker usually used to get from home to work. This is a subset of workers who commuted by public transport.</td>
+      <td>commuters_by_subway_or_elevated</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Walked to Work</td>
+      <td>The number of workers age 16 years and over within a geographic area who primarily walked to work. This would mean that of any way of getting to work, they travelled the most distance walking.</td>
+      <td>walked_to_work</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Worked at Home</td>
+      <td>The count within a geographical area of workers over the age of 16 who worked at home.</td>
+      <td>worked_at_home</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Number of workers with less than 10 minute commute</td>
+      <td>The number of workers over the age of 16 who do not work from home and commute in less than 10 minutes in a geographic area.</td>
+      <td>commute_less_10_mins</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Number of workers with a commute between 10 and 14 minutes</td>
+      <td>The number of workers over the age of 16 who do not work from home and commute in between 10 and 14 minutes in a geographic area.</td>
+      <td>commute_10_14_mins</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Number of workers with a commute between 15 and 19 minutes</td>
+      <td>The number of workers over the age of 16 who do not work from home and commute in between 15 and 19 minutes in a geographic area.</td>
+      <td>commute_15_19_mins</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Number of workers with a commute between 20 and 24 minutes</td>
+      <td>The number of workers over the age of 16 who do not work from home and commute in between 20 and 24 minutes in a geographic area.</td>
+      <td>commute_20_24_mins</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Number of workers with a commute between 25 and 29 minutes</td>
+      <td>The number of workers over the age of 16 who do not work from home and commute in between 25 and 29 minutes in a geographic area.</td>
+      <td>commute_25_29_mins</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Number of workers with a commute between 30 and 34 minutes</td>
+      <td>The number of workers over the age of 16 who do not work from home and commute in between 30 and 34 minutes in a geographic area.</td>
+      <td>commute_30_34_mins</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Number of workers with a commute between 35 and 44 minutes</td>
+      <td>The number of workers over the age of 16 who do not work from home and commute in between 35 and 44 minutes in a geographic area.</td>
+      <td>commute_35_44_mins</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Number of workers with a commute between 45 and 59 minutes</td>
+      <td>The number of workers over the age of 16 who do not work from home and commute in between 45 and 59 minutes in a geographic area.</td>
+      <td>commute_45_59_mins</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Number of workers with a commute of over 60 minutes</td>
+      <td>The number of workers over the age of 16 who do not work from home and commute in over 60 minutes in a geographic area.</td>
+      <td>commute_60_more_mins</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Aggregate travel time to work</td>
+      <td>The total number of minutes every worker over the age of 16 who did not work from home spent spent commuting to work in one day in a geographic area.</td>
+      <td>aggregate_travel_time_to_work</td>
+      <td>Minutes</td>
+    </tr>
+    <tr>
+      <td>Households</td>
+      <td>A count of the number of households in each geography. A household consists of one or more people who live in the same dwelling and also share at meals or living accommodation, and may consist of a single family or some other grouping of people.</td>
+      <td>households</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Never Married</td>
+      <td>The number of people in a geographic area who have never been married.</td>
+      <td>pop_never_married</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Currently married</td>
+      <td>The number of people in a geographic area who are currently married.</td>
+      <td>pop_now_married</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Married but separated</td>
+      <td>The number of people in a geographic area who are married but separated.</td>
+      <td>pop_separated</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Widowed</td>
+      <td>The number of people in a geographic area who are widowed.</td>
+      <td>pop_widowed</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Divorced</td>
+      <td>The number of people in a geographic area who are divorced.</td>
+      <td>pop_divorced</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Students Enrolled in School</td>
+      <td>The total number of people in each geography currently enrolled at any level of school, from nursery or pre-school to advanced post-graduate education. Only includes those over the age of 3.</td>
+      <td>in_school</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Students Enrolled in Grades 1 to 4</td>
+      <td>The total number of people in each geography currently enrolled in grades 1 through 4 inclusive.  This corresponds roughly to elementary school.</td>
+      <td>in_grades_1_to_4</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Students Enrolled in Grades 5 to 8</td>
+      <td>The total number of people in each geography currently enrolled in grades 5 through 8 inclusive.  This corresponds roughly to middle school.</td>
+      <td>in_grades_5_to_8</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Students Enrolled in Grades 9 to 12</td>
+      <td>The total number of people in each geography currently enrolled in grades 9 through 12 inclusive.  This corresponds roughly to high school.</td>
+      <td>in_grades_9_to_12</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Students Enrolled as Undergraduate in College</td>
+      <td>The number of people in a geographic area who are enrolled in college at the undergraduate level. Enrollment refers to being registered or listed as a student in an educational program leading to a college degree. This may be a public school or college, a private school or college.</td>
+      <td>in_undergrad_college</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Population 25 Years and Over</td>
+      <td>The number of people in a geographic area who are over the age of 25. This is used mostly as a denominator of educational attainment.</td>
+      <td>pop_25_years_over</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Population Completed High School</td>
+      <td>The number of people in a geographic area over the age of 25 who completed high school, and did not complete a more advanced degree.</td>
+      <td>high_school_diploma</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Population completed less than one year of college, no degree</td>
+      <td>The number of people in a geographic area over the age of 25 who attended college for less than one year and no further.</td>
+      <td>less_one_year_college</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Population completed more than one year of college, no degree</td>
+      <td>The number of people in a geographic area over the age of 25 who attended college for more than one year but did not obtain a degree.</td>
+      <td>one_year_more_college</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Population Completed Associate’s Degree</td>
+      <td>The number of people in a geographic area over the age of 25 who obtained a associate’s degree, and did not complete a more advanced degree.</td>
+      <td>associates_degree</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Population Completed Bachelor’s Degree</td>
+      <td>The number of people in a geographic area over the age of 25 who obtained a bachelor’s degree, and did not complete a more advanced degree.</td>
+      <td>bachelors_degree</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Population Completed Master’s Degree</td>
+      <td>The number of people in a geographic area over the age of 25 who obtained a master’s degree, but did not complete a more advanced degree.</td>
+      <td>masters_degree</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Speaks only English at Home</td>
+      <td>The number of people in a geographic area over age 5 who speak only English at home.</td>
+      <td>speak_only_english_at_home</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Speaks Spanish at Home</td>
+      <td>The number of people in a geographic area over age 5 who speak Spanish at home, possibly in addition to other languages.</td>
+      <td>speak_spanish_at_home</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Population for Whom Poverty Status Determined</td>
+      <td>The number of people in each geography who could be identified as either living in poverty or not.  This should be used as the denominator when calculating poverty rates, as it excludes people for whom it was not possible to determine poverty.</td>
+      <td>pop_determined_poverty_status</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Income In The Past 12 Months Below Poverty Level</td>
+      <td>The number of people in a geographic area who are part of a family (which could be just them as an individual) determined to be “in poverty” following the <a href="https://www.census.gov/hhes/povmeas/methodology/ombdir14.html">Office of Management and Budget’s Directive 14</a>.</td>
+      <td>poverty</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Households with income less than $10,000</td>
+      <td>The number of households in a geographic area whose annual income was less than $10,000.</td>
+      <td>income_less_10000</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Households with income of $10,000 to $14,999</td>
+      <td>The number of households in a geographic area whose annual income was between $10,000 and $14,999.</td>
+      <td>income_10000_14999</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Households with income of $15,000 to $19,999</td>
+      <td>The number of households in a geographic area whose annual income was between $15,000 and $19,999.</td>
+      <td>income_15000_19999</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Households with income of $20,000 To $24,999</td>
+      <td>The number of households in a geographic area whose annual income was between $20,000 and $24,999.</td>
+      <td>income_20000_24999</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Households with income of $25,000 To $29,999</td>
+      <td>The number of households in a geographic area whose annual income was between $20,000 and $24,999.</td>
+      <td>income_25000_29999</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Households with income of $30,000 To $34,999</td>
+      <td>The number of households in a geographic area whose annual income was between $30,000 and $34,999.</td>
+      <td>income_30000_34999</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Households with income of $35,000 To $39,999</td>
+      <td>The number of households in a geographic area whose annual income was between $35,000 and $39,999.</td>
+      <td>income_35000_39999</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Households with income of $40,000 To $44,999</td>
+      <td>The number of households in a geographic area whose annual income was between $40,000 and $44,999.</td>
+      <td>income_40000_44999</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Households with income of $45,000 To $49,999</td>
+      <td>The number of households in a geographic area whose annual income was between $45,000 and $49,999.</td>
+      <td>income_45000_49999</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Households with income of $50,000 To $59,999</td>
+      <td>The number of households in a geographic area whose annual income was between $50,000 and $59,999.</td>
+      <td>income_50000_59999</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Households with income of $60,000 To $74,999</td>
+      <td>The number of households in a geographic area whose annual income was between $60,000 and $74,999.</td>
+      <td>income_60000_74999</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Households with income of $75,000 To $99,999</td>
+      <td>The number of households in a geographic area whose annual income was between $75,000 and $99,999.</td>
+      <td>income_75000_99999</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Households with income of $100,000 To $124,999</td>
+      <td>The number of households in a geographic area whose annual income was between $100,000 and $124,999.</td>
+      <td>income_100000_124999</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Households with income of $125,000 To $149,999</td>
+      <td>The number of households in a geographic area whose annual income was between $125,000 and $149,999.</td>
+      <td>income_125000_149999</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Households with income of $150,000 To $199,999</td>
+      <td>The number of households in a geographic area whose annual income was between $150,000 and $1999,999.</td>
+      <td>income_150000_199999</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Households with income of $200,000 Or More</td>
+      <td>The number of households in a geographic area whose annual income was more than $200,000.</td>
+      <td>income_200000_or_more</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Median Household Income in the past 12 Months</td>
+      <td>Within a geographic area, the median income received by every household on a regular basis before payments for personal income taxes, social security, union dues, medicare deductions, etc.  It includes income received from wages, salary, commissions, bonuses, and tips; self-employment income from own nonfarm or farm businesses, including proprietorships and partnerships; interest, dividends, net rental income, royalty income, or income from estates and trusts; Social Security or Railroad Retirement income; Supplemental Security Income (SSI); any cash public assistance or welfare payments from the state or local welfare office; retirement, survivor, or disability benefits; and any other sources of income received regularly such as Veterans’ (VA) payments, unemployment and/or worker’s compensation, child support, and alimony.</td>
+      <td>median_income</td>
+      <td>USD</td>
+    </tr>
+    <tr>
+      <td>Per Capita Income in the past 12 Months</td>
+      <td> </td>
+      <td>income_per_capita</td>
+      <td>USD</td>
+    </tr>
+    <tr>
+      <td>Gini Index</td>
+      <td>A measurement of the income distribution of a country’s residents.</td>
+      <td>gini_index</td>
+      <td>None</td>
+    </tr>
+    <tr>
+      <td>Housing Units</td>
+      <td>A count of housing units in each geography. A housing unit is a house, an apartment, a mobile home or trailer, a group of rooms, or a single room occupied as separate living quarters, or if vacant, intended for occupancy as separate living quarters.</td>
+      <td>housing_units</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Vacant Housing Units</td>
+      <td>The count of vacant housing units in a geographic area. A housing unit is vacant if no one is living in it at the time of enumeration, unless its occupants are only temporarily absent. Units temporarily occupied at the time of enumeration entirely by people who have a usual residence elsewhere are also classified as vacant.</td>
+      <td>vacant_housing_units</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Vacant Housing Units for Rent</td>
+      <td>The count of vacant housing units in a geographic area that are for rent. A housing unit is vacant if no one is living in it at the time of enumeration, unless its occupants are only temporarily absent. Units temporarily occupied at the time of enumeration entirely by people who have a usual residence elsewhere are also classified as vacant.</td>
+      <td>vacant_housing_units_for_rent</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Vacant Housing Units for Sale</td>
+      <td>The count of vacant housing units in a geographic area that are for sale. A housing unit is vacant if no one is living in it at the time of enumeration, unless its occupants are only temporarily absent. Units temporarily occupied at the time of enumeration entirely by people who have a usual residence elsewhere are also classified as vacant.</td>
+      <td>vacant_housing_units_for_sale</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Owner-occupied Housing Units</td>
+      <td>The count of owner occupied housing units in a geographic area.</td>
+      <td>owner_occupied_housing_units</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Owner-occupied Housing Units valued at $1,000,000 or more.</td>
+      <td>The count of owner occupied housing units in a geographic area that are valued at $1,000,000 or more. Value is the respondent’s estimate of how much the property (house and lot, mobile home and lot, or condominium unit) would sell for if it were for sale.</td>
+      <td>million_dollar_housing_units</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Owner-occupied Housing Units with a Mortgage</td>
+      <td>The count of housing units within a geographic area that are mortagaged. “Mortgage” refers to all forms of debt where the property is pledged as security for repayment of the debt, including deeds of trust, trust deed, contracts to purchase, land contracts, junior mortgages, and home equity loans.</td>
+      <td>mortgaged_housing_units</td>
+      <td>Count per sq. km</td>
+    </tr>
+    <tr>
+      <td>Median Rent</td>
+      <td>The median contract rent within a geographic area. The contract rent is the monthly rent agreed to or contracted for, regardless of any furnishings, utilities, fees, meals, or services that may be included. For vacant units, it is the monthly rent asked for the rental unit at the time of interview.</td>
+      <td>median_rent</td>
+      <td>USD</td>
+    </tr>
+    <tr>
+      <td>Percent of Household Income Spent on Rent</td>
+      <td>Within a geographic area, the median percentage of household income which was spent on gross rent.  Gross rent is the amount of the contract rent plus the estimated average monthly cost of utilities (electricity, gas, water, sewer etc.) and fuels (oil, coal, wood, etc.) if these are paid by the renter. Household income is the sum of the income of all people 15 years and older living in the household.</td>
+      <td>percent_income_spent_on_rent</td>
+      <td>Percent</td>
+    </tr>
+  </tbody>
+</table>
+
+
+  	
+  		
+		
+  			## Routing Functions
+
+<p>Routing is the navigation from a defined start location to a defined end location. The calculated results are displayed as turn-by-turn directions on your map, based on the transportation mode that you specified. Routing services through CARTO are available by using the available functions in the Data Services API.</p>
+
+<h3 id="cdb_route_point_to_pointorigin-geometrypoint-destination-geometrypoint-mode-text-options-text-units-text">cdb_route_point_to_point(<em>origin geometry(Point), destination geometry(Point), mode text, [options text[], units text]</em>)</h3>
+
+<p>Returns a route from origin to destination.</p>
+
+<h5 id="arguments">Arguments</h5>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Description</th>
+      <th>Accepted values</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="highlighter-rouge">origin</code></td>
+      <td><code class="highlighter-rouge">geometry(Point)</code></td>
+      <td>Origin point, in 4326 projection, which defines the start location.</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><code class="highlighter-rouge">destination</code></td>
+      <td><code class="highlighter-rouge">geometry(Point)</code></td>
+      <td>Destination point, in 4326 projection, which defines the end location.</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><code class="highlighter-rouge">mode</code></td>
+      <td><code class="highlighter-rouge">text</code></td>
+      <td>Type of transport used to calculate the routes.</td>
+      <td><code class="highlighter-rouge">car</code>, <code class="highlighter-rouge">walk</code>, <code class="highlighter-rouge">bicycle</code> or <code class="highlighter-rouge">public_transport</code></td>
+    </tr>
+    <tr>
+      <td><code class="highlighter-rouge">options</code></td>
+      <td><code class="highlighter-rouge">text[]</code></td>
+      <td>(Optional) Multiple options to add more capabilities to the analysis. See <a href="#optional-routing-parameters">Optional routing parameters</a> for details.</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><code class="highlighter-rouge">units</code></td>
+      <td><code class="highlighter-rouge">text</code></td>
+      <td>(Optional) Unit used to represent the length of the route.</td>
+      <td><code class="highlighter-rouge">kilometers</code>, <code class="highlighter-rouge">miles</code>. By default is <code class="highlighter-rouge">kilometers</code>. This option is not supported by Mapbox provider</td>
+    </tr>
+  </tbody>
+</table>
+
+<h5 id="returns">Returns</h5>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="highlighter-rouge">duration</code></td>
+      <td><code class="highlighter-rouge">integer</code></td>
+      <td>Duration in seconds of the calculated route.</td>
+    </tr>
+    <tr>
+      <td><code class="highlighter-rouge">length</code></td>
+      <td><code class="highlighter-rouge">real</code></td>
+      <td>Length in the defined unit in the <code class="highlighter-rouge">units</code> field. <code class="highlighter-rouge">meters</code> by default .</td>
+    </tr>
+    <tr>
+      <td><code class="highlighter-rouge">the_geom</code></td>
+      <td><code class="highlighter-rouge">geometry(LineString)</code></td>
+      <td>LineString geometry of the calculated route in the 4326 projection.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h5 id="examples">Examples</h5>
+
+<h6 id="insert-the-values-from-the-calculated-route-in-your-table">Insert the values from the calculated route in your table</h6>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>INSERT INTO &lt;TABLE&gt; <span class="o">(</span>duration, length, the_geom<span class="o">)</span> SELECT duration, length, shape FROM cdb_route_point_to_point<span class="o">(</span><span class="s1">'POINT(-3.70237112 40.41706163)'</span>::geometry,<span class="s1">'POINT(-3.69909883 40.41236875)'</span>::geometry, <span class="s1">'car'</span><span class="o">)</span>
+</code></pre></div></div>
+<h6 id="update-the-geometry-field-with-the-calculated-route-shape">Update the geometry field with the calculated route shape</h6>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>UPDATE &lt;TABLE&gt; SET the_geom <span class="o">=</span> <span class="o">(</span>SELECT shape FROM cdb_route_point_to_point<span class="o">(</span><span class="s1">'POINT(-3.70237112 40.41706163)'</span>::geometry,<span class="s1">'POINT(-3.69909883 40.41236875)'</span>::geometry, <span class="s1">'car'</span>, ARRAY[<span class="s1">'mode_type=shortest'</span><span class="o">]</span>::text[]<span class="o">))</span>
+</code></pre></div></div>
+
+<h3 id="cdb_route_with_waypointswaypoints-geometrypoint-mode-text-options-text-units-text">cdb_route_with_waypoints(<em>waypoints geometry(Point)[], mode text, [options text[], units text]</em>)</h3>
+
+<p>Returns a route that goes from origin to destination and whose path travels through the defined locations.</p>
+
+<h5 id="arguments-1">Arguments</h5>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Description</th>
+      <th>Accepted values</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="highlighter-rouge">waypoints</code></td>
+      <td><code class="highlighter-rouge">geometry(Point)[]</code></td>
+      <td>Array of ordered points, in 4326 projection, which defines the origin point, one or more locations for the route path to travel through, and the destination. The first element of the array defines the origin and the last element the destination of the route.</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><code class="highlighter-rouge">mode</code></td>
+      <td><code class="highlighter-rouge">text</code></td>
+      <td>Type of transport used to calculate the routes.</td>
+      <td><code class="highlighter-rouge">car</code>, <code class="highlighter-rouge">walk</code>, <code class="highlighter-rouge">bicycle</code> or <code class="highlighter-rouge">public_transport</code></td>
+    </tr>
+    <tr>
+      <td><code class="highlighter-rouge">options</code></td>
+      <td><code class="highlighter-rouge">text[]</code></td>
+      <td>(Optional) Multiple options to add more capabilities to the analysis. See <a href="#optional-routing-parameters">Optional routing parameters</a> for details.</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><code class="highlighter-rouge">units</code></td>
+      <td><code class="highlighter-rouge">text</code></td>
+      <td>(Optional) Unit used to represent the length of the route.</td>
+      <td><code class="highlighter-rouge">kilometers</code>, <code class="highlighter-rouge">miles</code>. By default is <code class="highlighter-rouge">kilometers</code>. This option is not supported by Mapbox provider</td>
+    </tr>
+  </tbody>
+</table>
+
+<h5 id="returns-1">Returns</h5>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="highlighter-rouge">duration</code></td>
+      <td><code class="highlighter-rouge">integer</code></td>
+      <td>Duration in seconds of the calculated route.</td>
+    </tr>
+    <tr>
+      <td><code class="highlighter-rouge">length</code></td>
+      <td><code class="highlighter-rouge">real</code></td>
+      <td>Length in the defined unit in the <code class="highlighter-rouge">units</code> field. <code class="highlighter-rouge">meters</code> by default .</td>
+    </tr>
+    <tr>
+      <td><code class="highlighter-rouge">the_geom</code></td>
+      <td><code class="highlighter-rouge">geometry(LineString)</code></td>
+      <td>LineString geometry of the calculated route in the 4326 projection.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><em>Note</em>: A request to the function <em>cdb_route_with_waypoints(waypoints geometry(Point)[], mode text, [options text[], units text])</em> with only two points in the geometry array are automatically defined as origin and destination. It is equivalent to performing the following request with these two locations as parameters: <em>cdb_route_point_to_point(origin geometry(Point), destination geometry(Point), mode text, [options text[], units text])</em>.</p>
+
+<h5 id="examples-1">Examples</h5>
+
+<h6 id="insert-the-values-from-the-calculated-route-in-your-table-1">Insert the values from the calculated route in your table</h6>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>INSERT INTO &lt;TABLE&gt; <span class="o">(</span>duration, length, the_geom<span class="o">)</span> SELECT duration, length, shape FROM cdb_route_with_waypoints<span class="o">(</span>Array[<span class="s1">'POINT(-3.7109 40.4234)'</span>::GEOMETRY, <span class="s1">'POINT(-3.7059 40.4203)'</span>::geometry, <span class="s1">'POINT(-3.7046 40.4180)'</span>::geometry]::geometry[], <span class="s1">'walk'</span><span class="o">)</span>
+</code></pre></div></div>
+<h6 id="update-the-geometry-field-with-the-calculated-route-shape-1">Update the geometry field with the calculated route shape</h6>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>UPDATE &lt;TABLE&gt; SET the_geom <span class="o">=</span> <span class="o">(</span>SELECT shape FROM cdb_route_with_waypoints<span class="o">(</span>Array[<span class="s1">'POINT(-3.7109 40.4234)'</span>::GEOMETRY, <span class="s1">'POINT(-3.7059 40.4203)'</span>::geometry, <span class="s1">'POINT(-3.7046 40.4180)'</span>::geometry]::geometry[], <span class="s1">'car'</span>, ARRAY[<span class="s1">'mode_type=shortest'</span><span class="o">]</span>::text[]<span class="o">))</span>
+</code></pre></div></div>
+
+<h4 id="optional-routing-parameters">Optional routing parameters</h4>
+
+<p>The optional value parameters must be passed using the format: <code class="highlighter-rouge">option=value</code>. Not all are available for all the routing providers</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Description</th>
+      <th>Accepted values</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="highlighter-rouge">mode_type</code></td>
+      <td><code class="highlighter-rouge">text</code></td>
+      <td>Type of route calculation</td>
+      <td><code class="highlighter-rouge">shortest</code> (this option only applies to the car transport mode)</td>
+    </tr>
+  </tbody>
+</table>
+
+
+  	
+  		
+		
+  			## Segmentation Functions
+
+<p>The Segmentation Snapshot functions enable you to determine the pre-calculated population segment for a location. Segmentation is a method that divides a populations into subclassifications based on common traits. For example, you can take the a store location and determine what classification of population exists around that location. If you need help creating coordinates from addresses, see the <a href="https://carto.com/docs/carto-engine/dataservices-api/geocoding-functions/">Geocoding Functions</a> documentation.</p>
+
+<p><em><strong>Note:</strong> The Segmentation Snapshot functions are only available for the United States. Our first release (May 18, 2016) is derived from Census 2010 variables. Our next release will be based on Census 2014 data. For the latest information, see the <a href="https://github.com/CartoDB/open-segments">Open Segments</a> project repository.</em></p>
+
+<h3 id="obs_getsegmentsnapshot-point-geometry-">OBS_GetSegmentSnapshot( Point Geometry )</h3>
+
+<h4 id="arguments">Arguments</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Description</th>
+      <th>Example Values</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>point geometry</td>
+      <td>A point geometry. You can use the helper function, <code class="highlighter-rouge">CDB_LatLng</code> to quickly generate one from latitude and longitude</td>
+      <td><code class="highlighter-rouge">CDB_LatLng(40.760410,-73.964242)</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="returns">Returns</h4>
+
+<p>The segmentation function returns two segment levels for the point you requests, the x10_segment and x55_segment. These segmentation levels contain different classifications of population within with each segment. The function also returns the quantile of a number of census variables. For example, if total_poulation is at 90% quantile level then this tract has a higher total population than 90% of the other tracts.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>x10_segment</td>
+      <td>text</td>
+      <td>The demographic segment location at the 10 segment level, containing populations at high-levels, broken down into 10 broad categories</td>
+    </tr>
+    <tr>
+      <td>x55_segment</td>
+      <td>text</td>
+      <td>The demographic segment location at the 55 segment level, containing more granular sub-levels to categorize the population</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>An example response appears as follows:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="err">obs_getsegmentsnapshot</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+  </span><span class="s2">"x10_segment"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Wealthy, urban without Kids"</span><span class="p">,</span><span class="w">
+  </span><span class="s2">"x55_segment"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Wealthy city commuters"</span><span class="p">,</span><span class="w">
+  </span><span class="s2">"us.census.acs.B01001001_quantile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.0180540540540541"</span><span class="p">,</span><span class="w">
+  </span><span class="s2">"us.census.acs.B01001002_quantile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.0279864864864865"</span><span class="p">,</span><span class="w">
+  </span><span class="s2">"us.census.acs.B01001026_quantile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.016527027027027"</span><span class="p">,</span><span class="w">
+  </span><span class="s2">"us.census.acs.B01002001_quantile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.507297297297297"</span><span class="p">,</span><span class="w">
+  </span><span class="s2">"us.census.acs.B03002003_quantile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.133162162162162"</span><span class="p">,</span><span class="w">
+  </span><span class="s2">"us.census.acs.B03002004_quantile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.283743243243243"</span><span class="p">,</span><span class="w">
+  </span><span class="s2">"us.census.acs.B03002006_quantile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.683945945945946"</span><span class="p">,</span><span class="w">
+  </span><span class="s2">"us.census.acs.B03002012_quantile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.494594594594595"</span><span class="p">,</span><span class="w">
+  </span><span class="s2">"us.census.acs.B05001006_quantile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.670972972972973"</span><span class="p">,</span><span class="w">
+  </span><span class="s2">"us.census.acs.B08006001_quantile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.0607567567567568"</span><span class="p">,</span><span class="w">
+  </span><span class="s2">"us.census.acs.B08006002_quantile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.0684324324324324"</span><span class="p">,</span><span class="w">
+  </span><span class="s2">"us.census.acs.B08006008_quantile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.565135135135135"</span><span class="p">,</span><span class="w">
+  </span><span class="s2">"us.census.acs.B08006009_quantile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.638081081081081"</span><span class="p">,</span><span class="w">
+  </span><span class="s2">"us.census.acs.B08006011_quantile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span><span class="w">
+  </span><span class="s2">"us.census.acs.B08006015_quantile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.900932432432432"</span><span class="p">,</span><span class="w">
+  </span><span class="s2">"us.census.acs.B08006017_quantile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.186648648648649"</span><span class="p">,</span><span class="w">
+  </span><span class="s2">"us.census.acs.B09001001_quantile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.0193513513513514"</span><span class="p">,</span><span class="w">
+  </span><span class="s2">"us.census.acs.B11001001_quantile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.0617972972972973"</span><span class="p">,</span><span class="w">
+  </span><span class="s2">"us.census.acs.B14001001_quantile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.0179594594594595"</span><span class="p">,</span><span class="w">
+  </span><span class="s2">"us.census.acs.B14001002_quantile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.0140405405405405"</span><span class="p">,</span><span class="w">
+  </span><span class="s2">"us.census.acs.B14001005_quantile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span><span class="w">
+  </span><span class="s2">"us.census.acs.B14001006_quantile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span><span class="w">
+  </span><span class="s2">"us.census.acs.B14001007_quantile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span><span class="w">
+  </span><span class="s2">"us.census.acs.B14001008_quantile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.0609054054054054"</span><span class="p">,</span><span class="w">
+  </span><span class="s2">"us.census.acs.B15003001_quantile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.0314594594594595"</span><span class="p">,</span><span class="w">
+  </span><span class="s2">"us.census.acs.B15003017_quantile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.0403378378378378"</span><span class="p">,</span><span class="w">
+  </span><span class="s2">"us.census.acs.B15003022_quantile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.285972972972973"</span><span class="p">,</span><span class="w">
+  </span><span class="s2">"us.census.acs.B15003023_quantile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.214567567567568"</span><span class="p">,</span><span class="w">
+  </span><span class="s2">"us.census.acs.B16001001_quantile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.0181621621621622"</span><span class="p">,</span><span class="w">
+  </span><span class="s2">"us.census.acs.B16001002_quantile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.0463108108108108"</span><span class="p">,</span><span class="w">
+  </span><span class="s2">"us.census.acs.B16001003_quantile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.540540540540541"</span><span class="p">,</span><span class="w">
+  </span><span class="s2">"us.census.acs.B17001001_quantile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.0237567567567568"</span><span class="p">,</span><span class="w">
+  </span><span class="s2">"us.census.acs.B17001002_quantile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.155972972972973"</span><span class="p">,</span><span class="w">
+  </span><span class="s2">"us.census.acs.B19013001_quantile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.380662162162162"</span><span class="p">,</span><span class="w">
+  </span><span class="s2">"us.census.acs.B19083001_quantile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.986891891891892"</span><span class="p">,</span><span class="w">
+  </span><span class="s2">"us.census.acs.B19301001_quantile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.989594594594595"</span><span class="p">,</span><span class="w">
+  </span><span class="s2">"us.census.acs.B25001001_quantile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.998418918918919"</span><span class="p">,</span><span class="w">
+  </span><span class="s2">"us.census.acs.B25002003_quantile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.999824324324324"</span><span class="p">,</span><span class="w">
+  </span><span class="s2">"us.census.acs.B25004002_quantile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.999986486486486"</span><span class="p">,</span><span class="w">
+  </span><span class="s2">"us.census.acs.B25004004_quantile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.999662162162162"</span><span class="p">,</span><span class="w">
+  </span><span class="s2">"us.census.acs.B25058001_quantile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.679054054054054"</span><span class="p">,</span><span class="w">
+  </span><span class="s2">"us.census.acs.B25071001_quantile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.569716216216216"</span><span class="p">,</span><span class="w">
+  </span><span class="s2">"us.census.acs.B25075001_quantile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.0415"</span><span class="p">,</span><span class="w">
+  </span><span class="s2">"us.census.acs.B25075025_quantile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.891702702702703"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>The possible segments are:</p>
+
+<table>
+  <tr><th> X10 segment</th> <th> X55 Segment </th></tr>
+  
+  <tr><td> Hispanic and kids</td><td></td></tr>
+    <tr><td></td> <td> <div style="float:left;margin-right:10px;width:20px; height:20px; border-radius:20px;background: #99C945"></div> Middle Class, Educated, Suburban, Mixed Race </td></tr>
+    <tr><td></td> <td> <div style="float:left;margin-right:10px;width:20px; height:20px; border-radius:20px;background: #a3ce57"></div> Low Income on Urban Periphery</td></tr>
+    <tr><td></td> <td> <div style="float:left;margin-right:10px;width:20px; height:20px; border-radius:20px;background: #add468"></div> Suburban, Young and Low-income  </td></tr>
+    <tr><td></td> <td> <div style="float:left;margin-right:10px;width:20px; height:20px; border-radius:20px;background: #b7d978"></div> low-income, urban, young, unmarried  </td></tr>
+    <tr><td></td> <td> <div style="float:left;margin-right:10px;width:20px; height:20px; border-radius:20px;background: #c1df88"></div> Low education, mainly suburban </td></tr>
+    <tr><td></td> <td> <div style="float:left;margin-right:10px;width:20px; height:20px; border-radius:20px;background: #cbe598"></div> Young, working class and rural  </td></tr>
+    <tr><td></td> <td> <div style="float:left;margin-right:10px;width:20px; height:20px; border-radius:20px;background: #d5eba8"></div> Low-Income with gentrification  </td></tr>
+    
+  <tr><td>Low Income and Diverse</td><td></td></tr>
+    <tr><td></td> <td> <div style="float:left;margin-right:10px;width:20px; height:20px; border-radius:20px;background: #52BCA3"></div> High school education Long Commuters, Black, White Hispanic mix</td></tr>
+    <tr><td></td> <td> <div style="float:left;margin-right:10px;width:20px; height:20px; border-radius:20px;background: #66c5ae"></div> Rural, Bachelors or college degree, Rent owned mix</td></tr>
+    <tr><td></td> <td> <div style="float:left;margin-right:10px;width:20px; height:20px; border-radius:20px;background: #79cdb7"></div> Rural,High School Education, Owns property</td></tr>
+    <tr><td></td> <td> <div style="float:left;margin-right:10px;width:20px; height:20px; border-radius:20px;background: #8bd5c1"></div> Young, City based renters in Sparse neighborhoods, Low poverty   </td></tr>
+    
+  <tr><td>Low income, minority mix</td><td></td></tr>
+    <tr><td></td> <td> <div style="float:left;margin-right:10px;width:20px; height:20px; border-radius:20px;background: #5D69B1"></div> Predominantly black, high high school attainment, home owners </td></tr>
+    <tr><td></td> <td> <div style="float:left;margin-right:10px;width:20px; height:20px; border-radius:20px;background: #7b83c6"></div> White and minority mix multilingual, mixed income / education. Married </td></tr>
+    <tr><td></td> <td> <div style="float:left;margin-right:10px;width:20px; height:20px; border-radius:20px;background: #9095d2"></div> Hispanic Black mix multilingual, high poverty, renters, uses public transport</td></tr>
+    <tr><td></td> <td> <div style="float:left;margin-right:10px;width:20px; height:20px; border-radius:20px;background: #a3a7df"></div>  Predominantly black renters, rent own mix </td></tr>
+    
+  <tr><td>Middle income, single family homes</td><td></td></tr>
+    <tr><td></td> <td><div style="float:left;margin-right:10px;width:20px; height:20px; border-radius:20px;background: #E58606"></div> Lower Middle Income with higher rent burden </td></tr>
+    <tr><td></td> <td><div style="float:left;margin-right:10px;width:20px; height:20px; border-radius:20px;background: #f0983b"></div> Black and mixed community with rent burden</td></tr>
+    <tr><td></td> <td><div style="float:left;margin-right:10px;width:20px; height:20px; border-radius:20px;background: #f4a24e"></div> Lower Middle Income with affordable housing</td></tr>
+    <tr><td></td> <td><div style="float:left;margin-right:10px;width:20px; height:20px; border-radius:20px;background: #f8ab5f"></div> Relatively affordable, satisfied lower middle class</td></tr>
+    <tr><td></td> <td><div style="float:left;margin-right:10px;width:20px; height:20px; border-radius:20px;background: #fcb470"></div> Satisfied Lower Middle Income Higher Rent Costs</td></tr>
+    <tr><td></td> <td><div style="float:left;margin-right:10px;width:20px; height:20px; border-radius:20px;background: #ffbe81"></div> Suburban/Rural Satisfied, decently educated lower middle class</td></tr>
+    <tr><td></td> <td><div style="float:left;margin-right:10px;width:20px; height:20px; border-radius:20px;background: #ffc792"></div> Struggling lower middle class with rent burden</td></tr>
+    <tr><td></td> <td><div style="float:left;margin-right:10px;width:20px; height:20px; border-radius:20px;background: #ffd0a3"></div> Older white home owners, less comfortable financially </td></tr>
+    <tr><td></td> <td><div style="float:left;margin-right:10px;width:20px; height:20px; border-radius:20px;background: #ffdab4"></div> Older home owners, more financially comfortable, some diversity</td></tr>
+    
+  <tr><td>Native American</td><td></td></tr>
+    <tr><td></td><td><div style="float:left;margin-right:10px;width:20px; height:20px; border-radius:20px;background: #2F8AC4"></div>Younger, poorer,single parent family Native Americans</td></tr>
+    <tr><td></td><td><div style="float:left;margin-right:10px;width:20px; height:20px; border-radius:20px;background: #77b8ee"></div>Older, middle income Native Americans once married and Educated </td></tr>
+    
+  <tr><td>Old Wealthy, White</td><td></td></tr>
+    <tr><td></td><td><div style="float:left;margin-right:10px;width:20px; height:20px; border-radius:20px;background:#24796C"></div> Older, mixed race professionals</td></tr>
+    <tr><td></td><td><div style="float:left;margin-right:10px;width:20px; height:20px; border-radius:20px;background:#388d7e"></div> Works from home, Highly Educated, Super Wealthy </td></tr>
+    <tr><td></td><td><div style="float:left;margin-right:10px;width:20px; height:20px; border-radius:20px;background:#4ca191"></div> Retired Grandparents</td></tr>
+    <tr><td></td><td><div style="float:left;margin-right:10px;width:20px; height:20px; border-radius:20px;background:#60b5a5"></div> Wealthy and Rural Living</td></tr>
+    <tr><td></td><td><div style="float:left;margin-right:10px;width:20px; height:20px; border-radius:20px;background:#73c9b8"></div> Wealthy, Retired Mountains/Coasts</td></tr>
+    <tr><td></td><td><div style="float:left;margin-right:10px;width:20px; height:20px; border-radius:20px;background:#87decc"></div> Wealthy Diverse Suburbanites On the Coasts</td></tr>
+    <tr><td></td><td><div style="float:left;margin-right:10px;width:20px; height:20px; border-radius:20px;background:#9bf3e1"></div> Retirement Communitties</td></tr>
+    
+  <tr><td>Low Income African American</td><td></td></tr>
+    <tr><td></td><td><div style="float:left;margin-right:10px;width:20px; height:20px; border-radius:20px;background:#c23a7e"></div>Urban - Inner city</td></tr>
+    <tr><td></td><td><div style="float:left;margin-right:10px;width:20px; height:20px; border-radius:20px;background:#d86298"></div>Rural families</td></tr>
+  <tr><td>Residential institutions, young people</td><td></td></tr>
+    <tr><td></td><td><div style="float:left;margin-right:10px;width:20px; height:20px; border-radius:20px;background:#764e9f"></div>College towns</td></tr>
+    <tr><td></td><td><div style="float:left;margin-right:10px;width:20px; height:20px; border-radius:20px;background:#8a64b1"></div>College town with poverty</td></tr>
+    <tr><td></td><td><div style="float:left;margin-right:10px;width:20px; height:20px; border-radius:20px;background:#9e7ac3"></div>University campus wider area</td></tr>
+    <tr><td></td><td><div style="float:left;margin-right:10px;width:20px; height:20px; border-radius:20px;background:#b491d5"></div>City Outskirt University Campuses</td></tr>
+    <tr><td></td><td><div style="float:left;margin-right:10px;width:20px; height:20px; border-radius:20px;background:#c9a8e8"></div>City Center University Campuses</td></tr>
+    
+  <tr><td>Wealthy Nuclear Families</td><td></td></tr>
+    <tr><td></td><td><div style="float:left;margin-right:10px;width:20px; height:20px; border-radius:20px;background:#ed645a"></div>Lower educational attainment, Homeowner, Low rent</td></tr>
+    <tr><td></td><td><div style="float:left;margin-right:10px;width:20px; height:20px; border-radius:20px;background:#ee7655"></div>Younger, Long Commuter in dense neighborhood</td></tr>
+    <tr><td></td><td><div style="float:left;margin-right:10px;width:20px; height:20px; border-radius:20px;background:#f38060"></div>Long commuters White black mix</td></tr>
+    <tr><td></td><td><div style="float:left;margin-right:10px;width:20px; height:20px; border-radius:20px;background:#f98a6b"></div>Low rent in built up neighborhoods</td></tr>
+    <tr><td></td><td><div style="float:left;margin-right:10px;width:20px; height:20px; border-radius:20px;background:#fe9576"></div>Renters within cities, mixed income areas, White/Hispanic mix, Unmarried</td></tr>
+    <tr><td></td><td><div style="float:left;margin-right:10px;width:20px; height:20px; border-radius:20px;background:#ff9f82"></div>Older Home owners with high income</td></tr>
+    <tr><td></td><td><div style="float:left;margin-right:10px;width:20px; height:20px; border-radius:20px;background:#ffa98d"></div>Older home owners and very high income</td></tr>
+    <tr><td></td><td><div style="float:left;margin-right:10px;width:20px; height:20px; border-radius:20px;background:#ffb399"></div>White Asian Mix Big City Burbs Dwellers</td></tr>
+    <tr><td></td><td><div style="float:left;margin-right:10px;width:20px; height:20px; border-radius:20px;background:#ffbda5"></div>Bachelors degree Mid income With Mortgages</td></tr>
+    <tr><td></td><td><div style="float:left;margin-right:10px;width:20px; height:20px; border-radius:20px;background:#ffc8b1"></div>Asian Hispanic Mix, Mid income</td></tr>
+    <tr><td></td><td><div style="float:left;margin-right:10px;width:20px; height:20px; border-radius:20px;background:#ffd2bd"></div>Bachelors degree Higher income Home Owners</td></tr>
+    
+  <tr><td>Wealthy, urban, and kid-free</td><td></td></tr>
+    <tr><td></td> <td> <div style="float:left;margin-right:10px;width:20px; height:20px; border-radius:20px;background:#CC61B0"></div>Wealthy city commuters </td></tr>
+    <tr><td></td> <td> <div style="float:left;margin-right:10px;width:20px; height:20px; border-radius:20px;background:#d975bd"></div>New Developments</td></tr>
+    <tr><td></td> <td> <div style="float:left;margin-right:10px;width:20px; height:20px; border-radius:20px;background:#e488c9"></div>Very wealthy, multiple million dollar homes</td></tr>
+    <tr><td></td> <td> <div style="float:left;margin-right:10px;width:20px; height:20px; border-radius:20px;background:#ee9ad4"></div>High rise, dense urbanites</td></tr>
+</table>
+
+<h4 id="examples">Examples</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>https://<span class="o">{</span>username<span class="o">}</span>.carto.com/api/v2/sql?q<span class="o">=</span>SELECT <span class="k">*</span> FROM
+OBS_GetSegmentSnapshot<span class="o">()</span>
+</code></pre></div></div>
+
+<h6 id="get-the-geographic-snapshot-of-a-segmentation">Get the Geographic Snapshot of a Segmentation</h6>
+
+<p><strong>Get the Segmentation Snapshot around the MGM Grand</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>https://<span class="o">{</span>username<span class="o">}</span>.carto.com/api/v2/sql?q<span class="o">=</span>SELECT <span class="k">*</span> FROM
+OBS_GetSegmentSnapshot<span class="o">(</span>CDB_LatLng<span class="o">(</span>36.10222, <span class="nt">-115</span>.169516<span class="o">))</span>
+</code></pre></div></div>
+
+<p><strong>Get the Segmentation Snapshot at CARTO’s NYC HQ</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>https://<span class="o">{</span>username<span class="o">}</span>.carto.com/api/v2/sql?q<span class="o">=</span>SELECT <span class="k">*</span> FROM
+OBS_GetSegmentSnapshot<span class="o">(</span>CDB_LatLng<span class="o">(</span>40.704512, <span class="nt">-73</span>.936669<span class="o">))</span>
+</code></pre></div></div>
+
+
+  	
+  </div>
+
+</div>
+   </div>
+    
+    <script src="/documentation/js/vendor.6f9bf2f7.js"></script>
+
+
+    <script src="/documentation/js/hangaralpha.50e6b0df.js"></script>
+    
+    <script src="/documentation/js/pshangaralpha.f796547c.js"></script>
+
+
+    <script src="/documentation/js/main.4715290c.js"></script>
+    
+  </body>
+
+</html>

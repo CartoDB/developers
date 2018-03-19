@@ -126,7 +126,58 @@
 
   
      
-    
+      
+<div class="small-header bgSoftGrey">
+    <div class="grid container u-noPadding">
+      <div class="grid-cell grid-cell--col10">
+        <h1 class="title is-subheader u-vspace--12">
+          <a href="/documentation/mobile-sdk/" class="u-lspace--8">Mobile SDK</a>
+        </h1>
+        <p class="is-caption is-txtSoftGrey u-vspace--40">Mobile SDK is</p>
+      </div>
+      
+      <div class="grid-cell grid-cell--col12">
+        <div class="Navbar-collapse menu-subhome">
+          <ul class="Navbar-list grid-cell--col10">
+            <!-- OVERVIEW TAB -->
+            
+            <li class="Navbar-item is-currentBlack">
+              <a href="/documentation/mobile-sdk/" class="Navbar-link title is-caption is-regular">Overview</a>
+            </li>
+            <!-- GUIDES TAB -->
+            
+            
+            
+            <li class="Navbar-item ">
+              <a href="/documentation/mobile-sdk/guides/getting-started/" class="Navbar-link title is-caption is-regular">Guides</a>
+            </li>
+            
+            
+            <!-- REFERENCE TAB -->
+            
+            
+            <li class="Navbar-item ">
+              <a href="/documentation/mobile-sdk/reference/" class="Navbar-link title is-caption is-regular">Reference</a>
+            </li>
+            
+
+            <!-- EXAMPLES TAB -->
+            
+            
+            
+            <!-- SUPPORT TAB -->
+            
+            
+            
+            <li class="Navbar-item ">
+              <a href="/documentation/mobile-sdk/support/support-options/" class="Navbar-link title is-caption is-regular">Support</a>
+            </li>
+            
+          </ul>
+      </div>
+      
+    </div>
+  </div>
   
 </header>
 
@@ -273,19 +324,19 @@
     <span class="nt">&lt;script&gt;</span>
       <span class="c1">// 1. Setting up a Google Maps Map</span>
       <span class="c1">// 1.1 Creating the Google Maps Map</span>
-      <span class="kr">const</span> <span class="nx">map</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">google</span><span class="p">.</span><span class="nx">maps</span><span class="p">.</span><span class="nx">Map</span><span class="p">(</span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s1">'map'</span><span class="p">),</span> <span class="p">{</span>
+      <span class="kd">const</span> <span class="nx">map</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">google</span><span class="p">.</span><span class="nx">maps</span><span class="p">.</span><span class="nb">Map</span><span class="p">(</span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s1">'map'</span><span class="p">),</span> <span class="p">{</span>
         <span class="na">center</span><span class="p">:</span> <span class="p">{</span><span class="na">lat</span><span class="p">:</span> <span class="mi">50</span><span class="p">,</span> <span class="na">lng</span><span class="p">:</span> <span class="mi">15</span><span class="p">},</span>
         <span class="na">zoom</span><span class="p">:</span> <span class="mi">4</span>
       <span class="p">});</span>
 
       <span class="c1">// 1.2 Hide countries borders</span>
-      <span class="nx">map</span><span class="p">.</span><span class="nx">set</span><span class="p">(</span><span class="s1">'styles'</span><span class="p">,</span> <span class="p">[{</span>
+      <span class="nx">map</span><span class="p">.</span><span class="kd">set</span><span class="p">(</span><span class="s1">'styles'</span><span class="p">,</span> <span class="p">[{</span>
         <span class="na">elementType</span><span class="p">:</span> <span class="s1">'geometry.stroke'</span><span class="p">,</span>
         <span class="na">stylers</span><span class="p">:</span> <span class="p">[{</span> <span class="na">visibility</span><span class="p">:</span> <span class="s1">'off'</span> <span class="p">}]</span>
       <span class="p">}]);</span>
 
       <span class="c1">// 2 Defining a carto.Client</span>
-      <span class="kr">const</span> <span class="nx">client</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Client</span><span class="p">({</span>
+      <span class="kd">const</span> <span class="nx">client</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Client</span><span class="p">({</span>
         <span class="na">apiKey</span><span class="p">:</span> <span class="s1">'YOUR_API_KEY'</span><span class="p">,</span>
         <span class="na">username</span><span class="p">:</span> <span class="s1">'cartojs-test'</span>
       <span class="p">});</span>
@@ -293,41 +344,41 @@
       <span class="c1">// 3. Displaying countries and cities on the map</span>
       <span class="c1">// 3.1 Defining the layers</span>
       <span class="c1">// European Countries layer</span>
-      <span class="kr">const</span> <span class="nx">europeanCountriesDataset</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">source</span><span class="p">.</span><span class="nx">Dataset</span><span class="p">(</span><span class="err">`</span>
-        <span class="nx">ne_adm0_europe</span>
-      <span class="err">`</span><span class="p">);</span>
-      <span class="kr">const</span> <span class="nx">europeanCountriesStyle</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">CartoCSS</span><span class="p">(</span><span class="err">`</span>
-        <span class="err">#</span><span class="nx">layer</span> <span class="p">{</span>
-        <span class="nx">polygon</span><span class="o">-</span><span class="nx">fill</span><span class="err">:</span> <span class="err">#</span><span class="mi">826</span><span class="nx">DBA</span><span class="p">;</span>
-          <span class="nx">polygon</span><span class="o">-</span><span class="nx">opacity</span><span class="err">:</span> <span class="mf">0.5</span><span class="p">;</span>
-          <span class="err">::</span><span class="nx">outline</span> <span class="p">{</span>
-            <span class="nx">line</span><span class="o">-</span><span class="nx">width</span><span class="err">:</span> <span class="mi">1</span><span class="p">;</span>
-            <span class="nx">line</span><span class="o">-</span><span class="nx">color</span><span class="err">:</span> <span class="err">#</span><span class="nx">FFFFFF</span><span class="p">;</span>
-            <span class="nx">line</span><span class="o">-</span><span class="nx">opacity</span><span class="err">:</span> <span class="mf">0.5</span><span class="p">;</span>
-          <span class="p">}</span>
-        <span class="p">}</span>
-      <span class="err">`</span><span class="p">);</span>
-      <span class="kr">const</span> <span class="nx">europeanCountries</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">layer</span><span class="p">.</span><span class="nx">Layer</span><span class="p">(</span><span class="nx">europeanCountriesDataset</span><span class="p">,</span> <span class="nx">europeanCountriesStyle</span><span class="p">);</span>
+      <span class="kd">const</span> <span class="nx">europeanCountriesDataset</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">source</span><span class="p">.</span><span class="nx">Dataset</span><span class="p">(</span><span class="s2">`
+        ne_adm0_europe
+      `</span><span class="p">);</span>
+      <span class="kd">const</span> <span class="nx">europeanCountriesStyle</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">CartoCSS</span><span class="p">(</span><span class="s2">`
+        #layer {
+        polygon-fill: #826DBA;
+          polygon-opacity: 0.5;
+          ::outline {
+            line-width: 1;
+            line-color: #FFFFFF;
+            line-opacity: 0.5;
+          }
+        }
+      `</span><span class="p">);</span>
+      <span class="kd">const</span> <span class="nx">europeanCountries</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">layer</span><span class="p">.</span><span class="nx">Layer</span><span class="p">(</span><span class="nx">europeanCountriesDataset</span><span class="p">,</span> <span class="nx">europeanCountriesStyle</span><span class="p">);</span>
 
       <span class="c1">// Europe cities layer</span>
-      <span class="kr">const</span> <span class="nx">populatedPlacesSource</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">source</span><span class="p">.</span><span class="nx">SQL</span><span class="p">(</span><span class="err">`</span>
-        <span class="nx">SELECT</span> <span class="o">*</span>
-          <span class="nx">FROM</span> <span class="nx">ne_10m_populated_places_simple</span>
-          <span class="nx">WHERE</span> <span class="nx">adm0name</span> <span class="nx">IN</span> <span class="p">(</span><span class="nx">SELECT</span> <span class="nx">admin</span> <span class="nx">FROM</span> <span class="nx">ne_adm0_europe</span><span class="p">)</span>
-      <span class="err">`</span><span class="p">);</span>
-      <span class="kr">const</span> <span class="nx">populatedPlacesStyle</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">CartoCSS</span><span class="p">(</span><span class="err">`</span>
-        <span class="err">#</span><span class="nx">layer</span> <span class="p">{</span>
-          <span class="nx">marker</span><span class="o">-</span><span class="nx">width</span><span class="err">:</span> <span class="mi">7</span><span class="p">;</span>
-          <span class="nx">marker</span><span class="o">-</span><span class="nx">fill</span><span class="err">:</span> <span class="err">#</span><span class="nx">EE4D5A</span><span class="p">;</span>
-          <span class="nx">marker</span><span class="o">-</span><span class="nx">fill</span><span class="o">-</span><span class="nx">opacity</span><span class="err">:</span> <span class="mf">0.9</span><span class="p">;</span>
-          <span class="nx">marker</span><span class="o">-</span><span class="nx">line</span><span class="o">-</span><span class="nx">width</span><span class="err">:</span> <span class="mf">0.5</span><span class="p">;</span>
-          <span class="nx">marker</span><span class="o">-</span><span class="nx">line</span><span class="o">-</span><span class="nx">color</span><span class="err">:</span> <span class="err">#</span><span class="nx">FFFFFF</span><span class="p">;</span>
-          <span class="nx">marker</span><span class="o">-</span><span class="nx">line</span><span class="o">-</span><span class="nx">opacity</span><span class="err">:</span> <span class="mi">1</span><span class="p">;</span>
-          <span class="nx">marker</span><span class="o">-</span><span class="nx">type</span><span class="err">:</span> <span class="nx">ellipse</span><span class="p">;</span>
-          <span class="nx">marker</span><span class="o">-</span><span class="nx">allow</span><span class="o">-</span><span class="nx">overlap</span><span class="err">:</span> <span class="kc">false</span><span class="p">;</span>
-        <span class="p">}</span>
-      <span class="err">`</span><span class="p">);</span>
-      <span class="kr">const</span> <span class="nx">populatedPlaces</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">layer</span><span class="p">.</span><span class="nx">Layer</span><span class="p">(</span><span class="nx">populatedPlacesSource</span><span class="p">,</span> <span class="nx">populatedPlacesStyle</span><span class="p">,</span> <span class="p">{</span>
+      <span class="kd">const</span> <span class="nx">populatedPlacesSource</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">source</span><span class="p">.</span><span class="nx">SQL</span><span class="p">(</span><span class="s2">`
+        SELECT *
+          FROM ne_10m_populated_places_simple
+          WHERE adm0name IN (SELECT admin FROM ne_adm0_europe)
+      `</span><span class="p">);</span>
+      <span class="kd">const</span> <span class="nx">populatedPlacesStyle</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">CartoCSS</span><span class="p">(</span><span class="s2">`
+        #layer {
+          marker-width: 7;
+          marker-fill: #EE4D5A;
+          marker-fill-opacity: 0.9;
+          marker-line-width: 0.5;
+          marker-line-color: #FFFFFF;
+          marker-line-opacity: 1;
+          marker-type: ellipse;
+          marker-allow-overlap: false;
+        }
+      `</span><span class="p">);</span>
+      <span class="kd">const</span> <span class="nx">populatedPlaces</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">layer</span><span class="p">.</span><span class="nx">Layer</span><span class="p">(</span><span class="nx">populatedPlacesSource</span><span class="p">,</span> <span class="nx">populatedPlacesStyle</span><span class="p">,</span> <span class="p">{</span>
         <span class="na">featureOverColumns</span><span class="p">:</span> <span class="p">[</span><span class="s1">'name'</span><span class="p">]</span>
       <span class="p">});</span>
 
@@ -339,7 +390,7 @@
 
       <span class="c1">// 4. Setting up tooltips</span>
       <span class="c1">// 4.1 Showing the tooltip when user mouses over a city</span>
-      <span class="kr">const</span> <span class="nx">infowindow</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">google</span><span class="p">.</span><span class="nx">maps</span><span class="p">.</span><span class="nx">InfoWindow</span><span class="p">();</span>
+      <span class="kd">const</span> <span class="nx">infowindow</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">google</span><span class="p">.</span><span class="nx">maps</span><span class="p">.</span><span class="nx">InfoWindow</span><span class="p">();</span>
       <span class="nx">populatedPlaces</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'featureOver'</span><span class="p">,</span> <span class="nx">featureEvent</span> <span class="o">=&gt;</span> <span class="p">{</span>
         <span class="nx">infowindow</span><span class="p">.</span><span class="nx">setPosition</span><span class="p">(</span><span class="nx">featureEvent</span><span class="p">.</span><span class="nx">latLng</span><span class="p">);</span>
         <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="nx">infowindow</span><span class="p">.</span><span class="nx">map</span><span class="p">)</span> <span class="p">{</span>
@@ -355,7 +406,7 @@
 
       <span class="c1">// 5 Creating a formula widget</span>
       <span class="c1">// 5.1 Defining a formula dataview</span>
-      <span class="kr">const</span> <span class="nx">averagePopulation</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">dataview</span><span class="p">.</span><span class="nx">Formula</span><span class="p">(</span><span class="nx">populatedPlacesSource</span><span class="p">,</span> <span class="s1">'pop_max'</span><span class="p">,</span> <span class="p">{</span>
+      <span class="kd">const</span> <span class="nx">averagePopulation</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">dataview</span><span class="p">.</span><span class="nx">Formula</span><span class="p">(</span><span class="nx">populatedPlacesSource</span><span class="p">,</span> <span class="s1">'pop_max'</span><span class="p">,</span> <span class="p">{</span>
         <span class="na">operation</span><span class="p">:</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">operation</span><span class="p">.</span><span class="nx">AVG</span>
       <span class="p">});</span>
 
@@ -365,8 +416,8 @@
       <span class="p">});</span>
 
       <span class="kd">function</span> <span class="nx">refreshAveragePopulationWidget</span><span class="p">(</span><span class="nx">avgPopulation</span><span class="p">)</span> <span class="p">{</span>
-        <span class="kr">const</span> <span class="nx">widgetDom</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">'#avgPopulationWidget'</span><span class="p">);</span>
-        <span class="kr">const</span> <span class="nx">averagePopulationDom</span> <span class="o">=</span> <span class="nx">widgetDom</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">'.js-average-population'</span><span class="p">);</span>
+        <span class="kd">const</span> <span class="nx">widgetDom</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">'#avgPopulationWidget'</span><span class="p">);</span>
+        <span class="kd">const</span> <span class="nx">averagePopulationDom</span> <span class="o">=</span> <span class="nx">widgetDom</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">'.js-average-population'</span><span class="p">);</span>
         <span class="nx">averagePopulationDom</span><span class="p">.</span><span class="nx">innerText</span> <span class="o">=</span> <span class="nb">Math</span><span class="p">.</span><span class="nx">floor</span><span class="p">(</span><span class="nx">avgPopulation</span><span class="p">);</span>
       <span class="p">}</span>
 
@@ -375,29 +426,29 @@
 
       <span class="c1">// 6 Creating a country selector widget</span>
       <span class="c1">// 6.1 Defining a category dataview</span>
-      <span class="kr">const</span> <span class="nx">countriesDataview</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">dataview</span><span class="p">.</span><span class="nx">Category</span><span class="p">(</span><span class="nx">europeanCountriesDataset</span><span class="p">,</span> <span class="s1">'admin'</span><span class="p">,</span> <span class="p">{</span>
+      <span class="kd">const</span> <span class="nx">countriesDataview</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">dataview</span><span class="p">.</span><span class="nx">Category</span><span class="p">(</span><span class="nx">europeanCountriesDataset</span><span class="p">,</span> <span class="s1">'admin'</span><span class="p">,</span> <span class="p">{</span>
         <span class="na">limit</span><span class="p">:</span> <span class="mi">100</span>
       <span class="p">});</span>
 
       <span class="c1">// 6.2 Listening to data changes on the dataview</span>
       <span class="nx">countriesDataview</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'dataChanged'</span><span class="p">,</span> <span class="nx">data</span> <span class="o">=&gt;</span> <span class="p">{</span>
-        <span class="kr">const</span> <span class="nx">countryNames</span> <span class="o">=</span> <span class="nx">data</span><span class="p">.</span><span class="nx">categories</span><span class="p">.</span><span class="nx">map</span><span class="p">(</span><span class="nx">category</span> <span class="o">=&gt;</span> <span class="nx">category</span><span class="p">.</span><span class="nx">name</span><span class="p">).</span><span class="nx">sort</span><span class="p">();</span>
+        <span class="kd">const</span> <span class="nx">countryNames</span> <span class="o">=</span> <span class="nx">data</span><span class="p">.</span><span class="nx">categories</span><span class="p">.</span><span class="nx">map</span><span class="p">(</span><span class="nx">category</span> <span class="o">=&gt;</span> <span class="nx">category</span><span class="p">.</span><span class="nx">name</span><span class="p">).</span><span class="nx">sort</span><span class="p">();</span>
         <span class="nx">refreshCountriesWidget</span><span class="p">(</span><span class="nx">countryNames</span><span class="p">);</span>
       <span class="p">});</span>
 
       <span class="kd">function</span> <span class="nx">refreshCountriesWidget</span><span class="p">(</span><span class="nx">adminNames</span><span class="p">)</span> <span class="p">{</span>
-        <span class="kr">const</span> <span class="nx">widgetDom</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">'#countriesWidget'</span><span class="p">);</span>
-        <span class="kr">const</span> <span class="nx">countriesDom</span> <span class="o">=</span> <span class="nx">widgetDom</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">'.js-countries'</span><span class="p">);</span>
+        <span class="kd">const</span> <span class="nx">widgetDom</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">'#countriesWidget'</span><span class="p">);</span>
+        <span class="kd">const</span> <span class="nx">countriesDom</span> <span class="o">=</span> <span class="nx">widgetDom</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">'.js-countries'</span><span class="p">);</span>
 
         <span class="nx">countriesDom</span><span class="p">.</span><span class="nx">onchange</span> <span class="o">=</span> <span class="nx">event</span> <span class="o">=&gt;</span> <span class="p">{</span>
-          <span class="kr">const</span> <span class="nx">admin</span> <span class="o">=</span> <span class="nx">event</span><span class="p">.</span><span class="nx">target</span><span class="p">.</span><span class="nx">value</span><span class="p">;</span>
+          <span class="kd">const</span> <span class="nx">admin</span> <span class="o">=</span> <span class="nx">event</span><span class="p">.</span><span class="nx">target</span><span class="p">.</span><span class="nx">value</span><span class="p">;</span>
           <span class="nx">highlightCountry</span><span class="p">(</span><span class="nx">admin</span><span class="p">);</span>
           <span class="nx">filterPopulatedPlacesByCountry</span><span class="p">(</span><span class="nx">admin</span><span class="p">);</span>
         <span class="p">};</span>
 
         <span class="c1">// Fill in the list of countries</span>
         <span class="nx">adminNames</span><span class="p">.</span><span class="nx">forEach</span><span class="p">(</span><span class="nx">admin</span> <span class="o">=&gt;</span> <span class="p">{</span>
-          <span class="kr">const</span> <span class="nx">option</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nx">createElement</span><span class="p">(</span><span class="s1">'option'</span><span class="p">);</span>
+          <span class="kd">const</span> <span class="nx">option</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nx">createElement</span><span class="p">(</span><span class="s1">'option'</span><span class="p">);</span>
           <span class="nx">option</span><span class="p">.</span><span class="nx">innerHTML</span> <span class="o">=</span> <span class="nx">admin</span><span class="p">;</span>
           <span class="nx">option</span><span class="p">.</span><span class="nx">value</span> <span class="o">=</span> <span class="nx">admin</span><span class="p">;</span>
           <span class="nx">countriesDom</span><span class="p">.</span><span class="nx">appendChild</span><span class="p">(</span><span class="nx">option</span><span class="p">);</span>
@@ -405,40 +456,40 @@
       <span class="p">}</span>
 
       <span class="kd">function</span> <span class="nx">highlightCountry</span><span class="p">(</span><span class="nx">admin</span><span class="p">)</span> <span class="p">{</span>
-        <span class="kd">let</span> <span class="nx">cartoCSS</span> <span class="o">=</span> <span class="err">`</span>
-          <span class="err">#</span><span class="nx">layer</span> <span class="p">{</span>
-            <span class="nx">polygon</span><span class="o">-</span><span class="na">fill</span><span class="p">:</span> <span class="err">#</span><span class="mi">826</span><span class="nx">DBA</span><span class="p">;</span>
-            <span class="nx">polygon</span><span class="o">-</span><span class="na">opacity</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">;</span>
-            <span class="p">::</span><span class="nx">outline</span> <span class="p">{</span>
-              <span class="nx">line</span><span class="o">-</span><span class="na">color</span><span class="p">:</span> <span class="err">#</span><span class="nx">FFFFFF</span><span class="p">;</span>
-              <span class="nx">line</span><span class="o">-</span><span class="na">width</span><span class="p">:</span> <span class="mi">1</span><span class="p">;</span>
-              <span class="nx">line</span><span class="o">-</span><span class="na">opacity</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">;</span>
-            <span class="p">}</span>
-          <span class="p">}</span>
-        <span class="err">`</span><span class="p">;</span>
+        <span class="kd">let</span> <span class="nx">cartoCSS</span> <span class="o">=</span> <span class="s2">`
+          #layer {
+            polygon-fill: #826DBA;
+            polygon-opacity: 0.5;
+            ::outline {
+              line-color: #FFFFFF;
+              line-width: 1;
+              line-opacity: 0.5;
+            }
+          }
+        `</span><span class="p">;</span>
         <span class="k">if</span> <span class="p">(</span><span class="nx">admin</span><span class="p">)</span> <span class="p">{</span>
-          <span class="nx">cartoCSS</span> <span class="o">=</span> <span class="err">`</span>
-            <span class="nx">$</span><span class="p">{</span><span class="nx">cartoCSS</span><span class="p">}</span>
-            <span class="err">#</span><span class="nx">layer</span><span class="p">[</span><span class="nx">admin</span><span class="o">!=</span><span class="s1">'${admin}'</span><span class="p">]</span> <span class="p">{</span>
-              <span class="nx">polygon</span><span class="o">-</span><span class="na">fill</span><span class="p">:</span> <span class="err">#</span><span class="nx">e5e5e5</span><span class="p">;</span>
-            <span class="p">}</span>
-          <span class="err">`</span><span class="p">;</span>
+          <span class="nx">cartoCSS</span> <span class="o">=</span> <span class="s2">`
+            </span><span class="p">${</span><span class="nx">cartoCSS</span><span class="p">}</span><span class="s2">
+            #layer[admin!='</span><span class="p">${</span><span class="nx">admin</span><span class="p">}</span><span class="s2">'] {
+              polygon-fill: #e5e5e5;
+            }
+          `</span><span class="p">;</span>
         <span class="p">}</span>
         <span class="nx">europeanCountriesStyle</span><span class="p">.</span><span class="nx">setContent</span><span class="p">(</span><span class="nx">cartoCSS</span><span class="p">);</span>
       <span class="p">}</span>
 
       <span class="kd">function</span> <span class="nx">filterPopulatedPlacesByCountry</span><span class="p">(</span><span class="nx">admin</span><span class="p">)</span> <span class="p">{</span>
-        <span class="kd">let</span> <span class="nx">query</span> <span class="o">=</span> <span class="err">`</span>
-          <span class="nx">SELECT</span> <span class="o">*</span>
-            <span class="nx">FROM</span> <span class="nx">ne_10m_populated_places_simple</span>
-            <span class="nx">WHERE</span> <span class="nx">adm0name</span> <span class="nx">IN</span> <span class="p">(</span><span class="nx">SELECT</span> <span class="nx">admin</span> <span class="nx">FROM</span> <span class="nx">ne_adm0_europe</span><span class="p">)</span>
-        <span class="err">`</span><span class="p">;</span>
+        <span class="kd">let</span> <span class="nx">query</span> <span class="o">=</span> <span class="s2">`
+          SELECT *
+            FROM ne_10m_populated_places_simple
+            WHERE adm0name IN (SELECT admin FROM ne_adm0_europe)
+        `</span><span class="p">;</span>
         <span class="k">if</span> <span class="p">(</span><span class="nx">admin</span><span class="p">)</span> <span class="p">{</span>
-          <span class="nx">query</span> <span class="o">=</span> <span class="err">`</span>
-            <span class="nx">SELECT</span> <span class="o">*</span>
-              <span class="nx">FROM</span> <span class="nx">ne_10m_populated_places_simple</span>
-              <span class="nx">WHERE</span> <span class="nx">adm0name</span><span class="o">=</span><span class="s1">'${admin}'</span>
-          <span class="err">`</span><span class="p">;</span>
+          <span class="nx">query</span> <span class="o">=</span> <span class="s2">`
+            SELECT *
+              FROM ne_10m_populated_places_simple
+              WHERE adm0name='</span><span class="p">${</span><span class="nx">admin</span><span class="p">}</span><span class="s2">'
+          `</span><span class="p">;</span>
         <span class="p">}</span>
         <span class="nx">populatedPlacesSource</span><span class="p">.</span><span class="nx">setQuery</span><span class="p">(</span><span class="nx">query</span><span class="p">);</span>
       <span class="p">}</span>
@@ -625,15 +676,15 @@
   </div>
 </footer>
     
-    <script src="/documentation/js/vendor.3566dd1f.js"></script>
+    <script src="/documentation/js/vendor.6f9bf2f7.js"></script>
 
 
-    <script src="/documentation/js/hangaralpha.da9fc0c4.js"></script>
+    <script src="/documentation/js/hangaralpha.50e6b0df.js"></script>
     
-    <script src="/documentation/js/pshangaralpha.489c94d4.js"></script>
+    <script src="/documentation/js/pshangaralpha.f796547c.js"></script>
 
 
-    <script src="/documentation/js/main.05e10dc0.js"></script>
+    <script src="/documentation/js/main.4715290c.js"></script>
     
   </body>
 

@@ -125,18 +125,18 @@
 
   
      
-    
-      <div class="small-header bgSoftGrey">
-  <div class="grid container u-noPadding">
-    <div class="grid-cell grid-cell--col10">
-    
-    
-        <h1 class="title is-subheader u-vspace--12 is-Purple"><a href="/documentation/fundamentals/geoapps/" class="is-txtBaseGrey">Fundamentals</a></h1>
+      
+<div class="small-header bgSoftGrey">
+    <div class="grid container u-noPadding">
+      <div class="grid-cell grid-cell--col10">
+        <h1 class="title is-subheader u-vspace--12">
+          <a href="/documentation/fundamentals/" class="u-lspace--8">Fundamentals</a>
+        </h1>
         <p class="is-caption is-txtSoftGrey u-vspace--40">Integrate interactive maps and location data into your web applications and websites.</p>
+      </div>
+      
     </div>
   </div>
-</div>
-    
   
 </header>
 
@@ -193,37 +193,39 @@
             <div class="u-tspace--32 u-lspace--24">
                 <h2 id="components">Components</h2>
 
-<p>A brief overview of the general architecture of CARTO as stack. The role of Builder and Engine, and the different components within Engine itself. It is enough with a basic description.</p>
+<p>While developing a geospatial application with CARTO, you will find yourself interfacing with our APIs most of the time, either directly or through one of our SDKs. Our APIs are the gateway to all the services CARTO provide.</p>
 
-<h3 id="libraries">Libraries</h3>
+<h3 id="engine">Engine</h3>
 
-<p>A brief overview of the role of the libraries. A basic explanation of CARTO.js as the main library.</p>
-
-<p>Link to CARTO.js.</p>
+<p>All the SDKs, APIs and the basic services (map rendering and data management) CARTO provide are generally referred to as “Engine”. Engine is the framework upon which developers implement their geospatial applications with CARTO. We ourselves develop geospatial applications using Engine, being Builder the most prominent example.</p>
 
 <h3 id="apis">APIs</h3>
 
-<p>A brief overview of the role of the APIs. A basic explanation of each one in terms of its purpose.</p>
+<p>Even though many times you will be using our APIs indirectly, it is still a good idea to have at least a basic understanding of how our APIs work. There is no better way to get an overview of what CARTO has to offer from a development standpoint than taking a look at our APIs.</p>
 
-<p>Links to the different APIs.</p>
+<p>Our APIs allows you to upload data into CARTO and give you controlled access to that data once it is in our PostgreSQL database. They will also get the tiles your need to build your maps or manage your Builder users. And much more.</p>
 
-<h3 id="styling-tools">Styling Tools</h3>
+<h3 id="libraries">Libraries</h3>
 
-<p>A brief overview of the role of the styling tools. A basic explanation of each one in terms of its purpose.</p>
+<p>Our SDKs provide some degree of abstraction around our APIs. Some are generic frameworks that make it easier to develop geospatial applications on a given language, such as CARTO.js our JavaScript SDK. Others are specifically designed to get the most out of CARTO on a specific field, such as CARTOFrames, our data science kit for Python.</p>
+
+<h3 id="other-tools">Other Tools</h3>
+
+<p>Throughout the years, we have developed a few applications that may ease your developer experience while building your geospatial application with CARTO. Most of them started as “leapfrog” projects, out of the bucket of hours CARTO employees can spend on their own individual projects. We do our best to keep these tools maintained and updated, and provide support to all of them. However, they do not necessarily comply with CARTO’s development quality procedures and you should only use them in production at your own risk.</p>
 
             </div>
         </div>
    </div>
     
-    <script src="/documentation/js/vendor.3566dd1f.js"></script>
+    <script src="/documentation/js/vendor.6f9bf2f7.js"></script>
 
 
-    <script src="/documentation/js/hangaralpha.da9fc0c4.js"></script>
+    <script src="/documentation/js/hangaralpha.50e6b0df.js"></script>
     
-    <script src="/documentation/js/pshangaralpha.489c94d4.js"></script>
+    <script src="/documentation/js/pshangaralpha.f796547c.js"></script>
 
 
-    <script src="/documentation/js/main.05e10dc0.js"></script>
+    <script src="/documentation/js/main.4715290c.js"></script>
     
   </body>
 

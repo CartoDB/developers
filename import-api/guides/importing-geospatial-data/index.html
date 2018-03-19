@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-20934186-25"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'UA-20934186-25');
+  </script>
+
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Prueba titulo</title>
+  <meta name="description" content="Documentation - CARTO
+">
+
+  <link rel="stylesheet" href="/documentation/css/main.f48b4874.css">
+  <link rel="canonical" href="https://carto.com/documentation/import-api/guides/importing-geospatial-data/">
+  <link rel="alternate" type="application/rss+xml" title="Documentation — CARTO" href="https://carto.com/documentation/feed.xml">
+
+  <meta property="og:title" content="Prueba titulo — Documentation — CARTO"/>
+  <meta property="og:description" content="Prueba descripcion">
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="/documentation/"/>
+<!--   <meta property="og:image" content="/documentation/img/carto-icon.png"/> -->
+  <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700' rel='stylesheet' type='text/css'>
+  <link href='https://fonts.googleapis.com/css?family=Montserrat:400,500,600,700' rel='stylesheet' type='text/css'>
+  <link href='https://fonts.googleapis.com/css?family=Overpass+Mono:300,400,600,700' rel='stylesheet' type='text/css'>
+</head>
+
+
+  <body>
+   <header class="header js-Header is-bgBaseGrey" style="">
+
+  <div class="grid">
+<div class="grid-cell grid-cell--col2"></div>
+<nav class="Navbar js-Navbar grid-cell grid-cell--col8 is-bgBaseGrey">
+  <div class="Navbar-inner">
+    <div class="Navbar-header">
+      <a class="Logo js-Navbar-logo u-rspace--40" href="/documentation/">
+        <div class="Logo--negative">
+          <img src="/documentation/img/logo-developer-center.ae2b8606.svg" class="u-rspace--4">
+        </div>
+        <div class="Logo--positive">
+          <svg width="92px" height="36px" viewBox="0 0 92 36" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+    <g id="Logo-Scale-Positive" transform="translate(-162.000000, -282.000000)" fill="#162945">
+      <g id="logo_carto_p_36" transform="translate(162.000000, 282.000000)">
+          <path d="M74,36 C83.9411255,36 92,27.9411255 92,18 C92,8.0588745 83.9411255,0 74,0 C64.0588745,0 56,8.0588745 56,18 C56,27.9411255 64.0588745,36 74,36 Z" id="halo" fill-opacity="0.100000001"></path>
+          <path d="M6.25280899,23.981602 C8.76747566,23.981602 10.220757,22.882802 11.2984713,21.390402 L8.9144367,19.684802 C8.22861851,20.521202 7.52647133,21.078802 6.33445401,21.078802 C4.73421159,21.078802 3.60751029,19.734002 3.60751029,18.012002 L3.60751029,17.979202 C3.60751029,16.306402 4.73421159,14.928802 6.33445401,14.928802 C7.4284973,14.928802 8.1796315,15.470002 8.83279168,16.273602 L11.2168263,14.420402 C10.204428,13.026402 8.70215964,12.042402 6.36711202,12.042402 C2.9053631,12.042402 0.358038428,14.666402 0.358038428,18.012002 L0.358038428,18.044802 C0.358038428,21.472402 2.98700813,23.981602 6.25280899,23.981602 L6.25280899,23.981602 Z M16.732047,23.752002 L20.0468349,23.752002 L20.8632851,21.685602 L25.2884453,21.685602 L26.1048955,23.752002 L29.5013284,23.752002 L24.6352851,12.190002 L21.5817613,12.190002 L16.732047,23.752002 Z M21.7940384,19.209202 L23.0840297,15.962002 L24.357692,19.209202 L21.7940384,19.209202 Z M35.6697093,23.752002 L38.8375361,23.752002 L38.8375361,20.275202 L40.2418305,20.275202 L42.5442201,23.752002 L46.1855881,23.752002 L43.4586443,19.750402 C44.8792677,19.143602 45.810021,17.979202 45.810021,16.208002 L45.810021,16.175202 C45.810021,15.043602 45.4671119,14.174402 44.7976227,13.502002 C44.0301595,12.731202 42.8218132,12.272002 41.0746097,12.272002 L35.6697093,12.272002 L35.6697093,23.752002 Z M38.8375361,17.782402 L38.8375361,15.010802 L40.9276487,15.010802 C41.9727049,15.010802 42.6421941,15.470002 42.6421941,16.388402 L42.6421941,16.421202 C42.6421941,17.257602 42.005363,17.782402 40.9439777,17.782402 L38.8375361,17.782402 Z M55.2605317,23.752002 L58.4283585,23.752002 L58.4283585,15.060002 L61.8574495,15.060002 L61.8574495,12.272002 L51.8477698,12.272002 L51.8477698,15.060002 L55.2605317,15.060002 L55.2605317,23.752002 Z M74,24 C77.3137085,24 80,21.3137085 80,18 C80,14.6862915 77.3137085,12 74,12 C70.6862915,12 68,14.6862915 68,18 C68,21.3137085 70.6862915,24 74,24 Z" id="logotype"></path>
+      </g>
+    </g>
+  </g>
+</svg>
+
+        </div>
+      </a>
+
+  <div class="Navbar-buttonMenu js-Navbar-button">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+
+<!--Navbar mobile -->
+  <div class="NavbarMobile js-Navbar js-Navbar-mobile">
+    <ul class="NavbarMobile-collapse js-ScrollbarY">
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/" class="Navbar-link">
+          <span class="title u-negative">Overview</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/guides/quickstart/" class="Navbar-link">
+          <span class="title u-negative">Guides</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/reference/" class="Navbar-link">
+          <span class="title u-negative">Reference</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/examples/" class="Navbar-link">
+          <span class="title u-negative">Examples</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/support/" class="Navbar-link">
+          <span class="title u-negative">Support</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <div class="Navbar-buttonMenu ctas-menu desktopTablet">
+      <ul class="Navbar-list u-tspace--8">
+        <li class="Navbar-item">
+          <a href="/documentation/" class="Navbar-link title is-regular is-small">
+          Docs
+          <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"> <polygon id="Chevron" fill="#FFFFFF" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon> </svg>
+          </a>
+        </li>
+    
+        <li class="Navbar-item">
+          <a href="/documentation/fundamentals/" class="Navbar-link title is-regular is-small">
+            Fundamentals
+            <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"> <polygon id="Chevron" fill="#FFFFFF" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon> </svg>
+          </a>
+        </li>
+        <li><a class="is-txtWhite is-regular" href="https://carto.com/pricing/"><span>Request API Key</span></a></li>
+        <li class="u-lspace--24"><input placeholder="Search in docs…" type="search" id="Search" class="Search-input js-Search-input"></li>
+      </ul>
+  </div>
+
+  <!-- End Navbar mobile -->
+</nav>
+</div>
+
+  
+     
+      
+<div class="small-header bgSoftGrey">
+    <div class="grid container u-noPadding">
+      <div class="grid-cell grid-cell--col10">
+        <h1 class="title is-subheader u-vspace--12">
+          <a href="/documentation/import-api/" class="u-lspace--8">Import API v2</a>
+        </h1>
+        <p class="is-caption is-txtSoftGrey u-vspace--40">Upload files to your CARTO account and manipulate them by using a set of HTTP commands.</p>
+      </div>
+      
+      <div class="grid-cell grid-cell--col12">
+        <div class="Navbar-collapse menu-subhome">
+          <ul class="Navbar-list grid-cell--col10">
+            <!-- OVERVIEW TAB -->
+            
+            <li class="Navbar-item ">
+              <a href="/documentation/import-api/" class="Navbar-link title is-caption is-regular">Overview</a>
+            </li>
+            <!-- GUIDES TAB -->
+            
+            
+            
+            <li class="Navbar-item is-currentBlack">
+              <a href="/documentation/import-api/guides/quickstart/" class="Navbar-link title is-caption is-regular">Guides</a>
+            </li>
+            
+            
+            <!-- REFERENCE TAB -->
+            
+
+            <!-- EXAMPLES TAB -->
+            
+            
+            
+            <!-- SUPPORT TAB -->
+            
+            
+            
+            <li class="Navbar-item ">
+              <a href="/documentation/import-api/support/import-errors/" class="Navbar-link title is-caption is-regular">Support</a>
+            </li>
+            
+          </ul>
+      </div>
+      
+    </div>
+  </div>
+  
+</header>
+
+   
+
+   <div class="grid grid-wrapper u-vspace--48">
+    
+         
+        
+             <!-- SIDEBAR GUIDES PAGE-->
+<div class="grid-cell grid-cell--col2 sidebar desktopTablet bgSoftGrey">
+  <ul class="u-tspace--32">
+  	
+  	
+  	
+    <li class="u-vspace--16">
+      <a class="title is-sidebar is-regular" href="/documentation/import-api/guides/quickstart/">Quickstart</a>
+    </li>
+    
+  	
+  	
+    <li class="u-vspace--16">
+      <a class="title is-sidebar is-regular" href="/documentation/import-api/guides/general-concepts/">General concepts</a>
+    </li>
+    
+  	
+  	
+    <li class="u-vspace--16">
+      <a class="title is-sidebar is-regular" href="/documentation/import-api/guides/standard-tables/">Standard tables</a>
+    </li>
+    
+  	
+  	
+    <li class="u-vspace--16">
+      <a class="title is-sidebar is-regular" href="/documentation/import-api/guides/map-visualizations/">Map visualizations</a>
+    </li>
+    
+  	
+  	
+    <li class="u-vspace--16">
+      <a class="title is-sidebar is-regular" href="/documentation/import-api/guides/sync-tables/">Sync tables</a>
+    </li>
+    
+  	
+  	
+    <li class="u-vspace--16">
+      <a class="title is-sidebar is-regular" href="/documentation/import-api/guides/the-arcgis-connector/">The arcgis connector</a>
+    </li>
+    
+  	
+  	
+    <li class="u-vspace--16">
+      <a class="title is-sidebar is-regular" href="/documentation/import-api/guides/database-connectors/">Database connectors</a>
+    </li>
+    
+  	
+  	
+    <li class="u-vspace--16">
+      <a class="title is-sidebar  is-current" href="/documentation/import-api/guides/importing-geospatial-data/">Importing geospatial data</a>
+    </li>
+    
+  </ul>
+</div>
+        
+
+        <div class="grid-cell grid-cell--col10 content-guide grid-cell--col12--tablet is-borderLeft bgWhite">
+            <div class="u-tspace--32 u-lspace--24">
+                <h2 id="importing-geospatial-data">Importing Geospatial Data</h2>
+
+<p>This section explains how importing a dataset creates columns in CARTO (and the naming conventions that you should use). It includes how CARTO guesses content during the import process, lists the supported geospatial formats for uploading data, and describes how to upload multilayer datasets or batch file uploads.</p>
+
+<h3 id="dataset-basics">Dataset Basics</h3>
+
+<p>When a file is imported, it is transformed into a dataset that can be processed by CARTO. The system automatically creates the following columns:</p>
+
+<ul>
+  <li><strong>cartodb_id</strong>
+    <ul>
+      <li>This column is used as the primary key of the table</li>
+      <li>Its values must be integers, non-null, and unique</li>
+    </ul>
+  </li>
+  <li><strong>the_geom</strong>
+    <ul>
+      <li>This column stores the main geometric features of a dataset in the EPSG 4326 projection</li>
+    </ul>
+  </li>
+  <li><strong>the_geom_webmercator</strong>
+    <ul>
+      <li>This column stores the geometries transformed into the EPSG 3857 projection, and is used for rendering purposes</li>
+    </ul>
+  </li>
+  <li><strong>_feature_count</strong>
+    <ul>
+      <li>This column is automatically created when overview representations of data are created (for datasets containing more than 500,000 points). For details, see <a href="{{ site.baseurl }}/tips-and-tricks/back-end-data-performance/#back-end-data-overviews">Back-End Data Overviews</a></li>
+    </ul>
+  </li>
+</ul>
+
+<p>When a dataset is exported from CARTO, it includes the <code class="highlighter-rouge">cartodb_id</code> and <code class="highlighter-rouge">the_geom</code> columns, which will be reused if the dataset is then imported to the system. This ensures that importing an exported dataset contains the original exported dataset content and row order.</p>
+
+<p>If these columns are generated by the user, the <a href="https://github.com/CartoDB/cartodb-postgresql/blob/master/doc/CartoDB-user-table.rst">CARTO table requirements</a> must be followed in order to produce a successful import. Otherwise, importing datasets which do not meet the requirements (such as a dataset with duplicated integers in its <code class="highlighter-rouge">cartodb_id</code> column) will result in an import failure.</p>
+
+<h4 id="naming">Naming</h4>
+
+<p>Apply the following naming conventions for datasets in CARTO, and avoid using the reserved words as part of your file names.</p>
+
+<ul>
+  <li>Table names must begin with a letter (a-z). Otherwise, “table_” is prepended to the name</li>
+  <li>Column names must begin with a letter (a-z) or an underscore (_)</li>
+  <li>Column and table names can have a maximum of 63 characters. Names are trimmed if they exceed this length</li>
+</ul>
+
+<h5 id="reserved-words">Reserved Words</h5>
+
+<p>There are certain words reserved in the system that cannot be used to name columns or datasets, mainly the <a href="http://www.postgresql.org/docs/9.0/static/sql-keywords-appendix.html">PostgreSQL reserved words</a>. Any names that conflict with a reserved word are prefixed with an underscore (_) automatically.</p>
+
+<h3 id="import-guessing">Import Guessing</h3>
+
+<p>CARTO includes guessing functionality during the import process. This is useful for when files or data are missing some upload information. The following guessing options are available:</p>
+
+<ul>
+  <li>
+    <p><strong>Fields guessing</strong></p>
+
+    <p>For files whose format does not include type information (usually CSV files), field guessing options can be enabled. There are two particular guessing options for these type of files:</p>
+
+    <ul>
+      <li>
+        <p><strong>Type guessing</strong>: determines the type of imported columns from the text contents, available in the CSV file. If enabled, it generates numeric and boolean columns when appropriate, otherwise, it uses regular string columns</p>
+      </li>
+      <li>
+        <p><strong>Quoted fields guessing</strong>: when disabled, avoids double quoted fields for type guessing. Otherwise, double quoted fields are used when enabled</p>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <p><strong>Content Guessing</strong></p>
+
+    <p>Files that contain country, city, IP address information can be automatically geocoded by the system, if the content guessing option is enabled. This automatic geocoding only occurs if there is not a big proportion of repeated, or null values, in a column. Content guessing does not require the target columns to be named in a special way (such as “country” or “city”), CARTO inspects the different available columns and identifies which of them can be guessed geospatially.</p>
+  </li>
+</ul>
+
+<p><strong>Tip:</strong> For information about how to granularly configure the guessing options for your import process, view the <a href="{{ site.baseurl }}/carto-engine/import-api/standard-tables/">upload file parameters</a>.</p>
+
+<h3 id="supported-geospatial-data-formats">Supported Geospatial Data Formats</h3>
+
+<p>CARTO supports several geospatial data formats to upload vector data. The important details of each format, as well as some guidelines to upload your files to CARTO, are defined in this section.</p>
+
+<h4 id="shapefile">Shapefile</h4>
+
+<p>The Shapefile format is a multi-file format — it consists of a set of files with the same name and stored in the same directory, which are differentiated by their extension.</p>
+
+<p>A Shapefile has to be formed, at least, by a .shp file, a .shx file, a .prj file and a .dbf file. These files contain the geometry data, the indexes, the projection information and the attributes, respectively. Other auxiliary files are not mandatory and contain extra information for the Shapefile. Shapefiles must be imported as a single compressed file, in the .zip or .gz format.</p>
+
+<p><strong>Note:</strong> The Shapefile format has certain limitations that can affect the way that your datasets are exported/imported into CARTO:</p>
+
+<ul>
+  <li>The column name cannot exceed 10 characters. Exporting a dataset with longer names in this format will trim the names</li>
+  <li>Date columns only support the date, not the time. Exporting and importing a date column as a Shapefile will remove all time information and maintain just the date. If you need to work with date and time data, it is recommended to export/import the information as a string and convert it to a date</li>
+  <li>Although the projection of the file should be correctly determined and adjusted from the .prj file, it is recommended to upload Shapefiles in the EPSG 4326 projection</li>
+  <li>For improved compatibility, ensure you save your Shapefile with encoding UTF-8, prior importing</li>
+</ul>
+
+<h4 id="keyhole-markup-language-kml">Keyhole Markup Language (KML)</h4>
+
+<p>The KML format is a XML based format which adds to it a geographical meaning by being able to define features such as points, polygons or lines in the EPSG 4326 projection.</p>
+
+<p>KML uses common XML types such as string, boolean, double, or int, so your column types will be respected when your dataset is imported or exported from CARTO.</p>
+
+<p>Each feature is defined as a Placemark element, which usually contains a name, a description, and the geometry itself. If more data columns are required, these fields need to be defined and included inside a ExtendedData element of the KML document.</p>
+
+<p>In terms of geometric elements, the Point, Polygon, Line, MultiGeometry and Geometry elements are supported. Different geometry types in the same layer are not supported.</p>
+
+<h4 id="kmz">KMZ</h4>
+
+<p>A Keyhole Markup language Zipped (KMZ) file corresponds to a compressed file, including a KML file and zero, or more, supporting files (images, icons, overlays or other elements referenced in the KML file). See the <a href="#keyhole-markup-language-kml">Keyhole Markup Language (KML) section for more information</a>.</p>
+
+<h4 id="geojson">GeoJSON</h4>
+
+<p>The GeoJSON format is an extension of the JavaScript Object Notation (JSON) that encodes geographical features and their metadata. This format supports data types such as string, double or boolean. Dates exported as GeoJSON are stored as strings and will be recognized as such, on data imports.</p>
+
+<p>With respect to geometries, Points, (Multi)Polygons and (Multi)Lines are supported. GeometryCollection geometric objects are not supported and will raise an import error. The supported geometries can be imported inside FeatureCollection and Feature objects.</p>
+
+<p>Importing different geometry types in a FeatureCollection element is not supported.</p>
+
+<h4 id="csv">CSV</h4>
+
+<p>Comma-Separated Values (or TSV, Tab-Separated Values) files can be imported to CARTO. For a successful import, follow these formatting guidelines:</p>
+
+<ul>
+  <li>The first line of the CSV file must contain the name of the columns</li>
+  <li>The rest of the lines of the CSV file must follow the schema defined by the header column, in terms of number of columns</li>
+  <li>To ensure correct parsing, it is recommended that string values are double-quoted</li>
+  <li>If the data itself contains quotes, the values must be double-quoted and the internal quotes must be escaped</li>
+  <li>CSV lines must be terminated with CR/LF, or LF line terminators. CR line terminators are not supported</li>
+</ul>
+
+<h6 id="example-quoted-strings-in-a-csv">Example: Quoted strings in a CSV</h6>
+
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>name, description, score
+"John Doe", "Awesome, the best player ever", 100
+</code></pre></div></div>
+
+<h6 id="example-escaped-quotes-in-a-csv">Example: Escaped quotes in a CSV</h6>
+
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>name, geojson
+"Null Island", "{""type"": ""Point"", ""coordinates"": [0,0]}"
+</code></pre></div></div>
+
+<h5 id="csv-format-guessing">CSV Format Guessing</h5>
+
+<p>As the CSV format does not specify the type of the columns in the data, CARTO applies a guessing functionality that converts your data to columns, using a supported format. This enables you to generate numeric columns, or geocode your dataset directly on import.</p>
+
+<p>There are two particular guessing options for CSV files: types guessing and quoted fields guessing. View the <a href="#import-guessing">Import Guessing</a> section for details.</p>
+
+<h4 id="spreadsheets-excel-or-opendocument">Spreadsheets (Excel or OpenDocument)</h4>
+
+<p>Excel files, or other spreadsheets (such as OpenDocument spreadsheets or Google Drive spreadsheets) are supported by CARTO.</p>
+
+<p>The format of the uploaded Spreadsheet must apply the following format:</p>
+
+<ul>
+  <li>The first row must contain the names for each column</li>
+  <li>Merged cells are not supported</li>
+  <li>Graphs, charts, or other kind of elements are not supported</li>
+</ul>
+
+<p>For multi-sheet spreadsheets, only the first sheet will be imported.</p>
+
+<h4 id="gpx">GPX</h4>
+
+<p>The GPX (GPS Exchange Format) files are XML documents that contain waypoints, tracks and/or routes. When importing a GPX file, CARTO will generate different datasets for points, tracks and waypoints. The resulting names of these datasets will be a combination of the GPX name and their type: <code class="highlighter-rouge">_track_points</code>, <code class="highlighter-rouge">_tracks</code>, and <code class="highlighter-rouge">_waypoints</code>, respectively.</p>
+
+<h4 id="osm">OSM</h4>
+
+<p>CARTO supports importing Open Street Map dumps (.osm files). These files are XML documents that have a <code class="highlighter-rouge">osm</code> parent element that can contain blocks of nodes, ways, or relations representing points, lines or polygons. CARTO will automatically separate OSM dumps into different tables, depending on the geometry. Therefore, importing a single OSM file can lead to more than one resulting dataset.</p>
+
+<h4 id="mapinfo">MapInfo</h4>
+
+<p>The MapInfo file format is geospatial vector data developed by MapInfo, which supports grids based multiple files. MapInfo files (.DAT, .ID, .MAP, .TAB) must be imported as a single compressed file, in the .zip or .gz format.</p>
+
+<h4 id="carto">CARTO</h4>
+
+<p>CARTO files are CARTO generated map visualization files. This .carto file includes the dataset and visualization definition, which contains any SQL queries, CartoCSS, basemaps, attributions, metadata, and styling that was applied to a map. This is useful for downloading complete CARTO visualizations that you can share or import. For details, see <a href="https://carto.com/learn/guides/intro/exporting-carto-maps">Export Map</a>.</p>
+
+<h3 id="multilayer-uploads">Multilayer Uploads</h3>
+
+<p>Several of the formats supported by CARTO can store different layers, or geometric types, by definition. Importing a file that contains more than one layer result in different imported datasets.</p>
+
+<p>If the option <code class="highlighter-rouge">create_vis</code> is enabled in the import process, the different layers imported will be added to the created map. The number of layers that can be included in a map depends on the maximum value of layers per map in the configuration of the user.</p>
+
+<p>The maximum number of datasets created from a multilayer file is 10. If the imported file contains more than 10 layers, those layers are omitted.</p>
+
+<h4 id="shapefile-1">Shapefile</h4>
+
+<p>The different layers included in a Shapefile are imported as independent datasets.</p>
+
+<h4 id="kml-files">KML Files</h4>
+
+<p>KML files generate a different dataset, per each Folder, that they contain.</p>
+
+<h4 id="gpx-files">GPX Files</h4>
+
+<p>GPX files that contain more than one type of elements (waypoints, tracks, and/or routes) are imported in a different dataset, per type.</p>
+
+<h4 id="osm-files">OSM Files</h4>
+
+<p>OSM files generate a different layer, per each type of geometry that their nodes, ways, or relations represent (points, polygons or lines).</p>
+
+<h3 id="multiple-file-uploads">Multiple File Uploads</h3>
+
+<p>You can perform a batch file upload if the files are sent to the server in a compressed format. As with the case of multilayer uploads, if the import process is configured to generate a map after import, the different datasets are added as layers to the new map. The number of layers that can be included in a map depends on the maximum value of layers allotted to the users account.</p>
+
+<p>The maximum number of files that can be imported in a single file is 10. If the compressed file contains more than 10 files, only the first 10 files are imported and the rest of the files are omitted.</p>
+
+            </div>
+        </div>
+   </div>
+    
+    <script src="/documentation/js/vendor.6f9bf2f7.js"></script>
+
+
+    <script src="/documentation/js/hangaralpha.50e6b0df.js"></script>
+    
+    <script src="/documentation/js/pshangaralpha.f796547c.js"></script>
+
+
+    <script src="/documentation/js/main.4715290c.js"></script>
+    
+  </body>
+
+</html>

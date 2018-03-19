@@ -126,40 +126,58 @@
 
   
      
-    
-      <div class="small-header bgSoftGrey">
+      
+<div class="small-header bgSoftGrey">
     <div class="grid container u-noPadding">
       <div class="grid-cell grid-cell--col10">
-        <h1 class="title is-subheader u-vspace--12"><a href="/documentation/data-observatory/"><img src="/documentation/img/icon-catalog.03edecb3.svg" width="48" height="48" class="u-rspace--8"/> Data Observatory v1</a></h1>
+        <h1 class="title is-subheader u-vspace--12">
+          <a href="/documentation/data-observatory/" class="u-lspace--8">Data Observatory v1</a>
+        </h1>
         <p class="is-caption is-txtSoftGrey u-vspace--40">Access to a catalog of analyzed data methods, and apply the results to your own datasets.</p>
       </div>
+      
       <div class="grid-cell grid-cell--col12">
         <div class="Navbar-collapse menu-subhome">
           <ul class="Navbar-list grid-cell--col10">
+            <!-- OVERVIEW TAB -->
+            
             <li class="Navbar-item ">
               <a href="/documentation/data-observatory/" class="Navbar-link title is-caption is-regular">Overview</a>
             </li>
-
+            <!-- GUIDES TAB -->
+            
+            
+            
             <li class="Navbar-item ">
-              <a href="/documentation/data-observatory/guides/quickstart/" class="Navbar-link title is-caption is-regular">Guides</a>
+              <a href="/documentation/data-observatory/guides/overview/" class="Navbar-link title is-caption is-regular">Guides</a>
             </li>
-
+            
+            
+            <!-- REFERENCE TAB -->
+            
+            
             <li class="Navbar-item is-currentBlack">
-              <a href="/documentation/data-observatory/reference/" class="Navbar-link title is-caption is-regular">Catalog</a>
+              <a href="/documentation/data-observatory/reference/" class="Navbar-link title is-caption is-regular">Reference</a>
             </li>
+            
 
+            <!-- EXAMPLES TAB -->
+            
+            
+            
+            <!-- SUPPORT TAB -->
+            
+            
+            
             <li class="Navbar-item ">
-              <a href="/documentation/data-observatory/examples/" class="Navbar-link title is-caption is-regular">Examples</a>
+              <a href="/documentation/data-observatory/support/support-options/" class="Navbar-link title is-caption is-regular">Support</a>
             </li>
-
-            <li class="Navbar-item ">
-              <a href="/documentation/data-observatory/support/" class="Navbar-link title is-caption is-regular">Support</a>
-            </li>
+            
           </ul>
       </div>
+      
     </div>
   </div>
-    
   
 </header>
 
@@ -1307,15 +1325,14 @@ WHERE fips = data.id
 
 <p>Insert all Census Tracts from Lower Manhattan and nearby areas within the supplied bounding box to a table named <code class="highlighter-rouge">manhattan_census_tracts</code> which has columns <code class="highlighter-rouge">the_geom</code> (geometry) and <code class="highlighter-rouge">geom_refs</code> (text).</p>
 
-<div class="language-sql highlighter-rouge"><pre class="highlight"><code><span class="k">INSERT</span> <span class="k">INTO</span> <span class="n">manhattan_census_tracts</span><span class="p">(</span><span class="n">the_geom</span><span class="p">,</span> <span class="n">geom_refs</span><span class="p">)</span>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">INSERT</span> <span class="k">INTO</span> <span class="n">manhattan_census_tracts</span><span class="p">(</span><span class="n">the_geom</span><span class="p">,</span> <span class="n">geom_refs</span><span class="p">)</span>
 <span class="k">SELECT</span> <span class="o">*</span>
 <span class="k">FROM</span> <span class="n">OBS_GetBoundariesByGeometry</span><span class="p">(</span>
        <span class="n">ST_MakeEnvelope</span><span class="p">(</span><span class="o">-</span><span class="mi">74</span><span class="p">.</span><span class="mi">0251922607</span><span class="p">,</span><span class="mi">40</span><span class="p">.</span><span class="mi">6945658517</span><span class="p">,</span>
                       <span class="o">-</span><span class="mi">73</span><span class="p">.</span><span class="mi">9651107788</span><span class="p">,</span><span class="mi">40</span><span class="p">.</span><span class="mi">7377626342</span><span class="p">,</span>
                       <span class="mi">4326</span><span class="p">),</span>
        <span class="s1">'us.census.tiger.census_tract'</span><span class="p">)</span>
-</code></pre>
-</div>
+</code></pre></div></div>
 
 <h4 id="errors">Errors</h4>
 
@@ -1385,15 +1402,14 @@ WHERE fips = data.id
 
 <p>Insert points that lie on Census Tracts from Lower Manhattan and nearby areas within the supplied bounding box to a table named <code class="highlighter-rouge">manhattan_tract_points</code> which has columns <code class="highlighter-rouge">the_geom</code> (geometry) and <code class="highlighter-rouge">geom_refs</code> (text).</p>
 
-<div class="language-sql highlighter-rouge"><pre class="highlight"><code><span class="k">INSERT</span> <span class="k">INTO</span> <span class="n">manhattan_tract_points</span> <span class="p">(</span><span class="n">the_geom</span><span class="p">,</span> <span class="n">geom_refs</span><span class="p">)</span>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">INSERT</span> <span class="k">INTO</span> <span class="n">manhattan_tract_points</span> <span class="p">(</span><span class="n">the_geom</span><span class="p">,</span> <span class="n">geom_refs</span><span class="p">)</span>
 <span class="k">SELECT</span> <span class="o">*</span>
 <span class="k">FROM</span> <span class="n">OBS_GetPointsByGeometry</span><span class="p">(</span>
        <span class="n">ST_MakeEnvelope</span><span class="p">(</span><span class="o">-</span><span class="mi">74</span><span class="p">.</span><span class="mi">0251922607</span><span class="p">,</span><span class="mi">40</span><span class="p">.</span><span class="mi">6945658517</span><span class="p">,</span>
                        <span class="o">-</span><span class="mi">73</span><span class="p">.</span><span class="mi">9651107788</span><span class="p">,</span><span class="mi">40</span><span class="p">.</span><span class="mi">7377626342</span><span class="p">,</span>
                        <span class="mi">4326</span><span class="p">),</span>
        <span class="s1">'us.census.tiger.census_tract'</span><span class="p">)</span>
-</code></pre>
-</div>
+</code></pre></div></div>
 
 <h4 id="errors-1">Errors</h4>
 
@@ -1652,14 +1668,13 @@ GROUP BY geometry_id
 
 <p>Insert into table <code class="highlighter-rouge">denver_census_tracts</code> the census tract boundaries and geom_refs of census tracts which intersect within 10 miles of downtown Denver, Colorado.</p>
 
-<div class="language-sql highlighter-rouge"><pre class="highlight"><code><span class="k">INSERT</span> <span class="k">INTO</span> <span class="n">denver_census_tracts</span><span class="p">(</span><span class="n">the_geom</span><span class="p">,</span> <span class="n">geom_refs</span><span class="p">)</span>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">INSERT</span> <span class="k">INTO</span> <span class="n">denver_census_tracts</span><span class="p">(</span><span class="n">the_geom</span><span class="p">,</span> <span class="n">geom_refs</span><span class="p">)</span>
 <span class="k">SELECT</span> <span class="o">*</span>
 <span class="k">FROM</span> <span class="n">OBS_GetBoundariesByPointAndRadius</span><span class="p">(</span>
   <span class="n">CDB_LatLng</span><span class="p">(</span><span class="mi">39</span><span class="p">.</span><span class="mi">7392</span><span class="p">,</span> <span class="o">-</span><span class="mi">104</span><span class="p">.</span><span class="mi">9903</span><span class="p">),</span> <span class="c1">-- Denver, Colorado</span>
   <span class="mi">10000</span> <span class="o">*</span> <span class="mi">1</span><span class="p">.</span><span class="mi">609</span><span class="p">,</span> <span class="c1">-- 10 miles (10km * conversion to miles)</span>
   <span class="s1">'us.census.tiger.census_tract'</span><span class="p">)</span>
-</code></pre>
-</div>
+</code></pre></div></div>
 
 <h4 id="errors-4">Errors</h4>
 
@@ -1733,14 +1748,13 @@ GROUP BY geometry_id
 
 <p>Insert into table <code class="highlighter-rouge">denver_tract_points</code> points on US census tracts and their corresponding geoids for census tracts which intersect within 10 miles of downtown Denver, Colorado, USA.</p>
 
-<div class="language-sql highlighter-rouge"><pre class="highlight"><code><span class="k">INSERT</span> <span class="k">INTO</span> <span class="n">denver_tract_points</span><span class="p">(</span><span class="n">the_geom</span><span class="p">,</span> <span class="n">geom_refs</span><span class="p">)</span>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">INSERT</span> <span class="k">INTO</span> <span class="n">denver_tract_points</span><span class="p">(</span><span class="n">the_geom</span><span class="p">,</span> <span class="n">geom_refs</span><span class="p">)</span>
 <span class="k">SELECT</span> <span class="o">*</span>
 <span class="k">FROM</span> <span class="n">OBS_GetPointsByPointAndRadius</span><span class="p">(</span>
   <span class="n">CDB_LatLng</span><span class="p">(</span><span class="mi">39</span><span class="p">.</span><span class="mi">7392</span><span class="p">,</span> <span class="o">-</span><span class="mi">104</span><span class="p">.</span><span class="mi">9903</span><span class="p">),</span> <span class="c1">-- Denver, Colorado</span>
   <span class="mi">10000</span> <span class="o">*</span> <span class="mi">1</span><span class="p">.</span><span class="mi">609</span><span class="p">,</span> <span class="c1">-- 10 miles (10km * conversion to miles)</span>
   <span class="s1">'us.census.tiger.census_tract'</span><span class="p">)</span>
-</code></pre>
-</div>
+</code></pre></div></div>
 
 <h4 id="errors-5">Errors</h4>
 
@@ -2557,15 +2571,15 @@ WHERE valid_geom IS True;
 </div>
    </div>
     
-    <script src="/documentation/js/vendor.3566dd1f.js"></script>
+    <script src="/documentation/js/vendor.6f9bf2f7.js"></script>
 
 
-    <script src="/documentation/js/hangaralpha.da9fc0c4.js"></script>
+    <script src="/documentation/js/hangaralpha.50e6b0df.js"></script>
     
-    <script src="/documentation/js/pshangaralpha.489c94d4.js"></script>
+    <script src="/documentation/js/pshangaralpha.f796547c.js"></script>
 
 
-    <script src="/documentation/js/main.05e10dc0.js"></script>
+    <script src="/documentation/js/main.4715290c.js"></script>
     
   </body>
 
