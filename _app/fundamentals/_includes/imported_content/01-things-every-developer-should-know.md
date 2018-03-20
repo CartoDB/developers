@@ -1,8 +1,8 @@
 ## There are a number of API families
 
-There are some APIs that are REST APIs, while others are less REST oriented.
+There are some APIs that are REST APIs, while others are less REST oriented. Each API comes with its own full reference that offers documentation for endpoints, examples, and some introductory topics like versioning, handling errors and limits.
 
-## The APIs are HTTP-based
+## The APIs are HTTP-based (over SSL)
 
 In general methods to retrieve data require a GET request. Methods that submit, change, or destroy data require a POST request. Sometimes a DELETE request is also accepted for methods that destroy data.
 
@@ -10,4 +10,4 @@ API methods that require a particular HTTP method will return an error if not in
 
 ## There are limits to how many calls and how long can be made
 
-API usage is [limited]() both by timeout and rate limits, to protect CARTO from abuse.
+API usage is [limited]() both by timeout and rate limits, to protect CARTO from abuse. Learn about the basics of limits, or dig into details browsing limits charts.
