@@ -14,7 +14,7 @@ permalink: '/data-observatory/reference/'
   		{% capture include_reference %}
   			{% include_absolute data-observatory/_includes/reference/imported_content/{{item.filename}} %}
   		{% endcapture %}
-		{{ include_reference | markdownify }}
+		{{ include_reference | liquify | markdownify }}
   	{% endfor %}
   </div>
 
