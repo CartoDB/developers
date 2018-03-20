@@ -261,21 +261,20 @@
 
 <p>To use the MySQL Connector, you must include a <code class="highlighter-rouge">connector</code> parameter with the following attributes:</p>
 
-<p>{% highlight javascript %}
-{
-  “connector”: {
-    “provider”: “mysql”,
-    “connection”: {
-      “server”:”myserver.com”,
-      “database”:”mydatabase”,
-      “username”:”myusername”,
-      “password”:”mypassword”
-    },
-    “table”: “mytable”,
-    “encoding”: “iso88591”
-  }
-}
-{% endhighlight %}</p>
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span>
+  <span class="s2">"connector"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="s2">"provider"</span><span class="p">:</span> <span class="s2">"mysql"</span><span class="p">,</span>
+    <span class="s2">"connection"</span><span class="p">:</span> <span class="p">{</span>
+      <span class="s2">"server"</span><span class="p">:</span><span class="s2">"myserver.com"</span><span class="p">,</span>
+      <span class="s2">"database"</span><span class="p">:</span><span class="s2">"mydatabase"</span><span class="p">,</span>
+      <span class="s2">"username"</span><span class="p">:</span><span class="s2">"myusername"</span><span class="p">,</span>
+      <span class="s2">"password"</span><span class="p">:</span><span class="s2">"mypassword"</span>
+    <span class="p">},</span>
+    <span class="s2">"table"</span><span class="p">:</span> <span class="s2">"mytable"</span><span class="p">,</span>
+    <span class="s2">"encoding"</span><span class="p">:</span> <span class="s2">"iso88591"</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
 
 <h4 id="supported-versions">Supported Versions</h4>
 
@@ -376,22 +375,21 @@ applying the <code class="highlighter-rouge">interval</code> parameter, similar 
 
 <p><strong>Note:</strong> The the <code class="highlighter-rouge">interval</code> parameter is <strong>not</strong> within the <code class="highlighter-rouge">connector</code> attributes, it appears as a separate parameter:</p>
 
-<p>{% highlight javascript %}
-{
-  “connector”: {
-    “provider”: “mysql”,
-    “connection”: {
-      “server”:”myserver.com”,
-      “database”:”mydatabase”,
-      “username”:”myusername”,
-      “password”:”mypassword”
-    },
-    “table”: “mytable”,
-    “encoding”: “iso88591”
-  },
-  “interval”: 2592000
-}
-{% endhighlight %}</p>
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span>
+  <span class="s2">"connector"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="s2">"provider"</span><span class="p">:</span> <span class="s2">"mysql"</span><span class="p">,</span>
+    <span class="s2">"connection"</span><span class="p">:</span> <span class="p">{</span>
+      <span class="s2">"server"</span><span class="p">:</span><span class="s2">"myserver.com"</span><span class="p">,</span>
+      <span class="s2">"database"</span><span class="p">:</span><span class="s2">"mydatabase"</span><span class="p">,</span>
+      <span class="s2">"username"</span><span class="p">:</span><span class="s2">"myusername"</span><span class="p">,</span>
+      <span class="s2">"password"</span><span class="p">:</span><span class="s2">"mypassword"</span>
+    <span class="p">},</span>
+    <span class="s2">"table"</span><span class="p">:</span> <span class="s2">"mytable"</span><span class="p">,</span>
+    <span class="s2">"encoding"</span><span class="p">:</span> <span class="s2">"iso88591"</span>
+  <span class="p">},</span>
+  <span class="s2">"interval"</span><span class="p">:</span> <span class="mi">2592000</span>
+<span class="p">}</span>
+</code></pre></div></div>
 
 <h4 id="connect-to-a-table">Connect to a Table</h4>
 
@@ -409,32 +407,30 @@ applying the <code class="highlighter-rouge">interval</code> parameter, similar 
 
 <h6 id="call">Call</h6>
 
-<p>{% highlight bash %}
-curl -v -H “Content-Type: application/json” -d ‘{
-  “connector”: {
-    “provider”: “mysql”,
-    “connection”: {
-      “server”:”myserver.com”,
-      “database”:”mydatabase”,
-      “username”:”myusername”,
-      “password”:”mypassword”
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-v</span> <span class="nt">-H</span> <span class="s2">"Content-Type: application/json"</span> <span class="nt">-d</span> <span class="s1">'{
+  "connector": {
+    "provider": "mysql",
+    "connection": {
+      "server":"myserver.com",
+      "database":"mydatabase",
+      "username":"myusername",
+      "password":"mypassword"
     },
-    “table”: “mytable”,
-    “encoding”: “iso88591”
+    "table": "mytable",
+    "encoding": "iso88591"
   }
-}’ “https://{username}.carto.com/api/v1/imports/?api_key={API_KEY}”
-{% endhighlight %}</p>
+}'</span> <span class="s2">"https://{username}.carto.com/api/v1/imports/?api_key={API_KEY}"</span>
+</code></pre></div></div>
 
 <h6 id="response">Response</h6>
 
 <p>As when importing files, the response returns a success value if the connection is correctly registered (enqueued to processed):</p>
 
-<p>{% highlight javascript %}
-{
-  “item_queue_id”: “aef9925c-31dd-11e4-a95e-0edbca4b5058”,
-  “success”: true
-}
-{% endhighlight %}</p>
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span>
+  <span class="s2">"item_queue_id"</span><span class="p">:</span> <span class="s2">"aef9925c-31dd-11e4-a95e-0edbca4b5058"</span><span class="p">,</span>
+  <span class="s2">"success"</span><span class="p">:</span> <span class="kc">true</span>
+<span class="p">}</span>
+</code></pre></div></div>
 
 <p>The <code class="highlighter-rouge">item_queue_id</code> value is a unique identifier that references the connection process. Once this process has started, its status can be obtained by making a request to the imports endpoint, as described in <a href="/docs/carto-engine/import-api/standard-tables/#check-the-status-of-an-import-process"><em>Check the status of an import process</em></a> documentation.</p>
 
@@ -451,54 +447,51 @@ the <code class="highlighter-rouge">connector</code>/<code class="highlighter-ro
 
 <h6 id="call-1">Call</h6>
 
-<p>{% highlight bash %}
-curl -v -H “Content-Type: application/json” -d ‘{
-  “connector”: {
-    “provider”: “mysql”,
-    “connection”: {
-      “server”:”myserver.com”,
-      “database”:”mydatabase”,
-      “username”:”myusername”,
-      “password”:”mypassword”
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-v</span> <span class="nt">-H</span> <span class="s2">"Content-Type: application/json"</span> <span class="nt">-d</span> <span class="s1">'{
+  "connector": {
+    "provider": "mysql",
+    "connection": {
+      "server":"myserver.com",
+      "database":"mydatabase",
+      "username":"myusername",
+      "password":"mypassword"
     },
-    “table”: “mytable”,
-    “sql_query”: “SELECT * FROM remote_table WHERE value = 1”,
-    “encoding”: “iso88591”
+    "table": "mytable",
+    "sql_query": "SELECT * FROM remote_table WHERE value = 1",
+    "encoding": "iso88591"
   }
-}’ “https://{username}.carto.com/api/v1/imports/?api_key={API_KEY}”
-{% endhighlight %}</p>
+}'</span> <span class="s2">"https://{username}.carto.com/api/v1/imports/?api_key={API_KEY}"</span>
+</code></pre></div></div>
 
 <p><strong>Tip:</strong> If you are using <code class="highlighter-rouge">curl</code> and need to have single quotes in your SQL query, you must substitute each single quote by the sequence <code class="highlighter-rouge">'"'"'</code>. For example, if the query is <code class="highlighter-rouge">SELECT * FROM remote_table WHERE value = '1'</code>`</p>
 
 <p>Enter it as:</p>
 
-<p>{% highlight bash %}
-curl -v -H “Content-Type: application/json” -d ‘{
-  “connector”: {
-    “provider”: “mysql”,
-    “connection”: {
-      “server”:”myserver.com”,
-      “database”:”mydatabase”,
-      “username”:”myusername”,
-      “password”:”mypassword”
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-v</span> <span class="nt">-H</span> <span class="s2">"Content-Type: application/json"</span> <span class="nt">-d</span> <span class="s1">'{
+  "connector": {
+    "provider": "mysql",
+    "connection": {
+      "server":"myserver.com",
+      "database":"mydatabase",
+      "username":"myusername",
+      "password":"mypassword"
     },
-    “table”: “mytable”,
-    “sql_query”: “SELECT * FROM remote_table WHERE value = ‘”’“‘1’”’”’”,
-    “encoding”: “iso88591”
+    "table": "mytable",
+    "sql_query": "SELECT * FROM remote_table WHERE value = '</span><span class="s2">"'"</span><span class="s1">'1'</span><span class="s2">"'"</span><span class="s1">'",
+    "encoding": "iso88591"
   }
-}’ “https://{username}.carto.com/api/v1/imports/?api_key={API_KEY}”
-{% endhighlight %}</p>
+}'</span> <span class="s2">"https://{username}.carto.com/api/v1/imports/?api_key={API_KEY}"</span>
+</code></pre></div></div>
 
 <h6 id="response-1">Response</h6>
 
 <p>The results indicate if the connection was registered successfully, and includes the identifier that references the connection process.</p>
 
-<p>{% highlight javascript %}
-{
-  “item_queue_id”: “cde6525c-31dd-11e4-a95e-0edbcc4b5058”,
-  “success”: true
-}
-{% endhighlight %}</p>
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span>
+  <span class="s2">"item_queue_id"</span><span class="p">:</span> <span class="s2">"cde6525c-31dd-11e4-a95e-0edbcc4b5058"</span><span class="p">,</span>
+  <span class="s2">"success"</span><span class="p">:</span> <span class="kc">true</span>
+<span class="p">}</span>
+</code></pre></div></div>
 
 <h4 id="syncing-a-connection">Syncing a Connection</h4>
 
@@ -511,22 +504,21 @@ defines the number of seconds for the synchronization period.</p>
 
 <h6 id="call-2">Call</h6>
 
-<p>{% highlight bash %}
-curl -v -H “Content-Type: application/json” -d ‘{
-  “connector”: {
-    “provider”: “mysql”,
-    “connection”: {
-      “server”:”myserver.com”,
-      “database”:”mydatabase”,
-      “username”:”myusername”,
-      “password”:”mypassword”
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-v</span> <span class="nt">-H</span> <span class="s2">"Content-Type: application/json"</span> <span class="nt">-d</span> <span class="s1">'{
+  "connector": {
+    "provider": "mysql",
+    "connection": {
+      "server":"myserver.com",
+      "database":"mydatabase",
+      "username":"myusername",
+      "password":"mypassword"
     },
-    “table”: “mytable”,
-    “encoding”: “iso88591”
+    "table": "mytable",
+    "encoding": "iso88591"
   },
-  “interval”: 2592000
-}’ “https://{username}.carto.com/api/v1/synchronizations/?api_key={API_KEY}”
-{% endhighlight %}</p>
+  "interval": 2592000
+}'</span> <span class="s2">"https://{username}.carto.com/api/v1/synchronizations/?api_key={API_KEY}"</span>
+</code></pre></div></div>
 
 <h6 id="response-2">Response</h6>
 
@@ -639,39 +631,38 @@ curl -v -H “Content-Type: application/json” -d ‘{
   </tbody>
 </table>
 
-<p>{% highlight javascript %}
-{
-  “data_import”:{
-    “endpoint”:”/api/v1/imports”,
-    “item_queue_id”:”111c4ee0-7e6a-4cb0-8ba8-b98b9159a6d3”
-  },
-  “id”:”97893fbe-752b-13e6-8543-0401a071da21”,
-  “name”:null,
-  “interval”:900,
-  “url”:null,
-  “state”:”created”,
-  “user_id”:”ca8c6xce-d773-451b-8a43-6c7e2fbdd80e”,
-  “created_at”:”2016-09-07T16:53:24+00:00”,
-  “updated_at”:”2016-09-07T16:53:24+00:00”,
-  “run_at”:”2016-09-07T17:08:24+00:00”,
-  “ran_at”:”2016-09-07T16:53:24+00:00”,
-  “modified_at”:null,
-  “etag”:null,
-  “checksum”:””,
-  “log_id”:null,
-  “error_code”:null,
-  “error_message”:null,
-  “retried_times”:0,
-  “service_name”:”connector”,
-  “service_item_id”:”{"provider":"mysql","connection":{"server":"tests-myserver.com","username":"myusername","password":"mypasswrod","database":"mydatabase"},"table":"mytable","encoding":”iso88591"}”,
-  “type_guessing”:true,
-  “quoted_fields_guessing”:true,
-  “content_guessing”:false,
-  “visualization_id”:null,
-  “from_external_source”:false
-  }
-}
-{% endhighlight %}</p>
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span>
+  <span class="s2">"data_import"</span><span class="p">:{</span>
+    <span class="s2">"endpoint"</span><span class="p">:</span><span class="s2">"/api/v1/imports"</span><span class="p">,</span>
+    <span class="s2">"item_queue_id"</span><span class="p">:</span><span class="s2">"111c4ee0-7e6a-4cb0-8ba8-b98b9159a6d3"</span>
+  <span class="p">},</span>
+  <span class="s2">"id"</span><span class="p">:</span><span class="s2">"97893fbe-752b-13e6-8543-0401a071da21"</span><span class="p">,</span>
+  <span class="s2">"name"</span><span class="p">:</span><span class="kc">null</span><span class="p">,</span>
+  <span class="s2">"interval"</span><span class="p">:</span><span class="mi">900</span><span class="p">,</span>
+  <span class="s2">"url"</span><span class="p">:</span><span class="kc">null</span><span class="p">,</span>
+  <span class="s2">"state"</span><span class="p">:</span><span class="s2">"created"</span><span class="p">,</span>
+  <span class="s2">"user_id"</span><span class="p">:</span><span class="s2">"ca8c6xce-d773-451b-8a43-6c7e2fbdd80e"</span><span class="p">,</span>
+  <span class="s2">"created_at"</span><span class="p">:</span><span class="s2">"2016-09-07T16:53:24+00:00"</span><span class="p">,</span>
+  <span class="s2">"updated_at"</span><span class="p">:</span><span class="s2">"2016-09-07T16:53:24+00:00"</span><span class="p">,</span>
+  <span class="s2">"run_at"</span><span class="p">:</span><span class="s2">"2016-09-07T17:08:24+00:00"</span><span class="p">,</span>
+  <span class="s2">"ran_at"</span><span class="p">:</span><span class="s2">"2016-09-07T16:53:24+00:00"</span><span class="p">,</span>
+  <span class="s2">"modified_at"</span><span class="p">:</span><span class="kc">null</span><span class="p">,</span>
+  <span class="s2">"etag"</span><span class="p">:</span><span class="kc">null</span><span class="p">,</span>
+  <span class="s2">"checksum"</span><span class="p">:</span><span class="s2">""</span><span class="p">,</span>
+  <span class="s2">"log_id"</span><span class="p">:</span><span class="kc">null</span><span class="p">,</span>
+  <span class="s2">"error_code"</span><span class="p">:</span><span class="kc">null</span><span class="p">,</span>
+  <span class="s2">"error_message"</span><span class="p">:</span><span class="kc">null</span><span class="p">,</span>
+  <span class="s2">"retried_times"</span><span class="p">:</span><span class="mi">0</span><span class="p">,</span>
+  <span class="s2">"service_name"</span><span class="p">:</span><span class="s2">"connector"</span><span class="p">,</span>
+  <span class="s2">"service_item_id"</span><span class="p">:</span><span class="s2">"{</span><span class="se">\"</span><span class="s2">provider</span><span class="se">\"</span><span class="s2">:</span><span class="se">\"</span><span class="s2">mysql</span><span class="se">\"</span><span class="s2">,</span><span class="se">\"</span><span class="s2">connection</span><span class="se">\"</span><span class="s2">:{</span><span class="se">\"</span><span class="s2">server</span><span class="se">\"</span><span class="s2">:</span><span class="se">\"</span><span class="s2">tests-myserver.com</span><span class="se">\"</span><span class="s2">,</span><span class="se">\"</span><span class="s2">username</span><span class="se">\"</span><span class="s2">:</span><span class="se">\"</span><span class="s2">myusername</span><span class="se">\"</span><span class="s2">,</span><span class="se">\"</span><span class="s2">password</span><span class="se">\"</span><span class="s2">:</span><span class="se">\"</span><span class="s2">mypasswrod</span><span class="se">\"</span><span class="s2">,</span><span class="se">\"</span><span class="s2">database</span><span class="se">\"</span><span class="s2">:</span><span class="se">\"</span><span class="s2">mydatabase</span><span class="se">\"</span><span class="s2">},</span><span class="se">\"</span><span class="s2">table</span><span class="se">\"</span><span class="s2">:</span><span class="se">\"</span><span class="s2">mytable</span><span class="se">\"</span><span class="s2">,</span><span class="se">\"</span><span class="s2">encoding</span><span class="se">\"</span><span class="s2">:"</span><span class="nx">iso88591</span><span class="err">\</span><span class="s2">"}"</span><span class="p">,</span>
+  <span class="s2">"type_guessing"</span><span class="p">:</span><span class="kc">true</span><span class="p">,</span>
+  <span class="s2">"quoted_fields_guessing"</span><span class="p">:</span><span class="kc">true</span><span class="p">,</span>
+  <span class="s2">"content_guessing"</span><span class="p">:</span><span class="kc">false</span><span class="p">,</span>
+  <span class="s2">"visualization_id"</span><span class="p">:</span><span class="kc">null</span><span class="p">,</span>
+  <span class="s2">"from_external_source"</span><span class="p">:</span><span class="kc">false</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
 
 <h3 id="the-postgresql-connector">The PostgreSQL Connector</h3>
 
@@ -687,21 +678,20 @@ curl -v -H “Content-Type: application/json” -d ‘{
 
 <p>To use the PostgreSQL Connector, you must include a <code class="highlighter-rouge">connector</code> parameter with the following attributes:</p>
 
-<p>{% highlight javascript %}
-{
-  “connector”: {
-    “provider”: “postgres”,
-    “connection”: {
-      “server”:”pgserver.com”,
-      “database”:”pgdatabase”,
-      “username”:”pgusername”,
-      “password”:”pgpassword”
-    },
-    “schema”: “public”,
-    “table”: “pgtable”
-  }
-}
-{% endhighlight %}</p>
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span>
+  <span class="s2">"connector"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="s2">"provider"</span><span class="p">:</span> <span class="s2">"postgres"</span><span class="p">,</span>
+    <span class="s2">"connection"</span><span class="p">:</span> <span class="p">{</span>
+      <span class="s2">"server"</span><span class="p">:</span><span class="s2">"pgserver.com"</span><span class="p">,</span>
+      <span class="s2">"database"</span><span class="p">:</span><span class="s2">"pgdatabase"</span><span class="p">,</span>
+      <span class="s2">"username"</span><span class="p">:</span><span class="s2">"pgusername"</span><span class="p">,</span>
+      <span class="s2">"password"</span><span class="p">:</span><span class="s2">"pgpassword"</span>
+    <span class="p">},</span>
+    <span class="s2">"schema"</span><span class="p">:</span> <span class="s2">"public"</span><span class="p">,</span>
+    <span class="s2">"table"</span><span class="p">:</span> <span class="s2">"pgtable"</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
 
 <h4 id="supported-versions-1">Supported Versions</h4>
 
@@ -830,21 +820,20 @@ If the server does not support SSL, the connection will fail. This behavior can 
 
 <p><strong>Note:</strong> The the <code class="highlighter-rouge">interval</code> parameter is <strong>not</strong> within the <code class="highlighter-rouge">connector</code> attributes, it appears as a separate parameter:</p>
 
-<p>{% highlight javascript %}
-{
-  “connector”: {
-    “provider”: “postgres”,
-    “connection”: {
-      “server”:”pgserver.com”,
-      “database”:”pgdatabase”,
-      “username”:”pgusername”,
-      “password”:”pgpassword”
-    },
-    “table”: “pgtable”
-  },
-  “interval”: 2592000
-}
-{% endhighlight %}</p>
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span>
+  <span class="s2">"connector"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="s2">"provider"</span><span class="p">:</span> <span class="s2">"postgres"</span><span class="p">,</span>
+    <span class="s2">"connection"</span><span class="p">:</span> <span class="p">{</span>
+      <span class="s2">"server"</span><span class="p">:</span><span class="s2">"pgserver.com"</span><span class="p">,</span>
+      <span class="s2">"database"</span><span class="p">:</span><span class="s2">"pgdatabase"</span><span class="p">,</span>
+      <span class="s2">"username"</span><span class="p">:</span><span class="s2">"pgusername"</span><span class="p">,</span>
+      <span class="s2">"password"</span><span class="p">:</span><span class="s2">"pgpassword"</span>
+    <span class="p">},</span>
+    <span class="s2">"table"</span><span class="p">:</span> <span class="s2">"pgtable"</span>
+  <span class="p">},</span>
+  <span class="s2">"interval"</span><span class="p">:</span> <span class="mi">2592000</span>
+<span class="p">}</span>
+</code></pre></div></div>
 
 <h4 id="connect-to-a-table-1">Connect to a Table</h4>
 
@@ -862,31 +851,29 @@ If the server does not support SSL, the connection will fail. This behavior can 
 
 <h6 id="call-3">Call</h6>
 
-<p>{% highlight bash %}
-curl -v -H “Content-Type: application/json” -d ‘{
-  “connector”: {
-    “provider”: “postgres”,
-    “connection”: {
-      “server”:”pgserver.com”,
-      “database”:”pgdatabase”,
-      “username”:”pgusername”,
-      “password”:”pgpassword”
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-v</span> <span class="nt">-H</span> <span class="s2">"Content-Type: application/json"</span> <span class="nt">-d</span> <span class="s1">'{
+  "connector": {
+    "provider": "postgres",
+    "connection": {
+      "server":"pgserver.com",
+      "database":"pgdatabase",
+      "username":"pgusername",
+      "password":"pgpassword"
     },
-    “table”: “pgtable”
+    "table": "pgtable"
   }
-}’ “https://{username}.carto.com/api/v1/imports/?api_key={API_KEY}”
-{% endhighlight %}</p>
+}'</span> <span class="s2">"https://{username}.carto.com/api/v1/imports/?api_key={API_KEY}"</span>
+</code></pre></div></div>
 
 <h6 id="response-3">Response</h6>
 
 <p>As when importing files, the response returns a success value if the connection is correctly registered (enqueued to processed):</p>
 
-<p>{% highlight javascript %}
-{
-  “item_queue_id”: “aef9925c-31dd-11e4-a95e-0edbca4b5058”,
-  “success”: true
-}
-{% endhighlight %}</p>
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span>
+  <span class="s2">"item_queue_id"</span><span class="p">:</span> <span class="s2">"aef9925c-31dd-11e4-a95e-0edbca4b5058"</span><span class="p">,</span>
+  <span class="s2">"success"</span><span class="p">:</span> <span class="kc">true</span>
+<span class="p">}</span>
+</code></pre></div></div>
 
 <p>The <code class="highlighter-rouge">item_queue_id</code> value is a unique identifier that references the connection process. Once this process has started, its status can be obtained by making a request to the imports endpoint, as described in <a href="/docs/carto-engine/import-api/standard-tables/#check-the-status-of-an-import-process"><em>Check the status of an import process</em></a> documentation.</p>
 
@@ -902,52 +889,49 @@ curl -v -H “Content-Type: application/json” -d ‘{
 
 <h6 id="call-4">Call</h6>
 
-<p>{% highlight bash %}
-curl -v -H “Content-Type: application/json” -d ‘{
-  “connector”: {
-    “provider”: “postgres”,
-    “connection”: {
-      “server”:”pgserver.com”,
-      “database”:”pgdatabase”,
-      “username”:”pgusername”,
-      “password”:”pgpassword”
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-v</span> <span class="nt">-H</span> <span class="s2">"Content-Type: application/json"</span> <span class="nt">-d</span> <span class="s1">'{
+  "connector": {
+    "provider": "postgres",
+    "connection": {
+      "server":"pgserver.com",
+      "database":"pgdatabase",
+      "username":"pgusername",
+      "password":"pgpassword"
     },
-    “table”: “pgtable”,
-    “sql_query”: “SELECT * FROM remote_table WHERE value = 1”
+    "table": "pgtable",
+    "sql_query": "SELECT * FROM remote_table WHERE value = 1"
   }
-}’ “https://{username}.carto.com/api/v1/imports/?api_key={API_KEY}”
-{% endhighlight %}</p>
+}'</span> <span class="s2">"https://{username}.carto.com/api/v1/imports/?api_key={API_KEY}"</span>
+</code></pre></div></div>
 
 <p><strong>Tip:</strong> If you are using <code class="highlighter-rouge">curl</code> and need to have single quotes in your SQL query, you must substitute each single quote by the sequence <code class="highlighter-rouge">'"'"'</code>. For example, if the query is <code class="highlighter-rouge">SELECT * FROM remote_table WHERE value = '1'</code>`</p>
 
 <p>Enter it as:</p>
 
-<p>{% highlight bash %}
-curl -v -H “Content-Type: application/json” -d ‘{
-  “connector”: {
-    “provider”: “postgres”,
-    “connection”: {
-      “server”:”pgserver.com”,
-      “database”:”pgdatabase”,
-      “username”:”pgusername”,
-      “password”:”pgpassword”
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-v</span> <span class="nt">-H</span> <span class="s2">"Content-Type: application/json"</span> <span class="nt">-d</span> <span class="s1">'{
+  "connector": {
+    "provider": "postgres",
+    "connection": {
+      "server":"pgserver.com",
+      "database":"pgdatabase",
+      "username":"pgusername",
+      "password":"pgpassword"
     },
-    “table”: “pgtable”,
-    “sql_query”: “SELECT * FROM remote_table WHERE value = ‘”’“‘1’”’”’”
+    "table": "pgtable",
+    "sql_query": "SELECT * FROM remote_table WHERE value = '</span><span class="s2">"'"</span><span class="s1">'1'</span><span class="s2">"'"</span><span class="s1">'"
   }
-}’ “https://{username}.carto.com/api/v1/imports/?api_key={API_KEY}”
-{% endhighlight %}</p>
+}'</span> <span class="s2">"https://{username}.carto.com/api/v1/imports/?api_key={API_KEY}"</span>
+</code></pre></div></div>
 
 <h6 id="response-4">Response</h6>
 
 <p>The results indicate if the connection was registered successfully, and includes the identifier that references the connection process.</p>
 
-<p>{% highlight javascript %}
-{
-  “item_queue_id”: “cde6525c-31dd-11e4-a95e-0edbcc4b5058”,
-  “success”: true
-}
-{% endhighlight %}</p>
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span>
+  <span class="s2">"item_queue_id"</span><span class="p">:</span> <span class="s2">"cde6525c-31dd-11e4-a95e-0edbcc4b5058"</span><span class="p">,</span>
+  <span class="s2">"success"</span><span class="p">:</span> <span class="kc">true</span>
+<span class="p">}</span>
+</code></pre></div></div>
 
 <h4 id="syncing-a-connection-1">Syncing a Connection</h4>
 
@@ -960,21 +944,20 @@ defines the number of seconds for the synchronization period.</p>
 
 <h6 id="call-5">Call</h6>
 
-<p>{% highlight bash %}
-curl -v -H “Content-Type: application/json” -d ‘{
-  “connector”: {
-    “provider”: “postgres”,
-    “connection”: {
-      “server”:”pgserver.com”,
-      “database”:”pgdatabase”,
-      “username”:”pgusername”,
-      “password”:”pgpassword”
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-v</span> <span class="nt">-H</span> <span class="s2">"Content-Type: application/json"</span> <span class="nt">-d</span> <span class="s1">'{
+  "connector": {
+    "provider": "postgres",
+    "connection": {
+      "server":"pgserver.com",
+      "database":"pgdatabase",
+      "username":"pgusername",
+      "password":"pgpassword"
     },
-    “table”: “pgtable”
+    "table": "pgtable"
   },
-  “interval”: 2592000
-}’ “https://{username}.carto.com/api/v1/synchronizations/?api_key={API_KEY}”
-{% endhighlight %}</p>
+  "interval": 2592000
+}'</span> <span class="s2">"https://{username}.carto.com/api/v1/synchronizations/?api_key={API_KEY}"</span>
+</code></pre></div></div>
 
 <h6 id="response-5">Response</h6>
 
@@ -1087,39 +1070,38 @@ curl -v -H “Content-Type: application/json” -d ‘{
   </tbody>
 </table>
 
-<p>{% highlight javascript %}
-{
-  “data_import”:{
-    “endpoint”:”/api/v1/imports”,
-    “item_queue_id”:”111c4ee0-7e6a-4cb0-8ba8-b98b9159a6d3”
-  },
-  “id”:”97893fbe-752b-13e6-8543-0401a071da21”,
-  “name”:null,
-  “interval”:900,
-  “url”:null,
-  “state”:”created”,
-  “user_id”:”ca8c6xce-d773-451b-8a43-6c7e2fbdd80e”,
-  “created_at”:”2016-09-07T16:53:24+00:00”,
-  “updated_at”:”2016-09-07T16:53:24+00:00”,
-  “run_at”:”2016-09-07T17:08:24+00:00”,
-  “ran_at”:”2016-09-07T16:53:24+00:00”,
-  “modified_at”:null,
-  “etag”:null,
-  “checksum”:””,
-  “log_id”:null,
-  “error_code”:null,
-  “error_message”:null,
-  “retried_times”:0,
-  “service_name”:”connector”,
-  “service_item_id”:”{"provider":"postgres","connection":{"server":"tests-pgserver.com","username":"pgusername","password":"pgpasswrod","database":"pgdatabase"},"table":"pgtable"}”,
-  “type_guessing”:true,
-  “quoted_fields_guessing”:true,
-  “content_guessing”:false,
-  “visualization_id”:null,
-  “from_external_source”:false
-  }
-}
-{% endhighlight %}</p>
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span>
+  <span class="s2">"data_import"</span><span class="p">:{</span>
+    <span class="s2">"endpoint"</span><span class="p">:</span><span class="s2">"/api/v1/imports"</span><span class="p">,</span>
+    <span class="s2">"item_queue_id"</span><span class="p">:</span><span class="s2">"111c4ee0-7e6a-4cb0-8ba8-b98b9159a6d3"</span>
+  <span class="p">},</span>
+  <span class="s2">"id"</span><span class="p">:</span><span class="s2">"97893fbe-752b-13e6-8543-0401a071da21"</span><span class="p">,</span>
+  <span class="s2">"name"</span><span class="p">:</span><span class="kc">null</span><span class="p">,</span>
+  <span class="s2">"interval"</span><span class="p">:</span><span class="mi">900</span><span class="p">,</span>
+  <span class="s2">"url"</span><span class="p">:</span><span class="kc">null</span><span class="p">,</span>
+  <span class="s2">"state"</span><span class="p">:</span><span class="s2">"created"</span><span class="p">,</span>
+  <span class="s2">"user_id"</span><span class="p">:</span><span class="s2">"ca8c6xce-d773-451b-8a43-6c7e2fbdd80e"</span><span class="p">,</span>
+  <span class="s2">"created_at"</span><span class="p">:</span><span class="s2">"2016-09-07T16:53:24+00:00"</span><span class="p">,</span>
+  <span class="s2">"updated_at"</span><span class="p">:</span><span class="s2">"2016-09-07T16:53:24+00:00"</span><span class="p">,</span>
+  <span class="s2">"run_at"</span><span class="p">:</span><span class="s2">"2016-09-07T17:08:24+00:00"</span><span class="p">,</span>
+  <span class="s2">"ran_at"</span><span class="p">:</span><span class="s2">"2016-09-07T16:53:24+00:00"</span><span class="p">,</span>
+  <span class="s2">"modified_at"</span><span class="p">:</span><span class="kc">null</span><span class="p">,</span>
+  <span class="s2">"etag"</span><span class="p">:</span><span class="kc">null</span><span class="p">,</span>
+  <span class="s2">"checksum"</span><span class="p">:</span><span class="s2">""</span><span class="p">,</span>
+  <span class="s2">"log_id"</span><span class="p">:</span><span class="kc">null</span><span class="p">,</span>
+  <span class="s2">"error_code"</span><span class="p">:</span><span class="kc">null</span><span class="p">,</span>
+  <span class="s2">"error_message"</span><span class="p">:</span><span class="kc">null</span><span class="p">,</span>
+  <span class="s2">"retried_times"</span><span class="p">:</span><span class="mi">0</span><span class="p">,</span>
+  <span class="s2">"service_name"</span><span class="p">:</span><span class="s2">"connector"</span><span class="p">,</span>
+  <span class="s2">"service_item_id"</span><span class="p">:</span><span class="s2">"{</span><span class="se">\"</span><span class="s2">provider</span><span class="se">\"</span><span class="s2">:</span><span class="se">\"</span><span class="s2">postgres</span><span class="se">\"</span><span class="s2">,</span><span class="se">\"</span><span class="s2">connection</span><span class="se">\"</span><span class="s2">:{</span><span class="se">\"</span><span class="s2">server</span><span class="se">\"</span><span class="s2">:</span><span class="se">\"</span><span class="s2">tests-pgserver.com</span><span class="se">\"</span><span class="s2">,</span><span class="se">\"</span><span class="s2">username</span><span class="se">\"</span><span class="s2">:</span><span class="se">\"</span><span class="s2">pgusername</span><span class="se">\"</span><span class="s2">,</span><span class="se">\"</span><span class="s2">password</span><span class="se">\"</span><span class="s2">:</span><span class="se">\"</span><span class="s2">pgpasswrod</span><span class="se">\"</span><span class="s2">,</span><span class="se">\"</span><span class="s2">database</span><span class="se">\"</span><span class="s2">:</span><span class="se">\"</span><span class="s2">pgdatabase</span><span class="se">\"</span><span class="s2">},</span><span class="se">\"</span><span class="s2">table</span><span class="se">\"</span><span class="s2">:</span><span class="se">\"</span><span class="s2">pgtable</span><span class="se">\"</span><span class="s2">}"</span><span class="p">,</span>
+  <span class="s2">"type_guessing"</span><span class="p">:</span><span class="kc">true</span><span class="p">,</span>
+  <span class="s2">"quoted_fields_guessing"</span><span class="p">:</span><span class="kc">true</span><span class="p">,</span>
+  <span class="s2">"content_guessing"</span><span class="p">:</span><span class="kc">false</span><span class="p">,</span>
+  <span class="s2">"visualization_id"</span><span class="p">:</span><span class="kc">null</span><span class="p">,</span>
+  <span class="s2">"from_external_source"</span><span class="p">:</span><span class="kc">false</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
 
 <h3 id="the-microsoft-sql-server-connector">The Microsoft SQL Server Connector</h3>
 
@@ -1135,21 +1117,20 @@ curl -v -H “Content-Type: application/json” -d ‘{
 
 <p>To use the Microsoft SQL Server Connector, you must include a <code class="highlighter-rouge">connector</code> parameter with the following attributes:</p>
 
-<p>{% highlight javascript %}
-{
-  “connector”: {
-    “provider”: “sqlserver”,
-    “connection”: {
-      “server”:”msserver.com”,
-      “database”:”msdatabase”,
-      “username”:”msusername”,
-      “password”:”mspassword”
-    },
-    “schema”: “dbo”,
-    “table”: “mstable”
-  }
-}
-{% endhighlight %}</p>
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span>
+  <span class="s2">"connector"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="s2">"provider"</span><span class="p">:</span> <span class="s2">"sqlserver"</span><span class="p">,</span>
+    <span class="s2">"connection"</span><span class="p">:</span> <span class="p">{</span>
+      <span class="s2">"server"</span><span class="p">:</span><span class="s2">"msserver.com"</span><span class="p">,</span>
+      <span class="s2">"database"</span><span class="p">:</span><span class="s2">"msdatabase"</span><span class="p">,</span>
+      <span class="s2">"username"</span><span class="p">:</span><span class="s2">"msusername"</span><span class="p">,</span>
+      <span class="s2">"password"</span><span class="p">:</span><span class="s2">"mspassword"</span>
+    <span class="p">},</span>
+    <span class="s2">"schema"</span><span class="p">:</span> <span class="s2">"dbo"</span><span class="p">,</span>
+    <span class="s2">"table"</span><span class="p">:</span> <span class="s2">"mstable"</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
 
 <h4 id="supported-versions-2">Supported Versions</h4>
 
@@ -1252,21 +1233,20 @@ curl -v -H “Content-Type: application/json” -d ‘{
 
 <p><strong>Note:</strong> The the <code class="highlighter-rouge">interval</code> parameter is <strong>not</strong> within the <code class="highlighter-rouge">connector</code> attributes, it appears as a separate parameter:</p>
 
-<p>{% highlight javascript %}
-{
-  “connector”: {
-    “provider”: “sqlserver”,
-    “connection”: {
-      “server”:”msserver.com”,
-      “database”:”msdatabase”,
-      “username”:”msusername”,
-      “password”:”mspassword”
-    },
-    “table”: “mstable”
-  },
-  “interval”: 2592000
-}
-{% endhighlight %}</p>
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span>
+  <span class="s2">"connector"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="s2">"provider"</span><span class="p">:</span> <span class="s2">"sqlserver"</span><span class="p">,</span>
+    <span class="s2">"connection"</span><span class="p">:</span> <span class="p">{</span>
+      <span class="s2">"server"</span><span class="p">:</span><span class="s2">"msserver.com"</span><span class="p">,</span>
+      <span class="s2">"database"</span><span class="p">:</span><span class="s2">"msdatabase"</span><span class="p">,</span>
+      <span class="s2">"username"</span><span class="p">:</span><span class="s2">"msusername"</span><span class="p">,</span>
+      <span class="s2">"password"</span><span class="p">:</span><span class="s2">"mspassword"</span>
+    <span class="p">},</span>
+    <span class="s2">"table"</span><span class="p">:</span> <span class="s2">"mstable"</span>
+  <span class="p">},</span>
+  <span class="s2">"interval"</span><span class="p">:</span> <span class="mi">2592000</span>
+<span class="p">}</span>
+</code></pre></div></div>
 
 <h4 id="connect-to-a-table-2">Connect to a Table</h4>
 
@@ -1284,31 +1264,29 @@ curl -v -H “Content-Type: application/json” -d ‘{
 
 <h6 id="call-6">Call</h6>
 
-<p>{% highlight bash %}
-curl -v -H “Content-Type: application/json” -d ‘{
-  “connector”: {
-    “provider”: “sqlserver”,
-    “connection”: {
-      “server”:”msserver.com”,
-      “database”:”msdatabase”,
-      “username”:”msusername”,
-      “password”:”mspassword”
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-v</span> <span class="nt">-H</span> <span class="s2">"Content-Type: application/json"</span> <span class="nt">-d</span> <span class="s1">'{
+  "connector": {
+    "provider": "sqlserver",
+    "connection": {
+      "server":"msserver.com",
+      "database":"msdatabase",
+      "username":"msusername",
+      "password":"mspassword"
     },
-    “table”: “mstable”
+    "table": "mstable"
   }
-}’ “https://{username}.carto.com/api/v1/imports/?api_key={API_KEY}”
-{% endhighlight %}</p>
+}'</span> <span class="s2">"https://{username}.carto.com/api/v1/imports/?api_key={API_KEY}"</span>
+</code></pre></div></div>
 
 <h6 id="response-6">Response</h6>
 
 <p>As when importing files, the response returns a success value if the connection is correctly registered (enqueued to processed):</p>
 
-<p>{% highlight javascript %}
-{
-  “item_queue_id”: “aef9925c-31dd-11e4-a95e-0edbca4b5058”,
-  “success”: true
-}
-{% endhighlight %}</p>
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span>
+  <span class="s2">"item_queue_id"</span><span class="p">:</span> <span class="s2">"aef9925c-31dd-11e4-a95e-0edbca4b5058"</span><span class="p">,</span>
+  <span class="s2">"success"</span><span class="p">:</span> <span class="kc">true</span>
+<span class="p">}</span>
+</code></pre></div></div>
 
 <p>The <code class="highlighter-rouge">item_queue_id</code> value is a unique identifier that references the connection process. Once this process has started, its status can be obtained by making a request to the imports endpoint, as described in <a href="/docs/carto-engine/import-api/standard-tables/#check-the-status-of-an-import-process"><em>Check the status of an import process</em></a> documentation.</p>
 
@@ -1324,52 +1302,49 @@ curl -v -H “Content-Type: application/json” -d ‘{
 
 <h6 id="call-7">Call</h6>
 
-<p>{% highlight bash %}
-curl -v -H “Content-Type: application/json” -d ‘{
-  “connector”: {
-    “provider”: “sqlserver”,
-    “connection”: {
-      “server”:”msserver.com”,
-      “database”:”msdatabase”,
-      “username”:”msusername”,
-      “password”:”mspassword”
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-v</span> <span class="nt">-H</span> <span class="s2">"Content-Type: application/json"</span> <span class="nt">-d</span> <span class="s1">'{
+  "connector": {
+    "provider": "sqlserver",
+    "connection": {
+      "server":"msserver.com",
+      "database":"msdatabase",
+      "username":"msusername",
+      "password":"mspassword"
     },
-    “table”: “mstable”,
-    “sql_query”: “SELECT * FROM remote_table WHERE value = 1”
+    "table": "mstable",
+    "sql_query": "SELECT * FROM remote_table WHERE value = 1"
   }
-}’ “https://{username}.carto.com/api/v1/imports/?api_key={API_KEY}”
-{% endhighlight %}</p>
+}'</span> <span class="s2">"https://{username}.carto.com/api/v1/imports/?api_key={API_KEY}"</span>
+</code></pre></div></div>
 
 <p><strong>Tip:</strong> If you are using <code class="highlighter-rouge">curl</code> and need to have single quotes in your SQL query, you must substitute each single quote by the sequence <code class="highlighter-rouge">'"'"'</code>. For example, if the query is <code class="highlighter-rouge">SELECT * FROM remote_table WHERE value = '1'</code>`</p>
 
 <p>Enter it as:</p>
 
-<p>{% highlight bash %}
-curl -v -H “Content-Type: application/json” -d ‘{
-  “connector”: {
-    “provider”: “sqlserver”,
-    “connection”: {
-      “server”:”msserver.com”,
-      “database”:”msdatabase”,
-      “username”:”msusername”,
-      “password”:”mspassword”
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-v</span> <span class="nt">-H</span> <span class="s2">"Content-Type: application/json"</span> <span class="nt">-d</span> <span class="s1">'{
+  "connector": {
+    "provider": "sqlserver",
+    "connection": {
+      "server":"msserver.com",
+      "database":"msdatabase",
+      "username":"msusername",
+      "password":"mspassword"
     },
-    “table”: “mstable”,
-    “sql_query”: “SELECT * FROM remote_table WHERE value = ‘”’“‘1’”’”’”
+    "table": "mstable",
+    "sql_query": "SELECT * FROM remote_table WHERE value = '</span><span class="s2">"'"</span><span class="s1">'1'</span><span class="s2">"'"</span><span class="s1">'"
   }
-}’ “https://{username}.carto.com/api/v1/imports/?api_key={API_KEY}”
-{% endhighlight %}</p>
+}'</span> <span class="s2">"https://{username}.carto.com/api/v1/imports/?api_key={API_KEY}"</span>
+</code></pre></div></div>
 
 <h6 id="response-7">Response</h6>
 
 <p>The results indicate if the connection was registered successfully, and includes the identifier that references the connection process.</p>
 
-<p>{% highlight javascript %}
-{
-  “item_queue_id”: “cde6525c-31dd-11e4-a95e-0edbcc4b5058”,
-  “success”: true
-}
-{% endhighlight %}</p>
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span>
+  <span class="s2">"item_queue_id"</span><span class="p">:</span> <span class="s2">"cde6525c-31dd-11e4-a95e-0edbcc4b5058"</span><span class="p">,</span>
+  <span class="s2">"success"</span><span class="p">:</span> <span class="kc">true</span>
+<span class="p">}</span>
+</code></pre></div></div>
 
 <h4 id="syncing-a-connection-2">Syncing a Connection</h4>
 
@@ -1381,21 +1356,20 @@ curl -v -H “Content-Type: application/json” -d ‘{
 
 <h6 id="call-8">Call</h6>
 
-<p>{% highlight bash %}
-curl -v -H “Content-Type: application/json” -d ‘{
-  “connector”: {
-    “provider”: “sqlserver”,
-    “connection”: {
-      “server”:”msserver.com”,
-      “database”:”msdatabase”,
-      “username”:”msusername”,
-      “password”:”mspassword”
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-v</span> <span class="nt">-H</span> <span class="s2">"Content-Type: application/json"</span> <span class="nt">-d</span> <span class="s1">'{
+  "connector": {
+    "provider": "sqlserver",
+    "connection": {
+      "server":"msserver.com",
+      "database":"msdatabase",
+      "username":"msusername",
+      "password":"mspassword"
     },
-    “table”: “mstable”
+    "table": "mstable"
   },
-  “interval”: 2592000
-}’ “https://{username}.carto.com/api/v1/synchronizations/?api_key={API_KEY}”
-{% endhighlight %}</p>
+  "interval": 2592000
+}'</span> <span class="s2">"https://{username}.carto.com/api/v1/synchronizations/?api_key={API_KEY}"</span>
+</code></pre></div></div>
 
 <h6 id="response-8">Response</h6>
 
@@ -1508,39 +1482,38 @@ curl -v -H “Content-Type: application/json” -d ‘{
   </tbody>
 </table>
 
-<p>{% highlight javascript %}
-{
-  “data_import”:{
-    “endpoint”:”/api/v1/imports”,
-    “item_queue_id”:”111c4ee0-7e6a-4cb0-8ba8-b98b9159a6d3”
-  },
-  “id”:”97893fbe-752b-13e6-8543-0401a071da21”,
-  “name”:null,
-  “interval”:900,
-  “url”:null,
-  “state”:”created”,
-  “user_id”:”ca8c6xce-d773-451b-8a43-6c7e2fbdd80e”,
-  “created_at”:”2016-09-07T16:53:24+00:00”,
-  “updated_at”:”2016-09-07T16:53:24+00:00”,
-  “run_at”:”2016-09-07T17:08:24+00:00”,
-  “ran_at”:”2016-09-07T16:53:24+00:00”,
-  “modified_at”:null,
-  “etag”:null,
-  “checksum”:””,
-  “log_id”:null,
-  “error_code”:null,
-  “error_message”:null,
-  “retried_times”:0,
-  “service_name”:”connector”,
-  “service_item_id”:”{"provider":"sqlserver","connection":{"server":"tests-msserver.com","username":"msusername","password":"mspasswrod","database":"msdatabase"},"table":"mstable"}”,
-  “type_guessing”:true,
-  “quoted_fields_guessing”:true,
-  “content_guessing”:false,
-  “visualization_id”:null,
-  “from_external_source”:false
-  }
-}
-{% endhighlight %}</p>
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span>
+  <span class="s2">"data_import"</span><span class="p">:{</span>
+    <span class="s2">"endpoint"</span><span class="p">:</span><span class="s2">"/api/v1/imports"</span><span class="p">,</span>
+    <span class="s2">"item_queue_id"</span><span class="p">:</span><span class="s2">"111c4ee0-7e6a-4cb0-8ba8-b98b9159a6d3"</span>
+  <span class="p">},</span>
+  <span class="s2">"id"</span><span class="p">:</span><span class="s2">"97893fbe-752b-13e6-8543-0401a071da21"</span><span class="p">,</span>
+  <span class="s2">"name"</span><span class="p">:</span><span class="kc">null</span><span class="p">,</span>
+  <span class="s2">"interval"</span><span class="p">:</span><span class="mi">900</span><span class="p">,</span>
+  <span class="s2">"url"</span><span class="p">:</span><span class="kc">null</span><span class="p">,</span>
+  <span class="s2">"state"</span><span class="p">:</span><span class="s2">"created"</span><span class="p">,</span>
+  <span class="s2">"user_id"</span><span class="p">:</span><span class="s2">"ca8c6xce-d773-451b-8a43-6c7e2fbdd80e"</span><span class="p">,</span>
+  <span class="s2">"created_at"</span><span class="p">:</span><span class="s2">"2016-09-07T16:53:24+00:00"</span><span class="p">,</span>
+  <span class="s2">"updated_at"</span><span class="p">:</span><span class="s2">"2016-09-07T16:53:24+00:00"</span><span class="p">,</span>
+  <span class="s2">"run_at"</span><span class="p">:</span><span class="s2">"2016-09-07T17:08:24+00:00"</span><span class="p">,</span>
+  <span class="s2">"ran_at"</span><span class="p">:</span><span class="s2">"2016-09-07T16:53:24+00:00"</span><span class="p">,</span>
+  <span class="s2">"modified_at"</span><span class="p">:</span><span class="kc">null</span><span class="p">,</span>
+  <span class="s2">"etag"</span><span class="p">:</span><span class="kc">null</span><span class="p">,</span>
+  <span class="s2">"checksum"</span><span class="p">:</span><span class="s2">""</span><span class="p">,</span>
+  <span class="s2">"log_id"</span><span class="p">:</span><span class="kc">null</span><span class="p">,</span>
+  <span class="s2">"error_code"</span><span class="p">:</span><span class="kc">null</span><span class="p">,</span>
+  <span class="s2">"error_message"</span><span class="p">:</span><span class="kc">null</span><span class="p">,</span>
+  <span class="s2">"retried_times"</span><span class="p">:</span><span class="mi">0</span><span class="p">,</span>
+  <span class="s2">"service_name"</span><span class="p">:</span><span class="s2">"connector"</span><span class="p">,</span>
+  <span class="s2">"service_item_id"</span><span class="p">:</span><span class="s2">"{</span><span class="se">\"</span><span class="s2">provider</span><span class="se">\"</span><span class="s2">:</span><span class="se">\"</span><span class="s2">sqlserver</span><span class="se">\"</span><span class="s2">,</span><span class="se">\"</span><span class="s2">connection</span><span class="se">\"</span><span class="s2">:{</span><span class="se">\"</span><span class="s2">server</span><span class="se">\"</span><span class="s2">:</span><span class="se">\"</span><span class="s2">tests-msserver.com</span><span class="se">\"</span><span class="s2">,</span><span class="se">\"</span><span class="s2">username</span><span class="se">\"</span><span class="s2">:</span><span class="se">\"</span><span class="s2">msusername</span><span class="se">\"</span><span class="s2">,</span><span class="se">\"</span><span class="s2">password</span><span class="se">\"</span><span class="s2">:</span><span class="se">\"</span><span class="s2">mspasswrod</span><span class="se">\"</span><span class="s2">,</span><span class="se">\"</span><span class="s2">database</span><span class="se">\"</span><span class="s2">:</span><span class="se">\"</span><span class="s2">msdatabase</span><span class="se">\"</span><span class="s2">},</span><span class="se">\"</span><span class="s2">table</span><span class="se">\"</span><span class="s2">:</span><span class="se">\"</span><span class="s2">mstable</span><span class="se">\"</span><span class="s2">}"</span><span class="p">,</span>
+  <span class="s2">"type_guessing"</span><span class="p">:</span><span class="kc">true</span><span class="p">,</span>
+  <span class="s2">"quoted_fields_guessing"</span><span class="p">:</span><span class="kc">true</span><span class="p">,</span>
+  <span class="s2">"content_guessing"</span><span class="p">:</span><span class="kc">false</span><span class="p">,</span>
+  <span class="s2">"visualization_id"</span><span class="p">:</span><span class="kc">null</span><span class="p">,</span>
+  <span class="s2">"from_external_source"</span><span class="p">:</span><span class="kc">false</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
 
 <h3 id="the-hive-connector">The Hive Connector</h3>
 
@@ -1556,21 +1529,20 @@ curl -v -H “Content-Type: application/json” -d ‘{
 
 <p>To use the Hive Connector, you must include a <code class="highlighter-rouge">connector</code> parameter with the following attributes:</p>
 
-<p>{% highlight javascript %}
-{
-  “connector”: {
-    “provider”: “hive”,
-    “connection”: {
-      “server”:”hs2server.com”,
-      “database”:”hs2database”,
-      “username”:”hs2username”,
-      “password”:”hs2password”
-    },
-    “schema”: “default”,
-    “table”: “hs2table”
-  }
-}
-{% endhighlight %}</p>
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span>
+  <span class="s2">"connector"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="s2">"provider"</span><span class="p">:</span> <span class="s2">"hive"</span><span class="p">,</span>
+    <span class="s2">"connection"</span><span class="p">:</span> <span class="p">{</span>
+      <span class="s2">"server"</span><span class="p">:</span><span class="s2">"hs2server.com"</span><span class="p">,</span>
+      <span class="s2">"database"</span><span class="p">:</span><span class="s2">"hs2database"</span><span class="p">,</span>
+      <span class="s2">"username"</span><span class="p">:</span><span class="s2">"hs2username"</span><span class="p">,</span>
+      <span class="s2">"password"</span><span class="p">:</span><span class="s2">"hs2password"</span>
+    <span class="p">},</span>
+    <span class="s2">"schema"</span><span class="p">:</span> <span class="s2">"default"</span><span class="p">,</span>
+    <span class="s2">"table"</span><span class="p">:</span> <span class="s2">"hs2table"</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
 
 <h4 id="supported-versions-3">Supported Versions</h4>
 
@@ -1675,21 +1647,20 @@ Its correct operation has been tested using Hive 2.1 and Hadoop 2.7.</p>
 
 <p><strong>Note:</strong> The the <code class="highlighter-rouge">interval</code> parameter is <strong>not</strong> within the <code class="highlighter-rouge">connector</code> attributes, it appears as a separate parameter:</p>
 
-<p>{% highlight javascript %}
-{
-  “connector”: {
-    “provider”: “hive”,
-    “connection”: {
-      “server”:”hs2server.com”,
-      “database”:”hs2database”,
-      “username”:”hs2username”,
-      “password”:”hs2password”
-    },
-    “table”: “hs2table”
-  },
-  “interval”: 2592000
-}
-{% endhighlight %}</p>
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span>
+  <span class="s2">"connector"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="s2">"provider"</span><span class="p">:</span> <span class="s2">"hive"</span><span class="p">,</span>
+    <span class="s2">"connection"</span><span class="p">:</span> <span class="p">{</span>
+      <span class="s2">"server"</span><span class="p">:</span><span class="s2">"hs2server.com"</span><span class="p">,</span>
+      <span class="s2">"database"</span><span class="p">:</span><span class="s2">"hs2database"</span><span class="p">,</span>
+      <span class="s2">"username"</span><span class="p">:</span><span class="s2">"hs2username"</span><span class="p">,</span>
+      <span class="s2">"password"</span><span class="p">:</span><span class="s2">"hs2password"</span>
+    <span class="p">},</span>
+    <span class="s2">"table"</span><span class="p">:</span> <span class="s2">"hs2table"</span>
+  <span class="p">},</span>
+  <span class="s2">"interval"</span><span class="p">:</span> <span class="mi">2592000</span>
+<span class="p">}</span>
+</code></pre></div></div>
 
 <h4 id="connect-to-a-table-3">Connect to a Table</h4>
 
@@ -1707,31 +1678,29 @@ Its correct operation has been tested using Hive 2.1 and Hadoop 2.7.</p>
 
 <h6 id="call-9">Call</h6>
 
-<p>{% highlight bash %}
-curl -v -H “Content-Type: application/json” -d ‘{
-  “connector”: {
-    “provider”: “hive”,
-    “connection”: {
-      “server”:”hs2server.com”,
-      “database”:”hs2database”,
-      “username”:”hs2username”,
-      “password”:”hs2password”
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-v</span> <span class="nt">-H</span> <span class="s2">"Content-Type: application/json"</span> <span class="nt">-d</span> <span class="s1">'{
+  "connector": {
+    "provider": "hive",
+    "connection": {
+      "server":"hs2server.com",
+      "database":"hs2database",
+      "username":"hs2username",
+      "password":"hs2password"
     },
-    “table”: “hs2table”
+    "table": "hs2table"
   }
-}’ “https://{username}.carto.com/api/v1/imports/?api_key={API_KEY}”
-{% endhighlight %}</p>
+}'</span> <span class="s2">"https://{username}.carto.com/api/v1/imports/?api_key={API_KEY}"</span>
+</code></pre></div></div>
 
 <h6 id="response-9">Response</h6>
 
 <p>As when importing files, the response returns a success value if the connection is correctly registered (enqueued to processed):</p>
 
-<p>{% highlight javascript %}
-{
-  “item_queue_id”: “aef9925c-31dd-11e4-a95e-0edbca4b5058”,
-  “success”: true
-}
-{% endhighlight %}</p>
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span>
+  <span class="s2">"item_queue_id"</span><span class="p">:</span> <span class="s2">"aef9925c-31dd-11e4-a95e-0edbca4b5058"</span><span class="p">,</span>
+  <span class="s2">"success"</span><span class="p">:</span> <span class="kc">true</span>
+<span class="p">}</span>
+</code></pre></div></div>
 
 <p>The <code class="highlighter-rouge">item_queue_id</code> value is a unique identifier that references the connection process. Once this process has started, its status can be obtained by making a request to the imports endpoint, as described in <a href="/docs/carto-engine/import-api/standard-tables/#check-the-status-of-an-import-process"><em>Check the status of an import process</em></a> documentation.</p>
 
@@ -1747,52 +1716,49 @@ curl -v -H “Content-Type: application/json” -d ‘{
 
 <h6 id="call-10">Call</h6>
 
-<p>{% highlight bash %}
-curl -v -H “Content-Type: application/json” -d ‘{
-  “connector”: {
-    “provider”: “hive”,
-    “connection”: {
-      “server”:”hs2server.com”,
-      “database”:”hs2database”,
-      “username”:”hs2username”,
-      “password”:”hs2password”
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-v</span> <span class="nt">-H</span> <span class="s2">"Content-Type: application/json"</span> <span class="nt">-d</span> <span class="s1">'{
+  "connector": {
+    "provider": "hive",
+    "connection": {
+      "server":"hs2server.com",
+      "database":"hs2database",
+      "username":"hs2username",
+      "password":"hs2password"
     },
-    “table”: “hs2table”,
-    “sql_query”: “SELECT * FROM remote_table WHERE value = 1”
+    "table": "hs2table",
+    "sql_query": "SELECT * FROM remote_table WHERE value = 1"
   }
-}’ “https://{username}.carto.com/api/v1/imports/?api_key={API_KEY}”
-{% endhighlight %}</p>
+}'</span> <span class="s2">"https://{username}.carto.com/api/v1/imports/?api_key={API_KEY}"</span>
+</code></pre></div></div>
 
 <p><strong>Tip:</strong> If you are using <code class="highlighter-rouge">curl</code> and need to have single quotes in your SQL query, you must substitute each single quote by the sequence <code class="highlighter-rouge">'"'"'</code>. For example, if the query is <code class="highlighter-rouge">SELECT * FROM remote_table WHERE value = '1'</code>`</p>
 
 <p>Enter it as:</p>
 
-<p>{% highlight bash %}
-curl -v -H “Content-Type: application/json” -d ‘{
-  “connector”: {
-    “provider”: “hive”,
-    “connection”: {
-      “server”:”hs2server.com”,
-      “database”:”hs2database”,
-      “username”:”hs2username”,
-      “password”:”hs2password”
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-v</span> <span class="nt">-H</span> <span class="s2">"Content-Type: application/json"</span> <span class="nt">-d</span> <span class="s1">'{
+  "connector": {
+    "provider": "hive",
+    "connection": {
+      "server":"hs2server.com",
+      "database":"hs2database",
+      "username":"hs2username",
+      "password":"hs2password"
     },
-    “table”: “hs2table”,
-    “sql_query”: “SELECT * FROM remote_table WHERE value = ‘”’“‘1’”’”’”
+    "table": "hs2table",
+    "sql_query": "SELECT * FROM remote_table WHERE value = '</span><span class="s2">"'"</span><span class="s1">'1'</span><span class="s2">"'"</span><span class="s1">'"
   }
-}’ “https://{username}.carto.com/api/v1/imports/?api_key={API_KEY}”
-{% endhighlight %}</p>
+}'</span> <span class="s2">"https://{username}.carto.com/api/v1/imports/?api_key={API_KEY}"</span>
+</code></pre></div></div>
 
 <h6 id="response-10">Response</h6>
 
 <p>The results indicate if the connection was registered successfully, and includes the identifier that references the connection process.</p>
 
-<p>{% highlight javascript %}
-{
-  “item_queue_id”: “cde6525c-31dd-11e4-a95e-0edbcc4b5058”,
-  “success”: true
-}
-{% endhighlight %}</p>
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span>
+  <span class="s2">"item_queue_id"</span><span class="p">:</span> <span class="s2">"cde6525c-31dd-11e4-a95e-0edbcc4b5058"</span><span class="p">,</span>
+  <span class="s2">"success"</span><span class="p">:</span> <span class="kc">true</span>
+<span class="p">}</span>
+</code></pre></div></div>
 
 <h4 id="syncing-a-connection-3">Syncing a Connection</h4>
 
@@ -1804,21 +1770,20 @@ curl -v -H “Content-Type: application/json” -d ‘{
 
 <h6 id="call-11">Call</h6>
 
-<p>{% highlight bash %}
-curl -v -H “Content-Type: application/json” -d ‘{
-  “connector”: {
-    “provider”: “hive”,
-    “connection”: {
-      “server”:”hs2server.com”,
-      “database”:”hs2database”,
-      “username”:”hs2username”,
-      “password”:”hs2password”
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-v</span> <span class="nt">-H</span> <span class="s2">"Content-Type: application/json"</span> <span class="nt">-d</span> <span class="s1">'{
+  "connector": {
+    "provider": "hive",
+    "connection": {
+      "server":"hs2server.com",
+      "database":"hs2database",
+      "username":"hs2username",
+      "password":"hs2password"
     },
-    “table”: “hs2table”
+    "table": "hs2table"
   },
-  “interval”: 2592000
-}’ “https://{username}.carto.com/api/v1/synchronizations/?api_key={API_KEY}”
-{% endhighlight %}</p>
+  "interval": 2592000
+}'</span> <span class="s2">"https://{username}.carto.com/api/v1/synchronizations/?api_key={API_KEY}"</span>
+</code></pre></div></div>
 
 <h6 id="response-11">Response</h6>
 
@@ -1931,39 +1896,38 @@ curl -v -H “Content-Type: application/json” -d ‘{
   </tbody>
 </table>
 
-<p>{% highlight javascript %}
-{
-  “data_import”:{
-    “endpoint”:”/api/v1/imports”,
-    “item_queue_id”:”111c4ee0-7e6a-4cb0-8ba8-b98b9159a6d3”
-  },
-  “id”:”97893fbe-752b-13e6-8543-0401a071da21”,
-  “name”:null,
-  “interval”:900,
-  “url”:null,
-  “state”:”created”,
-  “user_id”:”ca8c6xce-d773-451b-8a43-6c7e2fbdd80e”,
-  “created_at”:”2016-09-07T16:53:24+00:00”,
-  “updated_at”:”2016-09-07T16:53:24+00:00”,
-  “run_at”:”2016-09-07T17:08:24+00:00”,
-  “ran_at”:”2016-09-07T16:53:24+00:00”,
-  “modified_at”:null,
-  “etag”:null,
-  “checksum”:””,
-  “log_id”:null,
-  “error_code”:null,
-  “error_message”:null,
-  “retried_times”:0,
-  “service_name”:”connector”,
-  “service_item_id”:”{"provider":"hive","connection":{"server":"tests-hs2server.com","username":"hs2username","password":"hs2passwrod","database":"hs2database"},"table":"hs2table"}”,
-  “type_guessing”:true,
-  “quoted_fields_guessing”:true,
-  “content_guessing”:false,
-  “visualization_id”:null,
-  “from_external_source”:false
-  }
-}
-{% endhighlight %}</p>
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span>
+  <span class="s2">"data_import"</span><span class="p">:{</span>
+    <span class="s2">"endpoint"</span><span class="p">:</span><span class="s2">"/api/v1/imports"</span><span class="p">,</span>
+    <span class="s2">"item_queue_id"</span><span class="p">:</span><span class="s2">"111c4ee0-7e6a-4cb0-8ba8-b98b9159a6d3"</span>
+  <span class="p">},</span>
+  <span class="s2">"id"</span><span class="p">:</span><span class="s2">"97893fbe-752b-13e6-8543-0401a071da21"</span><span class="p">,</span>
+  <span class="s2">"name"</span><span class="p">:</span><span class="kc">null</span><span class="p">,</span>
+  <span class="s2">"interval"</span><span class="p">:</span><span class="mi">900</span><span class="p">,</span>
+  <span class="s2">"url"</span><span class="p">:</span><span class="kc">null</span><span class="p">,</span>
+  <span class="s2">"state"</span><span class="p">:</span><span class="s2">"created"</span><span class="p">,</span>
+  <span class="s2">"user_id"</span><span class="p">:</span><span class="s2">"ca8c6xce-d773-451b-8a43-6c7e2fbdd80e"</span><span class="p">,</span>
+  <span class="s2">"created_at"</span><span class="p">:</span><span class="s2">"2016-09-07T16:53:24+00:00"</span><span class="p">,</span>
+  <span class="s2">"updated_at"</span><span class="p">:</span><span class="s2">"2016-09-07T16:53:24+00:00"</span><span class="p">,</span>
+  <span class="s2">"run_at"</span><span class="p">:</span><span class="s2">"2016-09-07T17:08:24+00:00"</span><span class="p">,</span>
+  <span class="s2">"ran_at"</span><span class="p">:</span><span class="s2">"2016-09-07T16:53:24+00:00"</span><span class="p">,</span>
+  <span class="s2">"modified_at"</span><span class="p">:</span><span class="kc">null</span><span class="p">,</span>
+  <span class="s2">"etag"</span><span class="p">:</span><span class="kc">null</span><span class="p">,</span>
+  <span class="s2">"checksum"</span><span class="p">:</span><span class="s2">""</span><span class="p">,</span>
+  <span class="s2">"log_id"</span><span class="p">:</span><span class="kc">null</span><span class="p">,</span>
+  <span class="s2">"error_code"</span><span class="p">:</span><span class="kc">null</span><span class="p">,</span>
+  <span class="s2">"error_message"</span><span class="p">:</span><span class="kc">null</span><span class="p">,</span>
+  <span class="s2">"retried_times"</span><span class="p">:</span><span class="mi">0</span><span class="p">,</span>
+  <span class="s2">"service_name"</span><span class="p">:</span><span class="s2">"connector"</span><span class="p">,</span>
+  <span class="s2">"service_item_id"</span><span class="p">:</span><span class="s2">"{</span><span class="se">\"</span><span class="s2">provider</span><span class="se">\"</span><span class="s2">:</span><span class="se">\"</span><span class="s2">hive</span><span class="se">\"</span><span class="s2">,</span><span class="se">\"</span><span class="s2">connection</span><span class="se">\"</span><span class="s2">:{</span><span class="se">\"</span><span class="s2">server</span><span class="se">\"</span><span class="s2">:</span><span class="se">\"</span><span class="s2">tests-hs2server.com</span><span class="se">\"</span><span class="s2">,</span><span class="se">\"</span><span class="s2">username</span><span class="se">\"</span><span class="s2">:</span><span class="se">\"</span><span class="s2">hs2username</span><span class="se">\"</span><span class="s2">,</span><span class="se">\"</span><span class="s2">password</span><span class="se">\"</span><span class="s2">:</span><span class="se">\"</span><span class="s2">hs2passwrod</span><span class="se">\"</span><span class="s2">,</span><span class="se">\"</span><span class="s2">database</span><span class="se">\"</span><span class="s2">:</span><span class="se">\"</span><span class="s2">hs2database</span><span class="se">\"</span><span class="s2">},</span><span class="se">\"</span><span class="s2">table</span><span class="se">\"</span><span class="s2">:</span><span class="se">\"</span><span class="s2">hs2table</span><span class="se">\"</span><span class="s2">}"</span><span class="p">,</span>
+  <span class="s2">"type_guessing"</span><span class="p">:</span><span class="kc">true</span><span class="p">,</span>
+  <span class="s2">"quoted_fields_guessing"</span><span class="p">:</span><span class="kc">true</span><span class="p">,</span>
+  <span class="s2">"content_guessing"</span><span class="p">:</span><span class="kc">false</span><span class="p">,</span>
+  <span class="s2">"visualization_id"</span><span class="p">:</span><span class="kc">null</span><span class="p">,</span>
+  <span class="s2">"from_external_source"</span><span class="p">:</span><span class="kc">false</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
 
 <h3 id="limitations-and-restrictions">Limitations and Restrictions</h3>
 

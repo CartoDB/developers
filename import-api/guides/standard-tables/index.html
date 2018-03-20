@@ -247,9 +247,8 @@
 
 <h5 id="definition">Definition</h5>
 
-<p>{% highlight bash %}
-POST api/v1/imports 
-{% endhighlight %}</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST api/v1/imports 
+</code></pre></div></div>
 
 <h5 id="params">Params</h5>
 
@@ -369,36 +368,32 @@ POST api/v1/imports
 
 <h5 id="call">Call</h5>
 
-<p>{% highlight bash %}
-curl -v -F file=@/path/to/local/file “https://{account}.carto.com/api/v1/imports/?api_key={account API Key}”
-{% endhighlight %}</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-v</span> <span class="nt">-F</span> <span class="nv">file</span><span class="o">=</span>@/path/to/local/file <span class="s2">"https://{account}.carto.com/api/v1/imports/?api_key={account API Key}"</span>
+</code></pre></div></div>
 
 <h5 id="response-1">Response</h5>
 
-<p>{% highlight javascript %}
-{
-  “item_queue_id”: “9906bce0-f1a3-4b07-be71-818f4bfd7673”,
-  “success”: true
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{
+  "item_queue_id": "9906bce0-f1a3-4b07-be71-818f4bfd7673",
+  "success": true
 }
-{% endhighlight %}</p>
+</code></pre></div></div>
 
 <h4 id="url-upload-example">URL Upload Example</h4>
 
 <h5 id="call-1">Call</h5>
 
-<p>{% highlight bash %}
-curl -v -H “Content-Type: application/json” -d ‘{“url”:”https://remotehost.url/path/to/remotefile”}’
-“https://{account}.carto.com/api/v1/imports/?api_key={account API Key}”
-{% endhighlight %}</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-v</span> <span class="nt">-H</span> <span class="s2">"Content-Type: application/json"</span> <span class="nt">-d</span> <span class="s1">'{"url":"https://remotehost.url/path/to/remotefile"}'</span>
+<span class="s2">"https://{account}.carto.com/api/v1/imports/?api_key={account API Key}"</span>
+</code></pre></div></div>
 
 <h5 id="response-2">Response</h5>
 
-<p>{% highlight javascript %}
-{
-  “item_queue_id”: “9906bce0-f1a3-4b07-be71-818f4bfd7673”,
-  “success”: true
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{
+  "item_queue_id": "9906bce0-f1a3-4b07-be71-818f4bfd7673",
+  "success": true
 }
-{% endhighlight %}</p>
+</code></pre></div></div>
 
 <h3 id="check-the-status-of-an-import-process">Check the status of an import process</h3>
 
@@ -406,9 +401,8 @@ curl -v -H “Content-Type: application/json” -d ‘{“url”:”https://remo
 
 <h5 id="definition-1">Definition</h5>
 
-<p>{% highlight bash %}
-GET /api/v1/imports/<import_id>
-{% endhighlight %}</import_id></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/v1/imports/&lt;import_id&gt;
+</code></pre></div></div>
 
 <h5 id="params-1">Params</h5>
 
@@ -534,22 +528,20 @@ GET /api/v1/imports/<import_id>
 
 <h5 id="call-2">Call</h5>
 
-<p>{% highlight bash %}
-curl -v “https://{account}.carto.com/api/v1/imports/{import_id}?api_key={account API Key}
-{% endhighlight %}</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-v</span> <span class="s2">"https://{account}.carto.com/api/v1/imports/{import_id}?api_key={account API Key}
+</span></code></pre></div></div>
 
 <h5 id="response-4">Response</h5>
 
-<p>{% highlight javascript %}
-{
-  id: “029a6053-b2fb-43dd-baa6-805d679c404f”,
-  user_id: “ca8c5ace-d573-450b-8a43-6c7eafadd80e”,
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{
+  id: "029a6053-b2fb-43dd-baa6-805d679c404f",
+  user_id: "ca8c5ace-d573-450b-8a43-6c7eafadd80e",
   table_id: null,
-  data_type: “url”,
+  data_type: "url",
   table_name: null,
-  state: “failure”,
+  state: "failure",
   error_code: 1002,
-  queue_id: “029a6053-b2fb-43dd-baa6-805d679c404f”,
+  queue_id: "029a6053-b2fb-43dd-baa6-805d679c404f",
   tables_created_count: null,
   synchronization_id: null,
   type_guessing: true,
@@ -557,18 +549,18 @@ curl -v “https://{account}.carto.com/api/v1/imports/{import_id}?api_key={accou
   content_guessing: false,
   create_visualization: false,
   visualization_id: null,
-  user_defined_limits: “{“twitter_credits_limit”:0}”,
+  user_defined_limits: "{"twitter_credits_limit":0}",
   get_error_text: {
-    title: “Unsupported/Unrecognized file type”,
-    what_about: “Should we support this filetype? Let us know in our <a href="mailto:support@carto.com">support email</a>!”,
-    source: “user”
+    title: "Unsupported/Unrecognized file type",
+    what_about: "Should we support this filetype? Let us know in our &lt;a href='mailto:support@carto.com'&gt;support email&lt;/a&gt;!",
+    source: "user"
   },
-  display_name: “shapefile_streets.cpg”,
+  display_name: "shapefile_streets.cpg",
   success: false,
   warnings: null,
   is_raster: false
 }
-{% endhighlight %}</p>
+</code></pre></div></div>
 
 <hr />
 
@@ -578,9 +570,8 @@ curl -v “https://{account}.carto.com/api/v1/imports/{import_id}?api_key={accou
 
 <h5 id="definition-2">Definition</h5>
 
-<p>{% highlight bash %}
-GET /api/v1/imports/
-{% endhighlight %}</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/v1/imports/
+</code></pre></div></div>
 
 <h5 id="params-2">Params</h5>
 
@@ -626,20 +617,18 @@ GET /api/v1/imports/
 
 <h5 id="call-3">Call</h5>
 
-<p>{% highlight bash %}
-curl -v “https://{account}.carto.com/api/v1/imports/?api_key={account API Key}”
-{% endhighlight %}</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-v</span> <span class="s2">"https://{account}.carto.com/api/v1/imports/?api_key={account API Key}"</span>
+</code></pre></div></div>
 
 <h5 id="response-6">Response</h5>
 
-<p>{% highlight javascript %}
-{
-  “imports”: [
-    “1234abcd-1234-1a2b-3c4d-4321dcba5678”
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{
+  "imports": [
+    "1234abcd-1234-1a2b-3c4d-4321dcba5678"
     ],
-  “success”: true
+  "success": true
 }
-{% endhighlight %}</p>
+</code></pre></div></div>
 
             </div>
         </div>

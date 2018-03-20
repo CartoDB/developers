@@ -241,9 +241,9 @@
             <div class="u-tspace--32 u-lspace--24">
                 <h2 id="carto-map-visualizations">CARTO Map Visualizations</h2>
 
-<p>{% include carto-editor/export_map_intro.md %} This is useful for downloading complete CARTO visualizations that you can share or import.</p>
+<p>The <em>Export map</em> option enables you to download a map, and the connected dataset, as a <a href="https://carto.com/docs/carto-engine/import-api/importing-geospatial-data/#supported-geospatial-data-formats">.carto file</a>. This is useful for downloading complete CARTO visualizations that you can share or import.</p>
 
-<p><strong>Note:</strong> The Import API export visualization command only works for maps created from <em><a href="{{ site.baseurl }}/carto-editor/dashboard/#your-maps-dashboard">Your maps</a></em> dashboard.</p>
+<p><strong>Note:</strong> The Import API export visualization command only works for maps created from <em><a href="https://carto.com/docs/carto-editor/dashboard/#your-maps-dashboard">Your maps</a></em> dashboard.</p>
 
 <p>A cURL POST request allows you to export the visualization, which you will have to poll with a GET command until the state is <code class="highlighter-rouge">complete</code>.</p>
 
@@ -251,9 +251,8 @@
 
 <h4 id="call">Call</h4>
 
-<p>{% highlight bash %}
-curl -H ‘Content-Type: application/json’ https://{username}.carto.com/api/v3/visualization_exports\?api_key={api_key} -X POST –data ‘{“visualization_id”:”{visualization_id}”}’
-{% endhighlight %}</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-H</span> <span class="s1">'Content-Type: application/json'</span> https://<span class="o">{</span>username<span class="o">}</span>.carto.com/api/v3/visualization_exports<span class="se">\?</span>api_key<span class="se">\=</span><span class="o">{</span>api_key<span class="o">}</span> <span class="nt">-X</span> POST <span class="nt">--data</span> <span class="s1">'{"visualization_id":"{visualization_id}"}'</span>
+</code></pre></div></div>
 
 <h5 id="params">Params</h5>
 
@@ -278,21 +277,18 @@ curl -H ‘Content-Type: application/json’ https://{username}.carto.com/api/v3
 
 <h4 id="response">Response</h4>
 
-<p>{% highlight javascript %}
-{“id”:”b94c26f3-fa16-4f13-b672-45ebbd5a9c95”,”visualization_id”:”ace62506-brc8-6570-2p91-8vf3af3ftc44”,”user_id”:”42b78090-6a11-475a-8060-0a90322752af2”,”state”:”pending”,”url”:null,”created_at”:”2016-05-05T09:36:09+00:00”,”updated_at”:”2016-05-05T09:36:09+00:00”}
-{% endhighlight %}</p>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{"id":"b94c26f3-fa16-4f13-b672-45ebbd5a9c95","visualization_id":"ace62506-brc8-6570-2p91-8vf3af3ftc44","user_id":"42b78090-6a11-475a-8060-0a90322752af2","state":"pending","url":null,"created_at":"2016-05-05T09:36:09+00:00","updated_at":"2016-05-05T09:36:09+00:00"}
+</code></pre></div></div>
 
 <p><em>After making the POST request to create the export, it is expected that the request will take some time. You must poll the server by making a GET request, until state becomes complete.</em> For example:</p>
 
-<p>{% highlight javascript %}
-curl -v -H ‘Content-Type: application/json’ https://{username}.carto.com/api/v3/visualization_exports/{visualization_export_id}\?api_key={api_key} -X GET
-{% endhighlight %}</p>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl -v -H 'Content-Type: application/json' https://{username}.carto.com/api/v3/visualization_exports/{visualization_export_id}\?api_key\={api_key} -X GET
+</code></pre></div></div>
 
 <p>Once completed, the response status changes to <code class="highlighter-rouge">complete</code> and displays the upload url location of the .carto visualization file:</p>
 
-<p>{% highlight javascript %}
-{“id”:”b94c26f3-fa16-4f13-b672-45ebbd5a9c95”,”visualization_id”:”{visualization_id}”,”user_id”:”42b78090-6a11-475a-8060-0a90322752af2”,”state”:”complete”,”url”:”/uploads/6a2b6fbd86e2c750160a/ace62506-brc8-6570-2p91-8vf3af3ftc44.carto”,”created_at”:”2016-05-05T09:36:09+00:00”,”updated_at”:”2016-05-05T09:36:13+00:00”}%
-{% endhighlight %}</p>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{"id":"b94c26f3-fa16-4f13-b672-45ebbd5a9c95","visualization_id":"{visualization_id}","user_id":"42b78090-6a11-475a-8060-0a90322752af2","state":"complete","url":"/uploads/6a2b6fbd86e2c750160a/ace62506-brc8-6570-2p91-8vf3af3ftc44.carto","created_at":"2016-05-05T09:36:09+00:00","updated_at":"2016-05-05T09:36:13+00:00"}%
+</code></pre></div></div>
 
 <p>The response includes:</p>
 
@@ -339,23 +335,21 @@ curl -v -H ‘Content-Type: application/json’ https://{username}.carto.com/api
 
 <p>Example POST request:</p>
 
-<p>{% highlight javascript %}
-curl -v -H ‘Content-Type: application/json’ https://{username}.carto.com/api/v3/visualization_exports\?api_key={api_key} -X POST –data ‘{“visualization_id”:”9a0f4384-afe3-412a-8b09-136b7d9a4013”}’
-{“id”:”72e488a6-cf0e-404d-bc7e-de9c9840aadf”,”visualization_id”:”9a0f4384-afe3-412a-8b09-136b7d9a4013”,”user_id”:”d80fe0f5-0465-4c4a-a2fe-1f14a93f3c5b”,”state”:”pending”,”url”:null,”created_at”:”2016-05-20T07:01:38+00:00”,”updated_at”:”2016-05-20T07:01:38+00:00”}%
-{% endhighlight %}</p>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl -v -H 'Content-Type: application/json' https://{username}.carto.com/api/v3/visualization_exports\?api_key\={api_key} -X POST --data '{"visualization_id":"9a0f4384-afe3-412a-8b09-136b7d9a4013"}'
+{"id":"72e488a6-cf0e-404d-bc7e-de9c9840aadf","visualization_id":"9a0f4384-afe3-412a-8b09-136b7d9a4013","user_id":"d80fe0f5-0465-4c4a-a2fe-1f14a93f3c5b","state":"pending","url":null,"created_at":"2016-05-20T07:01:38+00:00","updated_at":"2016-05-20T07:01:38+00:00"}%
+</code></pre></div></div>
 
 <p>Example completed response:</p>
 
-<p>{% highlight javascript %}
-curl -H ‘Content-Type: application/json’ https://{username}.carto.com/api/v3/visualization_exports/72e488a6-cf0e-404d-bc7e-de9c9840aadf\?api_key=04039a13c1bdda65df8bd825b3b8e8117444c950 -X GET
-{“id”:”72e488a6-cf0e-404d-bc7e-de9c9840aadf”,”visualization_id”:”9a0f4384-afe3-412a-8b09-136b7d9a4013”,”user_id”:”d80fe0f5-0465-4c4a-a2fe-1f14a93f3c5b”,”state”:”complete”,”url”:”http://s3.amazonaws.com/com.cartodb.imports.production/9d149e72331bf074e35f/9a0f4384-afe3-412a-8b09-136b7d9a4013.carto?AWSAccessKeyId=AKIAJK5S64CVBE35QTKA&amp;Expires=1463734900&amp;Signature=b4cwrdoB%2B0FlTelIzNOAgslUDXY%3D”,”created_at”:”2016-05-20T07:01:38+00:00”,”updated_at”:”2016-05-20T07:01:40+00:00”}%
-{% endhighlight %}</p>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl -H 'Content-Type: application/json' https://{username}.carto.com/api/v3/visualization_exports/72e488a6-cf0e-404d-bc7e-de9c9840aadf\?api_key\=04039a13c1bdda65df8bd825b3b8e8117444c950 -X GET
+{"id":"72e488a6-cf0e-404d-bc7e-de9c9840aadf","visualization_id":"9a0f4384-afe3-412a-8b09-136b7d9a4013","user_id":"d80fe0f5-0465-4c4a-a2fe-1f14a93f3c5b","state":"complete","url":"http://s3.amazonaws.com/com.cartodb.imports.production/9d149e72331bf074e35f/9a0f4384-afe3-412a-8b09-136b7d9a4013.carto?AWSAccessKeyId=AKIAJK5S64CVBE35QTKA&amp;Expires=1463734900&amp;Signature=b4cwrdoB%2B0FlTelIzNOAgslUDXY%3D","created_at":"2016-05-20T07:01:38+00:00","updated_at":"2016-05-20T07:01:40+00:00"}%
+</code></pre></div></div>
 
 <h3 id="import-a-carto-visualization">Import a CARTO Visualization</h3>
 
-<p>To import a .carto visualization, you can use the standard Import API procedure for <a href="{{ site.baseurl }}/carto-engine/import-api/quickstart/#uploading-a-local-file">uploading a local file</a>.</p>
+<p>To import a .carto visualization, you can use the standard Import API procedure for <a href="https://carto.com/docs/carto-engine/import-api/quickstart/#uploading-a-local-file">uploading a local file</a>.</p>
 
-<p>See the <a href="{{ site.baseurl }}/carto-engine/import-api/import-errors/#import-errors">Import Errors</a> section to troubleshoot any importing errors.</p>
+<p>See the <a href="https://carto.com/docs/carto-engine/import-api/import-errors/#import-errors">Import Errors</a> section to troubleshoot any importing errors.</p>
 
             </div>
         </div>

@@ -248,187 +248,90 @@
 <h5 id="definition">Definition</h5>
 
 <p>{% highlight html %}
-GET /api/v1/synchronizations
-{% endhighlight %}</p>
+GET /api/v1/synchronizations</p>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>
+##### Params
 
-<h5 id="params">Params</h5>
+Param | Description
+--- | ---
+api_key | The target CARTO account API key.
 
-<table>
-  <thead>
-    <tr>
-      <th>Param</th>
-      <th>Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>api_key</td>
-      <td>The target CARTO account API key.</td>
-    </tr>
-  </tbody>
-</table>
+##### Response
+
+The response includes an **array** of items, each one containing the following elements:
+
+Attributes | Description
+--- | ---
+id | A unique alphanumeric identifier of the synced table.
+name | The actual name of the created sync table.
+interval | An integer value representing the number of seconds between synchronizations of the table contents.
+url | The **public** URL address where the file to be synchronized is located.
+state | A string value indicating the current state of the synchronized dataset. It can have any of the following values: **created**,  **queued**, **syncing**, **success** or **failure**.
+created_at | The date time at which the table was created in the CARTO database.
+updated_at | The date time at which the table had its contents modified.
+run_at | The date time at which the table will get its contents synched with the source file.
+retried_times | An integer value indicating the number of attempts that were performed to sync the table.
+log_id | A unique alphanumeric identifier to locate the log traces of the given table.
+error_code | An integer value representing a unique error identifier.
+error_message | A string value indicating the message related to the *error_code* element.
+ran_at | The date time at which the table **had** its contents synched with the source file.
+modified_at | The date time at which the table was manually modified, if applicable.
+etag | HTTP entity tag of the source file.
+checksum | See **etag**.
+user_id | A unique alphanumeric element that identifies the CARTO account user in the internal database.
+service_name | A string with the name of the datasource used to import the file. It can have any of the following values: *gdrive* for Google Drive, *dropbox* for Dropbox and *null* for URL imports.
+
+service_item_id | A unique identifier used by CARTO to reference the sync table and its related datasource service.
+type_guessing | A boolean indicating whether field type guessing (for Excel and CSVs) is enabled or not.
+quoted_fields_guessing | A boolean indicating whether type guessing of CSV fields inside double quotes is enabled for the data import.
+content_guessing | A boolean indicating whether content guessing and automatic geocoding is enabled for the data import.
+visualization_id | A unique identifier for the map created in the import process. Only applies if created_visualization is set to true.
+from_external_source | A boolean indicating whether the Sync Table is connected to an external source, generally the CARTO Data library.
+
+Finally, the array includes a **total_entries** element that indicates the number of items contained in the response array.
+
+#### Example
+
+##### Call
+
+```bash
+curl -v "https://{username}.carto.com/api/v1/synchronizations/?api_key={account API Key}"
+</code></pre></div></div>
 
 <h5 id="response">Response</h5>
 
-<p>The response includes an <strong>array</strong> of items, each one containing the following elements:</p>
-
-<table>
-  <thead>
-    <tr>
-      <th>Attributes</th>
-      <th>Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>id</td>
-      <td>A unique alphanumeric identifier of the synced table.</td>
-    </tr>
-    <tr>
-      <td>name</td>
-      <td>The actual name of the created sync table.</td>
-    </tr>
-    <tr>
-      <td>interval</td>
-      <td>An integer value representing the number of seconds between synchronizations of the table contents.</td>
-    </tr>
-    <tr>
-      <td>url</td>
-      <td>The <strong>public</strong> URL address where the file to be synchronized is located.</td>
-    </tr>
-    <tr>
-      <td>state</td>
-      <td>A string value indicating the current state of the synchronized dataset. It can have any of the following values: <strong>created</strong>,  <strong>queued</strong>, <strong>syncing</strong>, <strong>success</strong> or <strong>failure</strong>.</td>
-    </tr>
-    <tr>
-      <td>created_at</td>
-      <td>The date time at which the table was created in the CARTO database.</td>
-    </tr>
-    <tr>
-      <td>updated_at</td>
-      <td>The date time at which the table had its contents modified.</td>
-    </tr>
-    <tr>
-      <td>run_at</td>
-      <td>The date time at which the table will get its contents synched with the source file.</td>
-    </tr>
-    <tr>
-      <td>retried_times</td>
-      <td>An integer value indicating the number of attempts that were performed to sync the table.</td>
-    </tr>
-    <tr>
-      <td>log_id</td>
-      <td>A unique alphanumeric identifier to locate the log traces of the given table.</td>
-    </tr>
-    <tr>
-      <td>error_code</td>
-      <td>An integer value representing a unique error identifier.</td>
-    </tr>
-    <tr>
-      <td>error_message</td>
-      <td>A string value indicating the message related to the <em>error_code</em> element.</td>
-    </tr>
-    <tr>
-      <td>ran_at</td>
-      <td>The date time at which the table <strong>had</strong> its contents synched with the source file.</td>
-    </tr>
-    <tr>
-      <td>modified_at</td>
-      <td>The date time at which the table was manually modified, if applicable.</td>
-    </tr>
-    <tr>
-      <td>etag</td>
-      <td>HTTP entity tag of the source file.</td>
-    </tr>
-    <tr>
-      <td>checksum</td>
-      <td>See <strong>etag</strong>.</td>
-    </tr>
-    <tr>
-      <td>user_id</td>
-      <td>A unique alphanumeric element that identifies the CARTO account user in the internal database.</td>
-    </tr>
-    <tr>
-      <td>service_name</td>
-      <td>A string with the name of the datasource used to import the file. It can have any of the following values: <em>gdrive</em> for Google Drive, <em>dropbox</em> for Dropbox and <em>null</em> for URL imports.</td>
-    </tr>
-  </tbody>
-</table>
-
-<table>
-  <tbody>
-    <tr>
-      <td>service_item_id</td>
-      <td>A unique identifier used by CARTO to reference the sync table and its related datasource service.</td>
-    </tr>
-    <tr>
-      <td>type_guessing</td>
-      <td>A boolean indicating whether field type guessing (for Excel and CSVs) is enabled or not.</td>
-    </tr>
-    <tr>
-      <td>quoted_fields_guessing</td>
-      <td>A boolean indicating whether type guessing of CSV fields inside double quotes is enabled for the data import.</td>
-    </tr>
-    <tr>
-      <td>content_guessing</td>
-      <td>A boolean indicating whether content guessing and automatic geocoding is enabled for the data import.</td>
-    </tr>
-    <tr>
-      <td>visualization_id</td>
-      <td>A unique identifier for the map created in the import process. Only applies if created_visualization is set to true.</td>
-    </tr>
-    <tr>
-      <td>from_external_source</td>
-      <td>A boolean indicating whether the Sync Table is connected to an external source, generally the CARTO Data library.</td>
-    </tr>
-  </tbody>
-</table>
-
-<p>Finally, the array includes a <strong>total_entries</strong> element that indicates the number of items contained in the response array.</p>
-
-<h4 id="example">Example</h4>
-
-<h5 id="call">Call</h5>
-
-<p>{% highlight bash %}
-curl -v “https://{username}.carto.com/api/v1/synchronizations/?api_key={account API Key}”
-{% endhighlight %}</p>
-
-<h5 id="response-1">Response</h5>
-
-<p>{% highlight javascript %}
-{
-  “synchronizations”: [
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{
+  "synchronizations": [
     {
-    “id”: “246dae5e-5302-1ae5-af51-0e85ad047bba”,
-    “name”: “barrios_5”,
-    “interval”: 2592000,
-    “url”: “https://common-data.carto.com/api/v2/sql?q=select+<em>+from+%22barrios%22&amp;format=shp&amp;filename=barrios”,
-    “state”: “success”,
-    “created_at”: “2015-09-04T12:40:37+00:00”,
-    “updated_at”: “2016-02-01T12:45:07+00:00”,
-    “run_at”: “2016-03-02T12:45:07+00:00”,
-    “retried_times”: 0,
-    “log_id”: “2d9b4a52-1daa-429b-b425-6ad561609cb1”,
-    “error_code”: null,
-    “error_message”: null,
-    “ran_at”: “2016-02-01T12:45:07+00:00”,
-    “modified_at”: “2015-04-22T12:17:50+00:00”,
-    “etag”: null,
-    “checksum”: null,
-    “user_id”: “cf8a5cce-d573-4a0b-8c43-6caeaf1dd80e”,
-    “service_name”: null,
-    “service_item_id”: “https://common-data.carto.com/api/v2/sql?q=select+</em>+from+%22barrios%22&amp;format=shp&amp;filename=barrios”,
-    “type_guessing”: true,
-    “quoted_fields_guessing”: true,
-    “content_guessing”: true,
-    “visualization_id”: “2954fa60-5a02-11e5-888a-0e5e07bb5d8a”,
-    “from_external_source”: false
+    "id": "246dae5e-5302-1ae5-af51-0e85ad047bba",
+    "name": "barrios_5",
+    "interval": 2592000,
+    "url": "https://common-data.carto.com/api/v2/sql?q=select+*+from+%22barrios%22&amp;format=shp&amp;filename=barrios",
+    "state": "success",
+    "created_at": "2015-09-04T12:40:37+00:00",
+    "updated_at": "2016-02-01T12:45:07+00:00",
+    "run_at": "2016-03-02T12:45:07+00:00",
+    "retried_times": 0,
+    "log_id": "2d9b4a52-1daa-429b-b425-6ad561609cb1",
+    "error_code": null,
+    "error_message": null,
+    "ran_at": "2016-02-01T12:45:07+00:00",
+    "modified_at": "2015-04-22T12:17:50+00:00",
+    "etag": null,
+    "checksum": null,
+    "user_id": "cf8a5cce-d573-4a0b-8c43-6caeaf1dd80e",
+    "service_name": null,
+    "service_item_id": "https://common-data.carto.com/api/v2/sql?q=select+*+from+%22barrios%22&amp;format=shp&amp;filename=barrios",
+    "type_guessing": true,
+    "quoted_fields_guessing": true,
+    "content_guessing": true,
+    "visualization_id": "2954fa60-5a02-11e5-888a-0e5e07bb5d8a",
+    "from_external_source": false
     }
   ],
-  “total_entries”: 1
+  "total_entries": 1
 }
-{% endhighlight %}</p>
+</code></pre></div></div>
 
 <hr />
 
@@ -437,208 +340,93 @@ curl -v “https://{username}.carto.com/api/v1/synchronizations/?api_key={accoun
 <h5 id="definition-1">Definition</h5>
 
 <p>{% highlight html %}
-POST /api/v1/synchronizations
-{% endhighlight %}</p>
+POST /api/v1/synchronizations</p>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>
+##### Params
 
-<h5 id="params-1">Params</h5>
+Param | Description
+--- | ---
+api_key | The targeted CARTO account API key.
+url | The **public** URL address where the file to be imported is located.
+interval | The number of seconds for the synchronization period. *Note*: Sync interval must be at least 900 (15 minutes).
+type_guessing | If set to *false* disables field type guessing (for Excel and CSVs). Optional. Default is *true*.
+quoted_fields_guessing | If set to *false* disables type guessing of CSV fields that come inside double quotes. Optional. Default is *true*.
+content_guessing | Set it to *true* to enable content guessing and automatic geocoding based on results. Currently it only implements geocoding of countries. Optional. Default is *false*.
 
-<table>
-  <thead>
-    <tr>
-      <th>Param</th>
-      <th>Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>api_key</td>
-      <td>The targeted CARTO account API key.</td>
-    </tr>
-    <tr>
-      <td>url</td>
-      <td>The <strong>public</strong> URL address where the file to be imported is located.</td>
-    </tr>
-    <tr>
-      <td>interval</td>
-      <td>The number of seconds for the synchronization period. <em>Note</em>: Sync interval must be at least 900 (15 minutes).</td>
-    </tr>
-    <tr>
-      <td>type_guessing</td>
-      <td>If set to <em>false</em> disables field type guessing (for Excel and CSVs). Optional. Default is <em>true</em>.</td>
-    </tr>
-    <tr>
-      <td>quoted_fields_guessing</td>
-      <td>If set to <em>false</em> disables type guessing of CSV fields that come inside double quotes. Optional. Default is <em>true</em>.</td>
-    </tr>
-    <tr>
-      <td>content_guessing</td>
-      <td>Set it to <em>true</em> to enable content guessing and automatic geocoding based on results. Currently it only implements geocoding of countries. Optional. Default is <em>false</em>.</td>
-    </tr>
-  </tbody>
-</table>
+##### Response
 
-<h5 id="response-2">Response</h5>
+The response includes the following items:
 
-<p>The response includes the following items:</p>
+Attributes | Description
+--- | ---
+endpoint | This item refers to the internal CARTO controller code responsible for performing the import.
+item_queue_id | A unique alphanumeric identifier that refers to the import process. It can be used to retrieve data related to the created table.
+id | An alphanumeric identifier used internally by CARTO as a reference to the import process.
+name | This item is currently deprecated.
+interval | An integer value that stores the number of seconds between synchronizations.
+state | A string value indicating the current condition of the importing process. It can have any of the following values: **created**,  **queued**, **syncing**, **success** or **failure**.
+user_id | A unique alphanumeric identifier to reference the user in the CARTO Engine.
+created_at | The date time at which the table was created in the CARTO Engine.
+updated_at | The date time at which the table had its contents modified.
+run_at | The date time at which the table will get its contents synched with the source file.
+ran_at | The date time at which the table **had** its contents synched with the source file.
+modified_at | The date time at which the table was manually modified, if applicable.
+etag | HTTP entity tag of the source file.
+checksum | See **etag**.
+log_id | A unique alphanumeric identifier to locate the log traces of the given table.
+error_code | An integer value representing a unique error identifier.
+error_message | A string value indicating the message related to the *error_code* element.
+retried_times | An integer value indicating the number of attempts that were performed to sync the table.
+service_name | A string with the name of the datasource used to import the file. It can have any of the following values: *gdrive* for Google Drive, *dropbox* for Dropbox and *null* for URL imports.
 
-<table>
-  <thead>
-    <tr>
-      <th>Attributes</th>
-      <th>Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>endpoint</td>
-      <td>This item refers to the internal CARTO controller code responsible for performing the import.</td>
-    </tr>
-    <tr>
-      <td>item_queue_id</td>
-      <td>A unique alphanumeric identifier that refers to the import process. It can be used to retrieve data related to the created table.</td>
-    </tr>
-    <tr>
-      <td>id</td>
-      <td>An alphanumeric identifier used internally by CARTO as a reference to the import process.</td>
-    </tr>
-    <tr>
-      <td>name</td>
-      <td>This item is currently deprecated.</td>
-    </tr>
-    <tr>
-      <td>interval</td>
-      <td>An integer value that stores the number of seconds between synchronizations.</td>
-    </tr>
-    <tr>
-      <td>state</td>
-      <td>A string value indicating the current condition of the importing process. It can have any of the following values: <strong>created</strong>,  <strong>queued</strong>, <strong>syncing</strong>, <strong>success</strong> or <strong>failure</strong>.</td>
-    </tr>
-    <tr>
-      <td>user_id</td>
-      <td>A unique alphanumeric identifier to reference the user in the CARTO Engine.</td>
-    </tr>
-    <tr>
-      <td>created_at</td>
-      <td>The date time at which the table was created in the CARTO Engine.</td>
-    </tr>
-    <tr>
-      <td>updated_at</td>
-      <td>The date time at which the table had its contents modified.</td>
-    </tr>
-    <tr>
-      <td>run_at</td>
-      <td>The date time at which the table will get its contents synched with the source file.</td>
-    </tr>
-    <tr>
-      <td>ran_at</td>
-      <td>The date time at which the table <strong>had</strong> its contents synched with the source file.</td>
-    </tr>
-    <tr>
-      <td>modified_at</td>
-      <td>The date time at which the table was manually modified, if applicable.</td>
-    </tr>
-    <tr>
-      <td>etag</td>
-      <td>HTTP entity tag of the source file.</td>
-    </tr>
-    <tr>
-      <td>checksum</td>
-      <td>See <strong>etag</strong>.</td>
-    </tr>
-    <tr>
-      <td>log_id</td>
-      <td>A unique alphanumeric identifier to locate the log traces of the given table.</td>
-    </tr>
-    <tr>
-      <td>error_code</td>
-      <td>An integer value representing a unique error identifier.</td>
-    </tr>
-    <tr>
-      <td>error_message</td>
-      <td>A string value indicating the message related to the <em>error_code</em> element.</td>
-    </tr>
-    <tr>
-      <td>retried_times</td>
-      <td>An integer value indicating the number of attempts that were performed to sync the table.</td>
-    </tr>
-    <tr>
-      <td>service_name</td>
-      <td>A string with the name of the datasource used to import the file. It can have any of the following values: <em>gdrive</em> for Google Drive, <em>dropbox</em> for Dropbox and <em>null</em> for URL imports.</td>
-    </tr>
-  </tbody>
-</table>
+service_item_id | A unique identifier used by CARTO to reference the sync table and its related datasource service.
+type_guessing | A boolean indicating whether field type guessing (for Excel and CSVs) is enabled or not.
+quoted_fields_guessing | A boolean indicating whether type guessing of CSV fields inside double quotes is enabled for the data import.
+content_guessing | A boolean indicating whether content guessing and automatic geocoding is enabled for the data import.
+visualization_id | A unique identifier for the map created in the import process. Only applies if created_visualization is set to true.
+from_external_source | A boolean indicating whether the Sync Table is connected to an external source, generally the CARTO Common-Data library.
 
-<table>
-  <tbody>
-    <tr>
-      <td>service_item_id</td>
-      <td>A unique identifier used by CARTO to reference the sync table and its related datasource service.</td>
-    </tr>
-    <tr>
-      <td>type_guessing</td>
-      <td>A boolean indicating whether field type guessing (for Excel and CSVs) is enabled or not.</td>
-    </tr>
-    <tr>
-      <td>quoted_fields_guessing</td>
-      <td>A boolean indicating whether type guessing of CSV fields inside double quotes is enabled for the data import.</td>
-    </tr>
-    <tr>
-      <td>content_guessing</td>
-      <td>A boolean indicating whether content guessing and automatic geocoding is enabled for the data import.</td>
-    </tr>
-    <tr>
-      <td>visualization_id</td>
-      <td>A unique identifier for the map created in the import process. Only applies if created_visualization is set to true.</td>
-    </tr>
-    <tr>
-      <td>from_external_source</td>
-      <td>A boolean indicating whether the Sync Table is connected to an external source, generally the CARTO Common-Data library.</td>
-    </tr>
-  </tbody>
-</table>
+#### Example
 
-<h4 id="example-1">Example</h4>
+##### Call
 
-<h5 id="call-1">Call</h5>
+```bash
+curl -v -H "Content-Type: application/json" -d '{"url":"https://public.url.to.file/sample_file", "interval":"3600"}' "https://{username}.carto.com/api/v1/synchronizations/?api_key={account API Key}"
+</code></pre></div></div>
 
-<p>{% highlight bash %}
-curl -v -H “Content-Type: application/json” -d ‘{“url”:”https://public.url.to.file/sample_file”, “interval”:”3600”}’ “https://{username}.carto.com/api/v1/synchronizations/?api_key={account API Key}”
-{% endhighlight %}</p>
+<h5 id="response-1">Response</h5>
 
-<h5 id="response-3">Response</h5>
-
-<p>{% highlight javascript %}
-{
-  “data_import”: {
-    “endpoint”: “/api/v1/imports”,
-    “item_queue_id”: “1234abcd-1234-1a2b-3c4d-4321dcba5678”
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{
+  "data_import": {
+    "endpoint": "/api/v1/imports",
+    "item_queue_id": "1234abcd-1234-1a2b-3c4d-4321dcba5678"
   },
-  “id”: “abcd1234-a5b6-c7d8-1a2b-efgh5678abcd”,
-  “name”: null,
-  “interval”: 3600,
-  “url”: “https://public.url.to.file/sample_file”,
-  “state”: “created”,
-  “user_id”: “aaaabbbb-1234-5678-dcba-abcd1234efgh”,
-  “created_at”: “2014-08-05T13:39:15+00:00”,
-  “updated_at”: “2014-08-05T13:39:15+00:00”,
-  “run_at”: “2014-08-05T14:39:15+00:00”,
-  “ran_at”: “2014-08-05T13:39:15+00:00”,
-  “modified_at”: null,
-  “etag”: null,
-  “checksum”: “”,
-  “log_id”: “06fafab8-3502-11e4-9514-0e230854a1cb”,
-  “error_code”: null,
-  “error_message”: null,
-  “retried_times”: 0,
-  “service_name”: null,
-  “service_item_id”: null,
-  “type_guessing”: true,
-  “quoted_fields_guessing”: true,
-  “content_guessing”: false,
-  “visualization_id”: null,
-  “from_external_source”: false
+  "id": "abcd1234-a5b6-c7d8-1a2b-efgh5678abcd",
+  "name": null,
+  "interval": 3600,
+  "url": "https://public.url.to.file/sample_file",
+  "state": "created",
+  "user_id": "aaaabbbb-1234-5678-dcba-abcd1234efgh",
+  "created_at": "2014-08-05T13:39:15+00:00",
+  "updated_at": "2014-08-05T13:39:15+00:00",
+  "run_at": "2014-08-05T14:39:15+00:00",
+  "ran_at": "2014-08-05T13:39:15+00:00",
+  "modified_at": null,
+  "etag": null,
+  "checksum": "",
+  "log_id": "06fafab8-3502-11e4-9514-0e230854a1cb",
+  "error_code": null,
+  "error_message": null,
+  "retried_times": 0,
+  "service_name": null,
+  "service_item_id": null,
+  "type_guessing": true,
+  "quoted_fields_guessing": true,
+  "content_guessing": false,
+  "visualization_id": null,
+  "from_external_source": false
 }
-{% endhighlight %}</p>
+</code></pre></div></div>
 
 <hr />
 
@@ -648,11 +436,10 @@ curl -v -H “Content-Type: application/json” -d ‘{“url”:”https://publ
 
 <h5 id="definition-2">Definition</h5>
 
-<p>{% highlight bash %}
-DELETE /api/v1/synchronizations/<import_id>
-{% endhighlight %}</import_id></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>DELETE /api/v1/synchronizations/&lt;import_id&gt;
+</code></pre></div></div>
 
-<h5 id="params-2">Params</h5>
+<h5 id="params">Params</h5>
 
 <table>
   <thead>
@@ -673,15 +460,14 @@ DELETE /api/v1/synchronizations/<import_id>
   </tbody>
 </table>
 
-<h4 id="example-2">Example</h4>
+<h4 id="example">Example</h4>
 
-<h5 id="call-2">Call</h5>
+<h5 id="call">Call</h5>
 
-<p>{% highlight bash %}
-curl -v -X “DELETE” https://{username}.carto.com/api/v1/synchronizations/{import_id}?api_key={account API Key}”
-{% endhighlight %}</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-v</span> <span class="nt">-X</span> <span class="s2">"DELETE"</span> https://<span class="o">{</span>username<span class="o">}</span>.carto.com/api/v1/synchronizations/<span class="o">{</span>import_id<span class="o">}</span>?api_key<span class="o">={</span>account API Key<span class="o">}</span><span class="s2">"
+</span></code></pre></div></div>
 
-<h5 id="response-4">Response</h5>
+<h5 id="response-2">Response</h5>
 
 <p>An HTTP No content - 204 response should result as a confirmation for the removal of the synchronization feature for the target table.</p>
 
@@ -693,11 +479,10 @@ curl -v -X “DELETE” https://{username}.carto.com/api/v1/synchronizations/{im
 
 <h5 id="definition-3">Definition</h5>
 
-<p>{% highlight bash %}
-GET /api/v1/synchronizations/<import_id>/sync_now
-{% endhighlight %}</import_id></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/v1/synchronizations/&lt;import_id&gt;/sync_now
+</code></pre></div></div>
 
-<h5 id="params-3">Params</h5>
+<h5 id="params-1">Params</h5>
 
 <table>
   <thead>
@@ -718,7 +503,7 @@ GET /api/v1/synchronizations/<import_id>/sync_now
   </tbody>
 </table>
 
-<h5 id="response-5">Response</h5>
+<h5 id="response-3">Response</h5>
 
 <p>The response includes the following items:</p>
 
@@ -737,21 +522,19 @@ GET /api/v1/synchronizations/<import_id>/sync_now
   </tbody>
 </table>
 
-<h4 id="example-3">Example</h4>
+<h4 id="example-1">Example</h4>
 
-<h5 id="call-3">Call</h5>
+<h5 id="call-1">Call</h5>
 
-<p>{% highlight bash %}
-curl -v -X “GET” “https://{username}.carto.com/api/v1/synchronizations/{import_id}/sync_now?api_key={account API Key}”
-{% endhighlight %}</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-v</span> <span class="nt">-X</span> <span class="s2">"GET"</span> <span class="s2">"https://{username}.carto.com/api/v1/synchronizations/{import_id}/sync_now?api_key={account API Key}"</span>
+</code></pre></div></div>
 
-<h5 id="response-6">Response</h5>
+<h5 id="response-4">Response</h5>
 
-<p>{% highlight javascript %}
-{
-  “state”: “syncing”
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{
+  "state": "syncing"
 }
-{% endhighlight %}</p>
+</code></pre></div></div>
 
 <hr />
 
@@ -761,11 +544,10 @@ curl -v -X “GET” “https://{username}.carto.com/api/v1/synchronizations/{im
 
 <h4 id="definition-4">Definition</h4>
 
-<p>{% highlight bash %}
-PUT /api/v1/synchronizations/<import_id>/sync_now
-{% endhighlight %}</import_id></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>PUT /api/v1/synchronizations/&lt;import_id&gt;/sync_now
+</code></pre></div></div>
 
-<h5 id="params-4">Params</h5>
+<h5 id="params-2">Params</h5>
 
 <table>
   <thead>
@@ -786,7 +568,7 @@ PUT /api/v1/synchronizations/<import_id>/sync_now
   </tbody>
 </table>
 
-<h4 id="response-7">Response</h4>
+<h4 id="response-5">Response</h4>
 
 <p>The response includes the following items:</p>
 
@@ -809,22 +591,20 @@ PUT /api/v1/synchronizations/<import_id>/sync_now
   </tbody>
 </table>
 
-<h4 id="example-4">Example</h4>
+<h4 id="example-2">Example</h4>
 
-<h5 id="call-4">Call</h5>
+<h5 id="call-2">Call</h5>
 
-<p>{% highlight bash %}
-curl -v -X “PUT” “https://{username}.carto.com/api/v1/synchronizations/<import_id>/sync_now?api_key={account API Key}" -H "Content-Length:0"
-{% endhighlight %}</import_id></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-v</span> <span class="nt">-X</span> <span class="s2">"PUT"</span> <span class="s2">"https://{username}.carto.com/api/v1/synchronizations/&lt;import_id&gt;/sync_now?api_key={account API Key}"</span> <span class="nt">-H</span> <span class="s2">"Content-Length:0"</span>
+</code></pre></div></div>
 
-<h5 id="response-8">Response</h5>
+<h5 id="response-6">Response</h5>
 
-<p>{% highlight bash %}
-{
-  “enqueued”: true,
-  “synchronization_id”: “1234abcd-aaaa-2222-4444-dcba4321a1b2”
-}
-{% endhighlight %}</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="o">{</span>
+  <span class="s2">"enqueued"</span>: <span class="nb">true</span>,
+  <span class="s2">"synchronization_id"</span>: <span class="s2">"1234abcd-aaaa-2222-4444-dcba4321a1b2"</span>
+<span class="o">}</span>
+</code></pre></div></div>
 
             </div>
         </div>

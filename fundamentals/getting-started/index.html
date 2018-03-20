@@ -244,11 +244,53 @@
 
 <p>CARTO’s developer platform offers several libraries, APIs, and tools. Below, you’ll find tips to help you get up and running on each component area.</p>
 
-<h2 id="build-an-app-on-cartojs">Build an app on CARTO.js</h2>
+<p>If you come from Builder, and thus you’ve already created some maps with that tool, you’ll learn here how to go beyond, even creating your own UI to render and analyze your maps.</p>
+
+<ul>
+  <li><a href="#build-a-custom-app-with-carto-js">Build an app with CARTO.js</a></li>
+  <li><a href="#prototype-something-with-carto-frames">Prototype something with CARTOFrames</a></li>
+  <li><a href="#improve-your-queries-with-the-sql-api">Improve your queries with the SQL API</a></li>
+</ul>
+
+<h2 id="build-a-custom-app-with-cartojs">Build a custom app with CARTO.js</h2>
+
+<p>CARTO.js is the main library to build custom apps rendering raster maps. Use CARTO.js to build location intelligence apps, and bring relevant, even real-time, engaging content to your users.</p>
+
+<h3 id="1-requesting-an-api-key">1. Requesting an API Key</h3>
+
+<p>Every component of the CARTO platform requires authentication. From your CARTO account you are able to manage your API Keys according to your needs and the resources you want to use. Read our <a href="/auth-api/reference/">getting started documentation</a> about our authentication system if you’re new.</p>
+
+<h3 id="2-host-your-data-on-a-carto-account">2. Host your data on a CARTO account</h3>
+
+<p>Open up your CARTO account to start hosting your data. You can upload your own datasets, or importing them from CARTO’s Data Library. Read our <a href="/carto-js/guides/quickstart/">getting started documentation</a> if you’re new, and dig into <a href="/carto-js/reference/">advanced features</a> to learn how to use specific API objects.</p>
+
+<h3 id="3-setting-up-the-map">3. Setting up the Map</h3>
+
+<p>You can choose between Leaflet or Google Maps map as the basis to display your data. Browse our <a href="/carto-js/examples/">examples</a> both for Leaflet and Google Maps and learn tips for customization in there.</p>
 
 <h2 id="prototype-something-with-cartoframes">Prototype something with CARTOFrames</h2>
 
-<h2 id="use-the-sql-api">Use the SQL API</h2>
+<p>CARTOframes is a Python package for interacting with CARTO that’s built specifically with data scientists in mind. CARTOframes allows data scientists to extract the power of CARTO without leaving their Python environment.</p>
+
+<p>CARTOframes give the ability to communicate reproducible analysis while providing the ability to gain from CARTO’s services like hosted, dynamic or static maps and Data Observatory augmentation.</p>
+
+<h3 id="1-installing-cartoframes">1. Installing CARTOframes</h3>
+
+<p>It’s really easy to start installing it via <code class="highlighter-rouge">pip</code>. CARTOframes is continuously tested on Python versions 2.7, 3.5, and 3.6. It is recommended to use CARTOFrames in Jupyter Notebooks.</p>
+
+<h3 id="2-get-and-update-data">2. Get and update data</h3>
+
+<p>Once you have some data on your CARTO account, you can get a table from there, make changes in pandas, and sync updates with CARTO. For any table in your CARTO account (or any SQL query), read it into a pandas DataFrame. This allows you to pull your CARTO dataset or query into the Python environment for analysis outside CARTO.</p>
+
+<h3 id="3-improve-your-maps">3. Improve your maps</h3>
+
+<p>Embed a CARTO map in a Jupyter notebook, styling it using the powe of TurboCARTO and CARTOColors <a href="/tools/">tools</a>. Create interactive or static maps. If the map is interactive, you get an interactive map like you would see in Builder. For a static map, you get a map returned as a matplotlib image.</p>
+
+<h3 id="4-interact-with-the-data-observatory">4. Interact with the Data Observatory</h3>
+
+<p>Search the Data Observatory for measures of interest and then get an augmented version of that dataset with the new measures.</p>
+
+<h2 id="improve-your-queries-with-the-sql-api">Improve your queries with the SQL API</h2>
 
 <h2 id="questions">Questions</h2>
 

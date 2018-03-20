@@ -249,10 +249,9 @@
 
 <h4 id="call">Call</h4>
 
-<p>{% highlight bash %}
-curl -v -F file=@/home/documentation/Documents/prism_tour.csv
-“https://documentation.carto.com/api/v1/imports/?api_key=3102343c42da0f1ffe6014594acea8b1c4e7fd64”
-{% endhighlight %}</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-v</span> <span class="nt">-F</span> <span class="nv">file</span><span class="o">=</span>@/home/documentation/Documents/prism_tour.csv
+<span class="s2">"https://documentation.carto.com/api/v1/imports/?api_key=3102343c42da0f1ffe6014594acea8b1c4e7fd64"</span>
+</code></pre></div></div>
 
 <p>Note that the <em>api_key</em> element has an alphanumeric value that is exclusive to the <em>documentation</em> CARTO account.</p>
 
@@ -260,14 +259,13 @@ curl -v -F file=@/home/documentation/Documents/prism_tour.csv
 
 <h4 id="response">Response</h4>
 
-<p>{% highlight javascript %}
-{
-  “item_queue_id”: “efa9925c-31dd-11e4-a95e-0edbca4b5057”,
-  “success”: true
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{
+  "item_queue_id": "efa9925c-31dd-11e4-a95e-0edbca4b5057",
+  "success": true
 }
-{% endhighlight %}</p>
+</code></pre></div></div>
 
-<p>The <code class="highlighter-rouge">item_queue_id</code> value is a unique identifier that references the import process. Once this process has started, its information can be obtained doing a request to the imports endpoint as explained in the <a href="{{ site.baseurl }}/carto-engine/import-api/standard-tables/#check-the-status-of-an-import-process">“Check the status of an import process</a> section.</p>
+<p>The <code class="highlighter-rouge">item_queue_id</code> value is a unique identifier that references the import process. Once this process has started, its information can be obtained doing a request to the imports endpoint as explained in the <a href="https://carto.com/docs/carto-engine/import-api/standard-tables/#check-the-status-of-an-import-process">“Check the status of an import process</a> section.</p>
 
 <h3 id="uploading-from-a-remote-url">Uploading from a Remote URL</h3>
 
@@ -275,21 +273,19 @@ curl -v -F file=@/home/documentation/Documents/prism_tour.csv
 
 <h4 id="call-1">Call</h4>
 
-<p>{% highlight bash %}
-curl -v -H “Content-Type: application/json” -d ‘{“url”:”https://examplehost.com/sample.csv”}’
-“https://documentation.carto.com/api/v1/imports/?api_key=3102343c42da0f1ffe6014594acea8b1c4e7fd64”
-{% endhighlight %}</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-v</span> <span class="nt">-H</span> <span class="s2">"Content-Type: application/json"</span> <span class="nt">-d</span> <span class="s1">'{"url":"https://examplehost.com/sample.csv"}'</span>
+<span class="s2">"https://documentation.carto.com/api/v1/imports/?api_key=3102343c42da0f1ffe6014594acea8b1c4e7fd64"</span>
+</code></pre></div></div>
 
 <p>The response to this request returns the following format, returning a success value if the import process is correctly enqueued:</p>
 
 <h4 id="response-1">Response</h4>
 
-<p>{% highlight javascript %}
-{
-  “item_queue_id”: “efa9925c-31dd-11e4-a95e-0edbca4b5057”,
-  “success”: true
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{
+  "item_queue_id": "efa9925c-31dd-11e4-a95e-0edbca4b5057",
+  "success": true
 }
-{% endhighlight %}</p>
+</code></pre></div></div>
 
 <h3 id="connecting-to-a-database">Connecting to a Database</h3>
 
@@ -297,29 +293,27 @@ curl -v -H “Content-Type: application/json” -d ‘{“url”:”https://exam
 
 <h4 id="call-2">Call</h4>
 
-<p>{% highlight bash %}
-curl -v -H “Content-Type: application/json” -d ‘{
-  “connector”: {
-    “provider”: “mysql”,
-    “connection”: {
-      “server”:”mydatabaserver.com”,
-      “database”:”mydb”,
-      “username”:”myuser,
-      “password”:”mypass”
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-v</span> <span class="nt">-H</span> <span class="s2">"Content-Type: application/json"</span> <span class="nt">-d</span> <span class="s1">'{
+  "connector": {
+    "provider": "mysql",
+    "connection": {
+      "server":"mydatabaserver.com",
+      "database":"mydb",
+      "username":"myuser,
+      "password":"mypass"
     },
-    “table”: “mytable”
+    "table": "mytable"
   }
-}’ “https://documentation.carto.com/api/v1/imports/?api_key=3102343c42da0f1ffe6014594acea8b1c4e7fd64”
-{% endhighlight %}</p>
+}'</span> <span class="s2">"https://documentation.carto.com/api/v1/imports/?api_key=3102343c42da0f1ffe6014594acea8b1c4e7fd64"</span>
+</code></pre></div></div>
 
 <h4 id="response-2">Response</h4>
 
-<p>{% highlight javascript %}
-{
-  “item_queue_id”: “tyf9925c-32dd-11f4-a95f-0fdbca4b5058”,
-  “success”: true
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{
+  "item_queue_id": "tyf9925c-32dd-11f4-a95f-0fdbca4b5058",
+  "success": true
 }
-{% endhighlight %}</p>
+</code></pre></div></div>
 
 <p>For details, see <a href="/docs/carto-engine/import-api/database-connectors/">Database Connectors</a>.</p>
 
