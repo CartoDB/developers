@@ -53,7 +53,7 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 |           |           |                   |                |
 |           |           |                   |                |
 
-#### Profesional plans
+#### Professional plans
 
 |Endpoint   |Request   |Time period  |Burst  |
 |---        |---        |---                |---             |
@@ -77,7 +77,7 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 |           |           |                   |                |
 |           |           |                   |                |
 
-#### Profesional plans
+#### Professional plans
 
 |Endpoint   |Request   |Time period  |Burst  |
 |---        |---        |---                |---             |
