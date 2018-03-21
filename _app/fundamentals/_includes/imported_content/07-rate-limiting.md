@@ -1,4 +1,4 @@
-## APIs affected
+## APIs with rate limit
 
 - Maps API
 - SQL API
