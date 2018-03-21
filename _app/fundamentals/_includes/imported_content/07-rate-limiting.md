@@ -48,31 +48,325 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 
 #### Enterprise plans
 
-|Method   |Endpoint   |Request   |Time period  |Burst  |
-|---        |---       |---:        |---:       |---:      |
-| GET POST  | /            |  |1  |  |
-| GET       | * /static/center/{token}/{z}/{lat}/{lng}/{width}/{height}.{format} * /static/bbox/{token}/{west},{south},{east},{north}/{width}/{height}.{format}            |  |1  |  |
-| GET POST  | /static/named/{template_id}/{width}/{height}.{format}            |  |1  |  |
-| GET POST  | /            |  |1  |  |
-| GET POST  | /            |  |1  |  |
-| GET POST  | /            |  |1  |  |
-| GET POST  | /            |  |1  |  |
-| GET POST  | /            |  |1  |  |
-| GET POST  | /            |  |1  |  |
-| GET POST  | /            |  |1  |  |
-| GET POST  | /            |  |1  |  |
-| GET POST  | /            |  |1  |  |
-| GET POST  | /            |  |1  |  |
-| GET POST  | /            |  |1  |  |
-| GET POST  | /            |  |1  |  |
-| GET POST  | /            |  |1  |  |
+- GET  /
+- POST /
+
+|Requests   |Time period  |Burst  |
+|---:        |---:       |---:      |
+|10  |1  |10  |
+
+
+- GET  /static/center/{token}/{z}/{lat}/{lng}/{width}/{height}.{format}
+- GET  /static/bbox/{token}/{west},{south},{east},{north}/{width}/{height}.{format}
+
+|Requests   |Time period  |Burst  |
+|---:        |---:       |---:      |
+|2  |1  |2  |
+
+- GET  /static/named/{template_id}/{width}/{height}.{format}            
+
+|Requests   |Time period  |Burst  |
+|---:        |---:       |---:      |
+|10  |1  |10  |
+
+- GET  /analyses/catalog
+
+|Requests   |Time period  |Burst  |
+|---:        |---:       |---:      |
+|1  |1  |1  |
+
+- GET  /{token}/{layer}/widget/{dataviewName} 
+- GET  /{token}/dataview/{dataviewName}
+
+|Requests   |Time period  |Burst  |
+|---:        |---:       |---:      |
+|20  |1  |20  |
+
+- GET  /{token}/{layer}/widget/{dataviewName}/search 
+- GET  /{token}/dataview/{dataviewName}/search
+
+|Requests   |Time period  |Burst  |
+|---:        |---:       |---:      |
+|1  |1  |1  |
+
+- GET  /{token}/analysis/node/{nodeId}
+
+|Requests   |Time period  |Burst  |
+|---:        |---:       |---:      |
+|1  |1  |1  |
+
+- GET  /{token}/{z}/{x}/{y}@{scale_factor}?x.{format} 
+- GET  /{token}/{z}/{x}/{y}.{format} 
+- GET  /{token}/{layer}/{z}/{x}/{y}.{format}
+
+|Requests   |Time period  |Burst  |
+|---:        |---:       |---:      |
+|120  |1  |120  |
+|1200  |60  |600  |
+
+- GET  /{token}/{layer}/attributes/{fid}
+
+|Requests   |Time period  |Burst  |
+|---:        |---:       |---:      |
+|4  |1  |4  |
+
+- GET  /
+
+|Requests   |Time period  |Burst  |
+|---:        |---:       |---:      |
+|1  |1  |1  |
+
+- POST /
+
+|Requests   |Time period  |Burst  |
+|---:        |---:       |---:      |
+|2  |1  |2  |
+
+- GET  /{template_id}
+
+|Requests   |Time period  |Burst  |
+|---:        |---:       |---:      |
+|15  |1  |15  |
+
+- POST /{template_id}
+- GET  /{template_id}/jsonp
+
+|Requests   |Time period  |Burst  |
+|---:        |---:       |---:      |
+|2  |1  |2  |
+
+- PUT  /{template_id}
+
+|Requests   |Time period  |Burst  |
+|---:        |---:       |---:      |
+|15  |1  |15  |
+
+- DELETE  /{template_id}
+
+|Requests   |Time period  |Burst  |
+|---:        |---:       |---:      |
+|2  |1  |2  |
+
+- GET  /{template_id}/{layer}/{z}/{x}/{y}.{format}
+
+|Requests   |Time period  |Burst  |
+|---:        |---:       |---:      |
+|1  |1  |1  |
 
 
 #### Professional plans
 
+- GET  /
+- POST /
+
+|Requests   |Time period  |Burst  |
+|---:        |---:       |---:      |
+|8  |1  |8  |
+
+
+- GET  /static/center/{token}/{z}/{lat}/{lng}/{width}/{height}.{format}
+- GET  /static/bbox/{token}/{west},{south},{east},{north}/{width}/{height}.{format}
+
+|Requests   |Time period  |Burst  |
+|---:        |---:       |---:      |
+|2  |1  |2  |
+
+- GET  /static/named/{template_id}/{width}/{height}.{format}            
+
+|Requests   |Time period  |Burst  |
+|---:        |---:       |---:      |
+|8  |1  |8  |
+
+- GET  /analyses/catalog
+
+|Requests   |Time period  |Burst  |
+|---:        |---:       |---:      |
+|1  |1  |1  |
+
+- GET  /{token}/{layer}/widget/{dataviewName} 
+- GET  /{token}/dataview/{dataviewName}
+
+|Requests   |Time period  |Burst  |
+|---:        |---:       |---:      |
+|18  |1  |18  |
+
+- GET  /{token}/{layer}/widget/{dataviewName}/search 
+- GET  /{token}/dataview/{dataviewName}/search
+
+|Requests   |Time period  |Burst  |
+|---:        |---:       |---:      |
+|1  |1  |1  |
+
+- GET  /{token}/analysis/node/{nodeId}
+
+|Requests   |Time period  |Burst  |
+|---:        |---:       |---:      |
+|1  |1  |1  |
+
+- GET  /{token}/{z}/{x}/{y}@{scale_factor}?x.{format} 
+- GET  /{token}/{z}/{x}/{y}.{format} 
+- GET  /{token}/{layer}/{z}/{x}/{y}.{format}
+
+|Requests   |Time period  |Burst  |
+|---:        |---:       |---:      |
+|100  |1  |100  |
+|1000  |60  |500  |
+
+- GET  /{token}/{layer}/attributes/{fid}
+
+|Requests   |Time period  |Burst  |
+|---:        |---:       |---:      |
+|4  |1  |4  |
+
+- GET  /
+
+|Requests   |Time period  |Burst  |
+|---:        |---:       |---:      |
+|1  |1  |1  |
+
+- POST /
+
+|Requests   |Time period  |Burst  |
+|---:        |---:       |---:      |
+|2  |1  |2  |
+
+- GET  /{template_id}
+
+|Requests   |Time period  |Burst  |
+|---:        |---:       |---:      |
+|12  |1  |12  |
+
+- POST /{template_id}
+- GET  /{template_id}/jsonp
+
+|Requests   |Time period  |Burst  |
+|---:        |---:       |---:      |
+|2  |1  |2  |
+
+- PUT  /{template_id}
+
+|Requests   |Time period  |Burst  |
+|---:        |---:       |---:      |
+|12  |1  |12  |
+
+- DELETE  /{template_id}
+
+|Requests   |Time period  |Burst  |
+|---:        |---:       |---:      |
+|2  |1  |2  |
+
+- GET  /{template_id}/{layer}/{z}/{x}/{y}.{format}
+
+|Requests   |Time period  |Burst  |
+|---:        |---:       |---:      |
+|1  |1  |1  |
 
 #### Free plan
 
+- GET  /
+- POST /
+
+|Requests   |Time period  |Burst  |
+|---:        |---:       |---:      |
+|2  |1  |2  |
+
+
+- GET  /static/center/{token}/{z}/{lat}/{lng}/{width}/{height}.{format}
+- GET  /static/bbox/{token}/{west},{south},{east},{north}/{width}/{height}.{format}
+
+|Requests   |Time period  |Burst  |
+|---:        |---:       |---:      |
+|1  |1  |1  |
+
+- GET  /static/named/{template_id}/{width}/{height}.{format}            
+
+|Requests   |Time period  |Burst  |
+|---:        |---:       |---:      |
+|2  |1  |2  |
+
+- GET  /analyses/catalog
+
+|Requests   |Time period  |Burst  |
+|---:        |---:       |---:      |
+|1  |1  |1  |
+
+- GET  /{token}/{layer}/widget/{dataviewName} 
+- GET  /{token}/dataview/{dataviewName}
+
+|Requests   |Time period  |Burst  |
+|---:        |---:       |---:      |
+|1  |1  |1  |
+
+- GET  /{token}/{layer}/widget/{dataviewName}/search 
+- GET  /{token}/dataview/{dataviewName}/search
+
+|Requests   |Time period  |Burst  |
+|---:        |---:       |---:      |
+|1  |1  |1  |
+
+- GET  /{token}/analysis/node/{nodeId}
+
+|Requests   |Time period  |Burst  |
+|---:        |---:       |---:      |
+|1  |1  |1  |
+
+- GET  /{token}/{z}/{x}/{y}@{scale_factor}?x.{format} 
+- GET  /{token}/{z}/{x}/{y}.{format} 
+- GET  /{token}/{layer}/{z}/{x}/{y}.{format}
+
+|Requests   |Time period  |Burst  |
+|---:        |---:       |---:      |
+|30  |1  |30  |
+|150  |60  |75  |
+
+- GET  /{token}/{layer}/attributes/{fid}
+
+|Requests   |Time period  |Burst  |
+|---:        |---:       |---:      |
+|1  |1  |1  |
+
+- GET  /
+
+|Requests   |Time period  |Burst  |
+|---:        |---:       |---:      |
+|1  |1  |1  |
+
+- POST /
+
+|Requests   |Time period  |Burst  |
+|---:        |---:       |---:      |
+|1  |1  |1  |
+
+- GET  /{template_id}
+
+|Requests   |Time period  |Burst  |
+|---:        |---:       |---:      |
+|4  |1  |4  |
+
+- POST /{template_id}
+- GET  /{template_id}/jsonp
+
+|Requests   |Time period  |Burst  |
+|---:        |---:       |---:      |
+|1  |1  |1  |
+
+- PUT  /{template_id}
+
+|Requests   |Time period  |Burst  |
+|---:        |---:       |---:      |
+|2  |1  |2  |
+
+- DELETE  /{template_id}
+
+|Requests   |Time period  |Burst  |
+|---:        |---:       |---:      |
+|1  |1  |1  |
+
+- GET  /{template_id}/{layer}/{z}/{x}/{y}.{format}
+
+|Requests   |Time period  |Burst  |
+|---:        |---:       |---:      |
+|1  |1  |1  |
 
 
 ### SQL API 
@@ -88,17 +382,7 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 | DELETE    | /sql/job/{job_id}  |2  |1  |2  |
 
 
-|Method   |Endpoint   |Request   |Time period  |Burst  |
-| :---         | :---         |          ---: |          ---: |          ---: |
-| GET POST  | /sql            |50  |1  |50  |
-| GET POST  | /sql.{format}   |2  |1  |2  |
-| POST      | /sql/job        |2  |1  |2  |
-| GET       | /sql/job/{job_id}  |2  |1  |2  |
-| DELETE    | /sql/job/{job_id}  |2  |1  |2  |
-
-
 #### Professional plans
-
 
 |Method   |Endpoint   |Request   |Time period  |Burst  |
 | :---         | :---         |          ---: |          ---: |          ---: |
@@ -110,7 +394,6 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 
 
 #### Free plan
-
 
 |Method   |Endpoint   |Request   |Time period  |Burst  |
 | :---         | :---         |          ---: |          ---: |          ---: |
