@@ -1,4 +1,21 @@
 <ul class="breadcrumbTechnology u-vspace--8">
-  <li class="breadcrumbTechnology-item Dropdown js-Dropdown js-Dropdown-target text is-small is-txtSoftGrey">Developer Center</li>
-  <li class="breadcrumbTechnology-item Dropdown js-Dropdown js-Dropdown-target text is-small is-txtSoftGrey">Carto JS</li>
+  <li class="breadcrumbTechnology-item">
+    <a class="text is-small is-txtSoftGrey" href="{{site.baseurl}}">Developer Center</a>
+  </li>
+  <li class="breadcrumbTechnology-item Dropdown js-Dropdown js-Dropdown-target">
+    <span class="text is-small is-txtBaseGrey is-semibold js-Dropdown-target">{{include.tech_info.overview_name}}
+        <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+          <polygon id="Chevron" fill="currentColor" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon>
+        </svg>
+    </span>
+    <div class="Dropdown-inner js-Dropdown-inner">
+        <ul>
+          {% for item in site.data._data.technologies %}
+            {% unless page.url contains item.slug %}
+              <li class="Dropdown-item"><a href="{{ item.slug | append: '/' | prepend: '/' | prepend: site.baseurl}}" class="Dropdown-link text is-small u-linkBlue">{{ item.overview_name }}</a></li>
+            {% endunless %}
+          {% endfor %}
+        </ul>
+      </div>
+  </li>
 </ul>
