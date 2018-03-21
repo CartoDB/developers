@@ -51,7 +51,7 @@ We only have 1 tip:
 
 ## Rate Limits Chart
 
-The API rate limits described in this table refer to all endpoints. Note that endpoints not listed in the chart are disabled by default.
+Below, you can find the values of the rate limit by user account type and endpoiint. Note that endpoints not listed in the chart are disabled by default.
 
 ### Maps API 
 
