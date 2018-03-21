@@ -12,18 +12,16 @@
   box-shadow: inset 0 -1px 0 0 rgba(186,190,192,0.24), inset 0 1px 0 0 rgba(186,190,192,0.24);
 }
 
+.is-txtGuidesGrey {
+  color: $guides-grey;
+}
+
 .header-DC {
   background-image: url(/documentation/img/global-home-background.png);
   background-repeat: no-repeat;
   background-position: 50% 150%;
   padding-bottom: 208px;
 }
-
-.sidebar {
-    background: #fdfdfd;
-    border-right: 1px solid #f9f9f9;
-}
-
 
 .header-inner {
   padding: 0px 0 120px;
@@ -70,7 +68,7 @@
   }
 }
 
-.bgSoftGrey {
+.is-bgSoftGrey {
   background: #f9f9f9;
 }
 
@@ -83,12 +81,6 @@
 
 .footer-doc span {
   display:block;
-}
-
-.small-header {
-  padding: 32px 0 0 0;
-  border-bottom: 1px solid #dedede;
-  background: #f9f9f9;
 }
 
 .is-MenuLeft {
@@ -139,11 +131,6 @@ header .Navbar .Navbar-link {
 .submenu .is-current a {
   color: $docs-green;
   font-weight: bold;
-}
-
-.sidebar .is-current {  
-  border-left: 2px solid #555;
-  padding-left: 8px;
 }
 
 .is-currentBlack {
@@ -197,9 +184,9 @@ header .Navbar .Navbar-link {
   margin: 0 0 16px 16px;
 }
 
-.ctas-menu {
-  float: right;
-}
+// .ctas-menu {
+//   float: right;
+// }
 
 .NewButton > span {
   color: #fff;
@@ -281,9 +268,9 @@ color:$docs-green;
   margin-right: calc(30% + 24px);
 }
 
-.content-guide pre {
-  margin-right: calc(15% + 24px);
-}
+// .content-guide pre {
+//   margin-right: calc(15% + 24px);
+// }
 
 .content-guide p,
 .content-guide ol,
@@ -367,11 +354,6 @@ color:$docs-green;
 
 .is-bold {
   font-weight: bold;
-}
-
-.is-sidebar {
-  font-size: 14px;
-  line-height: 24px;
 }
 
 /* Rectangle: */

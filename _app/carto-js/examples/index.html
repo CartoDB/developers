@@ -5,7 +5,7 @@ layout: default
 <section>
   <div class="grid u-vspace--48">
     <!-- SIDEBAR -->
-    <ul class="grid-cell grid-cell--col2 sidebar desktopTablet bgSoftGrey" id="js-exampletabs">
+    <ul class="grid-cell grid-cell--col2 sidebar desktopTablet is-bgSoftGrey" id="js-exampletabs">
       {% for category in categories %}
         {% assign examples =  site.data.carto-js._data.examples.categories | where: 'title' , category | first %}
         {% if examples.samples %}

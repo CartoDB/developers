@@ -8,7 +8,22 @@
   background-color: #2E3C43;
   margin: 24px 0;
   padding: 16px;
+  border-radius: 2px;
+  color: $white;
+  pre {
+    margin: 0;
+    border: none;
+    padding: 0;
+    tab-size: 0;
+  }
 }
+.content-guide{
+  .highlighter-rouge {
+    max-width: 66.6666%;
+  }
+}
+
+
 .highlight .gl {
   color: #dee5e7;
   // background-color: #4e5d62;
@@ -168,10 +183,7 @@
   color: #a8e1fe;
   font-weight: bold;
 }
-pre {
-  border: none;
-  padding: 0
-}
+
 .html-sample .highlight .cp, 
 .example-code .highlight .cp {
   margin-left: -16px;
@@ -183,14 +195,50 @@ pre {
   }
 }
 
-pre code,
-.console-block code,
-h2 code,
-h3 code {
-    background: transparent;
+
+.highlight .cp,
+.highlight .gi,
+.highlight .bt,
+.highlight .no,
+.highlight .nd,
+.highlight .nn,
+.highlight .bp,
+.highlight .ne {
+  color: $h-salmon;
 }
 
-code {
-    padding: 1px 5px;
-    background: #eee;
+.highlight .nl,
+.highlight .nt,
+.highlight .kn,
+.highlight .kp,
+.highlight .kr,
+.highlight .gh,
+.highlight .gu,
+.highlight .nl {
+  color: $h-violet;
+}
+
+.highlight .nf,
+.highlight .py,
+.highlight .na,
+.highlight .nv,
+.highlight .vc,
+.highlight .vg,
+.highlight .vi {
+  color: $h-yellow;
+  font-weight: bold;
+}
+
+.highlight .s, .highlight .sb, .highlight .sd, .highlight .s2, .highlight .sh, .highlight .sx, .highlight .sr, .highlight .s1 {
+  color: $h-jade;
+  font-weight: bold;
+}
+
+.highlight .c, .highlight .cd, .highlight .cm, .highlight .nx, .highlight .n {
+  color: $white;
+  font-weight: bold;
+}
+
+.highlight .c, .highlight .c1, .highlight .cs,  {
+  color: $h-grey;
 }
