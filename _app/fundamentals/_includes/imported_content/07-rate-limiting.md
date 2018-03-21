@@ -1,4 +1,4 @@
-## APIs with rate limit
+## APIs with the rate limit
 
 - Maps API
 - SQL API
@@ -13,11 +13,11 @@ Rate limit is on a per-user basis (or more accurately described, per user access
 We are using the [generic cell rate algorithm](https://en.wikipedia.org/wiki/Generic_cell_rate_algorithm), a [leaky bucket](https://en.wikipedia.org/wiki/Leaky_bucket) algorithm type.
 
 The main keys to keep in mind about this algorithm and our implementation are:
-- We allows a request every a certain time period 
+- We allow a request every a certain time period 
 ```
 If an endpoint has a limit of 5 requests per second:
-- you wil have a request available every 200ms 
-- if you spend all the avalable requests, you will need to wait 200ms to have another available request, instead of 1 s
+- you will have a request available every 200ms 
+- if you spend all the available requests, you will need to wait 200ms to have another available request, instead of 1 s
 ```
 - Most of the endpoints are limited per second 
 ```
@@ -25,7 +25,7 @@ If an endpoint has a limit of 5 requests per second, after a second without requ
 ```
 - Most of the endpoints allow an initial burst equal to the number of requests per second 
 ```
-If an endpoint has a limit of 5 requests per second, initially you will have 5 avalable requests 
+If an endpoint has a limit of 5 requests per second, initially you will have 5 available requests 
 ```
 
 ## Caches
@@ -35,13 +35,13 @@ Resources accessed by caches don't count against the limits. That is, any reques
 
 ## HTTP Headers and Response Codes
 
-When an application exceeds the rate limit for a given API endpoint, the API will return a HTTP `429 Too Many Requests` error.
+When an application exceeds the rate limit for a given API endpoint, the API will return an HTTP `429 Too Many Requests` error.
 
 Use the HTTP headers in order to understand where the application is at for a given rate limit, on the method that was just utilized. Note that the HTTP headers are contextual. That is, they indicate the rate limit for the user context. If you have multiple apps (maps) accessing to their resources with the same user, HTTP headers are related to that user.
 
 - **Carto-Rate-Limit-Limit**: total allowed requests 
 - **Carto-Rate-Limit-Remaining**: remaining requests
-- **Retry-After**: seconds until next avalible request (returns `-1` if the current request is allowed)
+- **Retry-After**: seconds until next available request (returns `-1` if the current request is allowed)
 - **Carto-Rate-Limit-Reset**: seconds until the limit will reset to its maximum capacity
 
 ## Tips
@@ -51,7 +51,7 @@ We only have 1 tip:
 
 ## Rate Limits Chart
 
-Below, you can find the values of the rate limit by user account type and endpoiint. Note that endpoints not listed in the chart are disabled by default.
+Below, you can find the values of the rate limit by user account type and endpoint. Note that endpoints not listed in the chart are disabled by default.
 
 ### Maps API 
 
