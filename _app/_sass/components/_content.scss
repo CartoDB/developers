@@ -79,3 +79,9 @@
 .content-block--title {
   margin: 0;
 }
+
+.u-linkDocsGreen{
+  &:hover{
+    color: $docs-green;
+  }
+}
