@@ -47,6 +47,7 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 ### Maps API 
 
 #### Enterprise plans
+-------------------------------------------------------
 
 - GET  /api/v1/map
 - POST /api/v1/map
@@ -55,7 +56,6 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 |---:        |---:       |---:      |
 |10  |1  |10  |
 
--------------------------------------------------------
 
 - GET  /api/v1/map/static/center/{token}/{z}/{lat}/{lng}/{width}/{height}.{format}
 - GET  /api/v1/map/static/bbox/{token}/{west},{south},{east},{north}/{width}/{height}.{format}
@@ -64,7 +64,6 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 |---:        |---:       |---:      |
 |2  |1  |2  |
 
--------------------------------------------------------
 
 - GET  /api/v1/map/static/named/{template_id}/{width}/{height}.{format}            
 
@@ -72,7 +71,6 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 |---:        |---:       |---:      |
 |10  |1  |10  |
 
--------------------------------------------------------
 
 - GET  /api/v1/map/analyses/catalog
 
@@ -80,7 +78,6 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 |---:        |---:       |---:      |
 |1  |1  |1  |
 
--------------------------------------------------------
 
 - GET  /api/v1/map/{token}/{layer}/widget/{dataviewName} 
 - GET  /api/v1/map/{token}/dataview/{dataviewName}
@@ -89,7 +86,6 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 |---:        |---:       |---:      |
 |20  |1  |20  |
 
--------------------------------------------------------
 
 - GET  /{token}/{layer}/widget/{dataviewName}/search 
 - GET  /{token}/dataview/{dataviewName}/search
@@ -98,7 +94,6 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 |---:        |---:       |---:      |
 |1  |1  |1  |
 
--------------------------------------------------------
 
 - GET  /api/v1/map/{token}/analysis/node/{nodeId}
 
@@ -106,7 +101,6 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 |---:        |---:       |---:      |
 |1  |1  |1  |
 
--------------------------------------------------------
 
 - GET  /api/v1/map/{token}/{z}/{x}/{y}@{scale_factor}?x.{format} 
 - GET  /api/v1/map/{token}/{z}/{x}/{y}.{format} 
@@ -117,7 +111,6 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 |120  |1  |120  |
 |1200  |60  |600  |
 
--------------------------------------------------------
 
 - GET  /api/v1/map/{token}/{layer}/attributes/{fid}
 
@@ -125,7 +118,6 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 |---:        |---:       |---:      |
 |4  |1  |4  |
 
--------------------------------------------------------
 
 - GET  /api/v1/map/named
 
@@ -133,7 +125,6 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 |---:        |---:       |---:      |
 |1  |1  |1  |
 
--------------------------------------------------------
 
 - POST /api/v1/map/named
 
@@ -141,7 +132,6 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 |---:        |---:       |---:      |
 |2  |1  |2  |
 
--------------------------------------------------------
 
 - GET  /api/v1/map/named/{template_id}
 
@@ -149,7 +139,6 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 |---:        |---:       |---:      |
 |15  |1  |15  |
 
--------------------------------------------------------
 
 - POST /api/v1/map/named/{template_id}
 - GET  /api/v1/map/named/{template_id}/jsonp
@@ -158,7 +147,6 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 |---:        |---:       |---:      |
 |2  |1  |2  |
 
--------------------------------------------------------
 
 - PUT  /api/v1/map/named/{template_id}
 
@@ -166,7 +154,6 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 |---:        |---:       |---:      |
 |15  |1  |15  |
 
--------------------------------------------------------
 
 - DELETE  /api/v1/map/named/{template_id}
 
@@ -174,7 +161,6 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 |---:        |---:       |---:      |
 |2  |1  |2  |
 
--------------------------------------------------------
 
 - GET  /api/v1/map/named/{template_id}/{layer}/{z}/{x}/{y}.{format}
 
@@ -184,6 +170,7 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 
 
 #### Professional plans
+-------------------------------------------------------
 
 - GET  /api/v1/map
 - POST /api/v1/map
@@ -192,7 +179,6 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 |---:        |---:       |---:      |
 |8  |1  |8  |
 
--------------------------------------------------------
 
 - GET  /api/v1/map/static/center/{token}/{z}/{lat}/{lng}/{width}/{height}.{format}
 - GET  /api/v1/map/static/bbox/{token}/{west},{south},{east},{north}/{width}/{height}.{format}
@@ -201,7 +187,6 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 |---:        |---:       |---:      |
 |2  |1  |2  |
 
--------------------------------------------------------
 
 - GET  /api/v1/map/static/named/{template_id}/{width}/{height}.{format}            
 
@@ -209,7 +194,6 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 |---:        |---:       |---:      |
 |8  |1  |8  |
 
--------------------------------------------------------
 
 - GET  /api/v1/map/analyses/catalog
 
@@ -217,7 +201,6 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 |---:        |---:       |---:      |
 |1  |1  |1  |
 
--------------------------------------------------------
 
 - GET  /api/v1/map/{token}/{layer}/widget/{dataviewName} 
 - GET  /api/v1/map/{token}/dataview/{dataviewName}
@@ -226,7 +209,6 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 |---:        |---:       |---:      |
 |18  |1  |18  |
 
--------------------------------------------------------
 
 - GET  /api/v1/map/{token}/{layer}/widget/{dataviewName}/search 
 - GET  /api/v1/map/{token}/dataview/{dataviewName}/search
@@ -235,7 +217,6 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 |---:        |---:       |---:      |
 |1  |1  |1  |
 
--------------------------------------------------------
 
 - GET  /api/v1/map/{token}/analysis/node/{nodeId}
 
@@ -243,7 +224,6 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 |---:        |---:       |---:      |
 |1  |1  |1  |
 
--------------------------------------------------------
 
 - GET  /api/v1/map/{token}/{z}/{x}/{y}@{scale_factor}?x.{format} 
 - GET  /api/v1/map/{token}/{z}/{x}/{y}.{format} 
@@ -254,7 +234,6 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 |100  |1  |100  |
 |1000  |60  |500  |
 
--------------------------------------------------------
 
 - GET  /api/v1/map/{token}/{layer}/attributes/{fid}
 
@@ -262,7 +241,6 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 |---:        |---:       |---:      |
 |4  |1  |4  |
 
--------------------------------------------------------
 
 - GET  /api/v1/map/named
 
@@ -270,7 +248,6 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 |---:        |---:       |---:      |
 |1  |1  |1  |
 
--------------------------------------------------------
 
 - POST /api/v1/map/named
 
@@ -278,7 +255,6 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 |---:        |---:       |---:      |
 |2  |1  |2  |
 
--------------------------------------------------------
 
 - GET  /api/v1/map/named/{template_id}
 
@@ -286,7 +262,6 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 |---:        |---:       |---:      |
 |12  |1  |12  |
 
--------------------------------------------------------
 
 - POST /api/v1/map/named/{template_id}
 - GET  /api/v1/map/named/{template_id}/jsonp
@@ -295,7 +270,6 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 |---:        |---:       |---:      |
 |2  |1  |2  |
 
--------------------------------------------------------
 
 - PUT  /api/v1/map/named/{template_id}
 
@@ -303,15 +277,12 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 |---:        |---:       |---:      |
 |12  |1  |12  |
 
--------------------------------------------------------
-
 - DELETE  /api/v1/map/named/{template_id}
 
 |Requests   |Time period  |Burst  |
 |---:        |---:       |---:      |
 |2  |1  |2  |
 
--------------------------------------------------------
 
 - GET  /api/v1/map/named/{template_id}/{layer}/{z}/{x}/{y}.{format}
 
@@ -321,6 +292,7 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 
 
 #### Free plan
+-------------------------------------------------------
 
 - GET  /api/v1/map
 - POST /api/v1/map
@@ -337,7 +309,6 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 |---:        |---:       |---:      |
 |1  |1  |1  |
 
--------------------------------------------------------
 
 - GET  /api/v1/map/static/named/{template_id}/{width}/{height}.{format}            
 
@@ -345,7 +316,6 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 |---:        |---:       |---:      |
 |2  |1  |2  |
 
--------------------------------------------------------
 
 - GET  /api/v1/map/analyses/catalog
 
@@ -353,7 +323,6 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 |---:        |---:       |---:      |
 |1  |1  |1  |
 
--------------------------------------------------------
 
 - GET  /api/v1/map/{token}/{layer}/widget/{dataviewName} 
 - GET  /api/v1/map/{token}/dataview/{dataviewName}
@@ -362,7 +331,6 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 |---:        |---:       |---:      |
 |1  |1  |1  |
 
--------------------------------------------------------
 
 - GET  /api/v1/map/{token}/{layer}/widget/{dataviewName}/search 
 - GET  /api/v1/map/{token}/dataview/{dataviewName}/search
@@ -371,7 +339,6 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 |---:        |---:       |---:      |
 |1  |1  |1  |
 
--------------------------------------------------------
 
 - GET  /api/v1/map/{token}/analysis/node/{nodeId}
 
@@ -379,7 +346,6 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 |---:        |---:       |---:      |
 |1  |1  |1  |
 
--------------------------------------------------------
 
 - GET  /api/v1/map/{token}/{z}/{x}/{y}@{scale_factor}?x.{format} 
 - GET  /api/v1/map/{token}/{z}/{x}/{y}.{format} 
@@ -390,7 +356,6 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 |30  |1  |30  |
 |150  |60  |75  |
 
--------------------------------------------------------
 
 - GET  /api/v1/map/{token}/{layer}/attributes/{fid}
 
@@ -398,7 +363,6 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 |---:        |---:       |---:      |
 |1  |1  |1  |
 
--------------------------------------------------------
 
 - GET  /api/v1/map/named
 
@@ -406,7 +370,6 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 |---:        |---:       |---:      |
 |1  |1  |1  |
 
--------------------------------------------------------
 
 - POST /api/v1/map/named
 
@@ -414,7 +377,6 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 |---:        |---:       |---:      |
 |1  |1  |1  |
 
--------------------------------------------------------
 
 - GET  /api/v1/map/named/{template_id}
 
@@ -422,7 +384,6 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 |---:        |---:       |---:      |
 |4  |1  |4  |
 
--------------------------------------------------------
 
 - POST /api/v1/map/named/{template_id}
 - GET  /api/v1/map/named/{template_id}/jsonp
@@ -431,7 +392,6 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 |---:        |---:       |---:      |
 |1  |1  |1  |
 
--------------------------------------------------------
 
 - PUT  /api/v1/map/named/{template_id}
 
@@ -439,7 +399,6 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 |---:        |---:       |---:      |
 |2  |1  |2  |
 
--------------------------------------------------------
 
 - DELETE  /api/v1/map/named/{template_id}
 
@@ -447,7 +406,6 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 |---:        |---:       |---:      |
 |1  |1  |1  |
 
--------------------------------------------------------
 
 - GET  /api/v1/map/named/{template_id}/{layer}/{z}/{x}/{y}.{format}
 
