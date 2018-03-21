@@ -1,3 +1,4 @@
+var Hangar = window.HangarAlpha.Components;
 /* TO BE REFACTORED USING BACKBONE in
 further development stage */
 
@@ -71,16 +72,6 @@ $(document).ready(function () {
     /* Init clipboard to copy elements */
     var clip = new Clipboard('.clip');
 
-    _.each($('.highlight pre'), function (el) {
-        Ps.initialize(el, {});
-    });
-
-
-   /* Init perfect scrollbar in sidebar */
-    _.each($('.sidebar-nav'), function (el) {
-        Ps.initialize(el, {});
-    });
-
     /* Feedback modal */
     $('.js-feedback').on('click', function(e) {
         e.preventDefault();
@@ -91,6 +82,13 @@ $(document).ready(function () {
     $('.js-feedback-buttonClose').on('click', function(e) {
         $('.Feedback-lightbox').removeClass("is-active");
         $('body').removeClass("u-overflow");
+    });
+
+    //Init Hangar Alpha dropdowns
+    _.each($('.js-Dropdown'), function (el) {
+        new Hangar.Dropdown({
+        el: $(el)
+        });
     });
 
 });
