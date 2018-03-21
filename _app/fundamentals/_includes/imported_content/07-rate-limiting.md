@@ -56,7 +56,7 @@ The API rate limits described in this table refer to all endpoints. Note that en
 | GET  /api/v1/map/{token}/{layer}/widget/{dataviewName} </br> GET  /api/v1/map/{token}/dataview/{dataviewName}  |20  |1  |20  |
 | GET  /{token}/{layer}/widget/{dataviewName}/search </br> GET  /{token}/dataview/{dataviewName}/search  |1  |1  |1  |
 | GET  /api/v1/map/{token}/analysis/node/{nodeId}  |1  |1  |1  |
-| GET  /api/v1/map/{token}/{z}/{x}/{y}@{scale_factor}?x.{format} </br> GET  /api/v1/map/{token}/{z}/{x}/{y}.{format} </br> GET  /api/v1/map/{token}/{layer}/{z}/{x}/{y}.{format}  |120 </br> 1200  |1 </br> 60  |120 </br> 600  |
+| GET  /api/v1/map/{token}/{z}/{x}/{y}@{scale_factor}?x.{format} </br> GET  /api/v1/map/{token}/{z}/{x}/{y}.{format} </br> GET  /api/v1/map/{token}/{layer}/{z}/{x}/{y}.{format}  |120</br> 1200  |1</br> 60  |120</br> 600  |
 | GET  /api/v1/map/{token}/{layer}/attributes/{fid}  |4  |1  |4  |
 | GET  /api/v1/map/named  |1  |1  |1  |
 | POST /api/v1/map/named  |2  |1  |2  |
@@ -78,7 +78,7 @@ The API rate limits described in this table refer to all endpoints. Note that en
 | GET  /api/v1/map/{token}/{layer}/widget/{dataviewName} </br> GET  /api/v1/map/{token}/dataview/{dataviewName}  |18  |1  |18  |
 | GET  /{token}/{layer}/widget/{dataviewName}/search </br> GET  /{token}/dataview/{dataviewName}/search  |1  |1  |1  |
 | GET  /api/v1/map/{token}/analysis/node/{nodeId}  |1  |1  |1  |
-| GET  /api/v1/map/{token}/{z}/{x}/{y}@{scale_factor}?x.{format} </br> GET  /api/v1/map/{token}/{z}/{x}/{y}.{format} </br> GET  /api/v1/map/{token}/{layer}/{z}/{x}/{y}.{format}  |100 </br> 1000  |1 </br> 60  |100 </br> 500  |
+| GET  /api/v1/map/{token}/{z}/{x}/{y}@{scale_factor}?x.{format} </br> GET  /api/v1/map/{token}/{z}/{x}/{y}.{format} </br> GET  /api/v1/map/{token}/{layer}/{z}/{x}/{y}.{format}  |100</br> 1000  |1</br> 60  |100</br> 500  |
 | GET  /api/v1/map/{token}/{layer}/attributes/{fid}  |4  |1  |4  |
 | GET  /api/v1/map/named  |1  |1  |1  |
 | POST /api/v1/map/named  |2  |1  |2  |
@@ -100,7 +100,7 @@ The API rate limits described in this table refer to all endpoints. Note that en
 | GET  /api/v1/map/{token}/{layer}/widget/{dataviewName} </br> GET  /api/v1/map/{token}/dataview/{dataviewName}  |1  |1  |1  |
 | GET  /{token}/{layer}/widget/{dataviewName}/search </br> GET  /{token}/dataview/{dataviewName}/search  |1  |1  |1  |
 | GET  /api/v1/map/{token}/analysis/node/{nodeId}  |1  |1  |1  |
-| GET  /api/v1/map/{token}/{z}/{x}/{y}@{scale_factor}?x.{format} </br> GET  /api/v1/map/{token}/{z}/{x}/{y}.{format} </br> GET  /api/v1/map/{token}/{layer}/{z}/{x}/{y}.{format}  |30 </br> 150  |1 </br> 60  |30 </br> 75  |
+| GET  /api/v1/map/{token}/{z}/{x}/{y}@{scale_factor}?x.{format} </br> GET  /api/v1/map/{token}/{z}/{x}/{y}.{format} </br> GET  /api/v1/map/{token}/{layer}/{z}/{x}/{y}.{format}  |30</br> 150  |1</br> 60  |30</br> 75  |
 | GET  /api/v1/map/{token}/{layer}/attributes/{fid}  |1  |1  |1  |
 | GET  /api/v1/map/named  |1  |1  |1  |
 | POST /api/v1/map/named  |1  |1  |1  |
