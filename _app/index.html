@@ -2,60 +2,52 @@
 layout: default
 ---
 
-<section>
-  <div class="Navbar-inner">
-    <ul class="container Navbar-list u-tspace--24 u-vspace--24">
-      <li class="title is-small is-regular Navbar-item"><a href="#fundamentals">Fundamentals</a></li>
-      <li class="title is-small is-regular Navbar-item"><a href="#libraries">Libraries</a></li>
-      <li class="title is-small is-regular Navbar-item"><a href="#apis">APIs</a></li>
-      <li class="title is-small is-regular Navbar-item"><a href="#on-premise">On-Premise</a></li>
-      <li class="title is-small is-regular Navbar-item"><a href="#data-observatory">Data Observatory</a></li>
-      <li class="title is-small is-regular Navbar-item"><a href="#tools">Tools</a></li>
-    </ul>
-  </div>
-</section>
 
-<section class="Section bgSoftGrey" id="fundamentals">
+<nav class="Navbar-inner Navbar-innerShadow container">
+  <ul class="Navbar-list u-tspace--24 u-vspace--24">
+    <li class="title is-small is-regular u-rspace--32"><a href="#fundamentals">Fundamentals</a></li>
+    <li class="title is-small is-regular u-rspace--32"><a href="#libraries">Libraries</a></li>
+    <li class="title is-small is-regular u-rspace--32"><a href="#apis">APIs</a></li>
+    <li class="title is-small is-regular u-rspace--32"><a href="#on-premise">On-Premise</a></li>
+    <li class="title is-small is-regular u-rspace--32"><a href="#data-observatory">Data Observatory</a></li>
+    <li class="title is-small is-regular u-rspace--32"><a href="#tools">Tools</a></li>
+  </ul>
+</nav>
+
+<section class="Section is-bgSoftGrey" id="fundamentals">
     <div class="grid container">
-        <div class="grid-cell grid-cell--col12 grid-cell--col12--mobile">
+      <div class="grid-cell grid-cell--col10 grid-cell--col12--mobile">
           <h2 class="title is-title u-vspace--16">Fundamentals</h2>
-          <p class="text is-body u-vspace--48">A <a href="{{site.baseurl}}/fundamentals/getting-started/">starting guide</a> of all concepts around CARTO's platform.</p>
-          <ul class="grid">
-            <li class="grid-cell--col4 grid-cell--col12--mobile u-vspace--28 u-tspace--8"> 
-              <h3 class="title is-body u-vspace--8">Authorization</h3>
-              <p class="is-caption is-txtSoftGrey">Everything starts with an API Key. Know the authorisation layer for any Engine's component.</p>
-              <p class="is-small u-tspace--24">
-                <svg width="8px" height="8px" viewbox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-                  <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-                    <path class="buttonLink-media" d="M1.52245273,3.04854764 L3.68776506,0.883235307 C3.88225492,0.688745449 3.88821988,0.353713791 3.68525771,0.15075162 C3.4882313,-0.0462747862 3.15435142,-0.053333131 2.95277402,0.148244267 L0.147793654,2.95322464 C0.0109867585,3.09003153 -0.0325396573,3.29637729 0.0243152648,3.47738142 C-0.0325396573,3.65838554 0.0109867585,3.8647313 0.147793654,4.00153819 L2.95277402,6.80651857 C3.15435142,7.00809596 3.4882313,7.00103762 3.68525771,6.80401121 C3.88821988,6.60104904 3.88225492,6.26601738 3.68776506,6.07152753 L1.70421948,4.08798194 L7.99996393,4.08798194 L7.99996393,3.04854764 L1.52245273,3.04854764 Z" id="Combined-Shape" fill="#1FAC06" transform="translate(3.999982, 3.477381) scale(-1, 1) translate(-3.999982, -3.477381) "/>
-                  </g>
-                </svg>
-                <a href="{{site.baseurl}}/fundamentals/authorization/" class="title is-uppercase">Learn about authorization</a>
-              </p>
-            </li>
+          <p class="text is-body u-vspace--48">A <a href="{{site.baseurl}}/fundamentals/authorization/">starting guide</a> of all concepts around CARTO's platform.</p>
+      </div>
+
+      <ul class="grid container">
+          <li class="grid-cell--col4 grid-cell--col12--mobile u-vspace--28 u-tspace--8"> 
+            <h3 class="title is-body u-vspace--8">Authorization</h3>
+            <p class="is-caption is-txtSoftGrey">Everything starts with an API Key. Know the authorisation layer for any Engine's component.</p>
+            <a href="{{site.baseurl}}/fundamentals/authorization/" class="buttonLink is-green u-tspace--24 u-vspace--12">
+              <svg width="8px" height="7px" viewBox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><path class="buttonLink-media" d="M1.52245273,3.04854764 L3.68776506,0.883235307 C3.88225492,0.688745449 3.88821988,0.353713791 3.68525771,0.15075162 C3.4882313,-0.0462747862 3.15435142,-0.053333131 2.95277402,0.148244267 L0.147793654,2.95322464 C0.0109867585,3.09003153 -0.0325396573,3.29637729 0.0243152648,3.47738142 C-0.0325396573,3.65838554 0.0109867585,3.8647313 0.147793654,4.00153819 L2.95277402,6.80651857 C3.15435142,7.00809596 3.4882313,7.00103762 3.68525771,6.80401121 C3.88821988,6.60104904 3.88225492,6.26601738 3.68776506,6.07152753 L1.70421948,4.08798194 L7.99996393,4.08798194 L7.99996393,3.04854764 L1.52245273,3.04854764 Z" id="Combined-Shape" fill="#1FAC06 " transform="translate(3.999982, 3.477381) scale(-1, 1) translate(-3.999982, -3.477381) "></path></g>
+              </svg>
+              Learn about authorization
+            </a>
+          </li>
             <li class="grid-cell--col4 grid-cell--col12--mobile u-vspace--28 u-tspace--8"> 
               <h3 class="title is-body u-vspace--8">Limits</h3>
               <p class="is-caption is-txtSoftGrey">We enforce limits at different levels of CARTO stack to assure reliability and performance.</p>
-              <p class="is-small u-tspace--24">
-                <svg width="8px" height="7px" viewbox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-                  <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-                    <path class="buttonLink-media" d="M1.52245273,3.04854764 L3.68776506,0.883235307 C3.88225492,0.688745449 3.88821988,0.353713791 3.68525771,0.15075162 C3.4882313,-0.0462747862 3.15435142,-0.053333131 2.95277402,0.148244267 L0.147793654,2.95322464 C0.0109867585,3.09003153 -0.0325396573,3.29637729 0.0243152648,3.47738142 C-0.0325396573,3.65838554 0.0109867585,3.8647313 0.147793654,4.00153819 L2.95277402,6.80651857 C3.15435142,7.00809596 3.4882313,7.00103762 3.68525771,6.80401121 C3.88821988,6.60104904 3.88225492,6.26601738 3.68776506,6.07152753 L1.70421948,4.08798194 L7.99996393,4.08798194 L7.99996393,3.04854764 L1.52245273,3.04854764 Z" id="Combined-Shape" fill="#1FAC06" transform="translate(3.999982, 3.477381) scale(-1, 1) translate(-3.999982, -3.477381) "/>
-                  </g>
+              <a href="{{site.baseurl}}/fundamentals/limits/" class="buttonLink is-green u-tspace--24 u-vspace--12">
+                <svg width="8px" height="7px" viewBox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><path class="buttonLink-media" d="M1.52245273,3.04854764 L3.68776506,0.883235307 C3.88225492,0.688745449 3.88821988,0.353713791 3.68525771,0.15075162 C3.4882313,-0.0462747862 3.15435142,-0.053333131 2.95277402,0.148244267 L0.147793654,2.95322464 C0.0109867585,3.09003153 -0.0325396573,3.29637729 0.0243152648,3.47738142 C-0.0325396573,3.65838554 0.0109867585,3.8647313 0.147793654,4.00153819 L2.95277402,6.80651857 C3.15435142,7.00809596 3.4882313,7.00103762 3.68525771,6.80401121 C3.88821988,6.60104904 3.88225492,6.26601738 3.68776506,6.07152753 L1.70421948,4.08798194 L7.99996393,4.08798194 L7.99996393,3.04854764 L1.52245273,3.04854764 Z" id="Combined-Shape" fill="#1FAC06 " transform="translate(3.999982, 3.477381) scale(-1, 1) translate(-3.999982, -3.477381) "></path></g>
                 </svg>
-                <a href="{{site.baseurl}}/fundamentals/limits/" class="title is-uppercase">Understand limits</a>
-              </p>
+                Understand limits
+              </a>
             </li>
             <li class="grid-cell--col4 grid-cell--col12--mobile u-vspace--28 u-tspace--8">
               <h3 class="title is-body u-vspace--8">Flavors</h3>
               <p class="is-caption is-txtSoftGrey">Choose the CARTO flavor that fits you better. Cloud or On-Premise depending on your needs.</p>
-              <p class="is-small u-tspace--24">
-                <svg width="8px" height="8px" viewbox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-                  <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-                    <path class="buttonLink-media" d="M1.52245273,3.04854764 L3.68776506,0.883235307 C3.88225492,0.688745449 3.88821988,0.353713791 3.68525771,0.15075162 C3.4882313,-0.0462747862 3.15435142,-0.053333131 2.95277402,0.148244267 L0.147793654,2.95322464 C0.0109867585,3.09003153 -0.0325396573,3.29637729 0.0243152648,3.47738142 C-0.0325396573,3.65838554 0.0109867585,3.8647313 0.147793654,4.00153819 L2.95277402,6.80651857 C3.15435142,7.00809596 3.4882313,7.00103762 3.68525771,6.80401121 C3.88821988,6.60104904 3.88225492,6.26601738 3.68776506,6.07152753 L1.70421948,4.08798194 L7.99996393,4.08798194 L7.99996393,3.04854764 L1.52245273,3.04854764 Z" id="Combined-Shape" fill="#1FAC06" transform="translate(3.999982, 3.477381) scale(-1, 1) translate(-3.999982, -3.477381) "/>
-                  </g>
+              <a href="{{site.baseurl}}/fundamentals/flavors/" class="buttonLink is-green u-tspace--24 u-vspace--12">
+                <svg width="8px" height="7px" viewBox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><path class="buttonLink-media" d="M1.52245273,3.04854764 L3.68776506,0.883235307 C3.88225492,0.688745449 3.88821988,0.353713791 3.68525771,0.15075162 C3.4882313,-0.0462747862 3.15435142,-0.053333131 2.95277402,0.148244267 L0.147793654,2.95322464 C0.0109867585,3.09003153 -0.0325396573,3.29637729 0.0243152648,3.47738142 C-0.0325396573,3.65838554 0.0109867585,3.8647313 0.147793654,4.00153819 L2.95277402,6.80651857 C3.15435142,7.00809596 3.4882313,7.00103762 3.68525771,6.80401121 C3.88821988,6.60104904 3.88225492,6.26601738 3.68776506,6.07152753 L1.70421948,4.08798194 L7.99996393,4.08798194 L7.99996393,3.04854764 L1.52245273,3.04854764 Z" id="Combined-Shape" fill="#1FAC06 " transform="translate(3.999982, 3.477381) scale(-1, 1) translate(-3.999982, -3.477381) "></path></g>
                 </svg>
-                <a href="{{site.baseurl}}/fundamentals/flavors/" class="title is-uppercase">Know flavors</a>
-              </p>
+                Know flavors
+              </a>
             </li>
           </ul>
         </div>
@@ -64,7 +56,7 @@ layout: default
 
 <section class="Section is-BorderTop" id="libraries">
    <div class="grid container">
-      <div class="grid-cell grid-cell--col12">
+      <div class="grid-cell--col10 grid-cell--col12--mobile">
         <h2 class="title is-title u-vspace--16">Libraries</h2>
         <p class="text is-body is-txtBaseGrey u-vspace--48">Use our cross-platform mapping clients to build location intelligence applications.</p>
       </div>
@@ -72,7 +64,7 @@ layout: default
     <ul class="grid container u-tspace--8">
       <li class="grid-cell grid-cell--col4 grid-cell--col12--mobile u-vspace--24"> 
         <div class="box-text"> 
-          <img src="{{site.baseurl}}/img/icon-cartojs.svg" class="u-vspace--16"> 
+          <img src="{{site.baseurl}}/img/icon-carto-js.svg" class="u-vspace--16"> 
           <h3 class="title is-subtitle u-vspace--8 u-tspace--4">CartoGL</h3> 
           <p class="is-caption is-txtSoftGrey">Integrate vector maps and location data into your web applications and websites.</p>
           <a href="{{site.baseurl}}/carto-gl/"><span class="box-link"></span></a>
@@ -80,7 +72,7 @@ layout: default
       </li>
       <li class="grid-cell grid-cell--col4 grid-cell--col12--mobile u-vspace--24"> 
         <div class="box-text"> 
-          <img src="{{site.baseurl}}/img/icon-cartojs.svg" class="u-vspace--16"> 
+          <img src="{{site.baseurl}}/img/icon-carto-js.svg" class="u-vspace--16"> 
           <h3 class="title is-subtitle u-vspace--8 u-tspace--4">CARTO.js</h3> 
           <p class="is-caption is-txtSoftGrey">Integrate raster maps and location data into your web applications and websites.</p>
           <a href="{{site.baseurl}}/carto-js/"><span class="box-link"></span></a>
@@ -88,7 +80,7 @@ layout: default
       </li>
       <li class="grid-cell grid-cell--col4 grid-cell--col12--mobile u-vspace--24"> 
         <div class="box-text"> 
-          <img src="{{site.baseurl}}/img/python-sdk.svg" class="u-vspace--16">
+          <img src="{{site.baseurl}}/img/icon-python-sdk.svg" class="u-vspace--16">
           <h3 class="title is-subtitle u-vspace--8 u-tspace--4">Python SDK</h3> 
           <p class="is-caption is-txtSoftGrey">A Python library to consume the CARTO APIs and integrate easily into your Python objects.</p> 
           <a href="{{site.baseurl}}/python-sdk/"><span class="box-link"></span></a>
@@ -96,15 +88,15 @@ layout: default
       </li>
       <li class="grid-cell grid-cell--col4 grid-cell--col12--mobile u-vspace--24"> 
         <div class="box-text"> 
-          <img src="{{site.baseurl}}/img/icon-mobile.svg" class="u-vspace--16">
+          <img src="{{site.baseurl}}/img/icon-mobile-sdk.svg" class="u-vspace--16">
           <h3 class="title is-subtitle u-vspace--8 u-tspace--4">Mobile SDK</h3> 
           <p class="is-caption is-txtSoftGrey">Create custom map applications on Android, iOS, and Windows mobile platforms.</p> 
-          <a href="{{site.baseurl}}/mobile-sdk/"><span class="box-link"></span></a>
+          <a href="{{site.baseurl}}/icon-mobile-sdk/"><span class="box-link"></span></a>
         </div>
       </li>
       <li class="grid-cell grid-cell--col4 grid-cell--col12--mobile u-vspace--24"> 
         <div class="box-text"> 
-          <img src="{{site.baseurl}}/img/icon-cartoframes.svg" class="u-vspace--16">
+          <img src="{{site.baseurl}}/img/icon-carto-frames.svg" class="u-vspace--16">
           <h3 class="title is-subtitle u-vspace--8 u-tspace--4">CARTOFrames</h3> 
           <p class="is-caption is-txtSoftGrey">A Python package for integrating CARTO services into data science workflows.</p> 
           <a href="{{site.baseurl}}/carto-frames/"><span class="box-link"></span></a>
@@ -112,7 +104,7 @@ layout: default
       </li>
       <li class="grid-cell grid-cell--col4 grid-cell--col12--mobile u-vspace--24"> 
         <div class="box-text"> 
-          <img src="{{site.baseurl}}/img/icon-torquejs.svg" class="u-vspace--16"> 
+          <img src="{{site.baseurl}}/img/icon-torque-js.svg" class="u-vspace--16"> 
           <h3 class="title is-subtitle u-vspace--8 u-tspace--4">Torque.js</h3> 
           <p class="is-caption is-txtSoftGrey">Torque.js is an efficient and stylish rendering method to animate your data.</p>
           <a href="{{site.baseurl}}/torque-js/"><span class="box-link"></span></a>
@@ -124,7 +116,7 @@ layout: default
 
 <section class="Section is-BorderTop" id="apis">
    <div class="grid container">
-      <div class="grid-cell grid-cell--col12">
+      <div class="grid-cell--col10 grid-cell--col12--mobile">
         <h2 class="title is-title u-vspace--16">APIs</h2>
         <p class="text is-body u-vspace--48">Use our powerful and purpose oriented APIs to build your apps the way you like the most.</p>
       </div>
@@ -174,94 +166,76 @@ layout: default
   </div>
 </section>
 
-<section class="Section is-BorderTop bgSoftGrey" id="on-premise">
+<section class="Section is-BorderTop is-bgSoftGrey" id="on-premise">
   <div class="grid container">
-    <div class="grid-cell grid-cell--col12 grid-cell--col12--mobile">
+    <div class="grid-cell grid-cell--col10 grid-cell--col12--mobile">
       <h2 class="title is-title u-vspace--16">On-Premise</h2>
       <p class="text is-body u-vspace--48"><a href="{{site.baseurl}}/on-premise/">Build CARTO stack</a> in your own infrastructure.</p>
       <ul class="grid">
         <li class="grid-cell--col4 grid-cell--col12--mobile u-vspace--28 u-tspace--8"> 
-        <h3 class="title is-body u-vspace--8">Architecture</h3>
-        <p class="is-caption is-txtSoftGrey">Learn how put together the different components of CARTO stack.</p>
-        <p class="is-small u-tspace--24">
-          <svg width="8px" height="px" viewbox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-            <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-              <path class="buttonLink-media" d="M1.52245273,3.04854764 L3.68776506,0.883235307 C3.88225492,0.688745449 3.88821988,0.353713791 3.68525771,0.15075162 C3.4882313,-0.0462747862 3.15435142,-0.053333131 2.95277402,0.148244267 L0.147793654,2.95322464 C0.0109867585,3.09003153 -0.0325396573,3.29637729 0.0243152648,3.47738142 C-0.0325396573,3.65838554 0.0109867585,3.8647313 0.147793654,4.00153819 L2.95277402,6.80651857 C3.15435142,7.00809596 3.4882313,7.00103762 3.68525771,6.80401121 C3.88821988,6.60104904 3.88225492,6.26601738 3.68776506,6.07152753 L1.70421948,4.08798194 L7.99996393,4.08798194 L7.99996393,3.04854764 L1.52245273,3.04854764 Z" id="Combined-Shape" fill="#1FAC06" transform="translate(3.999982, 3.477381) scale(-1, 1) translate(-3.999982, -3.477381) "/>
-            </g>
-          </svg>
-          <a href="{{site.baseurl}}/on-premise/" class="title is-uppercase">Learn about architecture</a>
-        </p>
+          <h3 class="title is-body u-vspace--8">Architecture</h3>
+          <p class="is-caption is-txtSoftGrey">Learn how put together the different components of CARTO stack.</p>
+          <a href="{{site.baseurl}}/on-premise/" class="buttonLink is-green u-tspace--24 u-vspace--12">
+            <svg width="8px" height="7px" viewBox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><path class="buttonLink-media" d="M1.52245273,3.04854764 L3.68776506,0.883235307 C3.88225492,0.688745449 3.88821988,0.353713791 3.68525771,0.15075162 C3.4882313,-0.0462747862 3.15435142,-0.053333131 2.95277402,0.148244267 L0.147793654,2.95322464 C0.0109867585,3.09003153 -0.0325396573,3.29637729 0.0243152648,3.47738142 C-0.0325396573,3.65838554 0.0109867585,3.8647313 0.147793654,4.00153819 L2.95277402,6.80651857 C3.15435142,7.00809596 3.4882313,7.00103762 3.68525771,6.80401121 C3.88821988,6.60104904 3.88225492,6.26601738 3.68776506,6.07152753 L1.70421948,4.08798194 L7.99996393,4.08798194 L7.99996393,3.04854764 L1.52245273,3.04854764 Z" id="Combined-Shape" fill="#1FAC06 " transform="translate(3.999982, 3.477381) scale(-1, 1) translate(-3.999982, -3.477381) "></path></g>
+            </svg>
+            Learn about architecture
+          </a>
         </li>
         <li class="grid-cell--col4 grid-cell--col12--mobile u-vspace--28 u-tspace--8"> 
           <h3 class="title is-body u-vspace--8">Installing</h3>
           <p class="is-caption is-txtSoftGrey">Learn about systems requirements and recommendations.</p>
-          <p class="is-small u-tspace--24">
-            <svg width="8px" height="8px" viewbox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-              <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-                <path class="buttonLink-media" d="M1.52245273,3.04854764 L3.68776506,0.883235307 C3.88225492,0.688745449 3.88821988,0.353713791 3.68525771,0.15075162 C3.4882313,-0.0462747862 3.15435142,-0.053333131 2.95277402,0.148244267 L0.147793654,2.95322464 C0.0109867585,3.09003153 -0.0325396573,3.29637729 0.0243152648,3.47738142 C-0.0325396573,3.65838554 0.0109867585,3.8647313 0.147793654,4.00153819 L2.95277402,6.80651857 C3.15435142,7.00809596 3.4882313,7.00103762 3.68525771,6.80401121 C3.88821988,6.60104904 3.88225492,6.26601738 3.68776506,6.07152753 L1.70421948,4.08798194 L7.99996393,4.08798194 L7.99996393,3.04854764 L1.52245273,3.04854764 Z" id="Combined-Shape" fill="#1FAC06" transform="translate(3.999982, 3.477381) scale(-1, 1) translate(-3.999982, -3.477381) "/>
-              </g>
+          <a href="{{site.baseurl}}/on-premise/" class="buttonLink is-green u-tspace--24 u-vspace--12">
+            <svg width="8px" height="7px" viewBox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><path class="buttonLink-media" d="M1.52245273,3.04854764 L3.68776506,0.883235307 C3.88225492,0.688745449 3.88821988,0.353713791 3.68525771,0.15075162 C3.4882313,-0.0462747862 3.15435142,-0.053333131 2.95277402,0.148244267 L0.147793654,2.95322464 C0.0109867585,3.09003153 -0.0325396573,3.29637729 0.0243152648,3.47738142 C-0.0325396573,3.65838554 0.0109867585,3.8647313 0.147793654,4.00153819 L2.95277402,6.80651857 C3.15435142,7.00809596 3.4882313,7.00103762 3.68525771,6.80401121 C3.88821988,6.60104904 3.88225492,6.26601738 3.68776506,6.07152753 L1.70421948,4.08798194 L7.99996393,4.08798194 L7.99996393,3.04854764 L1.52245273,3.04854764 Z" id="Combined-Shape" fill="#1FAC06 " transform="translate(3.999982, 3.477381) scale(-1, 1) translate(-3.999982, -3.477381) "></path></g>
             </svg>
-            <a href="{{site.baseurl}}/on-premise/" class="title is-uppercase">Learn about installing</a>
-          </p>
+            Learn about installing
+          </a>
         </li>
         <li class="grid-cell--col4 grid-cell--col12--mobile u-vspace--28 u-tspace--8">
           <h3 class="title is-body u-vspace--8">Operations</h3>
           <p class="is-caption is-txtSoftGrey">Learn about common operations to maintain your On-Premise.</p>
-          <p class="is-small u-tspace--24">
-            <svg width="8px" height="8px" viewbox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-              <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-                <path class="buttonLink-media" d="M1.52245273,3.04854764 L3.68776506,0.883235307 C3.88225492,0.688745449 3.88821988,0.353713791 3.68525771,0.15075162 C3.4882313,-0.0462747862 3.15435142,-0.053333131 2.95277402,0.148244267 L0.147793654,2.95322464 C0.0109867585,3.09003153 -0.0325396573,3.29637729 0.0243152648,3.47738142 C-0.0325396573,3.65838554 0.0109867585,3.8647313 0.147793654,4.00153819 L2.95277402,6.80651857 C3.15435142,7.00809596 3.4882313,7.00103762 3.68525771,6.80401121 C3.88821988,6.60104904 3.88225492,6.26601738 3.68776506,6.07152753 L1.70421948,4.08798194 L7.99996393,4.08798194 L7.99996393,3.04854764 L1.52245273,3.04854764 Z" id="Combined-Shape" fill="#1FAC06" transform="translate(3.999982, 3.477381) scale(-1, 1) translate(-3.999982, -3.477381) "/>
-              </g>
+          <a href="{{site.baseurl}}/on-premise/" class="buttonLink is-green u-tspace--24 u-vspace--12">
+            <svg width="8px" height="7px" viewBox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><path class="buttonLink-media" d="M1.52245273,3.04854764 L3.68776506,0.883235307 C3.88225492,0.688745449 3.88821988,0.353713791 3.68525771,0.15075162 C3.4882313,-0.0462747862 3.15435142,-0.053333131 2.95277402,0.148244267 L0.147793654,2.95322464 C0.0109867585,3.09003153 -0.0325396573,3.29637729 0.0243152648,3.47738142 C-0.0325396573,3.65838554 0.0109867585,3.8647313 0.147793654,4.00153819 L2.95277402,6.80651857 C3.15435142,7.00809596 3.4882313,7.00103762 3.68525771,6.80401121 C3.88821988,6.60104904 3.88225492,6.26601738 3.68776506,6.07152753 L1.70421948,4.08798194 L7.99996393,4.08798194 L7.99996393,3.04854764 L1.52245273,3.04854764 Z" id="Combined-Shape" fill="#1FAC06 " transform="translate(3.999982, 3.477381) scale(-1, 1) translate(-3.999982, -3.477381) "></path></g>
             </svg>
-            <a href="{{site.baseurl}}/on-premise/" class="title is-uppercase">Learn about operations</a>
-          </p>
+            Learn about operations
+          </a>
         </li>
       </ul>
     </div>
   </div>
 </section>
 
-<section class="Section is-BorderTop bgSoftGrey" id="data-observatory">
+<section class="Section is-BorderTop is-bgSoftGrey" id="data-observatory">
   <div class="grid container">
-    <div class="grid-cell grid-cell--col12 grid-cell--col12--mobile">
+    <div class="grid-cell grid-cell--col10 grid-cell--col12--mobile">
       <h2 class="title is-title u-vspace--16">Data Observatory</h2>
       <p class="text is-body u-vspace--48"><a href="{{site.baseurl}}/data-observatory/">Access to a catalog</a> of analyzed data methods.</p>
       <ul class="grid">
         <li class="grid-cell--col4 grid-cell--col12--mobile u-vspace--28 u-tspace--8"> 
           <h3 class="title is-body u-vspace--8">Basics</h3>
           <p class="is-caption is-txtSoftGrey">Understand how to use Data Observatory.</p>
-          <p class="is-small u-tspace--24">
-            <svg width="8px" height="8px" viewbox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-              <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-                <path class="buttonLink-media" d="M1.52245273,3.04854764 L3.68776506,0.883235307 C3.88225492,0.688745449 3.88821988,0.353713791 3.68525771,0.15075162 C3.4882313,-0.0462747862 3.15435142,-0.053333131 2.95277402,0.148244267 L0.147793654,2.95322464 C0.0109867585,3.09003153 -0.0325396573,3.29637729 0.0243152648,3.47738142 C-0.0325396573,3.65838554 0.0109867585,3.8647313 0.147793654,4.00153819 L2.95277402,6.80651857 C3.15435142,7.00809596 3.4882313,7.00103762 3.68525771,6.80401121 C3.88821988,6.60104904 3.88225492,6.26601738 3.68776506,6.07152753 L1.70421948,4.08798194 L7.99996393,4.08798194 L7.99996393,3.04854764 L1.52245273,3.04854764 Z" id="Combined-Shape" fill="#1FAC06" transform="translate(3.999982, 3.477381) scale(-1, 1) translate(-3.999982, -3.477381) "/>
-              </g>
+          <a href="{{site.baseurl}}/data-observatory/" class="buttonLink is-green u-tspace--24 u-vspace--12">
+            <svg width="8px" height="7px" viewBox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><path class="buttonLink-media" d="M1.52245273,3.04854764 L3.68776506,0.883235307 C3.88225492,0.688745449 3.88821988,0.353713791 3.68525771,0.15075162 C3.4882313,-0.0462747862 3.15435142,-0.053333131 2.95277402,0.148244267 L0.147793654,2.95322464 C0.0109867585,3.09003153 -0.0325396573,3.29637729 0.0243152648,3.47738142 C-0.0325396573,3.65838554 0.0109867585,3.8647313 0.147793654,4.00153819 L2.95277402,6.80651857 C3.15435142,7.00809596 3.4882313,7.00103762 3.68525771,6.80401121 C3.88821988,6.60104904 3.88225492,6.26601738 3.68776506,6.07152753 L1.70421948,4.08798194 L7.99996393,4.08798194 L7.99996393,3.04854764 L1.52245273,3.04854764 Z" id="Combined-Shape" fill="#1FAC06 " transform="translate(3.999982, 3.477381) scale(-1, 1) translate(-3.999982, -3.477381) "></path></g>
             </svg>
-            <a href="{{site.baseurl}}/data-observatory/" class="title is-uppercase">Learn about basics</a>
-          </p>
+            Learn about the basics
+          </a>
         </li>
         <li class="grid-cell--col4 grid-cell--col12--mobile u-vspace--28 u-tspace--8"> 
           <h3 class="title is-body u-vspace--8">Functions</h3>
           <p class="is-caption is-txtSoftGrey">Learn about measure, boundary, and discovery functions.</p>
-          <p class="is-small u-tspace--24">
-            <svg width="8px" height="8px" viewbox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-              <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-                <path class="buttonLink-media" d="M1.52245273,3.04854764 L3.68776506,0.883235307 C3.88225492,0.688745449 3.88821988,0.353713791 3.68525771,0.15075162 C3.4882313,-0.0462747862 3.15435142,-0.053333131 2.95277402,0.148244267 L0.147793654,2.95322464 C0.0109867585,3.09003153 -0.0325396573,3.29637729 0.0243152648,3.47738142 C-0.0325396573,3.65838554 0.0109867585,3.8647313 0.147793654,4.00153819 L2.95277402,6.80651857 C3.15435142,7.00809596 3.4882313,7.00103762 3.68525771,6.80401121 C3.88821988,6.60104904 3.88225492,6.26601738 3.68776506,6.07152753 L1.70421948,4.08798194 L7.99996393,4.08798194 L7.99996393,3.04854764 L1.52245273,3.04854764 Z" id="Combined-Shape" fill="#1FAC06" transform="translate(3.999982, 3.477381) scale(-1, 1) translate(-3.999982, -3.477381) "/>
-              </g>
+          <a href="{{site.baseurl}}/on-premise/" class="buttonLink is-green u-tspace--24 u-vspace--12">
+            <svg width="8px" height="7px" viewBox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><path class="buttonLink-media" d="M1.52245273,3.04854764 L3.68776506,0.883235307 C3.88225492,0.688745449 3.88821988,0.353713791 3.68525771,0.15075162 C3.4882313,-0.0462747862 3.15435142,-0.053333131 2.95277402,0.148244267 L0.147793654,2.95322464 C0.0109867585,3.09003153 -0.0325396573,3.29637729 0.0243152648,3.47738142 C-0.0325396573,3.65838554 0.0109867585,3.8647313 0.147793654,4.00153819 L2.95277402,6.80651857 C3.15435142,7.00809596 3.4882313,7.00103762 3.68525771,6.80401121 C3.88821988,6.60104904 3.88225492,6.26601738 3.68776506,6.07152753 L1.70421948,4.08798194 L7.99996393,4.08798194 L7.99996393,3.04854764 L1.52245273,3.04854764 Z" id="Combined-Shape" fill="#1FAC06 " transform="translate(3.999982, 3.477381) scale(-1, 1) translate(-3.999982, -3.477381) "></path></g>
             </svg>
-            <a href="{{site.baseurl}}/data-observatory/" class="title is-uppercase">Learn about functions</a>
-          </p>
+            Learn about functions
+          </a>
         </li>
         <li class="grid-cell--col4 grid-cell--col12--mobile u-vspace--28 u-tspace--8">
           <h3 class="title is-body u-vspace--8">Catalog</h3>
           <p class="is-caption is-txtSoftGrey">Gain better understanding of patterns and trends.</p>
-          <p class="is-small u-tspace--24">
-            <svg width="8px" height="8px" viewbox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-              <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-                <path class="buttonLink-media" d="M1.52245273,3.04854764 L3.68776506,0.883235307 C3.88225492,0.688745449 3.88821988,0.353713791 3.68525771,0.15075162 C3.4882313,-0.0462747862 3.15435142,-0.053333131 2.95277402,0.148244267 L0.147793654,2.95322464 C0.0109867585,3.09003153 -0.0325396573,3.29637729 0.0243152648,3.47738142 C-0.0325396573,3.65838554 0.0109867585,3.8647313 0.147793654,4.00153819 L2.95277402,6.80651857 C3.15435142,7.00809596 3.4882313,7.00103762 3.68525771,6.80401121 C3.88821988,6.60104904 3.88225492,6.26601738 3.68776506,6.07152753 L1.70421948,4.08798194 L7.99996393,4.08798194 L7.99996393,3.04854764 L1.52245273,3.04854764 Z" id="Combined-Shape" fill="#1FAC06" transform="translate(3.999982, 3.477381) scale(-1, 1) translate(-3.999982, -3.477381) "/>
-              </g>
+          <a href="{{site.baseurl}}/on-premise/" class="buttonLink is-green u-tspace--24 u-vspace--12">
+            <svg width="8px" height="7px" viewBox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><path class="buttonLink-media" d="M1.52245273,3.04854764 L3.68776506,0.883235307 C3.88225492,0.688745449 3.88821988,0.353713791 3.68525771,0.15075162 C3.4882313,-0.0462747862 3.15435142,-0.053333131 2.95277402,0.148244267 L0.147793654,2.95322464 C0.0109867585,3.09003153 -0.0325396573,3.29637729 0.0243152648,3.47738142 C-0.0325396573,3.65838554 0.0109867585,3.8647313 0.147793654,4.00153819 L2.95277402,6.80651857 C3.15435142,7.00809596 3.4882313,7.00103762 3.68525771,6.80401121 C3.88821988,6.60104904 3.88225492,6.26601738 3.68776506,6.07152753 L1.70421948,4.08798194 L7.99996393,4.08798194 L7.99996393,3.04854764 L1.52245273,3.04854764 Z" id="Combined-Shape" fill="#1FAC06 " transform="translate(3.999982, 3.477381) scale(-1, 1) translate(-3.999982, -3.477381) "></path></g>
             </svg>
-            <a href="{{site.baseurl}}/data-observatory/" class="title is-uppercase">Know the catalog</a>
-          </p>
+            Know the catalog
+          </a>
         </li>
       </ul>
     </div>
@@ -270,7 +244,7 @@ layout: default
 
 <section class="Section is-BorderTop" id="tools">
   <div class="grid container">
-    <div class="grid-cell grid-cell--col12">
+    <div class="grid-cell--col10 grid-cell--col12--mobile">
       <h2 class="title is-title u-vspace--16">Tools</h2>
       <p class="text is-body u-vspace--48">A set of programs, helpers, and utilities to achieve your goals.</p>
     </div>
@@ -300,31 +274,34 @@ layout: default
   </ul>
 </section>
 
-<section class="Section is-BorderTop">
-  <div class="grid container">
-    <div class="grid-cell grid-cell--col9">
+<section class="Section">
+  <div class="grid container u-vspace--64">
+    <div class="grid-cell--col10 grid-cell--col12--mobile">
       <h2 class="title is-title u-vspace--16">Stay in the know</h2>
-      <p class="text is-body is-txtBaseGrey u-vspace--48">Keep up to date with the latest updates to the Engine stack.</p>
+      <p class="text is-body is-txtBaseGrey">Keep up to date with the latest updates to the Engine stack.</p>
     </div>
   </div>
-  <div class="container">
-    <ul class="is-Border">
-      <li class="is-BorderBottom">
-        <div class="u-lspace--24 u-rspace--24 u-vspace--36 u-tspace--36">
-          <h4 class="title is-subtitle u-vspace--4"><a class="is-txtBaseGrey" href="https://carto.com/blog/inside/the-5x-project/">CARTO Core Team and 5x</a></h4>
-          <p class="is-small"><span class="u-rspace--16">February 14, 2018</span><span>{% avatar rafatower size=16 %} Rafa de la Torre, {% avatar pramsey size=16 %} Paul Ramsey, {% avatar algunenano size=16 %} Raúl Marín</span></p>
+
+    <ul class="grid container">
+      <li class="grid-cell--col12 is-BorderTop is-BorderBottom">
+        <div class="u-tspace--16 u-vspace--16">
+          <a class="text is-subtitle u-vspace--4" href="https://carto.com/blog/inside/the-5x-project/">CARTO Core Team and 5x</a>
+          <p class="text is-small is-txtSoftGrey u-vspace--16">Written by <span>{% avatar rafatower size=16 %} Rafa de la Torre, {% avatar pramsey size=16 %} Paul Ramsey, {% avatar algunenano size=16 %} Raúl Marín</span> on Feb 12, 2018</p>
+          <p class="text is-caption is-txtSoftGrey u-ellipsis">Next up, CARTOframes is adding ANALYSIS capabilites to the list. This is simmilar to the "Add Analysis" in Builder* in that ñadlfjadñflkj</p>
         </div>
       </li>
-      <li class="is-BorderBottom">
-        <div class="u-lspace--24 u-rspace--24 u-vspace--36 u-tspace--36">
-          <h4 class="title is-subtitle u-vspace--4"><a class="is-txtBaseGrey" href="https://carto.com/blog/inside/ogr2ogr/">ETL into CARTO with ogr2ogr</a></h4>
-          <p class="is-small"><span class="u-rspace--16">February 12, 2018</span><span>{% avatar pramsey size=16 %} Paul Ramsey</span></p>
+      <li class="grid-cell--col12 is-BorderBottom">
+        <div class="u-tspace--16 u-vspace--16">
+          <a class="text is-subtitle u-vspace--4" href="https://carto.com/blog/inside/ogr2ogr/">ETL into CARTO with ogr2ogr</a>
+          <p class="text is-small is-txtSoftGrey u-vspace--16">Written by <span>{% avatar pramsey size=16 %} Paul Ramsey</span> on Feb 12, 2018</p>
+          <p class="text is-caption is-txtSoftGrey u-ellipsis">Next up, CARTOframes is adding ANALYSIS capabilites to the list. This is simmilar to the "Add Analysis" in Builder* in that ñadlfjadñflkj</p>
         </div>
       </li>
-      <li class="is-BorderBottom">
-        <div class="u-lspace--24 u-rspace--24 u-vspace--36 u-tspace--36">
-          <h4 class="title is-subtitle u-vspace--4"><a class="is-txtBaseGrey" href="https://carto.com/blog/inside/cartojs-and-react/">How to use CARTO.js with React</a></h4>
-          <p class="is-small"><span class="u-rspace--16">January 25, 2018</span><span>{% avatar iagolast size=16 %} iagolast</span></p>
+      <li class="grid-cell--col12 is-BorderBottom">
+        <div class="u-tspace--16 u-vspace--16">
+          <a class="text is-subtitle u-vspace--4" href="https://carto.com/blog/inside/cartojs-and-react/">How to use CARTO.js with React</a>
+          <p class="text is-small is-txtSoftGrey u-vspace--16">Written by <span>{% avatar iagolast size=16 %} iagolast</span> on Jan 25, 2018</p>
+          <p class="text is-caption is-txtSoftGrey u-ellipsis">Next up, CARTOframes is adding ANALYSIS capabilites to the list. This is simmilar to the "Add Analysis" in Builder* in that ñadlfjadñflkj</p>
         </div>
       </li>
     </ul>

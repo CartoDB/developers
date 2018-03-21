@@ -1,20 +1,26 @@
 //Layout features
-
-h1 a {
-  color: inherit;
+.u-wideMargin {
+  margin-left: 16.6667%;
 }
 
-h1 a:hover {
-  text-decoration: none;
+.u-flex--ColumnCenter {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+.Navbar-innerShadow {
+  box-shadow: inset 0 -1px 0 0 rgba(186,190,192,0.24), inset 0 1px 0 0 rgba(186,190,192,0.24);
 }
 
-section p a {
-  color: #1FAC06 !important;
+.is-txtGuidesGrey {
+  color: $guides-grey;
 }
 
-.sidebar {
-    background: #fdfdfd;
-    border-right: 1px solid #f9f9f9;
+.header-DC {
+  background-image: url(/documentation/img/global-home-background.png);
+  background-repeat: no-repeat;
+  background-position: 50% 150%;
+  padding-bottom: 208px;
 }
 
 .header-inner {
@@ -29,10 +35,6 @@ section p a {
   @media (max-width: $layout-mobile) {
     display: block;
   }
-}
-
-.container--secondary {
-  padding: 0 16px;
 }
 
 .circle-list {
@@ -66,20 +68,8 @@ section p a {
   }
 }
 
-.bgSoftGrey {
+.is-bgSoftGrey {
   background: #f9f9f9;
-}
-
-.bgWhite {
-  background: #fff;
-}
-
-.bgBaseGrey {
-  background: #2E3C43;
-}
-
-.Section-lite {
-  padding: 48px 0;
 }
 
 .box-text {
@@ -91,12 +81,6 @@ section p a {
 
 .footer-doc span {
   display:block;
-}
-
-.small-header {
-  padding: 32px 0 0 0;
-  border-bottom: 1px solid #dedede;
-  background: #f9f9f9;
 }
 
 .is-MenuLeft {
@@ -147,11 +131,6 @@ header .Navbar .Navbar-link {
 .submenu .is-current a {
   color: $docs-green;
   font-weight: bold;
-}
-
-.sidebar .is-current {  
-  border-left: 2px solid #555;
-  padding-left: 8px;
 }
 
 .is-currentBlack {
@@ -205,9 +184,9 @@ header .Navbar .Navbar-link {
   margin: 0 0 16px 16px;
 }
 
-.ctas-menu {
-  float: right;
-}
+// .ctas-menu {
+//   float: right;
+// }
 
 .NewButton > span {
   color: #fff;
@@ -289,9 +268,9 @@ color:$docs-green;
   margin-right: calc(30% + 24px);
 }
 
-.content-guide pre {
-  margin-right: calc(15% + 24px);
-}
+// .content-guide pre {
+//   margin-right: calc(15% + 24px);
+// }
 
 .content-guide p,
 .content-guide ol,
@@ -360,50 +339,33 @@ color:$docs-green;
   margin: 0 auto;
 }
 
-.tip {
+.Navbar-tip {
   border-top: 1px solid rgba(255, 255, 255, 0.12);
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   padding: 15px;
   color: #fff;
+  display: flex;
+  justify-content: space-between;
+  .Navbar-tipText {
+    display: flex;
+    align-items: left;
+  }
 }
 
 .is-bold {
   font-weight: bold;
 }
 
-.is-sidebar {
-  font-size: 14px;
-  line-height: 24px;
-}
+/* Rectangle: */
 
 .is-BorderTop {
-  border-top: 1px solid #dedede;
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
 }
 
 .is-BorderBottom {
-  border-bottom: 1px solid #dedede;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
 }
 
-.is-Border {
-  border: 1px solid #dedede;
-  border-radius: 4px;
-}
-
-.is-borderLeft {
-  border-left: 1px solid #dedede;
-}
-
-.is-inlineBlock {
-  display: inline-block;
-}
-
-.is-uppercase {
-  text-transform: uppercase;
-}
-
-.is-light {
-  font-weight: 400;
-}
 
 .is-txtSoftGrey {
   color: #747D82;

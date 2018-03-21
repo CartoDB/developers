@@ -1,11 +1,11 @@
  <!-- SIDEBAR GUIDES PAGE-->
-<div class="grid-cell grid-cell--col2 sidebar desktopTablet bgSoftGrey">
+<div class="grid-cell grid-cell--col2 sidebar desktopTablet is-bgSoftGrey">
   <ul class="u-tspace--32">
   	{% for item in site.data[{{include.tech}}]._data.sidebar_guides %}
   	{% assign item_slug = item.filename | get_guide_slug %}
   	{% assign item_name = item_slug | replace: '-', ' ' | capitalize %}
-    <li class="u-vspace--16">
-      <a class="title is-sidebar {% if page.url contains item_slug %} is-current{%else%}is-regular{%endif%}" href="{{site.baseurl}}/{{include.tech}}/guides/{{ item_slug }}/">{{ item_name }}</a>
+    <li class="u-vspace--24">
+      <a class="title is-caption is-txtGuidesGrey{% if page.url contains item_slug %} is-current{%else%} is-regular{%endif%}" href="{{site.baseurl}}/{{include.tech}}/guides/{{ item_slug }}/">{{ item_name }}</a>
     </li>
     {% endfor %}
   </ul>

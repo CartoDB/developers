@@ -1,10 +1,15 @@
 {% assign tech_info = site.data._data.technologies | where_exp: "tech", "tech.slug == include.tech" | first %}
-<div class="small-header bgSoftGrey">
-    <div class="grid container u-noPadding">
-      <div class="grid-cell grid-cell--col10">
-        <h1 class="title is-subheader u-vspace--12">
-          <a href="{{site.baseurl}}/{{include.tech}}/" class="u-lspace--8">{{tech_info.header_title}}</a>
-        </h1>
+<div class="headerTechnology is-bgSoftGrey">
+    <div class="grid u-wideMargin">
+      <div class="grid-cell grid-cell--col10 u-noPadding">
+        {% include breadcrumb_technology.html %}
+        <div class="headerTechnology-title u-vspace--8">
+          <img src="{{tech_info.icon_path | prepend: site.baseurl}}" class="headerTechnology-icon u-rspace--8">
+          {% assign hello = tech_info.icon_path%}
+          <h1 class="title is-subheader">
+            {{tech_info.header_title}}
+          </h1>
+        </div>
         <p class="is-caption is-txtSoftGrey u-vspace--40">{{tech_info.header_subtitle}}</p>
       </div>
       {% if tech_info.sub_navbar %}

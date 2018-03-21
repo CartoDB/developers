@@ -15,6 +15,23 @@ markdown: kramdown
 encoding: utf-8
 highlighter: rouge
 
+kramdown:
+  input:          GFM
+  # https://github.com/jekyll/jekyll/pull/4090
+  syntax_highlighter: rouge
+
+  # Rouge Highlighter in Kramdown › http://kramdown.gettalong.org/syntax_highlighter/rouge.html
+  # span, block element options fall back to global
+  syntax_highlighter_opts:
+    # Rouge Options › https://github.com/jneen/rouge#full-options
+    css_class: 'highlight'
+    #line_numbers: true # bad idea, spans don't need linenos and would inherit this option
+    span:
+      line_numbers: false
+    block:
+      line_numbers: true
+      start_line: 1
+
 plugins:
   - jekyll-redirect-from
   - jekyll-paginate
@@ -27,6 +44,7 @@ authapi_docs: '/documentation/auth-api'
 cartojs_docs: '/documentation/carto-js'
 dataobservatory_docs: '/documentation/data-observatory'
 dataservicesapi_docs: '/documentation/data-services-api'
+fundamental_docs: /documentation/fundamentals
 importapi_docs: '/documentation/import-api'
 mapsapi_docs: '/documentation/maps-api'
 mobilesdk_docs: '/documentation/mobile-sdk'
