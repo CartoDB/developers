@@ -48,45 +48,75 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 
 #### Enterprise plans
 
-|Endpoint   |Request   |Time period  |Burst  |
-|---        |---        |---                |---             |
-|           |           |                   |                |
-|           |           |                   |                |
+|Method   |Endpoint   |Request   |Time period  |Burst  |
+|---        |---       |---:        |---:       |---:      |
+| GET POST  | /            |  |1  |  |
+| GET       | * /static/center/{token}/{z}/{lat}/{lng}/{width}/{height}.{format} * /static/bbox/{token}/{west},{south},{east},{north}/{width}/{height}.{format}            |  |1  |  |
+| GET POST  | /static/named/{template_id}/{width}/{height}.{format}            |  |1  |  |
+| GET POST  | /            |  |1  |  |
+| GET POST  | /            |  |1  |  |
+| GET POST  | /            |  |1  |  |
+| GET POST  | /            |  |1  |  |
+| GET POST  | /            |  |1  |  |
+| GET POST  | /            |  |1  |  |
+| GET POST  | /            |  |1  |  |
+| GET POST  | /            |  |1  |  |
+| GET POST  | /            |  |1  |  |
+| GET POST  | /            |  |1  |  |
+| GET POST  | /            |  |1  |  |
+| GET POST  | /            |  |1  |  |
+| GET POST  | /            |  |1  |  |
+
 
 #### Professional plans
 
-|Endpoint   |Request   |Time period  |Burst  |
-|---        |---        |---                |---             |
-|           |           |                   |                |
-|           |           |                   |                |
 
 #### Free plan
 
-|Endpoint   |Request   |Time period  |Burst  |
-|---        |---        |---                |---             |
-|           |           |                   |                |
-|           |           |                   |                |
 
 
 ### SQL API 
 
 #### Enterprise plans
 
-|Endpoint   |Request   |Time period  |Burst  |
-|---        |---        |---                |---             |
-|           |           |                   |                |
-|           |           |                   |                |
+|Method   |Endpoint   |Request   |Time period  |Burst  |
+| :---         | :---         |          ---: |          ---: |          ---: |
+| GET POST  | /sql            |50  |1  |50  |
+| GET POST  | /sql.{format}   |2  |1  |2  |
+| POST      | /sql/job        |2  |1  |2  |
+| GET       | /sql/job/{job_id}  |2  |1  |2  |
+| DELETE    | /sql/job/{job_id}  |2  |1  |2  |
+
+
+|Method   |Endpoint   |Request   |Time period  |Burst  |
+| :---         | :---         |          ---: |          ---: |          ---: |
+| GET POST  | /sql            |50  |1  |50  |
+| GET POST  | /sql.{format}   |2  |1  |2  |
+| POST      | /sql/job        |2  |1  |2  |
+| GET       | /sql/job/{job_id}  |2  |1  |2  |
+| DELETE    | /sql/job/{job_id}  |2  |1  |2  |
+
 
 #### Professional plans
 
-|Endpoint   |Request   |Time period  |Burst  |
-|---        |---        |---                |---             |
-|           |           |                   |                |
-|           |           |                   |                |
+
+|Method   |Endpoint   |Request   |Time period  |Burst  |
+| :---         | :---         |          ---: |          ---: |          ---: |
+| GET POST  | /sql            |30  |1  |30  |
+| GET POST  | /sql.{format}   |2  |1  |2  |
+| POST      | /sql/job        |2  |1  |2  |
+| GET       | /sql/job/{job_id}  |2  |1  |2  |
+| DELETE    | /sql/job/{job_id}  |2  |1  |2  |
+
 
 #### Free plan
 
-|Endpoint   |Request   |Time period  |Burst  |
-|---        |---        |---                |---             |
-|           |           |                   |                |
-|           |           |                   |                |
+
+|Method   |Endpoint   |Request   |Time period  |Burst  |
+| :---         | :---         |          ---: |          ---: |          ---: |
+| GET POST  | /sql            |2  |1  |2  |
+| GET POST  | /sql.{format}   |1  |1  |1  |
+| POST      | /sql/job        |2  |1  |2  |
+| GET       | /sql/job/{job_id}  |1  |1  |1  |
+| DELETE    | /sql/job/{job_id}  |1  |1  |1  |
+
