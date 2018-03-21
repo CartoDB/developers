@@ -1,3 +1,8 @@
+## APIs affected
+
+- Maps API
+- SQL API
+
 ## Per user and endpoint
 
 Rate limit is on a per-user basis (or more accurately described, per user access) and by endpoint. For example, suppose you have 2 different apps (with 2 different maps) and both call to the same endpoint that allows 100 requests per second. Both apps/maps "share" 100 requests per second regardless the map calling to this endpoint.
@@ -10,17 +15,17 @@ We are using the [generic cell rate algorithm](https://en.wikipedia.org/wiki/Gen
 The main keys to keep in mind about this algorithm and our implementation are:
 - We allows a request every a certain time period 
 ```
-If an endpoint has a limit of 5 quests per second:
+If an endpoint has a limit of 5 requests per second:
 - you wil have a request available every 200ms 
 - if you spend all the avalable requests, you will need to wait 200ms to have another available request, instead of 1 s
 ```
 - Most of the endpoints are limited per second 
 ```
-If an endpoint has a limit of 5 quests per second, after a second without requests, you will have at least 5 available requests
+If an endpoint has a limit of 5 requests per second, after a second without requests, you will have at least 5 available requests
 ```
 - Most of the endpoints allow an initial burst equal to the number of requests per second 
 ```
-If an endpoint has a limit of 5 quests per second, initially you will have 5 avalable requests 
+If an endpoint has a limit of 5 requests per second, initially you will have 5 avalable requests 
 ```
 
 ## Caches
@@ -38,6 +43,11 @@ Use the HTTP headers in order to understand where the application is at for a gi
 - **Carto-Rate-Limit-Remaining**: remaining requests
 - **Retry-After**: seconds until next avalible request (returns `-1` if the current request is allowed)
 - **Carto-Rate-Limit-Reset**: seconds until the limit will reset to its maximum capacity
+
+## Tips
+
+We only have 1 tip:
+- If you receive a rate limit error, you must wait the seconds indicated by the `Retry-After` HTTP header (most of the time will be 1 second)
 
 ## Rate Limits Chart
 
