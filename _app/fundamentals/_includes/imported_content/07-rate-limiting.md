@@ -12,11 +12,11 @@ The main keys to keep in mind about this algorithm and our implementation are:
 ```
 If an endpoint has a limit of 5 quests per second:
 - you wil have a request available every 200ms 
-- if you spend all the avalable requests you will need to wait 200ms to have another available request, no 1s
+- if you spend all the avalable requests, you will need to wait 200ms to have another available request, instead of 1 s
 ```
-- Most of the endpoints works by second 
+- Most of the endpoints are limited per second 
 ```
-If an endpoint has a limit of 5 quests per second, after a second without requests, you will have at least 5 avalable requests
+If an endpoint has a limit of 5 quests per second, after a second without requests, you will have at least 5 available requests
 ```
 - Most of the endpoints allow an initial burst equal to the number of requests per second 
 ```
@@ -25,10 +25,12 @@ If an endpoint has a limit of 5 quests per second, initially you will have 5 ava
 
 ## Caches
 
-Resources accessed by caches don't count in terms of limits. That is, any request that are given by any cache layer is out of limits. You can always know which resources are served through cache looking at the `X-Cache` HTTP Header.
+Resources accessed by caches don't count against the limits. That is, any request that is handled by any cache layer is out of limits. You can always know which resources are served through cache looking at the `X-Cache` HTTP Header.
 
 
 ## HTTP Headers and Response Codes
+
+When an application exceeds the rate limit for a given API endpoint, the API will return a HTTP `429 Too Many Requests` error.
 
 Use the HTTP headers in order to understand where the application is at for a given rate limit, on the method that was just utilized. Note that the HTTP headers are contextual. That is, they indicate the rate limit for the user context. If you have multiple apps (maps) accessing to their resources with the same user, HTTP headers are related to that user.
 
@@ -37,12 +39,9 @@ Use the HTTP headers in order to understand where the application is at for a gi
 - **Retry-After**: seconds until next avalible request (returns `-1` if the current request is allowed)
 - **Carto-Rate-Limit-Reset**: seconds until the limit will reset to its maximum capacity
 
-When an application exceeds the rate limit for a given API endpoint, the API will return a HTTP `429 Too Many Requests` error.
-
-
 ## Rate Limits Chart
 
-The API rate limits described in this table refer all endpoints. Note that endpoints not listed in the chart are disabled by default.
+The API rate limits described in this table refer to all endpoints. Note that endpoints not listed in the chart are disabled by default.
 
 ### Maps API 
 
@@ -291,7 +290,7 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 |1  |1  |1  |
 
 
-#### Free plan
+#### Free plans
 -------------------------------------------------------
 
 - GET  /api/v1/map
@@ -438,7 +437,7 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 | DELETE    | /api/v2/sql/job/{job_id}  |2  |1  |2  |
 
 
-#### Free plan
+#### Free plans
 
 |Method   |Endpoint   |Request   |Time period  |Burst  |
 | :---         | :---         |          ---: |          ---: |          ---: |
