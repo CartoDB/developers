@@ -48,39 +48,48 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 
 #### Enterprise plans
 
-- GET  /
-- POST /
+- GET  /api/v1/map
+- POST /api/v1/map
 
 |Requests   |Time period  |Burst  |
 |---:        |---:       |---:      |
 |10  |1  |10  |
 
+-------------------------------------------------------
 
-- GET  /static/center/{token}/{z}/{lat}/{lng}/{width}/{height}.{format}
-- GET  /static/bbox/{token}/{west},{south},{east},{north}/{width}/{height}.{format}
+- GET  /api/v1/map/static/center/{token}/{z}/{lat}/{lng}/{width}/{height}.{format}
+- GET  /api/v1/map/static/bbox/{token}/{west},{south},{east},{north}/{width}/{height}.{format}
 
 |Requests   |Time period  |Burst  |
 |---:        |---:       |---:      |
 |2  |1  |2  |
 
-- GET  /static/named/{template_id}/{width}/{height}.{format}            
+-------------------------------------------------------
+
+- GET  /api/v1/map/static/named/{template_id}/{width}/{height}.{format}            
 
 |Requests   |Time period  |Burst  |
 |---:        |---:       |---:      |
 |10  |1  |10  |
 
-- GET  /analyses/catalog
+-------------------------------------------------------
+
+- GET  /api/v1/map/analyses/catalog
 
 |Requests   |Time period  |Burst  |
 |---:        |---:       |---:      |
 |1  |1  |1  |
 
-- GET  /{token}/{layer}/widget/{dataviewName} 
-- GET  /{token}/dataview/{dataviewName}
+-------------------------------------------------------
+
+- GET  /api/v1/map/{token}/{layer}/widget/{dataviewName} 
+- GET  /api/v1/map/{token}/dataview/{dataviewName}
 
 |Requests   |Time period  |Burst  |
 |---:        |---:       |---:      |
 |20  |1  |20  |
+
+-------------------------------------------------------
 
 - GET  /{token}/{layer}/widget/{dataviewName}/search 
 - GET  /{token}/dataview/{dataviewName}/search
@@ -89,65 +98,85 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 |---:        |---:       |---:      |
 |1  |1  |1  |
 
-- GET  /{token}/analysis/node/{nodeId}
+-------------------------------------------------------
+
+- GET  /api/v1/map/{token}/analysis/node/{nodeId}
 
 |Requests   |Time period  |Burst  |
 |---:        |---:       |---:      |
 |1  |1  |1  |
 
-- GET  /{token}/{z}/{x}/{y}@{scale_factor}?x.{format} 
-- GET  /{token}/{z}/{x}/{y}.{format} 
-- GET  /{token}/{layer}/{z}/{x}/{y}.{format}
+-------------------------------------------------------
+
+- GET  /api/v1/map/{token}/{z}/{x}/{y}@{scale_factor}?x.{format} 
+- GET  /api/v1/map/{token}/{z}/{x}/{y}.{format} 
+- GET  /api/v1/map/{token}/{layer}/{z}/{x}/{y}.{format}
 
 |Requests   |Time period  |Burst  |
 |---:        |---:       |---:      |
 |120  |1  |120  |
 |1200  |60  |600  |
 
-- GET  /{token}/{layer}/attributes/{fid}
+-------------------------------------------------------
+
+- GET  /api/v1/map/{token}/{layer}/attributes/{fid}
 
 |Requests   |Time period  |Burst  |
 |---:        |---:       |---:      |
 |4  |1  |4  |
 
-- GET  /
+-------------------------------------------------------
+
+- GET  /api/v1/map/named
 
 |Requests   |Time period  |Burst  |
 |---:        |---:       |---:      |
 |1  |1  |1  |
 
-- POST /
+-------------------------------------------------------
+
+- POST /api/v1/map/named
 
 |Requests   |Time period  |Burst  |
 |---:        |---:       |---:      |
 |2  |1  |2  |
 
-- GET  /{template_id}
+-------------------------------------------------------
+
+- GET  /api/v1/map/named/{template_id}
 
 |Requests   |Time period  |Burst  |
 |---:        |---:       |---:      |
 |15  |1  |15  |
 
-- POST /{template_id}
-- GET  /{template_id}/jsonp
+-------------------------------------------------------
+
+- POST /api/v1/map/named/{template_id}
+- GET  /api/v1/map/named/{template_id}/jsonp
 
 |Requests   |Time period  |Burst  |
 |---:        |---:       |---:      |
 |2  |1  |2  |
 
-- PUT  /{template_id}
+-------------------------------------------------------
+
+- PUT  /api/v1/map/named/{template_id}
 
 |Requests   |Time period  |Burst  |
 |---:        |---:       |---:      |
 |15  |1  |15  |
 
-- DELETE  /{template_id}
+-------------------------------------------------------
+
+- DELETE  /api/v1/map/named/{template_id}
 
 |Requests   |Time period  |Burst  |
 |---:        |---:       |---:      |
 |2  |1  |2  |
 
-- GET  /{template_id}/{layer}/{z}/{x}/{y}.{format}
+-------------------------------------------------------
+
+- GET  /api/v1/map/named/{template_id}/{layer}/{z}/{x}/{y}.{format}
 
 |Requests   |Time period  |Burst  |
 |---:        |---:       |---:      |
@@ -156,213 +185,271 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 
 #### Professional plans
 
-- GET  /
-- POST /
+- GET  /api/v1/map
+- POST /api/v1/map
 
 |Requests   |Time period  |Burst  |
 |---:        |---:       |---:      |
 |8  |1  |8  |
 
+-------------------------------------------------------
 
-- GET  /static/center/{token}/{z}/{lat}/{lng}/{width}/{height}.{format}
-- GET  /static/bbox/{token}/{west},{south},{east},{north}/{width}/{height}.{format}
+- GET  /api/v1/map/static/center/{token}/{z}/{lat}/{lng}/{width}/{height}.{format}
+- GET  /api/v1/map/static/bbox/{token}/{west},{south},{east},{north}/{width}/{height}.{format}
 
 |Requests   |Time period  |Burst  |
 |---:        |---:       |---:      |
 |2  |1  |2  |
 
-- GET  /static/named/{template_id}/{width}/{height}.{format}            
+-------------------------------------------------------
+
+- GET  /api/v1/map/static/named/{template_id}/{width}/{height}.{format}            
 
 |Requests   |Time period  |Burst  |
 |---:        |---:       |---:      |
 |8  |1  |8  |
 
-- GET  /analyses/catalog
+-------------------------------------------------------
+
+- GET  /api/v1/map/analyses/catalog
 
 |Requests   |Time period  |Burst  |
 |---:        |---:       |---:      |
 |1  |1  |1  |
 
-- GET  /{token}/{layer}/widget/{dataviewName} 
-- GET  /{token}/dataview/{dataviewName}
+-------------------------------------------------------
+
+- GET  /api/v1/map/{token}/{layer}/widget/{dataviewName} 
+- GET  /api/v1/map/{token}/dataview/{dataviewName}
 
 |Requests   |Time period  |Burst  |
 |---:        |---:       |---:      |
 |18  |1  |18  |
 
-- GET  /{token}/{layer}/widget/{dataviewName}/search 
-- GET  /{token}/dataview/{dataviewName}/search
+-------------------------------------------------------
+
+- GET  /api/v1/map/{token}/{layer}/widget/{dataviewName}/search 
+- GET  /api/v1/map/{token}/dataview/{dataviewName}/search
 
 |Requests   |Time period  |Burst  |
 |---:        |---:       |---:      |
 |1  |1  |1  |
 
-- GET  /{token}/analysis/node/{nodeId}
+-------------------------------------------------------
+
+- GET  /api/v1/map/{token}/analysis/node/{nodeId}
 
 |Requests   |Time period  |Burst  |
 |---:        |---:       |---:      |
 |1  |1  |1  |
 
-- GET  /{token}/{z}/{x}/{y}@{scale_factor}?x.{format} 
-- GET  /{token}/{z}/{x}/{y}.{format} 
-- GET  /{token}/{layer}/{z}/{x}/{y}.{format}
+-------------------------------------------------------
+
+- GET  /api/v1/map/{token}/{z}/{x}/{y}@{scale_factor}?x.{format} 
+- GET  /api/v1/map/{token}/{z}/{x}/{y}.{format} 
+- GET  /api/v1/map/{token}/{layer}/{z}/{x}/{y}.{format}
 
 |Requests   |Time period  |Burst  |
 |---:        |---:       |---:      |
 |100  |1  |100  |
 |1000  |60  |500  |
 
-- GET  /{token}/{layer}/attributes/{fid}
+-------------------------------------------------------
+
+- GET  /api/v1/map/{token}/{layer}/attributes/{fid}
 
 |Requests   |Time period  |Burst  |
 |---:        |---:       |---:      |
 |4  |1  |4  |
 
-- GET  /
+-------------------------------------------------------
+
+- GET  /api/v1/map/named
 
 |Requests   |Time period  |Burst  |
 |---:        |---:       |---:      |
 |1  |1  |1  |
 
-- POST /
+-------------------------------------------------------
+
+- POST /api/v1/map/named
 
 |Requests   |Time period  |Burst  |
 |---:        |---:       |---:      |
 |2  |1  |2  |
 
-- GET  /{template_id}
+-------------------------------------------------------
+
+- GET  /api/v1/map/named/{template_id}
 
 |Requests   |Time period  |Burst  |
 |---:        |---:       |---:      |
 |12  |1  |12  |
 
-- POST /{template_id}
-- GET  /{template_id}/jsonp
+-------------------------------------------------------
+
+- POST /api/v1/map/named/{template_id}
+- GET  /api/v1/map/named/{template_id}/jsonp
 
 |Requests   |Time period  |Burst  |
 |---:        |---:       |---:      |
 |2  |1  |2  |
 
-- PUT  /{template_id}
+-------------------------------------------------------
+
+- PUT  /api/v1/map/named/{template_id}
 
 |Requests   |Time period  |Burst  |
 |---:        |---:       |---:      |
 |12  |1  |12  |
 
-- DELETE  /{template_id}
+-------------------------------------------------------
+
+- DELETE  /api/v1/map/named/{template_id}
 
 |Requests   |Time period  |Burst  |
 |---:        |---:       |---:      |
 |2  |1  |2  |
 
-- GET  /{template_id}/{layer}/{z}/{x}/{y}.{format}
+-------------------------------------------------------
+
+- GET  /api/v1/map/named/{template_id}/{layer}/{z}/{x}/{y}.{format}
 
 |Requests   |Time period  |Burst  |
 |---:        |---:       |---:      |
 |1  |1  |1  |
+
 
 #### Free plan
 
-- GET  /
-- POST /
+- GET  /api/v1/map
+- POST /api/v1/map
 
 |Requests   |Time period  |Burst  |
 |---:        |---:       |---:      |
 |2  |1  |2  |
 
 
-- GET  /static/center/{token}/{z}/{lat}/{lng}/{width}/{height}.{format}
-- GET  /static/bbox/{token}/{west},{south},{east},{north}/{width}/{height}.{format}
+- GET  /api/v1/map/static/center/{token}/{z}/{lat}/{lng}/{width}/{height}.{format}
+- GET  /api/v1/map/static/bbox/{token}/{west},{south},{east},{north}/{width}/{height}.{format}
 
 |Requests   |Time period  |Burst  |
 |---:        |---:       |---:      |
 |1  |1  |1  |
 
-- GET  /static/named/{template_id}/{width}/{height}.{format}            
+-------------------------------------------------------
+
+- GET  /api/v1/map/static/named/{template_id}/{width}/{height}.{format}            
 
 |Requests   |Time period  |Burst  |
 |---:        |---:       |---:      |
 |2  |1  |2  |
 
-- GET  /analyses/catalog
+-------------------------------------------------------
+
+- GET  /api/v1/map/analyses/catalog
 
 |Requests   |Time period  |Burst  |
 |---:        |---:       |---:      |
 |1  |1  |1  |
 
-- GET  /{token}/{layer}/widget/{dataviewName} 
-- GET  /{token}/dataview/{dataviewName}
+-------------------------------------------------------
+
+- GET  /api/v1/map/{token}/{layer}/widget/{dataviewName} 
+- GET  /api/v1/map/{token}/dataview/{dataviewName}
 
 |Requests   |Time period  |Burst  |
 |---:        |---:       |---:      |
 |1  |1  |1  |
 
-- GET  /{token}/{layer}/widget/{dataviewName}/search 
-- GET  /{token}/dataview/{dataviewName}/search
+-------------------------------------------------------
+
+- GET  /api/v1/map/{token}/{layer}/widget/{dataviewName}/search 
+- GET  /api/v1/map/{token}/dataview/{dataviewName}/search
 
 |Requests   |Time period  |Burst  |
 |---:        |---:       |---:      |
 |1  |1  |1  |
 
-- GET  /{token}/analysis/node/{nodeId}
+-------------------------------------------------------
+
+- GET  /api/v1/map/{token}/analysis/node/{nodeId}
 
 |Requests   |Time period  |Burst  |
 |---:        |---:       |---:      |
 |1  |1  |1  |
 
-- GET  /{token}/{z}/{x}/{y}@{scale_factor}?x.{format} 
-- GET  /{token}/{z}/{x}/{y}.{format} 
-- GET  /{token}/{layer}/{z}/{x}/{y}.{format}
+-------------------------------------------------------
+
+- GET  /api/v1/map/{token}/{z}/{x}/{y}@{scale_factor}?x.{format} 
+- GET  /api/v1/map/{token}/{z}/{x}/{y}.{format} 
+- GET  /api/v1/map/{token}/{layer}/{z}/{x}/{y}.{format}
 
 |Requests   |Time period  |Burst  |
 |---:        |---:       |---:      |
 |30  |1  |30  |
 |150  |60  |75  |
 
-- GET  /{token}/{layer}/attributes/{fid}
+-------------------------------------------------------
+
+- GET  /api/v1/map/{token}/{layer}/attributes/{fid}
 
 |Requests   |Time period  |Burst  |
 |---:        |---:       |---:      |
 |1  |1  |1  |
 
-- GET  /
+-------------------------------------------------------
+
+- GET  /api/v1/map/named
 
 |Requests   |Time period  |Burst  |
 |---:        |---:       |---:      |
 |1  |1  |1  |
 
-- POST /
+-------------------------------------------------------
+
+- POST /api/v1/map/named
 
 |Requests   |Time period  |Burst  |
 |---:        |---:       |---:      |
 |1  |1  |1  |
 
-- GET  /{template_id}
+-------------------------------------------------------
+
+- GET  /api/v1/map/named/{template_id}
 
 |Requests   |Time period  |Burst  |
 |---:        |---:       |---:      |
 |4  |1  |4  |
 
-- POST /{template_id}
-- GET  /{template_id}/jsonp
+-------------------------------------------------------
+
+- POST /api/v1/map/named/{template_id}
+- GET  /api/v1/map/named/{template_id}/jsonp
 
 |Requests   |Time period  |Burst  |
 |---:        |---:       |---:      |
 |1  |1  |1  |
 
-- PUT  /{template_id}
+-------------------------------------------------------
+
+- PUT  /api/v1/map/named/{template_id}
 
 |Requests   |Time period  |Burst  |
 |---:        |---:       |---:      |
 |2  |1  |2  |
 
-- DELETE  /{template_id}
+-------------------------------------------------------
+
+- DELETE  /api/v1/map/named/{template_id}
 
 |Requests   |Time period  |Burst  |
 |---:        |---:       |---:      |
 |1  |1  |1  |
 
-- GET  /{template_id}/{layer}/{z}/{x}/{y}.{format}
+-------------------------------------------------------
+
+- GET  /api/v1/map/named/{template_id}/{layer}/{z}/{x}/{y}.{format}
 
 |Requests   |Time period  |Burst  |
 |---:        |---:       |---:      |
@@ -375,31 +462,31 @@ The API rate limits described in this table refer all endpoints. Note that endpo
 
 |Method   |Endpoint   |Request   |Time period  |Burst  |
 | :---         | :---         |          ---: |          ---: |          ---: |
-| GET POST  | /sql            |50  |1  |50  |
-| GET POST  | /sql.{format}   |2  |1  |2  |
-| POST      | /sql/job        |2  |1  |2  |
-| GET       | /sql/job/{job_id}  |2  |1  |2  |
-| DELETE    | /sql/job/{job_id}  |2  |1  |2  |
+| GET POST  | /api/v2/sql            |50  |1  |50  |
+| GET POST  | /api/v2/sql.{format}   |2  |1  |2  |
+| POST      | /api/v2/sql/job        |2  |1  |2  |
+| GET       | /api/v2/sql/job/{job_id}  |2  |1  |2  |
+| DELETE    | /api/v2/sql/job/{job_id}  |2  |1  |2  |
 
 
 #### Professional plans
 
 |Method   |Endpoint   |Request   |Time period  |Burst  |
 | :---         | :---         |          ---: |          ---: |          ---: |
-| GET POST  | /sql            |30  |1  |30  |
-| GET POST  | /sql.{format}   |2  |1  |2  |
-| POST      | /sql/job        |2  |1  |2  |
-| GET       | /sql/job/{job_id}  |2  |1  |2  |
-| DELETE    | /sql/job/{job_id}  |2  |1  |2  |
+| GET POST  | /api/v2/sql            |30  |1  |30  |
+| GET POST  | /api/v2/sql.{format}   |2  |1  |2  |
+| POST      | /api/v2/sql/job        |2  |1  |2  |
+| GET       | /api/v2/sql/job/{job_id}  |2  |1  |2  |
+| DELETE    | /api/v2/sql/job/{job_id}  |2  |1  |2  |
 
 
 #### Free plan
 
 |Method   |Endpoint   |Request   |Time period  |Burst  |
 | :---         | :---         |          ---: |          ---: |          ---: |
-| GET POST  | /sql            |2  |1  |2  |
-| GET POST  | /sql.{format}   |1  |1  |1  |
-| POST      | /sql/job        |2  |1  |2  |
-| GET       | /sql/job/{job_id}  |1  |1  |1  |
-| DELETE    | /sql/job/{job_id}  |1  |1  |1  |
+| GET POST  | /api/v2/sql            |2  |1  |2  |
+| GET POST  | /api/v2/sql.{format}   |1  |1  |1  |
+| POST      | /api/v2/sql/job        |2  |1  |2  |
+| GET       | /api/v2/sql/job/{job_id}  |1  |1  |1  |
+| DELETE    | /api/v2/sql/job/{job_id}  |1  |1  |1  |
 
