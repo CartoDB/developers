@@ -35,7 +35,7 @@ Use the HTTP headers in order to understand where the application is at for a gi
 - **Carto-Rate-Limit-Limit**: total allowed requests 
 - **Carto-Rate-Limit-Remaining**: remaining requests
 - **Retry-After**: seconds until next avalible request (returns `-1` if the current request is allowed)
-- **Carto-Rate-Limit-Reset**: the limit will reset to its maximum capacity
+- **Carto-Rate-Limit-Reset**: seconds until the limit will reset to its maximum capacity
 
 When an application exceeds the rate limit for a given API endpoint, the API will return a HTTP `429 Too Many Requests` error.
 
