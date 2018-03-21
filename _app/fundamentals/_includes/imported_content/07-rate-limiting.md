@@ -125,33 +125,33 @@ The API rate limits described in this table refer to all endpoints. Note that en
 
 #### Enterprise plans
 
-|Method   |Endpoint   |Request   |Time period  |Burst  |
-| :---         | :---         |          ---: |          ---: |          ---: |
-| GET POST  | /api/v2/sql            |50  |1  |50  |
-| GET POST  | /api/v2/sql.{format}   |2  |1  |2  |
-| POST      | /api/v2/sql/job        |2  |1  |2  |
-| GET       | /api/v2/sql/job/{job_id}  |2  |1  |2  |
-| DELETE    | /api/v2/sql/job/{job_id}  |2  |1  |2  |
+|Endpoint   |Request   |Time period  |Burst  |
+| :---         |          ---: |          ---: |          ---: |
+| GET /api/v2/sql </br> POST /api/v2/sql |50  |1  |50  |
+| GET /api/v2/sql.{format} </br> POST /api/v2/sql.{format} |2  |1  |2  |
+| POST /api/v2/sql/job        |2  |1  |2  |
+| GET /api/v2/sql/job/{job_id}  |2  |1  |2  |
+| DELETE /api/v2/sql/job/{job_id}  |2  |1  |2  |
 
 
 #### Professional plans
 
-|Method   |Endpoint   |Request   |Time period  |Burst  |
-| :---         | :---         |          ---: |          ---: |          ---: |
-| GET POST  | /api/v2/sql            |30  |1  |30  |
-| GET POST  | /api/v2/sql.{format}   |2  |1  |2  |
-| POST      | /api/v2/sql/job        |2  |1  |2  |
-| GET       | /api/v2/sql/job/{job_id}  |2  |1  |2  |
-| DELETE    | /api/v2/sql/job/{job_id}  |2  |1  |2  |
+|Endpoint   |Request   |Time period  |Burst  |
+| :---         |          ---: |          ---: |          ---: |
+| GET /api/v2/sql </br> POST /api/v2/sql |30  |1  |30  |
+| GET /api/v2/sql.{format} </br> POST /api/v2/sql.{format} |2  |1  |2  |
+| POST /api/v2/sql/job        |2  |1  |2  |
+| GET /api/v2/sql/job/{job_id}  |2  |1  |2  |
+| DELETE /api/v2/sql/job/{job_id}  |2  |1  |2  |
 
 
 #### Free plans
 
-|Method   |Endpoint   |Request   |Time period  |Burst  |
-| :---         | :---         |          ---: |          ---: |          ---: |
-| GET POST  | /api/v2/sql            |2  |1  |2  |
-| GET POST  | /api/v2/sql.{format}   |1  |1  |1  |
-| POST      | /api/v2/sql/job        |2  |1  |2  |
-| GET       | /api/v2/sql/job/{job_id}  |1  |1  |1  |
-| DELETE    | /api/v2/sql/job/{job_id}  |1  |1  |1  |
+|Endpoint   |Request   |Time period  |Burst  |
+| :---         |          ---: |          ---: |          ---: |
+| GET /api/v2/sql </br> POST /api/v2/sql |2  |1  |2  |
+| GET /api/v2/sql.{format} </br> POST /api/v2/sql.{format} |1  |1  |1  |
+| POST /api/v2/sql/job        |2  |1  |2  |
+| GET /api/v2/sql/job/{job_id}  |1  |1  |1  |
+| DELETE /api/v2/sql/job/{job_id}  |1  |1  |1  |
 
