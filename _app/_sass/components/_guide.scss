@@ -58,5 +58,23 @@
     color: $base-grey;
   }
 
+  table:not(.rouge-table){
+    th{
+      background-color: $softgrey;
+      border: 1px solid #DDD;
+      padding: 8px;
+    }
+    td{
+      border: 1px solid #DDD;
+      padding: 8px;
+      max-width: 300px;
+      overflow-x: scroll;
+    }
+    code{
+      white-space: nowrap;
+    }
+    margin: 32px 0px 32px 0px;
+  }
+
 }
 /* End GUIDE styling */
