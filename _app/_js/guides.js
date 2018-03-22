@@ -1,0 +1,51 @@
+//Guides sidebar
+function isGuide(){
+    var guideElement = document.getElementsByClassName("content-guide");
+    return (guideElement.length > 0);
+}
+
+function getSidebar(){
+    var sidebar = document.getElementsByClassName("js-sidebar");
+    return sidebar[0];
+}
+
+function getSelectedElement(){
+    var selectedElement = getSidebar().getElementsByClassName("js-selectedElement");
+    return selectedElement[0];
+}
+
+function createLinkElement(classes, linkURL, text){
+    var element = document.createElement("A");
+    element.className = classes;
+    element.href = linkURL;
+    var textNode = document.createTextNode(text);
+    element.appendChild(textNode);
+    return element;
+}
+
+function createListElement(child){
+    var element = document.createElement("LI");
+    element.appendChild(child);
+    return element;
+}
+
+function generateSubtitles(){
+    var subtitles = document.getElementsByTagName("h3");
+    var ulSubtitles = document.createElement("UL");
+    for(i=0; i < subtitles.length; i++){
+        var link = createLinkElement("text is-small is-txtBaseGrey u-lspace--20", "#" + subtitles[i].id, subtitles[i].textContent);
+        var listElement = createListElement(link);
+        ulSubtitles.appendChild(listElement);
+    }
+    return ulSubtitles;
+}
+
+function addSubelementsSideBar(){
+    if (isGuide()){
+        var subtitlesList = generateSubtitles();
+        var list = getSelectedElement().parentElement;
+        list.appendChild(subtitlesList);
+    }
+}
+
+addSubelementsSideBar();
