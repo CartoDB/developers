@@ -65,3 +65,32 @@ if (isGuide()){
         }
     });
 }
+
+//Add tip classes
+function getStrongElementsByText(text){
+    var strong = document.getElementsByTagName("strong");
+    var tipStrong = [];
+    for(i = 0; i < strong.length; i++){
+        if(strong[i].textContent == text){
+            tipStrong.push(strong[i]);
+        }
+    }
+    return tipStrong;
+}
+
+function addTipClass(strongElement, classToAdd){
+    strongElement.parentElement.classList.add(classToAdd);
+    strongElement.parentElement.removeChild(strongElement);
+}
+
+function addClassByText(textToFind, classToAdd){
+    var tips = getStrongElementsByText(textToFind);
+    for(i = 0; i < tips.length; i++){
+        addTipClass(tips[i], classToAdd);
+    }
+}
+
+if(isGuide()){
+    addClassByText("Tip:", "Content-tip");
+    addClassByText("Note:", "Content-note");
+}
