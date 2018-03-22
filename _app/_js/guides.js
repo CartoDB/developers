@@ -49,3 +49,19 @@ function addSubelementsSideBar(){
 }
 
 addSubelementsSideBar();
+
+
+
+//Fixed Sidebar
+if (isGuide()){
+    window.addEventListener('scroll', function(e) {
+        var sidebar = getSidebar();
+        if(sidebar){
+            var paddingTop = parseFloat(window.getComputedStyle(sidebar).getPropertyValue('padding-top'))
+            if(sidebar.getBoundingClientRect().top < -paddingTop)
+                sidebar.firstElementChild.classList.add("fixed-top");
+            else
+                sidebar.firstElementChild.classList.remove("fixed-top");
+        }
+    });
+}
