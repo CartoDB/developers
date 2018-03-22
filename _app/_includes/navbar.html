@@ -60,7 +60,7 @@
           <div class="Dropdown-inner js-Dropdown-inner">
             <ul>
               {% for item in site.data._data.technologies %}
-                <li class="Dropdown-item"><a href="{{ item.slug | append: '/' | prepend: '/' | prepend: site.baseurl}}" class="Dropdown-link text is-small u-linkBlue {% if page.url contains item.slug %}is-active{% endif %}">{{ item.overview_name }}</a></li>
+                <li class="Dropdown-item"><a href="{{ item.slug | append: '/' | prepend: '/' | prepend: site.baseurl}}" class="Dropdown-link text is-small u-linkDocsGreen {% if page.url contains item.slug %}is-active{% endif %}">{{ item.overview_name }}</a></li>
               {% endfor %}
             </ul>
           </div>
@@ -78,7 +78,7 @@
                 {% assign item_slug = item.filename | remove: order | remove_first : "-"| remove: '.md' %}
                 {% assign item_name = item_slug | replace: '-', ' ' | capitalize %}
                 <li class="Dropdown-item">
-                  <a class="Dropdown-link text is-small u-linkBlue {% if page.url contains item.slug %}is-active{% endif %}" href="{{site.baseurl}}/fundamentals/{{ item_slug }}/">{{ item_name }}</a>
+                  <a class="Dropdown-link text is-small u-linkDocsGreen {% if page.url contains item.slug %}is-active{% endif %}" href="{{site.baseurl}}/fundamentals/{{ item_slug }}/">{{ item_name }}</a>
                 </li>
               {% endfor %}
             </ul>
