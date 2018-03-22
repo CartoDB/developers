@@ -15,9 +15,7 @@ We are using the [generic cell rate algorithm](https://en.wikipedia.org/wiki/Gen
 The main keys to keep in mind about this algorithm and our implementation are:
 - We allow a request every a certain time period 
 ```
-If an endpoint has a limit of 5 requests per second:
-- you will have a request available every 200ms 
-- if you spend all the available requests, you will need to wait 200ms to have another available request, instead of 1 s
+If an endpoint has a limit of 5 requests per second, you will have a request available every 200ms and when you spend all the available requests, you will need to wait 200ms to have another available request, instead of 1 second
 ```
 - Most of the endpoints are limited per second 
 ```
@@ -60,18 +58,18 @@ Below, you can find the values of the rate limit by user account type and endpoi
 |Endpoint   |Request   |Time period  |Burst  |
 | :---         |          ---: |          ---: |          ---: |
 | GET  /api/v1/map <br> POST /api/v1/map  |10  |1  |10  |
-| GET  /api/v1/map/static/center/{token}/{z}/{lat}/{lng}/{width}/{height}.{format} </br> GET  /api/v1/map/static/bbox/{token}/{west},{south},{east},{north}/{width}/{height}.{format}  |2  |1  |2  |
+| GET  /api/v1/map/static/center/{token}/{z}/{lat}/{lng}/{width}/{height}.{format} <br> GET  /api/v1/map/static/bbox/{token}/{west},{south},{east},{north}/{width}/{height}.{format}  |2  |1  |2  |
 | GET  /api/v1/map/static/named/{template_id}/{width}/{height}.{format}  |10  |1  |10  |
 | GET  /api/v1/map/analyses/catalog  |1  |1  |1  |
-| GET  /api/v1/map/{token}/{layer}/widget/{dataviewName} </br> GET  /api/v1/map/{token}/dataview/{dataviewName}  |20  |1  |20  |
-| GET  /{token}/{layer}/widget/{dataviewName}/search </br> GET  /{token}/dataview/{dataviewName}/search  |1  |1  |1  |
+| GET  /api/v1/map/{token}/{layer}/widget/{dataviewName} <br> GET  /api/v1/map/{token}/dataview/{dataviewName}  |20  |1  |20  |
+| GET  /{token}/{layer}/widget/{dataviewName}/search <br> GET  /{token}/dataview/{dataviewName}/search  |1  |1  |1  |
 | GET  /api/v1/map/{token}/analysis/node/{nodeId}  |1  |1  |1  |
-| GET  /api/v1/map/{token}/{z}/{x}/{y}@{scale_factor}?x.{format} </br> GET  /api/v1/map/{token}/{z}/{x}/{y}.{format} </br> GET  /api/v1/map/{token}/{layer}/{z}/{x}/{y}.{format}  |120</br> 1200  |1</br> 60  |120</br> 600  |
+| GET  /api/v1/map/{token}/{z}/{x}/{y}@{scale_factor}?x.{format} <br> GET  /api/v1/map/{token}/{z}/{x}/{y}.{format} <br> GET  /api/v1/map/{token}/{layer}/{z}/{x}/{y}.{format}  |120<br> 1200  |1<br> 60  |120<br> 600  |
 | GET  /api/v1/map/{token}/{layer}/attributes/{fid}  |4  |1  |4  |
 | GET  /api/v1/map/named  |1  |1  |1  |
 | POST /api/v1/map/named  |2  |1  |2  |
 | GET  /api/v1/map/named/{template_id}  |15  |1  |15  |
-| POST /api/v1/map/named/{template_id} </br> GET  /api/v1/map/named/{template_id}/jsonp  |2  |1  |2  |
+| POST /api/v1/map/named/{template_id} <br> GET  /api/v1/map/named/{template_id}/jsonp  |2  |1  |2  |
 | PUT  /api/v1/map/named/{template_id}  |15  |1  |15  |
 | DELETE  /api/v1/map/named/{template_id}  |2  |1  |2  |
 | GET  /api/v1/map/named/{template_id}/{layer}/{z}/{x}/{y}.{format}  |1  |1  |1  |
@@ -82,18 +80,18 @@ Below, you can find the values of the rate limit by user account type and endpoi
 |Endpoint   |Request   |Time period  |Burst  |
 | :---         |          ---: |          ---: |          ---: |
 | GET  /api/v1/map <br> POST /api/v1/map  |8  |1  |8  |
-| GET  /api/v1/map/static/center/{token}/{z}/{lat}/{lng}/{width}/{height}.{format} </br> GET  /api/v1/map/static/bbox/{token}/{west},{south},{east},{north}/{width}/{height}.{format}  |2  |1  |2  |
+| GET  /api/v1/map/static/center/{token}/{z}/{lat}/{lng}/{width}/{height}.{format} <br> GET  /api/v1/map/static/bbox/{token}/{west},{south},{east},{north}/{width}/{height}.{format}  |2  |1  |2  |
 | GET  /api/v1/map/static/named/{template_id}/{width}/{height}.{format}  |8  |1  |8  |
 | GET  /api/v1/map/analyses/catalog  |1  |1  |1  |
-| GET  /api/v1/map/{token}/{layer}/widget/{dataviewName} </br> GET  /api/v1/map/{token}/dataview/{dataviewName}  |18  |1  |18  |
-| GET  /{token}/{layer}/widget/{dataviewName}/search </br> GET  /{token}/dataview/{dataviewName}/search  |1  |1  |1  |
+| GET  /api/v1/map/{token}/{layer}/widget/{dataviewName} <br> GET  /api/v1/map/{token}/dataview/{dataviewName}  |18  |1  |18  |
+| GET  /{token}/{layer}/widget/{dataviewName}/search <br> GET  /{token}/dataview/{dataviewName}/search  |1  |1  |1  |
 | GET  /api/v1/map/{token}/analysis/node/{nodeId}  |1  |1  |1  |
-| GET  /api/v1/map/{token}/{z}/{x}/{y}@{scale_factor}?x.{format} </br> GET  /api/v1/map/{token}/{z}/{x}/{y}.{format} </br> GET  /api/v1/map/{token}/{layer}/{z}/{x}/{y}.{format}  |100</br> 1000  |1</br> 60  |100</br> 500  |
+| GET  /api/v1/map/{token}/{z}/{x}/{y}@{scale_factor}?x.{format} <br> GET  /api/v1/map/{token}/{z}/{x}/{y}.{format} <br> GET  /api/v1/map/{token}/{layer}/{z}/{x}/{y}.{format}  |100<br> 1000  |1<br> 60  |100<br> 500  |
 | GET  /api/v1/map/{token}/{layer}/attributes/{fid}  |4  |1  |4  |
 | GET  /api/v1/map/named  |1  |1  |1  |
 | POST /api/v1/map/named  |2  |1  |2  |
 | GET  /api/v1/map/named/{template_id}  |12  |1  |12  |
-| POST /api/v1/map/named/{template_id} </br> GET  /api/v1/map/named/{template_id}/jsonp  |2  |1  |2  |
+| POST /api/v1/map/named/{template_id} <br> GET  /api/v1/map/named/{template_id}/jsonp  |2  |1  |2  |
 | PUT  /api/v1/map/named/{template_id}  |12  |1  |12  |
 | DELETE  /api/v1/map/named/{template_id}  |2  |1  |2  |
 | GET  /api/v1/map/named/{template_id}/{layer}/{z}/{x}/{y}.{format}  |1  |1  |1  |
@@ -104,18 +102,18 @@ Below, you can find the values of the rate limit by user account type and endpoi
 |Endpoint   |Request   |Time period  |Burst  |
 | :---         |          ---: |          ---: |          ---: |
 | GET  /api/v1/map <br> POST /api/v1/map  |2  |1  |2  |
-| GET  /api/v1/map/static/center/{token}/{z}/{lat}/{lng}/{width}/{height}.{format} </br> GET  /api/v1/map/static/bbox/{token}/{west},{south},{east},{north}/{width}/{height}.{format}  |1  |1  |1  |
+| GET  /api/v1/map/static/center/{token}/{z}/{lat}/{lng}/{width}/{height}.{format} <br> GET  /api/v1/map/static/bbox/{token}/{west},{south},{east},{north}/{width}/{height}.{format}  |1  |1  |1  |
 | GET  /api/v1/map/static/named/{template_id}/{width}/{height}.{format}  |2  |1  |2  |
 | GET  /api/v1/map/analyses/catalog  |1  |1  |1  |
-| GET  /api/v1/map/{token}/{layer}/widget/{dataviewName} </br> GET  /api/v1/map/{token}/dataview/{dataviewName}  |1  |1  |1  |
-| GET  /{token}/{layer}/widget/{dataviewName}/search </br> GET  /{token}/dataview/{dataviewName}/search  |1  |1  |1  |
+| GET  /api/v1/map/{token}/{layer}/widget/{dataviewName} <br> GET  /api/v1/map/{token}/dataview/{dataviewName}  |1  |1  |1  |
+| GET  /{token}/{layer}/widget/{dataviewName}/search <br> GET  /{token}/dataview/{dataviewName}/search  |1  |1  |1  |
 | GET  /api/v1/map/{token}/analysis/node/{nodeId}  |1  |1  |1  |
-| GET  /api/v1/map/{token}/{z}/{x}/{y}@{scale_factor}?x.{format} </br> GET  /api/v1/map/{token}/{z}/{x}/{y}.{format} </br> GET  /api/v1/map/{token}/{layer}/{z}/{x}/{y}.{format}  |30</br> 150  |1</br> 60  |30</br> 75  |
+| GET  /api/v1/map/{token}/{z}/{x}/{y}@{scale_factor}?x.{format} <br> GET  /api/v1/map/{token}/{z}/{x}/{y}.{format} <br> GET  /api/v1/map/{token}/{layer}/{z}/{x}/{y}.{format}  |30<br> 150  |1<br> 60  |30<br> 75  |
 | GET  /api/v1/map/{token}/{layer}/attributes/{fid}  |1  |1  |1  |
 | GET  /api/v1/map/named  |1  |1  |1  |
 | POST /api/v1/map/named  |1  |1  |1  |
 | GET  /api/v1/map/named/{template_id}  |4  |1  |4  |
-| POST /api/v1/map/named/{template_id} </br> GET  /api/v1/map/named/{template_id}/jsonp  |1  |1  |1  |
+| POST /api/v1/map/named/{template_id} <br> GET  /api/v1/map/named/{template_id}/jsonp  |1  |1  |1  |
 | PUT  /api/v1/map/named/{template_id}  |2  |1  |2  |
 | DELETE  /api/v1/map/named/{template_id}  |1  |1  |1  |
 | GET  /api/v1/map/named/{template_id}/{layer}/{z}/{x}/{y}.{format}  |1  |1  |1  |
@@ -127,8 +125,8 @@ Below, you can find the values of the rate limit by user account type and endpoi
 
 |Endpoint   |Request   |Time period  |Burst  |
 | :---         |          ---: |          ---: |          ---: |
-| GET /api/v2/sql </br> POST /api/v2/sql |50  |1  |50  |
-| GET /api/v2/sql.{format} </br> POST /api/v2/sql.{format} |2  |1  |2  |
+| GET /api/v2/sql <br> POST /api/v2/sql |50  |1  |50  |
+| GET /api/v2/sql.{format} <br> POST /api/v2/sql.{format} |2  |1  |2  |
 | POST /api/v2/sql/job        |2  |1  |2  |
 | GET /api/v2/sql/job/{job_id}  |2  |1  |2  |
 | DELETE /api/v2/sql/job/{job_id}  |2  |1  |2  |
@@ -138,8 +136,8 @@ Below, you can find the values of the rate limit by user account type and endpoi
 
 |Endpoint   |Request   |Time period  |Burst  |
 | :---         |          ---: |          ---: |          ---: |
-| GET /api/v2/sql </br> POST /api/v2/sql |30  |1  |30  |
-| GET /api/v2/sql.{format} </br> POST /api/v2/sql.{format} |2  |1  |2  |
+| GET /api/v2/sql <br> POST /api/v2/sql |30  |1  |30  |
+| GET /api/v2/sql.{format} <br> POST /api/v2/sql.{format} |2  |1  |2  |
 | POST /api/v2/sql/job        |2  |1  |2  |
 | GET /api/v2/sql/job/{job_id}  |2  |1  |2  |
 | DELETE /api/v2/sql/job/{job_id}  |2  |1  |2  |
@@ -149,8 +147,8 @@ Below, you can find the values of the rate limit by user account type and endpoi
 
 |Endpoint   |Request   |Time period  |Burst  |
 | :---         |          ---: |          ---: |          ---: |
-| GET /api/v2/sql </br> POST /api/v2/sql |2  |1  |2  |
-| GET /api/v2/sql.{format} </br> POST /api/v2/sql.{format} |1  |1  |1  |
+| GET /api/v2/sql <br> POST /api/v2/sql |2  |1  |2  |
+| GET /api/v2/sql.{format} <br> POST /api/v2/sql.{format} |1  |1  |1  |
 | POST /api/v2/sql/job        |2  |1  |2  |
 | GET /api/v2/sql/job/{job_id}  |1  |1  |1  |
 | DELETE /api/v2/sql/job/{job_id}  |1  |1  |1  |
