@@ -2,7 +2,7 @@
 .content-guide {
   h2 {
     @include title();
-    @include is-title();
+    @include is-subheader();
     margin-bottom: 8px;
   }
 
@@ -15,8 +15,8 @@
 
   h4 {
     @include title();
-    @include is-subtitle();
-    margin: 36px 0 12px;
+    @include is-body();
+    margin: 40px 0 12px;
   }
 
   h6 {
@@ -28,19 +28,27 @@
 
   p {
     @include text();
-    @include is-caption();
+    @include is-body();
     color: $base-grey;
-    margin-bottom: 20px;
+    margin-bottom: 24px;
     width:80%;
   }
   ul {
-    list-style: circle;
+    @include text();
+    @include is-body();
+    color: $base-grey;
+    list-style: disc;
+    line-height: 32px;
     list-style-position: inside;
     margin: 0 0 24px 24px;
   }
 
   ol {
+    @include text();
+    @include is-body();
+    color: $base-grey;
     list-style: decimal;
+    line-height: 32px;
     list-style-position: inside;
     margin: 0 0 24px 24px;
   }
