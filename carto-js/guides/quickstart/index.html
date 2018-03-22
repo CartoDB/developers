@@ -18,7 +18,7 @@
   <meta name="description" content="Documentation - CARTO
 ">
 
-  <link rel="stylesheet" href="/documentation/css/main.f48b4874.css">
+  <link rel="stylesheet" href="/documentation/css/main.d5e1069d.css">
   <link rel="canonical" href="https://carto.com/documentation/carto-js/guides/quickstart/">
   <link rel="alternate" type="application/rss+xml" title="Documentation — CARTO" href="https://carto.com/documentation/feed.xml">
 
@@ -30,15 +30,14 @@
   <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700' rel='stylesheet' type='text/css'>
   <link href='https://fonts.googleapis.com/css?family=Montserrat:400,500,600,700' rel='stylesheet' type='text/css'>
   <link href='https://fonts.googleapis.com/css?family=Overpass+Mono:300,400,600,700' rel='stylesheet' type='text/css'>
+  
 </head>
 
 
   <body>
-   <header class="header js-Header is-bgBaseGrey" style="">
+   <header class="header js-Header is-bgBaseGrey">
 
-  <div class="grid">
-<div class="grid-cell grid-cell--col2"></div>
-<nav class="Navbar js-Navbar grid-cell grid-cell--col8 is-bgBaseGrey">
+  <nav class="Navbar Navbar-DC js-Navbar grid-cell grid-cell--col8 u-wideMargin is-bgBaseGrey">
   <div class="Navbar-inner">
     <div class="Navbar-header">
       <a class="Logo js-Navbar-logo u-rspace--40" href="/documentation/">
@@ -46,26 +45,15 @@
           <img src="/documentation/img/logo-developer-center.ae2b8606.svg" class="u-rspace--4">
         </div>
         <div class="Logo--positive">
-          <svg width="92px" height="36px" viewBox="0 0 92 36" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-  <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-    <g id="Logo-Scale-Positive" transform="translate(-162.000000, -282.000000)" fill="#162945">
-      <g id="logo_carto_p_36" transform="translate(162.000000, 282.000000)">
-          <path d="M74,36 C83.9411255,36 92,27.9411255 92,18 C92,8.0588745 83.9411255,0 74,0 C64.0588745,0 56,8.0588745 56,18 C56,27.9411255 64.0588745,36 74,36 Z" id="halo" fill-opacity="0.100000001"></path>
-          <path d="M6.25280899,23.981602 C8.76747566,23.981602 10.220757,22.882802 11.2984713,21.390402 L8.9144367,19.684802 C8.22861851,20.521202 7.52647133,21.078802 6.33445401,21.078802 C4.73421159,21.078802 3.60751029,19.734002 3.60751029,18.012002 L3.60751029,17.979202 C3.60751029,16.306402 4.73421159,14.928802 6.33445401,14.928802 C7.4284973,14.928802 8.1796315,15.470002 8.83279168,16.273602 L11.2168263,14.420402 C10.204428,13.026402 8.70215964,12.042402 6.36711202,12.042402 C2.9053631,12.042402 0.358038428,14.666402 0.358038428,18.012002 L0.358038428,18.044802 C0.358038428,21.472402 2.98700813,23.981602 6.25280899,23.981602 L6.25280899,23.981602 Z M16.732047,23.752002 L20.0468349,23.752002 L20.8632851,21.685602 L25.2884453,21.685602 L26.1048955,23.752002 L29.5013284,23.752002 L24.6352851,12.190002 L21.5817613,12.190002 L16.732047,23.752002 Z M21.7940384,19.209202 L23.0840297,15.962002 L24.357692,19.209202 L21.7940384,19.209202 Z M35.6697093,23.752002 L38.8375361,23.752002 L38.8375361,20.275202 L40.2418305,20.275202 L42.5442201,23.752002 L46.1855881,23.752002 L43.4586443,19.750402 C44.8792677,19.143602 45.810021,17.979202 45.810021,16.208002 L45.810021,16.175202 C45.810021,15.043602 45.4671119,14.174402 44.7976227,13.502002 C44.0301595,12.731202 42.8218132,12.272002 41.0746097,12.272002 L35.6697093,12.272002 L35.6697093,23.752002 Z M38.8375361,17.782402 L38.8375361,15.010802 L40.9276487,15.010802 C41.9727049,15.010802 42.6421941,15.470002 42.6421941,16.388402 L42.6421941,16.421202 C42.6421941,17.257602 42.005363,17.782402 40.9439777,17.782402 L38.8375361,17.782402 Z M55.2605317,23.752002 L58.4283585,23.752002 L58.4283585,15.060002 L61.8574495,15.060002 L61.8574495,12.272002 L51.8477698,12.272002 L51.8477698,15.060002 L55.2605317,15.060002 L55.2605317,23.752002 Z M74,24 C77.3137085,24 80,21.3137085 80,18 C80,14.6862915 77.3137085,12 74,12 C70.6862915,12 68,14.6862915 68,18 C68,21.3137085 70.6862915,24 74,24 Z" id="logotype"></path>
-      </g>
-    </g>
-  </g>
-</svg>
-
+          <svg width="92" height="36" viewBox="0 0 92 36" xmlns="http://www.w3.org/2000/svg"><g fill="#162945" fill-rule="evenodd"><path d="M74 36c9.94 0 18-8.06 18-18S83.94 0 74 0 56 8.06 56 18s8.06 18 18 18z" fill-opacity=".1"/><path d="M6.253 23.982c2.514 0 3.968-1.1 5.045-2.592l-2.384-1.705c-.685.836-1.388 1.394-2.58 1.394-1.6 0-2.726-1.346-2.726-3.068v-.033c0-1.674 1.126-3.05 2.726-3.05 1.094 0 1.846.54 2.5 1.344l2.383-1.854c-1.013-1.394-2.515-2.378-4.85-2.378-3.462 0-6.01 2.624-6.01 5.97v.033c0 3.427 2.63 5.937 5.896 5.937zm10.48-.23h3.314l.816-2.066h4.425l.817 2.066H29.5L24.636 12.19h-3.053l-4.85 11.562zm5.06-4.543l1.29-3.248 1.275 3.247h-2.564zM35.67 23.75h3.168v-3.477h1.404l2.302 3.477h3.642L43.46 19.75c1.42-.606 2.35-1.77 2.35-3.542v-.033c0-1.13-.343-2-1.012-2.673-.768-.77-1.976-1.23-3.723-1.23H35.67v11.48zm3.168-5.97v-2.77h2.09c1.045 0 1.714.458 1.714 1.376v.033c0 .838-.637 1.362-1.698 1.362h-2.106zm16.423 5.97h3.168V15.06h3.43v-2.788h-10.01v2.788h3.413v8.692zM74 24c3.314 0 6-2.686 6-6s-2.686-6-6-6-6 2.686-6 6 2.686 6 6 6z"/></g></svg>
         </div>
       </a>
-
-  <div class="Navbar-buttonMenu js-Navbar-button">
-      <span></span>
-      <span></span>
-      <span></span>
-      <span></span>
-    </div>
+      <div class="Navbar-buttonMenu js-Navbar-button">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>  
+      </div>
   </div>
 
 <!--Navbar mobile -->
@@ -99,39 +87,236 @@
     </ul>
   </div>
 
-  <div class="Navbar-buttonMenu ctas-menu desktopTablet">
-      <ul class="Navbar-list u-tspace--8">
-        <li class="Navbar-item">
-          <a href="/documentation/" class="Navbar-link title is-regular is-small">
-          Docs
-          <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"> <polygon id="Chevron" fill="#FFFFFF" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon> </svg>
+  <div class="Navbar-buttonMenu desktopTablet--flex">
+      <ul class="Navbar-list">
+        <li class="Navbar-item Dropdown js-Dropdown">
+          <a href="/documentation/" class="Navbar-link title is-regular is-small js-Dropdown-target">
+            Docs
+            <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+              <polygon id="Chevron" fill="#FFFFFF" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon>
+            </svg>
           </a>
+          <div class="Dropdown-inner js-Dropdown-inner">
+            <ul>
+              
+                <li class="Dropdown-item"><a href="/documentation/auth-api/" class="Dropdown-link text is-small u-linkDocsGreen ">Auth API</a></li>
+              
+                <li class="Dropdown-item"><a href="/documentation/carto-frames/" class="Dropdown-link text is-small u-linkDocsGreen ">CARTO Frames</a></li>
+              
+                <li class="Dropdown-item"><a href="/documentation/carto-gl/" class="Dropdown-link text is-small u-linkDocsGreen ">CARTO GL</a></li>
+              
+                <li class="Dropdown-item"><a href="/documentation/carto-js/" class="Dropdown-link text is-small u-linkDocsGreen is-active">CARTO.js</a></li>
+              
+                <li class="Dropdown-item"><a href="/documentation/fundamentals/" class="Dropdown-link text is-small u-linkDocsGreen ">Fundamentals</a></li>
+              
+                <li class="Dropdown-item"><a href="/documentation/data-observatory/" class="Dropdown-link text is-small u-linkDocsGreen ">Data Observatory</a></li>
+              
+                <li class="Dropdown-item"><a href="/documentation/data-services-api/" class="Dropdown-link text is-small u-linkDocsGreen ">Data Services API</a></li>
+              
+                <li class="Dropdown-item"><a href="/documentation/import-api/" class="Dropdown-link text is-small u-linkDocsGreen ">Import API</a></li>
+              
+                <li class="Dropdown-item"><a href="/documentation/maps-api/" class="Dropdown-link text is-small u-linkDocsGreen ">Maps API</a></li>
+              
+                <li class="Dropdown-item"><a href="/documentation/mobile-sdk/" class="Dropdown-link text is-small u-linkDocsGreen ">Mobile SDK</a></li>
+              
+                <li class="Dropdown-item"><a href="/documentation/python-sdk/" class="Dropdown-link text is-small u-linkDocsGreen ">Python SDK</a></li>
+              
+                <li class="Dropdown-item"><a href="/documentation/sql-api/" class="Dropdown-link text is-small u-linkDocsGreen ">SQL API</a></li>
+              
+                <li class="Dropdown-item"><a href="/documentation/tools/" class="Dropdown-link text is-small u-linkDocsGreen ">Tools</a></li>
+              
+                <li class="Dropdown-item"><a href="/documentation/torque-js/" class="Dropdown-link text is-small u-linkDocsGreen ">Torque.js</a></li>
+              
+            </ul>
+          </div>
         </li>
     
-        <li class="Navbar-item">
-          <a href="/documentation/fundamentals/" class="Navbar-link title is-regular is-small">
+        <li class="Navbar-item Dropdown js-Dropdown">
+          <a href="/documentation/fundamentals/" class="Navbar-link title is-regular is-small js-Dropdown-target">
             Fundamentals
             <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"> <polygon id="Chevron" fill="#FFFFFF" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon> </svg>
           </a>
+          <div class="Dropdown-inner js-Dropdown-inner">
+            <ul>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/getting-started/">Getting started</a>
+                </li>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/things-every-developer-should-know/">Things every developer should know</a>
+                </li>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/geoapps/">Geoapps</a>
+                </li>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/authorization/">Authorization</a>
+                </li>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/components/">Components</a>
+                </li>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/flavors/">Flavors</a>
+                </li>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/limits/">Limits</a>
+                </li>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/rate-limiting/">Rate limiting</a>
+                </li>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/timeout-limiting/">Timeout limiting</a>
+                </li>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/response-codes/">Response codes</a>
+                </li>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/caches/">Caches</a>
+                </li>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/security/">Security</a>
+                </li>
+              
+            </ul>
+          </div>
         </li>
-        <li><a class="is-txtWhite is-regular" href="https://carto.com/pricing/"><span>Request API Key</span></a></li>
-        <li class="u-lspace--24"><input placeholder="Search in docs…" type="search" id="Search" class="Search-input js-Search-input"></li>
+        <li><a class="title is-small is-txtWhite is-regular" href="https://carto.com/pricing/"><span>Request API Key</span></a></li>
       </ul>
   </div>
 
   <!-- End Navbar mobile -->
 </nav>
-</div>
 
   
      
       
-<div class="small-header bgSoftGrey">
-    <div class="grid container u-noPadding">
-      <div class="grid-cell grid-cell--col10">
-        <h1 class="title is-subheader u-vspace--12">
-          <a href="/documentation/carto-js/" class="u-lspace--8">CARTO.js v4</a>
-        </h1>
+<div class="headerTechnology is-bgSoftGrey">
+    <div class="grid u-wideMargin">
+      <div class="grid-cell grid-cell--col10 u-noPadding">
+        <ul class="breadcrumbTechnology u-vspace--8">
+  <li class="breadcrumbTechnology-item">
+    <a class="text is-small is-txtSoftGrey" href="/documentation">Developer Center</a>
+  </li>
+  <li class="breadcrumbTechnology-item Dropdown js-Dropdown js-Dropdown-target">
+    <a href="/documentation/carto-js/" class="text is-small is-txtBaseGrey is-semibold js-Dropdown-target">CARTO.js
+        <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+          <polygon id="Chevron" fill="currentColor" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon>
+        </svg>
+    </a>
+    <div class="Dropdown-inner js-Dropdown-inner">
+        <ul>
+          
+            
+              <li class="Dropdown-item"><a href="/documentation/auth-api/" class="Dropdown-link text is-small u-linkDocsGreen">Auth API</a></li>
+            
+          
+            
+              <li class="Dropdown-item"><a href="/documentation/carto-frames/" class="Dropdown-link text is-small u-linkDocsGreen">CARTO Frames</a></li>
+            
+          
+            
+              <li class="Dropdown-item"><a href="/documentation/carto-gl/" class="Dropdown-link text is-small u-linkDocsGreen">CARTO GL</a></li>
+            
+          
+            
+          
+            
+              <li class="Dropdown-item"><a href="/documentation/fundamentals/" class="Dropdown-link text is-small u-linkDocsGreen">Fundamentals</a></li>
+            
+          
+            
+              <li class="Dropdown-item"><a href="/documentation/data-observatory/" class="Dropdown-link text is-small u-linkDocsGreen">Data Observatory</a></li>
+            
+          
+            
+              <li class="Dropdown-item"><a href="/documentation/data-services-api/" class="Dropdown-link text is-small u-linkDocsGreen">Data Services API</a></li>
+            
+          
+            
+              <li class="Dropdown-item"><a href="/documentation/import-api/" class="Dropdown-link text is-small u-linkDocsGreen">Import API</a></li>
+            
+          
+            
+              <li class="Dropdown-item"><a href="/documentation/maps-api/" class="Dropdown-link text is-small u-linkDocsGreen">Maps API</a></li>
+            
+          
+            
+              <li class="Dropdown-item"><a href="/documentation/mobile-sdk/" class="Dropdown-link text is-small u-linkDocsGreen">Mobile SDK</a></li>
+            
+          
+            
+              <li class="Dropdown-item"><a href="/documentation/python-sdk/" class="Dropdown-link text is-small u-linkDocsGreen">Python SDK</a></li>
+            
+          
+            
+              <li class="Dropdown-item"><a href="/documentation/sql-api/" class="Dropdown-link text is-small u-linkDocsGreen">SQL API</a></li>
+            
+          
+            
+              <li class="Dropdown-item"><a href="/documentation/tools/" class="Dropdown-link text is-small u-linkDocsGreen">Tools</a></li>
+            
+          
+            
+              <li class="Dropdown-item"><a href="/documentation/torque-js/" class="Dropdown-link text is-small u-linkDocsGreen">Torque.js</a></li>
+            
+          
+        </ul>
+      </div>
+  </li>
+</ul>
+        <div class="headerTechnology-title u-vspace--8">
+          <img src="/documentation/img/icon-carto-js.5e71a721.svg" class="headerTechnology-icon u-rspace--8">
+          
+          <h1 class="title is-subheader">
+            CARTO.js v4
+          </h1>
+        </div>
         <p class="is-caption is-txtSoftGrey u-vspace--40">Integrate interactive maps and location data into your web applications and websites.</p>
       </div>
       
@@ -183,7 +368,6 @@
   </div>
   
 </header>
-
    
 
    <div class="grid grid-wrapper u-vspace--48">
@@ -191,32 +375,32 @@
          
         
              <!-- SIDEBAR GUIDES PAGE-->
-<div class="grid-cell grid-cell--col2 sidebar desktopTablet bgSoftGrey">
+<div class="grid-cell grid-cell--col2 sidebar desktopTablet is-bgSoftGrey">
   <ul class="u-tspace--32">
   	
   	
   	
-    <li class="u-vspace--16">
-      <a class="title is-sidebar  is-current" href="/documentation/carto-js/guides/quickstart/">Quickstart</a>
+    <li class="u-vspace--24">
+      <a class="title is-caption is-txtGuidesGrey is-current" href="/documentation/carto-js/guides/quickstart/">Quickstart</a>
     </li>
     
   	
   	
-    <li class="u-vspace--16">
-      <a class="title is-sidebar is-regular" href="/documentation/carto-js/guides/upgrade-considerations/">Upgrade considerations</a>
+    <li class="u-vspace--24">
+      <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/carto-js/guides/upgrade-considerations/">Upgrade considerations</a>
     </li>
     
   	
   	
-    <li class="u-vspace--16">
-      <a class="title is-sidebar is-regular" href="/documentation/carto-js/guides/glossary/">Glossary</a>
+    <li class="u-vspace--24">
+      <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/carto-js/guides/glossary/">Glossary</a>
     </li>
     
   </ul>
 </div>
         
 
-        <div class="grid-cell grid-cell--col10 content-guide grid-cell--col12--tablet is-borderLeft bgWhite">
+        <div class="grid-cell grid-cell--col8 content-guide grid-cell--col12--tablet is-borderLeft">
             <div class="u-tspace--32 u-lspace--24">
                 <h2 id="quickstart-guide">Quickstart Guide</h2>
 
@@ -231,7 +415,7 @@
   <li>Use Dataviews to Create Widgets.</li>
 </ol>
 
-<p><strong>Tip:</strong> For more advanced documentation, view the <a href="{{site.cartojs_docs}}/reference/">Full Reference API</a> or browse through some <a href="{{site.cartojs_docs}}/examples/">examples</a>. You can also read the <a href="{{site.cartojs_docs}}/support/faq/">FAQs</a>.</p>
+<p><strong>Tip:</strong> For more advanced documentation, view the <a href="/documentation/carto-js/reference/">Full Reference API</a> or browse through some <a href="/documentation/carto-js/examples/">examples</a>. You can also read the <a href="/documentation/carto-js/support/faq/">FAQs</a>.</p>
 
 <h3 id="requesting-an-api-key">Requesting an API Key</h3>
 
@@ -257,7 +441,53 @@
 
 <p>Create an HTML file using your preferred text editor and paste the following code to build the application skeleton:</p>
 
-<div class="language-html highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cp">&lt;!DOCTYPE html&gt;</span>
+<div class="language-html highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+</pre></td><td class="rouge-code"><pre><span class="cp">&lt;!DOCTYPE html&gt;</span>
 <span class="nt">&lt;html&gt;</span>
   <span class="nt">&lt;head&gt;</span>
     <span class="nt">&lt;title&gt;</span>Guide | CARTO<span class="nt">&lt;/title&gt;</span>
@@ -303,7 +533,7 @@
     <span class="nt">&lt;/script&gt;</span>
   <span class="nt">&lt;/body&gt;</span>
 <span class="nt">&lt;/html&gt;</span>
-</code></pre></div></div>
+</pre></td></tr></tbody></table></code></pre></div></div>
 
 <p>The first part of the skeleton loads CARTO.js and Leaflet 1.2.0 assumes Leaflet is loaded in <code class="highlighter-rouge">window.L</code>. The library checks if the version of Leaflet is compatible. If not, it throws an error.</p>
 
@@ -315,14 +545,25 @@
 
 <p>CARTO.js apps start from a Leaflet or Google Map. Let’s use a basic <a href="http://leafletjs.com/">Leaflet</a> map for this guide:</p>
 
-<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">const</span> <span class="nx">map</span> <span class="o">=</span> <span class="nx">L</span><span class="p">.</span><span class="nx">map</span><span class="p">(</span><span class="s1">'map'</span><span class="p">).</span><span class="nx">setView</span><span class="p">([</span><span class="mi">50</span><span class="p">,</span> <span class="mi">15</span><span class="p">],</span> <span class="mi">4</span><span class="p">);</span>
-</code></pre></div></div>
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+</pre></td><td class="rouge-code"><pre><span class="kd">const</span> <span class="nx">map</span> <span class="o">=</span> <span class="nx">L</span><span class="p">.</span><span class="nx">map</span><span class="p">(</span><span class="s1">'map'</span><span class="p">).</span><span class="nx">setView</span><span class="p">([</span><span class="mi">50</span><span class="p">,</span> <span class="mi">15</span><span class="p">],</span> <span class="mi">4</span><span class="p">);</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
 
 <h4 id="adding-basemap-and-label-layers">Adding Basemap and Label Layers</h4>
 
 <p>Define the type of basemap to be used for the background of your map. For this guide, let’s use <a href="https://carto.com/location-data-services/basemaps/">CARTO’s Voyager basemap</a>.</p>
 
-<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// Adding Voyager Basemap</span>
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+</pre></td><td class="rouge-code"><pre><span class="c1">// Adding Voyager Basemap</span>
 <span class="nx">L</span><span class="p">.</span><span class="nx">tileLayer</span><span class="p">(</span><span class="s1">'https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}.png'</span><span class="p">,</span> <span class="p">{</span>
   <span class="na">maxZoom</span><span class="p">:</span> <span class="mi">18</span>
 <span class="p">}).</span><span class="nx">addTo</span><span class="p">(</span><span class="nx">map</span><span class="p">);</span>
@@ -332,7 +573,7 @@
   <span class="na">maxZoom</span><span class="p">:</span> <span class="mi">18</span><span class="p">,</span>
   <span class="na">zIndex</span><span class="p">:</span> <span class="mi">10</span>
 <span class="p">}).</span><span class="nx">addTo</span><span class="p">(</span><span class="nx">map</span><span class="p">);</span>
-</code></pre></div></div>
+</pre></td></tr></tbody></table></code></pre></div></div>
 
 <p><code class="highlighter-rouge">L.tileLayer</code> creates a layer for the basemap and the <code class="highlighter-rouge">zIndex</code> property defines the basemap labels (that sit on top of the other layers).</p>
 
@@ -340,11 +581,15 @@
 
 <p><code class="highlighter-rouge">carto.Client</code> is the entry point to CARTO.js. It handles the communication between your app and your CARTO account, which is defined by your API Key and your username.</p>
 
-<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">var</span> <span class="nx">client</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Client</span><span class="p">({</span>
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+</pre></td><td class="rouge-code"><pre><span class="kd">var</span> <span class="nx">client</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Client</span><span class="p">({</span>
   <span class="na">apiKey</span><span class="p">:</span> <span class="s1">'{API Key}'</span><span class="p">,</span>
   <span class="na">username</span><span class="p">:</span> <span class="s1">'{username}'</span>
 <span class="p">});</span>
-</code></pre></div></div>
+</pre></td></tr></tbody></table></code></pre></div></div>
 
 <p><strong>Warning!</strong> Ensure that you modify any placeholder parameters shown in curly brackets with your own credentials. For example, <code class="highlighter-rouge">apiKey: '123abc',</code> and <code class="highlighter-rouge">username: 'john123'</code>.</p>
 
@@ -356,7 +601,22 @@
 
 <p>Layers are defined with <code class="highlighter-rouge">carto.layer.Layer</code> which include the dataset name and basic styling options with CartoCSS.</p>
 
-<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">const</span> <span class="nx">europeanCountriesDataset</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">source</span><span class="p">.</span><span class="nx">Dataset</span><span class="p">(</span><span class="s2">`
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+</pre></td><td class="rouge-code"><pre><span class="kd">const</span> <span class="nx">europeanCountriesDataset</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">source</span><span class="p">.</span><span class="nx">Dataset</span><span class="p">(</span><span class="s2">`
   ne_adm0_europe
 `</span><span class="p">);</span>
 <span class="kd">const</span> <span class="nx">europeanCountriesStyle</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">CartoCSS</span><span class="p">(</span><span class="s2">`
@@ -371,10 +631,30 @@
   }
 `</span><span class="p">);</span>
 <span class="kd">const</span> <span class="nx">europeanCountries</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">layer</span><span class="p">.</span><span class="nx">Layer</span><span class="p">(</span><span class="nx">europeanCountriesDataset</span><span class="p">,</span> <span class="nx">europeanCountriesStyle</span><span class="p">);</span>
-</code></pre></div></div>
+</pre></td></tr></tbody></table></code></pre></div></div>
 <p>The first layer defines a <code class="highlighter-rouge">carto.source.Dataset</code> object that points to the imported dataset named <code class="highlighter-rouge">ne_adm0_europe</code>. To style the layer, define a <code class="highlighter-rouge">carto.style.CartoCSS</code> object that describes how polygons will be rendered.</p>
 
-<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">const</span> <span class="nx">populatedPlacesSource</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">source</span><span class="p">.</span><span class="nx">SQL</span><span class="p">(</span><span class="s2">`
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+</pre></td><td class="rouge-code"><pre><span class="kd">const</span> <span class="nx">populatedPlacesSource</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">source</span><span class="p">.</span><span class="nx">SQL</span><span class="p">(</span><span class="s2">`
   SELECT *
     FROM ne_10m_populated_places_simple
     WHERE adm0name IN (SELECT admin FROM ne_adm0_europe)
@@ -394,7 +674,7 @@
 <span class="kd">const</span> <span class="nx">populatedPlaces</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">layer</span><span class="p">.</span><span class="nx">Layer</span><span class="p">(</span><span class="nx">populatedPlacesSource</span><span class="p">,</span> <span class="nx">populatedPlacesStyle</span><span class="p">,</span> <span class="p">{</span>
   <span class="na">featureOverColumns</span><span class="p">:</span> <span class="p">[</span><span class="s1">'name'</span><span class="p">]</span>
 <span class="p">});</span>
-</code></pre></div></div>
+</pre></td></tr></tbody></table></code></pre></div></div>
 
 <p>The second layer uses a more complex type of data source for the layer. <code class="highlighter-rouge">carto.source.SQL</code> provides more flexibility for defining the data that you want to display in a layer. For this guide, we are composing a <code class="highlighter-rouge">SELECT</code> statement that selects populated cities in Europe. (Optionally, you can change this query at runtime).</p>
 
@@ -404,15 +684,17 @@
 
 <p>Before you can add layers to the map, the <code class="highlighter-rouge">carto.Client</code> variable needs to be notified that these layers exist. The client is responsible for grouping layers into a single Leaflet layer.</p>
 
-<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nx">client</span><span class="p">.</span><span class="nx">addLayers</span><span class="p">([</span><span class="nx">europeanCountries</span><span class="p">,</span> <span class="nx">populatedPlaces</span><span class="p">]);</span>
-</code></pre></div></div>
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+</pre></td><td class="rouge-code"><pre><span class="nx">client</span><span class="p">.</span><span class="nx">addLayers</span><span class="p">([</span><span class="nx">europeanCountries</span><span class="p">,</span> <span class="nx">populatedPlaces</span><span class="p">]);</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
 
 <h4 id="adding-layers-to-the-map">Adding Layers to the Map</h4>
 
 <p>Now that the client recognizes these two layers, this single Leaflet layer can be added to the map.</p>
 
-<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nx">client</span><span class="p">.</span><span class="nx">getLeafletLayer</span><span class="p">().</span><span class="nx">addTo</span><span class="p">(</span><span class="nx">map</span><span class="p">);</span>
-</code></pre></div></div>
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+</pre></td><td class="rouge-code"><pre><span class="nx">client</span><span class="p">.</span><span class="nx">getLeafletLayer</span><span class="p">().</span><span class="nx">addTo</span><span class="p">(</span><span class="nx">map</span><span class="p">);</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
 
 <p>As a result, your map should display polygons for each European country and red points represent populated cities.</p>
 
@@ -426,7 +708,15 @@
 
 <p>Layers trigger <code class="highlighter-rouge">featureOver</code> events when the map viewer hovers the mouse over a feature. The event includes data about the feature, such as the latitude and longitude, as well as specified column values defined in <code class="highlighter-rouge">featureOverColumns</code>.</p>
 
-<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">const</span> <span class="nx">popup</span> <span class="o">=</span> <span class="nx">L</span><span class="p">.</span><span class="nx">popup</span><span class="p">({</span> <span class="na">closeButton</span><span class="p">:</span> <span class="kc">false</span> <span class="p">});</span>
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+</pre></td><td class="rouge-code"><pre><span class="kd">const</span> <span class="nx">popup</span> <span class="o">=</span> <span class="nx">L</span><span class="p">.</span><span class="nx">popup</span><span class="p">({</span> <span class="na">closeButton</span><span class="p">:</span> <span class="kc">false</span> <span class="p">});</span>
 <span class="nx">populatedPlaces</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="nx">carto</span><span class="p">.</span><span class="nx">layer</span><span class="p">.</span><span class="nx">events</span><span class="p">.</span><span class="nx">FEATURE_OVER</span><span class="p">,</span> <span class="nx">featureEvent</span> <span class="o">=&gt;</span> <span class="p">{</span>
   <span class="nx">popup</span><span class="p">.</span><span class="nx">setLatLng</span><span class="p">(</span><span class="nx">featureEvent</span><span class="p">.</span><span class="nx">latLng</span><span class="p">);</span>
   <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="nx">popup</span><span class="p">.</span><span class="nx">isOpen</span><span class="p">())</span> <span class="p">{</span>
@@ -434,7 +724,7 @@
     <span class="nx">popup</span><span class="p">.</span><span class="nx">openOn</span><span class="p">(</span><span class="nx">map</span><span class="p">);</span>
   <span class="p">}</span>
 <span class="p">});</span>
-</code></pre></div></div>
+</pre></td></tr></tbody></table></code></pre></div></div>
 
 <p>In this snippet, we are defining a <code class="highlighter-rouge">L.popup</code> and listening to the <code class="highlighter-rouge">featureOver</code> event. When the event is triggered, the pop-up is positioned, populated with the name of the city, and added to the map.</p>
 
@@ -442,10 +732,13 @@
 
 <p>Similarly, layers trigger <code class="highlighter-rouge">featureOut</code> events when the map viewer is no longer moving the mouse over a feature. Use this event to hide the pop-up.</p>
 
-<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nx">populatedPlaces</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="nx">carto</span><span class="p">.</span><span class="nx">layer</span><span class="p">.</span><span class="nx">events</span><span class="p">.</span><span class="nx">FEATURE_OUT</span><span class="p">,</span> <span class="nx">featureEvent</span> <span class="o">=&gt;</span> <span class="p">{</span>
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+</pre></td><td class="rouge-code"><pre><span class="nx">populatedPlaces</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="nx">carto</span><span class="p">.</span><span class="nx">layer</span><span class="p">.</span><span class="nx">events</span><span class="p">.</span><span class="nx">FEATURE_OUT</span><span class="p">,</span> <span class="nx">featureEvent</span> <span class="o">=&gt;</span> <span class="p">{</span>
   <span class="nx">popup</span><span class="p">.</span><span class="nx">removeFrom</span><span class="p">(</span><span class="nx">map</span><span class="p">);</span>
 <span class="p">});</span>
-</code></pre></div></div>
+</pre></td></tr></tbody></table></code></pre></div></div>
 
 <p>When <code class="highlighter-rouge">featureOut</code> is triggered, this code removes the pop-up from the map.</p>
 
@@ -457,10 +750,13 @@
 
 <p><code class="highlighter-rouge">carto.dataview.Formula</code> allows you to execute aggregate functions (count, sum, average, max, min) on a data source:</p>
 
-<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">const</span> <span class="nx">averagePopulation</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">dataview</span><span class="p">.</span><span class="nx">Formula</span><span class="p">(</span><span class="nx">populatedPlacesSource</span><span class="p">,</span> <span class="s1">'pop_max'</span><span class="p">,</span> <span class="p">{</span>
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+</pre></td><td class="rouge-code"><pre><span class="kd">const</span> <span class="nx">averagePopulation</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">dataview</span><span class="p">.</span><span class="nx">Formula</span><span class="p">(</span><span class="nx">populatedPlacesSource</span><span class="p">,</span> <span class="s1">'pop_max'</span><span class="p">,</span> <span class="p">{</span>
   <span class="na">operation</span><span class="p">:</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">operation</span><span class="p">.</span><span class="nx">AVG</span>
 <span class="p">});</span>
-</code></pre></div></div>
+</pre></td></tr></tbody></table></code></pre></div></div>
 
 <p>The <code class="highlighter-rouge">averagePopulation</code> dataview triggers a <code class="highlighter-rouge">dataChanged</code> event every time a new average has been calculated.</p>
 
@@ -468,7 +764,16 @@
 
 <p>The <code class="highlighter-rouge">dataChanged</code> event allows you to get results of the aggregate function and use it in many ways.</p>
 
-<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nx">averagePopulation</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'dataChanged'</span><span class="p">,</span> <span class="nx">data</span> <span class="o">=&gt;</span> <span class="p">{</span>
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+</pre></td><td class="rouge-code"><pre><span class="nx">averagePopulation</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'dataChanged'</span><span class="p">,</span> <span class="nx">data</span> <span class="o">=&gt;</span> <span class="p">{</span>
   <span class="nx">refreshAveragePopulationWidget</span><span class="p">(</span><span class="nx">data</span><span class="p">.</span><span class="nx">result</span><span class="p">);</span>
 <span class="p">});</span>
 
@@ -477,7 +782,7 @@
   <span class="kd">const</span> <span class="nx">averagePopulationDom</span> <span class="o">=</span> <span class="nx">widgetDom</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">'.js-average-population'</span><span class="p">);</span>
   <span class="nx">averagePopulationDom</span><span class="p">.</span><span class="nx">innerText</span> <span class="o">=</span> <span class="nb">Math</span><span class="p">.</span><span class="nx">floor</span><span class="p">(</span><span class="nx">avgPopulation</span><span class="p">);</span>
 <span class="p">}</span>
-</code></pre></div></div>
+</pre></td></tr></tbody></table></code></pre></div></div>
 
 <p>This snippet refreshes the averaged population widget every time a new average is available (e.g., when a new country is selected).</p>
 
@@ -485,8 +790,9 @@
 
 <p>To get a full working dataview, add it to your client:</p>
 
-<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nx">client</span><span class="p">.</span><span class="nx">addDataview</span><span class="p">(</span><span class="nx">averagePopulation</span><span class="p">);</span>
-</code></pre></div></div>
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+</pre></td><td class="rouge-code"><pre><span class="nx">client</span><span class="p">.</span><span class="nx">addDataview</span><span class="p">(</span><span class="nx">averagePopulation</span><span class="p">);</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
 
 <h3 id="creating-a-country-selector-widget">Creating a Country Selector Widget</h3>
 
@@ -496,10 +802,13 @@
 
 <p>Dataviews are the mechanism CARTO.js uses to access data from a data source (dataset or SQL query) in a particular way (eg: list of categories, result of a formula, etc.). Use the <code class="highlighter-rouge">carto.dataview.Category</code> dataview to get the names of the European countries in the dataset:</p>
 
-<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">const</span> <span class="nx">countriesDataview</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">dataview</span><span class="p">.</span><span class="nx">Category</span><span class="p">(</span><span class="nx">europeanCountriesDataset</span><span class="p">,</span> <span class="s1">'admin'</span><span class="p">,</span> <span class="p">{</span>
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+</pre></td><td class="rouge-code"><pre><span class="kd">const</span> <span class="nx">countriesDataview</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">dataview</span><span class="p">.</span><span class="nx">Category</span><span class="p">(</span><span class="nx">europeanCountriesDataset</span><span class="p">,</span> <span class="s1">'admin'</span><span class="p">,</span> <span class="p">{</span>
   <span class="na">limit</span><span class="p">:</span> <span class="mi">100</span>
 <span class="p">});</span>
-</code></pre></div></div>
+</pre></td></tr></tbody></table></code></pre></div></div>
 
 <p>This type of dataview expects a data source and the name of the column with the categories. By default, results are limited. For this guide, we specified a limit of 100 categories to make sure all country names are returned.</p>
 
@@ -507,7 +816,69 @@
 
 <p>In order to know when a dataview has new data (eg: right after it has been added to the client or when its source has changed), you should listen to the <code class="highlighter-rouge">dataChanged</code> event. This event gives you an object with all the categories.</p>
 
-<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nx">countriesDataview</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'dataChanged'</span><span class="p">,</span> <span class="nx">data</span> <span class="o">=&gt;</span> <span class="p">{</span>
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+</pre></td><td class="rouge-code"><pre><span class="nx">countriesDataview</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'dataChanged'</span><span class="p">,</span> <span class="nx">data</span> <span class="o">=&gt;</span> <span class="p">{</span>
   <span class="kd">const</span> <span class="nx">countryNames</span> <span class="o">=</span> <span class="nx">data</span><span class="p">.</span><span class="nx">categories</span><span class="p">.</span><span class="nx">map</span><span class="p">(</span><span class="nx">category</span> <span class="o">=&gt;</span> <span class="nx">category</span><span class="p">.</span><span class="nx">name</span><span class="p">).</span><span class="nx">sort</span><span class="p">();</span>
   <span class="nx">refreshCountriesWidget</span><span class="p">(</span><span class="nx">countryNames</span><span class="p">);</span>
 <span class="p">});</span>
@@ -569,7 +940,7 @@
   <span class="p">}</span>
   <span class="nx">populatedPlacesSource</span><span class="p">.</span><span class="nx">setQuery</span><span class="p">(</span><span class="nx">query</span><span class="p">);</span>
 <span class="p">}</span>
-</code></pre></div></div>
+</pre></td></tr></tbody></table></code></pre></div></div>
 
 <p>This snippet generates the list of country names in alphabetical order from the <code class="highlighter-rouge">dataChanged</code> parameter and uses the <code class="highlighter-rouge">SELECT</code> function to populate the list.</p>
 
@@ -579,14 +950,15 @@
 
 <p>The dataview needs to be added to the client in order to fetch data from CARTO.</p>
 
-<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nx">client</span><span class="p">.</span><span class="nx">addDataview</span><span class="p">(</span><span class="nx">countriesDataview</span><span class="p">);</span>
-</code></pre></div></div>
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+</pre></td><td class="rouge-code"><pre><span class="nx">client</span><span class="p">.</span><span class="nx">addDataview</span><span class="p">(</span><span class="nx">countriesDataview</span><span class="p">);</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
 
 <h3 id="conclusion">Conclusion</h3>
 
 <div class="example-map">
-  <iframe src="{{site.cartojs_docs}}/guides/quickstart-example.html" width="100%" height="600" frameborder="0" style="padding-top: 20px;padding-bottom: 0;" class="u-vspace--24"></iframe>
-  <a href="{{site.cartojs_docs}}/guides/quickstart-example.html" class="buttonLink is-DocsGreen u-vspace--32" target="_blank">
+  <iframe src="/documentation/carto-js/guides/quickstart-example.html" width="100%" height="600" frameborder="0" style="padding-top: 20px;padding-bottom: 0;" class="u-vspace--24"></iframe>
+  <a href="/documentation/carto-js/guides/quickstart-example.html" class="buttonLink is-DocsGreen u-vspace--32" target="_blank">
     <svg width="8px" height="7px" viewbox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
       <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
         <path class="buttonLink-media" d="M1.52245273,3.04854764 L3.68776506,0.883235307 C3.88225492,0.688745449 3.88821988,0.353713791 3.68525771,0.15075162 C3.4882313,-0.0462747862 3.15435142,-0.053333131 2.95277402,0.148244267 L0.147793654,2.95322464 C0.0109867585,3.09003153 -0.0325396573,3.29637729 0.0243152648,3.47738142 C-0.0325396573,3.65838554 0.0109867585,3.8647313 0.147793654,4.00153819 L2.95277402,6.80651857 C3.15435142,7.00809596 3.4882313,7.00103762 3.68525771,6.80401121 C3.88821988,6.60104904 3.88225492,6.26601738 3.68776506,6.07152753 L1.70421948,4.08798194 L7.99996393,4.08798194 L7.99996393,3.04854764 L1.52245273,3.04854764 Z" id="Combined-Shape" fill="#1FAC06" transform="translate(3.999982, 3.477381) scale(-1, 1) translate(-3.999982, -3.477381) " />
@@ -596,7 +968,7 @@
   </a>
 </div>
 
-<p>This guide is just an overview of how to use CARTO.js to overlay data and create widgets. View the <a href="{{ site.cartojs_docs }}/examples/">Examples</a> section for specific features of CARTO.js in action.</p>
+<p>This guide is just an overview of how to use CARTO.js to overlay data and create widgets. View the <a href="/documentation/carto-js/examples/">Examples</a> section for specific features of CARTO.js in action.</p>
 
             </div>
         </div>
@@ -605,12 +977,9 @@
     <script src="/documentation/js/vendor.6f9bf2f7.js"></script>
 
 
-    <script src="/documentation/js/hangaralpha.50e6b0df.js"></script>
-    
-    <script src="/documentation/js/pshangaralpha.f796547c.js"></script>
+    <script src="/documentation/js/hangaralpha.10e1eafe.js"></script>
 
-
-    <script src="/documentation/js/main.4715290c.js"></script>
+    <script src="/documentation/js/main.10730886.js"></script>
     
   </body>
 
