@@ -5,21 +5,8 @@ layout: default
 <section>
   <div class="grid u-vspace--48">
     <!-- SIDEBAR -->
-    <ul class="grid-cell grid-cell--col2 sidebar desktopTablet is-bgSoftGrey" id="js-exampletabs">
-      {% for category in categories %}
-        {% assign examples =  site.data.carto-gl._data.examples.categories | where: 'title' , category | first %}
-        {% if examples.samples %}
-        <li class="u-vspace--8 u-tspace--32 title is-caption">{{ category }}</li>
-          <ul class="u-tspace--8 u-lspace--4 circle-list js-exampletabs">
-            {% for example in examples.samples %}
-            <li class="u-vspace--4">
-              <a class="title is-sidebar is-regular js-exampletab" href="#example-{{ example.title | replace: ' ', '-' | downcase }}">{{example.title}}</a>
-            </li>
-            {% endfor %}
-          </ul>
-        {% endif %}
-      {% endfor %}
-      </ul>
+    {% assign examples = site.data.carto-gl._data.examples.categories %}
+    {% include sidebar-examples.html examples=examples%}
     <!-- End SIDEBAR -->
     <!-- CONTENT -->
     {% assign examples_list =  site.data.carto-gl._data.examples.categories | map: "samples" %}

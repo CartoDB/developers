@@ -12,7 +12,8 @@
         {% if tech == 'fundamentals' or tech == 'tools' %}
             {% include_absolute {{tech}}/_includes/sidebar.html %}
         {% else %}
-            {% include sidebar_guides.html tech=tech%}
+            {% assign sidebar_data = site.data[tech]._data.sidebar_guides %}
+            {% include sidebar.html sidebar_data=sidebar_data section="guides" tech=tech%}
         {% endif %}
 
         <div class="grid-cell grid-cell--col8 content-guide grid-cell--col12--tablet is-borderLeft">
@@ -36,7 +37,7 @@
 
     <!-- build:js(.tmp) {{ site.baseurl }}/js/main-guides.js -->
     <script src="{{ site.baseurl }}/js/main.js"></script>
-    <script src="{{ site.baseurl }}/js/guides.js"></script>
+    <script src="{{ site.baseurl }}/js/uiHandle.js"></script>
     <!-- endbuild -->
     
   </body>

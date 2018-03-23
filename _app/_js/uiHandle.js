@@ -4,6 +4,11 @@ function isGuide(){
     return (guideElement.length > 0);
 }
 
+function isSupport(){
+    var supportElement = document.getElementsByClassName("docs-support");
+    return (supportElement.length > 0);
+}
+
 function getSidebar(){
     var sidebar = document.getElementsByClassName("js-sidebar");
     return sidebar[0];
@@ -41,16 +46,10 @@ function generateSubtitles(){
 }
 
 function addSubelementsSideBar(){
-    if (isGuide()){
         var subtitlesList = generateSubtitles();
         var list = getSelectedElement().parentElement;
         list.appendChild(subtitlesList);
-    }
 }
-
-addSubelementsSideBar();
-
-
 
 //Fixed Sidebar
 if (isGuide()){
@@ -90,7 +89,8 @@ function addClassByText(textToFind, classToAdd){
     }
 }
 
-if(isGuide()){
+if(isGuide() || isSupport()){
     addClassByText("Tip:", "Content-tip");
     addClassByText("Note:", "Content-note");
+    addSubelementsSideBar();
 }
