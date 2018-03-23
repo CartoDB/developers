@@ -102,22 +102,6 @@ function removeClassFromElements(elements, className){
     }
 }
 
-// function getExampleTabElements(){
-//     docucument.getElementsByClassName("js-exampletab");
-// }
-
-
-// function selectElement(elem){
-//     removeClassFromElements()
-// }
-
-// function initListenersExampleTab(){
-//     var elems = docucument.getElementsByClassName("js-exampletab");
-//     for(i=0; i < elem.length; i++){
-//         elems[i].addEventListener("click", displayDate);
-//     }
-// }
-
 function putActiveElement(){
     var selectedElement = document.querySelectorAll(".js-exampletab[href='" + window.location.hash + "']");
     if(selectedElement.length > 0)
