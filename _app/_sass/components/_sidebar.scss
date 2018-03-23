@@ -2,7 +2,7 @@
 
 .sidebar {
   background: $softgrey;
-  padding: 32px 16px;
+  padding: 32px 0px;
   border-right: 1px solid #f9f9f9;
   .is-current {
     border-left: 2px solid $guides-grey;
@@ -28,4 +28,21 @@
     &.is-scrolled {
       top: 0;
     }
+}
+
+.scrollable-sidebar{
+  overflow-y: scroll;
+  max-height: 100vh;
+  width: 100%;
+  padding: 0px 16px;
+  padding-bottom: 52px;
+  &:not(.fixed-top){
+    max-width: unset;
+  }
+}
+
+.fixed-top{
+  position: fixed;
+  top: 0px;
+  overflow-y: scroll;
 }

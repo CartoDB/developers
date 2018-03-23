@@ -282,52 +282,6 @@ color:$docs-green;
 //   margin-right: calc(15% + 24px);
 // }
 
-.content-guide p,
-.content-guide ol,
-.content-guide ul {
-  font-size: 20px;
-  color: #2E3C43;
-  line-height: 32px;
-  margin-bottom: 24px;
-}
-
-.content-guide ol,
-.content-guide ul {
-  list-style-position: inside;
-}
-
-.content-guide ol {
-  list-style-type: decimal;
-}
-
-.content-guide ul {
-  list-style-type: disc;
-}
-
-.content-guide h2 {
-  margin-bottom: 8px;
-  font-size: 32px;
-  line-height: 48px;
-  color: #2E3C43;
-  font-weight: 600;
-}
-
-.content-guide h3 {
-  margin: 32px 0 8px 0;
-  font-size: 26px;
-  line-height: 48px;
-  color: #2E3C43;
-  font-weight: 600;
-}
-
-.content-guide h4 {
-  margin: 28px 0 8px 0;
-  font-size: 22px;
-  line-height: 48px;
-  color: #2E3C43;
-  font-weight: 600;
-}
-
 .is-middle {
   font-size: 16px;
 }
