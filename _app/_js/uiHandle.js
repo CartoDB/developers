@@ -38,7 +38,7 @@ function generateSubtitles(){
     var subtitles = document.getElementsByTagName("h3");
     var ulSubtitles = document.createElement("UL");
     for(i=0; i < subtitles.length; i++){
-        var link = createLinkElement("text is-small is-txtBaseGrey u-lspace--20", "#" + subtitles[i].id, subtitles[i].textContent);
+        var link = createLinkElement("text is-small is-txtBaseGrey u-lspace--20 js-listElement", "#" + subtitles[i].id, subtitles[i].textContent);
         var listElement = createListElement(link);
         ulSubtitles.appendChild(listElement);
     }
@@ -46,15 +46,52 @@ function generateSubtitles(){
 }
 
 function addSubelementsSideBar(){
-        var subtitlesList = generateSubtitles();
-        var list = getSelectedElement().parentElement;
-        list.appendChild(subtitlesList);
+    var subtitlesList = generateSubtitles();
+    var list = getSelectedElement().parentElement;
+    list.appendChild(subtitlesList);
+}
+
+function removeClassFromElements(elements, className){
+    for(i = 0; i < elements.length; i++){
+        elements[i].classList.remove(className);
+    }
+}
+
+function currentSection(){
+    var subtitles = document.getElementsByTagName("h3");
+    var elem = null;
+    for(i = 0; i < subtitles.length; i++){
+        elem = subtitles[i];
+        if(subtitles[i].getBoundingClientRect().top > 200){
+            if(i > 0)
+                elem = subtitles[i-1];
+            else
+                elem = subtitles[0];
+            break;
+        }
+    }
+    return elem;
+}
+
+function selectElement(){
+    var section = currentSection();
+    if(!section)
+        return null;
+    var elemToBold = document.querySelectorAll("a[href='#" + section.id + "']");
+    if(!elemToBold[0])
+        return null;
+    if(!elemToBold[0].classList.contains("is-semibold")){
+        elements = document.getElementsByClassName("js-listElement");
+        removeClassFromElements(elements, "is-semibold");
+    }
+    elemToBold[0].classList.add("is-semibold");
 }
 
 //Fixed Sidebar
-if (isGuide()){
+if (isGuide() || isSupport()){
     window.addEventListener('scroll', function(e) {
         var sidebar = getSidebar();
+        selectElement();
         if(sidebar){
             var paddingTop = parseFloat(window.getComputedStyle(sidebar).getPropertyValue('padding-top'))
             if(sidebar.getBoundingClientRect().top < -paddingTop)
@@ -96,11 +133,6 @@ if(isGuide() || isSupport()){
 }
 
 //Examples selected item
-function removeClassFromElements(elements, className){
-    for(i = 0; i < elements.length; i++){
-        elements[i].classList.remove(className);
-    }
-}
 
 function putActiveElement(){
     var selectedElement = document.querySelectorAll(".js-exampletab[href='" + window.location.hash + "']");
