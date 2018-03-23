@@ -94,3 +94,40 @@ if(isGuide() || isSupport()){
     addClassByText("Note:", "Content-note");
     addSubelementsSideBar();
 }
+
+//Examples selected item
+function removeClassFromElements(elements, className){
+    for(i = 0; i < elements.length; i++){
+        elements[i].classList.remove(className);
+    }
+}
+
+// function getExampleTabElements(){
+//     docucument.getElementsByClassName("js-exampletab");
+// }
+
+
+// function selectElement(elem){
+//     removeClassFromElements()
+// }
+
+// function initListenersExampleTab(){
+//     var elems = docucument.getElementsByClassName("js-exampletab");
+//     for(i=0; i < elem.length; i++){
+//         elems[i].addEventListener("click", displayDate);
+//     }
+// }
+
+function putActiveElement(){
+    var selectedElement = document.querySelectorAll(".js-exampletab[href='" + window.location.hash + "']");
+    if(selectedElement.length > 0)
+        selectedElement[0].classList.add("is-semibold");
+}
+
+window.addEventListener("hashchange", function(e){
+    var elements = document.getElementsByClassName("js-exampletab");
+    removeClassFromElements(elements, "is-semibold");
+    putActiveElement()
+});
+
+putActiveElement()
