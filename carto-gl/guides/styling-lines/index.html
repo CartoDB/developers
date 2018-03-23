@@ -406,7 +406,7 @@
 
 <p>This guide walks through making a variety of common thematic map types with lines.</p>
 
-<h2 id="styling-properties">Styling Properties</h2>
+<h2 id="basic-styling-properties">Basic Styling Properties</h2>
 
 <ul>
   <li>Line Width</li>
@@ -423,12 +423,12 @@
 </pre></td></tr></tbody></table></code></pre></div></div>
 
 <h3 id="line-color">Line Color</h3>
-<p>Use the <code class="highlighter-rouge">color</code> property to color features with one of CARTO GL’s <a href="LINK">supported color spaces</a>.</p>
+<p>Use the <code class="highlighter-rouge">color</code> property to color features with one of CARTO GL’s supported color spaces.</p>
 
 <div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
 2
 </pre></td><td class="rouge-code"><pre>width: 1.5
-color: hsv(0.1,1,1)
+color: hsv(0.5,1,1)
 </pre></td></tr></tbody></table></code></pre></div></div>
 
 <h3 id="line-draw-order">Line Draw Order</h3>
@@ -439,25 +439,10 @@ color: hsv(0.1,1,1)
 
 <h2 id="color-by-value-string">Color by Value: String</h2>
 <ul>
-  <li>Basic Syntax</li>
   <li>Unique Values</li>
   <li>Most Common Category</li>
   <li>Attribute Values</li>
 </ul>
-
-<h3 id="basic-syntax">Basic Syntax</h3>
-
-<h4 id="acess-attributes">Acess Attributes</h4>
-<p>Whether an attribute is a string or number, append it with a <code class="highlighter-rouge">$</code> to access:</p>
-<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
-2
-</pre></td><td class="rouge-code"><pre>$category (string)
-$amount (number)
-</pre></td></tr></tbody></table></code></pre></div></div>
-<h4 id="color-by-attribute">Color by Attribute</h4>
-<p>To color features by a string, use a <code class="highlighter-rouge">ramp()</code> including the attribute name appended with a <code class="highlighter-rouge">$</code> and a <a href="https://github.com/CartoDB/CartoColor/wiki/CARTOColor-Scheme-Names">CARTOColor Qualitative Scheme</a>.</p>
-
-<p><code class="highlighter-rouge">color: ramp($attribute,colorscheme)</code></p>
 
 <h3 id="unique-values">Unique Values</h3>
 <p>The map below assigns a unique color to each category value in the <code class="highlighter-rouge">cause_descrip</code> field using a qualitative CARTOColor scheme <code class="highlighter-rouge">Prism</code>. By default, features with different <code class="highlighter-rouge">cause_descrip</code> are not aggregated together.</p>
@@ -465,7 +450,7 @@ $amount (number)
 <div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
 2
 </pre></td><td class="rouge-code"><pre>width: 1.5
-color: ramp($cause_descrip,Prism)
+color: ramp($direction,vivid)
 </pre></td></tr></tbody></table></code></pre></div></div>
 
 <h3 id="most-common-category">Most common category</h3>
@@ -475,23 +460,20 @@ color: ramp($cause_descrip,Prism)
 <div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
 2
 </pre></td><td class="rouge-code"><pre>width: 1.5
-color: ramp(top($cause_descrip,4),Prism)
+color: ramp(top($direction,2)vivid)
 </pre></td></tr></tbody></table></code></pre></div></div>
 
 <h3 id="attribute-values">Attribute Values</h3>
 
-<p>To map colors to particular categories, use the <a href="https://github.com/CartoDB/renderer-prototype/wiki/Operator-Tables#classification-operators">classification operator</a> <code class="highlighter-rouge">buckets</code>.</p>
-
-<p>The map below colors fires that were caused by <code class="highlighter-rouge">Lightning</code> or <code class="highlighter-rouge">Arson</code> and all other categories are colored as other.</p>
+<p>To map colors to particular categories, use the classification operator <code class="highlighter-rouge">buckets</code>.</p>
 
 <div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
 2
-</pre></td><td class="rouge-code"><pre>width: 3
-color: ramp(buckets($cause_descrip,"Lightning","Arson"),Prism)
+</pre></td><td class="rouge-code"><pre>width: 1.5
+color: ramp(buckets($direction,"East","West")vivid)
 </pre></td></tr></tbody></table></code></pre></div></div>
 
 <h2 id="color-and-size-by-value-numbers">Color and Size by Value: Numbers</h2>
-<p>There are a variety of ways to symbolize lines using numeric attributes.</p>
 
 <ul>
   <li>Classed color</li>
@@ -503,13 +485,9 @@ color: ramp(buckets($cause_descrip,"Lightning","Arson"),Prism)
 </ul>
 
 <h3 id="classed-color">Classed Color</h3>
-<p>Use an <a href="LINK">available classification method</a>, to group features into a defined set of bins and color them using a sequential color scheme.</p>
+<p>Use an available classification method, to group features into a defined set of bins and color them using a sequential color scheme.</p>
 
-<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
-2
-</pre></td><td class="rouge-code"><pre>width:  3
-color: ramp(quantiles($total_pop,5),Emrld)
-</pre></td></tr></tbody></table></code></pre></div></div>
+<p>TBD</p>
 
 <h3 id="classed-size">Classed Size</h3>
 <p>TBD</p>
@@ -518,8 +496,8 @@ color: ramp(quantiles($total_pop,5),Emrld)
 
 <div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
 2
-</pre></td><td class="rouge-code"><pre>width: 3
-color: ramp(linear($total_pop,1000,500000),ag_sunset)
+</pre></td><td class="rouge-code"><pre>width: 1.5
+color: ramp(linear($strahler,0,10),ag_sunset)
 </pre></td></tr></tbody></table></code></pre></div></div>
 <h2 id="unlcassed-size">Unlcassed Size</h2>
 
@@ -545,9 +523,7 @@ color: hsv(0.4,0.5,0.8)
 <h3 id="manually-classed-color">Manually Classed Color</h3>
 
 <div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
-2
-</pre></td><td class="rouge-code"><pre>width: 5
-color: ramp(buckets($price,50,100,500,1000),sunset)
+</pre></td><td class="rouge-code"><pre>color: ramp(buckets($price,50,100,500,1000),sunset)
 </pre></td></tr></tbody></table></code></pre></div></div>
 
 <h3 id="manually-classed-size">Manually Classed Size</h3>

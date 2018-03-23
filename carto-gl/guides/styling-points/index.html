@@ -409,12 +409,12 @@
 <h2 id="basic-styling-properties">Basic Styling Properties</h2>
 
 <ul>
-  <li><a href="https://github.com/CartoDB/renderer-prototype/wiki/Styling-Points#point-size">Point Size</a></li>
-  <li><a href="https://github.com/CartoDB/renderer-prototype/wiki/Styling-Points#point-color">Point Color</a></li>
-  <li><a href="https://github.com/CartoDB/renderer-prototype/wiki/Styling-Points#point-stroke-width">Point Stroke Width</a></li>
-  <li><a href="https://github.com/CartoDB/renderer-prototype/wiki/Styling-Points#point-stroke-color">Point Stroke Color</a></li>
-  <li><a href="https://github.com/CartoDB/renderer-prototype/wiki/Styling-Points#cluster-resolution">Cluster Resolution</a></li>
-  <li><a href="https://github.com/CartoDB/renderer-prototype/wiki/Styling-Points#point-draw-order">Point Draw Order</a></li>
+  <li>Point Size</li>
+  <li>Point Color</li>
+  <li>Point Stroke Widthe-width</li>
+  <li>Point Stroke Colore-color</li>
+  <li>Cluster Resolutionolution</li>
+  <li>Point Draw Orderorder</li>
 </ul>
 
 <h3 id="point-size">Point Size</h3>
@@ -422,20 +422,20 @@
 <p>To adjust the point size, use the <code class="highlighter-rouge">width</code> property.</p>
 
 <div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
-</pre></td><td class="rouge-code"><pre>width: 3
+</pre></td><td class="rouge-code"><pre>width: 5
 </pre></td></tr></tbody></table></code></pre></div></div>
 
-<p><img src="https://user-images.githubusercontent.com/1566273/36230312-42eb9d06-1197-11e8-9989-27276334aa13.png" alt="screen shot 2018-02-14 at 2 56 20 pm" /></p>
+<p><a href="https://cartodb.github.io/renderer-prototype/example/mapbox.html#eyJhIjoiY3JvcF9sb3NzXzIwMTciLCJiIjoiIiwiYyI6ImNhcnRvZ2wiLCJkIjoiaHR0cHM6Ly97dXNlcn0uY2FydG8uY29tIiwiZSI6IndpZHRoOiA1IiwiZiI6eyJsbmciOi04Ni45ODUxNDA3MDY2NjM3NCwibGF0IjotMS4xMzY4NjgzNzcyMTYxNjAzZS0xM30sImciOjAuMzUzMTQ2NzEyMTMwODk3MX0=">Example</a></p>
 
 <h3 id="point-color">Point Color</h3>
 <p>Use the <code class="highlighter-rouge">color</code> property to color features with one of CARTO GL’s <a href="LINK">supported color spaces</a>.</p>
 
 <div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
 2
-</pre></td><td class="rouge-code"><pre>width: 3
-color: hsv(0.1,1,1)
+</pre></td><td class="rouge-code"><pre>width: 5
+color: hsv(0.6,1,1)
 </pre></td></tr></tbody></table></code></pre></div></div>
-<p><img src="https://user-images.githubusercontent.com/1566273/36230948-75b88882-1199-11e8-9d60-713c1e3905e3.png" alt="screen shot 2018-02-14 at 3 12 01 pm" /></p>
+<p><a href="https://cartodb.github.io/renderer-prototype/example/mapbox.html#eyJhIjoiY3JvcF9sb3NzXzIwMTciLCJiIjoiIiwiYyI6ImNhcnRvZ2wiLCJkIjoiaHR0cHM6Ly97dXNlcn0uY2FydG8uY29tIiwiZSI6IndpZHRoOiA1XG5jb2xvcjogaHN2KDAuNiwxLDEpIiwiZiI6eyJsbmciOi05My40ODYxMjU0MzYyNzk3OSwibGF0IjozNi42OTk4MTAyNTcwODQxOH0sImciOjIuNTg3ODYwNDM1NjA4ODE5M30=">Example</a></p>
 
 <h3 id="point-stroke-width">Point Stroke Width</h3>
 
@@ -443,10 +443,10 @@ color: hsv(0.1,1,1)
 2
 3
 </pre></td><td class="rouge-code"><pre>width: 5
-color: hsv(0.1,1,1)
+color: hsv(0.6,1,1)
 strokeWidth: 1
 </pre></td></tr></tbody></table></code></pre></div></div>
-<p><img src="https://user-images.githubusercontent.com/1566273/36693430-80841cf0-1af8-11e8-969d-9effd3bd4537.png" alt="screen shot 2018-02-26 at 1 25 01 pm" /></p>
+<p><a href="https://cartodb.github.io/renderer-prototype/example/mapbox.html#eyJhIjoiY3JvcF9sb3NzXzIwMTciLCJiIjoiIiwiYyI6ImNhcnRvZ2wiLCJkIjoiaHR0cHM6Ly97dXNlcn0uY2FydG8uY29tIiwiZSI6IndpZHRoOiA1XG5jb2xvcjogaHN2KDAuNiwxLDEpXG5zdHJva2VXaWR0aDogMSIsImYiOnsibG5nIjotOTMuNDg2MTI1NDM2Mjc5NzksImxhdCI6MzYuNjk5ODEwMjU3MDg0MTh9LCJnIjoyLjU4Nzg2MDQzNTYwODgxOTN9">Example</a></p>
 
 <h3 id="point-stroke-color">Point Stroke Color</h3>
 
@@ -455,11 +455,11 @@ strokeWidth: 1
 3
 4
 </pre></td><td class="rouge-code"><pre>width: 5
-color: hsv(0.1,1,1)
+color: hsv(0.6,1,1)
 strokeWidth: 1
-strokeColor: hsv(1,1,1)
+strokeColor: hsv(1,0,1)
 </pre></td></tr></tbody></table></code></pre></div></div>
-<p><img src="https://user-images.githubusercontent.com/1566273/36693502-b2e1d0f2-1af8-11e8-907d-ce5a31e5ddfa.png" alt="screen shot 2018-02-26 at 1 26 24 pm" /></p>
+<p><a href="https://cartodb.github.io/renderer-prototype/example/mapbox.html#eyJhIjoiY3JvcF9sb3NzXzIwMTciLCJiIjoiIiwiYyI6ImNhcnRvZ2wiLCJkIjoiaHR0cHM6Ly97dXNlcn0uY2FydG8uY29tIiwiZSI6IndpZHRoOiA1XG5jb2xvcjogaHN2KDAuNiwxLDEpXG5zdHJva2VXaWR0aDogMVxuc3Ryb2tlQ29sb3I6IGhzdigxLDAsMSkiLCJmIjp7ImxuZyI6LTk1LjMxMzkxNjE5MTI2NzgyLCJsYXQiOjM3LjQ5NDk5NjQ4Mjc0NTc1fSwiZyI6Mi45Nzc3MTkwMjk3ODU2NzN9">Example</a></p>
 
 <h3 id="cluster-resolution">Cluster Resolution</h3>
 <p>Points are clustered within the defined resolution and the placement of the point is based on the properties of all points in the defined cluster resolution.</p>
@@ -469,7 +469,7 @@ strokeColor: hsv(1,1,1)
 </pre></td><td class="rouge-code"><pre>width: 5
 resolution: 5
 </pre></td></tr></tbody></table></code></pre></div></div>
-<p><img src="https://user-images.githubusercontent.com/1566273/36694680-618d0d76-1afc-11e8-8d32-b46cd8337e7f.png" alt="screen shot 2018-02-26 at 1 52 36 pm" /></p>
+<p><a href="https://cartodb.github.io/renderer-prototype/example/mapbox.html#eyJhIjoiY3JvcF9sb3NzXzIwMTciLCJiIjoiIiwiYyI6ImNhcnRvZ2wiLCJkIjoiaHR0cHM6Ly97dXNlcn0uY2FydG8uY29tIiwiZSI6IndpZHRoOiA1XG5yZXNvbHV0aW9uOiA1IiwiZiI6eyJsbmciOi05NS4zMTM5MTYxOTEyNjc4MiwibGF0IjozNy40OTQ5OTY0ODI3NDU3NX0sImciOjIuOTc3NzE5MDI5Nzg1NjczfQ==">Example</a></p>
 
 <h3 id="point-draw-order">Point Draw Order</h3>
 
@@ -479,83 +479,68 @@ resolution: 5
 
 <h2 id="color-by-value-string">Color by Value: String</h2>
 <ul>
-  <li><a href="https://github.com/CartoDB/renderer-prototype/wiki/Styling-Points#basic-syntax">Basic Syntax</a></li>
-  <li><a href="https://github.com/CartoDB/renderer-prototype/wiki/Map-Examples#unique-values">Unique Values</a></li>
-  <li><a href="https://github.com/CartoDB/renderer-prototype/wiki/Map-Examples#by-most-common-category">Most Common Category</a></li>
-  <li><a href="https://github.com/CartoDB/renderer-prototype/wiki/Map-Examples#by-attribute-value">Attribute values</a></li>
+  <li>Unique Values</li>
+  <li>Most Common</li>
+  <li>Attribute</li>
 </ul>
-
-<h3 id="basic-syntax">Basic Syntax</h3>
-
-<h4 id="acess-attributes">Acess Attributes</h4>
-<p>Whether an attribute is a string or number, append it with a <code class="highlighter-rouge">$</code> to access:</p>
-<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
-2
-</pre></td><td class="rouge-code"><pre>$category (string)
-$amount (number)
-</pre></td></tr></tbody></table></code></pre></div></div>
-<h4 id="color-by-attribute">Color by Attribute</h4>
-<p>To color features by a string, use a <code class="highlighter-rouge">ramp()</code> including the attribute name appended with a <code class="highlighter-rouge">$</code> and a <a href="https://github.com/CartoDB/CartoColor/wiki/CARTOColor-Scheme-Names">CARTOColor Qualitative Scheme</a>.</p>
-
-<p><code class="highlighter-rouge">color: ramp($attribute,colorscheme)</code></p>
 
 <h3 id="unique-values">Unique Values</h3>
 <p>The map below assigns a unique color to each category value in the <code class="highlighter-rouge">cause_descrip</code> field using a qualitative CARTOColor scheme <code class="highlighter-rouge">Prism</code>. By default, features with different <code class="highlighter-rouge">cause_descrip</code> are not aggregated together.</p>
 
 <div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
 2
-</pre></td><td class="rouge-code"><pre>width: 3
-color: ramp($cause_descrip,Prism)
+</pre></td><td class="rouge-code"><pre>width: 5
+color: ramp($commodity_name,Prism)
 </pre></td></tr></tbody></table></code></pre></div></div>
-<p><img src="https://user-images.githubusercontent.com/1566273/36232131-cc1e110c-119d-11e8-81b4-8a70cd066e5a.png" alt="screen shot 2018-02-14 at 3 39 06 pm" /></p>
+<p><a href="https://cartodb.github.io/renderer-prototype/example/mapbox.html#eyJhIjoiY3JvcF9sb3NzXzIwMTciLCJiIjoiIiwiYyI6ImNhcnRvZ2wiLCJkIjoiaHR0cHM6Ly97dXNlcn0uY2FydG8uY29tIiwiZSI6IndpZHRoOiA1XG5jb2xvcjogcmFtcCgkY29tbW9kaXR5X25hbWUsUHJpc20pIiwiZiI6eyJsbmciOi05Ni42NTI3OTQzMzU0NTkyNSwibGF0Ijo0OC4wMDcyNDM5MjcyNjEzNn0sImciOjIuOTc3NzE5MDI5Nzg1NjczfQ==">Example</a></p>
 
 <h3 id="most-common-category">Most common category</h3>
 
-<p>To color features by the most common category, you can use a <a href="https://github.com/CartoDB/renderer-prototype/wiki/Operator-Tables#metadata-operators">metadata operator</a> or an <a href="LINK">aggregation operator</a>.</p>
+<p>To color features by the most common category, you can use a metadata operatoror an aggregation operator.</p>
 
 <h4 id="metadata-operator">Metadata Operator</h4>
-<p>The map below uses the metadata operator <code class="highlighter-rouge">top</code> to retrieve the top 4 values in the <code class="highlighter-rouge">cause_descrip</code> field. Each category is colored with a unique color and all other features are colored as other.</p>
+<p>The map below uses the metadata operator <code class="highlighter-rouge">top</code> to retrieve the top 4 values in the <code class="highlighter-rouge">commodity_name</code> field. Each category is colored with a unique color and all other features are colored as other.</p>
 
 <div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
 2
-</pre></td><td class="rouge-code"><pre>width: 3
-color: ramp(top($cause_descrip,4),Prism)
+</pre></td><td class="rouge-code"><pre>width: 5
+color: ramp(top($commodity_name,5),Prism)
 </pre></td></tr></tbody></table></code></pre></div></div>
-<p><img src="https://user-images.githubusercontent.com/1566273/36280954-32d5a660-1259-11e8-9ed7-39bd970ef7cc.png" alt="screen shot 2018-02-15 at 2 04 07 pm" /></p>
+<p><a href="https://cartodb.github.io/renderer-prototype/example/mapbox.html#eyJhIjoiY3JvcF9sb3NzXzIwMTciLCJiIjoiIiwiYyI6ImNhcnRvZ2wiLCJkIjoiaHR0cHM6Ly97dXNlcn0uY2FydG8uY29tIiwiZSI6IndpZHRoOiA1XG5jb2xvcjogcmFtcCh0b3AoJGNvbW1vZGl0eV9uYW1lLDUpLFByaXNtKVxuIiwiZiI6eyJsbmciOi05Ni4xMTY5MjM2NzkzNDc3OSwibGF0Ijo0Ny41NTIxNjA5MDU5OTIxMX0sImciOjMuMDY4NDU0MTIwMzM3NjI4OH0=">Example</a></p>
 
 <h4 id="aggregation-operator">Aggregation Operator</h4>
-<p>The map below uses the aggregation operator <code class="highlighter-rouge">MODE</code> coloring features by the mode of the <code class="highlighter-rouge">cause_descrip</code> field.</p>
+<p>The map below uses the aggregation operator <code class="highlighter-rouge">MODE</code> coloring features by the mode of the <code class="highlighter-rouge">commodity_name</code> field.</p>
 
 <div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
 2
-</pre></td><td class="rouge-code"><pre>width: 3
-color: ramp(MODE($cause_descrip),Prism)
+</pre></td><td class="rouge-code"><pre>width: 5
+color: ramp(MODE($commodity_name),Prism)
 </pre></td></tr></tbody></table></code></pre></div></div>
-<p><img src="https://user-images.githubusercontent.com/1566273/36281190-fd346770-1259-11e8-9353-ef35fff451d3.png" alt="screen shot 2018-02-15 at 2 09 54 pm" /></p>
+<p><a href="https://cartodb.github.io/renderer-prototype/example/mapbox.html#eyJhIjoiY3JvcF9sb3NzXzIwMTciLCJiIjoiIiwiYyI6ImNhcnRvZ2wiLCJkIjoiaHR0cHM6Ly97dXNlcn0uY2FydG8uY29tIiwiZSI6IndpZHRoOiA1XG5jb2xvcjogcmFtcChNT0RFKCRjb21tb2RpdHlfbmFtZSksUHJpc20pXG4iLCJmIjp7ImxuZyI6LTk2LjExNjkyMzY3OTM0Nzc5LCJsYXQiOjQ3LjU1MjE2MDkwNTk5MjExfSwiZyI6My4wNjg0NTQxMjAzMzc2Mjg4fQ==">Example</a></p>
 
 <h3 id="attribute-values">Attribute Values</h3>
 
-<p>To map colors to particular categories, use the <a href="https://github.com/CartoDB/renderer-prototype/wiki/Operator-Tables#classification-operators">classification operator</a> <code class="highlighter-rouge">buckets</code>.</p>
+<p>To map colors to particular categories, use the classification operator <code class="highlighter-rouge">buckets</code>.</p>
 
 <p>The map below colors fires that were caused by <code class="highlighter-rouge">Lightning</code> or <code class="highlighter-rouge">Arson</code> and all other categories are colored as other.</p>
 
 <div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
 2
-</pre></td><td class="rouge-code"><pre>width: 3
-color: ramp(buckets($cause_descrip,"Lightning","Arson"),Prism)
+</pre></td><td class="rouge-code"><pre>width: 5
+color: ramp(buckets($commodity_name,"SOYBEANS","RICE","WHEAT"),Prism)
 </pre></td></tr></tbody></table></code></pre></div></div>
-<p><img src="https://user-images.githubusercontent.com/1566273/36281906-9bc451c8-125c-11e8-872c-791b7e47a514.png" alt="screen shot 2018-02-15 at 2 29 01 pm" /></p>
+<p><a href="https://cartodb.github.io/renderer-prototype/example/mapbox.html#eyJhIjoiY3JvcF9sb3NzXzIwMTciLCJiIjoiIiwiYyI6ImNhcnRvZ2wiLCJkIjoiaHR0cHM6Ly97dXNlcn0uY2FydG8uY29tIiwiZSI6IndpZHRoOiA1XG5jb2xvcjogcmFtcChidWNrZXRzKCRjb21tb2RpdHlfbmFtZSxcIlNPWUJFQU5TXCIsXCJSSUNFXCIsXCJXSEVBVFwiKSxQcmlzbSlcbiIsImYiOnsibG5nIjotOTYuMTE2OTIzNjc5MzQ3NzksImxhdCI6NDcuNTUyMTYwOTA1OTkyMTF9LCJnIjozLjA2ODQ1NDEyMDMzNzYyODh9">Example</a></p>
 
 <h2 id="color-and-size-by-value-numbers">Color and Size by Value: Numbers</h2>
 <p>There are a variety of ways to symbolize points using numeric attributes.</p>
 
 <ul>
-  <li><a href="https://github.com/CartoDB/renderer-prototype/wiki/Map-Examples#classed-color">Classed color</a></li>
-  <li><a href="https://github.com/CartoDB/renderer-prototype/wiki/Map-Examples#classed-size">Classed size</a></li>
-  <li><a href="https://github.com/CartoDB/renderer-prototype/wiki/Map-Examples#unclassed-color">Unclassed color</a></li>
-  <li><a href="https://github.com/CartoDB/renderer-prototype/wiki/Map-Examples#unlcassed-size">Unlcassed size</a></li>
-  <li><a href="https://github.com/CartoDB/renderer-prototype/wiki/Styling-Points#manually-classed-color">Manual Classed Color</a></li>
-  <li><a href="https://github.com/CartoDB/renderer-prototype/wiki/Styling-Points#manually-classed-size">Manual Classed Size</a></li>
+  <li>Classed color</li>
+  <li>Classed size</li>
+  <li>Unclassed color</li>
+  <li>Unlcassed size</li>
+  <li>Manual Classed Color</li>
+  <li>Manual Classed Size</li>
 </ul>
 
 <h3 id="classed-color">Classed Color</h3>

@@ -442,11 +442,10 @@
 <p>The main keys to keep in mind about this algorithm and our implementation are:</p>
 <ul>
   <li>We allow a request every a certain time period
-```
-If an endpoint has a limit of 5 requests per second:</li>
-  <li>you will have a request available every 200ms</li>
-  <li>if you spend all the available requests, you will need to wait 200ms to have another available request, instead of 1 s
-```</li>
+    <div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+</pre></td><td class="rouge-code"><pre>If an endpoint has a limit of 5 requests per second, you will have a request available every 200ms and when you spend all the available requests, you will need to wait 200ms to have another available request, instead of 1 second
+</pre></td></tr></tbody></table></code></pre></div>    </div>
+  </li>
   <li>Most of the endpoints are limited per second
     <div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
 </pre></td><td class="rouge-code"><pre>If an endpoint has a limit of 5 requests per second, after a second without requests, you will have at least 5 available requests
@@ -508,7 +507,7 @@ If an endpoint has a limit of 5 requests per second:</li>
       <td style="text-align: right">10</td>
     </tr>
     <tr>
-      <td style="text-align: left">GET  /api/v1/map/static/center/{token}/{z}/{lat}/{lng}/{width}/{height}.{format} &lt;/br&gt; GET  /api/v1/map/static/bbox/{token}/{west},{south},{east},{north}/{width}/{height}.{format}</td>
+      <td style="text-align: left">GET  /api/v1/map/static/center/{token}/{z}/{lat}/{lng}/{width}/{height}.{format} <br /> GET  /api/v1/map/static/bbox/{token}/{west},{south},{east},{north}/{width}/{height}.{format}</td>
       <td style="text-align: right">2</td>
       <td style="text-align: right">1</td>
       <td style="text-align: right">2</td>
@@ -526,13 +525,13 @@ If an endpoint has a limit of 5 requests per second:</li>
       <td style="text-align: right">1</td>
     </tr>
     <tr>
-      <td style="text-align: left">GET  /api/v1/map/{token}/{layer}/widget/{dataviewName} &lt;/br&gt; GET  /api/v1/map/{token}/dataview/{dataviewName}</td>
+      <td style="text-align: left">GET  /api/v1/map/{token}/{layer}/widget/{dataviewName} <br /> GET  /api/v1/map/{token}/dataview/{dataviewName}</td>
       <td style="text-align: right">20</td>
       <td style="text-align: right">1</td>
       <td style="text-align: right">20</td>
     </tr>
     <tr>
-      <td style="text-align: left">GET  /{token}/{layer}/widget/{dataviewName}/search &lt;/br&gt; GET  /{token}/dataview/{dataviewName}/search</td>
+      <td style="text-align: left">GET  /{token}/{layer}/widget/{dataviewName}/search <br /> GET  /{token}/dataview/{dataviewName}/search</td>
       <td style="text-align: right">1</td>
       <td style="text-align: right">1</td>
       <td style="text-align: right">1</td>
@@ -544,10 +543,10 @@ If an endpoint has a limit of 5 requests per second:</li>
       <td style="text-align: right">1</td>
     </tr>
     <tr>
-      <td style="text-align: left">GET  /api/v1/map/{token}/{z}/{x}/{y}@{scale_factor}?x.{format} &lt;/br&gt; GET  /api/v1/map/{token}/{z}/{x}/{y}.{format} &lt;/br&gt; GET  /api/v1/map/{token}/{layer}/{z}/{x}/{y}.{format}</td>
-      <td style="text-align: right">120&lt;/br&gt; 1200</td>
-      <td style="text-align: right">1&lt;/br&gt; 60</td>
-      <td style="text-align: right">120&lt;/br&gt; 600</td>
+      <td style="text-align: left">GET  /api/v1/map/{token}/{z}/{x}/{y}@{scale_factor}?x.{format} <br /> GET  /api/v1/map/{token}/{z}/{x}/{y}.{format} <br /> GET  /api/v1/map/{token}/{layer}/{z}/{x}/{y}.{format}</td>
+      <td style="text-align: right">120<br /> 1200</td>
+      <td style="text-align: right">1<br /> 60</td>
+      <td style="text-align: right">120<br /> 600</td>
     </tr>
     <tr>
       <td style="text-align: left">GET  /api/v1/map/{token}/{layer}/attributes/{fid}</td>
@@ -574,7 +573,7 @@ If an endpoint has a limit of 5 requests per second:</li>
       <td style="text-align: right">15</td>
     </tr>
     <tr>
-      <td style="text-align: left">POST /api/v1/map/named/{template_id} &lt;/br&gt; GET  /api/v1/map/named/{template_id}/jsonp</td>
+      <td style="text-align: left">POST /api/v1/map/named/{template_id} <br /> GET  /api/v1/map/named/{template_id}/jsonp</td>
       <td style="text-align: right">2</td>
       <td style="text-align: right">1</td>
       <td style="text-align: right">2</td>
@@ -619,7 +618,7 @@ If an endpoint has a limit of 5 requests per second:</li>
       <td style="text-align: right">8</td>
     </tr>
     <tr>
-      <td style="text-align: left">GET  /api/v1/map/static/center/{token}/{z}/{lat}/{lng}/{width}/{height}.{format} &lt;/br&gt; GET  /api/v1/map/static/bbox/{token}/{west},{south},{east},{north}/{width}/{height}.{format}</td>
+      <td style="text-align: left">GET  /api/v1/map/static/center/{token}/{z}/{lat}/{lng}/{width}/{height}.{format} <br /> GET  /api/v1/map/static/bbox/{token}/{west},{south},{east},{north}/{width}/{height}.{format}</td>
       <td style="text-align: right">2</td>
       <td style="text-align: right">1</td>
       <td style="text-align: right">2</td>
@@ -637,13 +636,13 @@ If an endpoint has a limit of 5 requests per second:</li>
       <td style="text-align: right">1</td>
     </tr>
     <tr>
-      <td style="text-align: left">GET  /api/v1/map/{token}/{layer}/widget/{dataviewName} &lt;/br&gt; GET  /api/v1/map/{token}/dataview/{dataviewName}</td>
+      <td style="text-align: left">GET  /api/v1/map/{token}/{layer}/widget/{dataviewName} <br /> GET  /api/v1/map/{token}/dataview/{dataviewName}</td>
       <td style="text-align: right">18</td>
       <td style="text-align: right">1</td>
       <td style="text-align: right">18</td>
     </tr>
     <tr>
-      <td style="text-align: left">GET  /{token}/{layer}/widget/{dataviewName}/search &lt;/br&gt; GET  /{token}/dataview/{dataviewName}/search</td>
+      <td style="text-align: left">GET  /{token}/{layer}/widget/{dataviewName}/search <br /> GET  /{token}/dataview/{dataviewName}/search</td>
       <td style="text-align: right">1</td>
       <td style="text-align: right">1</td>
       <td style="text-align: right">1</td>
@@ -655,10 +654,10 @@ If an endpoint has a limit of 5 requests per second:</li>
       <td style="text-align: right">1</td>
     </tr>
     <tr>
-      <td style="text-align: left">GET  /api/v1/map/{token}/{z}/{x}/{y}@{scale_factor}?x.{format} &lt;/br&gt; GET  /api/v1/map/{token}/{z}/{x}/{y}.{format} &lt;/br&gt; GET  /api/v1/map/{token}/{layer}/{z}/{x}/{y}.{format}</td>
-      <td style="text-align: right">100&lt;/br&gt; 1000</td>
-      <td style="text-align: right">1&lt;/br&gt; 60</td>
-      <td style="text-align: right">100&lt;/br&gt; 500</td>
+      <td style="text-align: left">GET  /api/v1/map/{token}/{z}/{x}/{y}@{scale_factor}?x.{format} <br /> GET  /api/v1/map/{token}/{z}/{x}/{y}.{format} <br /> GET  /api/v1/map/{token}/{layer}/{z}/{x}/{y}.{format}</td>
+      <td style="text-align: right">100<br /> 1000</td>
+      <td style="text-align: right">1<br /> 60</td>
+      <td style="text-align: right">100<br /> 500</td>
     </tr>
     <tr>
       <td style="text-align: left">GET  /api/v1/map/{token}/{layer}/attributes/{fid}</td>
@@ -685,7 +684,7 @@ If an endpoint has a limit of 5 requests per second:</li>
       <td style="text-align: right">12</td>
     </tr>
     <tr>
-      <td style="text-align: left">POST /api/v1/map/named/{template_id} &lt;/br&gt; GET  /api/v1/map/named/{template_id}/jsonp</td>
+      <td style="text-align: left">POST /api/v1/map/named/{template_id} <br /> GET  /api/v1/map/named/{template_id}/jsonp</td>
       <td style="text-align: right">2</td>
       <td style="text-align: right">1</td>
       <td style="text-align: right">2</td>
@@ -730,7 +729,7 @@ If an endpoint has a limit of 5 requests per second:</li>
       <td style="text-align: right">2</td>
     </tr>
     <tr>
-      <td style="text-align: left">GET  /api/v1/map/static/center/{token}/{z}/{lat}/{lng}/{width}/{height}.{format} &lt;/br&gt; GET  /api/v1/map/static/bbox/{token}/{west},{south},{east},{north}/{width}/{height}.{format}</td>
+      <td style="text-align: left">GET  /api/v1/map/static/center/{token}/{z}/{lat}/{lng}/{width}/{height}.{format} <br /> GET  /api/v1/map/static/bbox/{token}/{west},{south},{east},{north}/{width}/{height}.{format}</td>
       <td style="text-align: right">1</td>
       <td style="text-align: right">1</td>
       <td style="text-align: right">1</td>
@@ -748,13 +747,13 @@ If an endpoint has a limit of 5 requests per second:</li>
       <td style="text-align: right">1</td>
     </tr>
     <tr>
-      <td style="text-align: left">GET  /api/v1/map/{token}/{layer}/widget/{dataviewName} &lt;/br&gt; GET  /api/v1/map/{token}/dataview/{dataviewName}</td>
+      <td style="text-align: left">GET  /api/v1/map/{token}/{layer}/widget/{dataviewName} <br /> GET  /api/v1/map/{token}/dataview/{dataviewName}</td>
       <td style="text-align: right">1</td>
       <td style="text-align: right">1</td>
       <td style="text-align: right">1</td>
     </tr>
     <tr>
-      <td style="text-align: left">GET  /{token}/{layer}/widget/{dataviewName}/search &lt;/br&gt; GET  /{token}/dataview/{dataviewName}/search</td>
+      <td style="text-align: left">GET  /{token}/{layer}/widget/{dataviewName}/search <br /> GET  /{token}/dataview/{dataviewName}/search</td>
       <td style="text-align: right">1</td>
       <td style="text-align: right">1</td>
       <td style="text-align: right">1</td>
@@ -766,10 +765,10 @@ If an endpoint has a limit of 5 requests per second:</li>
       <td style="text-align: right">1</td>
     </tr>
     <tr>
-      <td style="text-align: left">GET  /api/v1/map/{token}/{z}/{x}/{y}@{scale_factor}?x.{format} &lt;/br&gt; GET  /api/v1/map/{token}/{z}/{x}/{y}.{format} &lt;/br&gt; GET  /api/v1/map/{token}/{layer}/{z}/{x}/{y}.{format}</td>
-      <td style="text-align: right">30&lt;/br&gt; 150</td>
-      <td style="text-align: right">1&lt;/br&gt; 60</td>
-      <td style="text-align: right">30&lt;/br&gt; 75</td>
+      <td style="text-align: left">GET  /api/v1/map/{token}/{z}/{x}/{y}@{scale_factor}?x.{format} <br /> GET  /api/v1/map/{token}/{z}/{x}/{y}.{format} <br /> GET  /api/v1/map/{token}/{layer}/{z}/{x}/{y}.{format}</td>
+      <td style="text-align: right">30<br /> 150</td>
+      <td style="text-align: right">1<br /> 60</td>
+      <td style="text-align: right">30<br /> 75</td>
     </tr>
     <tr>
       <td style="text-align: left">GET  /api/v1/map/{token}/{layer}/attributes/{fid}</td>
@@ -796,7 +795,7 @@ If an endpoint has a limit of 5 requests per second:</li>
       <td style="text-align: right">4</td>
     </tr>
     <tr>
-      <td style="text-align: left">POST /api/v1/map/named/{template_id} &lt;/br&gt; GET  /api/v1/map/named/{template_id}/jsonp</td>
+      <td style="text-align: left">POST /api/v1/map/named/{template_id} <br /> GET  /api/v1/map/named/{template_id}/jsonp</td>
       <td style="text-align: right">1</td>
       <td style="text-align: right">1</td>
       <td style="text-align: right">1</td>
@@ -837,13 +836,13 @@ If an endpoint has a limit of 5 requests per second:</li>
   </thead>
   <tbody>
     <tr>
-      <td style="text-align: left">GET /api/v2/sql &lt;/br&gt; POST /api/v2/sql</td>
+      <td style="text-align: left">GET /api/v2/sql <br /> POST /api/v2/sql</td>
       <td style="text-align: right">50</td>
       <td style="text-align: right">1</td>
       <td style="text-align: right">50</td>
     </tr>
     <tr>
-      <td style="text-align: left">GET /api/v2/sql.{format} &lt;/br&gt; POST /api/v2/sql.{format}</td>
+      <td style="text-align: left">GET /api/v2/sql.{format} <br /> POST /api/v2/sql.{format}</td>
       <td style="text-align: right">2</td>
       <td style="text-align: right">1</td>
       <td style="text-align: right">2</td>
@@ -882,13 +881,13 @@ If an endpoint has a limit of 5 requests per second:</li>
   </thead>
   <tbody>
     <tr>
-      <td style="text-align: left">GET /api/v2/sql &lt;/br&gt; POST /api/v2/sql</td>
+      <td style="text-align: left">GET /api/v2/sql <br /> POST /api/v2/sql</td>
       <td style="text-align: right">30</td>
       <td style="text-align: right">1</td>
       <td style="text-align: right">30</td>
     </tr>
     <tr>
-      <td style="text-align: left">GET /api/v2/sql.{format} &lt;/br&gt; POST /api/v2/sql.{format}</td>
+      <td style="text-align: left">GET /api/v2/sql.{format} <br /> POST /api/v2/sql.{format}</td>
       <td style="text-align: right">2</td>
       <td style="text-align: right">1</td>
       <td style="text-align: right">2</td>
@@ -927,13 +926,13 @@ If an endpoint has a limit of 5 requests per second:</li>
   </thead>
   <tbody>
     <tr>
-      <td style="text-align: left">GET /api/v2/sql &lt;/br&gt; POST /api/v2/sql</td>
+      <td style="text-align: left">GET /api/v2/sql <br /> POST /api/v2/sql</td>
       <td style="text-align: right">2</td>
       <td style="text-align: right">1</td>
       <td style="text-align: right">2</td>
     </tr>
     <tr>
-      <td style="text-align: left">GET /api/v2/sql.{format} &lt;/br&gt; POST /api/v2/sql.{format}</td>
+      <td style="text-align: left">GET /api/v2/sql.{format} <br /> POST /api/v2/sql.{format}</td>
       <td style="text-align: right">1</td>
       <td style="text-align: right">1</td>
       <td style="text-align: right">1</td>
