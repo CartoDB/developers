@@ -1,6 +1,6 @@
 
 <div class="grid-cell grid-cell--col2 sidebar desktopTablet is-bgSoftGrey js-sidebar">
-    <ul class="u-tspace--32 grid-cell--col2 scrollable-sidebar">
+    <ul class="grid-cell--col2 scrollable-sidebar">
         {% for item in include.sidebar_data %}
         {% assign item_slug = item.filename | get_guide_slug %}
         {% assign item_name = item_slug | replace: '-', ' ' | capitalize %}

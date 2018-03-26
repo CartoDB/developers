@@ -34,8 +34,7 @@
   overflow-y: scroll;
   max-height: 100vh;
   width: 100%;
-  padding: 0px 16px;
-  padding-bottom: 52px;
+  padding: 32px 16px;
   &:not(.fixed-top){
     max-width: unset;
   }
