@@ -23,6 +23,7 @@ function createLinkElement(classes, linkURL, text){
     var element = document.createElement("A");
     element.className = classes;
     element.href = linkURL;
+    element.title = text;
     var textNode = document.createTextNode(text);
     element.appendChild(textNode);
     return element;
@@ -30,6 +31,7 @@ function createLinkElement(classes, linkURL, text){
 
 function createListElement(child){
     var element = document.createElement("LI");
+    element.classList.add("one-line--ellipsis")
     element.appendChild(child);
     return element;
 }
