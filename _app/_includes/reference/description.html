@@ -1,10 +1,10 @@
 {% for children in include.desc %}
 	 {% include reference/description_detail.html d = children %}
-	 {% if children.children != empty %}
-	 	<p>
+	 {% if children.children %}
+	 <p>
 	    {% for description in children.children %}
 	      {% include reference/description_detail.html d = description %}
-	    {% endfor %}
-	    </p>
+	    {% endfor %}	
+	</p>
 	{% endif %}
-{% endfor %} 
+{% endfor %}

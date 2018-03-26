@@ -1,4 +1,13 @@
-<nav class="sidebar-nav list--level1 u-tspace--8 u-lspace--16">
+<nav class="sidebar-nav sidebar-scrolleable list--level1 u-tspace--8 u-lspace--16">
+	{% assign tech = page.path | split: '/' | first %}
+	{% assign items = site.data[{{tech}}]._data.autodoc | filter_apitag %}
+    <!-- Sorting items depending on technology -->
+	{% if tech == 'carto-js' %}
+		{% assign items_sorted = items | sort_items %}
+	{% elsif tech == 'carto-gl' %}
+		{% assign items_sorted = items | sort_items_cartogl %}
+	{% endif %}
+	{% if tech == 'carto-js' %}
 	<h5 class="u-tspace--8"><a class="sidebar-title title is-small is-bold" href="#intro">Topics</a></h5>
 	<ul class="sidebar-list list--level2">               
 		<li class="u-lspace--12"><a class="text is-small is-txtBaseGrey is-regular" href="#introduction">Introduction</a></li>
@@ -7,9 +16,8 @@
 		<li class="u-lspace--12"><a class="text is-small is-txtBaseGrey is-regular" href="#loading-the-library">Loading the library</a></li>
 		<li class="u-lspace--12"><a class="text is-small is-txtBaseGrey is-regular" href="#errors">Error handling</a></li>
     </ul>
-	{% assign tech = page.path | split: '/' | first %}
-    {% assign items = site.data[{{tech}}]._data.autodoc | filter_apitag %}
-    {% assign items_sorted = items | sort_items %}
+	{% endif %}
+
 
 	{% for item in items_sorted %}
     	{% if item.kind == 'typedef' %}

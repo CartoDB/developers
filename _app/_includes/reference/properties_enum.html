@@ -13,7 +13,8 @@
         <tr>
             <td class="tdParams"><span class="params">{{ prop.name }}</span></td>
             <td class="tdParams">
-                <span class="params--light">string</span>
+                <code>string</code>
+                {% include reference/type.html t=param.type%}
                 <p class="text is-small u-tspace--4">{{ prop.description.children[0].children[0].value }}</p>
             </td>
         </tr>

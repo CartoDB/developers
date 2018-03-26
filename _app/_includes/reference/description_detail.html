@@ -1,5 +1,7 @@
 {% if include.d.type == 'text' %}
 	{{include.d.value}}
+{% elsif include.d.type == 'strong' %}
+	<strong>{{include.d.children[0].value}}</strong>
 {% elsif include.d.type == 'link' %}
     {% if include.d.url contains 'http' %}
     	<a href="{{ include.d.url}}" target= "_blank" class="is-semibold is-DocsGreen">{{ include.d.children[0].value }}</a>
@@ -20,4 +22,16 @@
 	{% endif %}
 {% elsif include.d.type == 'html' %}
 	{{ include.d.value }}
+{% elsif include.d.type == 'paragraph' %}
+	{% for item in include.d %}
+		{% include reference/description.html desc = item %}
+	{% endfor %}
+{% elsif include.d.type == 'list' %}
+	<ul>
+	{% for c in include.d.children %}
+		{% if c.type == 'listItem' %}
+		<li>{% include reference/description.html desc=c.children %}</li>
+		{% endif %}
+	{% endfor %}
+	</ul>
 {% endif %}

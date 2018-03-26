@@ -14,6 +14,7 @@
 {% assign item_events = "" %}
 {% assign item_events = include.item.tags | where: 'title', 'fires'%}
 {% assign events = items | where: 'kind', 'event' %}
+{% if tech == 'carto-js' %}
 {% if item_events != empty %}
     <h5 class="is-regular u-tspace--12 sidebar-category">Events</h5>
     <ul class="sidebar-list list--level2">
@@ -28,10 +29,16 @@
     {% endfor %}
     </ul>
 {% endif %}
+{% endif %}
 
 
 {% assign methods = "" %}
-{% assign methods =  items | get_methods: item %}
+<!-- Sorting items depending on technology -->
+{% if tech == 'carto-js' %}
+    {% assign methods =  items | get_methods: include.item %}
+{% elsif tech == 'carto-gl' %}
+    {% assign methods =  items | get_methods_cartogl: include.item %}
+{% endif %}
 {% if methods != empty %}
     <h5 class="is-regular u-tspace--12 sidebar-category">Methods</h5>
     <ul class="sidebar-list list--level2">

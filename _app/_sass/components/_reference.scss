@@ -11,6 +11,7 @@
 	padding: 0 24px;
 	width: 50%;
 	margin-bottom: 12px;
+	@include is-caption;
 	&:last-child {
 		margin-bottom: 0;
 	}
@@ -66,6 +67,10 @@
 		@include is-caption();
 		@include is-regular();
 	}
+
+	strong {
+		@include is-bold();
+	}
 }
 
 .content-reference {
@@ -80,6 +85,36 @@
   		padding: 12px;
   		background-color: #F9F9F9;
   	}
+
+  	ul {
+	    @include text();
+	    @include is-body();
+	    color: $base-grey;
+	    list-style: disc;
+	    line-height: 32px;
+	    list-style-position: inside;
+	    margin: 24px 16px;
+	}
+
+	ol {
+	    @include text();
+	    @include is-body();
+	    color: $base-grey;
+	    list-style: decimal;
+	    line-height: 32px;
+	    list-style-position: inside;
+	    margin: 24px 16px;
+	 }
+
+	li {
+	    @include text();
+	    @include is-caption();
+	    color: $base-grey;
+	    p {
+	    	display: inline;
+	    	margin-bottom: 12px;
+	    }
+	}
 }
 
 .wrap-block-collapsed {

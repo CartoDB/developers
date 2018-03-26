@@ -1,7 +1,6 @@
 {% assign item_events = "" %}
 {% assign item_events = include.item.tags | where: 'title', 'fires'%}
-{% assign memberof_tag = include.item.tags | where: 'title', 'memberof' | first %}
-
+{% assign memberof_tag = "" %}
 <!-- EVENTS -->
 {% if item_events != empty %}
 <div class="wrap-block">
@@ -9,8 +8,9 @@
         <h3>Events</h3>
     </div>
 </div>
-{% for item_event in item_events %}
 
+{% for item_event in item_events %}
+  {% assign memberof_tag = include.item.tags | where: 'title', 'memberof' | first %}
   {% assign event = events | where: 'name', item_event.description | first %}
 
   {% if event.size > 0 %}
@@ -71,12 +71,17 @@
     </div>
     
     {% else %}
-
+    {% assign memberof_tag = include.item.tags | where: 'title', 'memberof' | first %}
+    <!-- Format ID -->
+    {% capture id_dot_event %}{{item_event.description}}{% endcapture %}
+    {% capture id_event %}{{ id_dot_event | remove: '.' | downcase }}{% endcapture %}
+    <!-- End Format ID -->
     <div class="wrap-block">
         <div class="reference-block">
-            <h4>{{ item_event.description }}</h4>
+            <a href="#{{ id_event }}" class="title is-caption is-semibold is-DocsGreen">
+                <code>{{ item_event.description }}</code>
+            </a>
         </div>
-
         <div class="console-block u-tspace--24 desktop">
         </div>
     </div>
