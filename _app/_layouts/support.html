@@ -8,8 +8,9 @@
 
    <div class="grid grid-wrapper u-vspace--48">
         
-        {% assign tech = page.path | split: '/' | first %} 
-        {% include sidebar_support.html tech=tech%}
+        {% assign tech = page.path | split: '/' | first %}
+        {% assign sidebar_data = site.data[tech]._data.sidebar_support %}
+        {% include sidebar.html sidebar_data=sidebar_data section="support" tech=tech%}
 
         <div class="grid-cell grid-cell--col8 content-guide grid-cell--col12--tablet is-borderLeft">
             <div class="u-tspace--32 u-lspace--24">
@@ -35,8 +36,9 @@
     <!-- endbuild -->
 
 
-    <!-- build:js(.tmp) {{ site.baseurl }}/js/main.js -->
+    <!-- build:js(.tmp) {{ site.baseurl }}/js/main-uiHandle.js -->
     <script src="{{ site.baseurl }}/js/main.js"></script>
+    <script src="{{ site.baseurl }}/js/uiHandle.js"></script>
     <!-- endbuild -->
     
   </body>
