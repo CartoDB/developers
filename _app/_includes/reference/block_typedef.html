@@ -1,0 +1,43 @@
+{% assign typedef_tag = include.item.tags | where: 'title', 'typedef' | first %}
+
+<div class="wrap-block wrap-block--parent">
+    <div class="content-reference reference-block--parent">
+        <!-- NAME -->
+        {% capture id %}{{ typedef_tag.name | remove: '.' | downcase }}{% endcapture %}
+        <div class="content-reference-title">
+            <h2 id="{{ id }}">{{typedef_tag.name}}</h2>
+            <span class="clip" data-clipboard-text="{{ id | prepend: '#' | prepend: page.url | prepend: site.baseurl | prepend: site.url }}">
+                {% include tags/clip.svg %}
+           </span>
+        
+        </div>
+
+        <!-- DESCRIPTION -->
+        {% include reference/description.html desc = include.item.description.children %}
+
+        <h5>Type</h5>
+        {% if typedef_tag.type == 'text' %}
+        {{ typedef_tag.value }}
+        {% elsif typedef_tag.type == 'link' %}
+          <a href="#{{ description.url | remove: '.' | downcase }}" class="is-semibold is-DocsGreen">{{ typedef_tag.children[0].value }}</a>
+        {% elsif typedef_tag.type == 'inlineCode' %}
+            <code>{{ typedef_tag.value }}</code>
+        {% else %}
+        <code>{{ typedef_tag.type.name}}</code>
+        {% endif %}
+
+        <!-- PROPERTIES -->
+        {% include reference/properties.html props=include.item.properties %}
+
+    </div>
+
+    <div class="console-block console-block--parent u-tspace--24 {% if include.item.examples == empty %}desktop{% endif %}">
+
+        {% if include.item.examples != empty %}
+        {% for example in include.item.examples %}
+            {% include reference/example.html id=id example=example index=forloop.index %}
+        {% endfor %}
+        {% endif %}
+
+    </div>
+</div>

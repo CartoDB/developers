@@ -1,0 +1,59 @@
+{% if include.params != empty %}
+{% if include.options %}
+    <h5>Options</h5>
+{% else %}
+    <h5>Parameters</h5>
+{% endif %}
+<div class="paramsTable-wrapper">
+<table class="paramsTable">
+    <thead>
+        <tr>
+            <th><span class="title is-caption is-regular">Name</span></th>
+            <th><span class="title is-caption is-regular">Description</span></th>
+        </tr>
+    </thead>
+    <tbody>
+
+    {% for param in include.params %}
+    <!-- Remove nulls in params hack -->
+    {% unless param.name contains "null" %}
+    <!-- End of remove nulls in params hack -->
+        <tr>
+            <td class="tdParams"><span class="params">{{ param.name }}</span></td>
+            <td class="tdParams{% if param.properties %} tdParams--noPadding{% endif %}">
+            {% if param.type.type == 'OptionalType'%}
+                <p class="u-lspace--12 u-rspace--12">(Optional)</p>
+            {% endif %}
+
+            {% if param.properties %}
+              {% include reference/subparams.html subparams=param.properties%}
+            {% else %}
+                <!-- Remove nulls in params hack -->
+                {% if include.params.last.name contains "null" %}
+                
+                    {% if include.params.last.type.type == 'TypeApplication' %}
+                        <p>
+                            {{include.params.last.type.expression.name}}
+                            <span class="params--light">{{ include.params.last.type.applications[0].name }}</span>
+                        </p>
+                    {% else %}
+                        {% include reference/type.html t=include.params.last.type %}
+                    {% endif %}
+                    {% if include.params.last.description.children[0].children[0].value %}
+                        <p>{{ include.params.last.description.children[0].children[0].value }}</p>
+                    {% endif %}
+                {% else %}
+                    {% include reference/type.html t=param.type%}
+                    <p>{{ param.description.children[0].children[0].value }}</p>
+                {% endif %}
+                <!-- End of remove nulls in params hack -->
+            {% endif %}
+            </td>
+        </tr>
+
+    {% endunless %}
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endif %}

@@ -1,0 +1,14 @@
+{% assign tech = page.path | split: '/' | first %} 
+{% assign items = site.data[{{tech}}]._data.autodoc | filter_apitag %}
+{% assign events = items | where: 'kind', 'event' %}
+{% assign items_sorted = items | sort_items %}
+
+{% for item in items_sorted %}
+    {% if item.kind == 'typedef' %}
+        {% include reference/block_typedef.html item = item %}
+    {% elsif item.kind == 'enum' %}
+       {% include reference/block_enum.html item = item %}
+    {% else %}
+        {% include reference/block_class.html item = item %}
+    {% endif %}
+{% endfor %}

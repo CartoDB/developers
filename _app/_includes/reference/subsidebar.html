@@ -1,0 +1,48 @@
+{% assign memberof_tag = include.item.tags | where: 'title', 'memberof' | first %}
+
+<!-- Format ID -->
+{% capture id_dot %}{% if memberof_tag.description.size > 0 %}{{ memberof_tag.description }}{% endif %}{{include.item.name}}{% endcapture %}
+{% capture id %}{{ id_dot | remove: '.' | downcase }}{% endcapture %}
+<!-- End Format ID -->
+
+<h5 class="u-tspace--32">
+  	<a class="title is-small is-bold u-ellipsis" href="#{{id}}">{% if memberof_tag.description.size > 0 %}{{memberof_tag.description }}.{% endif %}{{include.item.name}}</a>
+</h5>
+
+
+{% assign items = site.data[{{tech}}]._data.autodoc | filter_apitag %}
+{% assign item_events = "" %}
+{% assign item_events = include.item.tags | where: 'title', 'fires'%}
+{% assign events = items | where: 'kind', 'event' %}
+{% if item_events != empty %}
+    <h5 class="is-regular u-tspace--12 sidebar-category">Events</h5>
+    <ul class="sidebar-list list--level2">
+    {% for item_event in item_events %}
+        <!-- Format ID -->
+        {% assign event = events | where: 'name', item_event.description | first %}
+        {% capture id_dot %}{{ memberof_tag.description }}{{include.item.name}}{{event.name}}{% endcapture %}
+        {% capture id %}{{ id_dot | remove: '.' | downcase }}{% endcapture %}
+        <!-- End Format ID -->
+
+        <li class="u-lspace--12"><a class="text is-small is-txtBaseGrey is-regular" href="#{{id}}">{{ event.name }}</a></li>
+    {% endfor %}
+    </ul>
+{% endif %}
+
+
+{% assign methods = "" %}
+{% assign methods =  items | get_methods: item %}
+{% if methods != empty %}
+    <h5 class="is-regular u-tspace--12 sidebar-category">Methods</h5>
+    <ul class="sidebar-list list--level2">
+    {% for method in methods %}
+        <!-- Format ID -->
+        {% capture id_dot %}{{ memberof_tag.description }}{{include.item.name}}{{method.name}}{% endcapture %}
+        {% capture id %}{{ id_dot | remove: '.' | downcase }}{% endcapture %}
+        <!-- End Format ID -->
+
+		<li class="u-lspace--12"><a class="text is-small is-txtBaseGrey is-regular" href="#{{id}}">{{ method.name }}</a></li>
+    {% endfor %}
+	</ul>
+{% endif %}
+

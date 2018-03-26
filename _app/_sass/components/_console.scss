@@ -11,18 +11,25 @@
   @media (max-width: $layout-tablet) {
     width: 50%;
   }
+  // @media (min-width: 2020px) {
+  //   margin-left: 24px;
+  //   width: 54%;
+  // }
 }
 
 .console-block {
   width: calc(50% - 24px);
   z-index: 100;
   padding-left: 24px;
-  margin: 24px 0;
+  margin: 0;
   @media (max-width: $layout-mobile) {
     width: 100%;
     background-color: #2E3C43;
     padding: 16px;
   }
+  // @media (min-width: 2020px) {
+  //   width: calc(46.66% - 24px);
+  // }
   h4, p {
     font-family: $font-family-code;
     color: $white;

@@ -1,0 +1,23 @@
+{% if include.d.type == 'text' %}
+	{{include.d.value}}
+{% elsif include.d.type == 'link' %}
+    {% if include.d.url contains 'http' %}
+    	<a href="{{ include.d.url}}" target= "_blank" class="is-semibold is-DocsGreen">{{ include.d.children[0].value }}</a>
+    {% else %}
+        <a href="{{ include.d.url | prepend: '#' | remove: '.' | downcase}}" class="is-semibold is-DocsGreen">{{ include.d.children[0].value }}</a>
+    {% endif %}
+{% elsif include.d.type == 'inlineCode' %}
+	<code>{{ include.d.value }}</code>
+{% elsif include.d.type == 'code'%}
+	{% if include.d.lang == 'javascript'%}
+		{% highlight javascript %}
+				{{ include.d.value }}
+		{% endhighlight %}
+	{% else %}
+	    {% highlight html %}
+				{{ include.d.value }}
+		{% endhighlight %}
+	{% endif %}
+{% elsif include.d.type == 'html' %}
+	{{ include.d.value }}
+{% endif %}

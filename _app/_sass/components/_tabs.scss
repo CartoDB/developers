@@ -3,7 +3,8 @@
 .code-tabbar {
   background: #1F292D;
   display: flex;
-  padding: 16px 24px 0 16px;
+  padding: 6px 24px;
+  height: 48px;
 }
 
 .code-tab.is-active {
@@ -14,14 +15,12 @@
     content: "";
     display: block;
     border: 1px solid #ffffff;
-    margin-top: 16px;
-    margin-right: 10px;
+    margin-top: 8px;
   }
 }
 
 .code-tabText {
   text-transform: uppercase;
-  margin-right: 12px;
   letter-spacing: 1px;
 }
 

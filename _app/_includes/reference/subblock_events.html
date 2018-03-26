@@ -1,0 +1,88 @@
+{% assign item_events = "" %}
+{% assign item_events = include.item.tags | where: 'title', 'fires'%}
+{% assign memberof_tag = include.item.tags | where: 'title', 'memberof' | first %}
+
+<!-- EVENTS -->
+{% if item_events != empty %}
+<div class="wrap-block">
+    <div class="content-reference reference-block--title">
+        <h3>Events</h3>
+    </div>
+</div>
+{% for item_event in item_events %}
+
+  {% assign event = events | where: 'name', item_event.description | first %}
+
+  {% if event.size > 0 %}
+
+    <!-- Format ID -->
+    {% capture id_dot_event %}{{ memberof_tag.description }}{{include.item.name}}{{event.name}}{% endcapture %}
+    {% capture id_event %}{{ id_dot_event | remove: '.' | downcase }}{% endcapture %}
+    <!-- End Format ID -->
+
+    <div class="wrap-block wrap-block-collapsed">
+        <div class="content-reference">
+            {% assign event_id = event.name | remove: '.' | downcase %}
+            <div class="reference-collapsed">
+                <div class="reference-collapsed-title">
+                    <div class="content-reference-title">
+                        <h4 id="{{id_event}}">{{ event.name }}{% include reference/params_inline.html item=event %}</h4>
+                        <span class="clip" data-clipboard-text="{{ id | prepend: '#' | prepend: page.url | prepend: site.baseurl | prepend: site.url }}">
+                        {% include tags/clip.svg %}
+                        </span>
+                    </div>
+                    
+                    <div>
+                        <span class="js-collapse collapse-down">{% include tags/caret_reference_down.svg %}</span>
+                        <span class="js-collapse collapse-up">{% include tags/caret_reference_up.svg %}</span>
+                    </div>
+                </div>
+
+                <div class="reference-collapsed-info">
+                <!-- Description -->
+                {% include reference/description.html desc = event.description.children %}
+
+                <!-- Returns and Type -->
+                {% assign type =  event.tags | where: "title", "type" | first %}
+
+                {% if type.size > 0 %}
+                    <h5>Type</h5>
+                    {% if site.data.variables contains type.type.name %}
+                        <code>{{ type.type.name }}</code>
+                    {% elsif type.type.name | downcase contains 'carto' %}
+                        <a href="#{{ type.type.name | remove: '.' | downcase }}" class="is-DocsGreen">
+                            <code>{{ type.type.name }}</code>
+                        </a>
+                    {% elsif type.type.type == 'UnionType' %}
+                        {% for element in type.type.elements%}
+                            {% include reference/type.html t=element%}</br>
+                        {% endfor%}
+                    {% else %}
+                        <p>{{ type.type.name }}</p>
+                    {% endif %}
+                {% endif %}
+                </div>
+            </div>
+
+        </div>
+
+        <div class="console-block u-tspace--24 desktop">
+        </div>
+    </div>
+    
+    {% else %}
+
+    <div class="wrap-block">
+        <div class="reference-block">
+            <h4>{{ item_event.description }}</h4>
+        </div>
+
+        <div class="console-block u-tspace--24 desktop">
+        </div>
+    </div>
+
+    {% endif%}
+
+{% endfor %}
+
+{% endif %}

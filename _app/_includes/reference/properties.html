@@ -1,0 +1,36 @@
+{% if include.props != empty %}
+<h5 class="title is-small title--bPadding u-tspace--12">Properties</h5>
+<div class="paramsTable-wrapper">
+<table class="paramsTable">
+    <thead>
+        <tr>
+            <th><h5 class="title is-small is-regular">Name</h5></th>
+            <th><h5 class="title is-small is-regular">Description</h5></th>
+        </tr>
+    </thead>
+    <tbody>
+
+    {% for prop in include.props %}
+        <tr>
+            <td class="tdParams"><span class="params">{{ prop.name }}</span></td>
+            <td class="tdParams{% if prop.properties %} tdParams--noPadding{% endif %}">
+                {% if prop.properties %}
+                  {% include reference/subparams.html subparams=prop.properties%}
+                {% else %}
+                    {% if prop.type.type == 'TypeApplication' %}
+                        {% include reference/type.html t=prop.type %}
+                    {% elsif prop.type.type == 'UnionType'%}
+                        <code>{{ prop.type.elements | map: "name" | join: '|' }}<code>
+                    {% else %}
+                        {% include reference/type.html t=prop.type %}
+                    {% endif %}
+                    {% include reference/description.html desc =prop.description.children %}
+                {% endif %}
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endif %}
+
