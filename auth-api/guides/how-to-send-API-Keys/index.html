@@ -18,7 +18,7 @@
   <meta name="description" content="Documentation - CARTO
 ">
 
-  <link rel="stylesheet" href="/documentation/css/main.cffb4e4c.css">
+  <link rel="stylesheet" href="/documentation/css/main.c9e4cbaf.css">
   <link rel="canonical" href="https://carto.com/documentation/auth-api/guides/how-to-send-API-Keys/">
   <link rel="alternate" type="application/rss+xml" title="Documentation — CARTO" href="https://carto.com/documentation/feed.xml">
 
@@ -367,51 +367,52 @@
    
 
    <div class="grid grid-wrapper u-vspace--48">
-    
          
         
-            
-            
+        
 <div class="grid-cell grid-cell--col2 sidebar desktopTablet is-bgSoftGrey js-sidebar">
     <ul class="grid-cell--col2 scrollable-sidebar">
         
         
         
             <li class="u-vspace--24">
+                
                 <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/auth-api/guides/CARTO-Authorization/">Carto authorization</a>
             </li>
         
         
         
             <li class="u-vspace--24">
+                
                 <a class="title is-caption is-txtGuidesGrey is-current js-selectedElement" href="/documentation/auth-api/guides/how-to-send-API-Keys/">How to send api keys</a>
             </li>
         
         
         
             <li class="u-vspace--24">
+                
                 <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/auth-api/guides/types-of-API-Keys/">Types of api keys</a>
             </li>
         
         
         
             <li class="u-vspace--24">
+                
                 <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/auth-api/guides/general-considerations/">General considerations</a>
             </li>
         
     </ul>
 </div>
-        
 
         <div class="grid-cell grid-cell--col8 content-guide grid-cell--col12--tablet is-borderLeft">
             <div class="u-tspace--32 u-lspace--24">
                 <h2 id="how-to-send-api-keys">How to send API Keys</h2>
 
-<p>A Carto API Key is physically a token/code of 40 random alphanumeric characters.</p>
+<p>A Carto API Key is physically a token/code of 12+ random alphanumeric characters.</p>
 
-<p>You can pass in the API Key to our APIs either by using the HTTP Basic Authentication header or by sending an api_key parameter via the query string or request body.</p>
+<p>You can pass in the API Key to our APIs either by using the <a href="https://en.wikipedia.org/wiki/Basic_access_authentication">HTTP Basic authentication</a> header or by sending an <code class="highlighter-rouge">api_key</code> parameter via the query string or request body.</p>
 
-<p>Tip: If you use our client library Carto.js, you only need to follow the authentication section and we will handle API Keys automatically for you.</p>
+<p>Tip: If you use our client library Carto.js, you only need to follow the authorization section and we will handle API Keys automatically for you.</p>
 
 <p>The examples shown to illustrate the different methods of how to send API Keys, use the following parameters:</p>
 
@@ -423,53 +424,50 @@
 
 <h3 id="http-basic-authentication">HTTP Basic Authentication</h3>
 
-<p>Basic Access Authentication is the simplest technique of handling access control and authentication in a standardized way. It consists essentially of an HTTP Authorization Basic header followed by the user credentials (username and password) encoded using base64.</p>
+<p>Basic Access Authentication is the simplest technique of handling access control and authorization in a standardized way. It consists essentially of an <code class="highlighter-rouge">HTTP Authorization Basic</code> header followed by the user credentials (username and password) encoded using base64.</p>
 
-<p>If that looks complicated to you, don’t worry. Most client software provide simple mechanisms to use HTTP Basic Authentication (like curl, Javascript’s Request, Python’s Requests).</p>
+<p>If that looks complicated to you, don’t worry. Most client software provide simple mechanisms to use HTTP Basic Authentication, like <a href="https://ec.haxx.se/http-auth.html">curl</a>, <a href="https://github.com/request/request#http-authentication">Request</a> (JavaScript) and <a href="http://docs.python-requests.org/en/master/user/authentication/#basic-authentication">Requests</a> (Python).</p>
 
 <p>For requests to Carto’s APIs, take the API Key as the password, and the username as the user who issued that API Key.</p>
 
 <h4 id="examples">Examples:</h4>
 
-<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+<h5 id="curl">Curl</h5>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
 2
 3
-</pre></td><td class="rouge-code"><pre>curl -X GET \
-  'https://username.carto.com/endpoint/' \
-  -H 'authorization: Basic dXNlcm5hbWU6MTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MA==' 
+</pre></td><td class="rouge-code"><pre>curl <span class="nt">-X</span> GET <span class="se">\</span>
+  <span class="s1">'https://username.carto.com/endpoint/'</span> <span class="se">\</span>
+  <span class="nt">-H</span> <span class="s1">'authorization: Basic dXNlcm5hbWU6MTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MA=='</span> 
 </pre></td></tr></tbody></table></code></pre></div></div>
 
-<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
-2
-</pre></td><td class="rouge-code"><pre>curl -X GET \
-  'https://username:1234567890123456789012345678901234567890@username.carto.com/endpoint/'
-</pre></td></tr></tbody></table></code></pre></div></div>
+<h5 id="request-javascript">Request (JavaScript)</h5>
 
-<p>Prepending username:password@ to the hostname in the URL is called URL encoding. Try to avoid this method, since it has been widely deprecated.</p>
-
-<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
 2
 3
 4
 5
 6
-7
-8
-9
-</pre></td><td class="rouge-code"><pre>request.get('https://username.carto.com/endpoint/', {
-  'auth': {
-    'user': 'username',
-    'pass': 1234567890123456789012345678901234567890
-  }
-});
+</pre></td><td class="rouge-code"><pre><span class="nx">request</span><span class="p">.</span><span class="kd">get</span><span class="p">(</span><span class="s1">'https://username.carto.com/endpoint/'</span><span class="p">,</span> <span class="p">{</span>
+  <span class="s1">'auth'</span><span class="p">:</span> <span class="p">{</span>
+    <span class="s1">'user'</span><span class="p">:</span> <span class="s1">'username'</span><span class="p">,</span>
+    <span class="s1">'pass'</span><span class="p">:</span> <span class="mi">1234567890123456789012345678901234567890</span>
+  <span class="p">}</span>
+<span class="p">});</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
 
-r = requests.get('https://username.carto.com/endpoint/', auth=(username, 1234567890123456789012345678901234567890))
+<h5 id="requests-python">Requests (Python)</h5>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+</pre></td><td class="rouge-code"><pre><span class="n">r</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s">'https://username.carto.com/endpoint/'</span><span class="p">,</span> <span class="n">auth</span><span class="o">=</span><span class="p">(</span><span class="n">username</span><span class="p">,</span> <span class="mi">1234567890123456789012345678901234567890</span><span class="p">))</span>
 
 </pre></td></tr></tbody></table></code></pre></div></div>
 
 <h3 id="query-stringrequest-body-parameter">Query string/Request body parameter</h3>
 
-<p>Alternatively, you can use an URL query string parameter or a field in the request body. In both cases, the name of the parameter is api_key.</p>
+<p>Alternatively, you can use an URL query string parameter or a field in the request body. In both cases, the name of the parameter is <code class="highlighter-rouge">api_key</code>.</p>
 
 <h4 id="examples-1">Examples:</h4>
 
@@ -499,7 +497,7 @@ r = requests.get('https://username.carto.com/endpoint/', auth=(username, 1234567
   <li>Request body field</li>
 </ol>
 
-<p>Likewise, for security reasons and future-proofing, we recommend that you use that same order when selecting a method for sending the API Key. In other words, favour the use of HTTP Basic Authentication over the URL query string, and try to avoid the body field (we support this method just for backwards compatibility).</p>
+<p>Likewise, for security reasons and future-proofing, we recommend that you use that same order when choosing a method for sending the API Key. In other words, favour the use of HTTP Basic Authentication over the URL query string, and try to avoid the body field (we support this method just for backwards compatibility).</p>
 
             </div>
         </div>
@@ -509,7 +507,7 @@ r = requests.get('https://username.carto.com/endpoint/', auth=(username, 1234567
 
     <script src="/documentation/js/hangaralpha.10e1eafe.js"></script>
 
-    <script src="/documentation/js/main-uiHandle.5dcecc34.js"></script>
+    <script src="/documentation/js/main-uiHandle.016e767f.js"></script>
     
   </body>
 
