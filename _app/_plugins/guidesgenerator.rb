@@ -1,7 +1,7 @@
 module Jekyll
 
   class GuidePage < Page
-    def initialize(site, base, dir, tech, guide, first, content, tech_info)
+    def initialize(site, base, dir, tech, guide, first, content, tech_info, guide_name)
 
       @site = site
       @base = base
@@ -11,13 +11,14 @@ module Jekyll
       self.process(@name)
       self.read_yaml(File.join(base, '_layouts'), 'guide.html')
       
-      self.data['title'] = tech_info["overview_name"] + " guide"
+      self.data['title'] = tech_info["overview_name"] + " - " + guide_name
       self.data['title_meta'] = tech_info["overview_name"]
-      self.data['description'] =tech_info["header_subtitle"]
       self.data['subheader'] = "Prueba subheader"
       self.data['guide'] = guide
       self.data['tech'] = tech
       self.data['imported_content'] = content
+      regex = /^(?!\w).+$/;
+      self.data['description'] = content.gsub(regex, "").gsub(/^\n+/, "").lines.first
     end
   end
 
@@ -41,11 +42,12 @@ module Jekyll
         guide_file = guide['filename'].sub(order + '-', '') unless order.nil?
         guide_name = guide_file.sub('.md', '')
         guides_default = (tech_name == 'fundamentals' or tech_name == 'tools') ? '' : 'guides'
+        guide_title = guide_name.gsub("-", " ").capitalize
 
         file_namename = File.join('_app', tech_name, '_includes/'+ guides_default +'/imported_content', guide['location'])
         file_content = File.read(file_namename);
-        
-        site.pages << GuidePage.new(site, site.source, File.join(tech_name, guides_default , guide_name), tech_name , guide['filename'] , guide == site.data['carto-js']['_data']['sidebar_guides'].first, file_content, tech_info)
+
+        site.pages << GuidePage.new(site, site.source, File.join(tech_name, guides_default , guide_name), tech_name , guide['filename'] , guide == site.data['carto-js']['_data']['sidebar_guides'].first, file_content, tech_info, guide_title)
       end if site.data[tech_name]['_data'][sidebar]
     end 
   end
