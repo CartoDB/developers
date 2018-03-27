@@ -49,3 +49,9 @@
 .line-height--0{
   line-height: 0px;
 }
+
+.one-line--ellipsis{
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
