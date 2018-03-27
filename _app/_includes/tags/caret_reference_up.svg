@@ -1,0 +1,15 @@
+<svg width="18px" height="10px" viewBox="0 0 18 10" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <g id="--Review-2" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" opacity="0.900000036">
+        <g id="Documentation---API---Reference" transform="translate(-762.000000, -3198.000000)" fill="#BABEC0" fill-rule="nonzero">
+            <g id="Content" transform="translate(249.000000, 324.000000)">
+                <g id="carto.dataview.Base" transform="translate(1.000000, 1746.000000)">
+                    <g id="Events" transform="translate(0.000000, 672.000000)">
+                        <g id="Group" transform="translate(1.000000, 436.000000)">
+                            <path d="M520,27.5857864 L512.707107,20.2928932 C512.316582,19.9023689 511.683418,19.9023689 511.292893,20.2928932 C510.902369,20.6834175 510.902369,21.3165825 511.292893,21.7071068 L519.292893,29.7071068 C519.683418,30.0976311 520.316582,30.0976311 520.707107,29.7071068 L528.707107,21.7071068 C529.097631,21.3165825 529.097631,20.6834175 528.707107,20.2928932 C528.316582,19.9023689 527.683418,19.9023689 527.292893,20.2928932 L520,27.5857864 Z" id="Path" transform="translate(520.000000, 25.000000) scale(1, -1) translate(-520.000000, -25.000000) "></path>
+                        </g>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

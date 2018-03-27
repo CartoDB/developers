@@ -27,6 +27,11 @@
 
 .is-DocsGreen {
   color: #1FAC06;
+  code {
+    background: rgba(31, 172, 6, 0.08);
+    border: 1px solid transparent;
+    border-radius: 4px;
+  }
 }
 
 .u-overflow {
@@ -36,4 +41,18 @@
 .u-auto {
     width: auto;
     max-width: initial;
+}
+
+.u-wideMargin {
+  margin-left: 16.6667%;
+}
+
+.u-flex--ColumnCenter {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+
+.u-relative {
+  position: relative;
 }

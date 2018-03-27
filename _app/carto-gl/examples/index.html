@@ -23,7 +23,7 @@ layout: default
                 <p class="is-txtWhite">{{ sample.desc }}</p>
               </div>
               <div class="grid-cell--col12">
-                {% include_absolute carto-gl/_includes/reference/map.html file=sample.file type="na" title=sample.title first=forloop.first %}
+                {% include reference/map.html file=sample.file type="na" title=sample.title first=forloop.first %}
               </div>
           </div>
         </div>

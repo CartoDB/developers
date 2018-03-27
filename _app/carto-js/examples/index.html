@@ -37,10 +37,10 @@ layout: default
                 </ul>
               </div>
             </div>
-            {% include_absolute carto-js/_includes/map.html file=sample.file.leaflet type="leaflet" title=sample.title first=forloop.first %}
-            {% include_absolute carto-js/_includes/map.html file=sample.file.gmaps type="gmaps" title=sample.title first=forloop.first %}
+            {% include reference/map.html file=sample.file.leaflet type="leaflet" title=sample.title first=forloop.first %}
+            {% include reference/map.html file=sample.file.gmaps type="gmaps" title=sample.title first=forloop.first %}
           {% else %}
-            {% include_absolute carto-js/_includes/map.html file=sample.file type="na" title=sample.title first=forloop.first %}
+            {% include reference/map.html file=sample.file type="na" title=sample.title first=forloop.first %}
           {% endif %}
           </div>
       {% endfor %}

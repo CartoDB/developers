@@ -1,0 +1,57 @@
+{% assign extends_tag = include.item.tags | where: 'title', 'extends' | first %}
+{% assign memberof_tag = include.item.tags | where: 'title', 'memberof' | first %}
+{% assign properties_tag = include.item.tags | where: 'title', 'property' %}
+
+
+    <!-- Format ID -->
+    {% capture id_dot %}{% if memberof_tag.description.size > 0 %}{{memberof_tag.description }}{% endif %}{{include.item.name}}{% endcapture %}
+    {% capture id %}{{ id_dot | remove: '.' | downcase }}{% endcapture %}
+    <!-- End Format ID -->
+
+    <div class="wrap-block wrap-block--parent">
+        <div class="content-reference reference-block--parent">
+            <!-- NAME -->
+            <div class="content-reference-title">
+                <h2 id="{{id}}">
+                    {% if memberof_tag.description.size > 0 %}
+                        {{memberof_tag.description }}.{% endif %}{{include.item.name}}
+                </h2>
+
+                <span class="clip" data-clipboard-text="{{ id | prepend: '#' | prepend: page.url| prepend: site.baseurl | prepend: site.url }}">
+                    {% include tags/clip.svg %}
+                </span>
+            </div>
+                        
+            <!-- DESCRIPTION -->
+            {% include reference/description.html desc = include.item.description.children %}
+
+            <!-- PARAMS -->
+            {% include reference/params.html params=include.item.params options=true %}
+
+            <!-- PROPERTIES -->
+            {% include reference/properties.html props=properties_tag %}
+
+
+            <!-- Returns and Type -->
+            {% include reference/returns.html return = include.item %}
+
+            <!-- Extends -->
+             {% include reference/extend.html extends=extends_tag %}
+        </div>
+
+        <div class="console-block console-block--parent u-tspace--24 {% if include.item.examples == empty %}desktop{% endif %}">
+
+            {% if include.item.examples != empty %}
+            {% for example in include.item.examples %}
+                {% include reference/example.html id=id example=example index=forloop.index %}
+            {% endfor %}
+            {% endif %}
+
+        </div>
+    </div> 
+
+<!--EVENTS -->
+{% include reference/subblock_events.html item=include.item %}
+
+<!-- METHODS -->
+{% include reference/subblock_methods.html item=include.item %}

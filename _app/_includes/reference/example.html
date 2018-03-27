@@ -1,0 +1,11 @@
+<code class="example-title">Example</code>
+
+<div id="{{include.id}}-{{forloop.index}}">
+	{% highlight javascript %}
+	{{ include.example.description }}
+	{% endhighlight %}
+</div>
+
+<div class="example-clip clip" data-clipboard-target="#{{include.id}}-{{include.index}}">
+	<span class="example-clipText title is-small is-txtWhite">CLICK TO COPY</span>
+</div>
