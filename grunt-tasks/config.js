@@ -21,6 +21,23 @@ module.exports = {
       branch: 'developer-center',
       tag: ''
     },
+    /* cartoframes config */
+    'carto-frames': {
+      repo: 'git://github.com/CartoDB/cartoframes.git',
+      path: '/carto-frames',
+      data: '/_data',
+      branch: 'master',
+      tag: ''
+    },
+    /* carto-gl config */
+    'carto-gl': {
+      repo: 'git://github.com/CartoDB/renderer-prototype.git',
+      folder: 'carto-gl',
+      path: '/carto-gl',
+      data: '/_data',
+      branch: 'master',
+      tag: ''
+    },
      /* data-observatory config */
     'data-observatory': {
       repo: 'git://github.com/CartoDB/observatory-extension.git',
@@ -55,6 +72,15 @@ module.exports = {
       path: '/maps-api',
       data: '/_data',
       branch: 'developer-center',
+      tag: ''
+    },
+    /* mobile-sdk config */
+    'mobile-sdk': {
+      repo: 'git://github.com/CartoDB/mobile-sdk.git',
+      folder: 'mobile-sdk',
+      path: '/mobile-sdk',
+      data: '/_data',
+      branch: 'master',
       tag: ''
     },
     /* python-sdk config */
@@ -99,5 +125,12 @@ module.exports = {
       data: '/_data',
       branch: 'developer-center',
     },
+    'cartocolors': {
+      repo: 'https://github.com/CartoDB/CartoColor.wiki.git',
+      folder: 'tools',
+      path: '/tools',
+      data: '/_data',
+      branch: '',
+    }
 
   }

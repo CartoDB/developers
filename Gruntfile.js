@@ -18,17 +18,17 @@ module.exports = function (grunt) {
     browserSync: require('./grunt-tasks/main/browserSync'),
 
     clean: {
-      dist: {        
-        files: [{
-          dot: true,
-          src: [
-            '<%= config.tmp %>',
-            '.grunt/',
-            '<%= config.dist %>/*',
-            '!<%= config.dist %>/.git*'
-            ]
-          }]
-      },
+
+      dist: require('./grunt-tasks/main/clean-dist'),
+
+      'cartocolors-postclone': require('./grunt-tasks/tools/cartocolors/clean-postclone'),
+
+      'cartoframes-preclone': require('./grunt-tasks/carto-frames/clean-preclone'),
+      'cartoframes-postclone': require('./grunt-tasks/carto-frames/clean-postclone'),
+
+      'cartogl-preclone': require('./grunt-tasks/carto-gl/clean-preclone'),
+      'cartogl-postclone': require('./grunt-tasks/carto-gl/clean-postclone'),
+
       'cartojs-doc': require('./grunt-tasks/carto-js/clean-doc'),
       'cartojs-postclone': require('./grunt-tasks/carto-js/clean-postclone'),
       'cartojs-examples': require('./grunt-tasks/carto-js/clean-examples'),
@@ -48,6 +48,9 @@ module.exports = function (grunt) {
       'mapsapi-preclone': require('./grunt-tasks/maps-api/clean-preclone'),
       'mapsapi-postclone': require('./grunt-tasks/maps-api/clean-postclone'),
 
+      'mobilesdk-preclone': require('./grunt-tasks/mobile-sdk/clean-preclone'),
+      'mobilesdk-postclone': require('./grunt-tasks/mobile-sdk/clean-postclone'),
+
       'pythonsdk-preclone': require('./grunt-tasks/python-sdk/clean-preclone'),
       'pythonsdk-postclone': require('./grunt-tasks/python-sdk/clean-postclone'),
 
@@ -63,56 +66,25 @@ module.exports = function (grunt) {
     },
 
     concat: {
+      'cartocolors-concat': require('./grunt-tasks/tools/cartocolors/concat'),
+
       'cartocss-concat': require('./grunt-tasks/tools/cartocss/concat'),
 
       'turbocarto-concat': require('./grunt-tasks/tools/turbocarto/concat'),
+
+      'cartogl-concat-wiki': require('./grunt-tasks/carto-gl/concat-wiki'),
     },
 
     concurrent: require('./grunt-tasks/main/concurrent'),
 
     copy: {
-      dist: {
-        files: [{
-          expand: true,
-          cwd: '<%= config.app %>/_js/',
-          src: '**/*.js',
-          dest: '<%= config.tmp %><%= config.baseurl %>/js'
-        },{
-          expand: true,
-          cwd: '<%= config.app %>/_sass/',
-          src: '**/*.scss',
-          dest: '<%= config.tmp %><%= config.baseurl %>/sass'
-        }]
+      dist: require('./grunt-tasks/main/copy-dist'),
 
-      },
-      hangar: {
-        files: [{
-          expand: true,
-          cwd: 'node_modules/hangar-alpha/src/data',
-          src: '**/*.yml',
-          dest: '<%= config.app %>/_data/hangaralpha'
-        },{
-          expand: true,
-          cwd: 'node_modules/hangar-alpha/src/img',
-          src: '**/*.svg',
-          dest: '<%= config.app %>/_includes/hangaralpha'
-        }, {
-          expand: true,
-          cwd: 'node_modules/hangar-alpha/src/scss',
-          src: '**/*.scss',
-          dest: '<%= config.tmp %><%= config.baseurl %>/sass/hangaralpha'
-        },{
-          expand: true,
-          cwd: 'node_modules/hangar-alpha/src/js',
-          src: '**/*.js',
-          dest: '<%= config.tmp %><%= config.baseurl %>/js/hangaralpha'
-        },{
-          expand: true,
-          cwd: 'node_modules/hangar-alpha/src/templates',
-          src: '**/*.html',
-          dest: '<%= config.app %>/_includes/hangaralpha'
-        }]
-      },
+      hangar: require('./grunt-tasks/main/copy-hangar'),
+
+      'cartogl-copy': require('./grunt-tasks/carto-gl/copy'),
+      'cartogl-copy-examples': require('./grunt-tasks/carto-gl/copy-examples'),
+
       'cartojs-examples': require('./grunt-tasks/carto-js/copy-examples'),
       'cartojs-maps': require('./grunt-tasks/carto-js/copy-maps'),
       'cartojs-images': require('./grunt-tasks/carto-js/copy-images'),
@@ -130,7 +102,7 @@ module.exports = function (grunt) {
 
       'mapsapi-copy': require('./grunt-tasks/maps-api/copy'),
 
-      'pythonsdk-copy': require('./grunt-tasks/python-sdk/copy'),
+      'mobilesdk-copy': require('./grunt-tasks/mobile-sdk/copy'),
 
       'sqlapi-copy': require('./grunt-tasks/sql-api/copy'),
 
@@ -163,6 +135,15 @@ module.exports = function (grunt) {
         command: 'bundle exec jekyll build --config _config.yml,_config-prod.yml'
       },
 
+      'cartocolors-gitclone': require('./grunt-tasks/tools/cartocolors/shell-gitclone'),
+
+      'cartoframes-gitclone': require('./grunt-tasks/carto-frames/shell-gitclone'),
+      'cartoframes-convertformat': require('./grunt-tasks/carto-frames/shell-convertformat'),
+
+      'cartogl-gitclone': require('./grunt-tasks/carto-gl/shell-gitclone'),
+      'cartogl-gitclone-wiki': require('./grunt-tasks/carto-gl/shell-gitclone-wiki'),
+      'cartogl-doc': require('./grunt-tasks/carto-gl/shell-doc'),
+
       'cartojs-gitclone': require('./grunt-tasks/carto-js/shell-gitclone'),
 
       'cartojs-gitcheckout': require('./grunt-tasks/carto-js/shell-gitcheckout'),
@@ -177,6 +158,8 @@ module.exports = function (grunt) {
 
       'mapsapi-gitclone': require('./grunt-tasks/maps-api/shell-gitclone'),
 
+      'mobilesdk-gitclone': require('./grunt-tasks/mobile-sdk/shell-gitclone'),
+
       'pythonsdk-gitclone': require('./grunt-tasks/python-sdk/shell-gitclone'),
       'pythonsdk-convertformat': require('./grunt-tasks/python-sdk/shell-convertformat'),
 
@@ -188,45 +171,10 @@ module.exports = function (grunt) {
     },
 
     'string-replace': {
-      dist: {
-        files: [{
-          expand: true,
-          cwd: '_site/documentation/carto-js/examples/',
-          src: '**/*.html',
-          dest: '_site/documentation/carto-js/examples/'
-        }, {
-          expand: true,
-          cwd: '_site/documentation/carto-js/guides/',
-          src: '**/*.html',
-          dest: '_site/documentation/carto-js/guides/'
-        }],
-        options: {
-          replacements: [{
-            pattern: '<script src="../../../dist/public/carto.js"></script>',
-            replacement: '<script src="https://cartodb-libs.global.ssl.fastly.net/carto.js/<%= config["carto-js"].tag %>/carto.min.js"></script>'
-          }, {
-            pattern: '%VERSION%',
-            replacement: '<%= config["carto-js"].tag %>'
-          }]
-        }
-      },
-      examples: {
-        files: [{
-          expand: true,
-          cwd: 'cartodb.js/examples/public',
-          src: '**/*.html',
-          dest: '_app/carto-js/_includes/examples/public/'
-        }],
-        options: {
-          replacements: [{
-            pattern: '<script src="../../../dist/public/carto.js"></script>',
-            replacement: '<script src="https://cartodb-libs.global.ssl.fastly.net/carto.js/<%= config["carto-js"].tag %>/carto.min.js"></script>'
-          }, {
-            pattern: '%VERSION%',
-            replacement: '<%= config.tag %>'
-          }]
-        }
-      }
+      'cartogs-examples': require('./grunt-tasks/carto-gl/string-replace-examples'),
+
+      'cartojs-dist': require('./grunt-tasks/carto-js/string-replace-dist'),
+      'cartojs-examples': require('./grunt-tasks/carto-js/string-replace-examples'),
     },
 
     useminPrepare: require('./grunt-tasks/main/useminPrepare'),
@@ -238,14 +186,33 @@ module.exports = function (grunt) {
     folder_list : require('./grunt-tasks/main/folder_list')
 
 });
+  /* CARTOFRAMES TASK ROUTINE */
+  grunt.registerTask('cartoframesdoc', [
+    'clean:cartoframes-preclone',
+    'shell:cartoframes-gitclone',
+    'shell:cartoframes-convertformat',
+    // 'move',
+    'clean:cartoframes-postclone'
+  ])
 
-
+  /* CARTOGL TASK ROUTINE */
+  grunt.registerTask('cartogldoc', [
+    'clean:cartogl-preclone',
+    'shell:cartogl-gitclone',
+    'shell:cartogl-gitclone-wiki',
+    'copy:cartogl-copy',
+    'concat:cartogl-concat-wiki',
+    'shell:cartogl-doc',
+    'string-replace:cartogs-examples',
+    'copy:cartogl-copy-examples',
+    'clean:cartogl-postclone'
+  ])
 
 /* CARTOJS TASK ROUTINE */
   grunt.registerTask('cartojsexamples', [
     'clean:cartojs-examples',
     'copy:cartojs-examples',
-    'string-replace:examples',
+    'string-replace:cartojs-examples',
     'copy:cartojs-maps',
   ])
 
@@ -297,13 +264,20 @@ module.exports = function (grunt) {
     'clean:mapsapi-postclone'
   ])
 
+/* MOBILE SDK TASK ROUTINE */
+  grunt.registerTask('mobilesdkdoc', [
+    'clean:mobilesdk-preclone',
+    'shell:mobilesdk-gitclone',
+    'copy:mobilesdk-copy',
+    'clean:mobilesdk-postclone'
+  ])
+
 /* PYTHON SDK TASK ROUTINE */
   grunt.registerTask('pythonsdkdoc', [
     'clean:pythonsdk-preclone',
     'shell:pythonsdk-gitclone',
-    'copy:pythonsdk-copy',
     'shell:pythonsdk-convertformat',
-    'move',
+    // 'move',
     'clean:pythonsdk-postclone'
   ])
 
@@ -319,6 +293,9 @@ module.exports = function (grunt) {
   grunt.registerTask('toolsdoc', [
     'clean:tools-clean',
     'concat:cartocss-concat',
+    'shell:cartocolors-gitclone',
+    'concat:cartocolors-concat',
+    'clean:cartocolors-postclone',    
     'shell:turbocarto-gitclone',
     'concat:turbocarto-concat',
     'clean:turbocarto-postclone',
@@ -334,6 +311,8 @@ module.exports = function (grunt) {
 
 /* DOCUMENTATION IMPORT TASK ROUTINE */
  grunt.registerTask('doc', [
+  'cartogldoc',
+  'cartoframesdoc',
   'cartojsdoc',
   'shell:cartodb-gitclone',
   'authapidoc',
@@ -341,7 +320,8 @@ module.exports = function (grunt) {
   'dataobservatorydoc',
   'importapidoc',
   'mapsapidoc',
-  // 'pythonsdkdoc',
+  'mobilesdkdoc',
+  'pythonsdkdoc',
   'sqlapidoc',
   'torquejsdoc',
   'toolsdoc',
@@ -357,7 +337,7 @@ module.exports = function (grunt) {
     'copy:hangar',
     'copy:dist',
     'shell:production',
-    'string-replace:dist',
+    'string-replace:cartojs-dist',
     'useminPrepare',
     'concurrent:dist',
     'postcss',
@@ -378,7 +358,7 @@ module.exports = function (grunt) {
       'copy:hangar',
       'copy:dist',
       'shell:development',
-      'string-replace:dist',
+      'string-replace:cartojs-dist',
       'concurrent:server',
       'postcss'
     ])

@@ -1,0 +1,62 @@
+{% capture api_tag %}{{ item.tags | where: 'title', 'api'}}{% endcapture %}
+{% assign extends_tag = item.tags | where: 'title', 'extends' | first %}
+{% assign memberof_tag = item.tags | where: 'title', 'memberof' | first %}
+{% assign typedef_tag = item.tags | where: 'title', 'typedef' | first %}
+{% assign properties_tag = item.tags | where: 'title', 'property' %}
+
+{% unless api_tag == empty %}
+{% if typedef_tag != empty %}
+{% if typedef_tag.name == "CartoError" %}
+
+    <div class="wrap-block u-tspace--32">
+        <div class="content-block content-block--parent">
+            <!-- NAME -->
+            <h2 id="{{typedef_tag.name | downcase }}">
+            {{typedef_tag.name}}
+            </h2>
+                        
+            <!-- DESCRIPTION -->
+            {% assign desc = item.description.children %}
+            {% include_absolute carto-gl/_includes/reference/description.html %}
+
+            <!-- PARAMS -->
+            {% assign params=item.params %}
+            {% include_absolute carto-gl/_includes/reference/params.html %}
+
+            <!-- PROPERTIES -->
+            {% assign props=properties_tag %}
+            {% include_absolute carto-gl/_includes/reference/properties.html %}
+
+            <!-- Returns and Type -->
+            {% assign return = item %}
+            {% include_absolute carto-gl/_includes/reference/returns.html %}
+
+            <!-- Extends -->
+            {% assign extends=extends_tag %}
+             {% include_absolute carto-gl/_includes/reference/extend.html %}
+        </div>
+
+        <div class="console-block console-block--parent u-tspace--24 {% if item.examples == empty %}desktop{% endif %}">
+
+            {% if item.examples != empty %}
+            {% for example in item.examples %}
+            {% assign id=id example=example index=forloop.index %}
+                {% include_absolute carto-gl/_includes/reference/example.html %}
+            {% endfor %}
+            {% endif %}
+
+        </div>
+    </div> 
+
+<!--EVENTS -->
+{% assign item=item %}
+{% include_absolute carto-gl/_includes/reference/subblock_events.html %}
+
+<!-- METHODS -->
+{% assign item=item %}
+{% include_absolute carto-gl/_includes/reference/subblock.html %}
+
+
+{% endif %}
+{% endif %}
+{% endunless %}

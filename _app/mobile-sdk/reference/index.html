@@ -1,0 +1,21 @@
+---
+layout: reference
+permalink: '/mobile-sdk/reference/'
+---
+
+<div class="grid grid-wrapper">
+  <!-- SIDEBAR -->
+  <div class="grid-cell grid-cell--col2 sidebar desktopTablet">
+  </div>
+
+  <!-- CONTENT -->
+  <div class="grid-cell grid-cell--col10 content grid-cell--col12--tablet">
+  	{% for item in site.data['mobile-sdk']._data.sidebar_reference %}
+  		{% capture include_reference %}
+  			{% include_absolute mobile-sdk/_includes/reference/imported_content/{{item.filename}} %}
+  		{% endcapture %}
+		{{ include_reference | markdownify }}
+  	{% endfor %}
+  </div>
+
+</div>

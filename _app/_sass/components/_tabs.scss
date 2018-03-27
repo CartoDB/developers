@@ -62,11 +62,13 @@
   }
 }
 .maptabs .maptab:last-child a {
-  border-right: 1px solid rgba($navy,.2);
+  border-right: 1px solid rgba($navyBlue
+,.2);
   border-top-right-radius: 3px;
   border-bottom-right-radius: 3px;
   &:hover {
-    border-right: 1px solid rgba($navy,.2);
+    border-right: 1px solid rgba($navyBlue
+,.2);
   }
 }
 .maptabs .maptab a {
@@ -74,7 +76,8 @@
   font-weight: 600;
   text-decoration: none;
   padding: 7px 20px;
-  border: 1px solid rgba($navy,.2);
+  border: 1px solid rgba($navyBlue
+,.2);
   border-right: 0;
   color: $typo2;
   transition: all .2s;
@@ -102,7 +105,8 @@
 .maptabs.u-negative .maptab.is-active a,
 .maptabs.u-negative .maptab a:hover {
   background: $white;
-  color: $navy;
+  color: $navyBlue
+;
 }
 
 .maptabs .maptab:first-child a {

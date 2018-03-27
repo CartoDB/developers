@@ -9,7 +9,7 @@ One of the challenge are the headers. Sphinx doesn't allow, by default, to speci
 Another challenge is obvious, which is make sure that the sphinx documentation is perfectly written. It's good to always work with -W parameter in sphinx builds in order to guarantee that we don't miss any syntax incoherence.
 
 Finally one thing that has been giving some problems is a mix of bug and lack of markdown specification detail. When working with pandoc we have chosen gfm as the markdown format. There are different markdown specifications. This is [Github Flavored Markdown](https://github.github.com/gfm/), which, at the same time, is a specification based on [CommonMark](http://spec.commonmark.org/0.28/). This specification is a little bit relaxed about some extra information you can add to a code block. Without entering into much details the problem is that a direct transformation between rst and gfm break most of the code blocks written in sphinx.
-In order to solve this we have added a filter that fix during the pandoc transformations the inconsistencies so jekyll, and specifically kramdown, can understand and render properly the code blocks.
+In order to solve this we have added a filter that fix during the pandoc transformations the inconsistencies so jekyll, and specifically kramdown, can understand and render properly the code blocks. To allow this customized filter, please install [pandoc filter module](https://github.com/jgm/pandocfilters).
 
 ## Usage
 

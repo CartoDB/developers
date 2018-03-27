@@ -1,0 +1,29 @@
+{% assign return_tag = return.tags | where: 'title', 'return' | first %}
+{% if return.returns != empty %}
+    {% if return.returns[0].description.children[0].children[0].value != emtpy %}
+        <h5 class="title is-small u-tspace--24 u-vspace--0 title--bPadding">Returns</h5>
+
+        {% if site.data.variables contains return.returns[0].type.name %}
+            <code>{{ return.returns[0].type.name }}</code>
+        {% elsif return.returns[0].type.name contains 'carto' %}
+             <a href="#{{ return.returns[0].type.name | remove: '.' | downcase }}" class="title is-caption is-semibold is-DocsGreen">{{ return.returns[0].type.name }}</a>
+        {% elsif return.returns[0].type.name %}
+            <p>{{ return.returns[0].type.name }}</p>
+        {% endif %}
+
+        {% if return.returns[0].description.children[0].children[0].value == 'this' %}
+            <code>{{ return.returns[0].description.children[0].children[0].value }}</code>
+        {% else %}
+            <p>{{ return.returns[0].description.children[0].children[0].value }}</p>
+        {% endif %}
+    {% elsif return_tag != empty %}
+        <h5 class="title is-small u-tspace--24 u-vspace--0 title--bPadding">Returns</h5>
+        {% if site.data.variables contains return_tag.type.name %}
+            <code>{{ return_tag.type.name }}</code>
+        {% elsif return_tag.type.name contains 'carto' %}
+            <a href="#{{ return_tag.type.name | remove: '.' | downcase }}" class="title is-caption is-semibold is-DocsGreen">{{ return_tag.type.name }}</a>
+        {% else %}
+            <p>{{ return_tag.type.name }}</p>
+        {% endif %}
+    {% endif %}
+{% endif %}

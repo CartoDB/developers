@@ -9,11 +9,11 @@ node_modules
 _app/_includes/hangaralpha/*
 _app/_data/hangaralpha/*
 cartodb.js/*
-_app/carto-js/_data/autodoc.json
-_app/carto-js/_data/examples.json
-_app/carto-js/_data/examples.json
-_app/carto-js/examples/maps/*
-_app/carto-js/_includes/examples/*
+_app/*/_data/autodoc.json
+_app/*/_data/examples.json
+_app/*/_data/examples.json
+_app/*/examples/maps/*
+_app/*/_includes/examples/*
 _app/carto-js/guides/*
 !_app/carto-js/guides/index.html
 _app/fundamentals/_data/sidebar.yml
@@ -24,4 +24,5 @@ _app/*/_data/sidebar_support.yml
 _app/*/_data/sidebar_reference.yml
 _app/*/_includes/*/imported_content/*
 _app/*/_includes/imported_content/*
+!_app/fundamentals/_includes/imported_content/*
 _app/auth-api/reference/*.yaml

@@ -1,0 +1,17 @@
+
+<div class="grid-cell grid-cell--col2 sidebar desktopTablet is-bgSoftGrey js-sidebar">
+    <ul class="grid-cell--col2 scrollable-sidebar">
+        {% for item in include.sidebar_data %}
+        {% assign item_slug = item.filename | get_guide_slug %}
+        {% assign item_name = item_slug | replace: '-', ' ' | capitalize %}
+            <li class="u-vspace--24">
+                {% if include.tech == 'fundamentals' or include.tech == 'tools'"%}
+                    {% capture url_target %}{{site.baseurl}}/{{include.section}}/{{ item_slug }}/{% endcapture %}
+                {% else %}
+                    {% capture url_target %}{{site.baseurl}}/{{include.tech}}/{{include.section}}/{{ item_slug }}/{% endcapture %}
+                {% endif %}
+                <a class="title is-caption is-txtGuidesGrey{% if page.url contains item_slug %} is-current js-selectedElement{%else%} is-regular{%endif%}" href="{{url_target}}">{{ item_name }}</a>
+            </li>
+        {% endfor %}
+    </ul>
+</div>

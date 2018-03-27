@@ -1,6 +1,4 @@
-<div class="grid">
-<div class="grid-cell grid-cell--col2"></div>
-<nav class="Navbar js-Navbar grid-cell grid-cell--col8 {% if page.url != "/" %}is-bgBaseGrey{%endif%}">
+<nav class="Navbar Navbar-DC js-Navbar grid-cell grid-cell--col8 u-wideMargin {% if page.url != '/'' %}is-bgBaseGrey{%endif%}">
   <div class="Navbar-inner">
     <div class="Navbar-header">
       <a class="Logo js-Navbar-logo u-rspace--40" href="{{site.baseurl}}/">
@@ -11,13 +9,12 @@
           {% include hangaralpha/logos/logo_carto_positive.svg %}
         </div>
       </a>
-
-  <div class="Navbar-buttonMenu js-Navbar-button">
-      <span></span>
-      <span></span>
-      <span></span>
-      <span></span>
-    </div>
+      <div class="Navbar-buttonMenu js-Navbar-button">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>  
+      </div>
   </div>
 
 <!--Navbar mobile -->
@@ -51,26 +48,45 @@
     </ul>
   </div>
 
-  <div class="Navbar-buttonMenu ctas-menu desktopTablet">
-      <ul class="Navbar-list u-tspace--8">
-        <li class="Navbar-item">
-          <a href="{{site.baseurl}}/" class="Navbar-link title {% if page.url == {{site.baseurl}} %}is-bold{% else %}is-regular{% endif %} is-small">
-          Docs
-          <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"> <polygon id="Chevron" fill="#FFFFFF" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon> </svg>
+  <div class="Navbar-buttonMenu desktopTablet--flex">
+      <ul class="Navbar-list">
+        <li class="Navbar-item Dropdown js-Dropdown">
+          <a href="{{site.baseurl}}/" class="Navbar-link title is-regular is-small js-Dropdown-target">
+            Docs
+            <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+              <polygon id="Chevron" fill="#FFFFFF" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon>
+            </svg>
           </a>
+          <div class="Dropdown-inner js-Dropdown-inner">
+            <ul>
+              {% for item in site.data._data.technologies %}
+                <li class="Dropdown-item"><a href="{{ item.slug | append: '/' | prepend: '/' | prepend: site.baseurl}}" class="Dropdown-link text is-small u-linkDocsGreen {% if page.url contains item.slug %}is-active{% endif %}">{{ item.overview_name }}</a></li>
+              {% endfor %}
+            </ul>
+          </div>
         </li>
     
-        <li class="Navbar-item">
-          <a href="{{site.baseurl}}/fundamentals/" class="Navbar-link title {% if page.url contains "/fundamentals/" %}is-bold{% else %}is-regular{% endif %} is-small">
+        <li class="Navbar-item Dropdown js-Dropdown">
+          <a href="{{site.baseurl}}/fundamentals/" class="Navbar-link title {% if page.url contains '/fundamentals/' %}is-bold{% else %}is-regular{% endif %} is-small js-Dropdown-target">
             Fundamentals
             <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"> <polygon id="Chevron" fill="#FFFFFF" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon> </svg>
           </a>
+          <div class="Dropdown-inner js-Dropdown-inner">
+            <ul>
+              {% for item in site.data.fundamentals._data.sidebar %}
+                {% assign order = item.filename | split: "-" | first %}
+                {% assign item_slug = item.filename | remove: order | remove_first : "-"| remove: '.md' %}
+                {% assign item_name = item_slug | replace: '-', ' ' | capitalize %}
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen {% if page.url contains item.slug %}is-active{% endif %}" href="{{site.baseurl}}/fundamentals/{{ item_slug }}/">{{ item_name }}</a>
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
         </li>
-        <li><a class="is-txtWhite is-regular" href="https://carto.com/pricing/"><span>Request API Key</span></a></li>
-        <li class="u-lspace--24"><input placeholder="Search in docs…" type="search" id="Search" class="Search-input js-Search-input"></li>
+        <li><a class="title is-small is-txtWhite is-regular" href="https://carto.com/pricing/"><span>Request API Key</span></a></li>
       </ul>
   </div>
 
   <!-- End Navbar mobile -->
 </nav>
-</div>

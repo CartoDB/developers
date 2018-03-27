@@ -14,7 +14,7 @@ permalink: '/data-services-api/reference/'
   		{% capture include_reference %}
   			{% include_absolute data-services-api/_includes/reference/imported_content/{{item.filename}} %}
   		{% endcapture %}
-		{{ include_reference | markdownify }}
+		{{ include_reference | liquify | markdownify }}
   	{% endfor %}
   </div>
 

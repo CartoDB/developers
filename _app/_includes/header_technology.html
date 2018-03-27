@@ -1,10 +1,15 @@
 {% assign tech_info = site.data._data.technologies | where_exp: "tech", "tech.slug == include.tech" | first %}
-<div class="small-header bgSoftGrey">
-    <div class="grid container u-noPadding">
-      <div class="grid-cell grid-cell--col10">
-        <h1 class="title is-subheader u-vspace--12">
-          <a href="{{site.baseurl}}/{{include.tech}}/" class="u-lspace--8">{{tech_info.header_title}}</a>
-        </h1>
+<div class="headerTechnology is-bgSoftGrey">
+    <div class="grid u-wideMargin">
+      <div class="grid-cell grid-cell--col10 u-noPadding">
+        {% include breadcrumb_technology.html tech_info = tech_info %}
+        <div class="headerTechnology-title u-vspace--8">
+          <img src="{{tech_info.icon_path | prepend: site.baseurl}}" class="headerTechnology-icon u-rspace--8">
+          {% assign hello = tech_info.icon_path%}
+          <h1 class="title is-subheader">
+            {{tech_info.header_title}}
+          </h1>
+        </div>
         <p class="is-caption is-txtSoftGrey u-vspace--40">{{tech_info.header_subtitle}}</p>
       </div>
       {% if tech_info.sub_navbar %}
@@ -26,7 +31,7 @@
             {% endif %}
             
             <!-- REFERENCE TAB -->
-            {% if site.data[include.tech]._data.sidebar_reference %}
+            {% if site.data[include.tech]._data.sidebar_reference or include.tech == 'auth-api' or include.tech == 'carto-gl'%}
             {% assign r_tag = include.tech | prepend: '/' | append: '/reference/' %}
             <li class="Navbar-item {% if page.url contains r_tag %}is-currentBlack{%endif%}">
               <a href="{{site.baseurl}}/{{include.tech}}/reference/" class="Navbar-link title is-caption is-regular">Reference</a>

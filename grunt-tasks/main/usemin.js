@@ -19,7 +19,8 @@ module.exports = {
     },
     html: [
         '<%= config.dist %><%= config.baseurl %>/**/*.html',
-        '<%= config.dist %><%= config.baseurl %>/feed.xml'
+		'<%= config.dist %><%= config.baseurl %>/feed.xml',
+		'<%= config.dist %><%= config.baseurl %>/{,*/}/guides/{,*/}index.html'
     ],
     css: ['<%= config.dist %><%= config.baseurl %>/css/{,*/}*.css'],
     js: ['<%= config.dist %><%= config.baseurl %>/js/{,*/}*.js']

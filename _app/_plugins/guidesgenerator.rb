@@ -41,7 +41,7 @@ module Jekyll
         guide_name = guide_file.sub('.md', '')
         guides_default = (tech_name == 'fundamentals' or tech_name == 'tools') ? '' : 'guides'
 
-        file_namename = File.join('_app', tech_name, '_includes/'+ guides_default +'/imported_content', guide['filename'])
+        file_namename = File.join('_app', tech_name, '_includes/'+ guides_default +'/imported_content', guide['location'])
         file_content = File.read(file_namename);
 
         site.pages << GuidePage.new(site, site.source, File.join(tech_name, guides_default , guide_name), tech_name , guide['filename'] , guide == site.data['carto-js']['_data']['sidebar_guides'].first, file_content )

@@ -1,0 +1,56 @@
+{% if params != empty %}
+{% if options %}
+    <h3 class="title is-subheader title--bPadding u-vspace--12 u-tspace--48">
+        Options
+    </h3>
+{% else %}
+    <h5 class="title title--bPadding u-vspace--12">
+        Parameters
+    </h5>
+{% endif %}
+<div class="paramsTable-wrapper">
+<table class="paramsTable">
+    <thead>
+        <tr>
+            <th><span class="title is-small is-regular">Name</span></th>
+            <th><span class="title is-small is-regular">Description</span></th>
+        </tr>
+    </thead>
+    <tbody>
+
+    {% for param in params %}
+    <!-- Remove nulls in params hack -->
+    {% unless param.name contains "null" %}
+    <!-- End of remove nulls in params hack -->
+        <tr>
+            <td class="tdParams"><span class="params">{{ param.name }}</span></td>
+            <td class="tdParams{% if param.properties %} tdParams--noPadding{% endif %}">
+
+                {% if param.properties %}
+                    {% assign subparams=param.properties %}
+                    {% include_absolute carto-gl/_includes/reference/subparams.html %}
+                {% else %}
+                    <!-- Remove nulls in params hack -->
+                    {% if params.last.name contains "null" %}
+                        {% if params.last.type.type == 'TypeApplication' %}
+                        <p class="text is-small u-tspace--4">{{params.last.type.expression.name}}
+                        <span class="params--light">{{ params.last.type.applications[0].name }}</span></p>
+                        {% else %}
+                        <span class="params--light">{{  params.last.type.name }}</span>
+                        {% endif %}
+                        <p class="text is-small u-tspace--4">{{ params.last.description.children[0].children[0].value }}</p>
+                    {% else %}
+                        <span class="params--light">{{ param.type.name }}</span>
+                        <p class="text is-small u-tspace--4">{{ param.description.children[0].children[0].value }}</p>
+                    {% endif %}
+                    <!-- End of remove nulls in params hack -->
+                {% endif %}
+            </td>
+        </tr>
+
+    {% endunless %}
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endif %}

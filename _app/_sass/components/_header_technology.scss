@@ -1,0 +1,39 @@
+// Header Technology
+// --------------------------------------------------
+
+.headerTechnology {
+  padding: 32px 0 0 0;
+  border-bottom: 1px solid #dedede;
+  background: #f9f9f9;
+}
+
+.headerTechnology-title {
+  display: flex;
+  align-items: center;
+}
+
+.headerTechnology-icon {
+  opacity: 0.4;
+  height: 32px;
+}
+
+.breadcrumbTechnology {
+  display: flex;
+  align-items: center;
+}
+.breadcrumbTechnology-item{
+  display: flex;
+  align-items: center;
+  padding-bottom: 8px;
+  &:after {
+    content: '/';
+    display: block;
+    margin: 0 8px;
+  }
+  &:last-child {
+    &:after {
+      display: none;
+    }
+  }
+}
+
