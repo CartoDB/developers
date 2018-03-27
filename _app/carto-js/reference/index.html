@@ -17,13 +17,13 @@ permalink: '/carto-js/reference/'
 
 {% for item in site.data['carto-js']._data.sidebar_reference %}
     <div class="wrap-block wrap-block--parent">
-        <div class="content-reference reference-block--parent js-imported-content">
+        <div class="content-reference js-imported-content">
       
-        {% capture item_section %}{% include_absolute carto-js/_includes/reference/imported_content/{{item.filename}} %}{% endcapture %}
-        {{ item_section | markdownify }}
+          {% capture item_section %}{% include_absolute carto-js/_includes/reference/imported_content/{{item.filename}} %}{% endcapture %}
+          {{ item_section | liquify | markdownify }}
       
-    </div>
-    <div class="console-block console-block--parent u-tspace--24 {% if include.item.examples == empty %}desktop{% endif %} js-imported-code"></div>
+        </div>
+    <div class="console-block u-tspace--24 {% if include.item.examples == empty %}desktop{% endif %} js-imported-code"></div>
   </div>
 {% endfor %}
 
