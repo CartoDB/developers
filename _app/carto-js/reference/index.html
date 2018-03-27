@@ -12,6 +12,23 @@ permalink: '/carto-js/reference/'
   <!-- CONTENT -->
   {% include reference/language_tabs.html %}
   <div class="grid-cell grid-cell--col10 content grid-cell--col12--tablet u-tspace--48">
+
+
+
+{% for item in site.data['carto-js']._data.sidebar_reference %}
+    <div class="wrap-block wrap-block--parent">
+        <div class="content-reference reference-block--parent js-imported-content">
+      
+        {% capture item_section %}{% include_absolute carto-js/_includes/reference/imported_content/{{item.filename}} %}{% endcapture %}
+        {{ item_section | markdownify }}
+      
+    </div>
+    <div class="console-block console-block--parent u-tspace--24 {% if include.item.examples == empty %}desktop{% endif %} js-imported-code"></div>
+  </div>
+{% endfor %}
+
+
+  
       {% include reference/content.html %}
   </div>
 
