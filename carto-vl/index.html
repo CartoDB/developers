@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-20934186-25"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'UA-20934186-25');
+  </script>
+
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Documentation — CARTO</title>
+  <meta name="description" content="Documentation - CARTO
+">
+
+  <link rel="stylesheet" href="/documentation/css/main.5fd1c97f.css">
+  <link rel="canonical" href="https://carto.com/documentation/carto-vl/">
+  <link rel="alternate" type="application/rss+xml" title="Documentation — CARTO" href="https://carto.com/documentation/feed.xml">
+
+  <meta property="og:title" content="Documentation — CARTO"/>
+  <meta property="og:description" content="Documentation - CARTO
+">
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="/documentation/"/>
+<!--   <meta property="og:image" content="/documentation/img/carto-icon.png"/> -->
+  <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700' rel='stylesheet' type='text/css'>
+  <link href='https://fonts.googleapis.com/css?family=Montserrat:400,500,600,700' rel='stylesheet' type='text/css'>
+  <link href='https://fonts.googleapis.com/css?family=Overpass+Mono:300,400,600,700' rel='stylesheet' type='text/css'>
+  
+</head>
+
+
+  <body class="">
+    <header class="header js-Header is-bgBaseGrey">
+
+  <nav class="Navbar Navbar-DC js-Navbar grid-cell grid-cell--col8 u-wideMargin is-bgBaseGrey">
+  <div class="Navbar-inner">
+    <div class="Navbar-header">
+      <a class="Logo js-Navbar-logo u-rspace--40" href="/documentation/">
+        <div class="Logo--negative">
+          <img src="/documentation/img/logo-developer-center.ae2b8606.svg" class="u-rspace--4">
+        </div>
+        <div class="Logo--positive">
+          <svg width="92" height="36" viewBox="0 0 92 36" xmlns="http://www.w3.org/2000/svg"><g fill="#162945" fill-rule="evenodd"><path d="M74 36c9.94 0 18-8.06 18-18S83.94 0 74 0 56 8.06 56 18s8.06 18 18 18z" fill-opacity=".1"/><path d="M6.253 23.982c2.514 0 3.968-1.1 5.045-2.592l-2.384-1.705c-.685.836-1.388 1.394-2.58 1.394-1.6 0-2.726-1.346-2.726-3.068v-.033c0-1.674 1.126-3.05 2.726-3.05 1.094 0 1.846.54 2.5 1.344l2.383-1.854c-1.013-1.394-2.515-2.378-4.85-2.378-3.462 0-6.01 2.624-6.01 5.97v.033c0 3.427 2.63 5.937 5.896 5.937zm10.48-.23h3.314l.816-2.066h4.425l.817 2.066H29.5L24.636 12.19h-3.053l-4.85 11.562zm5.06-4.543l1.29-3.248 1.275 3.247h-2.564zM35.67 23.75h3.168v-3.477h1.404l2.302 3.477h3.642L43.46 19.75c1.42-.606 2.35-1.77 2.35-3.542v-.033c0-1.13-.343-2-1.012-2.673-.768-.77-1.976-1.23-3.723-1.23H35.67v11.48zm3.168-5.97v-2.77h2.09c1.045 0 1.714.458 1.714 1.376v.033c0 .838-.637 1.362-1.698 1.362h-2.106zm16.423 5.97h3.168V15.06h3.43v-2.788h-10.01v2.788h3.413v8.692zM74 24c3.314 0 6-2.686 6-6s-2.686-6-6-6-6 2.686-6 6 2.686 6 6 6z"/></g></svg>
+        </div>
+      </a>
+      <div class="Navbar-buttonMenu js-Navbar-button">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>  
+      </div>
+  </div>
+
+<!--Navbar mobile -->
+  <div class="NavbarMobile js-Navbar js-Navbar-mobile">
+    <ul class="NavbarMobile-collapse js-ScrollbarY">
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/" class="Navbar-link">
+          <span class="title u-negative">Overview</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/guides/quickstart/" class="Navbar-link">
+          <span class="title u-negative">Guides</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/reference/" class="Navbar-link">
+          <span class="title u-negative">Reference</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/examples/" class="Navbar-link">
+          <span class="title u-negative">Examples</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/support/" class="Navbar-link">
+          <span class="title u-negative">Support</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <div class="Navbar-buttonMenu desktopTablet--flex">
+      <ul class="Navbar-list">
+        <li class="Navbar-item Dropdown js-Dropdown">
+          <a href="/documentation/" class="Navbar-link title is-regular is-small js-Dropdown-target">
+            Docs
+            <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+              <polygon id="Chevron" fill="#FFFFFF" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon>
+            </svg>
+          </a>
+          <div class="Dropdown-inner js-Dropdown-inner">
+            <ul>
+              
+                <li class="Dropdown-item"><a href="/documentation/auth-api/" class="Dropdown-link text is-small u-linkDocsGreen ">Auth API</a></li>
+              
+                <li class="Dropdown-item"><a href="/documentation/carto-frames/" class="Dropdown-link text is-small u-linkDocsGreen ">CARTO Frames</a></li>
+              
+                <li class="Dropdown-item"><a href="/documentation/carto-vl/" class="Dropdown-link text is-small u-linkDocsGreen is-active">CartoVL</a></li>
+              
+                <li class="Dropdown-item"><a href="/documentation/carto-js/" class="Dropdown-link text is-small u-linkDocsGreen ">CARTO.js</a></li>
+              
+                <li class="Dropdown-item"><a href="/documentation/fundamentals/" class="Dropdown-link text is-small u-linkDocsGreen ">Fundamentals</a></li>
+              
+                <li class="Dropdown-item"><a href="/documentation/data-observatory/" class="Dropdown-link text is-small u-linkDocsGreen ">Data Observatory</a></li>
+              
+                <li class="Dropdown-item"><a href="/documentation/data-services-api/" class="Dropdown-link text is-small u-linkDocsGreen ">Data Services API</a></li>
+              
+                <li class="Dropdown-item"><a href="/documentation/import-api/" class="Dropdown-link text is-small u-linkDocsGreen ">Import API</a></li>
+              
+                <li class="Dropdown-item"><a href="/documentation/maps-api/" class="Dropdown-link text is-small u-linkDocsGreen ">Maps API</a></li>
+              
+                <li class="Dropdown-item"><a href="/documentation/mobile-sdk/" class="Dropdown-link text is-small u-linkDocsGreen ">Mobile SDK</a></li>
+              
+                <li class="Dropdown-item"><a href="/documentation/python-sdk/" class="Dropdown-link text is-small u-linkDocsGreen ">Python SDK</a></li>
+              
+                <li class="Dropdown-item"><a href="/documentation/sql-api/" class="Dropdown-link text is-small u-linkDocsGreen ">SQL API</a></li>
+              
+                <li class="Dropdown-item"><a href="/documentation/tools/" class="Dropdown-link text is-small u-linkDocsGreen ">Tools</a></li>
+              
+                <li class="Dropdown-item"><a href="/documentation/torque-js/" class="Dropdown-link text is-small u-linkDocsGreen ">Torque.js</a></li>
+              
+            </ul>
+          </div>
+        </li>
+    
+        <li class="Navbar-item Dropdown js-Dropdown">
+          <a href="/documentation/fundamentals/" class="Navbar-link title is-regular is-small js-Dropdown-target">
+            Fundamentals
+            <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"> <polygon id="Chevron" fill="#FFFFFF" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon> </svg>
+          </a>
+          <div class="Dropdown-inner js-Dropdown-inner">
+            <ul>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/getting-started/">Getting started</a>
+                </li>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/things-every-developer-should-know/">Things every developer should know</a>
+                </li>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/geoapps/">Geoapps</a>
+                </li>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/authorization/">Authorization</a>
+                </li>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/components/">Components</a>
+                </li>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/flavors/">Flavors</a>
+                </li>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/limits/">Limits</a>
+                </li>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/rate-limiting/">Rate limiting</a>
+                </li>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/timeout-limiting/">Timeout limiting</a>
+                </li>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/response-codes/">Response codes</a>
+                </li>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/caches/">Caches</a>
+                </li>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/security/">Security</a>
+                </li>
+              
+            </ul>
+          </div>
+        </li>
+        <li><a class="title is-small is-txtWhite is-regular" href="https://carto.com/pricing/"><span>Request API Key</span></a></li>
+      </ul>
+  </div>
+
+  <!-- End Navbar mobile -->
+</nav>
+
+  
+     
+      
+<div class="headerTechnology is-bgSoftGrey">
+    <div class="grid u-wideMargin">
+      <div class="grid-cell grid-cell--col10 u-noPadding">
+        <ul class="breadcrumbTechnology u-vspace--8">
+  <li class="breadcrumbTechnology-item">
+    <a class="text is-small is-txtSoftGrey" href="/documentation">Developer Center</a>
+  </li>
+  <li class="breadcrumbTechnology-item Dropdown js-Dropdown js-Dropdown-target">
+    <a href="/documentation/carto-vl/" class="text is-small is-txtBaseGrey is-semibold js-Dropdown-target">CartoVL
+        <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+          <polygon id="Chevron" fill="currentColor" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon>
+        </svg>
+    </a>
+    <div class="Dropdown-inner js-Dropdown-inner">
+        <ul>
+          
+            
+              <li class="Dropdown-item"><a href="/documentation/auth-api/" class="Dropdown-link text is-small u-linkDocsGreen">Auth API</a></li>
+            
+          
+            
+              <li class="Dropdown-item"><a href="/documentation/carto-frames/" class="Dropdown-link text is-small u-linkDocsGreen">CARTO Frames</a></li>
+            
+          
+            
+          
+            
+              <li class="Dropdown-item"><a href="/documentation/carto-js/" class="Dropdown-link text is-small u-linkDocsGreen">CARTO.js</a></li>
+            
+          
+            
+              <li class="Dropdown-item"><a href="/documentation/fundamentals/" class="Dropdown-link text is-small u-linkDocsGreen">Fundamentals</a></li>
+            
+          
+            
+              <li class="Dropdown-item"><a href="/documentation/data-observatory/" class="Dropdown-link text is-small u-linkDocsGreen">Data Observatory</a></li>
+            
+          
+            
+              <li class="Dropdown-item"><a href="/documentation/data-services-api/" class="Dropdown-link text is-small u-linkDocsGreen">Data Services API</a></li>
+            
+          
+            
+              <li class="Dropdown-item"><a href="/documentation/import-api/" class="Dropdown-link text is-small u-linkDocsGreen">Import API</a></li>
+            
+          
+            
+              <li class="Dropdown-item"><a href="/documentation/maps-api/" class="Dropdown-link text is-small u-linkDocsGreen">Maps API</a></li>
+            
+          
+            
+              <li class="Dropdown-item"><a href="/documentation/mobile-sdk/" class="Dropdown-link text is-small u-linkDocsGreen">Mobile SDK</a></li>
+            
+          
+            
+              <li class="Dropdown-item"><a href="/documentation/python-sdk/" class="Dropdown-link text is-small u-linkDocsGreen">Python SDK</a></li>
+            
+          
+            
+              <li class="Dropdown-item"><a href="/documentation/sql-api/" class="Dropdown-link text is-small u-linkDocsGreen">SQL API</a></li>
+            
+          
+            
+              <li class="Dropdown-item"><a href="/documentation/tools/" class="Dropdown-link text is-small u-linkDocsGreen">Tools</a></li>
+            
+          
+            
+              <li class="Dropdown-item"><a href="/documentation/torque-js/" class="Dropdown-link text is-small u-linkDocsGreen">Torque.js</a></li>
+            
+          
+        </ul>
+      </div>
+  </li>
+</ul>
+        <div class="headerTechnology-title u-vspace--8">
+          <img src="/documentation" class="headerTechnology-icon u-rspace--8">
+          <h1 class="title is-subheader">
+            CartoVL
+          </h1>
+          <a class="u-flex u-lspace--12" target="_blank" href="https://github.com/CartoDB/renderer-prototype"><svg height="24" class="octicon octicon-mark-github" viewBox="0 0 16 16" version="1.1" width="24" aria-hidden="true"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg></a>
+        </div>
+        <p class="is-caption is-txtSoftGrey u-vspace--40">CartoVL is a JavaScript library to create custom location intelligence applications that leverage the power of CARTO</p>
+      </div>
+      
+      <div class="grid-cell grid-cell--col12">
+        <div class="Navbar-collapse menu-subhome">
+          <ul class="Navbar-list grid-cell--col10">
+            <!-- OVERVIEW TAB -->
+            
+            <li class="Navbar-item is-currentBlack">
+              <a href="/documentation/carto-vl/" class="Navbar-link title is-caption is-regular">Overview</a>
+            </li>
+            <!-- GUIDES TAB -->
+            
+            
+            
+            <li class="Navbar-item ">
+              <a href="/documentation/carto-vl/guides/styling-guide/" class="Navbar-link title is-caption is-regular">Guides</a>
+            </li>
+            
+            
+            <!-- REFERENCE TAB -->
+            
+            
+            <li class="Navbar-item ">
+              <a href="/documentation/carto-vl/reference/" class="Navbar-link title is-caption is-regular">Reference</a>
+            </li>
+            
+
+            <!-- EXAMPLES TAB -->
+            
+            
+            <li class="Navbar-item ">
+              <a href="/documentation/carto-vl/examples/" class="Navbar-link title is-caption is-regular">Examples</a>
+            </li>
+            
+            
+            <!-- SUPPORT TAB -->
+            
+          </ul>
+      </div>
+      
+    </div>
+  </div>
+  
+</header>
+   
+
+    <section class="Section">
+   <div class="grid container u-wideMargin">
+      <div class="grid-cell grid-cell--col10">
+        <h2 class="title is-subheader u-vspace--8">What is CartoVL?</h2>
+        <p class="text is-body is-txtBaseGrey u-vspace--24">CartoVL is a JavaScript library that interacts with different CARTO APIs. It is part of the <a href="https://carto.com/pricing/engine/">CARTO Engine</a> ecosystem.</p>
+        <p class="text is-body is-txtBaseGrey u-vspace--24">To understand the fundamentals of CartoVL 4.0, <a href="/documentation/carto-js/guides/quickstart/">read the guides</a> or the <a href="/documentation/carto-js/support/release-announcement/">release announcement</a>. To view the source code, browse the <a href="https://github.com/CartoDB/cartodb.gl">open-source repository</a> in Github and contribute. Otherwise, view <a href="/documentation/carto-js/examples/">examples with Leaflet and Google Maps</a>, read the <a href="/documentation/carto-js/reference/">full reference API</a>, or find different <a href="/documentation/carto-js/support/">support options</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+   <div class="grid container u-wideMargin">
+      <div class="grid-cell grid-cell--col9">
+        <h2 class="title is-subheader u-vspace--8">Guides</h2>
+        <p class="text is-body is-txtBaseGrey u-vspace--24">Quick reference guides for learning how to use CartoVL features.</p>
+      </div>
+    </div>
+    <ul class="grid container u-wideMargin">
+      <li class="grid-cell grid-cell--col6 grid-cell--col12--mobile u-vspace--24">
+        <a href="/documentation/carto-js/guides/quickstart/">
+          <img src="/documentation/carto-js/img/placeholder-cartojs-map1.png">
+          <p class="title is-body u-tspace--12 is-Green">Quickstart</p></a>
+          <p class="text is-caption is-txtBaseGrey u-vspace--24">Learn how to create a Leaflet map, import data, and create widgets to filter your data with CartoVL Dataviews.</p>
+      </li>
+      <li class="grid-cell grid-cell--col6 grid-cell--col12--mobile u-vspace--24">
+        <a href="/documentation/carto-js/guides/upgrade-considerations/">
+          <img src="/documentation/carto-js/img/placeholder-cartojs-map2.png">
+          <p class="title is-body u-tspace--12 is-Green">Upgrade Considerations</p></a>
+          <p class="text is-caption is-txtBaseGrey u-vspace--24">If you have used previous versions of CartoVL, view this guide to learn more about the basic concepts and workflow changes between the old and new library.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+
+<section class="Section is-bgSoftGrey">
+   <div class="grid container u-wideMargin">
+      <div class="grid-cell grid-cell--col5">
+        <h2 class="title is-subheader u-vspace--8">Reference</h2>
+        <p class="text is-body is-txtBaseGrey u-vspace--24">Browse the interactive API documentation to search for specific CartoVL methods, arguments, and sample code that can be used to build your applications.</p>
+        <a href="/documentation/carto-js/reference/" target="_blank" class="buttonLink is-Green u-tspace--24">
+          <svg width="8px" height="7px" viewBox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><path class="buttonLink-media" d="M1.52245273,3.04854764 L3.68776506,0.883235307 C3.88225492,0.688745449 3.88821988,0.353713791 3.68525771,0.15075162 C3.4882313,-0.0462747862 3.15435142,-0.053333131 2.95277402,0.148244267 L0.147793654,2.95322464 C0.0109867585,3.09003153 -0.0325396573,3.29637729 0.0243152648,3.47738142 C-0.0325396573,3.65838554 0.0109867585,3.8647313 0.147793654,4.00153819 L2.95277402,6.80651857 C3.15435142,7.00809596 3.4882313,7.00103762 3.68525771,6.80401121 C3.88821988,6.60104904 3.88225492,6.26601738 3.68776506,6.07152753 L1.70421948,4.08798194 L7.99996393,4.08798194 L7.99996393,3.04854764 L1.52245273,3.04854764 Z" id="Combined-Shape" fill="#80D100" transform="translate(3.999982, 3.477381) scale(-1, 1) translate(-3.999982, -3.477381) "></path></g></svg>
+          Check Full Reference API
+        </a>
+      </div>
+      <div class="grid-cell grid-cell--col1">
+      </div>
+      <div class="grid-cell grid-cell--col5">
+        <svg width="460" height="412" viewBox="0 0 460 412" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><rect id="b" width="460" height="412" rx="4"/></defs><g fill="none" fill-rule="evenodd"><mask id="b" fill="#fff"><use xlink:href="#b"/></mask><use fill="#2E3C43" xlink:href="#b"/><g mask="url(#b)"><path fill="#B98BFF" d="M64 32h96v8H64z"/><path fill="#FFF" opacity=".21" d="M176 32h46v8h-46z"/><path fill="#80D100" d="M238 32h26v8h-26z"/><path fill="#FFF" opacity=".21" d="M280 32h126v8H280z"/><path fill="#B98BFF" d="M64 56h46v8H64z"/><path fill="#FFF" opacity=".21" d="M126 56h26v8h-26zM168 56h126v8H168zM64 80h166v8H64z"/><path fill="#B98BFF" d="M64 104h206v8H64z"/><path fill="#FFF" opacity=".21" d="M286 104h106v8H286z"/><path fill="#B98BFF" d="M422 32h10v8h-10zM64 128h96v8H64z"/><path fill="#FFF" opacity=".21" d="M176 128h46v8h-46z"/><path fill="#80D100" d="M238 128h26v8h-26z"/><path fill="#B98BFF" d="M280 128h126v8H280zM64 152h46v8H64z"/><path fill="#80D100" d="M126 152h26v8h-26z"/><path fill="#FFF165" d="M168 152h126v8H168z"/><path fill="#B98BFF" d="M64 176h156v8H64zM64 200h46v8H64z"/><path fill="#FFF" opacity=".21" d="M126 200h26v8h-26z"/><path fill="#00B9BF" d="M168 200h26v8h-26zM210 200h64v8h-64z"/><path fill="#80D100" d="M422 128h10v8h-10z"/><path fill="#00B9BF" d="M64 224h96v8H64z"/><path fill="#FFF" opacity=".21" d="M176 224h46v8h-46z"/><path fill="#F5E864" d="M238 224h26v8h-26z"/><path fill="#FFF" opacity=".21" d="M280 224h126v8H280z"/><path fill="#80D100" d="M64 248h46v8H64z"/><path fill="#B98BFF" d="M126 248h26v8h-26z"/><path fill="#FFF" opacity=".21" d="M168 248h126v8H168zM64 272h166v8H64z"/><path fill="#00B9BF" d="M64 296h206v8H64z"/><path fill="#FFF" opacity=".21" d="M286 296h106v8H286z"/><path fill="#B98BFF" d="M422 224h10v8h-10zM64 320h96v8H64z"/><path fill="#FFF" opacity=".21" d="M176 320h46v8h-46z"/><path fill="#FFF165" d="M238 320h26v8h-26z"/><path fill="#B98BFF" d="M280 320h126v8H280zM64 344h46v8H64z"/><path fill="#FFF165" d="M126 344h26v8h-26z"/><path fill="#00B9BF" d="M168 344h126v8H168z"/><path fill="#B98BFF" d="M64 372h46v8H64z"/><path fill="#00B9BF" d="M126 372h26v8h-26zM168 372h64v8h-64z"/><path fill="#FFF165" d="M422 320h10v8h-10z"/></g><path d="M39.776 40.672h2.752V42h-6.912v-1.328H38.4v-8.048l-2.448.816v-1.328l3.824-1.36v9.92zM35.584 66c0-.576.067-1.112.2-1.608s.29-.91.472-1.24c.18-.33.437-.66.768-.992.33-.33.616-.59.856-.776.24-.187.568-.42.984-.696.49-.363.86-.645 1.104-.848.245-.203.485-.49.72-.864.235-.373.352-.763.352-1.168 0-.565-.17-1.03-.512-1.392-.34-.363-.8-.544-1.376-.544-.608 0-1.107.15-1.496.448-.39.3-.66.71-.808 1.232l-1.216-.56c.203-.704.62-1.277 1.256-1.72.635-.443 1.39-.664 2.264-.664 1.024 0 1.83.29 2.416.872.587.58.88 1.352.88 2.312 0 .49-.075.933-.224 1.328-.15.395-.392.763-.728 1.104-.336.34-.63.61-.88.808-.25.197-.627.46-1.128.792-.704.49-1.264.957-1.68 1.4-.416.443-.65.925-.704 1.448h5.44V66h-6.96zm3.456 24.192c-1.76 0-2.955-.875-3.584-2.624l1.264-.528c.48 1.237 1.26 1.856 2.336 1.856.64 0 1.168-.173 1.584-.52.416-.347.624-.84.624-1.48 0-.63-.197-1.133-.592-1.512-.395-.38-.965-.568-1.712-.568h-.832v-1.28h.72c.597 0 1.077-.168 1.44-.504.363-.336.544-.78.544-1.336 0-.533-.17-.965-.512-1.296-.34-.33-.757-.496-1.248-.496-.928 0-1.605.517-2.032 1.552l-1.264-.496c.256-.672.664-1.232 1.224-1.68.56-.448 1.24-.672 2.04-.672.928 0 1.696.272 2.304.816.608.544.912 1.248.912 2.112 0 .5-.128.973-.384 1.416-.256.443-.597.78-1.024 1.016.576.235 1.03.603 1.36 1.104.33.5.496 1.1.496 1.792 0 .97-.352 1.768-1.056 2.392-.704.624-1.573.936-2.608.936zM40.192 114v-2.832h-5.136v-.768l5.424-7.6h1.088v7.152h1.552v1.216h-1.552V114h-1.376zm0-4.048v-4.864l-3.376 4.864h3.376zm-1.408 28.24c-.736 0-1.397-.133-1.984-.4s-1.03-.58-1.328-.944l.784-1.024c.757.736 1.6 1.104 2.528 1.104.715 0 1.304-.243 1.768-.728.464-.485.696-1.085.696-1.8 0-.693-.184-1.264-.552-1.712-.368-.448-.867-.672-1.496-.672-.82 0-1.52.33-2.096.992l-1.216-.448.752-5.76h5.408v1.28h-4.224l-.512 3.424c.565-.533 1.264-.8 2.096-.8.97 0 1.757.34 2.36 1.024.603.683.904 1.552.904 2.608s-.357 1.963-1.072 2.72c-.715.757-1.653 1.136-2.816 1.136zm.336 24c-1.184 0-2.096-.403-2.736-1.208-.64-.805-.96-1.848-.96-3.128 0-1.685.54-3.216 1.616-4.592 1.077-1.376 2.48-2.26 4.208-2.656v1.168c-.97.267-1.853.792-2.648 1.576-.795.784-1.293 1.64-1.496 2.568.533-.608 1.3-.912 2.304-.912.95 0 1.74.347 2.368 1.04.63.693.944 1.51.944 2.448 0 1.056-.347 1.936-1.04 2.64-.693.704-1.547 1.056-2.56 1.056zm-.032-1.264c.672 0 1.22-.216 1.648-.648.427-.432.64-.984.64-1.656 0-.704-.208-1.277-.624-1.72-.416-.443-.97-.664-1.664-.664-.672 0-1.224.224-1.656.672-.432.448-.648 1.02-.648 1.712 0 .66.22 1.21.656 1.648.437.437.987.656 1.648.656zM35.664 174.8h6.8v1.024c-.683.79-1.26 1.653-1.736 2.592-.475.94-.827 1.87-1.056 2.792-.23.923-.392 1.763-.488 2.52-.096.757-.144 1.515-.144 2.272h-1.376c.01-1.9.256-3.645.736-5.24.48-1.595 1.312-3.17 2.496-4.728h-5.232V174.8zm6.128 34.432c-.704.64-1.61.96-2.72.96s-2.02-.323-2.728-.968c-.71-.645-1.064-1.46-1.064-2.44 0-.672.184-1.277.552-1.816.368-.54.845-.92 1.432-1.144-.46-.203-.82-.512-1.088-.928-.267-.416-.4-.875-.4-1.376 0-.81.312-1.5.936-2.064.624-.565 1.41-.848 2.36-.848s1.736.283 2.36.848c.624.565.936 1.253.936 2.064 0 .5-.133.96-.4 1.376-.267.416-.635.725-1.104.928.597.235 1.08.62 1.448 1.152.368.533.552 1.136.552 1.808 0 .98-.357 1.797-1.072 2.448zm-4.112-6.352c.352.31.816.464 1.392.464s1.04-.157 1.392-.472c.352-.315.528-.717.528-1.208 0-.544-.18-.984-.544-1.32-.363-.336-.82-.504-1.376-.504-.565 0-1.027.168-1.384.504-.357.336-.536.776-.536 1.32 0 .49.176.896.528 1.216zm1.392 6.064c.693 0 1.264-.208 1.712-.624.448-.416.672-.97.672-1.664 0-.63-.224-1.165-.672-1.608-.448-.443-1.02-.664-1.712-.664-.704 0-1.277.22-1.72.664-.443.443-.664.98-.664 1.608 0 .704.22 1.26.664 1.672.443.41 1.016.616 1.72.616zm-1.952 25.248v-1.168c1.013-.245 1.904-.765 2.672-1.56.768-.795 1.237-1.693 1.408-2.696-.533.65-1.355.976-2.464.976-.96 0-1.768-.333-2.424-1-.656-.667-.984-1.485-.984-2.456 0-1.056.363-1.933 1.088-2.632.725-.7 1.627-1.048 2.704-1.048 1.205 0 2.123.4 2.752 1.2.63.8.944 1.845.944 3.136 0 1.163-.227 2.253-.68 3.272-.453 1.02-1.117 1.883-1.992 2.592-.875.71-1.883 1.17-3.024 1.384zm1.936-5.632c.704 0 1.28-.22 1.728-.664.448-.443.672-1.01.672-1.704 0-.66-.23-1.213-.688-1.656-.46-.443-1.03-.664-1.712-.664-.715 0-1.29.22-1.728.664-.437.443-.656.995-.656 1.656 0 .704.216 1.275.648 1.712.432.437 1.01.656 1.736.656zm-9.136 28.112h2.752V258H25.76v-1.328h2.784v-8.048l-2.448.816v-1.328l3.824-1.36v9.92zm9.152 1.52c-.715 0-1.336-.168-1.864-.504-.528-.336-.933-.79-1.216-1.36-.283-.57-.49-1.18-.624-1.832-.133-.65-.2-1.35-.2-2.096 0-.533.035-1.05.104-1.552.07-.5.195-1.016.376-1.544.18-.528.413-.984.696-1.368.283-.384.66-.7 1.128-.952.47-.25 1.003-.376 1.6-.376.715 0 1.34.168 1.872.504.533.336.94.792 1.224 1.368.283.576.49 1.19.624 1.84.133.65.2 1.344.2 2.08 0 .683-.06 1.336-.184 1.96-.123.624-.323 1.237-.6 1.84-.277.603-.685 1.085-1.224 1.448-.54.363-1.176.544-1.912.544zm0-1.264c.49 0 .91-.136 1.256-.408.347-.272.603-.643.768-1.112.165-.47.283-.947.352-1.432.07-.485.104-1.01.104-1.576 0-.597-.04-1.147-.12-1.648-.08-.5-.208-.98-.384-1.432-.176-.453-.432-.808-.768-1.064s-.74-.384-1.208-.384c-.49 0-.91.136-1.256.408-.347.272-.605.645-.776 1.12-.17.475-.29.952-.36 1.432s-.104 1.003-.104 1.568c0 .597.04 1.15.12 1.656.08.507.208.984.384 1.432.176.448.432.8.768 1.056s.744.384 1.224.384zm.736-3.776c-.203.203-.448.304-.736.304s-.533-.104-.736-.312c-.203-.208-.304-.45-.304-.728 0-.288.1-.536.304-.744.203-.208.448-.312.736-.312s.536.104.744.312c.208.208.312.456.312.744 0 .277-.107.523-.32.736zm-9.888 27.52h2.752V282H25.76v-1.328h2.784v-8.048l-2.448.816v-1.328l3.824-1.36v9.92zm9.856 0h2.752V282h-6.912v-1.328H38.4v-8.048l-2.448.816v-1.328l3.824-1.36v9.92zm-9.856 24h2.752V306H25.76v-1.328h2.784v-8.048l-2.448.816v-1.328l3.824-1.36v9.92zM35.584 306c0-.576.067-1.112.2-1.608s.29-.91.472-1.24c.18-.33.437-.66.768-.992.33-.33.616-.59.856-.776.24-.187.568-.42.984-.696.49-.363.86-.645 1.104-.848.245-.203.485-.49.72-.864.235-.373.352-.763.352-1.168 0-.565-.17-1.03-.512-1.392-.34-.363-.8-.544-1.376-.544-.608 0-1.107.15-1.496.448-.39.3-.66.71-.808 1.232l-1.216-.56c.203-.704.62-1.277 1.256-1.72.635-.443 1.39-.664 2.264-.664 1.024 0 1.83.29 2.416.872.587.58.88 1.352.88 2.312 0 .49-.075.933-.224 1.328-.15.395-.392.763-.728 1.104-.336.34-.63.61-.88.808-.25.197-.627.46-1.128.792-.704.49-1.264.957-1.68 1.4-.416.443-.65.925-.704 1.448h5.44V306h-6.96zm-5.664 22.672h2.752V330H25.76v-1.328h2.784v-8.048l-2.448.816v-1.328l3.824-1.36v9.92zm9.12 1.52c-1.76 0-2.955-.875-3.584-2.624l1.264-.528c.48 1.237 1.26 1.856 2.336 1.856.64 0 1.168-.173 1.584-.52.416-.347.624-.84.624-1.48 0-.63-.197-1.133-.592-1.512-.395-.38-.965-.568-1.712-.568h-.832v-1.28h.72c.597 0 1.077-.168 1.44-.504.363-.336.544-.78.544-1.336 0-.533-.17-.965-.512-1.296-.34-.33-.757-.496-1.248-.496-.928 0-1.605.517-2.032 1.552l-1.264-.496c.256-.672.664-1.232 1.224-1.68.56-.448 1.24-.672 2.04-.672.928 0 1.696.272 2.304.816.608.544.912 1.248.912 2.112 0 .5-.128.973-.384 1.416-.256.443-.597.78-1.024 1.016.576.235 1.03.603 1.36 1.104.33.5.496 1.1.496 1.792 0 .97-.352 1.768-1.056 2.392-.704.624-1.573.936-2.608.936zm-9.12 22.48h2.752V354H25.76v-1.328h2.784v-8.048l-2.448.816v-1.328l3.824-1.36v9.92zM40.192 354v-2.832h-5.136v-.768l5.424-7.6h1.088v7.152h1.552v1.216h-1.552V354h-1.376zm0-4.048v-4.864l-3.376 4.864h3.376zm-10.272 26.72h2.752V378H25.76v-1.328h2.784v-8.048l-2.448.816v-1.328l3.824-1.36v9.92zm8.864 1.52c-.736 0-1.397-.133-1.984-.4s-1.03-.58-1.328-.944l.784-1.024c.757.736 1.6 1.104 2.528 1.104.715 0 1.304-.243 1.768-.728.464-.485.696-1.085.696-1.8 0-.693-.184-1.264-.552-1.712-.368-.448-.867-.672-1.496-.672-.82 0-1.52.33-2.096.992l-1.216-.448.752-5.76h5.408v1.28h-4.224l-.512 3.424c.565-.533 1.264-.8 2.096-.8.97 0 1.757.34 2.36 1.024.603.683.904 1.552.904 2.608s-.357 1.963-1.072 2.72c-.715.757-1.653 1.136-2.816 1.136z" fill="#747D82" mask="url(#b)"/></g>
+        </svg>
+      </div>
+    </div>
+</section>
+
+<section class="Section">
+   <div class="grid container u-wideMargin">
+      <div class="grid-cell grid-cell--col9">
+        <h2 class="title is-subheader u-vspace--8">Examples</h2>
+        <p class="text is-body is-txtBaseGrey u-vspace--48">Play with <a href="/documentation/carto-js/examples/">real examples</a> and learn by doing.</p>
+      </div>
+      <div class="grid-cell grid-cell--col12">
+        <iframe src="/documentation/carto-js/examples/maps/public/misc/guide-gmaps.html" width="100%" height="400" frameborder="0"></iframe>
+        <div class="html-sample">
+<figure class="highlight"><pre><code class="language-html" data-lang="html">  <span class="cp">&lt;!DOCTYPE html&gt;</span>
+<span class="nt">&lt;html&gt;</span>
+  <span class="nt">&lt;head&gt;</span>
+    <span class="nt">&lt;title&gt;</span>Guide | CARTO<span class="nt">&lt;/title&gt;</span>
+    <span class="nt">&lt;meta</span> <span class="na">name=</span><span class="s">"viewport"</span> <span class="na">content=</span><span class="s">"initial-scale=1.0"</span><span class="nt">&gt;</span>
+    <span class="nt">&lt;meta</span> <span class="na">charset=</span><span class="s">"utf-8"</span><span class="nt">&gt;</span>
+    <span class="nt">&lt;link</span> <span class="na">href=</span><span class="s">"https://fonts.googleapis.com/css?family=Montserrat:400,600,700|Open+Sans:300,400,600"</span> <span class="na">rel=</span><span class="s">"stylesheet"</span><span class="nt">&gt;</span>
+    <span class="nt">&lt;link</span> <span class="na">href=</span><span class="s">'https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700'</span> <span class="na">rel=</span><span class="s">'stylesheet'</span> <span class="na">type=</span><span class="s">'text/css'</span><span class="nt">&gt;</span>
+    <span class="c">&lt;!-- Include Google Maps --&gt;</span>
+    <span class="nt">&lt;script </span><span class="na">src=</span><span class="s">"https://maps.googleapis.com/maps/api/js?key=AIzaSyAORE5iCjgLb4sMcWfmyRJgtP9VwfOrbJM&amp;v=3.30"</span><span class="nt">&gt;&lt;/script&gt;</span>
+    <span class="c">&lt;!-- Include CARTO.js --&gt;</span>
+    <span class="nt">&lt;script </span><span class="na">src=</span><span class="s">"https://cartodb-libs.global.ssl.fastly.net/carto.js/v4.0.0-beta.25/carto.min.js"</span><span class="nt">&gt;&lt;/script&gt;</span>
+    <span class="nt">&lt;style&gt;</span>
+      <span class="o">*</span> <span class="p">{</span>
+        <span class="nl">margin</span><span class="p">:</span><span class="m">0</span><span class="p">;</span>
+        <span class="nl">padding</span><span class="p">:</span><span class="m">0</span><span class="p">;</span>
+        <span class="nl">box-sizing</span><span class="p">:</span> <span class="n">border-box</span><span class="p">;</span>
+      <span class="p">}</span>
+      <span class="nt">html</span> <span class="p">{</span>
+        <span class="nl">height</span><span class="p">:</span> <span class="m">100%</span><span class="p">;</span>
+      <span class="p">}</span>
+      <span class="nt">body</span> <span class="p">{</span>
+        <span class="nl">background</span><span class="p">:</span> <span class="m">#F2F6F9</span><span class="p">;</span>
+        <span class="nl">height</span><span class="p">:</span> <span class="m">100%</span><span class="p">;</span>
+        <span class="nl">font-family</span><span class="p">:</span> <span class="s2">'Open sans'</span>
+      <span class="p">}</span>
+      <span class="nf">#container</span> <span class="p">{</span>
+        <span class="nl">display</span><span class="p">:</span> <span class="n">flex</span><span class="p">;</span>
+        <span class="nl">height</span><span class="p">:</span> <span class="m">100%</span><span class="p">;</span>
+      <span class="p">}</span>
+      <span class="nf">#map</span> <span class="p">{</span>
+        <span class="nl">flex</span><span class="p">:</span> <span class="m">1</span><span class="p">;</span>
+      <span class="p">}</span>
+      <span class="nf">#widgets</span> <span class="p">{</span>
+        <span class="nl">width</span><span class="p">:</span> <span class="m">308px</span><span class="p">;</span>
+      <span class="p">}</span>
+      <span class="nc">.widget</span> <span class="p">{</span>
+        <span class="nl">background</span><span class="p">:</span> <span class="no">white</span><span class="p">;</span>
+        <span class="nl">padding</span><span class="p">:</span> <span class="m">20px</span> <span class="m">24px</span><span class="p">;</span>
+        <span class="nl">margin-bottom</span><span class="p">:</span> <span class="m">2px</span><span class="p">;</span>
+      <span class="p">}</span>
+      <span class="nc">.widget</span> <span class="nt">h2</span> <span class="p">{</span>
+        <span class="nl">font-weight</span><span class="p">:</span> <span class="m">400</span><span class="p">;</span>
+        <span class="nl">font-size</span><span class="p">:</span> <span class="m">16px</span><span class="p">;</span>
+        <span class="nl">line-height</span><span class="p">:</span> <span class="m">22px</span><span class="p">;</span>
+        <span class="nl">margin-bottom</span><span class="p">:</span> <span class="m">8px</span><span class="p">;</span>
+      <span class="p">}</span>
+      <span class="nc">.widget-formula</span> <span class="nc">.result</span> <span class="p">{</span>
+        <span class="nl">font-size</span><span class="p">:</span> <span class="m">26px</span><span class="p">;</span>
+        <span class="nl">line-height</span><span class="p">:</span> <span class="m">34px</span><span class="p">;</span>
+        <span class="nl">font-weight</span><span class="p">:</span> <span class="m">400</span><span class="p">;</span>
+      <span class="p">}</span>
+      <span class="nc">.widget-formula</span> <span class="nc">.result</span> <span class="nt">small</span> <span class="p">{</span>
+        <span class="nl">font-size</span><span class="p">:</span> <span class="m">16px</span><span class="p">;</span>
+        <span class="nl">line-height</span><span class="p">:</span> <span class="m">22px</span><span class="p">;</span>
+        <span class="nl">font-weight</span><span class="p">:</span> <span class="m">400</span><span class="p">;</span>
+      <span class="p">}</span>
+    <span class="nt">&lt;/style&gt;</span>
+  <span class="nt">&lt;/head&gt;</span>
+  <span class="nt">&lt;body&gt;</span>
+    <span class="nt">&lt;div</span> <span class="na">id=</span><span class="s">"container"</span><span class="nt">&gt;</span>
+      <span class="nt">&lt;div</span> <span class="na">id=</span><span class="s">"map"</span><span class="nt">&gt;&lt;/div&gt;</span>
+      <span class="nt">&lt;div</span> <span class="na">id=</span><span class="s">"widgets"</span><span class="nt">&gt;</span>
+        <span class="nt">&lt;div</span> <span class="na">id=</span><span class="s">"countriesWidget"</span> <span class="na">class=</span><span class="s">"widget"</span><span class="nt">&gt;</span>
+          <span class="nt">&lt;h2&gt;</span>European countries<span class="nt">&lt;/h2&gt;</span>
+          <span class="nt">&lt;select</span> <span class="na">class=</span><span class="s">"js-countries"</span><span class="nt">&gt;</span>
+            <span class="nt">&lt;option</span> <span class="na">value=</span><span class="s">""</span><span class="nt">&gt;</span>All<span class="nt">&lt;/option&gt;</span>
+          <span class="nt">&lt;/select&gt;</span>
+        <span class="nt">&lt;/div&gt;</span>
+        <span class="nt">&lt;div</span> <span class="na">id=</span><span class="s">"avgPopulationWidget"</span> <span class="na">class=</span><span class="s">"widget widget-formula"</span><span class="nt">&gt;</span>
+          <span class="nt">&lt;h2&gt;</span>Average population<span class="nt">&lt;/h2&gt;</span>
+          <span class="nt">&lt;p</span> <span class="na">class=</span><span class="s">"result"</span><span class="nt">&gt;&lt;span</span> <span class="na">class=</span><span class="s">"js-average-population"</span><span class="nt">&gt;</span>xxx<span class="nt">&lt;/span&gt;</span> <span class="nt">&lt;small&gt;</span>inhabitants<span class="nt">&lt;/small&gt;&lt;/p&gt;</span>
+        <span class="nt">&lt;/div&gt;</span>
+      <span class="nt">&lt;/div&gt;</span>
+    <span class="nt">&lt;/div&gt;</span>
+    <span class="nt">&lt;script&gt;</span>
+      <span class="c1">// 1. Setting up a Google Maps Map</span>
+      <span class="c1">// 1.1 Creating the Google Maps Map</span>
+      <span class="kd">const</span> <span class="nx">map</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">google</span><span class="p">.</span><span class="nx">maps</span><span class="p">.</span><span class="nb">Map</span><span class="p">(</span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s1">'map'</span><span class="p">),</span> <span class="p">{</span>
+        <span class="na">center</span><span class="p">:</span> <span class="p">{</span><span class="na">lat</span><span class="p">:</span> <span class="mi">50</span><span class="p">,</span> <span class="na">lng</span><span class="p">:</span> <span class="mi">15</span><span class="p">},</span>
+        <span class="na">zoom</span><span class="p">:</span> <span class="mi">4</span>
+      <span class="p">});</span>
+
+      <span class="c1">// 1.2 Hide countries borders</span>
+      <span class="nx">map</span><span class="p">.</span><span class="kd">set</span><span class="p">(</span><span class="s1">'styles'</span><span class="p">,</span> <span class="p">[{</span>
+        <span class="na">elementType</span><span class="p">:</span> <span class="s1">'geometry.stroke'</span><span class="p">,</span>
+        <span class="na">stylers</span><span class="p">:</span> <span class="p">[{</span> <span class="na">visibility</span><span class="p">:</span> <span class="s1">'off'</span> <span class="p">}]</span>
+      <span class="p">}]);</span>
+
+      <span class="c1">// 2 Defining a carto.Client</span>
+      <span class="kd">const</span> <span class="nx">client</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Client</span><span class="p">({</span>
+        <span class="na">apiKey</span><span class="p">:</span> <span class="s1">'YOUR_API_KEY'</span><span class="p">,</span>
+        <span class="na">username</span><span class="p">:</span> <span class="s1">'cartojs-test'</span>
+      <span class="p">});</span>
+
+      <span class="c1">// 3. Displaying countries and cities on the map</span>
+      <span class="c1">// 3.1 Defining the layers</span>
+      <span class="c1">// European Countries layer</span>
+      <span class="kd">const</span> <span class="nx">europeanCountriesDataset</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">source</span><span class="p">.</span><span class="nx">Dataset</span><span class="p">(</span><span class="s2">`
+        ne_adm0_europe
+      `</span><span class="p">);</span>
+      <span class="kd">const</span> <span class="nx">europeanCountriesStyle</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">CartoCSS</span><span class="p">(</span><span class="s2">`
+        #layer {
+        polygon-fill: #826DBA;
+          polygon-opacity: 0.5;
+          ::outline {
+            line-width: 1;
+            line-color: #FFFFFF;
+            line-opacity: 0.5;
+          }
+        }
+      `</span><span class="p">);</span>
+      <span class="kd">const</span> <span class="nx">europeanCountries</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">layer</span><span class="p">.</span><span class="nx">Layer</span><span class="p">(</span><span class="nx">europeanCountriesDataset</span><span class="p">,</span> <span class="nx">europeanCountriesStyle</span><span class="p">);</span>
+
+      <span class="c1">// Europe cities layer</span>
+      <span class="kd">const</span> <span class="nx">populatedPlacesSource</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">source</span><span class="p">.</span><span class="nx">SQL</span><span class="p">(</span><span class="s2">`
+        SELECT *
+          FROM ne_10m_populated_places_simple
+          WHERE adm0name IN (SELECT admin FROM ne_adm0_europe)
+      `</span><span class="p">);</span>
+      <span class="kd">const</span> <span class="nx">populatedPlacesStyle</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">CartoCSS</span><span class="p">(</span><span class="s2">`
+        #layer {
+          marker-width: 7;
+          marker-fill: #EE4D5A;
+          marker-fill-opacity: 0.9;
+          marker-line-width: 0.5;
+          marker-line-color: #FFFFFF;
+          marker-line-opacity: 1;
+          marker-type: ellipse;
+          marker-allow-overlap: false;
+        }
+      `</span><span class="p">);</span>
+      <span class="kd">const</span> <span class="nx">populatedPlaces</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">layer</span><span class="p">.</span><span class="nx">Layer</span><span class="p">(</span><span class="nx">populatedPlacesSource</span><span class="p">,</span> <span class="nx">populatedPlacesStyle</span><span class="p">,</span> <span class="p">{</span>
+        <span class="na">featureOverColumns</span><span class="p">:</span> <span class="p">[</span><span class="s1">'name'</span><span class="p">]</span>
+      <span class="p">});</span>
+
+      <span class="c1">// 3.2 Adding the layers to the client</span>
+      <span class="nx">client</span><span class="p">.</span><span class="nx">addLayers</span><span class="p">([</span><span class="nx">europeanCountries</span><span class="p">,</span> <span class="nx">populatedPlaces</span><span class="p">]);</span>
+
+      <span class="c1">// 3.3. Adding the layers to the map</span>
+      <span class="nx">map</span><span class="p">.</span><span class="nx">overlayMapTypes</span><span class="p">.</span><span class="nx">push</span><span class="p">(</span><span class="nx">client</span><span class="p">.</span><span class="nx">getGoogleMapsMapType</span><span class="p">(</span><span class="nx">map</span><span class="p">));</span>
+
+      <span class="c1">// 4. Setting up tooltips</span>
+      <span class="c1">// 4.1 Showing the tooltip when user mouses over a city</span>
+      <span class="kd">const</span> <span class="nx">infowindow</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">google</span><span class="p">.</span><span class="nx">maps</span><span class="p">.</span><span class="nx">InfoWindow</span><span class="p">();</span>
+      <span class="nx">populatedPlaces</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'featureOver'</span><span class="p">,</span> <span class="nx">featureEvent</span> <span class="o">=&gt;</span> <span class="p">{</span>
+        <span class="nx">infowindow</span><span class="p">.</span><span class="nx">setPosition</span><span class="p">(</span><span class="nx">featureEvent</span><span class="p">.</span><span class="nx">latLng</span><span class="p">);</span>
+        <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="nx">infowindow</span><span class="p">.</span><span class="nx">map</span><span class="p">)</span> <span class="p">{</span>
+          <span class="nx">infowindow</span><span class="p">.</span><span class="nx">setContent</span><span class="p">(</span><span class="nx">featureEvent</span><span class="p">.</span><span class="nx">data</span><span class="p">.</span><span class="nx">name</span><span class="p">);</span>
+          <span class="nx">infowindow</span><span class="p">.</span><span class="nx">open</span><span class="p">(</span><span class="nx">map</span><span class="p">);</span>
+        <span class="p">}</span>
+      <span class="p">});</span>
+
+      <span class="c1">// 4.2 Hiding the tooltip</span>
+      <span class="nx">populatedPlaces</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'featureOut'</span><span class="p">,</span> <span class="nx">featureEvent</span> <span class="o">=&gt;</span> <span class="p">{</span>
+        <span class="nx">infowindow</span><span class="p">.</span><span class="nx">close</span><span class="p">();</span>
+      <span class="p">});</span>
+
+      <span class="c1">// 5 Creating a formula widget</span>
+      <span class="c1">// 5.1 Defining a formula dataview</span>
+      <span class="kd">const</span> <span class="nx">averagePopulation</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">dataview</span><span class="p">.</span><span class="nx">Formula</span><span class="p">(</span><span class="nx">populatedPlacesSource</span><span class="p">,</span> <span class="s1">'pop_max'</span><span class="p">,</span> <span class="p">{</span>
+        <span class="na">operation</span><span class="p">:</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">operation</span><span class="p">.</span><span class="nx">AVG</span>
+      <span class="p">});</span>
+
+      <span class="c1">// 5.2 Listening to data changes on the dataview</span>
+      <span class="nx">averagePopulation</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'dataChanged'</span><span class="p">,</span> <span class="nx">data</span> <span class="o">=&gt;</span> <span class="p">{</span>
+        <span class="nx">refreshAveragePopulationWidget</span><span class="p">(</span><span class="nx">data</span><span class="p">.</span><span class="nx">result</span><span class="p">);</span>
+      <span class="p">});</span>
+
+      <span class="kd">function</span> <span class="nx">refreshAveragePopulationWidget</span><span class="p">(</span><span class="nx">avgPopulation</span><span class="p">)</span> <span class="p">{</span>
+        <span class="kd">const</span> <span class="nx">widgetDom</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">'#avgPopulationWidget'</span><span class="p">);</span>
+        <span class="kd">const</span> <span class="nx">averagePopulationDom</span> <span class="o">=</span> <span class="nx">widgetDom</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">'.js-average-population'</span><span class="p">);</span>
+        <span class="nx">averagePopulationDom</span><span class="p">.</span><span class="nx">innerText</span> <span class="o">=</span> <span class="nb">Math</span><span class="p">.</span><span class="nx">floor</span><span class="p">(</span><span class="nx">avgPopulation</span><span class="p">);</span>
+      <span class="p">}</span>
+
+      <span class="c1">// 5.3 Adding the dataview to the client</span>
+      <span class="nx">client</span><span class="p">.</span><span class="nx">addDataview</span><span class="p">(</span><span class="nx">averagePopulation</span><span class="p">);</span>
+
+      <span class="c1">// 6 Creating a country selector widget</span>
+      <span class="c1">// 6.1 Defining a category dataview</span>
+      <span class="kd">const</span> <span class="nx">countriesDataview</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">dataview</span><span class="p">.</span><span class="nx">Category</span><span class="p">(</span><span class="nx">europeanCountriesDataset</span><span class="p">,</span> <span class="s1">'admin'</span><span class="p">,</span> <span class="p">{</span>
+        <span class="na">limit</span><span class="p">:</span> <span class="mi">100</span>
+      <span class="p">});</span>
+
+      <span class="c1">// 6.2 Listening to data changes on the dataview</span>
+      <span class="nx">countriesDataview</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'dataChanged'</span><span class="p">,</span> <span class="nx">data</span> <span class="o">=&gt;</span> <span class="p">{</span>
+        <span class="kd">const</span> <span class="nx">countryNames</span> <span class="o">=</span> <span class="nx">data</span><span class="p">.</span><span class="nx">categories</span><span class="p">.</span><span class="nx">map</span><span class="p">(</span><span class="nx">category</span> <span class="o">=&gt;</span> <span class="nx">category</span><span class="p">.</span><span class="nx">name</span><span class="p">).</span><span class="nx">sort</span><span class="p">();</span>
+        <span class="nx">refreshCountriesWidget</span><span class="p">(</span><span class="nx">countryNames</span><span class="p">);</span>
+      <span class="p">});</span>
+
+      <span class="kd">function</span> <span class="nx">refreshCountriesWidget</span><span class="p">(</span><span class="nx">adminNames</span><span class="p">)</span> <span class="p">{</span>
+        <span class="kd">const</span> <span class="nx">widgetDom</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">'#countriesWidget'</span><span class="p">);</span>
+        <span class="kd">const</span> <span class="nx">countriesDom</span> <span class="o">=</span> <span class="nx">widgetDom</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">'.js-countries'</span><span class="p">);</span>
+
+        <span class="nx">countriesDom</span><span class="p">.</span><span class="nx">onchange</span> <span class="o">=</span> <span class="nx">event</span> <span class="o">=&gt;</span> <span class="p">{</span>
+          <span class="kd">const</span> <span class="nx">admin</span> <span class="o">=</span> <span class="nx">event</span><span class="p">.</span><span class="nx">target</span><span class="p">.</span><span class="nx">value</span><span class="p">;</span>
+          <span class="nx">highlightCountry</span><span class="p">(</span><span class="nx">admin</span><span class="p">);</span>
+          <span class="nx">filterPopulatedPlacesByCountry</span><span class="p">(</span><span class="nx">admin</span><span class="p">);</span>
+        <span class="p">};</span>
+
+        <span class="c1">// Fill in the list of countries</span>
+        <span class="nx">adminNames</span><span class="p">.</span><span class="nx">forEach</span><span class="p">(</span><span class="nx">admin</span> <span class="o">=&gt;</span> <span class="p">{</span>
+          <span class="kd">const</span> <span class="nx">option</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nx">createElement</span><span class="p">(</span><span class="s1">'option'</span><span class="p">);</span>
+          <span class="nx">option</span><span class="p">.</span><span class="nx">innerHTML</span> <span class="o">=</span> <span class="nx">admin</span><span class="p">;</span>
+          <span class="nx">option</span><span class="p">.</span><span class="nx">value</span> <span class="o">=</span> <span class="nx">admin</span><span class="p">;</span>
+          <span class="nx">countriesDom</span><span class="p">.</span><span class="nx">appendChild</span><span class="p">(</span><span class="nx">option</span><span class="p">);</span>
+        <span class="p">});</span>
+      <span class="p">}</span>
+
+      <span class="kd">function</span> <span class="nx">highlightCountry</span><span class="p">(</span><span class="nx">admin</span><span class="p">)</span> <span class="p">{</span>
+        <span class="kd">let</span> <span class="nx">cartoCSS</span> <span class="o">=</span> <span class="s2">`
+          #layer {
+            polygon-fill: #826DBA;
+            polygon-opacity: 0.5;
+            ::outline {
+              line-color: #FFFFFF;
+              line-width: 1;
+              line-opacity: 0.5;
+            }
+          }
+        `</span><span class="p">;</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nx">admin</span><span class="p">)</span> <span class="p">{</span>
+          <span class="nx">cartoCSS</span> <span class="o">=</span> <span class="s2">`
+            </span><span class="p">${</span><span class="nx">cartoCSS</span><span class="p">}</span><span class="s2">
+            #layer[admin!='</span><span class="p">${</span><span class="nx">admin</span><span class="p">}</span><span class="s2">'] {
+              polygon-fill: #e5e5e5;
+            }
+          `</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="nx">europeanCountriesStyle</span><span class="p">.</span><span class="nx">setContent</span><span class="p">(</span><span class="nx">cartoCSS</span><span class="p">);</span>
+      <span class="p">}</span>
+
+      <span class="kd">function</span> <span class="nx">filterPopulatedPlacesByCountry</span><span class="p">(</span><span class="nx">admin</span><span class="p">)</span> <span class="p">{</span>
+        <span class="kd">let</span> <span class="nx">query</span> <span class="o">=</span> <span class="s2">`
+          SELECT *
+            FROM ne_10m_populated_places_simple
+            WHERE adm0name IN (SELECT admin FROM ne_adm0_europe)
+        `</span><span class="p">;</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nx">admin</span><span class="p">)</span> <span class="p">{</span>
+          <span class="nx">query</span> <span class="o">=</span> <span class="s2">`
+            SELECT *
+              FROM ne_10m_populated_places_simple
+              WHERE adm0name='</span><span class="p">${</span><span class="nx">admin</span><span class="p">}</span><span class="s2">'
+          `</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="nx">populatedPlacesSource</span><span class="p">.</span><span class="nx">setQuery</span><span class="p">(</span><span class="nx">query</span><span class="p">);</span>
+      <span class="p">}</span>
+
+      <span class="c1">// 6.3 Adding the dataview to the client</span>
+      <span class="nx">client</span><span class="p">.</span><span class="nx">addDataview</span><span class="p">(</span><span class="nx">countriesDataview</span><span class="p">);</span>
+    <span class="nt">&lt;/script&gt;</span>
+  <span class="nt">&lt;/body&gt;</span>
+<span class="nt">&lt;/html&gt;</span></code></pre></figure>
+        </div>
+      </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section is-bgSoftGrey">
+   <div class="grid container u-wideMargin">
+      <div class="grid-cell grid-cell--col8">
+        <h2 class="title is-subheader u-vspace--8">Support</h2>
+        <p class="text is-body is-txtBaseGrey u-vspace--24">Get help or learn about known issues.</p>
+      </div>
+    </div>
+    <ul class="grid container u-wideMargin">
+      <li class="grid-cell grid-cell--col4 grid-cell--col12--mobile u-tspace--48">
+        <div class="Feature-inner">
+          <h4 class="title is-subtitle u-vspace--8">FAQs</h4>
+          <p class="text is-caption is-txtTypo0 u-vspace--24">Frequently asked questions and answers about CartoVL.</p>
+          <a href="/documentation/carto-js/support/faq" target="_blank" class="buttonLink is-Green">
+            <svg width="8px" height="7px" viewBox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+                <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                    <path class="buttonLink-media" d="M1.52245273,3.04854764 L3.68776506,0.883235307 C3.88225492,0.688745449 3.88821988,0.353713791 3.68525771,0.15075162 C3.4882313,-0.0462747862 3.15435142,-0.053333131 2.95277402,0.148244267 L0.147793654,2.95322464 C0.0109867585,3.09003153 -0.0325396573,3.29637729 0.0243152648,3.47738142 C-0.0325396573,3.65838554 0.0109867585,3.8647313 0.147793654,4.00153819 L2.95277402,6.80651857 C3.15435142,7.00809596 3.4882313,7.00103762 3.68525771,6.80401121 C3.88821988,6.60104904 3.88225492,6.26601738 3.68776506,6.07152753 L1.70421948,4.08798194 L7.99996393,4.08798194 L7.99996393,3.04854764 L1.52245273,3.04854764 Z" id="Combined-Shape" fill="#80D100" transform="translate(3.999982, 3.477381) scale(-1, 1) translate(-3.999982, -3.477381) "></path>
+                </g>
+            </svg>
+            See FAQs
+          </a>
+        </div>
+      </li>
+
+      <li class="grid-cell grid-cell--col4 grid-cell--col12--mobile u-tspace--48">
+        <div class="Feature-inner">
+          <h4 class="title is-subtitle u-vspace--8">Errors</h4>
+          <p class="text is-caption is-txtTypo0 u-vspace--24">Known error codes and descriptions to help you troubleshoot CartoVL issues.</p>
+          <a href="/documentation/carto-js/support/errors" target="_blank" class="buttonLink is-Green">
+            <svg width="8px" height="7px" viewBox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+                <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                    <path class="buttonLink-media" d="M1.52245273,3.04854764 L3.68776506,0.883235307 C3.88225492,0.688745449 3.88821988,0.353713791 3.68525771,0.15075162 C3.4882313,-0.0462747862 3.15435142,-0.053333131 2.95277402,0.148244267 L0.147793654,2.95322464 C0.0109867585,3.09003153 -0.0325396573,3.29637729 0.0243152648,3.47738142 C-0.0325396573,3.65838554 0.0109867585,3.8647313 0.147793654,4.00153819 L2.95277402,6.80651857 C3.15435142,7.00809596 3.4882313,7.00103762 3.68525771,6.80401121 C3.88821988,6.60104904 3.88225492,6.26601738 3.68776506,6.07152753 L1.70421948,4.08798194 L7.99996393,4.08798194 L7.99996393,3.04854764 L1.52245273,3.04854764 Z" id="Combined-Shape" fill="#80D100" transform="translate(3.999982, 3.477381) scale(-1, 1) translate(-3.999982, -3.477381) "></path>
+                </g>
+            </svg>
+            Check known errors
+          </a>
+        </div>
+      </li>
+
+      <li class="grid-cell grid-cell--col4 grid-cell--col12--mobile u-tspace--48">
+        <div class="Feature-inner">
+          <h4 class="title is-subtitle u-vspace--8">Support Options</h4>
+          <p class="text is-caption is-txtTypo0 u-vspace--24">Find different options for receiving support.</p>
+          <a href="/documentation/carto-js/support/" target="_blank" class="buttonLink is-Green">
+            <svg width="8px" height="7px" viewBox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+                <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                    <path class="buttonLink-media" d="M1.52245273,3.04854764 L3.68776506,0.883235307 C3.88225492,0.688745449 3.88821988,0.353713791 3.68525771,0.15075162 C3.4882313,-0.0462747862 3.15435142,-0.053333131 2.95277402,0.148244267 L0.147793654,2.95322464 C0.0109867585,3.09003153 -0.0325396573,3.29637729 0.0243152648,3.47738142 C-0.0325396573,3.65838554 0.0109867585,3.8647313 0.147793654,4.00153819 L2.95277402,6.80651857 C3.15435142,7.00809596 3.4882313,7.00103762 3.68525771,6.80401121 C3.88821988,6.60104904 3.88225492,6.26601738 3.68776506,6.07152753 L1.70421948,4.08798194 L7.99996393,4.08798194 L7.99996393,3.04854764 L1.52245273,3.04854764 Z" id="Combined-Shape" fill="#80D100" transform="translate(3.999982, 3.477381) scale(-1, 1) translate(-3.999982, -3.477381) "></path>
+                </g>
+            </svg>
+            Get Support
+          </a>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+    <footer class="Footer-container">
+  <div class="grid Footer mobile--flex container">
+    <div class="grid-cell grid-cell--col12 u-vspace--8">
+      <p class="title is-small">Products</p>
+    </div>
+    <ul class="grid-cell grid-cell--col6">
+      
+    </ul>
+    <ul class="grid-cell grid-cell--col6">
+      
+    </ul>
+
+
+    <div class="grid-cell grid-cell--col12 u-tspace--32 u-vspace--8">
+      <p class="title is-small">Resources</p>
+    </div>
+    <ul class="grid-cell grid-cell--col6">
+      
+    </ul>
+    <ul class="grid-cell grid-cell--col6">
+      
+    </ul>
+
+
+    <div class="grid-cell grid-cell--col12 u-tspace--32 u-vspace--8 ">
+      <p class="title is-small">About us</p>
+    </div>
+    <ul class="grid-cell grid-cell--col6">
+      
+    </ul>
+    <ul class="grid-cell grid-cell--col6">
+      
+    </ul>
+  </div>
+
+  <div class="grid Footer desktop--flex container">
+    <div class="Footer-logo grid-cell grid-cell--col6 grid-cell--col3--tablet">
+      <svg width="82" height="32" viewBox="388 665 82 32" xmlns="http://www.w3.org/2000/svg"><g fill="#162945" fill-rule="evenodd"><path d="M454 697c8.837 0 16-7.163 16-16s-7.163-16-16-16-16 7.163-16 16 7.163 16 16 16z" fill-opacity=".1"/><path d="M393.755 686.483c2.242 0 3.538-1.007 4.498-2.375l-2.125-1.564c-.61.767-1.237 1.278-2.3 1.278-1.427 0-2.43-1.232-2.43-2.81v-.03c0-1.534 1.003-2.797 2.43-2.797.975 0 1.645.496 2.227 1.232l2.125-1.698c-.902-1.28-2.24-2.18-4.323-2.18-3.086 0-5.357 2.404-5.357 5.47v.03c0 3.143 2.344 5.443 5.255 5.443zm9.342-.21h2.955l.728-1.895h3.945l.728 1.895h3.028l-4.337-10.6h-2.722l-4.323 10.6zm4.513-4.165l1.15-2.976 1.135 2.976h-2.285zm12.37 4.165h2.824v-3.187h1.252l2.053 3.187h3.245l-2.43-3.668c1.265-.557 2.095-1.624 2.095-3.248v-.03c0-1.037-.306-1.834-.903-2.45-.684-.707-1.76-1.128-3.32-1.128h-4.817v10.523zm2.824-5.472v-2.54h1.863c.932 0 1.53.42 1.53 1.263v.03c0 .766-.57 1.248-1.515 1.248h-1.878zm14.64 5.473h2.825v-7.968h3.056v-2.556h-8.923v2.555h3.042v7.968zM454 686.5c3.038 0 5.5-2.462 5.5-5.5s-2.462-5.5-5.5-5.5-5.5 2.462-5.5 5.5 2.462 5.5 5.5 5.5z"/></g></svg>
+    </div>
+
+    <ul class="grid-cell grid-cell--col2 grid-cell--col3--tablet">
+      <li class="FooterElement title is-small">Products</li>
+      
+    </ul>
+
+    <ul class="grid-cell grid-cell--col2 grid-cell--col3--tablet">
+      <li class="FooterElement title is-small">Resources</li>
+      
+    </ul>
+
+    <ul class="grid-cell grid-cell--col2 grid-cell--col3--tablet">
+      <li class="FooterElement title is-small">About us</li>
+      
+    </ul>
+  </div>
+
+  <div class="Footer-social grid container u-tspace--64 u-vspace--64 u-vspace--16--mobile">
+    <div class="grid-cell grid-cell--col6 grid-cell--col3--tablet grid-cell--col6--mobile">
+      <p class="text is-small desktop">© CARTO 2018</p>
+
+      <a href="/" class="mobile">
+        <svg width="64" height="26" viewBox="0 0 64 26" xmlns="http://www.w3.org/2000/svg"><g fill="#2E3C43" fill-rule="evenodd"><path d="M51.478 25.043c6.916 0 12.522-5.606 12.522-12.52C64 5.605 58.394 0 51.478 0c-6.915 0-12.52 5.606-12.52 12.522 0 6.915 5.605 12.52 12.52 12.52z" opacity=".1"/><path d="M4.1 16.683c1.75 0 2.76-.765 3.51-1.803l-1.658-1.186c-.477.582-.965.97-1.794.97-1.114 0-1.897-.936-1.897-2.134v-.023c0-1.163.784-2.122 1.898-2.122.76 0 1.283.377 1.737.936l1.66-1.288c-.705-.97-1.75-1.655-3.375-1.655C1.772 8.377 0 10.203 0 12.53v.023c0 2.384 1.83 4.13 4.1 4.13zm7.29-.16h2.307l.568-1.437h3.078l.568 1.437h2.364L16.89 8.48h-2.126l-3.373 8.043zm3.522-3.16l.897-2.26.885 2.26h-1.783zm9.653 3.16h2.203v-2.42h.977l1.602 2.42h2.533l-1.897-2.784c.988-.423 1.636-1.233 1.636-2.465v-.023c0-.787-.24-1.392-.706-1.86-.533-.536-1.374-.855-2.59-.855h-3.76v7.986zm2.203-4.153v-1.928h1.454c.727 0 1.193.32 1.193.96v.02c0 .583-.443.948-1.18.948h-1.467zm11.425 4.153v-6.046H35.82v-1.94h6.962v1.94h-2.385v6.046h-2.204zm13.036.173c-2.306 0-4.175-1.87-4.175-4.174 0-2.305 1.87-4.174 4.174-4.174 2.304 0 4.173 1.87 4.173 4.174 0 2.305-1.87 4.174-4.174 4.174z"/></g></svg>
+      </a>
+
+    </div>
+    <div class="grid-cell grid-cell--col6 grid-cell--col9--tablet grid-cell--col6--mobile">
+
+      <!-- Facebook -->
+      <a href="" target="_blank" rel="nofollow" class="Footer-icon u-rspace--16">
+        <svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M15.117 0H.883C.395 0 0 .395 0 .883v14.234c0 .488.395.883.883.883h7.663V9.804H6.46V7.39h2.086V5.607c0-2.066 1.262-3.19 3.106-3.19.883 0 1.642.064 1.863.094v2.16h-1.28c-1 0-1.195.476-1.195 1.176v1.54h2.39l-.31 2.416h-2.08V16h4.077c.488 0 .883-.395.883-.883V.883C16 .395 15.605 0 15.117 0" fill="#2E3C43" fill-rule="evenodd"/></svg>
+      </a>
+
+
+      <!-- Twitter -->
+      <a href="" target="_blank" rel="nofollow" class="Footer-icon u-rspace--16">
+        <svg width="16" height="13" viewBox="0 0 16 13" xmlns="http://www.w3.org/2000/svg"><path d="M0 11.348c.257.03.518.045.783.045 1.538 0 2.953-.516 4.077-1.383-1.437-.026-2.65-.96-3.067-2.244.2.038.406.058.618.058.3 0 .59-.04.866-.113C1.774 7.415.643 6.11.643 4.543v-.04c.443.24.95.387 1.487.404-.88-.58-1.46-1.57-1.46-2.69 0-.592.16-1.147.444-1.625C2.734 2.547 5.152 3.834 7.88 3.97c-.056-.237-.085-.483-.085-.737 0-1.783 1.47-3.23 3.282-3.23.945 0 1.798.392 2.396 1.02.748-.144 1.45-.413 2.085-.784-.245.755-.766 1.388-1.443 1.788.664-.078 1.296-.252 1.885-.51-.44.65-.997 1.218-1.638 1.674.006.14.01.278.01.418 0 4.27-3.302 9.194-9.34 9.194-1.854 0-3.58-.535-5.032-1.452z" fill="#2E3C43" fill-rule="evenodd"/></svg>
+      </a>
+
+      <!-- Linkedin -->
+      <a href="" target="_blank" rel="nofollow" class="Footer-icon u-rspace--16">
+        <svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M0 1.146v13.708C0 15.487.53 16 1.182 16h13.636C15.47 16 16 15.487 16 14.854V1.146C16 .513 15.47 0 14.818 0H1.182C.53 0 0 .513 0 1.146zm4.85 12.248H2.433V6.17H4.85v7.224zM3.642 5.182h-.016c-.81 0-1.335-.554-1.335-1.248 0-.71.54-1.248 1.368-1.248.826 0 1.335.54 1.35 1.248 0 .694-.524 1.248-1.366 1.248zm2.545 8.212s.032-6.547 0-7.225h2.417v1.047h-.016C8.906 6.723 9.478 6 10.782 6c1.59 0 2.782 1.032 2.782 3.25v4.144h-2.416V9.53c0-.973-.35-1.635-1.225-1.635-.667 0-1.065.447-1.24.878-.063.154-.08.37-.08.586v4.034H6.188z" fill="#2E3C43" fill-rule="evenodd"/></svg>
+      </a>
+
+    </div>
+  </div>
+</footer>
+
+    
+    <script src="/documentation/js/vendor.6f9bf2f7.js"></script>
+
+
+    <script src="/documentation/js/hangaralpha.10e1eafe.js"></script>
+
+    <script src="/documentation/js/main-uiHandle.94998933.js"></script>
+    
+  </body>
+
+</html>
