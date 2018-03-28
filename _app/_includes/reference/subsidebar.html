@@ -36,8 +36,8 @@
 <!-- Sorting items depending on technology -->
 {% if tech == 'carto-js' %}
     {% assign methods =  items | get_methods: include.item %}
-{% elsif tech == 'carto-gl' %}
-    {% assign methods =  items | get_methods_cartogl: include.item %}
+{% elsif tech == 'carto-vl' %}
+    {% assign methods =  items | get_methods_cartovl: include.item %}
 {% endif %}
 {% if methods != empty %}
     <h5 class="is-regular u-tspace--12 sidebar-category">Methods</h5>

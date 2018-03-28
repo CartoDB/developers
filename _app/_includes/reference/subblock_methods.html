@@ -2,8 +2,8 @@
 <!-- Sorting items depending on technology -->
 {% if tech == 'carto-js' %}
     {% assign methods =  items | get_methods: item %}
-{% elsif tech == 'carto-gl' %}
-    {% assign methods =  items | get_methods_cartogl: item %}
+{% elsif tech == 'carto-vl' %}
+    {% assign methods =  items | get_methods_cartovl: item %}
 {% endif %}
 {% assign memberof_tag = include.item.tags | where: 'title', 'memberof' | first %}
 <!-- METHODS -->

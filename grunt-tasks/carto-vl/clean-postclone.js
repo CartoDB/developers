@@ -2,8 +2,8 @@ module.exports = {
 	files: [{
         dot: true,
         src: [
-            'cartogl-repo',
-            'test-cartogl.tar.gz',
+            'cartovl-repo',
+            'test-cartovl.tar.gz',
             'renderer-prototype.wiki',
         ]
     }]
