@@ -12,7 +12,7 @@ module Jekyll
       self.read_yaml(File.join(base, '_layouts'), 'guide.html')
       
       self.data['title'] = tech_info["overview_name"] + " - " + guide_name
-      self.data['title_meta'] = tech_info["overview_name"]
+      self.data['title_meta'] = tech_info["overview_name"] + " - " + guide_name
       self.data['subheader'] = "Prueba subheader"
       self.data['guide'] = guide
       self.data['tech'] = tech
