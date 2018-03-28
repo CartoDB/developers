@@ -1,0 +1,68 @@
+{% assign methods = "" %}
+<!-- Sorting items depending on technology -->
+{% if tech == 'carto-js' %}
+    {% assign methods =  items | get_methods: item %}
+{% elsif tech == 'carto-vl' %}
+    {% assign methods =  items | get_methods_cartovl: item %}
+{% endif %}
+{% assign memberof_tag = include.item.tags | where: 'title', 'memberof' | first %}
+<!-- METHODS -->
+{% if methods != empty %}
+
+    <div class="wrap-block">
+        <div class="content-reference reference-block--title">
+            <h3>Methods</h3>
+        </div>
+    </div>
+
+    {% for method in methods %}
+    <!-- SINGLE METHOD -->
+    <!-- Format ID -->
+    {% capture id_dot %}{% if memberof_tag.description.size > 0 %}{{memberof_tag.description }}{% endif %}{{include.item.name}}{{method.name}}{% endcapture %}
+    {% capture id %}{{ id_dot | remove: '.' | downcase }}{% endcapture %}
+    <!-- End Format ID -->
+    <div class="wrap-block wrap-block-collapsed">
+        <div class="content-reference">
+            <div class="reference-collapsed">
+                <div class="reference-collapsed-title">
+                    <div class="content-reference-title">
+                        <h4 id="{{id}}">{{ method.name }}{% include reference/params_inline.html item=method %}</h4>
+                        <span class="clip" data-clipboard-text="{{ id | prepend: '#' | prepend: page.url | prepend: site.baseurl | prepend: site.url }}">
+                        {% include tags/clip.svg %}
+                        </span>
+                    </div>
+                    <div>
+                        <span class="js-collapse collapse-down">{% include tags/caret_reference_down.svg %}</span>
+                        <span class="js-collapse collapse-up">{% include tags/caret_reference_up.svg %}</span>
+                    </div>
+                </div>
+                <div class="reference-collapsed-info">
+
+                    {% assign method_desc = items | where: 'name', method.name | first %}
+                    {% include reference/description.html desc = method_desc.description.children %}
+
+                    <!-- Params -->
+                    {% include reference/params.html params= method.params %}
+
+                    <!-- Returns and Type -->
+                    {% include reference/returns.html return = method %}
+
+                    <!-- Extends -->
+                    {% assign method_extends_tag = method.tags | where: 'title', 'extends' | first %}
+                    {% include reference/extend.html extends=method_extends_tag %}
+                </div>
+            </div>
+        </div>
+
+
+        <div class="console-block u-tspace--24 {% if method.examples == empty %}desktop{% endif %} reference-collapsed-example">
+            {% if method.examples != empty %}
+                {% for example in method.examples %}
+                  {% include reference/example.html id=id example=example index=forloop.index %}
+                {% endfor %}
+            {% endif %}
+        </div>
+        <!-- End SINGLE METHOD -->
+    </div>
+    {% endfor %}
+{% endif %}

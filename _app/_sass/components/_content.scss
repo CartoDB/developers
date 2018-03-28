@@ -1,71 +1,67 @@
 /* content */
 
-.content {
-  padding: 40px 0;
+// .content {
+//   padding: 40px 0;
 
-  h2 {
-    @include title();
-    @include is-subheader();
-    margin-bottom: 8px;
-  }
+//   h2 {
+//     @include title();
+//     @include is-subheader();
+//     margin-bottom: 8px;
+//   }
 
-  h3 {
-    @include title();
-    @include is-subtitle();
-    margin-bottom: 4px;
-  }
+//   h3 {
+//     @include title();
+//     @include is-subtitle();
+//     margin-bottom: 4px;
+//   }
 
-  h4 {
-    @include title();
-    @include is-subtitle();
-    padding: 32px 0;
-    &.title--bPadding {
-      padding-bottom: 8px;
-    }
-  }
+//   h4 {
+//     @include title();
+//     @include is-subtitle();
+//     padding: 32px 0;
+//     &.title--bPadding {
+//       padding-bottom: 8px;
+//     }
+//   }
 
-  h6 {
-    @include text();
-    @include is-body();
-    margin-bottom: 34px;
-    color: $base-grey;
-  }
+//   h6 {
+//     @include text();
+//     @include is-body();
+//     margin-bottom: 34px;
+//     color: $base-grey;
+//   }
 
-  p {
-    @include text();
-    @include is-caption();
-    color: $base-grey;
-    margin-bottom: 20px;
-  }
+//   p {
+//     @include text();
+//     @include is-caption();
+//     color: $base-grey;
+//     margin-bottom: 20px;
+//   }
   
-  h2, h3, h4, p {
-    margin-right: calc(50% + 24px);
-  }
+//   h2, h3, h4, p {
+//     margin-right: calc(50% + 24px);
+//   }
 
-}
+// }
 
-.content p {
-  font-size: 14px;
-}
+// .reference-block {
+//   padding: 0 24px;
+//   margin: 24px 0;
+//   width: 50%;
 
-.content-block {
-  padding: 0 24px;
-  margin: 24px 0;
-  width: 50%;
+//   @media (max-width: $layout-tablet) {
+//     padding: 0 12px;
+//   }
 
-  @media (max-width: $layout-tablet) {
-    padding: 0 12px;
-  }
-
-  @media (max-width: $layout-mobile) {
-    width: 100%;
-  }
+//   @media (max-width: $layout-mobile) {
+//     width: 100%;
+//   }
   
-  h2, h3, h4, p {
-    margin-right: calc(100% + 24px);
-    width: 100%;
-  }
-}
+//   h2, h3, h4, p {
+//     margin-right: calc(100% + 24px);
+//     width: 100%;
+//   }
+// }
 
 .content-block--parent {
   &:before {

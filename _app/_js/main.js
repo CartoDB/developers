@@ -84,6 +84,13 @@ $(document).ready(function () {
         $('body').removeClass("u-overflow");
     });
 
+    /* COLLAPSED BLOCKS IN REFERENCE */
+    $('.js-collapse').on('click', function() {
+        // $(this).closest('.reference-collapsed').toggleClass('is-active');
+        $(this).closest('.wrap-block').toggleClass('is-active');
+    });
+
+
     //Init Hangar Alpha dropdowns
     _.each($('.js-Dropdown'), function (el) {
         new Hangar.Dropdown({

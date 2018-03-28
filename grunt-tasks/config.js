@@ -29,11 +29,11 @@ module.exports = {
       branch: 'master',
       tag: ''
     },
-    /* carto-gl config */
-    'carto-gl': {
+    /* carto-vl config */
+    'carto-vl': {
       repo: 'git://github.com/CartoDB/renderer-prototype.git',
-      folder: 'carto-gl',
-      path: '/carto-gl',
+      folder: 'carto-vl',
+      path: '/carto-vl',
       data: '/_data',
       branch: 'master',
       tag: ''

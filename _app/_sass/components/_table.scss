@@ -1,14 +1,22 @@
-
+// Tables in reference
 table.paramsTable {
   width: calc(100%);;
   text-align: left;
   border-collapse: collapse;
+  p {
+    margin-bottom: 0;
+    margin-top: 0;
+  }
 }
-
 
 table.paramsTable th {
   border: 1px solid #DDDDDD;
   padding: 12px;
+  h5 {
+    @include title();
+    @include is-caption();
+    margin: 0;
+  }
 }
 
  table.paramsTable th {
@@ -60,7 +68,7 @@ table.subparamsTable {
   background: #F6F2FC;
   border-radius: 4px;
   font-family: $font-family-code;
-  font-size: 14px;
+  @include is-caption();
   color: $docs-purple;
   letter-spacing: 0;
 }

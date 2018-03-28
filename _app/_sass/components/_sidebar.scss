@@ -21,7 +21,7 @@
     overflow-y: auto;
     overflow-x: hidden;
     position: fixed;
-    top: 264px;
+    top: 330px;
     left: 0;
     bottom: 0;
     width: calc(16.6667% - 16px);
@@ -48,4 +48,10 @@
 
 .line-height--0{
   line-height: 0px;
+}
+
+.one-line--ellipsis{
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
 }

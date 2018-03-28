@@ -11,6 +11,7 @@
   guide: true
   support: true
   reference: true
+  repository: https://github.com/CartoDB/cartodb
 -
   slug: carto-frames
   overview_name: CARTO Frames
@@ -22,17 +23,19 @@
   guide: true
   support: false
   reference: false
+  repository: https://github.com/CartoDB/cartoframes
 -
-  slug: carto-gl
-  overview_name: CARTO GL
+  slug: carto-vl
+  overview_name: CartoVL
   icon_path: ''
-  header_title: CARTO GL
-  header_subtitle: CARTO GL is a JavaScript library to create custom location intelligence applications that leverage the power of CARTO
+  header_title: CartoVL
+  header_subtitle: CartoVL is a JavaScript library to create custom location intelligence applications that leverage the power of CARTO
   sub_navbar: true
   overview: true
   guide: true
   support: false
   reference: true
+  repository: https://github.com/CartoDB/renderer-prototype
 -
   slug: carto-js
   overview_name: CARTO.js
@@ -44,6 +47,7 @@
   guide: true
   support: true
   reference: true
+  repository: https://github.com/CartoDB/cartodb.js/tree/v4
 -
   slug: fundamentals
   overview_name: Fundamentals
@@ -55,6 +59,7 @@
   guide: true
   support: false
   reference: false
+  repository: ""
 -
   slug: data-observatory
   overview_name: Data Observatory
@@ -66,6 +71,7 @@
   guide: true
   support: true
   reference: false
+  repository: https://github.com/CartoDB/observatory-extension/tree/developer-center
 -
   slug: data-services-api
   overview_name: Data Services API
@@ -77,6 +83,7 @@
   guide: true
   support: true
   reference: false
+  repository: https://github.com/CartoDB/dataservices-api/tree/developer-center
 -
   slug: import-api
   overview_name: Import API
@@ -90,6 +97,7 @@
   guide: true
   support: true
   reference: true
+  repository: https://github.com/CartoDB/cartodb/tree/developer-center/docs/import-api
 -
   slug: maps-api
   overview_name: Maps API
@@ -101,6 +109,7 @@
   guide: true
   support: true
   reference: false
+  repository: https://github.com/CartoDB/Windshaft-cartodb/tree/developer-center
 -
   slug: mobile-sdk
   overview_name: Mobile SDK
@@ -112,6 +121,7 @@
   guide: true
   support: true
   reference: false
+  repository: https://github.com/CartoDB/mobile-sdk
 -
   slug: python-sdk
   overview_name: Python SDK
@@ -123,6 +133,7 @@
   guide: true
   support: false
   reference: false
+  repository: https://github.com/CartoDB/carto-python/tree/developer-center
 -
   slug: sql-api
   overview_name: SQL API
@@ -134,6 +145,7 @@
   guide: true
   support: true
   reference: false
+  repository: https://github.com/CartoDB/CartoDB-SQL-API/developer-center
 -
   slug: tools
   overview_name: Tools
@@ -145,6 +157,7 @@
   guide: true
   support: false
   reference: false
+  repository: ""
 -
   slug: torque-js
   overview_name: Torque.js
@@ -156,3 +169,4 @@
   guide: true
   support: true
   reference: false
+  repository: https://github.com/CartoDB/torque/tree/developer-center
