@@ -5,10 +5,10 @@
         {% include breadcrumb_technology.html tech_info = tech_info %}
         <div class="headerTechnology-title u-vspace--8">
           <img src="{{tech_info.icon_path | prepend: site.baseurl}}" class="headerTechnology-icon u-rspace--8">
-          {% assign hello = tech_info.icon_path%}
           <h1 class="title is-subheader">
             {{tech_info.header_title}}
           </h1>
+          <a class="u-flex u-lspace--12" target="_blank" href="{{tech_info.repository}}">{% include_absolute /img/icon-github.svg %}</a>
         </div>
         <p class="is-caption is-txtSoftGrey u-vspace--40">{{tech_info.header_subtitle}}</p>
       </div>
