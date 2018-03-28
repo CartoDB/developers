@@ -1,16 +1,16 @@
-module SortItemsCartoGLFilter
-  def sort_items_cartogl items
-    set_alias_cartogl filter_kind_cartogl add_namespace_members_cartogl items
+module SortItemsCartoVLFilter
+  def sort_items_cartovl items
+    set_alias_cartovl filter_kind_cartovl add_namespace_members_cartovl items
   end
 
   private 
     # Adds static members of namespaces to items list
-  def add_namespace_members_cartogl items
+  def add_namespace_members_cartovl items
     items.each { |item| items.concat item['members']['static'] if item['kind'] == 'namespace' }
   end
 
   # Filters items with kind class, typedef, enum or constant
-  def filter_kind_cartogl items
+  def filter_kind_cartovl items
     items.select do |item|
         enum_tag = item['tags'].find{ |tag| tag['title'] == 'enum'}
         if ((item['kind'] == 'class' or item['kind'] == 'typedef' or item['kind'] == 'constant' or item['kind'] == 'namespace'))
@@ -28,7 +28,7 @@ module SortItemsCartoGLFilter
   # end
 
   # Set alias to unify name (in clases, enums, constants and typedefs) in order to be sorted
-  def set_alias_cartogl items
+  def set_alias_cartovl items
     items.select do |item|
       if item['kind'] == 'class' or item['kind'] == 'enum' or item['kind'] == 'constant'
         member_name = item['tags'].find{ |tag| tag['title'] == 'memberof'}
@@ -41,4 +41,4 @@ module SortItemsCartoGLFilter
   end
 end
 
-Liquid::Template.register_filter(SortItemsCartoGLFilter)
+Liquid::Template.register_filter(SortItemsCartoVLFilter)

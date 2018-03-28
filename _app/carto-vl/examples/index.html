@@ -1,15 +1,15 @@
 ---
 layout: default
 ---
-{% assign categories =  site.data.carto-gl._data.examples.categories | map: "title" %}
+{% assign categories =  site.data.carto-vl._data.examples.categories | map: "title" %}
 <section>
   <div class="grid u-vspace--48">
     <!-- SIDEBAR -->
-    {% assign examples = site.data.carto-gl._data.examples.categories %}
+    {% assign examples = site.data.carto-vl._data.examples.categories %}
     {% include sidebar-examples.html examples=examples%}
     <!-- End SIDEBAR -->
     <!-- CONTENT -->
-    {% assign examples_list =  site.data.carto-gl._data.examples.categories | map: "samples" %}
+    {% assign examples_list =  site.data.carto-vl._data.examples.categories | map: "samples" %}
     <div class="grid-cell--col10 grid-cell--col12--tablet is-borderLeft highlight--dark js-examples">
       {% for examples in examples_list %}
         {% if forloop.first %}{% assign first = true %}{% else %}{% assign first = false %}{% endif %}
