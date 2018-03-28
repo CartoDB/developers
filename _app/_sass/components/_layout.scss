@@ -10,7 +10,7 @@
   color: $guides-grey;
 }
 
-.header-DC {
+.margin-negative{
   margin-bottom: -140px;
 }
 
@@ -245,6 +245,9 @@ color:$docs-green;
   .Navbar-tipText {
     display: flex;
     align-items: left;
+  }
+  @media (max-width: $layout-tablet) {
+    display: none;
   }
 }
 
