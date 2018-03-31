@@ -51,6 +51,10 @@ module.exports = function (grunt) {
       'mobilesdk-preclone': require('./grunt-tasks/mobile-sdk/clean-preclone'),
       'mobilesdk-postclone': require('./grunt-tasks/mobile-sdk/clean-postclone'),
 
+      'onpremise-preclone': require('./grunt-tasks/on-premise/clean-preclone'),
+      'onpremise-postclone': require('./grunt-tasks/on-premise/clean-postclone'),
+      'onpremise-index': require('./grunt-tasks/on-premise/clean-index'),
+
       'pythonsdk-preclone': require('./grunt-tasks/python-sdk/clean-preclone'),
       'pythonsdk-postclone': require('./grunt-tasks/python-sdk/clean-postclone'),
 
@@ -103,6 +107,8 @@ module.exports = function (grunt) {
       'mapsapi-copy': require('./grunt-tasks/maps-api/copy'),
 
       'mobilesdk-copy': require('./grunt-tasks/mobile-sdk/copy'),
+
+      'onpremise-copy': require('./grunt-tasks/on-premise/copy'),
 
       'sqlapi-copy': require('./grunt-tasks/sql-api/copy'),
 
@@ -160,6 +166,9 @@ module.exports = function (grunt) {
 
       'mobilesdk-gitclone': require('./grunt-tasks/mobile-sdk/shell-gitclone'),
 
+      'onpremise-gitclone': require('./grunt-tasks/on-premise/shell-gitclone'),
+      'onpremise-convertformat': require('./grunt-tasks/on-premise/shell-convertformat'),
+
       'pythonsdk-gitclone': require('./grunt-tasks/python-sdk/shell-gitclone'),
       'pythonsdk-convertformat': require('./grunt-tasks/python-sdk/shell-convertformat'),
 
@@ -175,6 +184,8 @@ module.exports = function (grunt) {
 
       'cartojs-dist': require('./grunt-tasks/carto-js/string-replace-dist'),
       'cartojs-examples': require('./grunt-tasks/carto-js/string-replace-examples'),
+
+      'onpremise-img': require('./grunt-tasks/on-premise/string-replace-img'),
     },
 
     useminPrepare: require('./grunt-tasks/main/useminPrepare'),
@@ -273,6 +284,17 @@ module.exports = function (grunt) {
     'clean:mobilesdk-postclone'
   ])
 
+/* ONPREMISE TASK ROUTINE */
+  grunt.registerTask('onpremisedoc', [
+    'clean:onpremise-preclone',
+    'shell:onpremise-gitclone',
+    'shell:onpremise-convertformat',
+    'string-replace:onpremise-img',
+    'clean:onpremise-index',
+    // 'move',
+    'clean:onpremise-postclone'
+])
+
 /* PYTHON SDK TASK ROUTINE */
   grunt.registerTask('pythonsdkdoc', [
     'clean:pythonsdk-preclone',
@@ -322,6 +344,7 @@ module.exports = function (grunt) {
   'importapidoc',
   'mapsapidoc',
   'mobilesdkdoc',
+  'onpremisedoc',
   'pythonsdkdoc',
   'sqlapidoc',
   'torquejsdoc',
