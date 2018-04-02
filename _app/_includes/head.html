@@ -11,8 +11,8 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page.title %}{{ page.title | escape }}{% else %}{{ site.title | escape }}{% endif %}</title>
-  {% assign technologie = page.path | get_tech %}
-  {% assign tech_info = site.data._data.technologies | where_exp: "tech", "tech.slug == technologie" | first %}
+  {% assign technology = page.path | get_tech %}
+  {% assign tech_info = site.data._data.technologies | where_exp: "tech", "tech.slug == technology" | first %}
 
   <meta name="description" content="{% if page.description %}{{ page.description | markdownify | strip_html | strip_newlines }}{% elsif page.excerpt %}{{ page.excerpt | strip_html | truncate: 155 }}{% elsif tech_info.header_subtitle %}{{tech_info.header_subtitle}}{% else %}{{ site.description }}{% endif %}">
   <!-- build:css(.tmp) {{ site.baseurl }}/css/main.css -->

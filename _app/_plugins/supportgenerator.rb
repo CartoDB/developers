@@ -38,8 +38,8 @@ module Jekyll
     def pageGenerator site, tech_name
 
       site.data[tech_name]['_data']['sidebar_support'].each do |guide|
-        technologie = site.data['_data']['technologies'].select{|item| tech_name == item["slug"]}
-        tech_info = technologie[0]
+        technology = site.data['_data']['technologies'].select{|item| tech_name == item["slug"]}
+        tech_info = technology[0]
         order = guide['filename'].split('-').first
         guide_file = guide['filename'].sub(order + '-', '')
         guide_name = guide_file.sub('.md', '')

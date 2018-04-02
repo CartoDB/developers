@@ -35,8 +35,8 @@ module Jekyll
 
     def pageGenerator site, tech_name
       sidebar = (tech_name == 'fundamentals' or tech_name == 'tools') ? 'sidebar' : 'sidebar_guides'
-      technologie = site.data['_data']['technologies'].select{|item| tech_name == item["slug"]}
-      tech_info = technologie[0]
+      technology = site.data['_data']['technologies'].select{|item| tech_name == item["slug"]}
+      tech_info = technology[0]
       site.data[tech_name]['_data'][sidebar].each do |guide|
         order = guide['filename'].split('-').first
         guide_file = guide['filename'].sub(order + '-', '') unless order.nil?
