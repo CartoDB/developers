@@ -4,8 +4,8 @@
     <!-- Sorting items depending on technology -->
 	{% if tech == 'carto-js' %}
 		{% assign items_sorted = items | sort_items %}
-	{% elsif tech == 'carto-gl' %}
-		{% assign items_sorted = items | sort_items_cartogl %}
+	{% elsif tech == 'carto-vl' %}
+		{% assign items_sorted = items | sort_items_cartovl %}
 	{% endif %}
 	{% if tech == 'carto-js' %}
 	<h5 class="u-tspace--8"><a class="sidebar-title title is-small is-bold" href="#intro">Topics</a></h5>

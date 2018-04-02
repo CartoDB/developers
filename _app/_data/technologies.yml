@@ -25,11 +25,11 @@
   reference: false
   repository: https://github.com/CartoDB/cartoframes
 -
-  slug: carto-gl
-  overview_name: CARTO GL
+  slug: carto-vl
+  overview_name: CartoVL
   icon_path: ''
-  header_title: CARTO GL
-  header_subtitle: CARTO GL is a JavaScript library to create custom location intelligence applications that leverage the power of CARTO
+  header_title: CartoVL
+  header_subtitle: CartoVL is a JavaScript library to create custom location intelligence applications that leverage the power of CARTO
   sub_navbar: true
   overview: true
   guide: true
