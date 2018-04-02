@@ -12,6 +12,7 @@
   support: true
   reference: true
   repository: https://github.com/CartoDB/cartodb
+  section: API
 -
   slug: carto-frames
   overview_name: CARTO Frames
@@ -23,7 +24,8 @@
   guide: true
   support: false
   reference: false
-  repository: https://github.com/CartoDB/cartoframes
+  repository: https://github.com/CartoDB/cartoframes 
+  section: Libraries
 -
   slug: carto-vl
   overview_name: CartoVL
@@ -36,6 +38,7 @@
   support: false
   reference: true
   repository: https://github.com/CartoDB/renderer-prototype
+  section: Libraries
 -
   slug: carto-js
   overview_name: CARTO.js
@@ -48,6 +51,7 @@
   support: true
   reference: true
   repository: https://github.com/CartoDB/cartodb.js/tree/v4
+  section: Libraries
 -
   slug: fundamentals
   overview_name: Fundamentals
@@ -84,6 +88,7 @@
   support: true
   reference: false
   repository: https://github.com/CartoDB/dataservices-api/tree/developer-center
+  section: API
 -
   slug: import-api
   overview_name: Import API
@@ -98,6 +103,7 @@
   support: true
   reference: true
   repository: https://github.com/CartoDB/cartodb/tree/developer-center/docs/import-api
+  section: API
 -
   slug: maps-api
   overview_name: Maps API
@@ -110,6 +116,7 @@
   support: true
   reference: false
   repository: https://github.com/CartoDB/Windshaft-cartodb/tree/developer-center
+  section: API
 -
   slug: mobile-sdk
   overview_name: Mobile SDK
@@ -122,6 +129,7 @@
   support: true
   reference: false
   repository: https://github.com/CartoDB/mobile-sdk
+  section: Libraries
 -
   slug: on-premise
   overview_name: On Premise
@@ -146,6 +154,7 @@
   support: false
   reference: false
   repository: https://github.com/CartoDB/carto-python/tree/developer-center
+  section: Libraries
 -
   slug: sql-api
   overview_name: SQL API
@@ -158,6 +167,7 @@
   support: true
   reference: false
   repository: https://github.com/CartoDB/CartoDB-SQL-API/developer-center
+  section: API
 -
   slug: tools
   overview_name: Tools
@@ -182,3 +192,4 @@
   support: true
   reference: false
   repository: https://github.com/CartoDB/torque/tree/developer-center
+  section: Libraries

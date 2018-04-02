@@ -57,10 +57,14 @@
               <polygon id="Chevron" fill="#FFFFFF" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon>
             </svg>
           </a>
-          <div class="Dropdown-inner js-Dropdown-inner">
-            <ul>
-              {% for item in site.data._data.technologies %}
-                <li class="Dropdown-item"><a href="{{ item.slug | append: '/' | prepend: '/' | prepend: site.baseurl}}" class="Dropdown-link text is-small u-linkDocsGreen {% if page.url contains item.slug %}is-active{% endif %}">{{ item.overview_name }}</a></li>
+          <div class="Dropdown-inner Dropdown--2columns js-Dropdown-inner">
+            <ul class="grid">
+              {% assign technologieGrouped = site.data._data.technologies | group_by: "section" %}
+              {% for section in technologieGrouped %}
+                <li class="Dropdown-divisor text is-small grid-cell--col12"><span>{{section.name}}</span></li>
+                {% for element in section.items %}
+                  <li class="Dropdown-item grid-cell--col6"><a href="{{ element.slug | append: '/' | prepend: '/' | prepend: site.baseurl}}" class="Dropdown-link text is-small u-linkDocsGreen {% if page.url contains element.slug %}is-active{% endif %}">{{ element.overview_name }}</a></li>
+                {% endfor %}
               {% endfor %}
             </ul>
           </div>
