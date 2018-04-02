@@ -32,6 +32,9 @@
     color: $base-grey;
     margin-bottom: 24px;
     width:80%;
+    @media (max-width: $layout-tablet) {
+      width: unset;
+    }
   }
   ul {
     @include text();
@@ -75,6 +78,10 @@
     }
     margin: 32px 0px 32px 0px;
   }
-
+  .example-map{
+    @media (max-width: $layout-mobile) {
+      display: none;
+    }
+  }
 }
 /* End GUIDE styling */

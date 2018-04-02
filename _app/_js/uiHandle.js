@@ -154,13 +154,24 @@ window.addEventListener("hashchange", function(e){
 
 putActiveElement()
 
+//Fixes tables
+
 function addDivChildsWrapper(element){
     var kids = element.innerHTML;
     var wrapper = '<div class="u-horizontal-scroll">' + kids + "</div>";
     element.innerHTML = wrapper;
 }
 
-//Fixes tables
+function wrapElementInDiv(element){
+    var parent = element.parentElement;
+    var newDiv = document.createElement("div");
+    newDiv.classList.add("u-horizontal-scroll");
+    var clone = element.cloneNode(true);
+    newDiv.appendChild(clone);
+    parent.insertBefore(newDiv, element);
+    element.remove();
+}
+
 var isFirefox = navigator.userAgent.toLowerCase().indexOf('firefox') > -1;
 
 if(isFirefox && isGuide()){
@@ -168,5 +179,12 @@ if(isFirefox && isGuide()){
     for(i=0; i<td.length; i++){
         if(td[i].getElementsByTagName("code").length > 0)
             addDivChildsWrapper(td[i]);
+    }
+}
+
+if(isGuide()){
+    var tables = document.getElementsByTagName("table");
+    for(i=0; i<tables.length; i++){
+        wrapElementInDiv(tables[i]);
     }
 }
