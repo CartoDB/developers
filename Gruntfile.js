@@ -210,9 +210,9 @@ module.exports = function (grunt) {
   grunt.registerTask('cartovldoc', [
     'clean:cartovl-preclone',
     'shell:cartovl-gitclone',
-    'shell:cartovl-gitclone-wiki',
+    // 'shell:cartovl-gitclone-wiki',
     'copy:cartovl-copy',
-    'concat:cartovl-concat-wiki',
+    // 'concat:cartovl-concat-wiki',
     'shell:cartovl-doc',
     'string-replace:cartogs-examples',
     'copy:cartovl-copy-examples',
