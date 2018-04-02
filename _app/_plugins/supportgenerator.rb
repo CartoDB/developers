@@ -1,7 +1,7 @@
 module Jekyll
 
   class SupportPage < Page
-    def initialize(site, base, dir, tech, guide, first, content)
+    def initialize(site, base, dir, tech, guide, first, content, tech_info, guide_name)
 
       @site = site
       @base = base
@@ -12,13 +12,14 @@ module Jekyll
       self.read_yaml(File.join(base, '_layouts'), 'support.html')
       
 
-      self.data['title'] = "Prueba titulo"
-      self.data['title_meta'] = "Prueba titulo meta"
-      self.data['description'] = "Prueba descripcion"
+      self.data['title'] = tech_info["overview_name"] + " - " + guide_name
+      self.data['title_meta'] = tech_info["overview_name"] + " - " + guide_name
       self.data['subheader'] = "Prueba subheader"
       self.data['guide'] = guide
       self.data['tech'] = tech
       self.data['imported_content'] = content
+      regex = /^(?!\w).+$/;
+      self.data['description'] = content.gsub(regex, "").gsub(/^\n+/, "").lines.first
        
     end
   end
@@ -37,10 +38,12 @@ module Jekyll
     def pageGenerator site, tech_name
 
       site.data[tech_name]['_data']['sidebar_support'].each do |guide|
-
+        technology = site.data['_data']['technologies'].select{|item| tech_name == item["slug"]}
+        tech_info = technology[0]
         order = guide['filename'].split('-').first
         guide_file = guide['filename'].sub(order + '-', '')
         guide_name = guide_file.sub('.md', '')
+        guide_title = guide_name.gsub("-", " ").capitalize
 
         file_namename = File.join('_app', tech_name, '_includes/support/imported_content', guide['filename'])
         file_content = File.read(file_namename);
@@ -51,7 +54,9 @@ module Jekyll
           tech_name , 
           guide['filename'], 
           guide == site.data[tech_name]['_data']['sidebar_support'].first, 
-          file_content)
+          file_content,
+          tech_info,
+          guide_title)
     end if site.data[tech_name]['_data']['sidebar_support']
     end
     
