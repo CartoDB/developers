@@ -123,6 +123,18 @@
   reference: false
   repository: https://github.com/CartoDB/mobile-sdk
 -
+  slug: on-premise
+  overview_name: On Premise
+  icon_path: '/img/icon-on-premise.svg'
+  header_title: On Premise
+  header_subtitle: On premise is
+  sub_navbar: true
+  overview: true
+  guide: true
+  support: true
+  reference: false
+  repository: https://github.com/CartoDB/onpremises
+-
   slug: python-sdk
   overview_name: Python SDK
   icon_path: '/img/icon-python-sdk.svg'

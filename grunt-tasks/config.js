@@ -83,6 +83,15 @@ module.exports = {
       branch: 'master',
       tag: ''
     },
+    /* on-premise config */
+    'on-premise': {
+      repo: 'git://github.com/CartoDB/onpremises.git',
+      folder: 'on-premise',
+      path: '/on-premise',
+      data: '/_data',
+      branch: 'master',
+      tag: ''
+    },
     /* python-sdk config */
     'python-sdk': {
       repo: 'git://github.com/CartoDB/carto-python.git',
