@@ -9,6 +9,11 @@ function isSupport(){
     return (supportElement.length > 0);
 }
 
+function isReference(){
+    var supportElement = document.getElementsByClassName("docs-reference");
+    return (supportElement.length > 0);
+}
+
 function getSidebar(){
     var sidebar = document.getElementsByClassName("js-sidebar");
     return sidebar[0];
@@ -36,8 +41,8 @@ function createListElement(child){
     return element;
 }
 
-function generateSubtitles(){
-    var subtitles = document.getElementsByTagName("h3");
+function generateSubtitles(tag){
+    var subtitles = document.getElementsByTagName(tag);
     var ulSubtitles = document.createElement("UL");
     for(i=0; i < subtitles.length; i++){
         var link = createLinkElement("text is-small is-txtBaseGrey u-lspace--20 js-listElement", "#" + subtitles[i].id, subtitles[i].textContent);
@@ -48,7 +53,7 @@ function generateSubtitles(){
 }
 
 function addSubelementsSideBar(){
-    var subtitlesList = generateSubtitles();
+    var subtitlesList = generateSubtitles("h3");
     var list = getSelectedElement().parentElement;
     list.appendChild(subtitlesList);
 }
@@ -59,8 +64,8 @@ function removeClassFromElements(elements, className){
     }
 }
 
-function currentSection(){
-    var subtitles = document.getElementsByTagName("h3");
+function currentSection(tags){
+    var subtitles = getSubtitles(tags);
     var elem = null;
     for(i = 0; i < subtitles.length; i++){
         elem = subtitles[i];
@@ -75,8 +80,8 @@ function currentSection(){
     return elem;
 }
 
-function selectElement(){
-    var section = currentSection();
+function selectElement(tags){
+    var section = currentSection(tags);
     if(!section)
         return null;
     var elemToBold = document.querySelectorAll("a[href='#" + section.id + "']");
@@ -89,11 +94,29 @@ function selectElement(){
     elemToBold[0].classList.add("is-semibold");
 }
 
+function getSubtitles(tags) {
+    var subtitles = [];
+    for(i = 0; i < tags.length; i++){
+        subtitles.push(getArrayFromTag(tags[i]))
+    }
+    return [].concat.apply([], subtitles)
+}
+
+var getArrayFromTag = function(tag) {
+     //get the NodeList and transform it into an array
+     return Array.prototype.slice.call(document.getElementsByTagName(tag));
+}
+
 //Fixed Sidebar
-if (isGuide() || isSupport()){
+if (isGuide() || isSupport() || isReference()){
     window.addEventListener('scroll', function(e) {
         var sidebar = getSidebar();
-        selectElement();
+        if (isReference()) {
+            selectElement(["h4", "h2"]);
+        } else {
+            selectElement(["h3"]);
+        }
+
         if(sidebar){
             var paddingTop = parseFloat(window.getComputedStyle(sidebar).getPropertyValue('padding-top'))
             if(sidebar.getBoundingClientRect().top < -paddingTop){
