@@ -153,3 +153,20 @@ window.addEventListener("hashchange", function(e){
 });
 
 putActiveElement()
+
+function addDivChildsWrapper(element){
+    var kids = element.innerHTML;
+    var wrapper = '<div class="u-horizontal-scroll">' + kids + "</div>";
+    element.innerHTML = wrapper;
+}
+
+//Fixes tables
+var isFirefox = navigator.userAgent.toLowerCase().indexOf('firefox') > -1;
+
+if(isFirefox && isGuide()){
+    var td = document.getElementsByTagName("td");
+    for(i=0; i<td.length; i++){
+        if(td[i].getElementsByTagName("code").length > 0)
+            addDivChildsWrapper(td[i]);
+    }
+}
