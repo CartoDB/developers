@@ -100,6 +100,8 @@ module.exports = function (grunt) {
 
       'authapi-copy': require('./grunt-tasks/auth-api/copy'),
 
+      'cartoframes-copy': require('./grunt-tasks/carto-frames/copy'),
+
       'dataobservatory-copy': require('./grunt-tasks/data-observatory/copy'),
 
       'dataservicesapi-copy': require('./grunt-tasks/data-services-api/copy'),
@@ -146,7 +148,6 @@ module.exports = function (grunt) {
       'cartocolors-gitclone': require('./grunt-tasks/tools/cartocolors/shell-gitclone'),
 
       'cartoframes-gitclone': require('./grunt-tasks/carto-frames/shell-gitclone'),
-      'cartoframes-convertformat': require('./grunt-tasks/carto-frames/shell-convertformat'),
 
       'cartovl-gitclone': require('./grunt-tasks/carto-vl/shell-gitclone'),
       'cartovl-gitclone-wiki': require('./grunt-tasks/carto-vl/shell-gitclone-wiki'),
@@ -204,8 +205,7 @@ module.exports = function (grunt) {
   grunt.registerTask('cartoframesdoc', [
     'clean:cartoframes-preclone',
     'shell:cartoframes-gitclone',
-    'shell:cartoframes-convertformat',
-    // 'move',
+    'copy:cartoframes-copy',
     'clean:cartoframes-postclone'
   ])
 
