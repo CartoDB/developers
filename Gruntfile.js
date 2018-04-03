@@ -6,6 +6,8 @@ module.exports = function (grunt) {
   require('jit-grunt')(grunt, {
     useminPrepare: 'grunt-usemin'
   })
+
+  var env = grunt.option('target') || 'development';
   
   grunt.initConfig({
 
@@ -167,6 +169,7 @@ module.exports = function (grunt) {
       'mobilesdk-gitclone': require('./grunt-tasks/mobile-sdk/shell-gitclone'),
 
       'onpremise-gitclone': require('./grunt-tasks/on-premise/shell-gitclone'),
+      'onpremise-gitclone-dev': require('./grunt-tasks/on-premise/shell-gitclone-dev'),
       'onpremise-convertformat': require('./grunt-tasks/on-premise/shell-convertformat'),
 
       'pythonsdk-gitclone': require('./grunt-tasks/python-sdk/shell-gitclone'),
@@ -285,15 +288,27 @@ module.exports = function (grunt) {
   ])
 
 /* ONPREMISE TASK ROUTINE */
-  grunt.registerTask('onpremisedoc', [
-    'clean:onpremise-preclone',
-    'shell:onpremise-gitclone',
-    'shell:onpremise-convertformat',
-    'string-replace:onpremise-img',
-    'clean:onpremise-index',
-    // 'move',
-    'clean:onpremise-postclone'
-])
+  grunt.registerTask('onpremisedoc', function (target) {
+    if (env =='development') {
+      grunt.task.run([
+        'clean:onpremise-preclone',
+        'shell:onpremise-gitclone-dev',
+        'shell:onpremise-convertformat',
+        'string-replace:onpremise-img',
+        'clean:onpremise-index',
+        'clean:onpremise-postclone'
+      ])
+    } else {
+      grunt.task.run([
+        'clean:onpremise-preclone',
+        'shell:onpremise-gitclone',
+        'shell:onpremise-convertformat',
+        'string-replace:onpremise-img',
+        'clean:onpremise-index',
+        'clean:onpremise-postclone'
+      ])
+    }
+  })
 
 /* PYTHON SDK TASK ROUTINE */
   grunt.registerTask('pythonsdkdoc', [
