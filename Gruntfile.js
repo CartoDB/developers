@@ -396,6 +396,7 @@ module.exports = function (grunt) {
       'clean:dist',
       'copy:hangar',
       'copy:dist',
+      'folder_list',
       'shell:development',
       'string-replace:cartojs-dist',
       'concurrent:server',

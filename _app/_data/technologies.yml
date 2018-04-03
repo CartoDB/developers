@@ -21,7 +21,7 @@
   sub_navbar: true
   overview: true
   guide: true
-  support: false
+  support: true
   reference: false
   repository: https://github.com/CartoDB/cartoframes
 -
