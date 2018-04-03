@@ -8,12 +8,12 @@ module.exports = function (grunt) {
   })
 
   var env = grunt.option('target') || 'development';
-  
+
   grunt.initConfig({
 
     /* General config */
     config: require('./grunt-tasks/config'),
-    
+
     /* Tasks - Alphabetical order */
     babel: require('./grunt-tasks/main/babel'),
 
@@ -135,7 +135,7 @@ module.exports = function (grunt) {
 
       npm: {
         command: 'npm install'
-      }, 
+      },
 
       development: {
         command: 'bundle exec jekyll build --incremental --limit 30'
@@ -148,6 +148,7 @@ module.exports = function (grunt) {
       'cartocolors-gitclone': require('./grunt-tasks/tools/cartocolors/shell-gitclone'),
 
       'cartoframes-gitclone': require('./grunt-tasks/carto-frames/shell-gitclone'),
+      'cartoframes-converformat': require('./grunt-tasks/carto-frames/shell-convertformat'),
 
       'cartovl-gitclone': require('./grunt-tasks/carto-vl/shell-gitclone'),
       'cartovl-gitclone-wiki': require('./grunt-tasks/carto-vl/shell-gitclone-wiki'),
@@ -205,8 +206,9 @@ module.exports = function (grunt) {
   grunt.registerTask('cartoframesdoc', [
     'clean:cartoframes-preclone',
     'shell:cartoframes-gitclone',
-    'copy:cartoframes-copy',
-    'clean:cartoframes-postclone'
+    'shell:cartoframes-converformat',
+    'copy:cartoframes-copy'
+    // 'clean:cartoframes-postclone'
   ])
 
   /* CARTOGL TASK ROUTINE */
@@ -295,8 +297,8 @@ module.exports = function (grunt) {
         'shell:onpremise-gitclone-dev',
         'shell:onpremise-convertformat',
         'string-replace:onpremise-img',
-        'clean:onpremise-index',
-        'clean:onpremise-postclone'
+        'clean:onpremise-index'
+        // 'clean:onpremise-postclone'
       ])
     } else {
       grunt.task.run([
@@ -304,8 +306,8 @@ module.exports = function (grunt) {
         'shell:onpremise-gitclone',
         'shell:onpremise-convertformat',
         'string-replace:onpremise-img',
-        'clean:onpremise-index',
-        'clean:onpremise-postclone'
+        'clean:onpremise-index'
+        // 'clean:onpremise-postclone'
       ])
     }
   })
@@ -333,7 +335,7 @@ module.exports = function (grunt) {
     'concat:cartocss-concat',
     'shell:cartocolors-gitclone',
     'concat:cartocolors-concat',
-    'clean:cartocolors-postclone',    
+    'clean:cartocolors-postclone',
     'shell:turbocarto-gitclone',
     'concat:turbocarto-concat',
     'clean:turbocarto-postclone',

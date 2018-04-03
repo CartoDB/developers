@@ -7,12 +7,12 @@ module.exports = {
 	},{
 		expand: true,
 		cwd: 'cartoframes-repo/docs/guides',
-		src: '**/*.html',
+		src: '**/*.md',
 		dest: '<%= config.app %>/carto-frames/guides/'
     },{
 		expand: true,
-		cwd: 'cartoframes-repo/docs/reference',
-		src: '**/*.md',
+		cwd: 'cartoframes-repo/docs/source',
+		src: '**/*.rst',
 		dest: '<%= config.app %>/carto-frames/_includes/reference/imported_content/'
 	},{
 		expand: true,

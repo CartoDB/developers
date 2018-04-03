@@ -26,7 +26,7 @@ module.exports = {
       repo: 'git://github.com/CartoDB/cartoframes.git',
       path: '/carto-frames',
       data: '/_data',
-      branch: 'master',
+      branch: 'documentation',
       tag: ''
     },
     /* carto-vl config */
