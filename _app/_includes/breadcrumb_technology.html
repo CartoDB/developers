@@ -9,15 +9,16 @@
         </svg>
     </a>
     <div class="Dropdown-inner Dropdown--2columns js-Dropdown-inner">
-      <ul class="grid">
-        {% assign technologieGrouped = site.data._data.technologies | group_by: "section" | sort: "name", "first" | reverse%}
-        {% for section in technologieGrouped %}
-          <li class="Dropdown-divisor text is-small grid-cell--col12"><span>{{section.name}}</span></li>
-          {% for element in section.items %}
-            <li class="Dropdown-item grid-cell--col6"><a href="{{ element.slug | append: '/' | prepend: '/' | prepend: site.baseurl}}" class="Dropdown-link text is-small u-linkDocsGreen {% if page.url contains element.slug %}is-active{% endif %}">{{ element.overview_name }}</a></li>
+        <ul class="grid">
+          {% assign technologieGrouped = site.data._data.technologies | group_by: "section" | sort: "name", "first" | reverse%}
+          {% for section in technologieGrouped %}
+            <li class="Dropdown-divisor text is-small grid-cell--col12"><span>{{section.name}}</span></li>
+            {%assign items = section.items | sort: "priority", "last" %}
+            {% for element in items %}
+              <li class="Dropdown-item grid-cell--col6"><a href="{{ element.slug | append: '/' | prepend: '/' | prepend: site.baseurl}}" class="Dropdown-link text is-small u-linkDocsGreen {% if page.url contains element.slug %}is-active{% endif %}">{{ element.overview_name }}</a></li>
+            {% endfor %}
           {% endfor %}
-        {% endfor %}
-      </ul>
-    </div>
+        </ul>
+      </div>
   </li>
 </ul>

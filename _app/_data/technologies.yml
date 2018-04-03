@@ -39,6 +39,7 @@
   reference: true
   repository: https://github.com/CartoDB/renderer-prototype
   section: Libraries
+  priority: 1
 -
   slug: carto-js
   overview_name: CARTO.js
@@ -64,6 +65,7 @@
   support: false
   reference: false
   repository: ""
+  priority: 1
 -
   slug: data-observatory
   overview_name: Data Observatory
@@ -117,6 +119,7 @@
   reference: false
   repository: https://github.com/CartoDB/Windshaft-cartodb/tree/developer-center
   section: API
+  priority: 1
 -
   slug: mobile-sdk
   overview_name: Mobile SDK
@@ -155,6 +158,7 @@
   reference: false
   repository: https://github.com/CartoDB/carto-python/tree/developer-center
   section: Libraries
+  priority: 2
 -
   slug: sql-api
   overview_name: SQL API
@@ -180,6 +184,7 @@
   support: false
   reference: false
   repository: ""
+  priority: 2
 -
   slug: torque-js
   overview_name: Torque.js
