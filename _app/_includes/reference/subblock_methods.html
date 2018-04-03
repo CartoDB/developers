@@ -38,8 +38,7 @@
                 </div>
                 <div class="reference-collapsed-info">
 
-                    {% assign method_desc = items | where: 'name', method.name | first %}
-                    {% include reference/description.html desc = method_desc.description.children %}
+                    {% include reference/description.html desc = method.description.children %}
 
                     <!-- Params -->
                     {% include reference/params.html params= method.params %}

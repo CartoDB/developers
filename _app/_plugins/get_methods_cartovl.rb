@@ -3,9 +3,9 @@ module GetMethodsCartoVL
   # Usage: {{ items | get_methods: parent }}
   def get_methods_cartovl items, parent
   	items.select do |item|
-    	item if item['memberof'] == parent['name']
-  	end.sort_by { |item| item['name']}
-end
+  		item if item['memberof'] == parent['name'] and item['kind'] != 'class'
+  	end.push(parent['members']['instance']).flatten.sort_by { |item| item['name']}
+  end
 
 end
 

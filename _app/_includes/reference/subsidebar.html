@@ -10,7 +10,7 @@
 </h5>
 
 
-{% assign items = site.data[{{tech}}]._data.autodoc | filter_apitag %}
+
 {% assign item_events = "" %}
 {% assign item_events = include.item.tags | where: 'title', 'fires'%}
 {% assign events = items | where: 'kind', 'event' %}

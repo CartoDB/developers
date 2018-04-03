@@ -64,8 +64,8 @@ function removeClassFromElements(elements, className){
     }
 }
 
-function currentSection(tags){
-    var subtitles = getSubtitles(tags);
+function currentSection(selectors){
+    var subtitles = getSubtitles(selectors);
     var elem = null;
     for(i = 0; i < subtitles.length; i++){
         elem = subtitles[i];
@@ -80,8 +80,9 @@ function currentSection(tags){
     return elem;
 }
 
-function selectElement(tags){
-    var section = currentSection(tags);
+function selectElement(selectors){
+    var section = currentSection(selectors);
+
     if(!section)
         return null;
     var elemToBold = document.querySelectorAll("a[href='#" + section.id + "']");
@@ -94,17 +95,17 @@ function selectElement(tags){
     elemToBold[0].classList.add("is-semibold");
 }
 
-function getSubtitles(tags) {
+function getSubtitles(selectors) {
     var subtitles = [];
-    for(i = 0; i < tags.length; i++){
-        subtitles.push(getArrayFromTag(tags[i]))
+    for(i = 0; i < selectors.length; i++){
+        subtitles.push(getArrayFromSelector(selectors[i]))
     }
     return [].concat.apply([], subtitles)
 }
 
-var getArrayFromTag = function(tag) {
+var getArrayFromSelector = function(selector) {
      //get the NodeList and transform it into an array
-     return Array.prototype.slice.call(document.getElementsByTagName(tag));
+     return Array.prototype.slice.call(document.querySelectorAll(selector));
 }
 
 //Fixed Sidebar
@@ -112,8 +113,8 @@ if (isGuide() || isSupport() || isReference()){
     window.addEventListener('scroll', function(e) {
         var sidebar = getSidebar();
         if (isReference()) {
-            selectElement(["h4", "h2"]);
-        } else {
+            selectElement([".js-imported-content h2", "h4"]);
+        } else {z
             selectElement(["h3"]);
         }
 
