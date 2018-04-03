@@ -13,20 +13,19 @@
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CARTO VL - Reference API</title>
+  
+  
 
-  <title>Documentation — CARTO</title>
-  <meta name="description" content="Documentation - CARTO
-">
-
+  <meta name="description" content="CartoVL is a JavaScript library to create custom location intelligence applications that leverage the power of CARTO">
   <link rel="stylesheet" href="/documentation/css/main.5fd1c97f.css">
   <link rel="canonical" href="https://carto.com/documentation/carto-vl/reference/">
   <link rel="alternate" type="application/rss+xml" title="Documentation — CARTO" href="https://carto.com/documentation/feed.xml">
 
-  <meta property="og:title" content="Documentation — CARTO"/>
-  <meta property="og:description" content="Documentation - CARTO
-">
+  <meta property="og:title" content="CARTO VL - Reference API — Documentation — CARTO"/>
+  <meta property="og:description" content="CartoVL is a JavaScript library to create custom location intelligence applications that leverage the power of CARTO">
   <meta property="og:type" content="website"/>
-  <meta property="og:url" content="/documentation/"/>
+  <meta property="og:url" content="https://carto.com/documentation/carto-vl/reference/"/>
 <!--   <meta property="og:image" content="/documentation/img/carto-icon.png"/> -->
   <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700' rel='stylesheet' type='text/css'>
   <link href='https://fonts.googleapis.com/css?family=Montserrat:400,500,600,700' rel='stylesheet' type='text/css'>
@@ -119,6 +118,8 @@
                 <li class="Dropdown-item"><a href="/documentation/maps-api/" class="Dropdown-link text is-small u-linkDocsGreen ">Maps API</a></li>
               
                 <li class="Dropdown-item"><a href="/documentation/mobile-sdk/" class="Dropdown-link text is-small u-linkDocsGreen ">Mobile SDK</a></li>
+              
+                <li class="Dropdown-item"><a href="/documentation/on-premise/" class="Dropdown-link text is-small u-linkDocsGreen ">On Premise</a></li>
               
                 <li class="Dropdown-item"><a href="/documentation/python-sdk/" class="Dropdown-link text is-small u-linkDocsGreen ">Python SDK</a></li>
               
@@ -292,6 +293,10 @@
             
           
             
+              <li class="Dropdown-item"><a href="/documentation/on-premise/" class="Dropdown-link text is-small u-linkDocsGreen">On Premise</a></li>
+            
+          
+            
               <li class="Dropdown-item"><a href="/documentation/python-sdk/" class="Dropdown-link text is-small u-linkDocsGreen">Python SDK</a></li>
             
           
@@ -334,7 +339,7 @@
             
             
             <li class="Navbar-item ">
-              <a href="/documentation/carto-vl/guides/styling-guide/" class="Navbar-link title is-caption is-regular">Guides</a>
+              <a href="/documentation/carto-vl/guides/quickstart/" class="Navbar-link title is-caption is-regular">Guides</a>
             </li>
             
             
@@ -732,6 +737,27 @@
         
         <!-- End Format ID -->
 
+		<li class="u-lspace--12"><a class="text is-small is-txtBaseGrey is-regular" href="#cartostyleexpressionshex">hex</a></li>
+    
+        <!-- Format ID -->
+        
+        
+        <!-- End Format ID -->
+
+		<li class="u-lspace--12"><a class="text is-small is-txtBaseGrey is-regular" href="#cartostyleexpressionshsla">hsla</a></li>
+    
+        <!-- Format ID -->
+        
+        
+        <!-- End Format ID -->
+
+		<li class="u-lspace--12"><a class="text is-small is-txtBaseGrey is-regular" href="#cartostyleexpressionshsva">hsva</a></li>
+    
+        <!-- Format ID -->
+        
+        
+        <!-- End Format ID -->
+
 		<li class="u-lspace--12"><a class="text is-small is-txtBaseGrey is-regular" href="#cartostyleexpressionsin">in</a></li>
     
         <!-- Format ID -->
@@ -775,6 +801,13 @@
         <!-- End Format ID -->
 
 		<li class="u-lspace--12"><a class="text is-small is-txtBaseGrey is-regular" href="#cartostyleexpressionsmul">mul</a></li>
+    
+        <!-- Format ID -->
+        
+        
+        <!-- End Format ID -->
+
+		<li class="u-lspace--12"><a class="text is-small is-txtBaseGrey is-regular" href="#cartostyleexpressionsnamedcolor">namedColor</a></li>
     
         <!-- Format ID -->
         
@@ -1736,10 +1769,7 @@ Events fired from interactivity objects will refer to the features of these laye
                 <!-- Remove nulls in params hack -->
                 
                     
-<code>Array</code>
-<a href="#cartolayer" class="is-semibold is-DocsGreen">carto.Layer</a>
-
-                    <p>Array of </p>
+                    <p></p>
                 
                 <!-- End of remove nulls in params hack -->
             
@@ -1771,12 +1801,12 @@ Events fired from interactivity objects will refer to the features of these laye
                   <code class="example-title">Example</code>
 
 <div id="cartointeractivity-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="kd">const</span> <span class="nx">myLayer</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Layer</span><span class="p">(</span><span class="s1">'layer0'</span><span class="p">,</span> <span class="nx">mySource</span><span class="p">,</span> <span class="nx">myStyle</span><span class="p">);</span>
-<span class="nx">myLayer</span><span class="p">.</span><span class="nx">addTo</span><span class="p">(</span><span class="nx">myMap</span><span class="p">);</span>
-<span class="nx">myLayer</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'loaded'</span><span class="p">,</span> <span class="p">()</span> <span class="o">=&gt;</span> <span class="p">{</span>
-    <span class="kd">const</span> <span class="nx">myInteractivity</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Interactivity</span><span class="p">([</span><span class="nx">myLayer</span><span class="p">]);</span>
-    <span class="nx">myInteractivity</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'click'</span><span class="p">,</span> <span class="nx">event</span> <span class="o">=&gt;</span> <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">event</span><span class="p">));</span>
-<span class="p">})</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="kd">const</span> <span class="nx">layer</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Layer</span><span class="p">(</span><span class="s1">'layer'</span><span class="p">,</span> <span class="nx">source</span><span class="p">,</span> <span class="nx">style</span><span class="p">);</span>
+<span class="nx">layer</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'loaded'</span><span class="p">,</span> <span class="p">()</span> <span class="o">=&gt;</span> <span class="p">{</span>
+  <span class="kd">const</span> <span class="nx">interactivity</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Interactivity</span><span class="p">(</span><span class="nx">layer</span><span class="p">);</span>
+  <span class="nx">interactivity</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'click'</span><span class="p">,</span> <span class="nx">event</span> <span class="o">=&gt;</span> <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">event</span><span class="p">));</span>
+<span class="p">});</span>
+<span class="nx">layer</span><span class="p">.</span><span class="nx">addTo</span><span class="p">(</span><span class="nx">myMap</span><span class="p">);</span>
 	</code></pre></figure>
 </div>
 
@@ -3038,10 +3068,7 @@ Events fired from interactivity objects will refer to the features of these laye
                 <!-- Remove nulls in params hack -->
                 
                     
-<code>Array</code>
-<a href="#cartolayer" class="is-semibold is-DocsGreen">carto.Layer</a>
-
-                    <p>Array of </p>
+                    <p></p>
                 
                 <!-- End of remove nulls in params hack -->
             
@@ -3076,12 +3103,12 @@ Events fired from interactivity objects will refer to the features of these laye
                 <code class="example-title">Example</code>
 
 <div id="cartointeractivity-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="kd">const</span> <span class="nx">myLayer</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Layer</span><span class="p">(</span><span class="s1">'layer0'</span><span class="p">,</span> <span class="nx">mySource</span><span class="p">,</span> <span class="nx">myStyle</span><span class="p">);</span>
-<span class="nx">myLayer</span><span class="p">.</span><span class="nx">addTo</span><span class="p">(</span><span class="nx">myMap</span><span class="p">);</span>
-<span class="nx">myLayer</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'loaded'</span><span class="p">,</span> <span class="p">()</span> <span class="o">=&gt;</span> <span class="p">{</span>
-    <span class="kd">const</span> <span class="nx">myInteractivity</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Interactivity</span><span class="p">([</span><span class="nx">myLayer</span><span class="p">]);</span>
-    <span class="nx">myInteractivity</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'click'</span><span class="p">,</span> <span class="nx">event</span> <span class="o">=&gt;</span> <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">event</span><span class="p">));</span>
-<span class="p">})</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="kd">const</span> <span class="nx">layer</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Layer</span><span class="p">(</span><span class="s1">'layer'</span><span class="p">,</span> <span class="nx">source</span><span class="p">,</span> <span class="nx">style</span><span class="p">);</span>
+<span class="nx">layer</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'loaded'</span><span class="p">,</span> <span class="p">()</span> <span class="o">=&gt;</span> <span class="p">{</span>
+  <span class="kd">const</span> <span class="nx">interactivity</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Interactivity</span><span class="p">(</span><span class="nx">layer</span><span class="p">);</span>
+  <span class="nx">interactivity</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'click'</span><span class="p">,</span> <span class="nx">event</span> <span class="o">=&gt;</span> <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">event</span><span class="p">));</span>
+<span class="p">});</span>
+<span class="nx">layer</span><span class="p">.</span><span class="nx">addTo</span><span class="p">(</span><span class="nx">myMap</span><span class="p">);</span>
 	</code></pre></figure>
 </div>
 
@@ -10458,6 +10485,742 @@ Use them with a
             <div class="reference-collapsed">
                 <div class="reference-collapsed-title">
                     <div class="content-reference-title">
+                        <h4 id="cartostyleexpressionshex">hex<!-- Remove nulls in params hack -->
+
+<!-- End of remove nulls in params hack -->
+
+(
+
+
+  <span class="params">hexadecimalColor</span>
+  
+
+
+)
+
+</h4>
+                        <span class="clip" data-clipboard-text="https://carto.com/documentation/carto-vl/reference/#cartostyleexpressionshex">
+                        <svg width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+    <g id="link" fill-rule="nonzero" fill="#1FAC06">
+        <path d="M8.0008,11.3944 L5.4544,13.9392 C4.6992,14.6952 3.3808,14.6952 2.6256,13.9392 L2.06,13.3736 C1.6824,12.996 1.4752,12.4936 1.4752,11.96 C1.4752,11.4256 1.6832,10.9232 2.06,10.5456 L5.7376,6.868 C6.5176,6.088 7.7872,6.088 8.5664,6.868 L9.132,7.4344 C9.288,7.5904 9.5416,7.5904 9.6976,7.4344 C9.8536,7.2784 9.8536,7.0248 9.6976,6.868 L9.132,6.3016 C8.0408,5.2096 6.2632,5.2096 5.172,6.3016 L1.4944,9.9792 C0.9656,10.5072 0.6752,11.2104 0.6752,11.9592 C0.6752,12.7064 0.9664,13.4096 1.4944,13.9384 L2.06,14.504 C2.5888,15.0328 3.2928,15.324 4.0408,15.324 C4.7888,15.324 5.492,15.0328 6.0208,14.504 L8.5672,11.9584 C8.7232,11.8024 8.7232,11.5488 8.5672,11.3928 C8.4104,11.2376 8.1568,11.2376 8.0008,11.3944 Z" id="Shape"></path>
+        <path d="M14.5056,2.06 L13.94,1.4944 C12.8488,0.4032 11.072,0.4032 9.9808,1.4944 L7.4352,4.0392 C7.2792,4.196 7.2792,4.448 7.4352,4.6048 C7.5912,4.7608 7.8448,4.7608 8.0008,4.6048 L10.5464,2.06 C11.3264,1.2808 12.5952,1.2808 13.3744,2.06 L13.94,2.6264 C14.3176,3.004 14.5256,3.5064 14.5256,4.04 C14.5256,4.5744 14.3176,5.0768 13.94,5.4552 L10.2632,9.1312 C9.8848,9.5096 9.3832,9.7176 8.8488,9.7176 L8.8488,9.7176 C8.3152,9.7176 7.8136,9.5096 7.436,9.132 C7.28,8.9752 7.0256,8.976 6.8704,9.132 C6.7136,9.288 6.7136,9.5408 6.8696,9.6976 C7.3984,10.228 8.1008,10.5184 8.8488,10.5184 L8.8488,10.5184 C9.5968,10.5184 10.3,10.2272 10.8288,9.6984 L14.5056,6.0216 C15.0344,5.4936 15.3256,4.7896 15.3256,4.0416 C15.3256,3.292 15.0344,2.5888 14.5056,2.06 Z" id="Shape"></path>
+    </g>
+</g>
+</svg>
+                        </span>
+                    </div>
+                    <div>
+                        <span class="js-collapse collapse-down"><svg width="18px" height="10px" viewBox="0 0 18 10" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <path d="M9,7.58578644 L1.70710678,0.292893219 C1.31658249,-0.0976310729 0.683417511,-0.0976310729 0.292893219,0.292893219 C-0.0976310729,0.683417511 -0.0976310729,1.31658249 0.292893219,1.70710678 L8.29289322,9.70710678 C8.68341751,10.0976311 9.31658249,10.0976311 9.70710678,9.70710678 L17.7071068,1.70710678 C18.0976311,1.31658249 18.0976311,0.683417511 17.7071068,0.292893219 C17.3165825,-0.0976310729 16.6834175,-0.0976310729 16.2928932,0.292893219 L9,7.58578644 Z" id="Path" fill="#BABEC0" fill-rule="nonzero"></path>
+    </g>
+</svg></span>
+                        <span class="js-collapse collapse-up"><svg width="18px" height="10px" viewBox="0 0 18 10" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <g id="--Review-2" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" opacity="0.900000036">
+        <g id="Documentation---API---Reference" transform="translate(-762.000000, -3198.000000)" fill="#BABEC0" fill-rule="nonzero">
+            <g id="Content" transform="translate(249.000000, 324.000000)">
+                <g id="carto.dataview.Base" transform="translate(1.000000, 1746.000000)">
+                    <g id="Events" transform="translate(0.000000, 672.000000)">
+                        <g id="Group" transform="translate(1.000000, 436.000000)">
+                            <path d="M520,27.5857864 L512.707107,20.2928932 C512.316582,19.9023689 511.683418,19.9023689 511.292893,20.2928932 C510.902369,20.6834175 510.902369,21.3165825 511.292893,21.7071068 L519.292893,29.7071068 C519.683418,30.0976311 520.316582,30.0976311 520.707107,29.7071068 L528.707107,21.7071068 C529.097631,21.3165825 529.097631,20.6834175 528.707107,20.2928932 C528.316582,19.9023689 527.683418,19.9023689 527.292893,20.2928932 L520,27.5857864 Z" id="Path" transform="translate(520.000000, 25.000000) scale(1, -1) translate(-520.000000, -25.000000) "></path>
+                        </g>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg></span>
+                    </div>
+                </div>
+                <div class="reference-collapsed-info">
+
+                    
+                    
+	 
+	
+		
+	 
+	 
+
+	 
+	 
+
+	
+		
+	 
+	 
+
+	 
+	 
+
+	
+		
+	 
+	 
+
+	 
+	 
+
+	
+
+	 
+	 <p>
+	    
+	      
+	Create a color from its hexadecimal description
+
+	    	
+	</p>
+	
+
+
+                    <!-- Params -->
+                    
+
+    <h5>Parameters</h5>
+
+<div class="paramsTable-wrapper">
+<table class="paramsTable">
+    <thead>
+        <tr>
+            <th><span class="title is-caption is-regular">Name</span></th>
+            <th><span class="title is-caption is-regular">Description</span></th>
+        </tr>
+    </thead>
+    <tbody>
+
+    
+    <!-- Remove nulls in params hack -->
+    
+    <!-- End of remove nulls in params hack -->
+        <tr>
+            <td class="tdParams"><span class="params">hexadecimalColor</span></td>
+            <td class="tdParams">
+            
+
+            
+                <!-- Remove nulls in params hack -->
+                
+                    
+	
+		<code>string</code>
+	
+
+                    <p>color in the form #ABC or #ABCDEF</p>
+                
+                <!-- End of remove nulls in params hack -->
+            
+            </td>
+        </tr>
+
+    
+    
+    </tbody>
+</table>
+</div>
+
+
+                    <!-- Returns and Type -->
+                    
+
+
+
+
+
+    <h5>Returns</h5>
+    
+    
+	
+        <a href="#cartostyleexpressionshex" class="is-DocsGreen">
+        	<code>carto.style.expressions.hex</code>
+        </a>
+    
+
+
+
+
+
+                    <!-- Extends -->
+                    
+                    
+                </div>
+            </div>
+        </div>
+
+
+        <div class="console-block u-tspace--24  reference-collapsed-example">
+            
+                
+                  <code class="example-title">Example</code>
+
+<div id="cartostyleexpressionshex-1">
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
+<span class="kd">const</span> <span class="nx">style</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Style</span><span class="p">({</span>
+  <span class="na">color</span><span class="p">:</span> <span class="nx">s</span><span class="p">.</span><span class="nx">hex</span><span class="p">(</span><span class="s1">'#00F'</span><span class="p">);</span>
+<span class="p">});</span>
+	</code></pre></figure>
+</div>
+
+<div class="example-clip clip" data-clipboard-target="#cartostyleexpressionshex-1">
+	<span class="example-clipText title is-small is-txtWhite">CLICK TO COPY</span>
+</div>
+                
+            
+        </div>
+        <!-- End SINGLE METHOD -->
+    </div>
+    
+    <!-- SINGLE METHOD -->
+    <!-- Format ID -->
+    
+    
+    <!-- End Format ID -->
+    <div class="wrap-block wrap-block-collapsed">
+        <div class="content-reference">
+            <div class="reference-collapsed">
+                <div class="reference-collapsed-title">
+                    <div class="content-reference-title">
+                        <h4 id="cartostyleexpressionshsla">hsla<!-- Remove nulls in params hack -->
+
+<!-- End of remove nulls in params hack -->
+
+(
+
+
+  <span class="params">h</span>
+  
+  ,
+  
+
+  <span class="params">s</span>
+  
+  ,
+  
+
+  <span class="params">l</span>
+  
+  ,
+  
+
+  <span class="params">a</span>
+  
+
+
+)
+
+</h4>
+                        <span class="clip" data-clipboard-text="https://carto.com/documentation/carto-vl/reference/#cartostyleexpressionshsla">
+                        <svg width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+    <g id="link" fill-rule="nonzero" fill="#1FAC06">
+        <path d="M8.0008,11.3944 L5.4544,13.9392 C4.6992,14.6952 3.3808,14.6952 2.6256,13.9392 L2.06,13.3736 C1.6824,12.996 1.4752,12.4936 1.4752,11.96 C1.4752,11.4256 1.6832,10.9232 2.06,10.5456 L5.7376,6.868 C6.5176,6.088 7.7872,6.088 8.5664,6.868 L9.132,7.4344 C9.288,7.5904 9.5416,7.5904 9.6976,7.4344 C9.8536,7.2784 9.8536,7.0248 9.6976,6.868 L9.132,6.3016 C8.0408,5.2096 6.2632,5.2096 5.172,6.3016 L1.4944,9.9792 C0.9656,10.5072 0.6752,11.2104 0.6752,11.9592 C0.6752,12.7064 0.9664,13.4096 1.4944,13.9384 L2.06,14.504 C2.5888,15.0328 3.2928,15.324 4.0408,15.324 C4.7888,15.324 5.492,15.0328 6.0208,14.504 L8.5672,11.9584 C8.7232,11.8024 8.7232,11.5488 8.5672,11.3928 C8.4104,11.2376 8.1568,11.2376 8.0008,11.3944 Z" id="Shape"></path>
+        <path d="M14.5056,2.06 L13.94,1.4944 C12.8488,0.4032 11.072,0.4032 9.9808,1.4944 L7.4352,4.0392 C7.2792,4.196 7.2792,4.448 7.4352,4.6048 C7.5912,4.7608 7.8448,4.7608 8.0008,4.6048 L10.5464,2.06 C11.3264,1.2808 12.5952,1.2808 13.3744,2.06 L13.94,2.6264 C14.3176,3.004 14.5256,3.5064 14.5256,4.04 C14.5256,4.5744 14.3176,5.0768 13.94,5.4552 L10.2632,9.1312 C9.8848,9.5096 9.3832,9.7176 8.8488,9.7176 L8.8488,9.7176 C8.3152,9.7176 7.8136,9.5096 7.436,9.132 C7.28,8.9752 7.0256,8.976 6.8704,9.132 C6.7136,9.288 6.7136,9.5408 6.8696,9.6976 C7.3984,10.228 8.1008,10.5184 8.8488,10.5184 L8.8488,10.5184 C9.5968,10.5184 10.3,10.2272 10.8288,9.6984 L14.5056,6.0216 C15.0344,5.4936 15.3256,4.7896 15.3256,4.0416 C15.3256,3.292 15.0344,2.5888 14.5056,2.06 Z" id="Shape"></path>
+    </g>
+</g>
+</svg>
+                        </span>
+                    </div>
+                    <div>
+                        <span class="js-collapse collapse-down"><svg width="18px" height="10px" viewBox="0 0 18 10" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <path d="M9,7.58578644 L1.70710678,0.292893219 C1.31658249,-0.0976310729 0.683417511,-0.0976310729 0.292893219,0.292893219 C-0.0976310729,0.683417511 -0.0976310729,1.31658249 0.292893219,1.70710678 L8.29289322,9.70710678 C8.68341751,10.0976311 9.31658249,10.0976311 9.70710678,9.70710678 L17.7071068,1.70710678 C18.0976311,1.31658249 18.0976311,0.683417511 17.7071068,0.292893219 C17.3165825,-0.0976310729 16.6834175,-0.0976310729 16.2928932,0.292893219 L9,7.58578644 Z" id="Path" fill="#BABEC0" fill-rule="nonzero"></path>
+    </g>
+</svg></span>
+                        <span class="js-collapse collapse-up"><svg width="18px" height="10px" viewBox="0 0 18 10" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <g id="--Review-2" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" opacity="0.900000036">
+        <g id="Documentation---API---Reference" transform="translate(-762.000000, -3198.000000)" fill="#BABEC0" fill-rule="nonzero">
+            <g id="Content" transform="translate(249.000000, 324.000000)">
+                <g id="carto.dataview.Base" transform="translate(1.000000, 1746.000000)">
+                    <g id="Events" transform="translate(0.000000, 672.000000)">
+                        <g id="Group" transform="translate(1.000000, 436.000000)">
+                            <path d="M520,27.5857864 L512.707107,20.2928932 C512.316582,19.9023689 511.683418,19.9023689 511.292893,20.2928932 C510.902369,20.6834175 510.902369,21.3165825 511.292893,21.7071068 L519.292893,29.7071068 C519.683418,30.0976311 520.316582,30.0976311 520.707107,29.7071068 L528.707107,21.7071068 C529.097631,21.3165825 529.097631,20.6834175 528.707107,20.2928932 C528.316582,19.9023689 527.683418,19.9023689 527.292893,20.2928932 L520,27.5857864 Z" id="Path" transform="translate(520.000000, 25.000000) scale(1, -1) translate(-520.000000, -25.000000) "></path>
+                        </g>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg></span>
+                    </div>
+                </div>
+                <div class="reference-collapsed-info">
+
+                    
+                    
+	 
+	
+		
+	 
+	 
+
+	 
+	 
+
+	
+		
+	 
+	 
+
+	 
+	 
+
+	
+		
+	 
+	 
+
+	 
+	 
+
+	
+
+	 
+	 <p>
+	    
+	      
+	Evaluates to a hsla color.
+
+	    	
+	</p>
+	
+
+
+                    <!-- Params -->
+                    
+
+    <h5>Parameters</h5>
+
+<div class="paramsTable-wrapper">
+<table class="paramsTable">
+    <thead>
+        <tr>
+            <th><span class="title is-caption is-regular">Name</span></th>
+            <th><span class="title is-caption is-regular">Description</span></th>
+        </tr>
+    </thead>
+    <tbody>
+
+    
+    <!-- Remove nulls in params hack -->
+    
+    <!-- End of remove nulls in params hack -->
+        <tr>
+            <td class="tdParams"><span class="params">h</span></td>
+            <td class="tdParams">
+            
+
+            
+                <!-- Remove nulls in params hack -->
+                
+                    
+                    <p>The hue of the color</p>
+                
+                <!-- End of remove nulls in params hack -->
+            
+            </td>
+        </tr>
+
+    
+    
+    <!-- Remove nulls in params hack -->
+    
+    <!-- End of remove nulls in params hack -->
+        <tr>
+            <td class="tdParams"><span class="params">s</span></td>
+            <td class="tdParams">
+            
+
+            
+                <!-- Remove nulls in params hack -->
+                
+                    
+                    <p>The saturation of the color</p>
+                
+                <!-- End of remove nulls in params hack -->
+            
+            </td>
+        </tr>
+
+    
+    
+    <!-- Remove nulls in params hack -->
+    
+    <!-- End of remove nulls in params hack -->
+        <tr>
+            <td class="tdParams"><span class="params">l</span></td>
+            <td class="tdParams">
+            
+
+            
+                <!-- Remove nulls in params hack -->
+                
+                    
+                    <p>The lightness of the color</p>
+                
+                <!-- End of remove nulls in params hack -->
+            
+            </td>
+        </tr>
+
+    
+    
+    <!-- Remove nulls in params hack -->
+    
+    <!-- End of remove nulls in params hack -->
+        <tr>
+            <td class="tdParams"><span class="params">a</span></td>
+            <td class="tdParams">
+            
+
+            
+                <!-- Remove nulls in params hack -->
+                
+                    
+                    <p>The alpha value of the color</p>
+                
+                <!-- End of remove nulls in params hack -->
+            
+            </td>
+        </tr>
+
+    
+    
+    </tbody>
+</table>
+</div>
+
+
+                    <!-- Returns and Type -->
+                    
+
+
+
+
+
+    <h5>Returns</h5>
+    
+    
+	
+        <a href="#cartostyleexpressionshsla" class="is-DocsGreen">
+        	<code>carto.style.expressions.hsla</code>
+        </a>
+    
+
+
+
+
+
+                    <!-- Extends -->
+                    
+                    
+                </div>
+            </div>
+        </div>
+
+
+        <div class="console-block u-tspace--24  reference-collapsed-example">
+            
+                
+                  <code class="example-title">Example</code>
+
+<div id="cartostyleexpressionshsla-1">
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
+<span class="kd">const</span> <span class="nx">style</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Style</span><span class="p">({</span>
+  <span class="na">color</span><span class="p">:</span> <span class="nx">s</span><span class="p">.</span><span class="nx">hsla</span><span class="p">(</span><span class="mf">0.67</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+<span class="p">});</span>
+	</code></pre></figure>
+</div>
+
+<div class="example-clip clip" data-clipboard-target="#cartostyleexpressionshsla-1">
+	<span class="example-clipText title is-small is-txtWhite">CLICK TO COPY</span>
+</div>
+                
+            
+        </div>
+        <!-- End SINGLE METHOD -->
+    </div>
+    
+    <!-- SINGLE METHOD -->
+    <!-- Format ID -->
+    
+    
+    <!-- End Format ID -->
+    <div class="wrap-block wrap-block-collapsed">
+        <div class="content-reference">
+            <div class="reference-collapsed">
+                <div class="reference-collapsed-title">
+                    <div class="content-reference-title">
+                        <h4 id="cartostyleexpressionshsva">hsva<!-- Remove nulls in params hack -->
+
+<!-- End of remove nulls in params hack -->
+
+(
+
+
+  <span class="params">h</span>
+  
+  ,
+  
+
+  <span class="params">s</span>
+  
+  ,
+  
+
+  <span class="params">v</span>
+  
+  ,
+  
+
+  <span class="params">a</span>
+  
+
+
+)
+
+</h4>
+                        <span class="clip" data-clipboard-text="https://carto.com/documentation/carto-vl/reference/#cartostyleexpressionshsva">
+                        <svg width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+    <g id="link" fill-rule="nonzero" fill="#1FAC06">
+        <path d="M8.0008,11.3944 L5.4544,13.9392 C4.6992,14.6952 3.3808,14.6952 2.6256,13.9392 L2.06,13.3736 C1.6824,12.996 1.4752,12.4936 1.4752,11.96 C1.4752,11.4256 1.6832,10.9232 2.06,10.5456 L5.7376,6.868 C6.5176,6.088 7.7872,6.088 8.5664,6.868 L9.132,7.4344 C9.288,7.5904 9.5416,7.5904 9.6976,7.4344 C9.8536,7.2784 9.8536,7.0248 9.6976,6.868 L9.132,6.3016 C8.0408,5.2096 6.2632,5.2096 5.172,6.3016 L1.4944,9.9792 C0.9656,10.5072 0.6752,11.2104 0.6752,11.9592 C0.6752,12.7064 0.9664,13.4096 1.4944,13.9384 L2.06,14.504 C2.5888,15.0328 3.2928,15.324 4.0408,15.324 C4.7888,15.324 5.492,15.0328 6.0208,14.504 L8.5672,11.9584 C8.7232,11.8024 8.7232,11.5488 8.5672,11.3928 C8.4104,11.2376 8.1568,11.2376 8.0008,11.3944 Z" id="Shape"></path>
+        <path d="M14.5056,2.06 L13.94,1.4944 C12.8488,0.4032 11.072,0.4032 9.9808,1.4944 L7.4352,4.0392 C7.2792,4.196 7.2792,4.448 7.4352,4.6048 C7.5912,4.7608 7.8448,4.7608 8.0008,4.6048 L10.5464,2.06 C11.3264,1.2808 12.5952,1.2808 13.3744,2.06 L13.94,2.6264 C14.3176,3.004 14.5256,3.5064 14.5256,4.04 C14.5256,4.5744 14.3176,5.0768 13.94,5.4552 L10.2632,9.1312 C9.8848,9.5096 9.3832,9.7176 8.8488,9.7176 L8.8488,9.7176 C8.3152,9.7176 7.8136,9.5096 7.436,9.132 C7.28,8.9752 7.0256,8.976 6.8704,9.132 C6.7136,9.288 6.7136,9.5408 6.8696,9.6976 C7.3984,10.228 8.1008,10.5184 8.8488,10.5184 L8.8488,10.5184 C9.5968,10.5184 10.3,10.2272 10.8288,9.6984 L14.5056,6.0216 C15.0344,5.4936 15.3256,4.7896 15.3256,4.0416 C15.3256,3.292 15.0344,2.5888 14.5056,2.06 Z" id="Shape"></path>
+    </g>
+</g>
+</svg>
+                        </span>
+                    </div>
+                    <div>
+                        <span class="js-collapse collapse-down"><svg width="18px" height="10px" viewBox="0 0 18 10" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <path d="M9,7.58578644 L1.70710678,0.292893219 C1.31658249,-0.0976310729 0.683417511,-0.0976310729 0.292893219,0.292893219 C-0.0976310729,0.683417511 -0.0976310729,1.31658249 0.292893219,1.70710678 L8.29289322,9.70710678 C8.68341751,10.0976311 9.31658249,10.0976311 9.70710678,9.70710678 L17.7071068,1.70710678 C18.0976311,1.31658249 18.0976311,0.683417511 17.7071068,0.292893219 C17.3165825,-0.0976310729 16.6834175,-0.0976310729 16.2928932,0.292893219 L9,7.58578644 Z" id="Path" fill="#BABEC0" fill-rule="nonzero"></path>
+    </g>
+</svg></span>
+                        <span class="js-collapse collapse-up"><svg width="18px" height="10px" viewBox="0 0 18 10" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <g id="--Review-2" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" opacity="0.900000036">
+        <g id="Documentation---API---Reference" transform="translate(-762.000000, -3198.000000)" fill="#BABEC0" fill-rule="nonzero">
+            <g id="Content" transform="translate(249.000000, 324.000000)">
+                <g id="carto.dataview.Base" transform="translate(1.000000, 1746.000000)">
+                    <g id="Events" transform="translate(0.000000, 672.000000)">
+                        <g id="Group" transform="translate(1.000000, 436.000000)">
+                            <path d="M520,27.5857864 L512.707107,20.2928932 C512.316582,19.9023689 511.683418,19.9023689 511.292893,20.2928932 C510.902369,20.6834175 510.902369,21.3165825 511.292893,21.7071068 L519.292893,29.7071068 C519.683418,30.0976311 520.316582,30.0976311 520.707107,29.7071068 L528.707107,21.7071068 C529.097631,21.3165825 529.097631,20.6834175 528.707107,20.2928932 C528.316582,19.9023689 527.683418,19.9023689 527.292893,20.2928932 L520,27.5857864 Z" id="Path" transform="translate(520.000000, 25.000000) scale(1, -1) translate(-520.000000, -25.000000) "></path>
+                        </g>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg></span>
+                    </div>
+                </div>
+                <div class="reference-collapsed-info">
+
+                    
+                    
+	 
+	
+		
+	 
+	 
+
+	 
+	 
+
+	
+		
+	 
+	 
+
+	 
+	 
+
+	
+		
+	 
+	 
+
+	 
+	 
+
+	
+
+	 
+	 <p>
+	    
+	      
+	Evaluates to a hsva color.
+
+	    	
+	</p>
+	
+
+
+                    <!-- Params -->
+                    
+
+    <h5>Parameters</h5>
+
+<div class="paramsTable-wrapper">
+<table class="paramsTable">
+    <thead>
+        <tr>
+            <th><span class="title is-caption is-regular">Name</span></th>
+            <th><span class="title is-caption is-regular">Description</span></th>
+        </tr>
+    </thead>
+    <tbody>
+
+    
+    <!-- Remove nulls in params hack -->
+    
+    <!-- End of remove nulls in params hack -->
+        <tr>
+            <td class="tdParams"><span class="params">h</span></td>
+            <td class="tdParams">
+            
+
+            
+                <!-- Remove nulls in params hack -->
+                
+                    
+                    <p>The hue of the color</p>
+                
+                <!-- End of remove nulls in params hack -->
+            
+            </td>
+        </tr>
+
+    
+    
+    <!-- Remove nulls in params hack -->
+    
+    <!-- End of remove nulls in params hack -->
+        <tr>
+            <td class="tdParams"><span class="params">s</span></td>
+            <td class="tdParams">
+            
+
+            
+                <!-- Remove nulls in params hack -->
+                
+                    
+                    <p>The saturation of the color</p>
+                
+                <!-- End of remove nulls in params hack -->
+            
+            </td>
+        </tr>
+
+    
+    
+    <!-- Remove nulls in params hack -->
+    
+    <!-- End of remove nulls in params hack -->
+        <tr>
+            <td class="tdParams"><span class="params">v</span></td>
+            <td class="tdParams">
+            
+
+            
+                <!-- Remove nulls in params hack -->
+                
+                    
+                    <p>The value (brightness) of the color</p>
+                
+                <!-- End of remove nulls in params hack -->
+            
+            </td>
+        </tr>
+
+    
+    
+    <!-- Remove nulls in params hack -->
+    
+    <!-- End of remove nulls in params hack -->
+        <tr>
+            <td class="tdParams"><span class="params">a</span></td>
+            <td class="tdParams">
+            
+
+            
+                <!-- Remove nulls in params hack -->
+                
+                    
+                    <p>The alpha value of the color</p>
+                
+                <!-- End of remove nulls in params hack -->
+            
+            </td>
+        </tr>
+
+    
+    
+    </tbody>
+</table>
+</div>
+
+
+                    <!-- Returns and Type -->
+                    
+
+
+
+
+
+    <h5>Returns</h5>
+    
+    
+	
+        <a href="#cartostyleexpressionshsva" class="is-DocsGreen">
+        	<code>carto.style.expressions.hsva</code>
+        </a>
+    
+
+
+
+
+
+                    <!-- Extends -->
+                    
+                    
+                </div>
+            </div>
+        </div>
+
+
+        <div class="console-block u-tspace--24  reference-collapsed-example">
+            
+                
+                  <code class="example-title">Example</code>
+
+<div id="cartostyleexpressionshsva-1">
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
+<span class="kd">const</span> <span class="nx">style</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Style</span><span class="p">({</span>
+  <span class="na">color</span><span class="p">:</span> <span class="nx">s</span><span class="p">.</span><span class="nx">hsva</span><span class="p">(</span><span class="mf">0.67</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+<span class="p">});</span>
+	</code></pre></figure>
+</div>
+
+<div class="example-clip clip" data-clipboard-target="#cartostyleexpressionshsva-1">
+	<span class="example-clipText title is-small is-txtWhite">CLICK TO COPY</span>
+</div>
+                
+            
+        </div>
+        <!-- End SINGLE METHOD -->
+    </div>
+    
+    <!-- SINGLE METHOD -->
+    <!-- Format ID -->
+    
+    
+    <!-- End Format ID -->
+    <div class="wrap-block wrap-block-collapsed">
+        <div class="content-reference">
+            <div class="reference-collapsed">
+                <div class="reference-collapsed-title">
+                    <div class="content-reference-title">
                         <h4 id="cartostyleexpressionsin">in<!-- Remove nulls in params hack -->
 
 <!-- End of remove nulls in params hack -->
@@ -12250,6 +13013,202 @@ Use them with a
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartostyleexpressionsmul-1">
+	<span class="example-clipText title is-small is-txtWhite">CLICK TO COPY</span>
+</div>
+                
+            
+        </div>
+        <!-- End SINGLE METHOD -->
+    </div>
+    
+    <!-- SINGLE METHOD -->
+    <!-- Format ID -->
+    
+    
+    <!-- End Format ID -->
+    <div class="wrap-block wrap-block-collapsed">
+        <div class="content-reference">
+            <div class="reference-collapsed">
+                <div class="reference-collapsed-title">
+                    <div class="content-reference-title">
+                        <h4 id="cartostyleexpressionsnamedcolor">namedColor<!-- Remove nulls in params hack -->
+
+<!-- End of remove nulls in params hack -->
+
+(
+
+
+  <span class="params">name</span>
+  
+
+
+)
+
+</h4>
+                        <span class="clip" data-clipboard-text="https://carto.com/documentation/carto-vl/reference/#cartostyleexpressionsnamedcolor">
+                        <svg width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+    <g id="link" fill-rule="nonzero" fill="#1FAC06">
+        <path d="M8.0008,11.3944 L5.4544,13.9392 C4.6992,14.6952 3.3808,14.6952 2.6256,13.9392 L2.06,13.3736 C1.6824,12.996 1.4752,12.4936 1.4752,11.96 C1.4752,11.4256 1.6832,10.9232 2.06,10.5456 L5.7376,6.868 C6.5176,6.088 7.7872,6.088 8.5664,6.868 L9.132,7.4344 C9.288,7.5904 9.5416,7.5904 9.6976,7.4344 C9.8536,7.2784 9.8536,7.0248 9.6976,6.868 L9.132,6.3016 C8.0408,5.2096 6.2632,5.2096 5.172,6.3016 L1.4944,9.9792 C0.9656,10.5072 0.6752,11.2104 0.6752,11.9592 C0.6752,12.7064 0.9664,13.4096 1.4944,13.9384 L2.06,14.504 C2.5888,15.0328 3.2928,15.324 4.0408,15.324 C4.7888,15.324 5.492,15.0328 6.0208,14.504 L8.5672,11.9584 C8.7232,11.8024 8.7232,11.5488 8.5672,11.3928 C8.4104,11.2376 8.1568,11.2376 8.0008,11.3944 Z" id="Shape"></path>
+        <path d="M14.5056,2.06 L13.94,1.4944 C12.8488,0.4032 11.072,0.4032 9.9808,1.4944 L7.4352,4.0392 C7.2792,4.196 7.2792,4.448 7.4352,4.6048 C7.5912,4.7608 7.8448,4.7608 8.0008,4.6048 L10.5464,2.06 C11.3264,1.2808 12.5952,1.2808 13.3744,2.06 L13.94,2.6264 C14.3176,3.004 14.5256,3.5064 14.5256,4.04 C14.5256,4.5744 14.3176,5.0768 13.94,5.4552 L10.2632,9.1312 C9.8848,9.5096 9.3832,9.7176 8.8488,9.7176 L8.8488,9.7176 C8.3152,9.7176 7.8136,9.5096 7.436,9.132 C7.28,8.9752 7.0256,8.976 6.8704,9.132 C6.7136,9.288 6.7136,9.5408 6.8696,9.6976 C7.3984,10.228 8.1008,10.5184 8.8488,10.5184 L8.8488,10.5184 C9.5968,10.5184 10.3,10.2272 10.8288,9.6984 L14.5056,6.0216 C15.0344,5.4936 15.3256,4.7896 15.3256,4.0416 C15.3256,3.292 15.0344,2.5888 14.5056,2.06 Z" id="Shape"></path>
+    </g>
+</g>
+</svg>
+                        </span>
+                    </div>
+                    <div>
+                        <span class="js-collapse collapse-down"><svg width="18px" height="10px" viewBox="0 0 18 10" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <path d="M9,7.58578644 L1.70710678,0.292893219 C1.31658249,-0.0976310729 0.683417511,-0.0976310729 0.292893219,0.292893219 C-0.0976310729,0.683417511 -0.0976310729,1.31658249 0.292893219,1.70710678 L8.29289322,9.70710678 C8.68341751,10.0976311 9.31658249,10.0976311 9.70710678,9.70710678 L17.7071068,1.70710678 C18.0976311,1.31658249 18.0976311,0.683417511 17.7071068,0.292893219 C17.3165825,-0.0976310729 16.6834175,-0.0976310729 16.2928932,0.292893219 L9,7.58578644 Z" id="Path" fill="#BABEC0" fill-rule="nonzero"></path>
+    </g>
+</svg></span>
+                        <span class="js-collapse collapse-up"><svg width="18px" height="10px" viewBox="0 0 18 10" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <g id="--Review-2" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" opacity="0.900000036">
+        <g id="Documentation---API---Reference" transform="translate(-762.000000, -3198.000000)" fill="#BABEC0" fill-rule="nonzero">
+            <g id="Content" transform="translate(249.000000, 324.000000)">
+                <g id="carto.dataview.Base" transform="translate(1.000000, 1746.000000)">
+                    <g id="Events" transform="translate(0.000000, 672.000000)">
+                        <g id="Group" transform="translate(1.000000, 436.000000)">
+                            <path d="M520,27.5857864 L512.707107,20.2928932 C512.316582,19.9023689 511.683418,19.9023689 511.292893,20.2928932 C510.902369,20.6834175 510.902369,21.3165825 511.292893,21.7071068 L519.292893,29.7071068 C519.683418,30.0976311 520.316582,30.0976311 520.707107,29.7071068 L528.707107,21.7071068 C529.097631,21.3165825 529.097631,20.6834175 528.707107,20.2928932 C528.316582,19.9023689 527.683418,19.9023689 527.292893,20.2928932 L520,27.5857864 Z" id="Path" transform="translate(520.000000, 25.000000) scale(1, -1) translate(-520.000000, -25.000000) "></path>
+                        </g>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg></span>
+                    </div>
+                </div>
+                <div class="reference-collapsed-info">
+
+                    
+                    
+	 
+	
+		
+	 
+	 
+
+	 
+	 
+
+	
+		
+	 
+	 
+
+	 
+	 
+
+	
+		
+	 
+	 
+
+	 
+	 
+
+	
+
+	 
+	 <p>
+	    
+	      
+	Create a color from its name.
+
+	    	
+	</p>
+	
+
+
+                    <!-- Params -->
+                    
+
+    <h5>Parameters</h5>
+
+<div class="paramsTable-wrapper">
+<table class="paramsTable">
+    <thead>
+        <tr>
+            <th><span class="title is-caption is-regular">Name</span></th>
+            <th><span class="title is-caption is-regular">Description</span></th>
+        </tr>
+    </thead>
+    <tbody>
+
+    
+    <!-- Remove nulls in params hack -->
+    
+    <!-- End of remove nulls in params hack -->
+        <tr>
+            <td class="tdParams"><span class="params">name</span></td>
+            <td class="tdParams">
+            
+
+            
+                <!-- Remove nulls in params hack -->
+                
+                    
+	
+		<code>string</code>
+	
+
+                    <p>Color's name</p>
+                
+                <!-- End of remove nulls in params hack -->
+            
+            </td>
+        </tr>
+
+    
+    
+    </tbody>
+</table>
+</div>
+
+
+                    <!-- Returns and Type -->
+                    
+
+
+
+
+
+    <h5>Returns</h5>
+    
+    
+	
+        <a href="#cartostyleexpressionshex" class="is-DocsGreen">
+        	<code>carto.style.expressions.hex</code>
+        </a>
+    
+
+
+
+
+
+                    <!-- Extends -->
+                    
+                    
+                </div>
+            </div>
+        </div>
+
+
+        <div class="console-block u-tspace--24  reference-collapsed-example">
+            
+                
+                  <code class="example-title">Example</code>
+
+<div id="cartostyleexpressionsnamedcolor-1">
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
+<span class="kd">const</span> <span class="nx">style</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Style</span><span class="p">({</span>
+  <span class="na">color</span><span class="p">:</span> <span class="nx">s</span><span class="p">.</span><span class="nx">namedColor</span><span class="p">(</span><span class="s1">'red'</span><span class="p">);</span>
+<span class="p">});</span>
+	</code></pre></figure>
+</div>
+
+<div class="example-clip clip" data-clipboard-target="#cartostyleexpressionsnamedcolor-1">
 	<span class="example-clipText title is-small is-txtWhite">CLICK TO COPY</span>
 </div>
                 
@@ -14819,7 +15778,7 @@ If there are more values than colors in the palette, new colors will be generate
                 <!-- Remove nulls in params hack -->
                 
                     
-                    <p>The amount of red in the color</p>
+                    <p>The amount of green in the color</p>
                 
                 <!-- End of remove nulls in params hack -->
             
@@ -14840,7 +15799,7 @@ If there are more values than colors in the palette, new colors will be generate
                 <!-- Remove nulls in params hack -->
                 
                     
-                    <p>The amount of red in the color</p>
+                    <p>The amount of blue in the color</p>
                 
                 <!-- End of remove nulls in params hack -->
             
@@ -14910,9 +15869,8 @@ If there are more values than colors in the palette, new colors will be generate
 
 <div id="cartostyleexpressionsrgba-1">
 	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
-<span class="kd">const</span> <span class="nx">$type</span> <span class="o">=</span> <span class="nx">s</span><span class="p">.</span><span class="nx">property</span><span class="p">(</span><span class="s1">'type'</span><span class="p">);</span>
 <span class="kd">const</span> <span class="nx">style</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Style</span><span class="p">({</span>
- <span class="na">color</span><span class="p">:</span> <span class="nx">s</span><span class="p">.</span><span class="nx">rgba</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">255</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">);</span>
+  <span class="na">color</span><span class="p">:</span> <span class="nx">s</span><span class="p">.</span><span class="nx">rgba</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">255</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
 <span class="p">});</span>
 	</code></pre></figure>
 </div>

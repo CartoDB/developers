@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta charset="UTF-8">
   <!-- Include CARTO GL JS -->
-  <script src="https://cartodb.github.io/renderer-prototype/dist/carto-gl.js"></script>
+  <script src="../../dist/carto-gl.js"></script>
   <!-- Include Mapbox GL JS -->
   <script src="https://cartodb.github.io/renderer-prototype/vendor/mapbox-gl-dev.js"></script>
   <!-- Include Mapbox GL CSS -->
@@ -62,7 +62,8 @@
       container: 'map',
       style: 'https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json',
       center: [0, 30],
-      zoom: 2
+      zoom: 2,
+      dragRotate: false
     });
 
     carto.setDefaultAuth({
@@ -71,45 +72,43 @@
     });
 
     const source = new carto.source.Dataset(`
-      ne_adm0_europe
+      ne_50m_rivers_lake_centerlines
     `);
     const style = new carto.Style(`
-      color: ramp($admin, bold)
+      width: 6
+      color: ramp($name, bold)
+      filter: in($featurecla, 'River')
     `);
     const layer = new carto.Layer('layer', source, style);
 
     layer.on('loaded', () => {
-      updateTitle('Click on the countries');
-  
-      const interactivity = new carto.Interactivity([layer]);
-      interactivity.on('featureEnter', event => {
-        updateCountry(event);
-        console.log('ENTER', event.features);
-      });
-      interactivity.on('featureLeave', event => {
-        clearContent();
-        console.log('LEAVE', event.features);
-      });
+      updateTitle('Move the mouse over the rivers');
+
+      const interactivity = new carto.Interactivity(layer);
+
+      interactivity.on('featureEnter', updateRiver);
+      interactivity.on('featureLeave', clearContent);
     });
-    
+
     layer.addTo(map, 'watername_ocean');
-    
+
     function updateTitle(text) {
       document.getElementsByTagName('h2')[0].innerHTML = text;
     }
-    
-    function updateCountry(event) {
+
+    function updateRiver(event) {
       let content = '';
-      if (event.features.length > 0) {
-        const topCountryName = event.features[0].properties.admin || '';
-        content += `<div class="container">`;
-        content += `<h3>${topCountryName.toUpperCase()}</h3>`;
-        content += `</div>`;
+      for (let feature of event.features) {
+        content += `
+          <div class="container">
+            <h3>${feature.properties.name}</h3>
+          </div>
+        `;
       }
       document.getElementById('content').innerHTML = content;
     }
-    
-    function clearContent(event) {
+
+    function clearContent() {
       document.getElementById('content').innerHTML = '';
     }
   </script>
