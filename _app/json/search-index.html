@@ -1,0 +1,41 @@
+---
+layout: null
+---
+
+{%assign currentId = 1%}
+{%-capture guides-%}
+    {%-for data in site.data -%}
+        {%assign slug = data[0]%}
+        {%-for file in data[1]._data.sidebar_guides-%}
+            {%-capture file_content-%}
+                {% include_absolute  {{slug}}/_includes/guides/imported_content/{{file.location}} %}
+            {%- endcapture -%}
+            {
+                "content":"{{file_content | liquify | markdownify | strip_html | strip_newlines}}",
+                "technology":"{{slug}}",
+                "id":{{currentId}}
+                {%-assign currentId = currentId | plus: 1-%}
+            },
+        {%-endfor-%}
+    {%-endfor-%}
+{%-endcapture-%}
+
+{%-capture support-%}
+    {%-for data in site.data -%}
+        {%assign slug = data[0]%}
+        {%-for file in data[1]._data.sidebar_support-%}
+            {%-capture file_content-%}
+                {% include_absolute  {{slug}}/_includes/support/imported_content/{{file.location}} %}
+            {%- endcapture -%}
+            {
+                "content":"{{file_content | liquify | markdownify | strip_html | strip_newlines}}",
+                "technology":"{{slug}}",
+                "id":{{currentId}}
+                {%-assign currentId = currentId | plus: 1-%}
+            },
+        {%-endfor-%}
+    {%-endfor-%}
+{%-endcapture-%}
+
+{{guides}}
+{{support}}
