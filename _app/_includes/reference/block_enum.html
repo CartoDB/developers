@@ -4,7 +4,7 @@
 {% assign properties_memberof = site.data[{{tech}}]._data.autodoc | where: 'memberof', include.item.name %}
 
     <div class="wrap-block wrap-block--parent">
-        <div class="content-reference reference-block--parent">
+        <div class="content-reference reference-block--parent {% if forloop.first %}reference-block--first{% endif %}">
             <!-- NAME -->
             {% capture id %}{{ include.item.alias | remove: '.' | downcase }}{% endcapture %}
             <div class="content-reference-title">
@@ -41,7 +41,7 @@
             {% endif %}
         </div>
 
-        <div class="console-block console-block--parent u-tspace--24 {% if include.item.examples == empty %}desktop{% endif %}">
+        <div class="console-block console-block--parent u-tspace--24 {% if include.item.examples == empty %}desktop{% endif %}  {% if forloop.first %}console-block--first{% endif %}">
 
             {% if include.item.examples != empty %}
             {% for example in include.item.examples %}

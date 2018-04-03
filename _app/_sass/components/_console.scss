@@ -27,9 +27,6 @@
     background-color: #2E3C43;
     padding: 16px;
   }
-  // @media (min-width: 2020px) {
-  //   width: calc(46.66% - 24px);
-  // }
   h4, p {
     font-family: $font-family-code;
     color: $white;
@@ -42,13 +39,18 @@
 
 .console-block--parent {
   @media (min-width: $layout-mobile) {
-  &:before {
-    content: "";
-    display: block;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    margin: 24px 0;
+    &:before {
+      content: "";
+      display: block;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      margin: 24px 0;
+    }
   }
-}
+  &.console-block--first {
+    &:before {
+      display: none;
+    }
+  }
 }
 
 .title--example {
