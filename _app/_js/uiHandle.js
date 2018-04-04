@@ -103,9 +103,14 @@ function getSubtitles(selectors) {
     return [].concat.apply([], subtitles)
 }
 
-var getArrayFromSelector = function(selector) {
+function getArrayFromSelector(selector) {
      //get the NodeList and transform it into an array
      return Array.prototype.slice.call(document.querySelectorAll(selector));
+}
+
+function syncronizeSidebarScroll(element) {
+    var topPos = element.offsetTop - 200 ;
+    getSidebar().getElementsByClassName('js-sidebar-inner')[0].scrollTop = topPos;
 }
 
 //Fixed Sidebar
@@ -114,7 +119,7 @@ if (isGuide() || isSupport() || isReference()){
         var sidebar = getSidebar();
         if (isReference()) {
             selectElement([".js-imported-content h2", "h4"]);
-        } else {z
+        } else {
             selectElement(["h3"]);
         }
 
@@ -130,6 +135,16 @@ if (isGuide() || isSupport() || isReference()){
                 sidebar.firstElementChild.classList.remove("fixed-top");
         }
     });
+}
+
+
+// Syncronize sidebar with scrolling for reference pages
+if (isReference()) {
+ window.addEventListener('scroll', function() {
+    var currentElement = currentSection(["h2"]);
+    var elementSidebar = document.querySelectorAll("a[href='#" + currentElement.id + "']");
+    syncronizeSidebarScroll(elementSidebar[0])
+ });
 }
 
 //Add tip classes
@@ -212,3 +227,10 @@ if(isGuide()){
         wrapElementInDiv(tables[i]);
     }
 }
+
+
+//
+//
+//
+//
+//
