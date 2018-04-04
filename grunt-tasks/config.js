@@ -22,9 +22,9 @@ module.exports = {
       tag: ''
     },
     /* cartoframes config */
-    'carto-frames': {
+    'cartoframes': {
       repo: 'git://github.com/CartoDB/cartoframes.git',
-      path: '/carto-frames',
+      path: '/cartoframes',
       data: '/_data',
       branch: 'documentation',
       tag: ''

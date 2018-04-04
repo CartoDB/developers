@@ -41,15 +41,16 @@ plugins:
 data_dir: /
 
 authapi_docs: '/documentation/auth-api'
+cartoframes_docs: '/documentation/cartoframes'
 cartojs_docs: '/documentation/carto-js'
 dataobservatory_docs: '/documentation/data-observatory'
 dataservicesapi_docs: '/documentation/data-services-api'
-fundamental_docs: /documentation/fundamentals
+fundamental_docs: '/documentation/fundamentals'
 importapi_docs: '/documentation/import-api'
 mapsapi_docs: '/documentation/maps-api'
 mobilesdk_docs: '/documentation/mobile-sdk'
 pythondk_docs: '/documentation/mobile-sdk'
-sqlapi_docs: /documentation/sql-api'
+sqlapi_docs: '/documentation/sql-api'
 torque_docs: '/documentation/torque-sdk'
 cartovl_docs: '/documentation/carto-vl'
 tools_cartocss: '/documentation/tools/cartocss'

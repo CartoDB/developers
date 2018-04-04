@@ -3,26 +3,26 @@ module.exports = {
 		expand: true,
 		cwd: 'cartoframes-repo/docs/guides',
 		src: '**/*.md',
-		dest: '<%= config.app %>/carto-frames/_includes/guides/imported_content/'
+		dest: '<%= config.app %>/cartoframes/_includes/guides/imported_content/'
 	},{
 		expand: true,
 		cwd: 'cartoframes-repo/docs/guides',
 		src: '**/*.md',
-		dest: '<%= config.app %>/carto-frames/guides/'
+		dest: '<%= config.app %>/cartoframes/guides/'
     },{
 		expand: true,
 		cwd: 'cartoframes-repo/docs/source',
 		src: '**/*.rst',
-		dest: '<%= config.app %>/carto-frames/_includes/reference/imported_content/'
+		dest: '<%= config.app %>/cartoframes/_includes/reference/imported_content/'
 	},{
 		expand: true,
 		cwd: 'cartoframes-repo/docs/reference',
 		src: '**/*.yaml',
-		dest: '<%= config.app %>/carto-frames/reference/'
+		dest: '<%= config.app %>/cartoframes/reference/'
     },{
 		expand: true,
 		cwd: 'cartoframes-repo/docs/support',
 		src: '**/*.md',
-		dest: '<%= config.app %>/carto-frames/_includes/support/imported_content/'
+		dest: '<%= config.app %>/cartoframes/_includes/support/imported_content/'
     }]
 }

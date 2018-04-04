@@ -13,11 +13,11 @@
   reference: true
   repository: https://github.com/CartoDB/cartodb
 -
-  slug: carto-frames
-  overview_name: CARTO Frames
-  icon_path: '/img/icon-carto-frames.svg'
-  header_title: CARTO Frames
-  header_subtitle: CARTO Frames is ...
+  slug: cartoframes
+  overview_name: CARTOframes
+  icon_path: '/img/icon-cartoframes.svg'
+  header_title: CARTOframes
+  header_subtitle: A Python package built for data scientists
   sub_navbar: true
   overview: true
   guide: true
