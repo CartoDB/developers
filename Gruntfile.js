@@ -297,8 +297,8 @@ module.exports = function (grunt) {
         'shell:onpremise-gitclone-dev',
         'shell:onpremise-convertformat',
         'string-replace:onpremise-img',
-        'clean:onpremise-index'
-        // 'clean:onpremise-postclone'
+        'clean:onpremise-index',
+        'clean:onpremise-postclone'
       ])
     } else {
       grunt.task.run([
@@ -306,8 +306,8 @@ module.exports = function (grunt) {
         'shell:onpremise-gitclone',
         'shell:onpremise-convertformat',
         'string-replace:onpremise-img',
-        'clean:onpremise-index'
-        // 'clean:onpremise-postclone'
+        'clean:onpremise-index',
+        'clean:onpremise-postclone'
       ])
     }
   })
