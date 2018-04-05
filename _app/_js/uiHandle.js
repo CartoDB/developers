@@ -19,6 +19,11 @@ function getSidebar(){
     return sidebar[0];
 }
 
+function getSidebarInner(){
+    var sidebar = document.getElementsByClassName("js-sidebar-inner");
+    return sidebar[0];
+}
+
 function getSelectedElement(){
     var selectedElement = getSidebar().getElementsByClassName("js-selectedElement");
     return selectedElement[0];
@@ -110,7 +115,7 @@ function getArrayFromSelector(selector) {
 
 function syncronizeSidebarScroll(element) {
     var topPos = element.offsetTop - 200 ;
-    getSidebar().getElementsByClassName('js-sidebar-inner')[0].scrollTop = topPos;
+    getSidebarInner().scrollTop = topPos;
 }
 
 //Fixed Sidebar

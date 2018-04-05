@@ -1,9 +1,34 @@
-
+{% if include.tech == 'on-premise' %}
+{% assign parent_sidebar = include.sidebar_data | filter_sidebar %}
+<div class="grid-cell grid-cell--col2 sidebar desktopTablet is-bgSoftGrey js-sidebar">
+    <ul class="grid-cell--col2 scrollable-sidebar">
+        {% for ps in parent_sidebar %}
+        <li class="u-vspace--24"><a class="title is-caption is-txtGuidesGrey" href="{{url_target}}">{{ ps | upcase }}</a></li>
+        {% for item in include.sidebar_data %}
+            {% if item.location contains ps %}
+            {% assign item_slug = item.location | get_guide_slug %}
+            {% assign item_slug_filename = item.filename | get_guide_slug_filename %}
+            {% assign item_name = item_slug_filename | replace: '-', ' ' | capitalize %}
+            <li class="u-vspace--24">
+                {% if include.tech == 'fundamentals' or include.tech == 'tools'"%}
+                    {% capture url_target %}{{site.baseurl}}/{{include.section}}/{{ item_slug }}/{% endcapture %}
+                {% else %}
+                    {% capture url_target %}{{site.baseurl}}/{{include.tech}}/{{include.section}}/{{ item_slug }}/{% endcapture %}
+                {% endif %}
+                <a class="title is-caption is-txtGuidesGrey{% if page.url contains item_slug %} is-current js-selectedElement{%else%} is-regular{% endif %}" href="{{url_target}}">{{ item_name }}</a>
+            </li>
+            {% endif %}
+        {% endfor %}
+        {% endfor %}
+    </ul>
+</div>
+{% else %}
 <div class="grid-cell grid-cell--col2 sidebar desktopTablet is-bgSoftGrey js-sidebar">
     <ul class="grid-cell--col2 scrollable-sidebar">
         {% for item in include.sidebar_data %}
-        {% assign item_slug = item.filename | get_guide_slug %}
-        {% assign item_name = item_slug | replace: '-', ' ' | capitalize %}
+        {% assign item_slug = item.location | get_guide_slug %}
+        {% assign item_slug_filename = item.filename | get_guide_slug_filename %}
+        {% assign item_name = item_slug_filename | replace: '-', ' ' | capitalize %}
             <li class="u-vspace--24">
                 {% if include.tech == 'fundamentals' or include.tech == 'tools'"%}
                     {% capture url_target %}{{site.baseurl}}/{{include.section}}/{{ item_slug }}/{% endcapture %}
@@ -15,3 +40,4 @@
         {% endfor %}
     </ul>
 </div>
+{% endif %}
