@@ -6,6 +6,10 @@ Caching allows you to efficiently reuse previously retrieved or computed data, a
 
 CARTO platform is built over multiple layers of cache, both when rendering and performing queries.
 
+## Integrated Cache
+
+Accessing data from memory is orders of magnitude faster than accessing data from disk. CARTO cache is an integrated cache, as it's an in-memory layer that automatically caches frequently accessed data from the origin database. As it's an integrated cache , the data cached is consistent with the data stored on disk.
+
 ## HTTP Headers
 
 To understand whether a resource is served through cache you can dig into the HTTP Headers. They display the following attributes to inform about the cache status and its provider.
