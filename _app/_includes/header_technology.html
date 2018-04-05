@@ -23,7 +23,7 @@
             </li>
             <!-- GUIDES TAB -->
             {% if site.data[include.tech]._data.sidebar_guides %}
-            {% assign first_guide_path = site.data[include.tech]._data.sidebar_guides.first.filename | get_guide_slug | remove: '.md' %}
+            {% assign first_guide_path = site.data[include.tech]._data.sidebar_guides.first.location | get_guide_slug | remove: '.md' %}
             {% assign g_tag = include.tech | prepend: '/' | append: '/guides/' %}
             <li class="Navbar-item {% if page.url contains g_tag %}is-currentBlack{% endif %}">
               <a href="{{site.baseurl}}/{{include.tech}}/guides/{{first_guide_path}}/" class="Navbar-link title is-caption is-regular">Guides</a>
@@ -48,7 +48,7 @@
             
             <!-- SUPPORT TAB -->
             {% if site.data[include.tech]._data.sidebar_support %}
-            {% assign first_support_path = site.data[include.tech]._data.sidebar_support.first.filename | get_guide_slug | remove: '.md' %}
+            {% assign first_support_path = site.data[include.tech]._data.sidebar_support.first.location | get_guide_slug | remove: '.md' %}
             {% assign s_tag = include.tech | prepend: '/' | append: '/support/' %}
             <li class="Navbar-item {% if page.url contains '/support/' %}is-currentBlack{% endif %}">
               <a href="{{site.baseurl}}/{{include.tech}}/support/{{first_support_path}}/" class="Navbar-link title is-caption is-regular">Support</a>

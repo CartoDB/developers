@@ -19,6 +19,11 @@ function getSidebar(){
     return sidebar[0];
 }
 
+function getSidebarInner(){
+    var sidebar = document.getElementsByClassName("js-sidebar-inner");
+    return sidebar[0];
+}
+
 function getSelectedElement(){
     var selectedElement = getSidebar().getElementsByClassName("js-selectedElement");
     return selectedElement[0];
@@ -110,7 +115,15 @@ function getArrayFromSelector(selector) {
 
 function syncronizeSidebarScroll(element) {
     var topPos = element.offsetTop - 200 ;
-    getSidebar().getElementsByClassName('js-sidebar-inner')[0].scrollTop = topPos;
+    getSidebarInner().scrollTop = topPos;
+}
+
+// Open collapsed block when hash or when clicking sidebar item
+function openReferenceBlock(hash) {
+    var selectedBlock = document.getElementById(hash.replace('#',''));
+        elements = document.getElementsByClassName("wrap-block");
+        removeClassFromElements(elements, "is-active");
+        selectedBlock.closest('.wrap-block').classList.add("is-active")
 }
 
 //Fixed Sidebar
@@ -140,11 +153,25 @@ if (isGuide() || isSupport() || isReference()){
 
 // Syncronize sidebar with scrolling for reference pages
 if (isReference()) {
- window.addEventListener('scroll', function() {
-    var currentElement = currentSection(["h2"]);
-    var elementSidebar = document.querySelectorAll("a[href='#" + currentElement.id + "']");
-    syncronizeSidebarScroll(elementSidebar[0])
- });
+    window.addEventListener('scroll', function() {
+        var currentElement = currentSection(["h2"]);
+        var elementSidebar = document.querySelectorAll("a[href='#" + currentElement.id + "']");
+        syncronizeSidebarScroll(elementSidebar[0])
+    });
+
+    //Open collapsed block when clicking sidebar item
+    var listElements = document.getElementsByClassName('js-listElement');
+        for(var i =0; i < listElements.length; i++) {
+            listElements[i].onclick = function() {
+                openReferenceBlock(this.getAttribute('href'));
+        };
+    }
+    //Open collapsed block when hash
+    if (window.location.hash && ($(window.location.hash).offset() != undefined)) {
+        openReferenceBlock(window.location.hash);
+    }
+
+
 }
 
 //Add tip classes
@@ -227,10 +254,3 @@ if(isGuide()){
         wrapElementInDiv(tables[i]);
     }
 }
-
-
-//
-//
-//
-//
-//

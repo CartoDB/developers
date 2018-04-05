@@ -171,6 +171,8 @@ module.exports = function (grunt) {
       'onpremise-gitclone': require('./grunt-tasks/on-premise/shell-gitclone'),
       'onpremise-gitclone-dev': require('./grunt-tasks/on-premise/shell-gitclone-dev'),
       'onpremise-convertformat': require('./grunt-tasks/on-premise/shell-convertformat'),
+      'onpremise-remove': require('./grunt-tasks/on-premise/shell-remove'),
+
 
       'pythonsdk-gitclone': require('./grunt-tasks/python-sdk/shell-gitclone'),
       'pythonsdk-convertformat': require('./grunt-tasks/python-sdk/shell-convertformat'),
@@ -294,6 +296,7 @@ module.exports = function (grunt) {
         'clean:onpremise-preclone',
         'shell:onpremise-gitclone-dev',
         'shell:onpremise-convertformat',
+        'shell:onpremise-remove',
         'string-replace:onpremise-img',
         'clean:onpremise-index',
         'clean:onpremise-postclone'
@@ -303,6 +306,7 @@ module.exports = function (grunt) {
         'clean:onpremise-preclone',
         'shell:onpremise-gitclone',
         'shell:onpremise-convertformat',
+        'shell:onpremise-remove',
         'string-replace:onpremise-img',
         'clean:onpremise-index',
         'clean:onpremise-postclone'
