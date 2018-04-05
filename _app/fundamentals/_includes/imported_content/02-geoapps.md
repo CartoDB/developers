@@ -33,6 +33,6 @@ With these APIs and SDKs, developers have access to the building blocks of any g
 
 There is a lot of plumbing needed to make an application work, apart from what is strictly required from a functional standpoint. From security to performance optimization, developing an app is more than meets the eye.
 
-CARTO's APIs use API keys to enforce access control and authorization to the different APIs as well as to actual user data. Our APIs are protected against abuse, which also add an extra security layer to your own apps. Through our APIs, you can also engage in administrative tasks such as user management or database maintenance.
+CARTO's APIs use API keys to enforce access control and authorization to the different APIs as well as to actual user data. Our APIs are protected against abuse, which also add an extra security level to your own apps. Through our APIs, you can also engage in administrative tasks such as user management or database maintenance.
 
 We even provide a Python SDK that makes working with these APIs even easier for Python developers.
