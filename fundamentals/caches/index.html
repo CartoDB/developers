@@ -17,13 +17,13 @@
   
   
 
-  <meta name="description" content="CARTO platform is built over multiple layers of cache. Cache is a key component to achieve performance.">
+  <meta name="description" content="In computing, a cache is a high-speed data storage layer which stores data, typically a set of data, so that future requests for that data are served up faster than by accessing the original location.">
   <link rel="stylesheet" href="/documentation/css/main.18486a9c.css">
   <link rel="canonical" href="https://carto.com/documentation/fundamentals/caches/">
   <link rel="alternate" type="application/rss+xml" title="Documentation — CARTO" href="https://carto.com/documentation/feed.xml">
 
   <meta property="og:title" content="Fundamentals - Caches — Documentation — CARTO"/>
-  <meta property="og:description" content="CARTO platform is built over multiple layers of cache. Cache is a key component to achieve performance.">
+  <meta property="og:description" content="In computing, a cache is a high-speed data storage layer which stores data, typically a set of data, so that future requests for that data are served up faster than by accessing the original location.">
   <meta property="og:type" content="website"/>
   <meta property="og:url" content="https://carto.com/documentation/fundamentals/caches/"/>
 <!--   <meta property="og:image" content="/documentation/img/carto-icon.png"/> -->
@@ -440,7 +440,15 @@
             <div class="u-tspace--32 u-lspace--0--tablet u-lspace--24">
                 <h2 id="the-importance-of-cache">The importance of Cache</h2>
 
-<p>CARTO platform is built over multiple layers of cache. Cache is a key component to achieve performance.</p>
+<p>In computing, a cache is a high-speed data storage layer which stores data, typically a set of data, so that future requests for that data are served up faster than by accessing the original location.</p>
+
+<p>Caching allows you to efficiently reuse previously retrieved or computed data, as the data in a cache is stored by CARTO in fast access hardware in combination with specific software to manage this.</p>
+
+<p>CARTO platform is built over multiple layers of cache, both when rendering and performing queries.</p>
+
+<h2 id="integrated-cache">Integrated Cache</h2>
+
+<p>Accessing data from memory is orders of magnitude faster than accessing data from disk. CARTO cache is an integrated cache, as it’s an in-memory layer that automatically caches frequently accessed data from the origin database. As it’s an integrated cache , the data cached is consistent with the data stored on disk.</p>
 
 <h2 id="http-headers">HTTP Headers</h2>
 
