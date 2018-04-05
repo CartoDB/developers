@@ -1,7 +1,7 @@
 {% if include.tech == 'on-premise' %}
 {% assign parent_sidebar = include.sidebar_data | filter_sidebar %}
 <div class="grid-cell grid-cell--col2 sidebar desktopTablet is-bgSoftGrey js-sidebar">
-    <ul class="grid-cell--col2 scrollable-sidebar">
+    <ul class="grid-cell--col2 scrollable-sidebar js-sidebar-inner">
         {% for ps in parent_sidebar %}
         <li class="u-vspace--24"><a class="title is-caption is-txtGuidesGrey" href="{{url_target}}">{{ ps | upcase }}</a></li>
         {% for item in include.sidebar_data %}
@@ -24,7 +24,7 @@
 </div>
 {% else %}
 <div class="grid-cell grid-cell--col2 sidebar desktopTablet is-bgSoftGrey js-sidebar">
-    <ul class="grid-cell--col2 scrollable-sidebar">
+    <ul class="grid-cell--col2 scrollable-sidebar js-sidebar-inner">
         {% for item in include.sidebar_data %}
         {% assign item_slug = item.location | get_guide_slug %}
         {% assign item_slug_filename = item.filename | get_guide_slug_filename %}
