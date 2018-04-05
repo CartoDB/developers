@@ -4,7 +4,7 @@ Every call to CARTO's APIs must be authorized, the only exception to that rule b
 
 Authorization is achieved by using API keys attached to the requests to be authorized.
 
-**Tip:** Authorization system is a transversal layer to any component of CARTO platform in any of its versions.
+**Tip:** Authorization system works in a uniform way for any library, API, service, or tool of CARTO platform in any of its versions.
 
 ### API Keys
 
