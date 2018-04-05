@@ -12,13 +12,17 @@ Our APIs work following a request <-> response model. Whenever you send a reques
 
 While CARTO is busy getting that action done or retrieving that information, part of our infrastructure is devoted to that process and is therefore unavailable for any other user. Typically this is not a problem, as most requests get serviced quickly enough. However, certain requests can take a long time to process, either by design (e.g., updating a huge table) or by mistake. To prevent this long-running queries from effectively blocking the usage of our platform resources, CARTO will discard requests that cannot be fulfilled in less than a certain amount of time.
 
-Of course, the obvious question is "what if I really need long-running queries?". CARTO provides asyncronous APIs for that. You will...
+Of course, the obvious question is "what if I really need long-running queries?". CARTO provides asyncronous APIs for that.
+
+To know specific timeout limits, browse the [timeout limiting chart]({{site.baseurl}}/fundamentals/timeout-limiting/).
 
 ### Rate limits
 
 Timeouts work on individual requests, preventing each of them from blocking the access to platform resources for too long. Rate limits complement them by ensuring the platform is not flooded with so many requests it does not have the time and resources to service them all.
 
 Of course, there is nothing we can do to prevent people from actually sending as many requests to our platform as they want, but requests over a user's rate limit will be acknowledged with an error so that the sender understands they need to lower the rate at which requests are sent before they are serviced again.
+
+To know specific rate limits, browse the [rate limiting chart]({{site.baseurl}}/fundamentals/timeout-limiting/).
 
 ### Quota limits
 
