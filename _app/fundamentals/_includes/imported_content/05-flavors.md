@@ -17,3 +17,5 @@ CARTO can be installed on a local server, or set of servers, either directly or 
 There are also a number of community-contributed installers available on the Internet. They are not maintained or supported by us, but can also be an interesting option to explore for DIY users.
 
 On-premises installations are typically favored by users who have special security requirements or who want to experiment with features that are not available in the cloud, like certain authentication mechanisms or database connectors.
+
+CARTO provides a set of management tools that allows you to programmatically provision, monitor, and automate components of your environment.
