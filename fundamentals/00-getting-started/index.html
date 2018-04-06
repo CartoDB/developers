@@ -13,19 +13,19 @@
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fundamentals - Caches</title>
+  <title>Fundamentals - 00 getting started</title>
   
   
 
-  <meta name="description" content="In computing, a cache is a high-speed data storage layer which stores data, typically a set of data, so that future requests for that data are served up faster than by accessing the original location.">
+  <meta name="description" content="CARTO developer platform offers a comprehensive portfolio of location intelligence services, allowing you to develop, deploy, run, and scale your applications and workloads. The portfolio entails several libraries, APIs, services, and tools.">
   <link rel="stylesheet" href="/documentation/css/main.18486a9c.css">
-  <link rel="canonical" href="https://carto.com/documentation/fundamentals/caches/">
+  <link rel="canonical" href="https://carto.com/documentation/fundamentals/00-getting-started/">
   <link rel="alternate" type="application/rss+xml" title="Documentation — CARTO" href="https://carto.com/documentation/feed.xml">
 
-  <meta property="og:title" content="Fundamentals - Caches — Documentation — CARTO"/>
-  <meta property="og:description" content="In computing, a cache is a high-speed data storage layer which stores data, typically a set of data, so that future requests for that data are served up faster than by accessing the original location.">
+  <meta property="og:title" content="Fundamentals - 00 getting started — Documentation — CARTO"/>
+  <meta property="og:description" content="CARTO developer platform offers a comprehensive portfolio of location intelligence services, allowing you to develop, deploy, run, and scale your applications and workloads. The portfolio entails several libraries, APIs, services, and tools.">
   <meta property="og:type" content="website"/>
-  <meta property="og:url" content="https://carto.com/documentation/fundamentals/caches/"/>
+  <meta property="og:url" content="https://carto.com/documentation/fundamentals/00-getting-started/"/>
 <!--   <meta property="og:image" content="/documentation/img/carto-icon.png"/> -->
   <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700' rel='stylesheet' type='text/css'>
   <link href='https://fonts.googleapis.com/css?family=Montserrat:400,500,600,700' rel='stylesheet' type='text/css'>
@@ -347,14 +347,16 @@
         
         
 <div class="grid-cell grid-cell--col2 sidebar desktopTablet is-bgSoftGrey js-sidebar">
-    <ul class="grid-cell--col2 scrollable-sidebar">
+    <ul class="grid-cell--col2 scrollable-sidebar js-sidebar-inner">
+        
         
         
         
             <li class="u-vspace--24">
                 
-                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/fundamentals/getting-started/">Getting started</a>
+                <a class="title is-caption is-txtGuidesGrey is-current js-selectedElement" href="/documentation/fundamentals/00-getting-started/">00 getting started</a>
             </li>
+        
         
         
         
@@ -365,10 +367,12 @@
         
         
         
+        
             <li class="u-vspace--24">
                 
                 <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/fundamentals/geoapps/">Geoapps</a>
             </li>
+        
         
         
         
@@ -379,10 +383,12 @@
         
         
         
+        
             <li class="u-vspace--24">
                 
                 <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/fundamentals/components/">Components</a>
             </li>
+        
         
         
         
@@ -393,10 +399,12 @@
         
         
         
+        
             <li class="u-vspace--24">
                 
                 <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/fundamentals/limits/">Limits</a>
             </li>
+        
         
         
         
@@ -407,10 +415,12 @@
         
         
         
+        
             <li class="u-vspace--24">
                 
                 <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/fundamentals/timeout-limiting/">Timeout limiting</a>
             </li>
+        
         
         
         
@@ -421,10 +431,12 @@
         
         
         
+        
             <li class="u-vspace--24">
                 
-                <a class="title is-caption is-txtGuidesGrey is-current js-selectedElement" href="/documentation/fundamentals/caches/">Caches</a>
+                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/fundamentals/10-caches/">10 caches</a>
             </li>
+        
         
         
         
@@ -436,24 +448,60 @@
     </ul>
 </div>
 
+
         <div class="grid-cell grid-cell--col8 content-guide grid-cell--col12--tablet is-borderLeft">
             <div class="u-tspace--32 u-lspace--0--tablet u-lspace--24">
-                <h2 id="the-importance-of-cache">The importance of Cache</h2>
+                <h2 id="getting-started-with-carto-platform">Getting started with CARTO platform</h2>
 
-<p>In computing, a cache is a high-speed data storage layer which stores data, typically a set of data, so that future requests for that data are served up faster than by accessing the original location.</p>
+<p>CARTO developer platform offers a comprehensive portfolio of location intelligence services, allowing you to develop, deploy, run, and scale your applications and workloads. The portfolio entails several libraries, APIs, services, and tools.</p>
 
-<p>Caching allows you to efficiently reuse previously retrieved or computed data, as the data in a cache is stored by CARTO in fast access hardware in combination with specific software to manage this.</p>
+<p>Below, you’ll find tips to help you get up and running according to different needs and scenarios.</p>
 
-<p>CARTO platform is built over multiple layers of cache, both when rendering and performing queries.</p>
+<h3 id="carto-platform-index">CARTO platform index</h3>
 
-<h2 id="integrated-cache">Integrated Cache</h2>
+<table>
+  <thead>
+    <tr>
+      <th>If you need to…</th>
+      <th>Responsibilities</th>
+      <th>Main technology</th>
+      <th>Consider using</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Go beyond Builder running your own app.</td>
+      <td>You already have some datasets on Builder. You have already created a map. You control the server, OS, and deployment software.</td>
+      <td>JavaScript</td>
+      <td><a href="/documentation/carto-js/">CARTO.js</a></td>
+    </tr>
+    <tr>
+      <td>Play with your data or with a subset of your data, visualizing them in the process of playing with them.</td>
+      <td>You are used to playing and modelling data. You control the server, OS, and modelling tools.</td>
+      <td>Python</td>
+      <td><a href="/documentation/carto-frames/">CARTOFrames</a></td>
+    </tr>
+    <tr>
+      <td>Bootstrap a set of data, visualizing easily the output.</td>
+      <td>You don’t yet have datasets on Builder. You control the your development environment, OS, and don’t need deployment software.</td>
+      <td>Python</td>
+      <td><a href="/documentation/python-sdk/">Python SDK</a></td>
+    </tr>
+  </tbody>
+</table>
 
-<p>Accessing data from memory is orders of magnitude faster than accessing data from disk. CARTO cache is an integrated cache, as it’s an in-memory layer that automatically caches frequently accessed data from the origin database. As it’s an integrated cache , the data cached is consistent with the data stored on disk.</p>
+<h3 id="carto-platform-details">CARTO platform details</h3>
 
-<h2 id="http-headers">HTTP Headers</h2>
+<h4 id="cartojs">CARTO.js</h4>
 
-<p>To understand whether a resource is served through cache you can dig into the HTTP Headers. They display the following attributes to inform about the cache status and its provider.</p>
+<p>Integrate interactive maps and location data into your web applications and websites. CARTO.js is a JavaScript library that interacts with different CARTO APIs. It is part of the CARTO Engine ecosystem.</p>
 
+<p><strong>Common Use Cases</strong>:</p>
+
+<ul>
+  <li>Custom web app</li>
+  <li>Custom Builder map</li>
+</ul>
 
             </div>
         </div>
@@ -463,7 +511,7 @@
 
     <script src="/documentation/js/hangaralpha.10e1eafe.js"></script>
 
-    <script src="/documentation/js/main-uiHandle.91113bcf.js"></script>
+    <script src="/documentation/js/main-uiHandle.1ed4b66f.js"></script>
     
   </body>
 

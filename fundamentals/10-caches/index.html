@@ -13,19 +13,19 @@
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Maps API - Mapconfig dataviews extension</title>
+  <title>Fundamentals - 10 caches</title>
   
   
 
-  <meta name="description" content="This specification describes an extension for">
+  <meta name="description" content="In computing, a cache is a high-speed data storage layer which stores data, typically a set of data, so that future requests for that data are served up faster than by accessing the original location.">
   <link rel="stylesheet" href="/documentation/css/main.18486a9c.css">
-  <link rel="canonical" href="https://carto.com/documentation/maps-api/guides/MapConfig-dataviews-extension/">
+  <link rel="canonical" href="https://carto.com/documentation/fundamentals/10-caches/">
   <link rel="alternate" type="application/rss+xml" title="Documentation — CARTO" href="https://carto.com/documentation/feed.xml">
 
-  <meta property="og:title" content="Maps API - Mapconfig dataviews extension — Documentation — CARTO"/>
-  <meta property="og:description" content="This specification describes an extension for">
+  <meta property="og:title" content="Fundamentals - 10 caches — Documentation — CARTO"/>
+  <meta property="og:description" content="In computing, a cache is a high-speed data storage layer which stores data, typically a set of data, so that future requests for that data are served up faster than by accessing the original location.">
   <meta property="og:type" content="website"/>
-  <meta property="og:url" content="https://carto.com/documentation/maps-api/guides/MapConfig-dataviews-extension/"/>
+  <meta property="og:url" content="https://carto.com/documentation/fundamentals/10-caches/"/>
 <!--   <meta property="og:image" content="/documentation/img/carto-icon.png"/> -->
   <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700' rel='stylesheet' type='text/css'>
   <link href='https://fonts.googleapis.com/css?family=Montserrat:400,500,600,700' rel='stylesheet' type='text/css'>
@@ -124,7 +124,7 @@
                   <li class="Dropdown-divisor text is-small grid-cell--col12"><span>API</span></li>
                   
                   
-                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/maps-api/" class="Dropdown-link text is-small u-linkDocsGreen is-active">Maps API</a></li>
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/maps-api/" class="Dropdown-link text is-small u-linkDocsGreen ">Maps API</a></li>
                   
                     <li class="Dropdown-item grid-cell--col6"><a href="/documentation/auth-api/" class="Dropdown-link text is-small u-linkDocsGreen ">Auth API</a></li>
                   
@@ -153,7 +153,7 @@
         </li>
     
         <li class="Navbar-item Dropdown js-Dropdown">
-          <a href="/documentation/fundamentals/" class="Navbar-link title is-regular is-small js-Dropdown-target">
+          <a href="/documentation/fundamentals/" class="Navbar-link title is-bold is-small js-Dropdown-target">
             Fundamentals
             <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"> <polygon id="Chevron" fill="#FFFFFF" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon> </svg>
           </a>
@@ -265,7 +265,7 @@
     <a class="text is-small is-txtSoftGrey" href="/documentation">Developer Center</a>
   </li>
   <li class="breadcrumbTechnology-item Dropdown js-Dropdown js-Dropdown-target">
-    <a href="/documentation/maps-api/" class="text is-small is-txtBaseGrey is-semibold js-Dropdown-target">Maps API
+    <a href="/documentation/fundamentals/" class="text is-small is-txtBaseGrey is-semibold js-Dropdown-target">Fundamentals
         <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
           <polygon id="Chevron" fill="currentColor" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon>
         </svg>
@@ -298,7 +298,7 @@
             <li class="Dropdown-divisor text is-small grid-cell--col12"><span>API</span></li>
             
             
-              <li class="Dropdown-item grid-cell--col6"><a href="/documentation/maps-api/" class="Dropdown-link text is-small u-linkDocsGreen is-active">Maps API</a></li>
+              <li class="Dropdown-item grid-cell--col6"><a href="/documentation/maps-api/" class="Dropdown-link text is-small u-linkDocsGreen ">Maps API</a></li>
             
               <li class="Dropdown-item grid-cell--col6"><a href="/documentation/auth-api/" class="Dropdown-link text is-small u-linkDocsGreen ">Auth API</a></li>
             
@@ -327,53 +327,13 @@
   </li>
 </ul>
         <div class="headerTechnology-title u-vspace--8">
-          <img src="/documentation/img/icon-maps-api.f12a8c24.svg" class="headerTechnology-icon u-rspace--8">
+          <img src="/documentation" class="headerTechnology-icon u-rspace--8">
           <h1 class="title is-subheader">
-            Maps API v2
+            Fundamentals
           </h1>
-          <a class="u-flex u-lspace--12" target="_blank" href="https://github.com/CartoDB/Windshaft-cartodb/tree/developer-center"><svg height="24" class="octicon octicon-mark-github" viewBox="0 0 16 16" version="1.1" width="24" aria-hidden="true"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg></a>
+          <a class="u-flex u-lspace--12" target="_blank" href=""><svg height="24" class="octicon octicon-mark-github" viewBox="0 0 16 16" version="1.1" width="24" aria-hidden="true"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg></a>
         </div>
-        <p class="is-caption is-txtSoftGrey u-vspace--40">The CARTO Maps API allows you to generate maps based on data hosted in your CARTO account.</p>
-      </div>
-      
-      <div class="grid-cell grid-cell--col12">
-        <div class="Navbar-collapse menu-subhome">
-          <ul class="Navbar-list grid-cell--col10">
-            <!-- OVERVIEW TAB -->
-            
-            <li class="Navbar-item ">
-              <a href="/documentation/maps-api/" class="Navbar-link title is-caption is-regular">Overview</a>
-            </li>
-            <!-- GUIDES TAB -->
-            
-            
-            
-            <li class="Navbar-item is-currentBlack">
-              <a href="/documentation/maps-api/guides/quickstart/" class="Navbar-link title is-caption is-regular">Guides</a>
-            </li>
-            
-            
-            <!-- REFERENCE TAB -->
-            
-            
-            <li class="Navbar-item ">
-              <a href="/documentation/maps-api/reference/" class="Navbar-link title is-caption is-regular">Reference</a>
-            </li>
-            
-
-            <!-- EXAMPLES TAB -->
-            
-            
-            
-            <!-- SUPPORT TAB -->
-            
-            
-            
-            <li class="Navbar-item ">
-              <a href="/documentation/maps-api/support/metrics/" class="Navbar-link title is-caption is-regular">Support</a>
-            </li>
-            
-          </ul>
+        <p class="is-caption is-txtSoftGrey u-vspace--40">Integrate interactive maps and location data into your web applications and websites.</p>
       </div>
       
     </div>
@@ -387,481 +347,126 @@
         
         
 <div class="grid-cell grid-cell--col2 sidebar desktopTablet is-bgSoftGrey js-sidebar">
-    <ul class="grid-cell--col2 scrollable-sidebar">
+    <ul class="grid-cell--col2 scrollable-sidebar js-sidebar-inner">
+        
         
         
         
             <li class="u-vspace--24">
                 
-                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/maps-api/guides/quickstart/">Quickstart</a>
+                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/fundamentals/00-getting-started/">00 getting started</a>
             </li>
         
         
         
+        
             <li class="u-vspace--24">
                 
-                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/maps-api/guides/general-concepts/">General concepts</a>
+                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/fundamentals/things-every-developer-should-know/">Things every developer should know</a>
             </li>
         
         
         
+        
             <li class="u-vspace--24">
                 
-                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/maps-api/guides/anonymous-maps/">Anonymous maps</a>
+                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/fundamentals/geoapps/">Geoapps</a>
             </li>
         
         
         
+        
             <li class="u-vspace--24">
                 
-                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/maps-api/guides/named-maps/">Named maps</a>
+                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/fundamentals/authorization/">Authorization</a>
             </li>
         
         
         
+        
             <li class="u-vspace--24">
                 
-                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/maps-api/guides/static-maps-API/">Static maps api</a>
+                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/fundamentals/components/">Components</a>
             </li>
         
         
         
+        
             <li class="u-vspace--24">
                 
-                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/maps-api/guides/tile-aggregation/">Tile aggregation</a>
+                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/fundamentals/flavors/">Flavors</a>
             </li>
         
         
         
+        
             <li class="u-vspace--24">
                 
-                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/maps-api/guides/MapConfig-file-format/">Mapconfig file format</a>
+                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/fundamentals/limits/">Limits</a>
             </li>
         
         
         
+        
             <li class="u-vspace--24">
                 
-                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/maps-api/guides/MapConfig-aggregation-extension/">Mapconfig aggregation extension</a>
+                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/fundamentals/rate-limiting/">Rate limiting</a>
             </li>
         
         
         
+        
             <li class="u-vspace--24">
                 
-                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/maps-api/guides/MapConfig-analyses-extension/">Mapconfig analyses extension</a>
+                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/fundamentals/timeout-limiting/">Timeout limiting</a>
             </li>
         
         
         
+        
             <li class="u-vspace--24">
                 
-                <a class="title is-caption is-txtGuidesGrey is-current js-selectedElement" href="/documentation/maps-api/guides/MapConfig-dataviews-extension/">Mapconfig dataviews extension</a>
+                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/fundamentals/response-codes/">Response codes</a>
             </li>
         
         
         
+        
             <li class="u-vspace--24">
                 
-                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/maps-api/guides/Mapconfig-named-maps-extension/">Mapconfig named maps extension</a>
+                <a class="title is-caption is-txtGuidesGrey is-current js-selectedElement" href="/documentation/fundamentals/10-caches/">10 caches</a>
+            </li>
+        
+        
+        
+        
+            <li class="u-vspace--24">
+                
+                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/fundamentals/security/">Security</a>
             </li>
         
     </ul>
 </div>
 
+
         <div class="grid-cell grid-cell--col8 content-guide grid-cell--col12--tablet is-borderLeft">
             <div class="u-tspace--32 u-lspace--0--tablet u-lspace--24">
-                <h2 id="mapconfig-dataviews-extension">MapConfig Dataviews Extension</h2>
+                <h2 id="the-importance-of-cache">The importance of Cache</h2>
 
-<h3 id="1-purpose">1. Purpose</h3>
+<p>In computing, a cache is a high-speed data storage layer which stores data, typically a set of data, so that future requests for that data are served up faster than by accessing the original location.</p>
 
-<p>This specification describes an extension for
-<a href="https://github.com/CartoDB/Windshaft/blob/master/doc/MapConfig-1.4.0.md">MapConfig 1.4.0</a> version.</p>
+<p>Caching allows you to efficiently reuse previously retrieved or computed data, as the data in a cache is stored by CARTO in fast access hardware in combination with specific software to manage this.</p>
 
-<h3 id="2-changes-over-specification">2. Changes over specification</h3>
+<p>CARTO platform is built over multiple layers of cache, both when rendering and performing queries.</p>
 
-<p>This extension depends on Analyses extension. It extends MapConfig with a new attribute: <code class="highlighter-rouge">dataviews</code>.</p>
+<h2 id="integrated-cache">Integrated Cache</h2>
 
-<p>It makes possible to get tabular data from analysis nodes: aggregated lists, aggregations, and histograms.</p>
+<p>Accessing data from memory is orders of magnitude faster than accessing data from disk. CARTO cache is an integrated cache, as it’s an in-memory layer that automatically caches frequently accessed data from the origin database. As it’s an integrated cache , the data cached is consistent with the data stored on disk.</p>
 
-<h4 id="21-dataview-types">2.1. Dataview types</h4>
+<h2 id="http-headers">HTTP Headers</h2>
 
-<h5 id="aggregation">Aggregation</h5>
+<p>To understand whether a resource is served through cache you can dig into the HTTP Headers. They display the following attributes to inform about the cache status and its provider.</p>
 
-<p>An aggregation is a list with aggregated results by a column and a given aggregation function.</p>
-
-<p>Definition</p>
-<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
-15
-16
-17
-18
-19
-</pre></td><td class="rouge-code"><pre>{
-    // REQUIRED
-    // string, `type` the aggregation type
-    “type”: “aggregation”,
-    // REQUIRED
-    // object, `options` dataview params
-    “options”: {
-        // REQUIRED
-        // string, `column` column name to aggregate by
-        “column”: “country”,
-        // REQUIRED
-        // string, `aggregation` operation to perform
-        “aggregation”: “count”
-        // OPTIONAL
-        // string, `aggregationColumn` column value to aggregate
-        // This param is required when `aggregation` is different than "count"
-        “aggregationColumn”: “population”
-    }
-}
-</pre></td></tr></tbody></table></code></pre></div></div>
-
-<p>Expected output</p>
-<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-</pre></td><td class="rouge-code"><pre>{
-  "type": "aggregation",
-  "categories": [
-    {
-      "category": "foo",
-      "value": 100
-    },
-    {
-      "category": "bar",
-      "value": 200
-    }
-  ]
-}
-</pre></td></tr></tbody></table></code></pre></div></div>
-
-<h5 id="histograms">Histograms</h5>
-
-<p>Histograms represent the data distribution for a column.</p>
-
-<p>Definition</p>
-<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
-15
-</pre></td><td class="rouge-code"><pre>{
-    // REQUIRED
-    // string, `type` the histogram type
-    “type”: “histogram”,
-    // REQUIRED
-    // object, `options` dataview params
-    “options”: {
-        // REQUIRED
-        // string, `column` column name to aggregate by
-        “column”: “name”,
-        // OPTIONAL
-        // number, `bins` how many buckets the histogram should use
-        “bins”: 10
-    }
-}
-</pre></td></tr></tbody></table></code></pre></div></div>
-
-<p>Expected output</p>
-<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
-2
-3
-4
-5
-</pre></td><td class="rouge-code"><pre>{
-  "type": "histogram",
-  "bins": [{"bin": 0, "start": 2, "end": 2, "min": 2, "max": 2, "freq": 1}, null, null, {"bin": 3, "min": 40, "max": 44, "freq": 2}, null],
-  "width": 10
-}
-</pre></td></tr></tbody></table></code></pre></div></div>
-
-<h5 id="formula">Formula</h5>
-
-<p>Formulas given a final value representing the whole dataset.</p>
-
-<p>Definition</p>
-<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
-15
-</pre></td><td class="rouge-code"><pre>{
-    // REQUIRED
-    // string, `type` the formula type
-    “type”: “formula”,
-    // REQUIRED
-    // object, `options` dataview params
-    “options”: {
-        // REQUIRED
-        // string, `column` column name to aggregate by
-        “column”: “name”,
-        // REQUIRED
-        // string, `aggregation` operation to perform
-        “operation”: “count”
-    }
-}
-</pre></td></tr></tbody></table></code></pre></div></div>
-
-<p>Operation must be: “min”, “max”, “count”, “avg”, or “sum”.</p>
-
-<p>Result</p>
-<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
-2
-3
-4
-5
-6
-</pre></td><td class="rouge-code"><pre>{
-  "type": "formula",
-  "operation": "count",
-  "result": 1000,
-  "nulls": 0
-}
-</pre></td></tr></tbody></table></code></pre></div></div>
-
-<h4 id="22-dataviews-attribute">2.2 Dataviews attribute</h4>
-
-<p>The new dataviews attribute must be a dictionary of dataviews.</p>
-
-<p>An analysis node id can be referenced from dataviews to consume its output query.</p>
-
-<p>The layer consuming the output must reference it with the following option:</p>
-
-<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
-2
-3
-4
-5
-6
-7
-8
-9
-</pre></td><td class="rouge-code"><pre>{
-    // REQUIRED
-    // object, `source` as in the future we might want to have other source options
-    "source": {
-        // REQUIRED
-        // string, `id` the analysis node identifier
-        "id": "HEAD"
-    }
-}
-</pre></td></tr></tbody></table></code></pre></div></div>
-
-<h4 id="23-complete-example">2.3. Complete example</h4>
-
-<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
-15
-16
-17
-18
-19
-20
-21
-22
-23
-24
-25
-26
-27
-28
-29
-30
-31
-32
-33
-34
-35
-</pre></td><td class="rouge-code"><pre>{
-    "version": "1.4.0",
-    "layers": [
-        {
-            "type": "cartodb",
-            "options": {
-                "source": {
-                    "id": "HEAD"
-                },
-                "cartocss": "...",
-                "cartocss_version": "2.3.0"
-            }
-        }
-    ],
-    "dataviews" {
-        "basic_histogram": {
-            "source": {
-                "id": "HEAD"
-            },
-            "type": "histogram",
-            "options": {
-                "column": "pop_max"
-            }
-        }
-    },
-    "analyses": [
-        {
-            "id": "HEAD",
-            "type": "source",
-            "params": {
-                "query": "select * from your_table"
-            }
-        }
-    ]
-}
-</pre></td></tr></tbody></table></code></pre></div></div>
-
-<h4 id="3-filters">3. Filters</h4>
-
-<p>Camshaft’s analyses expose a filtering capability and <code class="highlighter-rouge">aggregation</code> and <code class="highlighter-rouge">histogram</code> dataviews get them for free with
- this extension. Filters are available with the very dataview id, so if you have a “basic_histogram” histogram dataview
- you can filter with a range filter with “basic_histogram” name.</p>
-
-<h4 id="31-filter-types">3.1 Filter types</h4>
-
-<h5 id="category">Category</h5>
-
-<p>Allows to remove results that are not contained within a set of elements.
-Initially this filter can be applied to a <code class="highlighter-rouge">numeric</code> or <code class="highlighter-rouge">text</code> columns.</p>
-
-<p>Params</p>
-
-<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
-2
-3
-4
-</pre></td><td class="rouge-code"><pre>{
-    “accept”: [“Spain”, “Germany”]
-    “reject”: [“Japan”]
-}
-</pre></td></tr></tbody></table></code></pre></div></div>
-
-<h5 id="range-filter">Range filter</h5>
-
-<p>Allows to remove results that don’t satisfy numeric min and max values.
-Filter is applied to a numeric column.</p>
-
-<p>Params</p>
-
-<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
-2
-3
-4
-</pre></td><td class="rouge-code"><pre>{
-    “min”: 0,
-    “max”: 1000
-}
-</pre></td></tr></tbody></table></code></pre></div></div>
-
-<h4 id="32-how-to-apply-filters">3.2. How to apply filters</h4>
-
-<p>Filters must be applied at map instantiation time.</p>
-
-<p>With :mapconfig as a valid MapConfig and with :filters (a valid JSON) as:</p>
-
-<h5 id="anonymous-map">Anonymous map</h5>
-
-<p><code class="highlighter-rouge">GET /api/v1/map?config=:mapconfig&amp;filters=:filters</code></p>
-
-<p><code class="highlighter-rouge">POST /api/v1/map?filters=:filters</code>
-with <code class="highlighter-rouge">BODY=:mapconfig</code></p>
-
-<p>If in the future we need to support a bigger filters param and it doesn’t fit in the query string,
- we might solve it by accepting:</p>
-
-<p><code class="highlighter-rouge">POST /api/v1/map</code>
-with <code class="highlighter-rouge">BODY={“config”: :mapconfig, “filters”: :filters}</code></p>
-
-<h5 id="named-map">Named map</h5>
-
-<p>Assume :params (a valid JSON) as named maps params, like in: <code class="highlighter-rouge">{“color”: “red”}</code></p>
-
-<p><code class="highlighter-rouge">GET /api/v1/named/:name/jsonp?config=:params&amp;filters=:filters&amp;callback=cb</code></p>
-
-<p><code class="highlighter-rouge">POST /api/v1/named/:name?filters=:filters</code>
-with <code class="highlighter-rouge">BODY=:params</code></p>
-
-<p>If, again, in the future we need to support a bigger filters param that doesn’t fit in the query string,
- we might solve it by accepting:</p>
-
-<p><code class="highlighter-rouge">POST /api/v1/named/:name</code>
-with <code class="highlighter-rouge">BODY={“config”: :params, “filters”: :filters}</code></p>
-
-<h4 id="33-bounding-box-special-filter">3.3 Bounding box special filter</h4>
-
-<p>A bounding box filter allows to remove results that don’t satisfy a geospatial range.</p>
-
-<p>The bounding box special filter is available per dataview and there is no need to create a bounding box definition as
-it’s always possible to apply a bbox filter per dataview.</p>
-
-<p>A dataview can get its result filtered by bounding box by sending a bbox param in the query string,
-param must be in the form <code class="highlighter-rouge">west,south,east,north</code>.</p>
-
-<p>So applying a bbox filter to a dataview looks like:
-GET /api/v1/map/:layergroupid/dataview/:dataview_name?bbox=-90,-45,90,45</p>
-
-<h3 id="history">History</h3>
-
-<h4 id="100-alpha">1.0.0-alpha</h4>
-
-<ul>
-  <li>WIP document</li>
-</ul>
 
             </div>
         </div>
@@ -871,7 +476,7 @@ GET /api/v1/map/:layergroupid/dataview/:dataview_name?bbox=-90,-45,90,45</p>
 
     <script src="/documentation/js/hangaralpha.10e1eafe.js"></script>
 
-    <script src="/documentation/js/main-uiHandle.91113bcf.js"></script>
+    <script src="/documentation/js/main-uiHandle.1ed4b66f.js"></script>
     
   </body>
 
