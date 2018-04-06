@@ -1,8 +1,8 @@
 <nav class="stickyBar js-Navbar js-stickyBar is-bgWhite">
 	<div class="stickyBar-left ">
-		<a href="{{ site.baseurl | prepend: tech_slug }}"><img src="{{tech_info.icon_path | prepend: site.baseurl}}" class="u-rspace--12"></a>
+		<a href="{{ site.baseurl }}/{{tech_info.slug }}"><img src="{{tech_info.icon_path | prepend: site.baseurl}}" class="u-rspace--12"></a>
 		<div class="stickyBar-left--inner">
-			<a href="{{ site.baseurl | prepend: tech_slug }}" class="title is-subtitle is-colored is-colored">{{tech_info.header_title}}</a>
+			<a href="{{ site.baseurl }}/{{tech_info.slug }}" class="title is-subtitle is-colored is-colored">{{tech_info.header_title}}</a>
 			<ul class="stickyBar-list">
 	            <!-- OVERVIEW TAB -->
 	            {% assign o_tag = include.tech | prepend: '/' | append: '/'%}
@@ -44,7 +44,6 @@
 	            {% endif %}
 	          </ul>
           </div>
-
 	</div>
 
 	

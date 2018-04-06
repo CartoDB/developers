@@ -4,6 +4,12 @@ further development stage */
 
 $(document).ready(function () {
 
+    if (window.scrollY < 70 ) {
+        $('.js-stickyBar').addClass('fixed-zero');
+    } else if (window.scrollY > 320) {
+        $('.js-stickyBar').removeClass('fixed-zero');
+    }
+
     if (window.location.hash && ($(window.location.hash).offset() != undefined)) {
         var offsetX = $(window.location.hash).offset().top
         var offsetY = $(window.location.hash).offset().left
