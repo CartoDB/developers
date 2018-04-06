@@ -2,12 +2,11 @@
 <html>
 
   {% include head.html %}
-
-  <body>
+  {% assign tech = page.path | split: '/' | first %}
+  <body class="dc-{{tech}} docs-guide">
    {% include header.html %}   
 
    <div class="grid grid-wrapper u-vspace--48">
-        {% assign tech = page.path | split: '/' | first %} 
         {% if tech == 'tools' %}
             {% assign sidebar_data = site.data.tools._data.sidebar %}
             {% assign section = "tools"%}

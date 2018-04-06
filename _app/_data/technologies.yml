@@ -3,7 +3,7 @@
   overview_name: Auth API
   overview_desc: 'CARTO.js is a JavaScript library that interacts with different CARTO APIs. It is part of the <a href="https://carto.com/pricing/engine/">CARTO Engine</a> ecosystem.
   To understand the fundamentals of CARTO.js 4.0, <a href="{{site.baseurl}}/carto-js/guides/quickstart/">read the guides</a> or the <a href="{{site.baseurl}}/carto-js/support/release-announcement/">release announcement</a>. To view the source code, browse the <a href="https://github.com/CartoDB/cartodb.js">open-source repository</a> in Github and contribute. Otherwise, view <a href="{{site.baseurl}}/carto-js/examples/">examples with Leaflet and Google Maps</a>, read the <a href="{{site.baseurl}}/carto-js/reference/">full reference API</a>, or find different <a href="{{site.baseurl}}/carto-js/support/">support options</a>.</p>'
-  icon_path: '/img/icon-auth-api.svg'
+  icon_path: '/img/icons/auth-api.svg'
   header_title: Auth API v1
   header_subtitle: Create your projects and apps using CARTO API Keys credentials.
   sub_navbar: true
@@ -16,7 +16,7 @@
 -
   slug: carto-frames
   overview_name: CARTO Frames
-  icon_path: '/img/icon-carto-frames.svg'
+  icon_path: '/img/icons/carto-frames.svg'
   header_title: CARTO Frames
   header_subtitle: CARTO Frames is ...
   sub_navbar: true
@@ -43,7 +43,7 @@
 -
   slug: carto-js
   overview_name: CARTO.js
-  icon_path: '/img/icon-carto-js.svg'
+  icon_path: '/img/icons/carto-js.svg'
   header_title: CARTO.js v4
   header_subtitle: Integrate interactive maps and location data into your web applications and websites.
   sub_navbar: true
@@ -70,7 +70,7 @@
 -
   slug: data-observatory
   overview_name: Data Observatory
-  icon_path: '/img/icon-data-observatory.svg'
+  icon_path: '/img/icons/data-observatory.svg'
   header_title: Data Observatory v1
   header_subtitle: Access to a catalog of analyzed data methods, and apply the results to your own datasets.
   sub_navbar: true
@@ -82,7 +82,7 @@
 -
   slug: data-services-api
   overview_name: Data Services API
-  icon_path: '/img/icon-data-services-api.svg'
+  icon_path: '/img/icons/data-services-api.svg'
   header_title: Data Services API v2
   header_subtitle: Geocode your data and perform trade area analysis.
   sub_navbar: true
@@ -97,7 +97,7 @@
   overview_name: Import API
   overview_desc: 'CARTO.js is a JavaScript library that interacts with different CARTO APIs. It is part of the [CARTO Engine](https://carto.com/pricing/engine/) ecosystem.
   To understand the fundamentals of CARTO.js 4.0'
-  icon_path: '/img/icon-import-api.svg'
+  icon_path: '/img/icons/import-api.svg'
   header_title: Import API v2
   header_subtitle: Upload files to your CARTO account and manipulate them by using a set of HTTP commands.
   sub_navbar: true
@@ -110,7 +110,7 @@
 -
   slug: maps-api
   overview_name: Maps API
-  icon_path: '/img/icon-maps-api.svg'
+  icon_path: '/img/icons/maps-api.svg'
   header_title: Maps API v2
   header_subtitle: The CARTO Maps API allows you to generate maps based on data hosted in your CARTO account.
   sub_navbar: true
@@ -124,7 +124,7 @@
 -
   slug: mobile-sdk
   overview_name: Mobile SDK
-  icon_path: '/img/icon-mobile-sdk.svg'
+  icon_path: '/img/icons/mobile-sdk.svg'
   header_title: Mobile SDK
   header_subtitle: Mobile SDK is
   sub_navbar: true
@@ -137,7 +137,7 @@
 -
   slug: on-premise
   overview_name: On Premise
-  icon_path: '/img/icon-on-premise.svg'
+  icon_path: '/img/icons/on-premise.svg'
   header_title: On Premise
   header_subtitle: On premise is
   sub_navbar: true
@@ -149,7 +149,7 @@
 -
   slug: python-sdk
   overview_name: Python SDK
-  icon_path: '/img/icon-python-sdk.svg'
+  icon_path: '/img/icons/python-sdk.svg'
   header_title: Python SDK v2
   header_subtitle: Create custom map applications using our Python library.
   sub_navbar: true
@@ -163,7 +163,7 @@
 -
   slug: sql-api
   overview_name: SQL API
-  icon_path: '/img/icon-sql-api.svg'
+  icon_path: '/img/icons/sql-api.svg'
   header_title: SQL API v2
   header_subtitle: Interact with your tables and data inside CARTO, as if you were running SQL statements.
   sub_navbar: true
@@ -189,7 +189,7 @@
 -
   slug: torque-js
   overview_name: Torque.js
-  icon_path: '/img/icon-torque-js.svg'
+  icon_path: '/img/icons/torque-js.svg'
   header_title: Torque.js v2
   header_subtitle: Torque.js is an efficient and stylish rendering method to animate your data.
   sub_navbar: true
