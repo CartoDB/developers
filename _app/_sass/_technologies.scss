@@ -1,5 +1,5 @@
 //Colors for sections
-$cartovl-c: #67BE57;
+$cartovl-c: #1785fb;
 $cartojs-c: #00B9BF;
 $pythonsdk-c: #FF990B;
 $mobilesdk-c: #8264C5;
@@ -40,11 +40,15 @@ $dc-colors: (
     	.is-colored {
     		color:  #{$dc-color};
     	}
+    	.is-currentBlack .is-colored {
+    			color: $black;
+    		}
     	section {
     		a {
     			color: #{$dc-color};
     		}
-    		svg path {
+    		
+    		.buttonLink svg path {
     			fill: #{$dc-color};
     		}
     	}

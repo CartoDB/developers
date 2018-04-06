@@ -28,10 +28,10 @@
   section: Libraries
 -
   slug: carto-vl
-  overview_name: CartoVL
-  icon_path: ''
-  header_title: CartoVL
-  header_subtitle: CartoVL is a JavaScript library to create custom location intelligence applications that leverage the power of CARTO
+  overview_name: CARTO VL
+  icon_path: '/img/icons/carto-vl.svg'
+  header_title: CARTO VL
+  header_subtitle: CARTO VL is a JavaScript library to create custom location intelligence applications that leverage the power of CARTO
   sub_navbar: true
   overview: true
   guide: true

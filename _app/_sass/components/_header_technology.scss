@@ -32,3 +32,26 @@
   }
 }
 
+
+.stickyBar {
+  padding: 16px 24px 0 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  .stickyBar-left {
+    display: flex;
+    .stickyBar-left--inner {
+      margin-top: -4px;
+    }
+  }
+  .stickyBar-list {
+    display: -webkit-box;
+    margin-top: -4px;
+  }
+  .stickyBar-right {
+    padding-top: 8px;
+  }
+  &.fixed-zero {
+    opacity: 0;
+  }
+}
