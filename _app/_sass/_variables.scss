@@ -5,6 +5,7 @@ $font-family-code: "Overpass Mono", "Helvetica Neue", Helvetica, Arial, sans-ser
 $docs-green: #1FAC06;
 $navyBlue: #162745;
 $guides-grey: #747D82;
+$docs-grey: #747D82;
 $black: #333;
 
 
@@ -17,4 +18,8 @@ $h-grey: #747D82;
 
 .is-Green {
 	color: $docs-green;
+}
+
+.is-txtGuidesGrey, .is-txtDocsGrey {
+	color: $docs-grey;
 }
