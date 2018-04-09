@@ -18,7 +18,7 @@
   
 
   <meta name="description" content="CARTO VL is a JavaScript library to create custom location intelligence applications that leverage the power of CARTO">
-  <link rel="stylesheet" href="/documentation/css/main.e69045ad.css">
+  <link rel="stylesheet" href="/documentation/css/main.3b3a387c.css">
   <link rel="canonical" href="https://carto.com/documentation/carto-vl/reference/">
   <link rel="alternate" type="application/rss+xml" title="Documentation — CARTO" href="https://carto.com/documentation/feed.xml">
 
@@ -262,7 +262,7 @@
 	<div class="stickyBar-left ">
 		<a href="/documentation/carto-vl"><img src="/documentation/img/icons/carto-vl.d0a315dc.svg" class="u-rspace--12"></a>
 		<div class="stickyBar-left--inner">
-			<a href="/documentation/carto-vl" class="title is-subtitle is-colored is-colored">CARTO VL</a>
+			<a href="/documentation/carto-vl" class="title is-subtitle is-colored u-noUnderline">CARTO VL</a>
 			<ul class="stickyBar-list">
 	            <!-- OVERVIEW TAB -->
 	            
@@ -540,7 +540,7 @@
 </ul>
         <div class="headerTechnology-title u-vspace--8">
           <a href="/documentation"><img src="/documentation/img/icons/carto-vl.d0a315dc.svg" class="u-rspace--12"></a>
-          <a href="/documentation" class="is-colored"><h1 class="title is-subheader is-colored">CARTO VL</h1></a>
+          <a href="/documentation" class="u-noUnderline is-colored"><h1 class="title is-subheader is-colored">CARTO VL</h1></a>
           <a class="u-flex u-lspace--12" target="_blank" href="https://github.com/CartoDB/renderer-prototype"><svg height="24" class="octicon octicon-mark-github" viewBox="0 0 16 16" version="1.1" width="24" aria-hidden="true"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg></a>
         </div>
         <p class="is-caption is-txtSoftGrey u-vspace--40">CARTO VL is a JavaScript library to create custom location intelligence applications that leverage the power of CARTO</p>
@@ -2463,11 +2463,16 @@ Events fired from interactivity objects will refer to the features of these laye
                 <code class="example-title">Example</code>
 
 <div id="cartointeractivity-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="kd">const</span> <span class="nx">layer</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Layer</span><span class="p">(</span><span class="s1">'layer'</span><span class="p">,</span> <span class="nx">source</span><span class="p">,</span> <span class="nx">style</span><span class="p">);</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre></td><td class="code"><pre>	<span class="kd">const</span> <span class="nx">layer</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Layer</span><span class="p">(</span><span class="s1">'layer'</span><span class="p">,</span> <span class="nx">source</span><span class="p">,</span> <span class="nx">style</span><span class="p">);</span>
 <span class="kd">const</span> <span class="nx">interactivity</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Interactivity</span><span class="p">(</span><span class="nx">layer</span><span class="p">);</span>
 <span class="nx">interactivity</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'click'</span><span class="p">,</span> <span class="nx">event</span> <span class="o">=&gt;</span> <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">event</span><span class="p">));</span>
 <span class="nx">layer</span><span class="p">.</span><span class="nx">addTo</span><span class="p">(</span><span class="nx">myMap</span><span class="p">);</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartointeractivity-1">
@@ -3304,8 +3309,10 @@ Events fired from interactivity objects will refer to the features of these laye
                 <code class="example-title">Example</code>
 
 <div id="cartolayer-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Layer</span><span class="p">(</span><span class="s1">'layer0'</span><span class="p">,</span> <span class="nx">source</span><span class="p">,</span> <span class="nx">style</span><span class="p">);</span>
-	</code></pre></figure>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+</pre></td><td class="code"><pre>	<span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Layer</span><span class="p">(</span><span class="s1">'layer0'</span><span class="p">,</span> <span class="nx">source</span><span class="p">,</span> <span class="nx">style</span><span class="p">);</span>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartolayer-1">
@@ -3847,7 +3854,17 @@ Events fired from interactivity objects will refer to the features of these laye
                   <code class="example-title">Example</code>
 
 <div id="cartolayerblendtostyle-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="c1">// We create two different styles varying the width</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+</pre></td><td class="code"><pre>	<span class="c1">// We create two different styles varying the width</span>
 <span class="kd">const</span> <span class="nx">style0</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">({</span> <span class="na">width</span><span class="p">:</span> <span class="mi">10</span> <span class="p">});</span>
 <span class="kd">const</span> <span class="nx">style1</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">({</span> <span class="na">width</span><span class="p">:</span> <span class="mi">20</span> <span class="p">});</span>
 <span class="c1">// Create a layer with the first style</span>
@@ -3856,7 +3873,7 @@ Events fired from interactivity objects will refer to the features of these laye
 <span class="nx">layer</span><span class="p">.</span><span class="nx">addTo</span><span class="p">(</span><span class="nx">map</span><span class="p">,</span> <span class="s1">'layer0'</span><span class="p">);</span>
 <span class="c1">// The points will be animated from 10px to 20px for 500ms.</span>
 <span class="nx">layer</span><span class="p">.</span><span class="nx">blendToStyle</span><span class="p">(</span><span class="nx">style1</span><span class="p">,</span> <span class="mi">500</span><span class="p">);</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartolayerblendtostyle-1">
@@ -4807,11 +4824,16 @@ object with your username and apiKey.
                 <code class="example-title">Example</code>
 
 <div id="cartosourcedataset-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">source</span><span class="p">.</span><span class="nx">Dataset</span><span class="p">(</span><span class="s1">'european_cities'</span><span class="p">,</span> <span class="p">{</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre></td><td class="code"><pre>	<span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">source</span><span class="p">.</span><span class="nx">Dataset</span><span class="p">(</span><span class="s1">'european_cities'</span><span class="p">,</span> <span class="p">{</span>
   <span class="na">apiKey</span><span class="p">:</span> <span class="s1">'YOUR_API_KEY_HERE'</span><span class="p">,</span>
   <span class="na">user</span><span class="p">:</span> <span class="s1">'YOUR_USERNAME_HERE'</span>
 <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartosourcedataset-1">
@@ -5019,7 +5041,18 @@ object with your username and apiKey.
                 <code class="example-title">Example</code>
 
 <div id="cartosourcegeojson-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">source</span><span class="p">.</span><span class="nx">GeoJSON</span><span class="p">({</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+</pre></td><td class="code"><pre>	<span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">source</span><span class="p">.</span><span class="nx">GeoJSON</span><span class="p">({</span>
   <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"Feature"</span><span class="p">,</span>
   <span class="s2">"geometry"</span><span class="p">:</span> <span class="p">{</span>
     <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"Point"</span><span class="p">,</span>
@@ -5029,7 +5062,7 @@ object with your username and apiKey.
     <span class="s2">"cartodb_id"</span><span class="p">:</span> <span class="mi">1</span>
   <span class="p">}</span>
 <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartosourcegeojson-1">
@@ -5571,11 +5604,16 @@ object with your username and apiKey.
                 <code class="example-title">Example</code>
 
 <div id="cartosourcesql-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">source</span><span class="p">.</span><span class="nx">SQL</span><span class="p">(</span><span class="s1">'SELECT * FROM european_cities'</span><span class="p">,</span> <span class="p">{</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre></td><td class="code"><pre>	<span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">source</span><span class="p">.</span><span class="nx">SQL</span><span class="p">(</span><span class="s1">'SELECT * FROM european_cities'</span><span class="p">,</span> <span class="p">{</span>
   <span class="na">apiKey</span><span class="p">:</span> <span class="s1">'YOUR_API_KEY_HERE'</span><span class="p">,</span>
   <span class="na">user</span><span class="p">:</span> <span class="s1">'YOUR_USERNAME_HERE'</span>
 <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartosourcesql-1">
@@ -5839,10 +5877,14 @@ Those expressions will be evaluated dynamically for every element in the dataset
                 <code class="example-title">Example</code>
 
 <div id="cartostyle-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Style</span><span class="p">(</span><span class="s2">`
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+</pre></td><td class="code"><pre>	<span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Style</span><span class="p">(</span><span class="s2">`
   color: rgb(0,0,0)
 `</span><span class="p">);</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartostyle-1">
@@ -5852,10 +5894,14 @@ Those expressions will be evaluated dynamically for every element in the dataset
                 <code class="example-title">Example</code>
 
 <div id="cartostyle-2">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Style</span><span class="p">({</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+</pre></td><td class="code"><pre>	<span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Style</span><span class="p">({</span>
   <span class="na">color</span><span class="p">:</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expression</span><span class="p">.</span><span class="nx">rgb</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">)</span>
 <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartostyle-2">
@@ -7858,11 +7904,16 @@ they can be used where an Expression is required as long as the types match.
                   <code class="example-title">Example</code>
 
 <div id="cartostyleexpressionsabs-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre></td><td class="code"><pre>	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
 <span class="kd">const</span> <span class="nx">style</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Style</span><span class="p">({</span>
  <span class="na">width</span><span class="p">:</span> <span class="nx">s</span><span class="p">.</span><span class="nx">abs</span><span class="p">(</span><span class="mi">100</span><span class="p">);</span>  <span class="c1">// 1</span>
 <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartostyleexpressionsabs-1">
@@ -8112,11 +8163,16 @@ they can be used where an Expression is required as long as the types match.
                   <code class="example-title">Example</code>
 
 <div id="cartostyleexpressionsadd-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre></td><td class="code"><pre>	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
 <span class="kd">const</span> <span class="nx">style</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Style</span><span class="p">({</span>
  <span class="na">width</span><span class="p">:</span> <span class="nx">s</span><span class="p">.</span><span class="nx">add</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">2</span><span class="p">);</span>  <span class="c1">// Upon rendering, width will be evaluated internally to 12</span>
 <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartostyleexpressionsadd-1">
@@ -8431,7 +8487,17 @@ This fuzzy behavior will allow transitions to work in a continuos, non-discrete,
                   <code class="example-title">Example</code>
 
 <div id="cartostyleexpressionsand-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+</pre></td><td class="code"><pre>	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
 <span class="kd">const</span> <span class="nx">$price</span> <span class="o">=</span> <span class="nx">s</span><span class="p">.</span><span class="nx">property</span><span class="p">(</span><span class="s1">'price'</span><span class="p">);</span>
 <span class="kd">const</span> <span class="nx">$category</span> <span class="o">=</span> <span class="nx">s</span><span class="p">.</span><span class="nx">property</span><span class="p">(</span><span class="s1">'category'</span><span class="p">);</span>
 
@@ -8440,7 +8506,7 @@ This fuzzy behavior will allow transitions to work in a continuos, non-discrete,
      <span class="nx">s</span><span class="p">.</span><span class="nx">lt</span><span class="p">(</span><span class="nx">$price</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span>
      <span class="nx">s</span><span class="p">.</span><span class="nx">eq</span><span class="p">(</span><span class="nx">$category</span><span class="p">,</span> <span class="s1">'fruit'</span><span class="p">)</span>
 <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartostyleexpressionsand-1">
@@ -8716,12 +8782,18 @@ This fuzzy behavior will allow transitions to work in a continuos, non-discrete,
                   <code class="example-title">Example</code>
 
 <div id="cartostyleexpressionsbetween-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+</pre></td><td class="code"><pre>	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
 <span class="kd">const</span> <span class="nx">$dn</span> <span class="o">=</span> <span class="nx">s</span><span class="p">.</span><span class="nx">property</span><span class="p">(</span><span class="s1">'populationDensity'</span><span class="p">);</span>
 <span class="kd">const</span> <span class="nx">style</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Style</span><span class="p">({</span>
  <span class="na">filter</span><span class="p">:</span> <span class="nx">s</span><span class="p">.</span><span class="nx">between</span><span class="p">(</span><span class="nx">$dn</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">100</span><span class="p">);</span>
 <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartostyleexpressionsbetween-1">
@@ -10136,11 +10208,16 @@ Use them with a
                   <code class="example-title">Example</code>
 
 <div id="cartostyleexpressionscartostyleexpressionspalettes-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre></td><td class="code"><pre>	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
 <span class="kd">const</span> <span class="nx">style</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Style</span><span class="p">({</span>
  <span class="na">filter</span><span class="p">:</span> <span class="nx">s</span><span class="p">.</span><span class="nx">ramp</span><span class="p">(</span><span class="nx">s</span><span class="p">.</span><span class="nx">property</span><span class="p">(</span><span class="s1">'type'</span><span class="p">),</span> <span class="nx">s</span><span class="p">.</span><span class="nx">palettes</span><span class="p">.</span><span class="nx">PRISM</span><span class="p">);</span>
 <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartostyleexpressionscartostyleexpressionspalettes-1">
@@ -10543,11 +10620,16 @@ Use them with a
                   <code class="example-title">Example</code>
 
 <div id="cartostyleexpressionscos-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre></td><td class="code"><pre>	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
 <span class="kd">const</span> <span class="nx">style</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Style</span><span class="p">({</span>
  <span class="na">width</span><span class="p">:</span> <span class="nx">s</span><span class="p">.</span><span class="nx">cos</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>  <span class="c1">// 1</span>
 <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartostyleexpressionscos-1">
@@ -10797,11 +10879,16 @@ Use them with a
                   <code class="example-title">Example</code>
 
 <div id="cartostyleexpressionsdiv-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre></td><td class="code"><pre>	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
 <span class="kd">const</span> <span class="nx">style</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Style</span><span class="p">({</span>
  <span class="na">width</span><span class="p">:</span> <span class="nx">s</span><span class="p">.</span><span class="nx">div</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">2</span><span class="p">);</span>   <span class="c1">// Upon rendering, width will be evaluated internally to 5</span>
 <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartostyleexpressionsdiv-1">
@@ -11104,11 +11191,16 @@ Use them with a
                   <code class="example-title">Example</code>
 
 <div id="cartostyleexpressionseq-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre></td><td class="code"><pre>	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
 <span class="kd">const</span> <span class="nx">style</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Style</span><span class="p">({</span>
  <span class="na">filter</span><span class="p">:</span> <span class="nx">s</span><span class="p">.</span><span class="nx">eq</span><span class="p">(</span><span class="nx">s</span><span class="p">.</span><span class="nx">property</span><span class="p">(</span><span class="s1">'price'</span><span class="p">),</span> <span class="mi">30</span><span class="p">);</span>
 <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartostyleexpressionseq-1">
@@ -11411,11 +11503,16 @@ Use them with a
                   <code class="example-title">Example</code>
 
 <div id="cartostyleexpressionsgt-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre></td><td class="code"><pre>	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
 <span class="kd">const</span> <span class="nx">style</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Style</span><span class="p">({</span>
  <span class="na">filter</span><span class="p">:</span> <span class="nx">s</span><span class="p">.</span><span class="nx">gt</span><span class="p">(</span><span class="nx">s</span><span class="p">.</span><span class="nx">property</span><span class="p">(</span><span class="s1">'price'</span><span class="p">),</span> <span class="mi">30</span><span class="p">);</span>
 <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartostyleexpressionsgt-1">
@@ -11718,11 +11815,16 @@ Use them with a
                   <code class="example-title">Example</code>
 
 <div id="cartostyleexpressionsgte-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre></td><td class="code"><pre>	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
 <span class="kd">const</span> <span class="nx">style</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Style</span><span class="p">({</span>
  <span class="na">filter</span><span class="p">:</span> <span class="nx">s</span><span class="p">.</span><span class="nx">gte</span><span class="p">(</span><span class="nx">s</span><span class="p">.</span><span class="nx">property</span><span class="p">(</span><span class="s1">'price'</span><span class="p">),</span> <span class="mi">30</span><span class="p">);</span>
 <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartostyleexpressionsgte-1">
@@ -11913,11 +12015,16 @@ Use them with a
                   <code class="example-title">Example</code>
 
 <div id="cartostyleexpressionshex-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre></td><td class="code"><pre>	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
 <span class="kd">const</span> <span class="nx">style</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Style</span><span class="p">({</span>
   <span class="na">color</span><span class="p">:</span> <span class="nx">s</span><span class="p">.</span><span class="nx">hex</span><span class="p">(</span><span class="s1">'#00F'</span><span class="p">);</span>
 <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartostyleexpressionshex-1">
@@ -12182,11 +12289,16 @@ Use them with a
                   <code class="example-title">Example</code>
 
 <div id="cartostyleexpressionshsla-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre></td><td class="code"><pre>	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
 <span class="kd">const</span> <span class="nx">style</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Style</span><span class="p">({</span>
   <span class="na">color</span><span class="p">:</span> <span class="nx">s</span><span class="p">.</span><span class="nx">hsla</span><span class="p">(</span><span class="mf">0.67</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
 <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartostyleexpressionshsla-1">
@@ -12451,11 +12563,16 @@ Use them with a
                   <code class="example-title">Example</code>
 
 <div id="cartostyleexpressionshsva-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre></td><td class="code"><pre>	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
 <span class="kd">const</span> <span class="nx">style</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Style</span><span class="p">({</span>
   <span class="na">color</span><span class="p">:</span> <span class="nx">s</span><span class="p">.</span><span class="nx">hsva</span><span class="p">(</span><span class="mf">0.67</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
 <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartostyleexpressionshsva-1">
@@ -12679,12 +12796,18 @@ Use them with a
                   <code class="example-title">Example</code>
 
 <div id="cartostyleexpressionsin-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+</pre></td><td class="code"><pre>	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
 <span class="kd">const</span> <span class="nx">$type</span> <span class="o">=</span> <span class="nx">s</span><span class="p">.</span><span class="nx">property</span><span class="p">(</span><span class="s1">'type'</span><span class="p">);</span>
 <span class="kd">const</span> <span class="nx">style</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Style</span><span class="p">({</span>
  <span class="na">filter</span><span class="p">:</span> <span class="nx">s</span><span class="p">.</span><span class="k">in</span><span class="p">(</span><span class="nx">$type</span><span class="p">,</span> <span class="s1">'metropolis'</span><span class="p">,</span> <span class="s1">'capital'</span><span class="p">);</span>
 <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartostyleexpressionsin-1">
@@ -12941,11 +13064,16 @@ Use them with a
                   <code class="example-title">Example</code>
 
 <div id="cartostyleexpressionslinear-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre></td><td class="code"><pre>	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
 <span class="kd">const</span> <span class="nx">style</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Style</span><span class="p">({</span>
  <span class="na">color</span><span class="p">:</span> <span class="nx">s</span><span class="p">.</span><span class="nx">ramp</span><span class="p">(</span><span class="nx">s</span><span class="p">.</span><span class="nx">linear</span><span class="p">(</span><span class="nx">s</span><span class="p">.</span><span class="nx">prop</span><span class="p">(</span><span class="s1">'speed'</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">100</span><span class="p">),</span> <span class="nx">PRISM</span><span class="p">),</span>
 <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartostyleexpressionslinear-1">
@@ -13132,11 +13260,16 @@ Use them with a
                   <code class="example-title">Example</code>
 
 <div id="cartostyleexpressionslog-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre></td><td class="code"><pre>	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
 <span class="kd">const</span> <span class="nx">style</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Style</span><span class="p">({</span>
  <span class="na">width</span><span class="p">:</span> <span class="nx">s</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="mi">10</span><span class="p">);</span>  <span class="c1">// 2.302585092994046</span>
 <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartostyleexpressionslog-1">
@@ -13439,11 +13572,16 @@ Use them with a
                   <code class="example-title">Example</code>
 
 <div id="cartostyleexpressionslt-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre></td><td class="code"><pre>	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
 <span class="kd">const</span> <span class="nx">style</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Style</span><span class="p">({</span>
  <span class="na">filter</span><span class="p">:</span> <span class="nx">s</span><span class="p">.</span><span class="nx">lt</span><span class="p">(</span><span class="nx">s</span><span class="p">.</span><span class="nx">property</span><span class="p">(</span><span class="s1">'price'</span><span class="p">),</span> <span class="mi">30</span><span class="p">);</span>
 <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartostyleexpressionslt-1">
@@ -13746,11 +13884,16 @@ Use them with a
                   <code class="example-title">Example</code>
 
 <div id="cartostyleexpressionslte-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre></td><td class="code"><pre>	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
 <span class="kd">const</span> <span class="nx">style</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Style</span><span class="p">({</span>
  <span class="na">filter</span><span class="p">:</span> <span class="nx">s</span><span class="p">.</span><span class="nx">lte</span><span class="p">(</span><span class="nx">s</span><span class="p">.</span><span class="nx">property</span><span class="p">(</span><span class="s1">'price'</span><span class="p">),</span> <span class="mi">30</span><span class="p">);</span>
 <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartostyleexpressionslte-1">
@@ -14000,11 +14143,16 @@ Use them with a
                   <code class="example-title">Example</code>
 
 <div id="cartostyleexpressionsmod-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre></td><td class="code"><pre>	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
 <span class="kd">const</span> <span class="nx">style</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Style</span><span class="p">({</span>
  <span class="na">width</span><span class="p">:</span> <span class="nx">s</span><span class="p">.</span><span class="nx">mod</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">6</span><span class="p">);</span>  <span class="c1">// 4</span>
 <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartostyleexpressionsmod-1">
@@ -14254,11 +14402,16 @@ Use them with a
                   <code class="example-title">Example</code>
 
 <div id="cartostyleexpressionsmul-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre></td><td class="code"><pre>	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
 <span class="kd">const</span> <span class="nx">style</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Style</span><span class="p">({</span>
  <span class="na">width</span><span class="p">:</span> <span class="nx">s</span><span class="p">.</span><span class="nx">mul</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">);</span>  <span class="c1">// Upon rendering, width will be evaluated internally to 25</span>
 <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartostyleexpressionsmul-1">
@@ -14449,11 +14602,16 @@ Use them with a
                   <code class="example-title">Example</code>
 
 <div id="cartostyleexpressionsnamedcolor-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre></td><td class="code"><pre>	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
 <span class="kd">const</span> <span class="nx">style</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Style</span><span class="p">({</span>
   <span class="na">color</span><span class="p">:</span> <span class="nx">s</span><span class="p">.</span><span class="nx">namedColor</span><span class="p">(</span><span class="s1">'red'</span><span class="p">);</span>
 <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartostyleexpressionsnamedcolor-1">
@@ -14756,11 +14914,16 @@ Use them with a
                   <code class="example-title">Example</code>
 
 <div id="cartostyleexpressionsneq-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre></td><td class="code"><pre>	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
 <span class="kd">const</span> <span class="nx">style</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Style</span><span class="p">({</span>
  <span class="na">filter</span><span class="p">:</span> <span class="nx">s</span><span class="p">.</span><span class="nx">neq</span><span class="p">(</span><span class="nx">s</span><span class="p">.</span><span class="nx">property</span><span class="p">(</span><span class="s1">'price'</span><span class="p">),</span> <span class="mi">30</span><span class="p">);</span>
 <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartostyleexpressionsneq-1">
@@ -14984,12 +15147,18 @@ Use them with a
                   <code class="example-title">Example</code>
 
 <div id="cartostyleexpressionsnin-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+</pre></td><td class="code"><pre>	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
 <span class="kd">const</span> <span class="nx">$type</span> <span class="o">=</span> <span class="nx">s</span><span class="p">.</span><span class="nx">property</span><span class="p">(</span><span class="s1">'type'</span><span class="p">);</span>
 <span class="kd">const</span> <span class="nx">style</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Style</span><span class="p">({</span>
  <span class="na">filter</span><span class="p">:</span> <span class="nx">s</span><span class="p">.</span><span class="nx">nin</span><span class="p">(</span><span class="nx">$type</span><span class="p">,</span> <span class="s1">'metropolis'</span><span class="p">,</span> <span class="s1">'capital'</span><span class="p">);</span>
 <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartostyleexpressionsnin-1">
@@ -15274,11 +15443,16 @@ This is internally computed as 1 - x preserving boolean behavior and allowing fu
                   <code class="example-title">Example</code>
 
 <div id="cartostyleexpressionsnot-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre></td><td class="code"><pre>	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
 <span class="kd">const</span> <span class="nx">style</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Style</span><span class="p">({</span>
  <span class="na">width</span><span class="p">:</span> <span class="nx">s</span><span class="p">.</span><span class="nx">not</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>  <span class="c1">// 1</span>
 <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartostyleexpressionsnot-1">
@@ -15506,11 +15680,16 @@ This is internally computed as 1 - x preserving boolean behavior and allowing fu
                   <code class="example-title">Example</code>
 
 <div id="cartostyleexpressionsnumber-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre></td><td class="code"><pre>	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
 <span class="kd">const</span> <span class="nx">style</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Style</span><span class="p">({</span>
  <span class="na">width</span><span class="p">:</span> <span class="nx">s</span><span class="p">.</span><span class="nx">number</span><span class="p">(</span><span class="mi">15</span><span class="p">);</span>  <span class="c1">// Elements will have width 15</span>
 <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartostyleexpressionsnumber-1">
@@ -15738,11 +15917,16 @@ This is internally computed as 1 - x preserving boolean behavior and allowing fu
                   <code class="example-title">Example</code>
 
 <div id="cartostyleexpressionsnumber-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre></td><td class="code"><pre>	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
 <span class="kd">const</span> <span class="nx">style</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Style</span><span class="p">({</span>
  <span class="na">width</span><span class="p">:</span> <span class="nx">s</span><span class="p">.</span><span class="nx">number</span><span class="p">(</span><span class="mi">15</span><span class="p">);</span>  <span class="c1">// Elements will have width 15</span>
 <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartostyleexpressionsnumber-1">
@@ -16057,14 +16241,22 @@ This fuzzy behavior will allow transitions to work in a continuos, non-discrete,
                   <code class="example-title">Example</code>
 
 <div id="cartostyleexpressionsor-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+</pre></td><td class="code"><pre>	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
 <span class="kd">const</span> <span class="nx">$price</span> <span class="o">=</span> <span class="nx">s</span><span class="p">.</span><span class="nx">property</span><span class="p">(</span><span class="s1">'price'</span><span class="p">);</span>
 <span class="kd">const</span> <span class="nx">style</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Style</span><span class="p">({</span>
  <span class="na">filter</span><span class="p">:</span> <span class="nx">s</span><span class="p">.</span><span class="nx">or</span><span class="p">(</span>
      <span class="nx">s</span><span class="p">.</span><span class="nx">lt</span><span class="p">(</span><span class="nx">$price</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span>
      <span class="nx">s</span><span class="p">.</span><span class="nx">gt</span><span class="p">(</span><span class="nx">$price</span><span class="p">,</span> <span class="mi">1000</span><span class="p">)</span>
 <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartostyleexpressionsor-1">
@@ -16315,11 +16507,16 @@ The result is undefined if x<0 or if x=0 and y≤0.
                   <code class="example-title">Example</code>
 
 <div id="cartostyleexpressionspow-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre></td><td class="code"><pre>	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
 <span class="kd">const</span> <span class="nx">style</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Style</span><span class="p">({</span>
  <span class="na">width</span><span class="p">:</span> <span class="nx">s</span><span class="p">.</span><span class="nx">pow</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">);</span>  <span class="c1">// 8</span>
 <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartostyleexpressionspow-1">
@@ -16556,11 +16753,16 @@ The
                   <code class="example-title">Example</code>
 
 <div id="cartostyleexpressionsprop-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre></td><td class="code"><pre>	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
 <span class="kd">const</span> <span class="nx">style</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Style</span><span class="p">({</span>
  <span class="na">filter</span><span class="p">:</span> <span class="nx">s</span><span class="p">.</span><span class="nx">neq</span><span class="p">(</span><span class="nx">s</span><span class="p">.</span><span class="nx">prop</span><span class="p">(</span><span class="s1">'name'</span><span class="p">),</span> <span class="s1">'london'</span><span class="p">),</span>
 <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartostyleexpressionsprop-1">
@@ -16823,11 +17025,16 @@ If there are more values than colors in the palette, new colors will be generate
                   <code class="example-title">Example</code>
 
 <div id="cartostyleexpressionsramp-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre></td><td class="code"><pre>	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
 <span class="kd">const</span> <span class="nx">style</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Style</span><span class="p">({</span>
  <span class="na">color</span><span class="p">:</span> <span class="nx">s</span><span class="p">.</span><span class="nx">ramp</span><span class="p">(</span><span class="nx">s</span><span class="p">.</span><span class="nx">prop</span><span class="p">(</span><span class="s1">'category'</span><span class="p">),</span> <span class="nx">PRISM</span><span class="p">),</span>
 <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartostyleexpressionsramp-1">
@@ -16837,11 +17044,16 @@ If there are more values than colors in the palette, new colors will be generate
                   <code class="example-title">Example</code>
 
 <div id="cartostyleexpressionsramp-2">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre></td><td class="code"><pre>	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
 <span class="kd">const</span> <span class="nx">style</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Style</span><span class="p">({</span>
  <span class="na">color</span><span class="p">:</span> <span class="nx">s</span><span class="p">.</span><span class="nx">ramp</span><span class="p">(</span><span class="nx">s</span><span class="p">.</span><span class="nx">prop</span><span class="p">(</span><span class="s1">'speed'</span><span class="p">),</span> <span class="nx">PRISM</span><span class="p">),</span>
 <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartostyleexpressionsramp-2">
@@ -17106,11 +17318,16 @@ If there are more values than colors in the palette, new colors will be generate
                   <code class="example-title">Example</code>
 
 <div id="cartostyleexpressionsrgba-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre></td><td class="code"><pre>	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
 <span class="kd">const</span> <span class="nx">style</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Style</span><span class="p">({</span>
   <span class="na">color</span><span class="p">:</span> <span class="nx">s</span><span class="p">.</span><span class="nx">rgba</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">255</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
 <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartostyleexpressionsrgba-1">
@@ -17299,11 +17516,16 @@ This means this function will return 1 if the number is positive, -1 if the numb
                   <code class="example-title">Example</code>
 
 <div id="cartostyleexpressionssign-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre></td><td class="code"><pre>	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
 <span class="kd">const</span> <span class="nx">style</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Style</span><span class="p">({</span>
  <span class="na">width</span><span class="p">:</span> <span class="nx">s</span><span class="p">.</span><span class="nx">sign</span><span class="p">(</span><span class="mi">100</span><span class="p">);</span>  <span class="c1">// 1</span>
 <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartostyleexpressionssign-1">
@@ -17490,11 +17712,16 @@ This means this function will return 1 if the number is positive, -1 if the numb
                   <code class="example-title">Example</code>
 
 <div id="cartostyleexpressionssin-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre></td><td class="code"><pre>	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
 <span class="kd">const</span> <span class="nx">style</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Style</span><span class="p">({</span>
  <span class="na">width</span><span class="p">:</span> <span class="nx">s</span><span class="p">.</span><span class="nx">sin</span><span class="p">(</span><span class="nb">Math</span><span class="p">.</span><span class="nx">PI</span><span class="o">/</span><span class="mi">2</span><span class="p">);</span>  <span class="c1">// 1</span>
 <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartostyleexpressionssin-1">
@@ -17681,11 +17908,16 @@ This means this function will return 1 if the number is positive, -1 if the numb
                   <code class="example-title">Example</code>
 
 <div id="cartostyleexpressionssqrt-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre></td><td class="code"><pre>	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
 <span class="kd">const</span> <span class="nx">style</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Style</span><span class="p">({</span>
  <span class="na">width</span><span class="p">:</span> <span class="nx">s</span><span class="p">.</span><span class="nx">sqrt</span><span class="p">(</span><span class="mi">4</span><span class="p">);</span>  <span class="c1">// 2</span>
 <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartostyleexpressionssqrt-1">
@@ -17935,11 +18167,16 @@ This means this function will return 1 if the number is positive, -1 if the numb
                   <code class="example-title">Example</code>
 
 <div id="cartostyleexpressionssub-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre></td><td class="code"><pre>	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
 <span class="kd">const</span> <span class="nx">style</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Style</span><span class="p">({</span>
  <span class="na">width</span><span class="p">:</span> <span class="nx">s</span><span class="p">.</span><span class="nx">sub</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">2</span><span class="p">);</span>  <span class="c1">// Upon rendering, width will be evaluated internally to 8</span>
 <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartostyleexpressionssub-1">
@@ -18126,11 +18363,16 @@ This means this function will return 1 if the number is positive, -1 if the numb
                   <code class="example-title">Example</code>
 
 <div id="cartostyleexpressionstan-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre></td><td class="code"><pre>	<span class="kd">const</span> <span class="nx">s</span> <span class="o">=</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">expressions</span><span class="p">;</span>
 <span class="kd">const</span> <span class="nx">style</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Style</span><span class="p">({</span>
  <span class="na">width</span><span class="p">:</span> <span class="nx">s</span><span class="p">.</span><span class="nx">tan</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>  <span class="c1">// 0</span>
 <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartostyleexpressionstan-1">

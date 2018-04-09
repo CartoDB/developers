@@ -18,7 +18,7 @@
   
 
   <meta name="description" content="Integrate interactive maps and location data into your web applications and websites.">
-  <link rel="stylesheet" href="/documentation/css/main.e69045ad.css">
+  <link rel="stylesheet" href="/documentation/css/main.3b3a387c.css">
   <link rel="canonical" href="https://carto.com/documentation/carto-js/reference/">
   <link rel="alternate" type="application/rss+xml" title="Documentation — CARTO" href="https://carto.com/documentation/feed.xml">
 
@@ -262,7 +262,7 @@
 	<div class="stickyBar-left ">
 		<a href="/documentation/carto-js"><img src="/documentation/img/icons/carto-js.b17437d1.svg" class="u-rspace--12"></a>
 		<div class="stickyBar-left--inner">
-			<a href="/documentation/carto-js" class="title is-subtitle is-colored is-colored">CARTO.js v4</a>
+			<a href="/documentation/carto-js" class="title is-subtitle is-colored u-noUnderline">CARTO.js v4</a>
 			<ul class="stickyBar-list">
 	            <!-- OVERVIEW TAB -->
 	            
@@ -546,7 +546,7 @@
 </ul>
         <div class="headerTechnology-title u-vspace--8">
           <a href="/documentation"><img src="/documentation/img/icons/carto-js.b17437d1.svg" class="u-rspace--12"></a>
-          <a href="/documentation" class="is-colored"><h1 class="title is-subheader is-colored">CARTO.js v4</h1></a>
+          <a href="/documentation" class="u-noUnderline is-colored"><h1 class="title is-subheader is-colored">CARTO.js v4</h1></a>
           <a class="u-flex u-lspace--12" target="_blank" href="https://github.com/CartoDB/cartodb.js/tree/v4"><svg height="24" class="octicon octicon-mark-github" viewBox="0 0 16 16" version="1.1" width="24" aria-hidden="true"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg></a>
         </div>
         <p class="is-caption is-txtSoftGrey u-vspace--40">Integrate interactive maps and location data into your web applications and websites.</p>
@@ -3202,7 +3202,18 @@ your API key and username.
                 <code class="example-title">Example</code>
 
 <div id="cartoclient-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="kd">var</span> <span class="nx">client</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Client</span><span class="p">({</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+</pre></td><td class="code"><pre>	<span class="kd">var</span> <span class="nx">client</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Client</span><span class="p">({</span>
   <span class="na">apiKey</span><span class="p">:</span> <span class="s1">'YOUR_API_KEY_HERE'</span><span class="p">,</span>
   <span class="na">username</span><span class="p">:</span> <span class="s1">'YOUR_USERNAME_HERE'</span>
 <span class="p">});</span>
@@ -3212,7 +3223,7 @@ your API key and username.
   <span class="na">username</span><span class="p">:</span> <span class="s1">'YOUR_USERNAME_HERE'</span><span class="p">,</span>
   <span class="na">serverUrl</span><span class="p">:</span> <span class="s1">'https://YOUR.CARTO.INSTANCE/user/YOUR_USERNAME_HERE'</span>
 <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartoclient-1">
@@ -3718,7 +3729,16 @@ your API key and username.
                   <code class="example-title">Example</code>
 
 <div id="cartoclientadddataview-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="c1">// Add a dataview to the client</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+</pre></td><td class="code"><pre>	<span class="c1">// Add a dataview to the client</span>
 <span class="nx">client</span><span class="p">.</span><span class="nx">addDataview</span><span class="p">(</span><span class="nx">dataview</span><span class="p">)</span>
  <span class="p">.</span><span class="nx">then</span><span class="p">(()</span> <span class="o">=&gt;</span> <span class="p">{</span>
    <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'Dataview added'</span><span class="p">);</span>
@@ -3726,7 +3746,7 @@ your API key and username.
  <span class="p">.</span><span class="k">catch</span><span class="p">(</span><span class="nx">cartoError</span> <span class="o">=&gt;</span> <span class="p">{</span>
    <span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="nx">cartoError</span><span class="p">.</span><span class="nx">message</span><span class="p">);</span>
  <span class="p">}):</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartoclientadddataview-1">
@@ -3959,7 +3979,16 @@ your API key and username.
                   <code class="example-title">Example</code>
 
 <div id="cartoclientadddataviews-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="c1">// Add several dataviews to the client</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+</pre></td><td class="code"><pre>	<span class="c1">// Add several dataviews to the client</span>
 <span class="nx">client</span><span class="p">.</span><span class="nx">addDataview</span><span class="p">([</span><span class="nx">dataview0</span><span class="p">,</span> <span class="nx">dataview1</span><span class="p">])</span>
  <span class="p">.</span><span class="nx">then</span><span class="p">(()</span> <span class="o">=&gt;</span> <span class="p">{</span>
    <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'Dataviews added'</span><span class="p">);</span>
@@ -3967,7 +3996,7 @@ your API key and username.
  <span class="p">.</span><span class="k">catch</span><span class="p">(</span><span class="nx">cartoError</span> <span class="o">=&gt;</span> <span class="p">{</span>
    <span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="nx">cartoError</span><span class="p">.</span><span class="nx">message</span><span class="p">);</span>
  <span class="p">}):</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartoclientadddataviews-1">
@@ -4204,7 +4233,16 @@ If the layer id already exists in the client this method will throw an error.
                   <code class="example-title">Example</code>
 
 <div id="cartoclientaddlayer-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="c1">// Add a layer to the client</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+</pre></td><td class="code"><pre>	<span class="c1">// Add a layer to the client</span>
 <span class="nx">client</span><span class="p">.</span><span class="nx">addLayer</span><span class="p">(</span><span class="nx">layer</span><span class="p">)</span>
  <span class="p">.</span><span class="nx">then</span><span class="p">(()</span> <span class="o">=&gt;</span> <span class="p">{</span>
    <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'Layer added'</span><span class="p">);</span>
@@ -4212,7 +4250,7 @@ If the layer id already exists in the client this method will throw an error.
  <span class="p">.</span><span class="k">catch</span><span class="p">(</span><span class="nx">cartoError</span> <span class="o">=&gt;</span> <span class="p">{</span>
    <span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="nx">cartoError</span><span class="p">.</span><span class="nx">message</span><span class="p">);</span>
  <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartoclientaddlayer-1">
@@ -4445,7 +4483,16 @@ If the layer id already exists in the client this method will throw an error.
                   <code class="example-title">Example</code>
 
 <div id="cartoclientaddlayers-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="c1">// Add multiple layers ad once layer to the client</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+</pre></td><td class="code"><pre>	<span class="c1">// Add multiple layers ad once layer to the client</span>
 <span class="nx">client</span><span class="p">.</span><span class="nx">addLayers</span><span class="p">([</span><span class="nx">layer0</span><span class="p">,</span> <span class="nx">layer1</span><span class="p">])</span>
  <span class="p">.</span><span class="nx">then</span><span class="p">(()</span> <span class="o">=&gt;</span> <span class="p">{</span>
    <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'Layers added'</span><span class="p">);</span>
@@ -4453,7 +4500,7 @@ If the layer id already exists in the client this method will throw an error.
  <span class="p">.</span><span class="k">catch</span><span class="p">(</span><span class="nx">cartoError</span> <span class="o">=&gt;</span> <span class="p">{</span>
    <span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="nx">cartoError</span><span class="p">.</span><span class="nx">message</span><span class="p">);</span>
  <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartoclientaddlayers-1">
@@ -4632,9 +4679,12 @@ If the layer id already exists in the client this method will throw an error.
                   <code class="example-title">Example</code>
 
 <div id="cartoclientgetdataviews-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="c1">// Get all the dataviews from the client</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+</pre></td><td class="code"><pre>	<span class="c1">// Get all the dataviews from the client</span>
 <span class="kd">const</span> <span class="nx">dataviews</span> <span class="o">=</span> <span class="nx">client</span><span class="p">.</span><span class="nx">getDataviews</span><span class="p">();</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartoclientgetdataviews-1">
@@ -4886,9 +4936,12 @@ added to this client.
                   <code class="example-title">Example</code>
 
 <div id="cartoclientgetgooglemapsmaptype-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="c1">// Get googlemaps MapType from client</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+</pre></td><td class="code"><pre>	<span class="c1">// Get googlemaps MapType from client</span>
 <span class="kd">const</span> <span class="nx">gmapsMapType</span> <span class="o">=</span> <span class="nx">client</span><span class="p">.</span><span class="nx">getGoogleMapsMapType</span><span class="p">();</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartoclientgetgooglemapsmaptype-1">
@@ -4898,9 +4951,12 @@ added to this client.
                   <code class="example-title">Example</code>
 
 <div id="cartoclientgetgooglemapsmaptype-2">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="c1">// Add googlemaps MapType to a google map</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+</pre></td><td class="code"><pre>	<span class="c1">// Add googlemaps MapType to a google map</span>
 <span class="nx">googleMap</span><span class="p">.</span><span class="nx">overlayMapTypes</span><span class="p">.</span><span class="nx">push</span><span class="p">(</span><span class="nx">client</span><span class="p">.</span><span class="nx">getGoogleMapsMapType</span><span class="p">(</span><span class="nx">googleMap</span><span class="p">));</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartoclientgetgooglemapsmaptype-2">
@@ -5089,9 +5145,12 @@ added to this client.
                   <code class="example-title">Example</code>
 
 <div id="cartoclientgetlayers-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="c1">// Get all layers from the client</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+</pre></td><td class="code"><pre>	<span class="c1">// Get all layers from the client</span>
 <span class="kd">const</span> <span class="nx">layers</span> <span class="o">=</span> <span class="nx">client</span><span class="p">.</span><span class="nx">getLayers</span><span class="p">();</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartoclientgetlayers-1">
@@ -5101,9 +5160,12 @@ added to this client.
                   <code class="example-title">Example</code>
 
 <div id="cartoclientgetlayers-2">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="c1">// Hide all layers from the client</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+</pre></td><td class="code"><pre>	<span class="c1">// Hide all layers from the client</span>
 <span class="nx">client</span><span class="p">.</span><span class="nx">getLayers</span><span class="p">().</span><span class="nx">forEach</span><span class="p">(</span><span class="nx">layer</span> <span class="o">=&gt;</span> <span class="nx">layer</span><span class="p">.</span><span class="nx">hide</span><span class="p">());</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartoclientgetlayers-2">
@@ -5300,9 +5362,12 @@ added to this client.
                   <code class="example-title">Example</code>
 
 <div id="cartoclientgetleafletlayer-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="c1">// Get the leafletlayer from the client</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+</pre></td><td class="code"><pre>	<span class="c1">// Get the leafletlayer from the client</span>
 <span class="kd">const</span> <span class="nx">cartoLeafletLayer</span> <span class="o">=</span> <span class="nx">client</span><span class="p">.</span><span class="nx">getLeafletLayer</span><span class="p">();</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartoclientgetleafletlayer-1">
@@ -5312,9 +5377,12 @@ added to this client.
                   <code class="example-title">Example</code>
 
 <div id="cartoclientgetleafletlayer-2">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="c1">// Add the leafletLayer to a leafletMap</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+</pre></td><td class="code"><pre>	<span class="c1">// Add the leafletLayer to a leafletMap</span>
 <span class="nx">client</span><span class="p">.</span><span class="nx">getLeafletLayer</span><span class="p">().</span><span class="nx">addTo</span><span class="p">(</span><span class="nx">map</span><span class="p">);</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartoclientgetleafletlayer-2">
@@ -5587,7 +5655,16 @@ added to this client.
                   <code class="example-title">Example</code>
 
 <div id="cartoclientmovelayer-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="c1">// Move layer order</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+</pre></td><td class="code"><pre>	<span class="c1">// Move layer order</span>
 <span class="nx">client</span><span class="p">.</span><span class="nx">moveLayer</span><span class="p">(</span><span class="nx">layer1</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
 <span class="p">.</span><span class="nx">then</span><span class="p">(()</span> <span class="o">=&gt;</span> <span class="p">{</span>
  <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'Layer moved'</span><span class="p">);</span>
@@ -5595,7 +5672,7 @@ added to this client.
 <span class="p">.</span><span class="k">catch</span><span class="p">(</span><span class="nx">cartoError</span> <span class="o">=&gt;</span> <span class="p">{</span>
  <span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="nx">cartoError</span><span class="p">.</span><span class="nx">message</span><span class="p">);</span>
 <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartoclientmovelayer-1">
@@ -5831,7 +5908,16 @@ added to this client.
                   <code class="example-title">Example</code>
 
 <div id="cartoclientremovedataview-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="c1">// Remove a dataview from the client</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+</pre></td><td class="code"><pre>	<span class="c1">// Remove a dataview from the client</span>
 <span class="nx">client</span><span class="p">.</span><span class="nx">removeDataview</span><span class="p">(</span><span class="nx">dataview</span><span class="p">)</span>
 <span class="p">.</span><span class="nx">then</span><span class="p">(()</span> <span class="o">=&gt;</span> <span class="p">{</span>
    <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'Dataviews removed'</span><span class="p">);</span>
@@ -5839,7 +5925,7 @@ added to this client.
  <span class="p">.</span><span class="k">catch</span><span class="p">(</span><span class="nx">cartoError</span> <span class="o">=&gt;</span> <span class="p">{</span>
    <span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="nx">cartoError</span><span class="p">.</span><span class="nx">message</span><span class="p">);</span>
  <span class="p">}):</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartoclientremovedataview-1">
@@ -6075,7 +6161,16 @@ added to this client.
                   <code class="example-title">Example</code>
 
 <div id="cartoclientremovelayer-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="c1">// Remove a layer from the client</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+</pre></td><td class="code"><pre>	<span class="c1">// Remove a layer from the client</span>
 <span class="nx">client</span><span class="p">.</span><span class="nx">removeLayer</span><span class="p">(</span><span class="nx">layer</span><span class="p">)</span>
 <span class="p">.</span><span class="nx">then</span><span class="p">(()</span> <span class="o">=&gt;</span> <span class="p">{</span>
  <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'Layer removed'</span><span class="p">);</span>
@@ -6083,7 +6178,7 @@ added to this client.
 <span class="p">.</span><span class="k">catch</span><span class="p">(</span><span class="nx">cartoError</span> <span class="o">=&gt;</span> <span class="p">{</span>
  <span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="nx">cartoError</span><span class="p">.</span><span class="nx">message</span><span class="p">);</span>
 <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartoclientremovelayer-1">
@@ -6316,7 +6411,16 @@ added to this client.
                   <code class="example-title">Example</code>
 
 <div id="cartoclientremovelayers-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="c1">// Remove multiple layers from the client</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+</pre></td><td class="code"><pre>	<span class="c1">// Remove multiple layers from the client</span>
 <span class="nx">client</span><span class="p">.</span><span class="nx">removeLayers</span><span class="p">([</span><span class="nx">layer1</span><span class="p">,</span> <span class="nx">layer2</span><span class="p">])</span>
 <span class="p">.</span><span class="nx">then</span><span class="p">(()</span> <span class="o">=&gt;</span> <span class="p">{</span>
  <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'Layers removed'</span><span class="p">);</span>
@@ -6324,7 +6428,7 @@ added to this client.
 <span class="p">.</span><span class="k">catch</span><span class="p">(</span><span class="nx">cartoError</span> <span class="o">=&gt;</span> <span class="p">{</span>
  <span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="nx">cartoError</span><span class="p">.</span><span class="nx">message</span><span class="p">);</span>
 <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartoclientremovelayers-1">
@@ -6595,11 +6699,16 @@ due to different reasons (eg: SQL query changed).
                 <code class="example-title">Example</code>
 
 <div id="cartodataviewbase-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="c1">// Keep your widget data sync. Remember each dataview has his own data format.</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre></td><td class="code"><pre>	<span class="c1">// Keep your widget data sync. Remember each dataview has his own data format.</span>
 <span class="nx">dataview</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'dataChanged'</span><span class="p">,</span> <span class="nx">newData</span> <span class="o">=&gt;</span> <span class="p">{</span>
  <span class="nx">renderWidget</span><span class="p">(</span><span class="nx">newData</span><span class="p">);</span>
 <span class="p">})</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartodataviewbase-1">
@@ -9965,7 +10074,31 @@ bounding box).
             <code class="example-title">Example</code>
 
 <div id="cartodataviewbinitem-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="c1">// We created an histogram containing airBnb prices per night</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+</pre></td><td class="code"><pre>	<span class="c1">// We created an histogram containing airBnb prices per night</span>
 <span class="kd">const</span> <span class="nx">histogramDataview</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">dataview</span><span class="p">.</span><span class="nx">Histogram</span><span class="p">(</span><span class="nx">airbnbDataset</span><span class="p">,</span> <span class="s1">'price'</span><span class="p">,</span> <span class="p">{</span> <span class="na">bins</span><span class="p">:</span> <span class="mi">7</span> <span class="p">});</span>
 <span class="c1">// Listen to dataChanged events</span>
 <span class="nx">histogramDataview</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'dataChanged'</span><span class="p">,</span> <span class="nx">data</span> <span class="o">=&gt;</span> <span class="p">{</span> 
@@ -9988,7 +10121,7 @@ bounding box).
  <span class="c1">// Those 3 prices represent the 20% of the dataset.</span>
  <span class="nx">bin</span><span class="p">.</span><span class="nx">normalized</span><span class="p">;</span> <span class="c1">// 0.2</span>
 <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartodataviewbinitem-1">
@@ -10434,13 +10567,20 @@ bounding box).
                 <code class="example-title">Example</code>
 
 <div id="cartodataviewcategory-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="c1">// From a cities dataset with name, country and population show the average city population per country:</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+</pre></td><td class="code"><pre>	<span class="c1">// From a cities dataset with name, country and population show the average city population per country:</span>
 <span class="kd">var</span> <span class="nx">column</span> <span class="o">=</span> <span class="s1">'country'</span><span class="p">;</span> <span class="c1">// Aggregate the data by country.</span>
 <span class="kd">var</span> <span class="nx">categoryDataview</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">dataview</span><span class="p">.</span><span class="nx">Category</span><span class="p">(</span><span class="nx">citiesSource</span><span class="p">,</span> <span class="nx">column</span><span class="p">,</span> <span class="p">{</span>
     <span class="na">operation</span><span class="p">:</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">operation</span><span class="p">.</span><span class="nx">AVG</span><span class="p">,</span> <span class="c1">// Compute the average</span>
     <span class="na">operationColumn</span><span class="p">:</span> <span class="s1">'population'</span> <span class="c1">// The name of the column where the operation will be applied.</span>
  <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartodataviewcategory-1">
@@ -10450,11 +10590,16 @@ bounding box).
                 <code class="example-title">Example</code>
 
 <div id="cartodataviewcategory-2">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="c1">// Listen for data updates</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre></td><td class="code"><pre>	<span class="c1">// Listen for data updates</span>
 <span class="nx">categoryDataview</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'dataChanged'</span><span class="p">,</span> <span class="nx">newData</span> <span class="o">=&gt;</span> <span class="p">{</span>
  <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">newData</span><span class="p">);</span> <span class="c1">// CategoryData object</span>
 <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartodataviewcategory-2">
@@ -10464,7 +10609,21 @@ bounding box).
                 <code class="example-title">Example</code>
 
 <div id="cartodataviewcategory-3">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="c1">// You can listen to multiple events emmited by the category-dataview.</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+</pre></td><td class="code"><pre>	<span class="c1">// You can listen to multiple events emmited by the category-dataview.</span>
 <span class="nx">categoryDataview</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'statusChanged'</span><span class="p">,</span> <span class="p">(</span><span class="nx">newData</span><span class="p">,</span> <span class="nx">error</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">{</span> <span class="p">});</span>
 <span class="nx">categoryDataview</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'error'</span><span class="p">,</span> <span class="nx">cartoError</span> <span class="o">=&gt;</span> <span class="p">{</span> <span class="p">});</span>
 
@@ -10477,7 +10636,7 @@ bounding box).
 <span class="p">});</span>
 <span class="nx">categoryDataview</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'operationChanged'</span><span class="p">,</span> <span class="nx">newData</span> <span class="o">=&gt;</span> <span class="p">{</span> <span class="p">});</span>
 <span class="nx">categoryDataview</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'operationColumnChanged'</span><span class="p">,</span> <span class="nx">newData</span> <span class="o">=&gt;</span> <span class="p">{</span> <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartodataviewcategory-3">
@@ -13585,11 +13744,16 @@ of dataview that triggered the event.
                 <code class="example-title">Example</code>
 
 <div id="cartodataviewformula-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="c1">// Given a cities dataset get the most populated city</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre></td><td class="code"><pre>	<span class="c1">// Given a cities dataset get the most populated city</span>
 <span class="kd">var</span> <span class="nx">formulaDataview</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">dataview</span><span class="p">.</span><span class="nx">Formula</span><span class="p">(</span><span class="nx">citiesSource</span><span class="p">,</span> <span class="s1">'population'</span><span class="p">,</span> <span class="p">{</span>
  <span class="na">operation</span><span class="p">:</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">operation</span><span class="p">.</span><span class="nx">MAX</span><span class="p">,</span>
 <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartodataviewformula-1">
@@ -13599,7 +13763,17 @@ of dataview that triggered the event.
                 <code class="example-title">Example</code>
 
 <div id="cartodataviewformula-2">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="c1">// You can listen to multiple events emitted by a formula dataview.</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+</pre></td><td class="code"><pre>	<span class="c1">// You can listen to multiple events emitted by a formula dataview.</span>
 <span class="c1">// Data and status are fired by all dataviews.</span>
 <span class="nx">formulaDataview</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'dataChanged'</span><span class="p">,</span> <span class="nx">newData</span> <span class="o">=&gt;</span> <span class="p">{</span> <span class="p">});</span>
 <span class="nx">formulaDataview</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'statusChanged'</span><span class="p">,</span> <span class="p">(</span><span class="nx">newData</span><span class="p">,</span> <span class="nx">error</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">{</span> <span class="p">});</span>
@@ -13608,7 +13782,7 @@ of dataview that triggered the event.
 <span class="c1">// Listen to specific formula-dataview events</span>
 <span class="nx">formulaDataview</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'columnChanged'</span><span class="p">,</span> <span class="nx">newData</span> <span class="o">=&gt;</span> <span class="p">{</span> <span class="p">});</span>
 <span class="nx">formulaDataview</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'operationChanged'</span><span class="p">,</span> <span class="nx">newData</span> <span class="o">=&gt;</span> <span class="p">{</span> <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartodataviewformula-2">
@@ -15386,13 +15560,20 @@ of dataview that triggered the event.
                 <code class="example-title">Example</code>
 
 <div id="cartodataviewhistogram-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="c1">// Create a cities population histogram.</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+</pre></td><td class="code"><pre>	<span class="c1">// Create a cities population histogram.</span>
 <span class="kd">var</span> <span class="nx">histogram</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">dataview</span><span class="p">.</span><span class="nx">Histogram</span><span class="p">(</span><span class="nx">citiesSource</span><span class="p">,</span> <span class="s1">'population'</span><span class="p">);</span>
 <span class="c1">// Set up a callback to render the histogram data every time new data is obtained.</span>
  <span class="nx">histogram</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'dataChanged'</span><span class="p">,</span> <span class="nx">renderData</span><span class="p">);</span>
 <span class="c1">// Add the histogram to the client</span>
 <span class="nx">client</span><span class="p">.</span><span class="nx">addDataview</span><span class="p">(</span><span class="nx">histogram</span><span class="p">);</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartodataviewhistogram-1">
@@ -15402,7 +15583,18 @@ of dataview that triggered the event.
                 <code class="example-title">Example</code>
 
 <div id="cartodataviewhistogram-2">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="c1">// Create a cities population histogram with only 4 bins</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+</pre></td><td class="code"><pre>	<span class="c1">// Create a cities population histogram with only 4 bins</span>
 <span class="kd">var</span> <span class="nx">histogram</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">dataview</span><span class="p">.</span><span class="nx">Histogram</span><span class="p">(</span><span class="nx">citiesSource</span><span class="p">,</span> <span class="s1">'population'</span><span class="p">,</span> <span class="p">{</span><span class="na">bins</span><span class="p">:</span> <span class="mi">4</span><span class="p">});</span>
 <span class="c1">// Add a bounding box filter, so the data will change when the map is moved.</span>
 <span class="kd">var</span> <span class="nx">bboxFilter</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">filter</span><span class="p">.</span><span class="nx">BoundingBoxLeaflet</span><span class="p">(</span><span class="nx">map</span><span class="p">);</span>
@@ -15412,7 +15604,7 @@ of dataview that triggered the event.
  <span class="p">});</span>
 <span class="c1">// Add the histogram to the client</span>
 <span class="nx">client</span><span class="p">.</span><span class="nx">addDataview</span><span class="p">(</span><span class="nx">histogram</span><span class="p">);</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartodataviewhistogram-2">
@@ -15422,12 +15614,18 @@ of dataview that triggered the event.
                 <code class="example-title">Example</code>
 
 <div id="cartodataviewhistogram-3">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="c1">// The histogram is an async object so it can be on different states: LOADING, ERROR...</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+</pre></td><td class="code"><pre>	<span class="c1">// The histogram is an async object so it can be on different states: LOADING, ERROR...</span>
 <span class="c1">// Listen to state events</span>
 <span class="nx">histogram</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'statusChanged'</span><span class="p">,</span> <span class="p">(</span><span class="nx">newStatus</span><span class="p">,</span> <span class="nx">error</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">{</span> <span class="p">});</span>
 <span class="c1">// Listen to histogram errors</span>
 <span class="nx">histogram</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'error'</span><span class="p">,</span> <span class="nx">error</span> <span class="o">=&gt;</span> <span class="p">{</span> <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartodataviewhistogram-3">
@@ -17750,12 +17948,18 @@ of dataview that triggered the event.
                 <code class="example-title">Example</code>
 
 <div id="cartodataviewtimeseries-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="c1">// We have a tweets dataset and we want to show a "per hour histogram" with the data.</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+</pre></td><td class="code"><pre>	<span class="c1">// We have a tweets dataset and we want to show a "per hour histogram" with the data.</span>
 <span class="kd">var</span> <span class="nx">timeSeries</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">dataview</span><span class="p">.</span><span class="nx">TimeSeries</span><span class="p">(</span><span class="nx">source0</span><span class="p">,</span> <span class="s1">'last_review'</span><span class="p">,</span> <span class="p">{</span>
  <span class="na">offset</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
  <span class="na">aggregation</span><span class="p">:</span> <span class="s1">'hour'</span>
 <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartodataviewtimeseries-1">
@@ -17765,12 +17969,18 @@ of dataview that triggered the event.
                 <code class="example-title">Example</code>
 
 <div id="cartodataviewtimeseries-2">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="c1">// You can listen to multiple events emmited by the time-series-dataview.</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+</pre></td><td class="code"><pre>	<span class="c1">// You can listen to multiple events emmited by the time-series-dataview.</span>
 <span class="c1">// Data and status are fired by all dataviews.</span>
 <span class="nx">timeSeries</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'dataChanged'</span><span class="p">,</span> <span class="nx">newData</span> <span class="o">=&gt;</span> <span class="p">{</span> <span class="p">});</span>
 <span class="nx">timeSeries</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'statusChanged'</span><span class="p">,</span> <span class="p">(</span><span class="nx">newData</span><span class="p">,</span> <span class="nx">error</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">{</span> <span class="p">});</span>
 <span class="nx">timeSeries</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'error'</span><span class="p">,</span> <span class="nx">cartoError</span> <span class="o">=&gt;</span> <span class="p">{</span> <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartodataviewtimeseries-2">
@@ -22308,11 +22518,16 @@ bounds will be taken into account.
                 <code class="example-title">Example</code>
 
 <div id="cartofilterboundingboxgooglemaps-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="c1">// Create a bonding box attached to a google map.</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre></td><td class="code"><pre>	<span class="c1">// Create a bonding box attached to a google map.</span>
 <span class="kd">const</span> <span class="nx">bboxFilter</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">filter</span><span class="p">.</span><span class="nx">BoundingBoxGoogleMaps</span><span class="p">(</span><span class="nx">googleMap</span><span class="p">);</span>
 <span class="c1">// Add the filter to a dataview. Generating new data when the map bounds are changed.</span>
 <span class="nx">dataview</span><span class="p">.</span><span class="nx">addFilter</span><span class="p">(</span><span class="nx">bboxFilter</span><span class="p">);</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartofilterboundingboxgooglemaps-1">
@@ -22848,11 +23063,16 @@ bounds will be taken into account.
                 <code class="example-title">Example</code>
 
 <div id="cartofilterboundingboxleaflet-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="c1">// Create a bonding box attached to a leaflet map.</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre></td><td class="code"><pre>	<span class="c1">// Create a bonding box attached to a leaflet map.</span>
 <span class="kd">const</span> <span class="nx">bboxFilter</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">filter</span><span class="p">.</span><span class="nx">BoundingBoxLeaflet</span><span class="p">(</span><span class="nx">leafletMap</span><span class="p">);</span>
 <span class="c1">// Add the filter to a dataview. Generating new data when the map bounds are changed.</span>
 <span class="nx">dataview</span><span class="p">.</span><span class="nx">addFilter</span><span class="p">(</span><span class="nx">bboxFilter</span><span class="p">);</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartofilterboundingboxleaflet-1">
@@ -23728,7 +23948,32 @@ increasing the performance.
                 <code class="example-title">Example</code>
 
 <div id="cartolayeraggregation-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="c1">// Create a layer with aggregated data.</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+</pre></td><td class="code"><pre>	<span class="c1">// Create a layer with aggregated data.</span>
 <span class="kd">const</span> <span class="nx">aggregationOptions</span> <span class="o">=</span> <span class="p">{</span>
   <span class="c1">// CARTO applies aggregation if your dataset has more than threshold rows. In this case, more than 1 row.</span>
   <span class="na">threshold</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
@@ -23752,7 +23997,7 @@ increasing the performance.
 <span class="p">};</span>
 <span class="kd">const</span> <span class="nx">aggregation</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">Aggregation</span><span class="p">(</span><span class="nx">options</span><span class="p">);</span>
 <span class="kd">const</span> <span class="nx">layer</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">layer</span><span class="p">.</span><span class="nx">Layer</span><span class="p">(</span><span class="nx">source</span><span class="p">,</span> <span class="nx">style</span><span class="p">,</span> <span class="p">{</span> <span class="na">aggregation</span><span class="p">:</span> <span class="nx">aggregation</span> <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartolayeraggregation-1">
@@ -24917,9 +25162,12 @@ const layer = new carto.layer.Layer(source, style);
                 <code class="example-title">Example</code>
 
 <div id="cartolayerlayer-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="c1">// Create a layer with no options</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+</pre></td><td class="code"><pre>	<span class="c1">// Create a layer with no options</span>
 <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">layer</span><span class="p">.</span><span class="nx">Layer</span><span class="p">(</span><span class="nx">citiesSource</span><span class="p">,</span> <span class="nx">citiesStyle</span><span class="p">);</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartolayerlayer-1">
@@ -24929,7 +25177,19 @@ const layer = new carto.layer.Layer(source, style);
                 <code class="example-title">Example</code>
 
 <div id="cartolayerlayer-2">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="kd">const</span> <span class="nx">citiesSource</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">source</span><span class="p">.</span><span class="nx">SQL</span><span class="p">(</span><span class="s1">'SELECT * FROM cities'</span><span class="p">);</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+</pre></td><td class="code"><pre>	<span class="kd">const</span> <span class="nx">citiesSource</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">source</span><span class="p">.</span><span class="nx">SQL</span><span class="p">(</span><span class="s1">'SELECT * FROM cities'</span><span class="p">);</span>
 <span class="kd">const</span> <span class="nx">citiesStyle</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">CartoCSS</span><span class="p">(</span><span class="s2">`
   #layer {
     marker-fill: #FABADA;
@@ -24940,7 +25200,7 @@ const layer = new carto.layer.Layer(source, style);
 <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">layer</span><span class="p">.</span><span class="nx">Layer</span><span class="p">(</span><span class="nx">citiesSource</span><span class="p">,</span> <span class="nx">citiesStyle</span><span class="p">,</span> <span class="p">{</span>
   <span class="na">featureOverColumns</span><span class="p">:</span> <span class="p">[</span> <span class="s1">'name'</span> <span class="p">]</span>
 <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartolayerlayer-2">
@@ -24950,11 +25210,16 @@ const layer = new carto.layer.Layer(source, style);
                 <code class="example-title">Example</code>
 
 <div id="cartolayerlayer-3">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="c1">// Listen to the event thrown when the mouse is over a feature</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre></td><td class="code"><pre>	<span class="c1">// Listen to the event thrown when the mouse is over a feature</span>
 <span class="nx">layer</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'featureOver'</span><span class="p">,</span> <span class="nx">featureEvent</span> <span class="o">=&gt;</span> <span class="p">{</span>
   <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">`Mouse over city with name: </span><span class="p">${</span><span class="nx">featureEvent</span><span class="p">.</span><span class="nx">data</span><span class="p">.</span><span class="nx">name</span><span class="p">}</span><span class="s2">`</span><span class="p">);</span>
 <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartolayerlayer-3">
@@ -31352,8 +31617,10 @@ value in this case:
                 <code class="example-title">Example</code>
 
 <div id="cartosourcedataset-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">source</span><span class="p">.</span><span class="nx">Dataset</span><span class="p">(</span><span class="s1">'european_cities'</span><span class="p">);</span>
-	</code></pre></figure>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+</pre></td><td class="code"><pre>	<span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">source</span><span class="p">.</span><span class="nx">Dataset</span><span class="p">(</span><span class="s1">'european_cities'</span><span class="p">);</span>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartosourcedataset-1">
@@ -31839,8 +32106,10 @@ value in this case:
                 <code class="example-title">Example</code>
 
 <div id="cartosourcesql-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">source</span><span class="p">.</span><span class="nx">SQL</span><span class="p">(</span><span class="s1">'SELECT * FROM european_cities'</span><span class="p">);</span>
-	</code></pre></figure>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+</pre></td><td class="code"><pre>	<span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">source</span><span class="p">.</span><span class="nx">SQL</span><span class="p">(</span><span class="s1">'SELECT * FROM european_cities'</span><span class="p">);</span>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartosourcesql-1">
@@ -32918,13 +33187,20 @@ is changed succesfully. It also fires a 'queryChanged' event.
                 <code class="example-title">Example</code>
 
 <div id="cartostylecartocss-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="kd">var</span> <span class="nx">style</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">CartoCSS</span><span class="p">(</span><span class="s2">`
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+</pre></td><td class="code"><pre>	<span class="kd">var</span> <span class="nx">style</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">CartoCSS</span><span class="p">(</span><span class="s2">`
   #layer {
     marker-fill: #FABADA;
     marker-width: 10;
   }
 `</span><span class="p">);</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartostylecartocss-1">
@@ -33339,7 +33615,21 @@ is changed succesfully. It also fires a 'queryChanged' event.
                   <code class="example-title">Example</code>
 
 <div id="cartostylecartocsssetcontent-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="c1">// Get the cartoCSS from an exiting layer</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+</pre></td><td class="code"><pre>	<span class="c1">// Get the cartoCSS from an exiting layer</span>
 <span class="kd">let</span> <span class="nx">cartoCSS</span> <span class="o">=</span> <span class="nx">layer</span><span class="p">.</span><span class="nx">getStyle</span><span class="p">();</span>
 <span class="c1">// Update the cartoCSS content, remember this method is asynchronous!</span>
 <span class="nx">cartoCSS</span><span class="p">.</span><span class="nx">setContent</span><span class="p">(</span><span class="s2">`
@@ -33352,7 +33642,7 @@ is changed succesfully. It also fires a 'queryChanged' event.
  <span class="p">.</span><span class="k">catch</span><span class="p">(()</span> <span class="o">=&gt;</span> <span class="p">{</span>
    <span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">'Error updating the cartoCSS for the layer'</span><span class="p">);</span>
  <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartostylecartocsssetcontent-1">
@@ -33912,11 +34202,16 @@ through any async action or by listening to 'error' events on particular objects
             <code class="example-title">Example</code>
 
 <div id="cartoerror-1">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="c1">// Listen when a layer has been added or there has been an error.</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre></td><td class="code"><pre>	<span class="c1">// Listen when a layer has been added or there has been an error.</span>
 <span class="nx">client</span><span class="p">.</span><span class="nx">addLayer</span><span class="p">(</span><span class="nx">layerWithErrors</span><span class="p">)</span>
  <span class="p">.</span><span class="nx">then</span><span class="p">(()</span><span class="o">=&gt;</span> <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'Layer added succesfully'</span><span class="p">))</span>
  <span class="p">.</span><span class="k">catch</span><span class="p">(</span><span class="nx">cartoError</span> <span class="o">=&gt;</span> <span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="nx">cartoError</span><span class="p">.</span><span class="nx">message</span><span class="p">))</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartoerror-1">
@@ -33926,7 +34221,16 @@ through any async action or by listening to 'error' events on particular objects
             <code class="example-title">Example</code>
 
 <div id="cartoerror-2">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="c1">// Events also will be registered here when the map changes.</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+</pre></td><td class="code"><pre>	<span class="c1">// Events also will be registered here when the map changes.</span>
 <span class="nx">client</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'success'</span><span class="p">,</span> <span class="kd">function</span> <span class="p">()</span> <span class="p">{</span>
  <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'Client reloaded'</span><span class="p">);</span>
 <span class="p">});</span>
@@ -33934,7 +34238,7 @@ through any async action or by listening to 'error' events on particular objects
 <span class="nx">client</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'error'</span><span class="p">,</span> <span class="kd">function</span> <span class="p">(</span><span class="nx">clientError</span><span class="p">)</span> <span class="p">{</span>
  <span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="nx">clientError</span><span class="p">.</span><span class="nx">message</span><span class="p">);</span>
 <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartoerror-2">
@@ -33944,11 +34248,16 @@ through any async action or by listening to 'error' events on particular objects
             <code class="example-title">Example</code>
 
 <div id="cartoerror-3">
-	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript">	<span class="c1">// Listen when there is an error in a dataview</span>
+	<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre></td><td class="code"><pre>	<span class="c1">// Listen when there is an error in a dataview</span>
 <span class="nx">dataview</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'error'</span><span class="p">,</span> <span class="kd">function</span> <span class="p">(</span><span class="nx">error</span><span class="p">)</span> <span class="p">{</span>
   <span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="nx">error</span><span class="p">.</span><span class="nx">message</span><span class="p">);</span>
 <span class="p">});</span>
-	</code></pre></figure>
+	</pre></td></tr></tbody></table></code></pre></figure>
 </div>
 
 <div class="example-clip clip" data-clipboard-target="#cartoerror-3">
