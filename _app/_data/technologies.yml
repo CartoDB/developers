@@ -152,7 +152,7 @@
   overview: true
   guide: true
   support: true
-  reference: false
+  reference: true
   examples: false
   repository: https://github.com/CartoDB/mobile-sdk
   section: Libraries
