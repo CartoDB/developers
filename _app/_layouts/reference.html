@@ -3,7 +3,8 @@
 
   {% include head.html %}
 
-  <body class="docs-reference">
+  {% assign tech = page.path | split: '/' | first %}
+  <body class="dc-{{tech}} docs-reference">
    {% include header.html %}
 
    <div class="grid grid-wrapper">

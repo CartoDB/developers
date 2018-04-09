@@ -4,6 +4,12 @@ further development stage */
 
 $(document).ready(function () {
 
+    if (window.scrollY < 70 ) {
+        $('.js-stickyBar').addClass('fixed-zero');
+    } else if (window.scrollY > 320) {
+        $('.js-stickyBar').removeClass('fixed-zero');
+    }
+
     if (window.location.hash && ($(window.location.hash).offset() != undefined)) {
         var offsetX = $(window.location.hash).offset().top
         var offsetY = $(window.location.hash).offset().left
@@ -19,7 +25,9 @@ $(document).ready(function () {
     window.addEventListener('scroll', function() {
         window.scrollY > 250 ? $('.sidebar-nav').addClass('is-scrolled') :  $('.sidebar-nav').removeClass('is-scrolled')
         if (window.scrollY < 70 ) {
-            $('.js-Header .js-Navbar--fixed').removeClass('Navbar--fixed is-active');
+            $('.js-stickyBar').addClass('fixed-zero');
+        } else if (window.scrollY > 320) {
+            $('.js-stickyBar').removeClass('fixed-zero');
         }
     });
 
@@ -97,5 +105,11 @@ $(document).ready(function () {
         el: $(el)
         });
     });
+
+    //Init Hangar Alpha Fixed Navbar
+    new Hangar.NavbarFixed({
+        el: $('.js-stickyBar')[0],
+        $header: $('.js-Header')[0]
+    })
 
 });

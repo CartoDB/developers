@@ -12,16 +12,11 @@
   align-items: center;
 }
 
-.headerTechnology-icon {
-  opacity: 0.4;
-  height: 32px;
-}
-
 .breadcrumbTechnology {
   display: flex;
   align-items: center;
 }
-.breadcrumbTechnology-item{
+.breadcrumbTechnology-item {
   display: flex;
   align-items: center;
   padding-bottom: 8px;
@@ -37,3 +32,29 @@
   }
 }
 
+
+.stickyBar {
+  padding: 16px 24px 0 8px;
+  justify-content: space-between;
+  display: none;
+  align-items: flex-start;
+  .stickyBar-left {
+    display: flex;
+    .stickyBar-left--inner {
+      margin-top: -4px;
+    }
+  }
+  .stickyBar-list {
+    display: -webkit-box;
+    margin-top: -4px;
+  }
+  .stickyBar-right {
+    padding-top: 8px;
+  }
+  &.Navbar--fixed.is-active {
+    display: flex;
+  }
+  &.fixed-zero {
+    opacity: 0;
+  }
+}
