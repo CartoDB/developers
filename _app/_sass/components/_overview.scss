@@ -1,0 +1,39 @@
+.section--overview {
+	p {
+		margin-bottom: 24px;
+	}
+}
+
+.box--overview {
+	flex-direction: column;	
+    display: flex;
+}
+
+.box--overview-content{
+	padding: 16px;
+	border: 1px solid rgba(0,0,0,0.10);
+    border-radius: 4px;
+    border-top: none;
+}
+
+.example-overview {
+	margin: 0 10%;
+}
+
+.exampleCode-overview {
+	height: 530px;
+	overflow-y: scroll;
+	flex-basis: 0;
+	flex-grow: 1;
+	margin-left: 8px;
+	border-radius: 4px;
+	.highlight {
+		margin: 0;
+	}
+}
+
+.exampleiFrame-overview {
+	flex-basis: 0;
+	flex-grow: 1;
+	margin-right: 8px;
+}

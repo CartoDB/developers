@@ -68,6 +68,8 @@
   }
 }
 
-.u-uppercase {
-  text-transform: uppercase;
+.u-noUnderline {
+  &:hover {
+    text-decoration: none;
+  }
 }

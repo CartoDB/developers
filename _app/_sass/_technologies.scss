@@ -14,6 +14,7 @@ $onpremise-c: #DB8611;
 $dataobservatory-c: #5300CC;
 $fundamentals-c:  #1FAC06;
 $tools-c: #1FAC06;
+$docs-grey: #747D82;
 
 // Array of colors
 $dc-colors: (
@@ -31,8 +32,11 @@ $dc-colors: (
 "on-premise": $onpremise-c,
 "data-observatory": $dataobservatory-c,
 "fundamentals":  $fundamentals-c,
-"tools": $tools-c
+"tools": $tools-c,
+"DocsGrey": $docs-grey
 );
+
+
 
 
 @each $name, $dc-color in $dc-colors {
@@ -79,6 +83,4 @@ $dc-colors: (
 		}
 
 	}
-
-
 }

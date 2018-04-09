@@ -11,6 +11,7 @@
   guide: true
   support: true
   reference: true
+  examples: false
   repository: https://github.com/CartoDB/cartodb
   section: API
 -
@@ -24,6 +25,7 @@
   guide: true
   support: true
   reference: false
+  examples: false
   repository: https://github.com/CartoDB/cartoframes 
   section: Libraries
 -
@@ -37,12 +39,16 @@
   guide: true
   support: false
   reference: true
+  examples: true
   repository: https://github.com/CartoDB/renderer-prototype
   section: Libraries
   priority: 1
 -
   slug: carto-js
   overview_name: CARTO.js
+  overview_text:
+    - CARTO.js is a JavaScript library that interacts with different CARTO APIs. It is part of the [CARTO Engine](https://carto.com/pricing/engine/) ecosystem.
+    - To understand the fundamentals of CARTO.js 4.0, [read the guides]({{site.baseurl}}/carto-js/guides/quickstart/) or the [release announcement]({{site.baseurl}}/carto-js/support/release-announcement/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/cartodb.js) in Github and contribute. Otherwise, view [examples with Leaflet and Google Maps]({{site.baseurl}}/carto-js/examples/), read the [full reference API]({{site.baseurl}}/carto-js/reference/), or find different [support options]({{site.baseurl}}/carto-js/support/).
   icon_path: '/img/icons/carto-js.svg'
   header_title: CARTO.js v4
   header_subtitle: Integrate interactive maps and location data into your web applications and websites.
@@ -51,6 +57,7 @@
   guide: true
   support: true
   reference: true
+  examples: true
   repository: https://github.com/CartoDB/cartodb.js/tree/v4
   section: Libraries
 -
@@ -64,12 +71,15 @@
   guide: true
   support: false
   reference: false
+  examples: false
   repository: ""
   section: none
   priority: 1
 -
   slug: data-observatory
   overview_name: Data Observatory
+  overview_text:
+    - The Data Observatory, available for Enterprise accounts, provides access to a catalog of analyzed data methods, and enables you to apply the results to your own datasets. Beyond making beautiful maps, understanding sophisticated location data enables you substantiate your message based on actual metrics, identifies new or missing business opportunities, and improves strategic decision making around spatial patterns and relationships
   icon_path: '/img/icons/data-observatory.svg'
   header_title: Data Observatory v1
   header_subtitle: Access to a catalog of analyzed data methods, and apply the results to your own datasets.
@@ -78,10 +88,13 @@
   guide: true
   support: true
   reference: false
+  examples: false
   repository: https://github.com/CartoDB/observatory-extension/tree/developer-center
 -
   slug: data-services-api
   overview_name: Data Services API
+  overview_text:
+    - The CARTO Data Services API offers a set of location based services that can be used to programatically customize subsets of data for your visualizations. For example, you can transform an address to a geometry with geocoding functions. You can also use isoline functions to calculate the travel distance for a defined area.
   icon_path: '/img/icons/data-services-api.svg'
   header_title: Data Services API v2
   header_subtitle: Geocode your data and perform trade area analysis.
@@ -90,13 +103,14 @@
   guide: true
   support: true
   reference: false
+  examples: false
   repository: https://github.com/CartoDB/dataservices-api/tree/developer-center
   section: API
 -
   slug: import-api
   overview_name: Import API
-  overview_desc: 'CARTO.js is a JavaScript library that interacts with different CARTO APIs. It is part of the [CARTO Engine](https://carto.com/pricing/engine/) ecosystem.
-  To understand the fundamentals of CARTO.js 4.0'
+  overview_text:
+    - The CARTO Import API allows you to upload files to a CARTO account, check on their current upload status, as well as delete and list importing processes on a given account. This API consists of several HTTP requests targeted at a set of CARTO endpoints that deal with the conversion and import of the sent files. CARTO tables can be classified as Standard Tables or Sync Tables. Additionally, the ArcGIS Server™ Connector enables you to import ArcGIS™ layers into your datasets.
   icon_path: '/img/icons/import-api.svg'
   header_title: Import API v2
   header_subtitle: Upload files to your CARTO account and manipulate them by using a set of HTTP commands.
@@ -105,11 +119,15 @@
   guide: true
   support: true
   reference: true
+  examples: false
   repository: https://github.com/CartoDB/cartodb/tree/developer-center/docs/import-api
   section: API
 -
   slug: maps-api
   overview_name: Maps API
+  overview_text:
+    - The CARTO Maps API allows you to generate maps based on data hosted in your CARTO account and apply custom SQL and CartoCSS to the data. The API generates a XYZ-based URL to fetch Web Mercator projected tiles using web clients such as Leaflet, Google Maps, or OpenLayers.
+    - Note You can create Anonymous Maps or Named Maps with the Maps API.
   icon_path: '/img/icons/maps-api.svg'
   header_title: Maps API v2
   header_subtitle: The CARTO Maps API allows you to generate maps based on data hosted in your CARTO account.
@@ -118,12 +136,15 @@
   guide: true
   support: true
   reference: false
+  examples: false
   repository: https://github.com/CartoDB/Windshaft-cartodb/tree/developer-center
   section: API
   priority: 1
 -
   slug: mobile-sdk
   overview_name: Mobile SDK
+  overview_text:
+    - Create custom maps for mobile applications by using CARTO API’s with our cross-platform SDK. This Mobile SDK supports all major mobile development platforms and programming languages; including Java for Android, Objective-C and Swift for iOS, and C# (.Net) for Windows, Android (Xamarin), and iOS (Xamarin). You can develop online and offline maps, apply raster and vector tiles, add 3D features, display turn-by-turn routing, and much more.
   icon_path: '/img/icons/mobile-sdk.svg'
   header_title: Mobile SDK
   header_subtitle: Mobile SDK is
@@ -132,11 +153,14 @@
   guide: true
   support: true
   reference: false
+  examples: false
   repository: https://github.com/CartoDB/mobile-sdk
   section: Libraries
 -
   slug: on-premise
   overview_name: On Premise
+  overview_text:
+    - On-Premise, available for Enterprise accounts, provides access to a catalog of analyzed data methods, and enables you to apply the results to your own datasets. Beyond making beautiful maps, understanding sophisticated location data enables you substantiate your message based on actual metrics, identifies new or missing business opportunities, and improves strategic decision making around spatial patterns and relationships.
   icon_path: '/img/icons/on-premise.svg'
   header_title: On Premise
   header_subtitle: On premise is
@@ -145,10 +169,12 @@
   guide: true
   support: true
   reference: false
+  examples: false
   repository: https://github.com/CartoDB/onpremises
 -
   slug: python-sdk
   overview_name: Python SDK
+  overview_text: Python SDK is ...
   icon_path: '/img/icons/python-sdk.svg'
   header_title: Python SDK v2
   header_subtitle: Create custom map applications using our Python library.
@@ -157,12 +183,15 @@
   guide: true
   support: false
   reference: false
+  examples: false
   repository: https://github.com/CartoDB/carto-python/tree/developer-center
   section: Libraries
   priority: 2
 -
   slug: sql-api
   overview_name: SQL API
+  overview_text:
+    - CARTO’s SQL API allows you to interact with your tables and data inside CARTO, as if you were running SQL statements against a normal database. You can use the SQL API to insert, update or delete data (i.e., insert a new column with a latitude and longitude data) or to select data from public tables in order to use it on your website or application (i.e., display the 10 closest records to a particular location). You can also use the SQL Batch API, which supports a REST endpoint for long-running queries.
   icon_path: '/img/icons/sql-api.svg'
   header_title: SQL API v2
   header_subtitle: Interact with your tables and data inside CARTO, as if you were running SQL statements.
@@ -171,6 +200,7 @@
   guide: true
   support: true
   reference: false
+  examples: false
   repository: https://github.com/CartoDB/CartoDB-SQL-API/developer-center
   section: API
 -
@@ -184,11 +214,14 @@
   guide: true
   support: false
   reference: false
+  examples: false
   repository: ""
   priority: 2
 -
   slug: torque-js
   overview_name: Torque.js
+  overview_text:
+    - Torque.js is an efficient and stylish rendering method to animate your data. Torque.js uses TileCubes, which are JSON representations of multidimensional data with geospatial coordinates, to render data on the client.
   icon_path: '/img/icons/torque-js.svg'
   header_title: Torque.js v2
   header_subtitle: Torque.js is an efficient and stylish rendering method to animate your data.
@@ -197,5 +230,6 @@
   guide: true
   support: true
   reference: false
+  examples: false
   repository: https://github.com/CartoDB/torque/tree/developer-center
   section: Libraries
