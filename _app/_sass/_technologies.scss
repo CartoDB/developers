@@ -55,7 +55,11 @@ $dc-colors: (
     	section {
     		a {
     			color: #{$dc-color};
-    		}
+			}
+			
+			a.is-sidebar {
+				color: #2e3c43 !important;
+			}
     		
     		.buttonLink svg path {
     			fill: #{$dc-color};
