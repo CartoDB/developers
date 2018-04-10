@@ -1,17 +1,15 @@
 ---
-layout: reference
+layout: default
 permalink: '/auth-api/reference/'
 title: "Auth API - Reference API"
 ---
 
 <section>
-    <style type="text/css" scoped>
-      /*.redoc-wrap .menu-content .scrollbar-container {*/
-      .redoc-wrap .menu-content {
-        top:100px !important;
-      }
-    </style>
-    <!-- <redoc spec-url='./swagger.yaml' scroll-y-offset='100'></redoc> -->
-    <redoc spec-url='./swagger.yaml' path-in-middle-panel=true no-auto-auth=true></redoc>
-    <script src="https://unpkg.com/redoc/bundles/redoc.standalone.js"> </script> 
+  <style type="text/css" scoped>
+    .redoc-wrap .menu-content {
+      top:100px !important;
+    }
+  </style>
+  <redoc spec-url='./swagger.yaml' path-in-middle-panel=true no-auto-auth=true></redoc>
+  <script src="http://localhost:8000/redoc.standalone.js"> </script>
 </section>
