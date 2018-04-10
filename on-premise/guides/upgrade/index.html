@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-20934186-25"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'UA-20934186-25');
+  </script>
+
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>On Premise - Upgrade</title>
+  
+  
+
+  <meta name="description" content="In order to make your upgrade as safe as possible, we encourage you to">
+  <link rel="stylesheet" href="/documentation/css/main.3b3a387c.css">
+  <link rel="canonical" href="https://carto.com/documentation/on-premise/guides/upgrade/">
+  <link rel="alternate" type="application/rss+xml" title="Documentation — CARTO" href="https://carto.com/documentation/feed.xml">
+
+  <meta property="og:title" content="On Premise - Upgrade — Documentation — CARTO"/>
+  <meta property="og:description" content="In order to make your upgrade as safe as possible, we encourage you to">
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="https://carto.com/documentation/on-premise/guides/upgrade/"/>
+<!--   <meta property="og:image" content="/documentation/img/carto-icon.png"/> -->
+  <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700' rel='stylesheet' type='text/css'>
+  <link href='https://fonts.googleapis.com/css?family=Montserrat:400,500,600,700' rel='stylesheet' type='text/css'>
+  <link href='https://fonts.googleapis.com/css?family=Overpass+Mono:300,400,600,700' rel='stylesheet' type='text/css'>
+  
+</head>
+
+  
+  <body class="dc-on-premise docs-guide">
+   <header class="header js-Header is-bgBaseGrey">
+
+  <nav class="Navbar Navbar-DC js-Navbar grid-cell grid-cell--col8 u-wideMargin is-bgBaseGrey">
+  <div class="Navbar-inner">
+    <div class="Navbar-header">
+      <a class="Logo js-Navbar-logo u-rspace--40" href="/documentation/">
+        <div class="Logo--negative">
+          <img src="/documentation/img/logo-developer-center.60fdcb3a.svg" class="u-rspace--4">
+        </div>
+        <div class="Logo--positive">
+          <svg width="92" height="36" viewBox="0 0 92 36" xmlns="http://www.w3.org/2000/svg"><g fill="#162945" fill-rule="evenodd"><path d="M74 36c9.94 0 18-8.06 18-18S83.94 0 74 0 56 8.06 56 18s8.06 18 18 18z" fill-opacity=".1"/><path d="M6.253 23.982c2.514 0 3.968-1.1 5.045-2.592l-2.384-1.705c-.685.836-1.388 1.394-2.58 1.394-1.6 0-2.726-1.346-2.726-3.068v-.033c0-1.674 1.126-3.05 2.726-3.05 1.094 0 1.846.54 2.5 1.344l2.383-1.854c-1.013-1.394-2.515-2.378-4.85-2.378-3.462 0-6.01 2.624-6.01 5.97v.033c0 3.427 2.63 5.937 5.896 5.937zm10.48-.23h3.314l.816-2.066h4.425l.817 2.066H29.5L24.636 12.19h-3.053l-4.85 11.562zm5.06-4.543l1.29-3.248 1.275 3.247h-2.564zM35.67 23.75h3.168v-3.477h1.404l2.302 3.477h3.642L43.46 19.75c1.42-.606 2.35-1.77 2.35-3.542v-.033c0-1.13-.343-2-1.012-2.673-.768-.77-1.976-1.23-3.723-1.23H35.67v11.48zm3.168-5.97v-2.77h2.09c1.045 0 1.714.458 1.714 1.376v.033c0 .838-.637 1.362-1.698 1.362h-2.106zm16.423 5.97h3.168V15.06h3.43v-2.788h-10.01v2.788h3.413v8.692zM74 24c3.314 0 6-2.686 6-6s-2.686-6-6-6-6 2.686-6 6 2.686 6 6 6z"/></g></svg>
+        </div>
+      </a>
+      <div class="Navbar-buttonMenu js-Navbar-button">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>  
+      </div>
+  </div>
+
+<!--Navbar mobile -->
+  <div class="NavbarMobile js-Navbar js-Navbar-mobile">
+    <ul class="NavbarMobile-collapse js-ScrollbarY">
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/" class="Navbar-link">
+          <span class="title u-negative">Overview</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/guides/quickstart/" class="Navbar-link">
+          <span class="title u-negative">Guides</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/reference/" class="Navbar-link">
+          <span class="title u-negative">Reference</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/examples/" class="Navbar-link">
+          <span class="title u-negative">Examples</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/support/" class="Navbar-link">
+          <span class="title u-negative">Support</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <div class="Navbar-buttonMenu desktopTablet--flex">
+      <ul class="Navbar-list">
+        <li class="Navbar-item Dropdown js-Dropdown">
+          <a href="/documentation/" class="Navbar-link title is-regular is-small js-Dropdown-target">
+            Docs
+            <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+              <polygon id="Chevron" fill="#FFFFFF" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon>
+            </svg>
+          </a>
+          <div class="Dropdown-inner Dropdown--2columns js-Dropdown-inner">
+            <ul class="grid">
+              
+              
+                
+              
+                
+                  <li class="Dropdown-divisor text is-small grid-cell--col12"><span>Libraries</span></li>
+                  
+                  
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/carto-vl/" class="Dropdown-link text is-small u-linkDocsGreen ">CARTO VL</a></li>
+                  
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/python-sdk/" class="Dropdown-link text is-small u-linkDocsGreen ">Python SDK</a></li>
+                  
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/carto-frames/" class="Dropdown-link text is-small u-linkDocsGreen ">CARTO Frames</a></li>
+                  
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/carto-js/" class="Dropdown-link text is-small u-linkDocsGreen ">CARTO.js</a></li>
+                  
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/mobile-sdk/" class="Dropdown-link text is-small u-linkDocsGreen ">Mobile SDK</a></li>
+                  
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/torque-js/" class="Dropdown-link text is-small u-linkDocsGreen ">Torque.js</a></li>
+                  
+                
+              
+                
+                  <li class="Dropdown-divisor text is-small grid-cell--col12"><span>API</span></li>
+                  
+                  
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/maps-api/" class="Dropdown-link text is-small u-linkDocsGreen ">Maps API</a></li>
+                  
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/auth-api/" class="Dropdown-link text is-small u-linkDocsGreen ">Auth API</a></li>
+                  
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/data-services-api/" class="Dropdown-link text is-small u-linkDocsGreen ">Data Services API</a></li>
+                  
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/import-api/" class="Dropdown-link text is-small u-linkDocsGreen ">Import API</a></li>
+                  
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/sql-api/" class="Dropdown-link text is-small u-linkDocsGreen ">SQL API</a></li>
+                  
+                
+              
+                
+                  <li class="Dropdown-divisor text is-small grid-cell--col12"><span></span></li>
+                  
+                  
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/tools/" class="Dropdown-link text is-small u-linkDocsGreen ">Tools</a></li>
+                  
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/data-observatory/" class="Dropdown-link text is-small u-linkDocsGreen ">Data Observatory</a></li>
+                  
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/on-premise/" class="Dropdown-link text is-small u-linkDocsGreen is-active">On Premise</a></li>
+                  
+                
+              
+            </ul>
+          </div>
+        </li>
+    
+        <li class="Navbar-item Dropdown js-Dropdown">
+          <a href="/documentation/fundamentals/" class="Navbar-link title is-regular is-small js-Dropdown-target">
+            Fundamentals
+            <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"> <polygon id="Chevron" fill="#FFFFFF" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon> </svg>
+          </a>
+          <div class="Dropdown-inner js-Dropdown-inner">
+            <ul>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/getting-started/">Getting started</a>
+                </li>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/things-every-developer-should-know/">Things every developer should know</a>
+                </li>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/geoapps/">Geoapps</a>
+                </li>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/authorization/">Authorization</a>
+                </li>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/components/">Components</a>
+                </li>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/flavors/">Flavors</a>
+                </li>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/limits/">Limits</a>
+                </li>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/rate-limiting/">Rate limiting</a>
+                </li>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/timeout-limiting/">Timeout limiting</a>
+                </li>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/response-codes/">Response codes</a>
+                </li>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/caches/">Caches</a>
+                </li>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/security/">Security</a>
+                </li>
+              
+            </ul>
+          </div>
+        </li>
+        <li><a class="title is-small is-txtWhite is-regular" href="https://carto.com/pricing/"><span>Request API Key</span></a></li>
+      </ul>
+  </div>
+
+  <!-- End Navbar mobile -->
+</nav>
+
+  
+     
+      
+<nav class="stickyBar js-Navbar js-stickyBar is-bgWhite">
+	<div class="stickyBar-left ">
+		<a href="/documentation/on-premise"><img src="/documentation/img/icons/on-premise.68cdd24a.svg" class="u-rspace--12"></a>
+		<div class="stickyBar-left--inner">
+			<a href="/documentation/on-premise" class="title is-subtitle is-colored u-noUnderline">On Premise</a>
+			<ul class="stickyBar-list">
+	            <!-- OVERVIEW TAB -->
+	            
+	            <li class="u-rspace--24 ">
+	              <a href="/documentation/on-premise/" class="title is-small is-regular is-colored">Overview</a>
+	            </li>
+	            <!-- GUIDES TAB -->
+	            
+	            
+	            
+	            <li class="u-rspace--24 is-currentBlack">
+	              <a href="/documentation/on-premise/guides/builder/backuprecovery/" class="title is-small is-regular is-colored">Guides</a>
+	            </li>
+	            
+	            
+	            <!-- REFERENCE TAB -->
+	            
+
+	            <!-- EXAMPLES TAB -->
+	            
+	            
+	            
+	            <!-- SUPPORT TAB -->
+	            
+	          </ul>
+          </div>
+	</div>
+
+	
+	<div class="stickyBar-right ">
+      <ul class="stickyBar-list ">
+        <li class="Dropdown js-Dropdown u-rspace--24">
+          <a href="/documentation/" class="title is-regular is-small is-txtBaseGrey js-Dropdown-target">
+            Docs
+            <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <polygon id="Chevron" fill="#2E3C43" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon>
+</svg>
+          </a>
+          <div class="Dropdown-inner Dropdown--2columns js-Dropdown-inner">
+            <ul class="grid">
+              
+              
+                
+              
+                
+                  <li class="Dropdown-divisor text is-small grid-cell--col12"><span>Libraries</span></li>
+                  
+                  
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/carto-vl/" class="Dropdown-link text is-small u-linkDocsGreen ">CARTO VL</a></li>
+                  
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/python-sdk/" class="Dropdown-link text is-small u-linkDocsGreen ">Python SDK</a></li>
+                  
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/carto-frames/" class="Dropdown-link text is-small u-linkDocsGreen ">CARTO Frames</a></li>
+                  
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/carto-js/" class="Dropdown-link text is-small u-linkDocsGreen ">CARTO.js</a></li>
+                  
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/mobile-sdk/" class="Dropdown-link text is-small u-linkDocsGreen ">Mobile SDK</a></li>
+                  
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/torque-js/" class="Dropdown-link text is-small u-linkDocsGreen ">Torque.js</a></li>
+                  
+                
+              
+                
+                  <li class="Dropdown-divisor text is-small grid-cell--col12"><span>API</span></li>
+                  
+                  
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/maps-api/" class="Dropdown-link text is-small u-linkDocsGreen ">Maps API</a></li>
+                  
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/auth-api/" class="Dropdown-link text is-small u-linkDocsGreen ">Auth API</a></li>
+                  
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/data-services-api/" class="Dropdown-link text is-small u-linkDocsGreen ">Data Services API</a></li>
+                  
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/import-api/" class="Dropdown-link text is-small u-linkDocsGreen ">Import API</a></li>
+                  
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/sql-api/" class="Dropdown-link text is-small u-linkDocsGreen ">SQL API</a></li>
+                  
+                
+              
+                
+                  <li class="Dropdown-divisor text is-small grid-cell--col12"><span></span></li>
+                  
+                  
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/tools/" class="Dropdown-link text is-small u-linkDocsGreen ">Tools</a></li>
+                  
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/data-observatory/" class="Dropdown-link text is-small u-linkDocsGreen ">Data Observatory</a></li>
+                  
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/on-premise/" class="Dropdown-link text is-small u-linkDocsGreen is-active">On Premise</a></li>
+                  
+                
+              
+            </ul>
+          </div>
+        </li>
+    
+        <li class="Dropdown js-Dropdown u-rspace--24">
+          <a href="/documentation/fundamentals/" class="title is-regular is-small js-Dropdown-target">
+            Fundamentals
+            <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <polygon id="Chevron" fill="#2E3C43" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon>
+</svg>
+          </a>
+          <div class="Dropdown-inner js-Dropdown-inner">
+            <ul>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/getting-started/">Getting started</a>
+                </li>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/things-every-developer-should-know/">Things every developer should know</a>
+                </li>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/geoapps/">Geoapps</a>
+                </li>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/authorization/">Authorization</a>
+                </li>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/components/">Components</a>
+                </li>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/flavors/">Flavors</a>
+                </li>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/limits/">Limits</a>
+                </li>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/rate-limiting/">Rate limiting</a>
+                </li>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/timeout-limiting/">Timeout limiting</a>
+                </li>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/response-codes/">Response codes</a>
+                </li>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/caches/">Caches</a>
+                </li>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/security/">Security</a>
+                </li>
+              
+            </ul>
+          </div>
+        </li>
+        <li><a class="title is-small is-regular" href="https://carto.com/pricing/"><span>Request API Key</span></a></li>
+      </ul>
+  </div>
+</nav>
+
+
+<div class="headerTechnology is-bgSoftGrey">
+    <div class="grid u-wideMargin">
+      <div class="grid-cell grid-cell--col10 u-noPadding">
+        <ul class="breadcrumbTechnology u-vspace--8">
+  <li class="breadcrumbTechnology-item">
+    <a class="text is-small is-txtSoftGrey" href="/documentation">Developer Center</a>
+  </li>
+  <li class="breadcrumbTechnology-item Dropdown js-Dropdown js-Dropdown-target">
+    <a href="/documentation/on-premise/" class="text is-small is-txtBaseGrey is-semibold js-Dropdown-target">On Premise
+        <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+          <polygon id="Chevron" fill="currentColor" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon>
+        </svg>
+    </a>
+    <div class="Dropdown-inner Dropdown--2columns js-Dropdown-inner">
+      <ul class="grid">
+        
+        
+          
+        
+          
+            <li class="Dropdown-divisor text is-small grid-cell--col12"><span>Libraries</span></li>
+            
+            
+              <li class="Dropdown-item grid-cell--col6"><a href="/documentation/carto-vl/" class="Dropdown-link text is-small u-linkDocsGreen ">CARTO VL</a></li>
+            
+              <li class="Dropdown-item grid-cell--col6"><a href="/documentation/python-sdk/" class="Dropdown-link text is-small u-linkDocsGreen ">Python SDK</a></li>
+            
+              <li class="Dropdown-item grid-cell--col6"><a href="/documentation/carto-frames/" class="Dropdown-link text is-small u-linkDocsGreen ">CARTO Frames</a></li>
+            
+              <li class="Dropdown-item grid-cell--col6"><a href="/documentation/carto-js/" class="Dropdown-link text is-small u-linkDocsGreen ">CARTO.js</a></li>
+            
+              <li class="Dropdown-item grid-cell--col6"><a href="/documentation/mobile-sdk/" class="Dropdown-link text is-small u-linkDocsGreen ">Mobile SDK</a></li>
+            
+              <li class="Dropdown-item grid-cell--col6"><a href="/documentation/torque-js/" class="Dropdown-link text is-small u-linkDocsGreen ">Torque.js</a></li>
+            
+          
+        
+          
+            <li class="Dropdown-divisor text is-small grid-cell--col12"><span>API</span></li>
+            
+            
+              <li class="Dropdown-item grid-cell--col6"><a href="/documentation/maps-api/" class="Dropdown-link text is-small u-linkDocsGreen ">Maps API</a></li>
+            
+              <li class="Dropdown-item grid-cell--col6"><a href="/documentation/auth-api/" class="Dropdown-link text is-small u-linkDocsGreen ">Auth API</a></li>
+            
+              <li class="Dropdown-item grid-cell--col6"><a href="/documentation/data-services-api/" class="Dropdown-link text is-small u-linkDocsGreen ">Data Services API</a></li>
+            
+              <li class="Dropdown-item grid-cell--col6"><a href="/documentation/import-api/" class="Dropdown-link text is-small u-linkDocsGreen ">Import API</a></li>
+            
+              <li class="Dropdown-item grid-cell--col6"><a href="/documentation/sql-api/" class="Dropdown-link text is-small u-linkDocsGreen ">SQL API</a></li>
+            
+          
+        
+          
+            <li class="Dropdown-divisor text is-small grid-cell--col12"><span></span></li>
+            
+            
+              <li class="Dropdown-item grid-cell--col6"><a href="/documentation/tools/" class="Dropdown-link text is-small u-linkDocsGreen ">Tools</a></li>
+            
+              <li class="Dropdown-item grid-cell--col6"><a href="/documentation/data-observatory/" class="Dropdown-link text is-small u-linkDocsGreen ">Data Observatory</a></li>
+            
+              <li class="Dropdown-item grid-cell--col6"><a href="/documentation/on-premise/" class="Dropdown-link text is-small u-linkDocsGreen is-active">On Premise</a></li>
+            
+          
+        
+      </ul>
+    </div>
+  </li>
+</ul>
+        <div class="headerTechnology-title u-vspace--8">
+          <a href="/documentation"><img src="/documentation/img/icons/on-premise.68cdd24a.svg" class="u-rspace--12"></a>
+          <a href="/documentation" class="u-noUnderline is-colored"><h1 class="title is-subheader is-colored">On Premise</h1></a>
+          <a class="u-flex u-lspace--12" target="_blank" href="https://github.com/CartoDB/onpremises"><svg height="24" class="octicon octicon-mark-github" viewBox="0 0 16 16" version="1.1" width="24" aria-hidden="true"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg></a>
+        </div>
+        <p class="is-caption is-txtSoftGrey u-vspace--40">On premise is</p>
+      </div>
+      
+      <div class="grid-cell grid-cell--col12">
+        <div class="Navbar-collapse menu-subhome">
+          <ul class="Navbar-list grid-cell--col10">
+            <!-- OVERVIEW TAB -->
+            
+            <li class="Navbar-item ">
+              <a href="/documentation/on-premise/" class="Navbar-link title is-caption is-regular is-colored">Overview</a>
+            </li>
+            <!-- GUIDES TAB -->
+            
+            
+            
+            <li class="Navbar-item is-currentBlack">
+              <a href="/documentation/on-premise/guides/builder/backuprecovery/" class="Navbar-link title is-caption is-regular is-colored">Guides</a>
+            </li>
+            
+            
+            <!-- REFERENCE TAB -->
+            
+
+            <!-- EXAMPLES TAB -->
+            
+            
+            
+            <!-- SUPPORT TAB -->
+            
+          </ul>
+      </div>
+      
+    </div>
+  </div>
+</div>
+  
+</header>
+   
+
+   <div class="grid grid-wrapper u-vspace--48">
+        
+        
+
+<div class="grid-cell grid-cell--col2 sidebar desktopTablet is-bgSoftGrey js-sidebar">
+    <ul class="grid-cell--col2 scrollable-sidebar js-sidebar-inner">
+        
+        <li class="u-vspace--24"><a class="title is-caption is-txtGuidesGrey" href="">BUILDER</a></li>
+        
+            
+            
+            
+            
+            <li class="u-vspace--24">
+                
+                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/on-premise/guides/builder/backuprecovery/">Backuprecovery</a>
+            </li>
+            
+        
+            
+            
+            
+            
+            <li class="u-vspace--24">
+                
+                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/on-premise/guides/builder/configuration/">Configuration</a>
+            </li>
+            
+        
+            
+            
+            
+            
+            <li class="u-vspace--24">
+                
+                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/on-premise/guides/builder/gettingstarted/architecture/">Architecture</a>
+            </li>
+            
+        
+            
+            
+            
+            
+            <li class="u-vspace--24">
+                
+                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/on-premise/guides/builder/">Builder</a>
+            </li>
+            
+        
+            
+            
+            
+            
+            <li class="u-vspace--24">
+                
+                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/on-premise/guides/api/">Api</a>
+            </li>
+            
+        
+            
+            
+            
+            
+            <li class="u-vspace--24">
+                
+                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/on-premise/guides/builder/gettingstarted/components/nginx/">Nginx</a>
+            </li>
+            
+        
+            
+            
+            
+            
+            <li class="u-vspace--24">
+                
+                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/on-premise/guides/builder/gettingstarted/components/postgresql/">Postgresql</a>
+            </li>
+            
+        
+            
+            
+            
+            
+            <li class="u-vspace--24">
+                
+                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/on-premise/guides/builder/gettingstarted/components/redis/">Redis</a>
+            </li>
+            
+        
+            
+            
+            
+            
+            <li class="u-vspace--24">
+                
+                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/on-premise/guides/api/">Api</a>
+            </li>
+            
+        
+            
+            
+            
+            
+            <li class="u-vspace--24">
+                
+                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/on-premise/guides/builder/gettingstarted/components/varnish/">Varnish</a>
+            </li>
+            
+        
+            
+            
+            
+            
+            <li class="u-vspace--24">
+                
+                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/on-premise/guides/multiple-hosts/">Multiple hosts</a>
+            </li>
+            
+        
+            
+            
+            
+            
+            <li class="u-vspace--24">
+                
+                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/on-premise/guides/builder/installing/installation/">Installation</a>
+            </li>
+            
+        
+            
+            
+            
+            
+            <li class="u-vspace--24">
+                
+                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/on-premise/guides/installation/">Installation</a>
+            </li>
+            
+        
+            
+            
+            
+            
+            <li class="u-vspace--24">
+                
+                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/on-premise/guides/builder/operations/">Operations</a>
+            </li>
+            
+        
+            
+            
+            
+            
+            <li class="u-vspace--24">
+                
+                <a class="title is-caption is-txtGuidesGrey is-current js-selectedElement" href="/documentation/on-premise/guides/upgrade/">Upgrade</a>
+            </li>
+            
+        
+            
+            
+            
+            
+            <li class="u-vspace--24">
+                
+                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/on-premise/guides/multiple-hosts/">Multiple hosts</a>
+            </li>
+            
+        
+            
+            
+            
+            
+            <li class="u-vspace--24">
+                
+                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/on-premise/guides/builder/upgrading/upgrade/">Upgrade</a>
+            </li>
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+        
+        <li class="u-vspace--24"><a class="title is-caption is-txtGuidesGrey" href="/documentation/on-premise/guides/builder/upgrading/upgrade/">LDS</a></li>
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+            
+            
+            
+            <li class="u-vspace--24">
+                
+                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/on-premise/guides/lds/backuprecovery/">Backuprecovery</a>
+            </li>
+            
+        
+            
+            
+            
+            
+            <li class="u-vspace--24">
+                
+                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/on-premise/guides/lds/configuration/">Configuration</a>
+            </li>
+            
+        
+            
+            
+            
+            
+            <li class="u-vspace--24">
+                
+                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/on-premise/guides/lds/gettingstarted/architecture/">Architecture</a>
+            </li>
+            
+        
+            
+            
+            
+            
+            <li class="u-vspace--24">
+                
+                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/on-premise/guides/lds/gettingstarted/components/external_providers/">External_providers</a>
+            </li>
+            
+        
+            
+            
+            
+            
+            <li class="u-vspace--24">
+                
+                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/on-premise/guides/lds/gettingstarted/components/postgresql/">Postgresql</a>
+            </li>
+            
+        
+            
+            
+            
+            
+            <li class="u-vspace--24">
+                
+                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/on-premise/guides/lds/installing/installation/">Installation</a>
+            </li>
+            
+        
+            
+            
+            
+            
+            <li class="u-vspace--24">
+                
+                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/on-premise/guides/installation/">Installation</a>
+            </li>
+            
+        
+            
+            
+            
+            
+            <li class="u-vspace--24">
+                
+                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/on-premise/guides/lds/operations/">Operations</a>
+            </li>
+            
+        
+            
+            
+            
+            
+            <li class="u-vspace--24">
+                
+                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/on-premise/guides/lds/upgrading/">Upgrading</a>
+            </li>
+            
+        
+        
+    </ul>
+</div>
+
+
+        <div class="grid-cell grid-cell--col8 content-guide grid-cell--col12--tablet is-borderLeft">
+            <div class="u-tspace--32 u-lspace--0--tablet u-lspace--24">
+                <h2 id="carto-builder-pre-upgrade">CARTO BUILDER Pre-upgrade</h2>
+
+<h3 id="make-a-full-backup">Make a full backup</h3>
+
+<p>In order to make your upgrade as safe as possible, we encourage you to
+make a full backup of your CARTO onpremises install, and to double-check
+it is working.</p>
+
+<p>Please check <span data-role="ref">the backup and recovery documentation
+&lt;backuprecovery&gt;</span> for instructions.</p>
+
+<h3 id="check-installed-and-upgrade-version">Check installed and upgrade version</h3>
+
+<p>You can check which version of CARTO onpremises is installed using this
+command:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+</pre></td><td class="rouge-code"><pre><span class="nb">head</span> /etc/carto-builder.config | <span class="nb">grep </span>CARTO_VERSION
+</pre></td></tr></tbody></table></code></pre></div></div>
+
+<p>You can check the upgrade pack version in the builder installer file
+name:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+</pre></td><td class="rouge-code"><pre>carto-builder-&lt;version&gt;-rhel-6-x86_64.tar.gz
+</pre></td></tr></tbody></table></code></pre></div></div>
+
+<h3 id="check-if-your-version-is-upgradeable">Check if your version is upgradeable</h3>
+
+<h4 id="210---21x">2.1.0 -&gt; 2.1.x</h4>
+
+<p>Every CARTO 2.1.x onpremises version can be upgraded to every greater
+2.1.x version.</p>
+
+<h4 id="21x---22x">2.1.x -&gt; 2.2.x</h4>
+
+<p>Every CARTO 2.1.x onpremises version can be upgraded to every other
+2.2.x version</p>
+
+<h3 id="check-disk-space">Check disk space</h3>
+
+<p>The upgrade process takes a snapshot of your current configuration and
+data. It is advisable to check if you have enough disk space for this
+operation to avoid possible incoherent upgrades due to lack of disk
+space.</p>
+
+            </div>
+        </div>
+   </div>
+    
+    <script src="/documentation/js/vendor.6f9bf2f7.js"></script>
+
+    <script src="/documentation/js/hangaralpha.10e1eafe.js"></script>
+
+    <script src="/documentation/js/main-uiHandle.de2b634c.js"></script>
+    
+  </body>
+
+</html>
