@@ -12,9 +12,11 @@ Our APIs work following a request <-> response model. Whenever you send a reques
 
 While CARTO is busy getting that action done or retrieving that information, part of our infrastructure is devoted to that process and is therefore unavailable for any other user. Typically this is not a problem, as most requests get serviced quickly enough. However, certain requests can take a long time to process, either by design (e.g., updating a huge table) or by mistake. To prevent this long-running queries from effectively blocking the usage of our platform resources, CARTO will discard requests that cannot be fulfilled in less than a certain amount of time.
 
-Of course, the obvious question is "what if I really need long-running queries?". CARTO provides asyncronous APIs for that.
+**Tip:** The obvious question is "what if I really need long-running queries?". CARTO provides asyncronous APIs for that.
 
-To know specific timeout limits, browse the [timeout limiting chart]({{site.baseurl}}/fundamentals/timeout-limiting/).
+Timeout limits are applied on a per-user basis or, more accurately described, per user access. Every request has a statement timeout. When the time it is taking to process a certain request reaches that value, the request is aborted and the API returns an HTTP `429 Too Many Requests` error.
+
+**Tip:** Many times, long queries can be optimized to run in a shorter time. One simple way to achieve this is making sure you always have indexes on columns you are going to use for filtering, sorting, joining, or the like.
 
 ### Rate limits
 
@@ -22,7 +24,37 @@ Timeouts work on individual requests, preventing each of them from blocking the 
 
 Of course, there is nothing we can do to prevent people from actually sending as many requests to our platform as they want, but requests over a user's rate limit will be acknowledged with an error so that the sender understands they need to lower the rate at which requests are sent before they are serviced again.
 
-To know specific rate limits, browse the [rate limiting chart]({{site.baseurl}}/fundamentals/timeout-limiting/).
+Resources accessed by caches do not count against the limits. That is, any request that is handled by any cache layer is out of limits. You can always know which resources are served through cache looking at the `X-Cache` HTTP Header.
+
+Rate limit is on a per-user basis (or more accurately described, per user access) and by endpoint. For example, suppose you have 2 different apps (with 2 different maps) and both call to the same endpoint that allows 100 requests per second. Both apps/maps "share" 100 requests per second regardless the map calling to this endpoint.
+
+#### How rate limiting works
+
+We are using the [generic cell rate algorithm](https://en.wikipedia.org/wiki/Generic_cell_rate_algorithm), a [leaky bucket](https://en.wikipedia.org/wiki/Leaky_bucket) algorithm type.
+
+The main keys to keep in mind about this algorithm and our implementation are:
+
+* We allow a request every a certain time period. _If an endpoint has a limit of 5 requests per second, you will have a request available every 200ms and when you spend all the available requests, you will need to wait 200ms to have another available request, instead of 1 second._
+
+* Most of the endpoints are limited per second. _If an endpoint has a limit of 5 requests per second, after a second without requests, you will have at least 5 available requests._
+
+* Most of the endpoints allow an initial burst equal to the number of requests per second. _If an endpoint has a limit of 5 requests per second, initially you will have 5 available requests._
+
+#### HTTP headers and response codes
+
+When an application exceeds the rate limit for a given API endpoint, the API will return an HTTP `429 Too Many Requests` error.
+
+Use the HTTP headers in order to understand where the application is at for a given rate limit, on the method that was just utilized. Note that the HTTP headers are contextual. That is, they indicate the rate limit for the user context. If you have multiple apps (maps) accessing to their resources with the same user, HTTP headers are related to that user.
+
+* **Carto-Rate-Limit-Limit**: total allowed requests
+
+* **Carto-Rate-Limit-Remaining**: remaining requests
+
+* **Retry-After**: seconds until next available request (returns `-1` if the current request is allowed)
+
+* **Carto-Rate-Limit-Reset**: seconds until the limit will reset to its maximum capacity
+
+**Tip:** If you receive a rate limit error, you must wait for the number of seconds indicated by the `Retry-After` HTTP header (normally 1 second) before retrying.
 
 ### Quota limits
 
