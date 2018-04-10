@@ -74,6 +74,11 @@ header .Navbar .Navbar-link {
 // }
 
 .Navbar-link:hover {
+  color: #555;
+  text-decoration: none !important;
+}
+
+.menu-subhome .Navbar-link:hover {
   color: #555 !important;
   text-decoration: none !important;
 }
