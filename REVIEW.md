@@ -26,7 +26,21 @@
 
     - [ ] Change that on the repo and make a PR.
 
-- 
+- Review support home and remove images.
+
+    - [ ] Change that on the repo and make a PR.
+
+- Review FAQs and updates with the news.
+
+    - [ ] Change that on the repo and make a PR.
+
+- Review errors and remove the column description.
+
+    - [ ] Change that on the repo and make a PR.
+
+- Review release announcement and adapt to the final release.
+
+    - [ ] Change that on the repo and make a PR.
 
 
 # Python SDK
