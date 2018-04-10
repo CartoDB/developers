@@ -30,7 +30,7 @@
         {% assign item_slug = item.location | get_guide_slug %}
         {% assign item_slug_filename = item.filename | get_guide_slug_filename %}
         {% assign item_name = item_slug_filename | replace: '-', ' ' | capitalize %}
-        <a href="#" class="box--overview u-noUnderline">
+        <a href="{{site.baseurl}}/{{tech}}/guides/{{item_slug_filename}}/" class="box--overview u-noUnderline">
           <img src="{{site.baseurl}}/img/placeholder-guides-overview.png" alt="">
           <div class="box--overview-content">
             <h3 class="title is-caption is-colored is-regular u-vspace--4">{{item_name}}</h3>

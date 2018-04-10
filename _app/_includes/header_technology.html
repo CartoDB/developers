@@ -50,7 +50,7 @@
             {% if site.data[include.tech]._data.sidebar_support %}
             {% assign first_support_path = site.data[include.tech]._data.sidebar_support.first.location | get_guide_slug | remove: '.md' %}
             {% assign s_tag = include.tech | prepend: '/' | append: '/support/' %}
-            <li class="Navbar-item {% if page.url contains '/support/' %}is-currentBlack{% endif %}">
+            <li class="Navbar-item {% if page.url contains s_tag %}is-currentBlack{% endif %}">
               <a href="{{site.baseurl}}/{{include.tech}}/support/{{first_support_path}}/" class="Navbar-link title is-caption is-regular is-colored">Support</a>
             </li>
             {% endif %}
