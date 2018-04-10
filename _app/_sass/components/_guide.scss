@@ -73,6 +73,9 @@
     @include text();
     @include is-caption();
     color: $base-grey;
+    p:first-child {
+      display: inline-block;
+    }
   }
 
   table:not(.rouge-table){

@@ -1,10 +1,10 @@
 module FilterSidebar
-  # Usage: {{ sidebar | filter_sidebar }}
-  def filter_sidebar sidebar
-        depth = get_max_depth sidebar
+  # Usage: {{ sidebar | filter_sidebar: depth }}
+  def filter_sidebar sidebar, depth
+        max_depth = get_max_depth sidebar
         sidebar.map do |item|
-          item['location'].split('/')[0]
-        end.uniq if depth >= 3
+          item['location'].split('/')[max_depth - depth] if item['depth'] == depth
+        end.uniq.compact if max_depth >= depth
   end
 
 

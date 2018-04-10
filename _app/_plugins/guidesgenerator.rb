@@ -53,7 +53,7 @@ module Jekyll
     end 
 
     def check_order order
-      order.to_i.zero? ? true : order.reverse.to_i.to_s == order.reverse
+      order == "00" ? true : order.reverse.to_i.to_s == order.reverse
     end
 
     def get_guide_file order, guide_location
