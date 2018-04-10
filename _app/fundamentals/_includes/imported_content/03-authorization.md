@@ -1,4 +1,12 @@
-## API authorization
+## Authorization
+
+CARTO's developer platform offers a consistent, uniform way of accessing data, datasets, and APIs.
+
+You are able to handle authorization trough the UI, login into your CARTO dashboard and managing the different API Keys and its resources in there.
+
+![alt]({{site.baseurl}}/img/capture-dashboard-auth.png)
+
+### API authorization
 
 Every call to CARTO's APIs must be authorized, the only exception to that rule being some API calls that retrieve public user data. Once an API call has proven to be legit, by confirming the API key is valid, it still needs to be authorized to actually perform the requested operations on the selected resources.
 
