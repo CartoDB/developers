@@ -201,6 +201,8 @@ function addClassByText(textToFind, classToAdd){
 if(isGuide() || isSupport()){
     addClassByText("Tip:", "Content-tip");
     addClassByText("Note:", "Content-note");
+    addClassByText("Warning:", "Content-warning");
+    addClassByText("Warning:", "Content-alert");
     addSubelementsSideBar();
 }
 

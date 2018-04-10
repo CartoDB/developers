@@ -10,7 +10,7 @@ And here you can see the process of creating a new API key, managing its name an
 
 You are also able to manage authorization in a more programatic way using the [Auth API]({{site.baseurl}}/auth-api/) itself. You can read about the [basics]({{site.baseurl}}/auth-api/guides/) of Auth API, or browse the [Auth API Reference]({{site.baseurl}}/auth-api/reference/) in order to know its endpoints.
 
-**Tip:** Changes to the key permissions are not possible once key is generated.
+**Warning:** Changes to the key permissions are not possible once key is generated.
 
 
 ### API authorization
