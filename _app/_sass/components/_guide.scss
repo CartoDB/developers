@@ -8,7 +8,7 @@
 
   h3 {
     @include title();
-    @include is-subheader();
+    font-size:28px;
     margin-bottom: 12px;
     margin-top: 48px;
   }
@@ -28,7 +28,7 @@
 
   p {
     @include text();
-    @include is-body();
+    @include is-caption();
     color: $base-grey;
     margin-bottom: 24px;
     width:80%;

@@ -43,7 +43,11 @@ $dc-colors: (
     .dc-#{$name} {
     	.is-colored {
     		color:  #{$dc-color};
-    	}
+		}
+		.is-semibold-colored {
+			color: #{$dc-color};
+			font-weight: 600;
+		}
     	.is-currentBlack .is-colored {
     			color: $black;
     		}
