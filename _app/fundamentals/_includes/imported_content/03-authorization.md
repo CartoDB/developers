@@ -1,6 +1,6 @@
 ## Authorization
 
-CARTO's developer platform offers a consistent, uniform way of accessing data, datasets, and APIs.
+CARTO platform offers a consistent, uniform way of accessing data, datasets, and APIs.
 
 You are able to handle authorization trough the UI, [login into your CARTO dashboard](https://carto.com/login) and managing the different API Keys and its resources in there. Here you have an example of a real CARTO dashboard displaying authorization management.
 

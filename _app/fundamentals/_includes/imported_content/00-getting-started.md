@@ -2,7 +2,9 @@
 
 CARTO developer platform offers a comprehensive portfolio of location intelligence services, allowing you to develop, deploy, run, and scale your applications and workloads. The portfolio entails several libraries, APIs, services, and tools. 
 
-Below, you'll find tips to help you get up and running according to different needs and scenarios.
+Below, you'll find tips to help you get up and running according to different needs and scenarios. 
+
+**Tip:** If you want to understand better the different pieces of CARTO plaform, you can read the [basics about its components]({{site.baseurl}}/fundamentals/components/).
 
 ### CARTO platform index
 
