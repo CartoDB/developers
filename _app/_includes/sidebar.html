@@ -27,13 +27,13 @@
         {% assign item_slug = item.location | get_guide_slug %}
         {% assign item_slug_filename = item.filename | get_guide_slug_filename %}
         {% assign item_name = item_slug_filename | replace: '-', ' ' | capitalize %}
-            <li class="u-vspace--24">
+            <li class="u-vspace--20">
                 {% if include.tech == 'fundamentals' or include.tech == 'tools'"%}
                     {% capture url_target %}{{site.baseurl}}/{{include.section}}/{{ item_slug }}/{% endcapture %}
                 {% else %}
                     {% capture url_target %}{{site.baseurl}}/{{include.tech}}/{{include.section}}/{{ item_slug }}/{% endcapture %}
                 {% endif %}
-                <a class="title is-caption is-txtGuidesGrey{% if page.url contains item_slug %} is-current js-selectedElement{%else%} is-regular{%endif%}" href="{{url_target}}">{{ item_name }}</a>
+                <a class="title is-middle{% if page.url contains item_slug %} is-current js-selectedElement{%else%} is-regular{%endif%}" href="{{url_target}}">{{ item_name }}</a>
             </li>
         {% endfor %}
     </ul>

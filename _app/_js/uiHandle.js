@@ -93,11 +93,11 @@ function selectElement(selectors){
     var elemToBold = document.querySelectorAll("a[href='#" + section.id + "']");
     if(!elemToBold[0])
         return null;
-    if(!elemToBold[0].classList.contains("is-semibold")){
+    if(!elemToBold[0].classList.contains("is-semibold-colored")){
         elements = document.getElementsByClassName("js-listElement");
-        removeClassFromElements(elements, "is-semibold");
+        removeClassFromElements(elements, "is-semibold-colored");
     }
-    elemToBold[0].classList.add("is-semibold");
+    elemToBold[0].classList.add("is-semibold-colored");
 }
 
 function getSubtitles(selectors) {
@@ -201,6 +201,8 @@ function addClassByText(textToFind, classToAdd){
 if(isGuide() || isSupport()){
     addClassByText("Tip:", "Content-tip");
     addClassByText("Note:", "Content-note");
+    addClassByText("Warning:", "Content-warning");
+    addClassByText("Warning:", "Content-alert");
     addSubelementsSideBar();
 }
 

@@ -74,7 +74,8 @@ header .Navbar .Navbar-link {
 // }
 
 .Navbar-link:hover {
-  color: #555;
+  color: #555 !important;
+  text-decoration: none !important;
 }
 
 .menu-subhome li {
@@ -279,4 +280,8 @@ color:$docs-green;
 
 .is-txtCenter {
   text-align: center;
+}
+
+.is-middle {
+  font-size:14px;
 }
