@@ -51,7 +51,7 @@ $dc-colors: (
     		a {
     			color: #{$dc-color};
     		}
-    		
+
     		.buttonLink svg path {
     			fill: #{$dc-color};
     		}
@@ -60,16 +60,27 @@ $dc-colors: (
 
 
 	.dc-#{$name} {
+
+
 		&.docs-reference {
+      .menu-content {
+        .menu-item.active {
+          color: #{$dc-color};
+        }
+      }
+
 			.content {
 				a {
 					color: #{$dc-color};
 				}
-				.clip svg g {
+
+        .clip svg g {
 					fill: #{$dc-color};
 				}
+
 				code {
-					// @include transparentBackgroundColorMixin(0.08, #{$dc-color});
+          // background-color: rgba(#{$dc-color}, 0.08);
+          color: #{$dc-color};
 				}
 			}
 		}
