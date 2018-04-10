@@ -38,7 +38,8 @@
 
 	h2 {
 		@include title();
-    	@include is-subheader();
+		@include is-subheader();
+		margin-top:36px;
 	}
 
 	h3 {
