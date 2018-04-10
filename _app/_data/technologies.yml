@@ -164,7 +164,7 @@
     - This Mobile SDK supports all major mobile development platforms and programming languages; including Java for Android, Objective-C and Swift for iOS, and C# (.Net) for Windows, Android (Xamarin), and iOS (Xamarin). You can develop online and offline maps, apply raster and vector tiles, add 3D features, display turn-by-turn routing, and much more.
   icon_path: '/img/icons/mobile-sdk.svg'
   header_title: Mobile SDK
-  header_subtitle: Mobile SDK is
+  header_subtitle: Mobile SDK allows you to create mobile apps over CARTO platform.
   sub_navbar: true
   overview: true
   guide: true
