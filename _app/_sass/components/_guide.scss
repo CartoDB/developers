@@ -26,6 +26,20 @@
     color: $base-grey;
   }
 
+  img {
+    border: 1px solid #dedede;
+    box-shadow: 0 1px 5px 0 rgba(0,0,0,0.14);
+    -webkit-border-radius: 6px;
+    -moz-border-radius: 6px;
+    border-radius: 6px;
+    -moz-background-clip: padding;
+    -webkit-background-clip: padding-box;
+    background-clip: padding-box;
+    max-width: 100%;
+    height: auto!important;
+    margin: 10px 0 30px 0;
+  }
+
   p {
     @include text();
     @include is-caption();
