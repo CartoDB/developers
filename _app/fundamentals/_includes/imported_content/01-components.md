@@ -4,11 +4,11 @@ While developing a geospatial application with CARTO, you will find yourself int
 
 ### Engine
 
-All the SDKs, APIs and the basic services (map rendering and data management) CARTO provide are generally referred to as "Engine". [Engine](https://carto.com/engine/) is the framework upon which developers implement their geospatial applications with CARTO. We ourselves develop geospatial applications using Engine, being [Builder](https://carto.com/builder/) the most prominent example.
+All the SDKs, APIs and the basic services (map rendering and data management) CARTO provides are generally referred to as _Engine_. [Engine](https://carto.com/engine/) is the framework upon which developers implement their geospatial applications with CARTO. We ourselves develop geospatial applications using Engine, being [Builder](https://carto.com/builder/) the most prominent example.
 
 ### Libraries
 
-Our SDKs provide some degree of abstraction around our APIs. Some are generic frameworks that make it easier to develop geospatial applications on a given language, such as [carto.js]({{site.baseurl}}/carto-js/) our JavaScript SDK. Others are specifically designed to get the most out of CARTO on a specific field, such as [CARTOFrames]({{site.baseurl}}/carto-frames/), our data science kit for Python.
+Our SDKs provide some degree of abstraction around our APIs. Some are generic frameworks that make it easier to develop geospatial applications on a given language, such as [CARTO.js]({{site.baseurl}}/carto-js/) our JavaScript SDK. Others are specifically designed to get the most out of CARTO on a specific field, such as [CARTOFrames]({{site.baseurl}}/carto-frames/), our data science kit for Python.
 
 ### APIs
 
