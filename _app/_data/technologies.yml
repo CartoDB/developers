@@ -98,7 +98,7 @@
   overview: true
   guide: true
   support: true
-  reference: false
+  reference: true
   examples: false
   repository: https://github.com/CartoDB/observatory-extension/tree/developer-center
   priority: 1
@@ -115,7 +115,7 @@
   overview: true
   guide: true
   support: true
-  reference: false
+  reference: true
   examples: false
   repository: https://github.com/CartoDB/dataservices-api/tree/developer-center
   section: API
@@ -151,7 +151,7 @@
   overview: true
   guide: true
   support: true
-  reference: false
+  reference: true
   examples: false
   repository: https://github.com/CartoDB/Windshaft-cartodb/tree/developer-center
   section: API
@@ -205,7 +205,7 @@
   guide: true
   support: true
   reference: false
-  examples: false
+  examples: true
   repository: https://github.com/CartoDB/carto-python/tree/developer-center
   section: Libraries
   priority: 2
@@ -222,7 +222,7 @@
   overview: true
   guide: true
   support: true
-  reference: false
+  reference: true
   examples: false
   repository: https://github.com/CartoDB/CartoDB-SQL-API/developer-center
   section: API
@@ -254,7 +254,7 @@
   overview: true
   guide: true
   support: true
-  reference: false
+  reference: true
   examples: false
   repository: https://github.com/CartoDB/torque/tree/developer-center
   section: Libraries
