@@ -2,12 +2,11 @@
 <html>
 
   {% include head.html %}
-
-  <body>
+  {% assign tech = page.path | split: '/' | first %}
+  <body class="dc-{{tech}} docs-guide">
    {% include header.html %}   
 
    <div class="grid grid-wrapper u-vspace--48">
-        {% assign tech = page.path | split: '/' | first %} 
         {% if tech == 'tools' %}
             {% assign sidebar_data = site.data.tools._data.sidebar %}
             {% assign section = "tools"%}
@@ -21,11 +20,13 @@
         {% include sidebar.html sidebar_data=sidebar_data section=section tech=tech%}
 
         <div class="grid-cell grid-cell--col8 content-guide grid-cell--col12--tablet is-borderLeft">
-            <div class="u-tspace--32 u-lspace--24">
+            <div class="u-tspace--32 u-lspace--0--tablet u-lspace--24">
                 {{ page.imported_content | liquify| markdownify }}
             </div>
         </div>
    </div>
+
+   {% include footer.html %}
     
     <!-- build:js(.tmp) {{ site.baseurl }}/js/vendor.js -->
     <script src="{{site.baseurl}}/js/vendor/jquery-min.js"></script>

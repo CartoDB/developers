@@ -5,6 +5,11 @@
     	border: 1px solid rgb(238,238,238);
     	margin: 24px 0;
 	}
+	&.reference-block--first {
+		&:before {
+			display: none;
+		}
+	}
 }
 
 .content-reference {
@@ -15,9 +20,10 @@
 	&:last-child {
 		margin-bottom: 0;
 	}
-	// @media (min-width: 2020px) {
-	// 	width: 35%;
-	// }
+}
+
+.docs-reference.content-reference:first-of-type {
+	background: red;
 }
 
 .content-reference,
@@ -32,7 +38,8 @@
 
 	h2 {
 		@include title();
-    	@include is-subheader();
+		@include is-subheader();
+		margin-top:36px;
 	}
 
 	h3 {
@@ -121,7 +128,11 @@
 .wrap-block-collapsed {
 	.reference-collapsed-info {
 		border-top: 1px solid #EEEEEE;
-		display: none;
+		// display: none;
+		visibility: hidden;
+		opacity: 0;
+		transition: visibility 0s, opacity 0.5s linear;
+		height: 0;
 	}
 	.reference-collapsed-title {
 		display: flex;
@@ -142,7 +153,11 @@
 	&.is-active {
 		.reference-collapsed-info {
 			margin-top: 12px;
-			display: block;
+			// display: block;
+			visibility: visible;
+			opacity: 1;
+			height: auto;
+			transition: visibility 1s, opacity 0.5s linear;
 		}
 		.collapse-down {
 			display: none;
@@ -153,16 +168,5 @@
 		.console-block {
 			display: block;
 		}
-	}
-}
-
-.sidebar-nav {
-	.sidebar-category {
-		opacity: 0.64;
-		margin-top: 12px;
-		margin-bottom: 0;
-	}
-	li {
-		max-height: 26px;
 	}
 }

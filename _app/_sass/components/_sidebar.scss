@@ -1,33 +1,7 @@
 /* Sidebar */
 
 .sidebar {
-  background: $softgrey;
   padding: 32px 0px;
-  border-right: 1px solid #f9f9f9;
-  .is-current {
-    border-left: 2px solid $guides-grey;
-    padding-left: 8px;
-  }
-}
-
-
-.list--level1, .list--level2, .list--level3 {
-   @include ellipsis();
-}
-
-
-.sidebar-nav {
-    transition: left 0.3s ease-in-out;
-    overflow-y: auto;
-    overflow-x: hidden;
-    position: fixed;
-    top: 330px;
-    left: 0;
-    bottom: 0;
-    width: calc(16.6667% - 16px);
-    &.is-scrolled {
-      top: 0;
-    }
 }
 
 .scrollable-sidebar{
@@ -54,4 +28,15 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   overflow: hidden;
+}
+
+
+.sidebar-nav {
+  max-width: 16.6667%;
+
+  .sidebar-category {
+    opacity: 0.64;
+    margin-top: 12px;
+    margin-bottom: 0;
+  }
 }

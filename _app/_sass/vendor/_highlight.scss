@@ -20,6 +20,9 @@
 .content-guide{
   .highlighter-rouge {
     max-width: 66.6666%;
+    @media (max-width: $layout-tablet) {
+      max-width: unset;
+    }
   }
 }
 

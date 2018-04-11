@@ -1,0 +1,95 @@
+//Colors for sections
+$cartovl-c: #1785fb;
+$cartojs-c: #00B9BF;
+$pythonsdk-c: #FF990B;
+$mobilesdk-c: #8264C5;
+$cartoframes-c: #1FAC06;
+$torquejs-c: #D111A7;
+$authapi-c: #67BE57;
+$sqlapi-c: #4A97D0;
+$mapsapi-c: #D5AC3B;
+$importapi-c: #11A2B8;
+$dataservicesapi-c: #A05DA6;
+$onpremise-c: #DB8611;
+$dataobservatory-c: #5300CC;
+$fundamentals-c:  #1FAC06;
+$tools-c: #1FAC06;
+$docs-grey: #747D82;
+
+// Array of colors
+$dc-colors: (
+"carto-vl": $cartovl-c,
+"carto-js": $cartojs-c,
+"python-sdk": $pythonsdk-c,
+"mobile-sdk": $mobilesdk-c,
+"carto-frames": $cartoframes-c,
+"torque-js": $torquejs-c,
+"auth-api": $authapi-c,
+"sql-api":$sqlapi-c,
+"maps-api": $mapsapi-c,
+"import-api": $importapi-c,
+"data-services-api": $dataservicesapi-c,
+"on-premise": $onpremise-c,
+"data-observatory": $dataobservatory-c,
+"fundamentals":  $fundamentals-c,
+"tools": $tools-c,
+"DocsGrey": $docs-grey
+);
+
+
+
+
+@each $name, $dc-color in $dc-colors {
+    .dc-#{$name} {
+    	.is-colored {
+    		color:  #{$dc-color};
+		}
+		.is-semibold-colored {
+			color: #{$dc-color};
+			font-weight: 600;
+			text-decoration: none;
+		}
+    	.is-currentBlack .is-colored {
+    			color: $black;
+    		}
+    	section {
+    		a {
+    			color: #{$dc-color};
+			}
+			
+			a.is-sidebar {
+				color: #2e3c43 !important;
+			}
+    		
+    		.buttonLink svg path {
+    			fill: #{$dc-color};
+    		}
+    	}
+	}
+
+
+	.dc-#{$name} {
+		&.docs-reference {
+			.content {
+				a {
+					color: #{$dc-color};
+				}
+				.clip svg g {
+					fill: #{$dc-color};
+				}
+				code {
+					// @include transparentBackgroundColorMixin(0.08, #{$dc-color});
+				}
+			}
+		}
+
+		&.docs-guide {
+			.content-guide {
+				a {
+					color: #{$dc-color};
+				}
+			}
+		}
+
+	}
+}
