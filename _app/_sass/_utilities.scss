@@ -60,6 +60,10 @@
   position: relative;
 }
 
+.u-noscroll{
+  overflow: hidden;
+}
+
 .u-horizontal-scroll {
   overflow-x: scroll;
   -webkit-overflow-scrolling: touch;
