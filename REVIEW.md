@@ -13,11 +13,12 @@
 - [ ] Change repo name
 
 
-# CARTO.js
+# CARTO.js ---
 
 - Remove all the references to the internal, alpha, or beta release.
 
     - [ ] Change this on the repo and make a PR.
+    - [ ] Glossary: ajax, 
 
 - Remove all the references to the v4 on the contents.
 
