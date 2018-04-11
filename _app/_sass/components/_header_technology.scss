@@ -38,6 +38,7 @@
   justify-content: space-between;
   display: none;
   align-items: flex-start;
+  min-height: 76px;
   border-bottom: 1px solid #EEEEEE;
   .stickyBar-left {
     display: flex;
@@ -45,12 +46,12 @@
       margin-top: -4px;
     }
   }
+  .stickyBar--padding {
+    padding-top: 8px;
+  }
   .stickyBar-list {
     display: -webkit-box;
     margin-top: -4px;
-  }
-  .stickyBar-right {
-    padding-top: 8px;
   }
   &.Navbar--fixed.is-active {
     display: flex;

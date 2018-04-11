@@ -1,8 +1,11 @@
 <nav class="stickyBar js-Navbar js-stickyBar is-bgWhite">
 	<div class="stickyBar-left ">
+		{% unless tech_info.icon_path == empty %}
 		<a href="{{ site.baseurl }}/{{tech_info.slug }}"><img src="{{tech_info.icon_path | prepend: site.baseurl}}" class="u-rspace--12"></a>
-		<div class="stickyBar-left--inner">
+		{% endunless %}
+		<div class="stickyBar-left--inner {% unless tech_info.sub_navbar %}stickyBar--padding{% endunless %}">
 			<a href="{{ site.baseurl }}/{{tech_info.slug }}" class="title is-subtitle is-colored u-noUnderline">{{tech_info.header_title}}</a>
+			{% if tech_info.sub_navbar %}
 			<ul class="stickyBar-list">
 	            <!-- OVERVIEW TAB -->
 	            {% assign o_tag = include.tech | prepend: '/' | append: '/'%}
@@ -56,12 +59,13 @@
 	            </li>
 	            {% endif %}
 	          </ul>
+	          {% endif %}
           </div>
 	</div>
 
 	
-	<div class="stickyBar-right ">
-      <ul class="stickyBar-list ">
+	<div class=".stickyBar--padding">
+      <ul class="stickyBar-list">
         <li class="Dropdown js-Dropdown u-rspace--24">
           <a href="{{site.baseurl}}/" class="title is-regular is-small is-txtBaseGrey js-Dropdown-target">
             Docs
