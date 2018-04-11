@@ -36,3 +36,14 @@
 	flex-grow: 1;
 	margin-right: 8px;
 }
+
+.overview-rerferenceAsset {
+	.highlighter-rouge {
+		margin: 0;
+		overflow: scroll;
+		height: 390px;
+	}
+	.highlight {
+		margin: 0;
+	}
+}
