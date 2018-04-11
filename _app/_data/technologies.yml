@@ -36,13 +36,13 @@
   priority: 5
 -
   slug: carto-vl
-  overview_name: CartoVL
+  overview_name: CARTO VL
   overview_text: 
-    - CartoVL is a JavaScript library that interacts with different CARTO APIs to build custom apps leveraging vector rendering.
-    - To understand the fundamentals of CARTO.js, [read the guides]({{site.baseurl}}/carto-vl/guides/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/renderer-prototype) in Github and contribute. Otherwise, view [examples]({{site.baseurl}}/carto-vl/examples/), read the [full reference API]({{site.baseurl}}/carto-vl/reference/), or find different [support options]({{site.baseurl}}/carto-vl/support/).
+    - CARTO VL is a JavaScript library that interacts with different CARTO APIs to build custom apps leveraging vector rendering.
+    - To understand the fundamentals of CARTO VL, [read the guides]({{site.baseurl}}/carto-vl/guides/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/carto-vl) in Github and contribute. Otherwise, view [examples]({{site.baseurl}}/carto-vl/examples/), read the [full reference API]({{site.baseurl}}/carto-vl/reference/), or find different [support options]({{site.baseurl}}/carto-vl/support/).
   icon_path: '/img/icons/carto-vl.svg'
-  header_title: CartoVL
-  header_subtitle: CartoVL is a JavaScript library to create custom location intelligence applications over vector rendering.
+  header_title: CARTO VL
+  header_subtitle: CARTO VL is a JavaScript library to create custom location intelligence applications over vector rendering.
   sub_navbar: true
   overview: true
   guide: true
