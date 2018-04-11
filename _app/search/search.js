@@ -10,6 +10,8 @@ var idx = lunr(function () {
 });
 
 function search(searchTerm){
+    if (!searchTerm)
+        return []
     return idx.search(searchTerm);
 }
 
@@ -23,9 +25,21 @@ function resultElementToData(resultElement){
 
 function resultArrayToDataArray(resultArray){
     var result = []
+    if(!resultArray)
+        return result
     for (i=0; i<resultArray.length; i++){
         var resultElement = resultArray[i]
         result.push(resultElementToData(resultElement))
     }
     return result;
+}
+
+function searchQuery(){
+    var items = location.search.substr(1).split("&");
+    for(i=0; i<items.length; i++){
+        getElement = items[i].split("=");
+        if (getElement[0] == "query")
+            return (decodeURIComponent(getElement[1]))
+    }
+    return null;
 }
