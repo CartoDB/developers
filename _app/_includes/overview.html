@@ -63,8 +63,11 @@
       </div>
       <div class="grid-cell grid-cell--col1">
       </div>
-      <div class="grid-cell grid-cell--col5">
-        <img src="{{site.baseurl}}/img/assets/{{tech_info.slug}}/reference-1.png" alt="">
+      <div class="grid-cell grid-cell--col5 overview-rerferenceAsset">
+        {% if tech_info.slug == 'carto-js'%}
+            {% capture item_section %} {% include_absolute img/assets/{{tech_info.slug}}/reference.md %}{% endcapture %}
+          {{ item_section | liquify | markdownify }}
+        {% endif %}
       </div>
     </div>
 </section>
