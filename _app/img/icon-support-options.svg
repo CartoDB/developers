@@ -1,0 +1,12 @@
+<svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Image">
+            <rect id="Img" x="0" y="0" width="48" height="48"></rect>
+            <g id="Safety-Buoy" transform="translate(1.000000, 1.000000)" stroke="#2E3C43" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+                <path d="M13.438,26 L0,26 L0,20 L13.406,20 M26,32.532 L26,46 L20,46 L20,32.532 M32.532,20 L46,20 L46,26 L32.5,26 M20,13.436 L20,0 L26,0 L26,13.468" id="Shape"></path>
+                <path d="M30.07106,15.92892 C33.9763,19.83416 33.9763,26.16582 30.07106,30.07106 C26.16582,33.9763 19.83416,33.9763 15.92892,30.07106 C12.02368,26.16582 12.02368,19.83416 15.92892,15.92892 C19.83416,12.02368 26.16582,12.02368 30.07106,15.92892" id="Shape"></path>
+                <path d="M26,2.214 C35.196,3.53 42.47,10.802 43.786,20 M2.21,20 C3.528,10.802 10.8,3.53 20,2.214 M20,43.788 C10.8,42.474 3.528,35.2 2.21,26 M43.786,26 C42.472,35.198 35.196,42.474 26,43.788" id="Shape"></path>
+            </g>
+        </g>
+    </g>
+</svg>
