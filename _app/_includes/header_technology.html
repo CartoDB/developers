@@ -5,7 +5,7 @@
     <div class="grid u-wideMargin">
       <div class="grid-cell grid-cell--col10 u-noPadding">
         {% include breadcrumb_technology.html tech_info = tech_info %}
-        <div class="headerTechnology-title u-vspace--8">
+        <div class="u-flex u-alignCenter u-vspace--8">
           {% unless tech_info.icon_path == empty %}
           <a href="{{ site.baseurl | prepend: tech_slug }}"><img src="{{tech_info.icon_path | prepend: site.baseurl}}" class="u-rspace--12"></a>
           {% endunless %}

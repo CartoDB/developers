@@ -3,19 +3,9 @@
 
 .headerTechnology {
   padding: 20px 0 0 0;
-  border-bottom: 1px solid #dedede;
   background: #f9f9f9;
 }
 
-.headerTechnology-title {
-  display: flex;
-  align-items: center;
-}
-
-.breadcrumbTechnology {
-  display: flex;
-  align-items: center;
-}
 .breadcrumbTechnology-item {
   display: flex;
   align-items: center;
@@ -31,7 +21,6 @@
     }
   }
 }
-
 
 .stickyBar {
   padding: 16px 24px 0 8px;
