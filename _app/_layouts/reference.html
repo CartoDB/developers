@@ -3,12 +3,15 @@
 
   {% include head.html %}
 
-  <body class="">
+  {% assign tech = page.path | split: '/' | first %}
+  <body class="dc-{{tech}} docs-reference">
    {% include header.html %}
 
    <div class="grid grid-wrapper">
     {{content}}
    </div>
+
+   {% include footer.html %}
     
     <!-- build:js(.tmp) {{ site.baseurl }}/js/vendor.js -->
     <script src="{{site.baseurl}}/js/vendor/jquery-min.js"></script>

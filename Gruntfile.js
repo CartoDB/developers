@@ -6,6 +6,8 @@ module.exports = function (grunt) {
   require('jit-grunt')(grunt, {
     useminPrepare: 'grunt-usemin'
   })
+
+  var env = grunt.option('target') || 'development';
   
   grunt.initConfig({
 
@@ -50,6 +52,10 @@ module.exports = function (grunt) {
 
       'mobilesdk-preclone': require('./grunt-tasks/mobile-sdk/clean-preclone'),
       'mobilesdk-postclone': require('./grunt-tasks/mobile-sdk/clean-postclone'),
+
+      'onpremise-preclone': require('./grunt-tasks/on-premise/clean-preclone'),
+      'onpremise-postclone': require('./grunt-tasks/on-premise/clean-postclone'),
+      'onpremise-index': require('./grunt-tasks/on-premise/clean-index'),
 
       'pythonsdk-preclone': require('./grunt-tasks/python-sdk/clean-preclone'),
       'pythonsdk-postclone': require('./grunt-tasks/python-sdk/clean-postclone'),
@@ -103,6 +109,8 @@ module.exports = function (grunt) {
       'mapsapi-copy': require('./grunt-tasks/maps-api/copy'),
 
       'mobilesdk-copy': require('./grunt-tasks/mobile-sdk/copy'),
+
+      'onpremise-copy': require('./grunt-tasks/on-premise/copy'),
 
       'sqlapi-copy': require('./grunt-tasks/sql-api/copy'),
 
@@ -160,6 +168,12 @@ module.exports = function (grunt) {
 
       'mobilesdk-gitclone': require('./grunt-tasks/mobile-sdk/shell-gitclone'),
 
+      'onpremise-gitclone': require('./grunt-tasks/on-premise/shell-gitclone'),
+      'onpremise-gitclone-dev': require('./grunt-tasks/on-premise/shell-gitclone-dev'),
+      'onpremise-convertformat': require('./grunt-tasks/on-premise/shell-convertformat'),
+      'onpremise-remove': require('./grunt-tasks/on-premise/shell-remove'),
+
+
       'pythonsdk-gitclone': require('./grunt-tasks/python-sdk/shell-gitclone'),
       'pythonsdk-convertformat': require('./grunt-tasks/python-sdk/shell-convertformat'),
 
@@ -175,6 +189,8 @@ module.exports = function (grunt) {
 
       'cartojs-dist': require('./grunt-tasks/carto-js/string-replace-dist'),
       'cartojs-examples': require('./grunt-tasks/carto-js/string-replace-examples'),
+
+      'onpremise-img': require('./grunt-tasks/on-premise/string-replace-img'),
     },
 
     useminPrepare: require('./grunt-tasks/main/useminPrepare'),
@@ -199,9 +215,9 @@ module.exports = function (grunt) {
   grunt.registerTask('cartovldoc', [
     'clean:cartovl-preclone',
     'shell:cartovl-gitclone',
-    'shell:cartovl-gitclone-wiki',
+    // 'shell:cartovl-gitclone-wiki',
     'copy:cartovl-copy',
-    'concat:cartovl-concat-wiki',
+    // 'concat:cartovl-concat-wiki',
     'shell:cartovl-doc',
     'string-replace:cartogs-examples',
     'copy:cartovl-copy-examples',
@@ -273,6 +289,31 @@ module.exports = function (grunt) {
     'clean:mobilesdk-postclone'
   ])
 
+/* ONPREMISE TASK ROUTINE */
+  grunt.registerTask('onpremisedoc', function (target) {
+    if (env =='development') {
+      grunt.task.run([
+        'clean:onpremise-preclone',
+        'shell:onpremise-gitclone-dev',
+        'shell:onpremise-convertformat',
+        'shell:onpremise-remove',
+        'string-replace:onpremise-img',
+        'clean:onpremise-index',
+        'clean:onpremise-postclone'
+      ])
+    } else {
+      grunt.task.run([
+        'clean:onpremise-preclone',
+        'shell:onpremise-gitclone',
+        'shell:onpremise-convertformat',
+        'shell:onpremise-remove',
+        'string-replace:onpremise-img',
+        'clean:onpremise-index',
+        'clean:onpremise-postclone'
+      ])
+    }
+  })
+
 /* PYTHON SDK TASK ROUTINE */
   grunt.registerTask('pythonsdkdoc', [
     'clean:pythonsdk-preclone',
@@ -322,6 +363,7 @@ module.exports = function (grunt) {
   'importapidoc',
   'mapsapidoc',
   'mobilesdkdoc',
+  'onpremisedoc',
   'pythonsdkdoc',
   'sqlapidoc',
   'torquejsdoc',
@@ -358,6 +400,7 @@ module.exports = function (grunt) {
       'clean:dist',
       'copy:hangar',
       'copy:dist',
+      'folder_list',
       'shell:development',
       'string-replace:cartojs-dist',
       'concurrent:server',

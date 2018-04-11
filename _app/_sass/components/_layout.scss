@@ -10,9 +10,9 @@
   color: $guides-grey;
 }
 
-.header-DC {
+/*.margin-negative{
   margin-bottom: -140px;
-}
+}*/
 
 .Subnavbar-header {
   background-color: $white;
@@ -69,12 +69,18 @@ header .Navbar .Navbar-link {
   color: #fff;
 }
 
-.Navbar-link {
-  color: $docs-green;
-}
+// .Navbar-link {
+//   color: $docs-green;
+// }
 
 .Navbar-link:hover {
   color: #555;
+  text-decoration: none !important;
+}
+
+.menu-subhome .Navbar-link:hover {
+  color: #555 !important;
+  text-decoration: none !important;
 }
 
 .menu-subhome li {
@@ -129,12 +135,6 @@ header .Navbar .Navbar-link {
 
 .is-BaseRed {
   background-color: #FF583E;
-}
-
-.html-sample {
-  margin: -23px 0 0 0;
-  height: 450px;
-  overflow-y: scroll;
 }
 
 #errors-table .error,
@@ -246,6 +246,9 @@ color:$docs-green;
     display: flex;
     align-items: left;
   }
+  @media (max-width: $layout-tablet) {
+    display: none;
+  }
 }
 
 .is-bold {
@@ -253,14 +256,6 @@ color:$docs-green;
 }
 
 /* Rectangle: */
-
-.is-BorderTop {
-  border-top: 1px solid rgba(0, 0, 0, 0.12);
-}
-
-.is-BorderBottom {
-  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
-}
 
 
 .is-txtSoftGrey {
@@ -282,4 +277,8 @@ color:$docs-green;
 
 .is-txtCenter {
   text-align: center;
+}
+
+.is-middle {
+  font-size:14px;
 }

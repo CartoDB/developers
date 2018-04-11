@@ -40,11 +40,14 @@
 
 .u-auto {
     width: auto;
-    max-width: initial;
+    max-width: 100vw;
 }
 
 .u-wideMargin {
   margin-left: 16.6667%;
+  @media (max-width: $layout-tablet) {
+    margin-left: 10px;
+  }
 }
 
 .u-flex--ColumnCenter {
@@ -55,4 +58,26 @@
 
 .u-relative {
   position: relative;
+}
+
+.u-horizontal-scroll {
+  overflow-x: scroll;
+  -webkit-overflow-scrolling: touch;
+  &::-webkit-scrollbar { 
+    display: none; 
+  }
+}
+
+.u-noUnderline {
+  &:hover {
+    text-decoration: none;
+  }
+}
+
+.is-BorderTop {
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.is-BorderBottom {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
 }
