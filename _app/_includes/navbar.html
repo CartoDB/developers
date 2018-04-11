@@ -48,6 +48,8 @@
     </ul>
   </div>
 
+<!-- End Navbar mobile -->
+
   <div class="Navbar-buttonMenu desktopTablet--flex">
       <ul class="Navbar-list">
         <li class="Navbar-item Dropdown js-Dropdown">
@@ -85,8 +87,15 @@
           </div>
         </li>
         <li><a class="title is-small is-txtWhite is-regular" href="https://carto.com/pricing/"><span>Request API Key</span></a></li>
+        <li><span class="is-txtWhite search-icon js-display-search">{% include icons/search.svg %}</span></li>
       </ul>
   </div>
 
-  <!-- End Navbar mobile -->
 </nav>
+
+<div class="search-modal">
+  <span class="close-button js-hide-search">{% include icons/cross.svg %}</span>
+  <form action="/documentation/search" method="get">
+    <input type="text" name="query" class="input search-box" placeholder="Search...">
+  </form>
+</div>

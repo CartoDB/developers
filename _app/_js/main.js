@@ -98,4 +98,30 @@ $(document).ready(function () {
         });
     });
 
+    //Search navbar
+    function displaySearchModal(){
+        $(".search-modal").addClass("show");
+        $("body").addClass("u-noscroll");
+    }
+
+    function hideSearchModal(){
+        $(".search-modal").removeClass("show");
+        $("body").removeClass("u-noscroll");
+    }
+
+    $('.js-display-search').on('click', function(){
+        displaySearchModal();
+    });
+
+    $(".js-hide-search").on('click', function(){
+        hideSearchModal();
+    })
+
+    $(document).keyup(function(e) {
+        if (e.keyCode == 27) {
+            hideSearchModal();
+       }
+   });
+   
+
 });

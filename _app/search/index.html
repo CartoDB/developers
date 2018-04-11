@@ -18,20 +18,20 @@ title: Search Result
     <ul class="Search-result">
         <% _.each(results, function(result) { %>
             <% console.log(result) %>
-        <li class="Search-result Row Row--bBottom Grid-inner Grid-inner--nopadding">
-            <div class="grid u-tspace--20 u-tspace--16--mobile">
-            <div class="grid-cell--col3 grid-cell--col12--mobile u-tspace--8 u-tspace--0--mobile">
-                <div class="u-flex align-in-center">
-                <img class="desktop u-rspace--20 category-image" width="24" src="{{site.baseurl}}/img/icon-<%= result.technology %>.svg"/>
-                <p class="title is-regular is-small is-textGrey uppercase"><%= result.type %></p>
+            <li class="Search-result Row Row--bBottom Grid-inner Grid-inner--nopadding">
+                <div class="grid u-tspace--20 u-tspace--16--mobile">
+                <div class="grid-cell--col3 grid-cell--col12--mobile u-tspace--8 u-tspace--0--mobile">
+                    <div class="u-flex align-in-center">
+                    <img class="desktop u-rspace--20 category-image" width="24" src="{{site.baseurl}}/img/icon-<%= result.technology %>.svg"/>
+                    <p class="title is-regular is-small is-textGrey uppercase"><%= result.type %></p>
+                    </div>
                 </div>
-            </div>
-            <div class="grid-cell--col9 grid-cell--col12--mobile u-vspace--24 u-vspace--16--mobile">
-                <a href="<%= result.url %>" class="title is-regular is-subtitle u-linkDocsGreen"><%= result.title %></a>
-                <p class="text is-regular is-caption is-textGrey"><%= result.content.substring(0, 200) %></p>
-            </div>
-            </div>
-        </li>
+                <div class="grid-cell--col9 grid-cell--col12--mobile u-vspace--24 u-vspace--16--mobile">
+                    <a href="<%= result.url %>" class="title is-regular is-subtitle u-linkDocsGreen"><%= result.title %></a>
+                    <p class="text is-regular is-caption is-textGrey"><%= result.content.substring(0, 200) %></p>
+                </div>
+                </div>
+            </li>
         <% }); %>
     </ul>
 </script>
