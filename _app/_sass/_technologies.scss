@@ -60,16 +60,18 @@ $dc-colors: (
 
 
 	.dc-#{$name} {
-
-
 		&.docs-reference {
+      .type-string,
+      .type-number {
+        color: #{$dc-color};
+      }
+
       .menu-content {
         .menu-item.active {
           color: #{$dc-color};
         }
       }
 
-			.content {
 				a {
 					color: #{$dc-color};
 				}
@@ -79,10 +81,20 @@ $dc-colors: (
 				}
 
 				code {
-          // background-color: rgba(#{$dc-color}, 0.08);
           color: #{$dc-color};
+          overflow: scroll;
 				}
 			}
+
+      .endpoint-wrap {
+        > span {
+          color: #{$dc-color};
+        }
+      }
+
+      .endpoint-wrap--url {
+        color: #{$dc-color};
+      }
 		}
 
 		&.docs-guide {

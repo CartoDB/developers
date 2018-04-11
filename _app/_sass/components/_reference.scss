@@ -80,6 +80,7 @@
 }
 
 .content-reference {
+
   	.content-reference-title {
   		display: flex;
     	align-items: center;
@@ -166,6 +167,24 @@
 		}
 		.console-block {
 			display: block;
+		}
+	}
+}
+
+// Redoc styles
+.docs-reference {
+	.content,
+	.middlePanel,
+	.api-content {
+		ol,
+		ul {
+			margin: 24px 16px;
+			padding-left: 0;
+			list-style: disc;
+
+			li > h1 {
+				padding-bottom: 16px;
+			}
 		}
 	}
 }
