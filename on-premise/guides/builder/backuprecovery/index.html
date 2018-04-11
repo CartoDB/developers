@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-20934186-25"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'UA-20934186-25');
+  </script>
+
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>On-premise - Builder/backuprecovery</title>
+  
+  
+
+  <meta name="description" content="It is possible (and strongly recommended) to perform periodical backups">
+  <link rel="stylesheet" href="/documentation/css/main.e3af8c7a.css">
+  <link rel="canonical" href="https://carto.com/documentation/on-premise/guides/builder/backuprecovery/">
+  <link rel="alternate" type="application/rss+xml" title="Documentation — CARTO" href="https://carto.com/documentation/feed.xml">
+
+  <meta property="og:title" content="On-premise - Builder/backuprecovery — Documentation — CARTO"/>
+  <meta property="og:description" content="It is possible (and strongly recommended) to perform periodical backups">
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="https://carto.com/documentation/on-premise/guides/builder/backuprecovery/"/>
+<!--   <meta property="og:image" content="/documentation/img/carto-icon.png"/> -->
+  <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700' rel='stylesheet' type='text/css'>
+  <link href='https://fonts.googleapis.com/css?family=Montserrat:400,500,600,700' rel='stylesheet' type='text/css'>
+  <link href='https://fonts.googleapis.com/css?family=Overpass+Mono:300,400,600,700' rel='stylesheet' type='text/css'>
+  
+</head>
+
+  
+  <body class="dc-on-premise docs-guide">
+   <header class="header js-Header is-bgBaseGrey">
+
+  <nav class="Navbar Navbar-DC js-Navbar grid-cell grid-cell--col8 u-wideMargin is-bgBaseGrey">
+  <div class="Navbar-inner">
+    <div class="Navbar-header">
+      <a class="Logo js-Navbar-logo u-rspace--40" href="/documentation/">
+        <div class="Logo--negative">
+          <img src="/documentation/img/logo-developer-center.60fdcb3a.svg" class="u-rspace--4">
+        </div>
+        <div class="Logo--positive">
+          <svg width="92" height="36" viewBox="0 0 92 36" xmlns="http://www.w3.org/2000/svg"><g fill="#162945" fill-rule="evenodd"><path d="M74 36c9.94 0 18-8.06 18-18S83.94 0 74 0 56 8.06 56 18s8.06 18 18 18z" fill-opacity=".1"/><path d="M6.253 23.982c2.514 0 3.968-1.1 5.045-2.592l-2.384-1.705c-.685.836-1.388 1.394-2.58 1.394-1.6 0-2.726-1.346-2.726-3.068v-.033c0-1.674 1.126-3.05 2.726-3.05 1.094 0 1.846.54 2.5 1.344l2.383-1.854c-1.013-1.394-2.515-2.378-4.85-2.378-3.462 0-6.01 2.624-6.01 5.97v.033c0 3.427 2.63 5.937 5.896 5.937zm10.48-.23h3.314l.816-2.066h4.425l.817 2.066H29.5L24.636 12.19h-3.053l-4.85 11.562zm5.06-4.543l1.29-3.248 1.275 3.247h-2.564zM35.67 23.75h3.168v-3.477h1.404l2.302 3.477h3.642L43.46 19.75c1.42-.606 2.35-1.77 2.35-3.542v-.033c0-1.13-.343-2-1.012-2.673-.768-.77-1.976-1.23-3.723-1.23H35.67v11.48zm3.168-5.97v-2.77h2.09c1.045 0 1.714.458 1.714 1.376v.033c0 .838-.637 1.362-1.698 1.362h-2.106zm16.423 5.97h3.168V15.06h3.43v-2.788h-10.01v2.788h3.413v8.692zM74 24c3.314 0 6-2.686 6-6s-2.686-6-6-6-6 2.686-6 6 2.686 6 6 6z"/></g></svg>
+        </div>
+      </a>
+      <div class="Navbar-buttonMenu js-Navbar-button">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>  
+      </div>
+  </div>
+
+<!--Navbar mobile -->
+  <div class="NavbarMobile js-Navbar js-Navbar-mobile">
+    <ul class="NavbarMobile-collapse js-ScrollbarY">
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/" class="Navbar-link">
+          <span class="title u-negative">Overview</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/guides/quickstart/" class="Navbar-link">
+          <span class="title u-negative">Guides</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/reference/" class="Navbar-link">
+          <span class="title u-negative">Reference</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/examples/" class="Navbar-link">
+          <span class="title u-negative">Examples</span>
+        </a>
+      </li>
+      <li class="Navbar-item">
+        <a href="/documentation/carto-js/support/" class="Navbar-link">
+          <span class="title u-negative">Support</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <div class="Navbar-buttonMenu desktopTablet--flex">
+      <ul class="Navbar-list">
+        <li class="Navbar-item Dropdown js-Dropdown">
+          <a href="/documentation/" class="Navbar-link title is-regular is-small js-Dropdown-target">
+            Docs
+            <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+              <polygon id="Chevron" fill="#FFFFFF" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon>
+            </svg>
+          </a>
+          <div class="Dropdown-inner Dropdown--2columns js-Dropdown-inner">
+            <ul class="grid">
+              
+              
+                
+              
+                
+                  <li class="Dropdown-divisor text is-small grid-cell--col12"><span>Libraries</span></li>
+                  
+                  
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/carto-vl/" class="Dropdown-link text is-small u-linkDocsGreen ">CartoVL</a></li>
+                  
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/python-sdk/" class="Dropdown-link text is-small u-linkDocsGreen ">Python SDK</a></li>
+                  
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/carto-js/" class="Dropdown-link text is-small u-linkDocsGreen ">CARTO.js</a></li>
+                  
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/mobile-sdk/" class="Dropdown-link text is-small u-linkDocsGreen ">Mobile SDK</a></li>
+                  
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/carto-frames/" class="Dropdown-link text is-small u-linkDocsGreen ">CARTOFrames</a></li>
+                  
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/torque-js/" class="Dropdown-link text is-small u-linkDocsGreen ">Torque.js</a></li>
+                  
+                
+              
+                
+                  <li class="Dropdown-divisor text is-small grid-cell--col12"><span>API</span></li>
+                  
+                  
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/auth-api/" class="Dropdown-link text is-small u-linkDocsGreen ">Auth API</a></li>
+                  
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/import-api/" class="Dropdown-link text is-small u-linkDocsGreen ">Import API</a></li>
+                  
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/sql-api/" class="Dropdown-link text is-small u-linkDocsGreen ">SQL API</a></li>
+                  
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/data-services-api/" class="Dropdown-link text is-small u-linkDocsGreen ">Data Services API</a></li>
+                  
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/maps-api/" class="Dropdown-link text is-small u-linkDocsGreen ">Maps API</a></li>
+                  
+                
+              
+                
+                  <li class="Dropdown-divisor text is-small grid-cell--col12"><span></span></li>
+                  
+                  
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/data-observatory/" class="Dropdown-link text is-small u-linkDocsGreen ">Data Observatory</a></li>
+                  
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/tools/" class="Dropdown-link text is-small u-linkDocsGreen ">Tools</a></li>
+                  
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/on-premise/" class="Dropdown-link text is-small u-linkDocsGreen is-active">On-premise</a></li>
+                  
+                
+              
+            </ul>
+          </div>
+        </li>
+    
+        <li class="Navbar-item Dropdown js-Dropdown">
+          <a href="/documentation/fundamentals/" class="Navbar-link title is-regular is-small js-Dropdown-target">
+            Fundamentals
+            <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"> <polygon id="Chevron" fill="#FFFFFF" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon> </svg>
+          </a>
+          <div class="Dropdown-inner js-Dropdown-inner">
+            <ul>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/getting-started/">Getting started</a>
+                </li>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/components/">Components</a>
+                </li>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/authorization/">Authorization</a>
+                </li>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/flavors/">Flavors</a>
+                </li>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/limits/">Limits</a>
+                </li>
+              
+            </ul>
+          </div>
+        </li>
+        <li><a class="title is-small is-txtWhite is-regular" href="https://carto.com/pricing/"><span>Request API Key</span></a></li>
+      </ul>
+  </div>
+
+  <!-- End Navbar mobile -->
+</nav>
+
+  
+     
+      
+<nav class="stickyBar js-Navbar js-stickyBar is-bgWhite">
+	<div class="stickyBar-left ">
+		<a href="/documentation/on-premise"><img src="/documentation/img/icons/on-premise.68cdd24a.svg" class="u-rspace--12"></a>
+		<div class="stickyBar-left--inner">
+			<a href="/documentation/on-premise" class="title is-subtitle is-colored u-noUnderline">On-premise</a>
+			<ul class="stickyBar-list">
+	            <!-- OVERVIEW TAB -->
+	            
+	            <li class="u-rspace--24 ">
+	              <a href="/documentation/on-premise/" class="title is-small is-regular is-colored">Overview</a>
+	            </li>
+	            <!-- GUIDES TAB -->
+	            
+	              
+	              
+	                  
+	                  
+	                  
+	                  <li class="u-rspace--24 is-currentBlack">
+	                    <a href="/documentation/on-premise/guides/builder/backuprecovery" class="title is-small is-regular is-colored">Guides BUILDER</a>
+	                  </li>
+	              
+	                  
+	                  
+	                  
+	                  <li class="u-rspace--24 ">
+	                    <a href="/documentation/on-premise/guides/lds/backuprecovery" class="title is-small is-regular is-colored">Guides LDS</a>
+	                  </li>
+	              
+	            
+
+	            <!-- REFERENCE TAB -->
+	            
+
+	            <!-- EXAMPLES TAB -->
+	            
+	            
+	            
+	            <!-- SUPPORT TAB -->
+	            
+	          </ul>
+          </div>
+	</div>
+
+	
+	<div class="stickyBar-right ">
+      <ul class="stickyBar-list ">
+        <li class="Dropdown js-Dropdown u-rspace--24">
+          <a href="/documentation/" class="title is-regular is-small is-txtBaseGrey js-Dropdown-target">
+            Docs
+            <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <polygon id="Chevron" fill="#2E3C43" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon>
+</svg>
+          </a>
+          <div class="Dropdown-inner Dropdown--2columns js-Dropdown-inner">
+            <ul class="grid">
+              
+              
+                
+              
+                
+                  <li class="Dropdown-divisor text is-small grid-cell--col12"><span>Libraries</span></li>
+                  
+                  
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/carto-vl/" class="Dropdown-link text is-small u-linkDocsGreen ">CartoVL</a></li>
+                  
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/python-sdk/" class="Dropdown-link text is-small u-linkDocsGreen ">Python SDK</a></li>
+                  
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/carto-js/" class="Dropdown-link text is-small u-linkDocsGreen ">CARTO.js</a></li>
+                  
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/mobile-sdk/" class="Dropdown-link text is-small u-linkDocsGreen ">Mobile SDK</a></li>
+                  
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/carto-frames/" class="Dropdown-link text is-small u-linkDocsGreen ">CARTOFrames</a></li>
+                  
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/torque-js/" class="Dropdown-link text is-small u-linkDocsGreen ">Torque.js</a></li>
+                  
+                
+              
+                
+                  <li class="Dropdown-divisor text is-small grid-cell--col12"><span>API</span></li>
+                  
+                  
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/auth-api/" class="Dropdown-link text is-small u-linkDocsGreen ">Auth API</a></li>
+                  
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/import-api/" class="Dropdown-link text is-small u-linkDocsGreen ">Import API</a></li>
+                  
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/sql-api/" class="Dropdown-link text is-small u-linkDocsGreen ">SQL API</a></li>
+                  
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/data-services-api/" class="Dropdown-link text is-small u-linkDocsGreen ">Data Services API</a></li>
+                  
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/maps-api/" class="Dropdown-link text is-small u-linkDocsGreen ">Maps API</a></li>
+                  
+                
+              
+                
+                  <li class="Dropdown-divisor text is-small grid-cell--col12"><span></span></li>
+                  
+                  
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/data-observatory/" class="Dropdown-link text is-small u-linkDocsGreen ">Data Observatory</a></li>
+                  
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/tools/" class="Dropdown-link text is-small u-linkDocsGreen ">Tools</a></li>
+                  
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/on-premise/" class="Dropdown-link text is-small u-linkDocsGreen is-active">On-premise</a></li>
+                  
+                
+              
+            </ul>
+          </div>
+        </li>
+    
+        <li class="Dropdown js-Dropdown u-rspace--24">
+          <a href="/documentation/fundamentals/" class="title is-regular is-small js-Dropdown-target">
+            Fundamentals
+            <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <polygon id="Chevron" fill="#2E3C43" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon>
+</svg>
+          </a>
+          <div class="Dropdown-inner js-Dropdown-inner">
+            <ul>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/getting-started/">Getting started</a>
+                </li>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/components/">Components</a>
+                </li>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/authorization/">Authorization</a>
+                </li>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/flavors/">Flavors</a>
+                </li>
+              
+                
+                
+                
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen " href="/documentation/fundamentals/limits/">Limits</a>
+                </li>
+              
+            </ul>
+          </div>
+        </li>
+        <li><a class="title is-small is-regular" href="https://carto.com/pricing/"><span>Request API Key</span></a></li>
+      </ul>
+  </div>
+</nav>
+
+
+<div class="headerTechnology is-bgSoftGrey">
+    <div class="grid u-wideMargin">
+      <div class="grid-cell grid-cell--col10 u-noPadding">
+        <ul class="breadcrumbTechnology u-vspace--8">
+  <li class="breadcrumbTechnology-item">
+    <a class="text is-small is-txtSoftGrey" href="/documentation">Developer Center</a>
+  </li>
+  <li class="breadcrumbTechnology-item Dropdown js-Dropdown js-Dropdown-target">
+    <a href="/documentation/on-premise/" class="text is-small is-txtBaseGrey is-semibold js-Dropdown-target">On-premise
+        <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+          <polygon id="Chevron" fill="currentColor" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon>
+        </svg>
+    </a>
+    <div class="Dropdown-inner Dropdown--2columns js-Dropdown-inner">
+      <ul class="grid">
+        
+        
+          
+        
+          
+            <li class="Dropdown-divisor text is-small grid-cell--col12"><span>Libraries</span></li>
+            
+            
+              <li class="Dropdown-item grid-cell--col6"><a href="/documentation/carto-vl/" class="Dropdown-link text is-small u-linkDocsGreen ">CartoVL</a></li>
+            
+              <li class="Dropdown-item grid-cell--col6"><a href="/documentation/python-sdk/" class="Dropdown-link text is-small u-linkDocsGreen ">Python SDK</a></li>
+            
+              <li class="Dropdown-item grid-cell--col6"><a href="/documentation/carto-js/" class="Dropdown-link text is-small u-linkDocsGreen ">CARTO.js</a></li>
+            
+              <li class="Dropdown-item grid-cell--col6"><a href="/documentation/mobile-sdk/" class="Dropdown-link text is-small u-linkDocsGreen ">Mobile SDK</a></li>
+            
+              <li class="Dropdown-item grid-cell--col6"><a href="/documentation/carto-frames/" class="Dropdown-link text is-small u-linkDocsGreen ">CARTOFrames</a></li>
+            
+              <li class="Dropdown-item grid-cell--col6"><a href="/documentation/torque-js/" class="Dropdown-link text is-small u-linkDocsGreen ">Torque.js</a></li>
+            
+          
+        
+          
+            <li class="Dropdown-divisor text is-small grid-cell--col12"><span>API</span></li>
+            
+            
+              <li class="Dropdown-item grid-cell--col6"><a href="/documentation/auth-api/" class="Dropdown-link text is-small u-linkDocsGreen ">Auth API</a></li>
+            
+              <li class="Dropdown-item grid-cell--col6"><a href="/documentation/import-api/" class="Dropdown-link text is-small u-linkDocsGreen ">Import API</a></li>
+            
+              <li class="Dropdown-item grid-cell--col6"><a href="/documentation/sql-api/" class="Dropdown-link text is-small u-linkDocsGreen ">SQL API</a></li>
+            
+              <li class="Dropdown-item grid-cell--col6"><a href="/documentation/data-services-api/" class="Dropdown-link text is-small u-linkDocsGreen ">Data Services API</a></li>
+            
+              <li class="Dropdown-item grid-cell--col6"><a href="/documentation/maps-api/" class="Dropdown-link text is-small u-linkDocsGreen ">Maps API</a></li>
+            
+          
+        
+          
+            <li class="Dropdown-divisor text is-small grid-cell--col12"><span></span></li>
+            
+            
+              <li class="Dropdown-item grid-cell--col6"><a href="/documentation/data-observatory/" class="Dropdown-link text is-small u-linkDocsGreen ">Data Observatory</a></li>
+            
+              <li class="Dropdown-item grid-cell--col6"><a href="/documentation/tools/" class="Dropdown-link text is-small u-linkDocsGreen ">Tools</a></li>
+            
+              <li class="Dropdown-item grid-cell--col6"><a href="/documentation/on-premise/" class="Dropdown-link text is-small u-linkDocsGreen is-active">On-premise</a></li>
+            
+          
+        
+      </ul>
+    </div>
+  </li>
+</ul>
+        <div class="headerTechnology-title u-vspace--8">
+          
+          <a href="/documentation"><img src="/documentation/img/icons/on-premise.68cdd24a.svg" class="u-rspace--12"></a>
+          
+          <a href="/documentation" class="u-noUnderline is-colored"><h1 class="title is-subheader is-colored">On-premise</h1></a>
+          <a class="u-flex u-lspace--12" target="_blank" href="https://github.com/CartoDB/onpremises"><svg height="24" class="octicon octicon-mark-github" viewBox="0 0 16 16" version="1.1" width="24" aria-hidden="true"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg></a>
+        </div>
+        <p class="is-caption is-txtSoftGrey u-vspace--28">CARTO can be installed on a local server, or set of servers, either directly or using our commercial installer.</p>
+      </div>
+      
+      <div class="grid-cell grid-cell--col12 u-noPadding">
+        <div class="Navbar-collapse menu-subhome">
+          <ul class="Navbar-list grid-cell--col10">
+            <!-- OVERVIEW TAB -->
+            
+            <li class="Navbar-item ">
+              <a href="/documentation/on-premise/" class="Navbar-link title is-caption is-regular is-colored">Overview</a>
+            </li>
+            
+            <!-- GUIDES TAB -->
+            
+              
+              
+                  
+                  
+                  
+                  <li class="Navbar-item is-currentBlack">
+                    <a href="/documentation/on-premise/guides/builder/backuprecovery" class="Navbar-link title is-caption is-regular is-colored">Guides BUILDER</a>
+                  </li>
+              
+                  
+                  
+                  
+                  <li class="Navbar-item ">
+                    <a href="/documentation/on-premise/guides/lds/backuprecovery" class="Navbar-link title is-caption is-regular is-colored">Guides LDS</a>
+                  </li>
+              
+            
+            
+            <!-- REFERENCE TAB -->
+            
+
+            <!-- EXAMPLES TAB -->
+            
+            
+            
+            <!-- SUPPORT TAB -->
+            
+          </ul>
+      </div>
+      
+    </div>
+  </div>
+</div>
+  
+</header>
+   
+
+   <div class="grid grid-wrapper u-vspace--48">
+        
+        
+
+
+
+
+<div class="grid-cell grid-cell--col2 sidebar desktopTablet is-bgSoftGrey js-sidebar">
+    <ul class="grid-cell--col2 scrollable-sidebar js-sidebar-inner">
+        
+        <li class="u-vspace--16 title is-middle">GETTINGSTARTED</li>
+        
+            
+        
+            
+        
+            
+            
+            
+            <li class="u-vspace--8 u-lspace--8">
+                    
+                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/on-premise/guides/builder/gettingstarted/architecture/">Architecture</a>
+            </li>
+            
+        
+            
+            
+            
+            <li class="u-vspace--8 u-lspace--8">
+                    
+                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/on-premise/guides/builder/gettingstarted/components/carto-builder/">Carto builder</a>
+            </li>
+            
+        
+            
+            
+            
+            <li class="u-vspace--8 u-lspace--8">
+                    
+                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/on-premise/guides/builder/gettingstarted/components/maps-api/">Maps api</a>
+            </li>
+            
+        
+            
+            
+            
+            <li class="u-vspace--8 u-lspace--8">
+                    
+                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/on-premise/guides/builder/gettingstarted/components/nginx/">Nginx</a>
+            </li>
+            
+        
+            
+            
+            
+            <li class="u-vspace--8 u-lspace--8">
+                    
+                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/on-premise/guides/builder/gettingstarted/components/postgresql/">Postgresql</a>
+            </li>
+            
+        
+            
+            
+            
+            <li class="u-vspace--8 u-lspace--8">
+                    
+                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/on-premise/guides/builder/gettingstarted/components/redis/">Redis</a>
+            </li>
+            
+        
+            
+            
+            
+            <li class="u-vspace--8 u-lspace--8">
+                    
+                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/on-premise/guides/builder/gettingstarted/components/sql-api/">Sql api</a>
+            </li>
+            
+        
+            
+            
+            
+            <li class="u-vspace--8 u-lspace--8">
+                    
+                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/on-premise/guides/builder/gettingstarted/components/varnish/">Varnish</a>
+            </li>
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+        
+        <li class="u-vspace--16 title is-middle">INSTALLING</li>
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+            
+            
+            <li class="u-vspace--8 u-lspace--8">
+                    
+                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/on-premise/guides/builder/installing/installation-multiple-hosts/">Installation multiple hosts</a>
+            </li>
+            
+        
+            
+            
+            
+            <li class="u-vspace--8 u-lspace--8">
+                    
+                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/on-premise/guides/builder/installing/installation/">Installation</a>
+            </li>
+            
+        
+            
+            
+            
+            <li class="u-vspace--8 u-lspace--8">
+                    
+                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/on-premise/guides/builder/installing/pre-installation/">Pre installation</a>
+            </li>
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+        
+        <li class="u-vspace--16 title is-middle">UPGRADING</li>
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+            
+            
+            <li class="u-vspace--8 u-lspace--8">
+                    
+                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/on-premise/guides/builder/upgrading/pre-upgrade/">Pre upgrade</a>
+            </li>
+            
+        
+            
+            
+            
+            <li class="u-vspace--8 u-lspace--8">
+                    
+                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/on-premise/guides/builder/upgrading/upgrade-multiple-hosts/">Upgrade multiple hosts</a>
+            </li>
+            
+        
+            
+            
+            
+            <li class="u-vspace--8 u-lspace--8">
+                    
+                <a class="title is-caption is-txtGuidesGrey is-regular" href="/documentation/on-premise/guides/builder/upgrading/upgrade/">Upgrade</a>
+            </li>
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+        
+    </ul>
+</div>
+
+
+        <div class="grid-cell grid-cell--col8 content-guide grid-cell--col12--tablet is-borderLeft">
+            <div class="u-tspace--32 u-lspace--0--tablet u-lspace--24">
+                <h2 id="backup-and-recovery-with-carto-builder-on-premises">Backup and Recovery with CARTO Builder On-Premises</h2>
+
+<p>It is possible (and strongly recommended) to perform periodical backups
+of CARTO Builder On-Premises. This will allow you to recover both data,
+and configurations, in case of disaster.</p>
+
+<div class="note">
+
+<div class="admonition-title">
+
+Note
+
+</div>
+
+Two scripts have been provided for these tasks. Unless your sudo
+configuration allows you to load commands from onpremises paths loaded,
+these scripts are not going to work properly under sudo. To ensure that
+they work correction, run them directly as root.
+
+</div>
+
+<h3 id="backup">Backup</h3>
+
+<div class="warning">
+
+<div class="admonition-title">
+
+Warning
+
+</div>
+
+This tool will not check if there is enough disk space to host the
+entire backup. The server should have (in the configured backup path) at
+least the same disk space used for the data (the default /data)
+directory.
+
+</div>
+
+<p><strong>carto-builder-backup.rb</strong> - It offers two methods for creating a
+backup: rsync and tar. Backups take everything under CARTO_DATA_PATH
+and store it in CARTO_BACKUP_PATH directory. The script has the
+ability to check if this is a mount point backup; which are done to an
+external drive, e.g network drive.</p>
+
+<p>Backups will be created where the $CARTO_BACKUP_PATH variable has been
+defined in the config file (By default, Builder goes to /backup).
+Depending on the backup method chosen, the following scenarios may
+apply:</p>
+
+<h4 id="rsync">rsync</h4>
+
+<p>If rsync is chosen, there should be a backup directory (e.g
+/backup/production) that will be updated every time that the script is
+run.</p>
+
+<h4 id="tar">tar</h4>
+
+<p>If tar is chosen, there should be a separate tar file every time the
+backup script is run.</p>
+
+<p>By default, backups are not performed automatically. The user is
+responsible for running the backup task periodically in cron, or any
+other method.</p>
+
+<p>The following usage example describes how a backup script is applied:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre></td><td class="rouge-code"><pre>Usage: carto-builder-backup <span class="o">[</span>options]
+    <span class="nt">-c</span>, <span class="nt">--check-mount</span>                Check <span class="k">if </span>backup <span class="nb">dir </span>is a mount point
+    <span class="nt">-r</span>, <span class="nt">--redis-retries</span><span class="o">=</span>val          Retries to check Redis backup completed
+    <span class="nt">-m</span>, <span class="nt">--method</span><span class="o">=</span>val                 Backup method: rsync <span class="o">(</span>default<span class="o">)</span> or <span class="nb">tar</span>
+    <span class="nt">-h</span>                               Shows this message
+</pre></td></tr></tbody></table></code></pre></div></div>
+
+<p>The script does not require any parameters in order to run. By default,
+the script performs a rsync backup in /backup/production.</p>
+
+<h3 id="restore">Restore</h3>
+
+<p><strong>carto-builder-restore-backup.rb</strong> stops all services, takes a backup
+as generated by carto-builder-backup.rb tool, restores it into
+CARTO_DATA_PATH, and starts all services. By default, it tries to keep
+whatever CARTO_DATA_PATH had unless told otherwise. Two different
+inputs can be provided:</p>
+
+<ul>
+  <li>A directory (made using rsync method). Make sure that a valid
+directory is given. For example, if $CARTO_BACKUP_PATH is the
+backup, the directory that contains the rsync contents will be
+/backup/production</li>
+  <li>A tar.gz file</li>
+</ul>
+
+<p>The following usage example describes how a backup restore script is
+applied:</p>
+
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre></td><td class="rouge-code"><pre>Usage: carto-builder-restore-backup [options]
+    -d, --rsync-dir=val              Rsync'ed dir to restore
+    -f, --tar-file=val               Tar file to restore
+    -r, --remove-data-dir            Removes data dir. We keep it by default
+    -h                               Shows this message
+</pre></td></tr></tbody></table></code></pre></div></div>
+
+<p>It is required to pass either option -d or option -f.</p>
+
+<p>The following example comes from the restore of a Builder installation,
+from a directory backup created with backup
+    script:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+</pre></td><td class="rouge-code"><pre><span class="nv">$ </span>carto-builder-restore-backup.rb <span class="nt">-d</span> /backup/production/
+</pre></td></tr></tbody></table></code></pre></div></div>
+
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+</pre></td><td class="rouge-code"><pre>2016-12-09 10:55:14 UTC - DEBUG - Running command [source /opt/carto/builder-tools/embedded/lib/../carto/carto-onpremises-lib  builder; echo $CARTO_DATA_PATH]
+
+This script is going to restore /backup/production/
+into /data/production local data dir. If data dir exists, it will try
+to keep it unless you have asked explicitly to not do it.
+
+Please ensure the backup comes from carto-backup.rb script in an unaltered form, or things will not work as expected.
+
+Do you want to proceed? (y/N)y
+2016-12-09 10:55:32 UTC - INFO - /opt/carto/builder-tools/embedded/bin/carto-builder-restore-backup.rb starts
+</pre></td></tr></tbody></table></code></pre></div></div>
+
+<p>In order to restore a server using a backup, the cleanest approach would
+be to install the product using the installer for the version. Then use
+the restore script from the latest backup.</p>
+
+            </div>
+        </div>
+   </div>
+
+   <footer class="Footer-container">
+  <div class="grid Footer mobile--flex container">
+    <div class="grid-cell grid-cell--col12 u-vspace--8">
+      <p class="title is-small">Products</p>
+    </div>
+    <ul class="grid-cell grid-cell--col6">
+      
+    </ul>
+    <ul class="grid-cell grid-cell--col6">
+      
+    </ul>
+
+
+    <div class="grid-cell grid-cell--col12 u-tspace--32 u-vspace--8">
+      <p class="title is-small">Resources</p>
+    </div>
+    <ul class="grid-cell grid-cell--col6">
+      
+    </ul>
+    <ul class="grid-cell grid-cell--col6">
+      
+    </ul>
+
+
+    <div class="grid-cell grid-cell--col12 u-tspace--32 u-vspace--8 ">
+      <p class="title is-small">About us</p>
+    </div>
+    <ul class="grid-cell grid-cell--col6">
+      
+    </ul>
+    <ul class="grid-cell grid-cell--col6">
+      
+    </ul>
+  </div>
+
+  <div class="grid Footer desktop--flex container">
+    <div class="Footer-logo grid-cell grid-cell--col6 grid-cell--col3--tablet">
+      <svg width="82" height="32" viewBox="388 665 82 32" xmlns="http://www.w3.org/2000/svg"><g fill="#162945" fill-rule="evenodd"><path d="M454 697c8.837 0 16-7.163 16-16s-7.163-16-16-16-16 7.163-16 16 7.163 16 16 16z" fill-opacity=".1"/><path d="M393.755 686.483c2.242 0 3.538-1.007 4.498-2.375l-2.125-1.564c-.61.767-1.237 1.278-2.3 1.278-1.427 0-2.43-1.232-2.43-2.81v-.03c0-1.534 1.003-2.797 2.43-2.797.975 0 1.645.496 2.227 1.232l2.125-1.698c-.902-1.28-2.24-2.18-4.323-2.18-3.086 0-5.357 2.404-5.357 5.47v.03c0 3.143 2.344 5.443 5.255 5.443zm9.342-.21h2.955l.728-1.895h3.945l.728 1.895h3.028l-4.337-10.6h-2.722l-4.323 10.6zm4.513-4.165l1.15-2.976 1.135 2.976h-2.285zm12.37 4.165h2.824v-3.187h1.252l2.053 3.187h3.245l-2.43-3.668c1.265-.557 2.095-1.624 2.095-3.248v-.03c0-1.037-.306-1.834-.903-2.45-.684-.707-1.76-1.128-3.32-1.128h-4.817v10.523zm2.824-5.472v-2.54h1.863c.932 0 1.53.42 1.53 1.263v.03c0 .766-.57 1.248-1.515 1.248h-1.878zm14.64 5.473h2.825v-7.968h3.056v-2.556h-8.923v2.555h3.042v7.968zM454 686.5c3.038 0 5.5-2.462 5.5-5.5s-2.462-5.5-5.5-5.5-5.5 2.462-5.5 5.5 2.462 5.5 5.5 5.5z"/></g></svg>
+    </div>
+
+    <ul class="grid-cell grid-cell--col2 grid-cell--col3--tablet">
+      <li class="FooterElement title is-small">Products</li>
+      
+    </ul>
+
+    <ul class="grid-cell grid-cell--col2 grid-cell--col3--tablet">
+      <li class="FooterElement title is-small">Resources</li>
+      
+    </ul>
+
+    <ul class="grid-cell grid-cell--col2 grid-cell--col3--tablet">
+      <li class="FooterElement title is-small">About us</li>
+      
+    </ul>
+  </div>
+
+  <div class="Footer-social grid container u-tspace--64 u-vspace--64 u-vspace--16--mobile">
+    <div class="grid-cell grid-cell--col6 grid-cell--col3--tablet grid-cell--col6--mobile">
+      <p class="text is-small desktop">© CARTO 2018</p>
+
+      <a href="/" class="mobile">
+        <svg width="64" height="26" viewBox="0 0 64 26" xmlns="http://www.w3.org/2000/svg"><g fill="#2E3C43" fill-rule="evenodd"><path d="M51.478 25.043c6.916 0 12.522-5.606 12.522-12.52C64 5.605 58.394 0 51.478 0c-6.915 0-12.52 5.606-12.52 12.522 0 6.915 5.605 12.52 12.52 12.52z" opacity=".1"/><path d="M4.1 16.683c1.75 0 2.76-.765 3.51-1.803l-1.658-1.186c-.477.582-.965.97-1.794.97-1.114 0-1.897-.936-1.897-2.134v-.023c0-1.163.784-2.122 1.898-2.122.76 0 1.283.377 1.737.936l1.66-1.288c-.705-.97-1.75-1.655-3.375-1.655C1.772 8.377 0 10.203 0 12.53v.023c0 2.384 1.83 4.13 4.1 4.13zm7.29-.16h2.307l.568-1.437h3.078l.568 1.437h2.364L16.89 8.48h-2.126l-3.373 8.043zm3.522-3.16l.897-2.26.885 2.26h-1.783zm9.653 3.16h2.203v-2.42h.977l1.602 2.42h2.533l-1.897-2.784c.988-.423 1.636-1.233 1.636-2.465v-.023c0-.787-.24-1.392-.706-1.86-.533-.536-1.374-.855-2.59-.855h-3.76v7.986zm2.203-4.153v-1.928h1.454c.727 0 1.193.32 1.193.96v.02c0 .583-.443.948-1.18.948h-1.467zm11.425 4.153v-6.046H35.82v-1.94h6.962v1.94h-2.385v6.046h-2.204zm13.036.173c-2.306 0-4.175-1.87-4.175-4.174 0-2.305 1.87-4.174 4.174-4.174 2.304 0 4.173 1.87 4.173 4.174 0 2.305-1.87 4.174-4.174 4.174z"/></g></svg>
+      </a>
+
+    </div>
+    <div class="grid-cell grid-cell--col6 grid-cell--col9--tablet grid-cell--col6--mobile">
+
+      <!-- Facebook -->
+      <a href="" target="_blank" rel="nofollow" class="Footer-icon u-rspace--16">
+        <svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M15.117 0H.883C.395 0 0 .395 0 .883v14.234c0 .488.395.883.883.883h7.663V9.804H6.46V7.39h2.086V5.607c0-2.066 1.262-3.19 3.106-3.19.883 0 1.642.064 1.863.094v2.16h-1.28c-1 0-1.195.476-1.195 1.176v1.54h2.39l-.31 2.416h-2.08V16h4.077c.488 0 .883-.395.883-.883V.883C16 .395 15.605 0 15.117 0" fill="#2E3C43" fill-rule="evenodd"/></svg>
+      </a>
+
+
+      <!-- Twitter -->
+      <a href="" target="_blank" rel="nofollow" class="Footer-icon u-rspace--16">
+        <svg width="16" height="13" viewBox="0 0 16 13" xmlns="http://www.w3.org/2000/svg"><path d="M0 11.348c.257.03.518.045.783.045 1.538 0 2.953-.516 4.077-1.383-1.437-.026-2.65-.96-3.067-2.244.2.038.406.058.618.058.3 0 .59-.04.866-.113C1.774 7.415.643 6.11.643 4.543v-.04c.443.24.95.387 1.487.404-.88-.58-1.46-1.57-1.46-2.69 0-.592.16-1.147.444-1.625C2.734 2.547 5.152 3.834 7.88 3.97c-.056-.237-.085-.483-.085-.737 0-1.783 1.47-3.23 3.282-3.23.945 0 1.798.392 2.396 1.02.748-.144 1.45-.413 2.085-.784-.245.755-.766 1.388-1.443 1.788.664-.078 1.296-.252 1.885-.51-.44.65-.997 1.218-1.638 1.674.006.14.01.278.01.418 0 4.27-3.302 9.194-9.34 9.194-1.854 0-3.58-.535-5.032-1.452z" fill="#2E3C43" fill-rule="evenodd"/></svg>
+      </a>
+
+      <!-- Linkedin -->
+      <a href="" target="_blank" rel="nofollow" class="Footer-icon u-rspace--16">
+        <svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M0 1.146v13.708C0 15.487.53 16 1.182 16h13.636C15.47 16 16 15.487 16 14.854V1.146C16 .513 15.47 0 14.818 0H1.182C.53 0 0 .513 0 1.146zm4.85 12.248H2.433V6.17H4.85v7.224zM3.642 5.182h-.016c-.81 0-1.335-.554-1.335-1.248 0-.71.54-1.248 1.368-1.248.826 0 1.335.54 1.35 1.248 0 .694-.524 1.248-1.366 1.248zm2.545 8.212s.032-6.547 0-7.225h2.417v1.047h-.016C8.906 6.723 9.478 6 10.782 6c1.59 0 2.782 1.032 2.782 3.25v4.144h-2.416V9.53c0-.973-.35-1.635-1.225-1.635-.667 0-1.065.447-1.24.878-.063.154-.08.37-.08.586v4.034H6.188z" fill="#2E3C43" fill-rule="evenodd"/></svg>
+      </a>
+
+    </div>
+  </div>
+</footer>
+
+    
+    <script src="/documentation/js/vendor.6f9bf2f7.js"></script>
+
+    <script src="/documentation/js/hangaralpha.10e1eafe.js"></script>
+
+    <script src="/documentation/js/main-uiHandle.fa9329cb.js"></script>
+    
+  </body>
+
+</html>
