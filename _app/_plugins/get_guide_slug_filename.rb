@@ -11,7 +11,7 @@ module GetGuideSlugFilename
 
   private
   def is_integer? first_slug
-    first_slug.to_i.zero? ? true : first_slug.reverse.to_i.to_s == first_slug.reverse
+    first_slug == '==' ? true : first_slug.reverse.to_i.to_s == first_slug.reverse or first_slug.to_i.to_s == first_slug
   end
 end
 
