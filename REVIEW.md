@@ -1,3 +1,18 @@
+# Release
+
+- [ ] Infra hosting
+    - Change name 'documentation'
+
+- [ ] Workflow publishing
+    - Set up frequency to 12 hours
+    - Trigger manually when needed
+
+- [ ] URls redirections list
+    - Make an URLS.md to list cases
+
+- [ ] Change repo name
+
+
 # CARTO.js
 
 - Remove all the references to the internal, alpha, or beta release.
