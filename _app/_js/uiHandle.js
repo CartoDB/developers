@@ -50,7 +50,7 @@ function generateSubtitles(tag){
     var subtitles = document.getElementsByTagName(tag);
     var ulSubtitles = document.createElement("UL");
     for(i=0; i < subtitles.length; i++){
-        var link = createLinkElement("text is-small is-txtBaseGrey u-lspace--20 js-listElement", "#" + subtitles[i].id, subtitles[i].textContent);
+        var link = createLinkElement("text is-small is-txtBaseGrey u-lspace--8 js-listElement", "#" + subtitles[i].id, subtitles[i].textContent);
         var listElement = createListElement(link);
         ulSubtitles.appendChild(listElement);
     }
