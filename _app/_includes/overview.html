@@ -1,7 +1,7 @@
 {% assign tech = page.path | split: '/' | first %}
 {% assign tech_info = site.data._data.technologies | where_exp: "t", "t.slug == tech" | first %}
 
-<section class="section section--overview">
+<section class="Section">
    <div class="grid container u-wideMargin">
       <div class="grid-cell grid-cell--col10">
         <h2 class="title is-subheader u-vspace--8">What is {{ tech_info.overview_name }}?</h2>
@@ -14,7 +14,7 @@
 </section>
 <!-- GUIDES SECTION -->
 {% if tech_info.guide %}
-<section class="section is-BorderTop">
+<section class="Section is-BorderTop">
    <div class="grid container u-wideMargin">
       <div class="grid-cell grid-cell--col10">
         <h2 class="title is-subheader u-vspace--8">Guides</h2>

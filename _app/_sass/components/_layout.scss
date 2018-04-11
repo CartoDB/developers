@@ -122,21 +122,17 @@ header .Navbar .Navbar-link {
 }
 
 .is-currentBlack {
-  border-bottom: 3px solid #333;
+  border-bottom: 4px solid #333;
   font-weight: bold;
 }
 
 .is-currentBlack a {
   color: #333;
+  text-decoration: none;
 }
 
 .is-Purple {
   color: #5300CC;
-}
-
-.section {
-  padding: 96px 0;
-  border-top: 1px solid rgba(186, 190, 192, 0.24);
 }
 
 .section-intro {
@@ -156,7 +152,7 @@ header .Navbar .Navbar-link {
   width: 100%;
 }
 
-.left-content {
+/*.left-content {
   float: left;
   margin: 0 16px 16px 0;
 }
@@ -164,11 +160,7 @@ header .Navbar .Navbar-link {
 .right-content {
   float: right;
   margin: 0 0 16px 16px;
-}
-
-// .ctas-menu {
-//   float: right;
-// }
+}*/
 
 .NewButton > span {
   color: #fff;
