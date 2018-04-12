@@ -3,10 +3,10 @@
   overview_name: Auth API
   overview_text: 
     - Auth API is the piece of CARTO platform that enables a consistent, uniform way of accessing data, datasets, and APIs.
-    - You are able to handle authorization trough the UI, login into your CARTO dashboard and managing the different API Keys and its resources in there, or through the Auth API in a more programatic way.
+    - You are able to handle authorization either trough the UI, using your CARTO dashboard, or through the Auth API in a more programatic way. To understand the fundamentals of Auth API, [read the guides]({{site.baseurl}}/auth-api/guides/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/cartodb) in Github and [contribute]({{site.baseurl}}/auth-api/support/contribute/). Otherwise, read the [full reference API]({{site.baseurl}}/auth-api/reference/), or find different [support options]({{site.baseurl}}/auth-api/support/).
   icon_path: '/img/icons/auth-api.svg'
   header_title: Auth API v1
-  header_subtitle: Create your projects and apps using CARTO API Keys credentials.
+  header_subtitle: Create your projects and apps using CARTO API keys credentials.
   sub_navbar: true
   overview: true
   guide: true
@@ -161,7 +161,7 @@
   overview_name: Mobile SDK
   overview_text:
     - Create custom maps for mobile applications by using CARTO API’s with our cross-platform SDK. 
-    - This Mobile SDK supports all major mobile development platforms and programming languages; including Java for Android, Objective-C and Swift for iOS, and C# (.Net) for Windows, Android (Xamarin), and iOS (Xamarin). To understand the fundamentals of Mobile SDK, [read the guides]({{site.baseurl}}/mobile-sdk/guides/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/mobile-sdk) in Github and [contribute]({{site.baseurl}}/python-sdk/support/contribute/). Otherwise, read the [full reference API]({{site.baseurl}}/mobile-sdk/reference/), or find different [support options]({{site.baseurl}}/mobile-sdk/support/).
+    - This Mobile SDK supports all major mobile development platforms and programming languages; including Java for Android, Objective-C and Swift for iOS, and C# (.Net) for Windows, Android (Xamarin), and iOS (Xamarin). To understand the fundamentals of Mobile SDK, [read the guides]({{site.baseurl}}/mobile-sdk/guides/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/mobile-sdk) in Github and [contribute]({{site.baseurl}}/mobile-sdk/support/contribute/). Otherwise, read the [full reference API]({{site.baseurl}}/mobile-sdk/reference/), or find different [support options]({{site.baseurl}}/mobile-sdk/support/).
   icon_path: '/img/icons/mobile-sdk.svg'
   header_title: Mobile SDK
   header_subtitle: Mobile SDK allows you to create mobile apps over CARTO platform.
@@ -246,7 +246,7 @@
   overview_name: Torque.js
   overview_text:
     - Torque.js is an efficient and stylish rendering method to animate your data. 
-    - Torque.js uses TileCubes, which are JSON representations of multidimensional data with geospatial coordinates, to render data on the client.
+    - Torque.js uses TileCubes, which are JSON representations of multidimensional data with geospatial coordinates, to render data on the client. To understand the fundamentals of Torque.js, [read the guides]({{site.baseurl}}/torque-js/guides/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/torque) in Github and [contribute]({{site.baseurl}}/torque-js/support/contribute/). Otherwise, view [examples]({{site.baseurl}}/torque-js/examples/), read the [full reference API]({{site.baseurl}}/torque-js/reference/), or find different [support options]({{site.baseurl}}/torque-js/support/).
   icon_path: '/img/icons/torque-js.svg'
   header_title: Torque.js v2
   header_subtitle: Torque.js is an efficient and stylish rendering method to animate your data.

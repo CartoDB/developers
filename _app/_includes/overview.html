@@ -34,7 +34,11 @@
         {% assign item_name = item_slug_filename | replace: '-', ' ' | capitalize %}
         {% endif %}
         <a href="{{site.baseurl}}/{{tech}}/guides/{{item_slug_filename}}/" class="box--overview u-noUnderline">
-          <img src="{{site.baseurl}}/img/assets/{{tech_info.slug}}/guide-{{forloop.index}}.png" alt="">
+          {% if tech == 'torque-js' %}
+            <img src="{{site.baseurl}}/img/assets/{{tech_info.slug}}/guide-{{forloop.index}}.gif" alt="">
+          {% else %}
+            <img src="{{site.baseurl}}/img/assets/{{tech_info.slug}}/guide-{{forloop.index}}.png" alt="">
+          {% endif %}
           <div class="box--overview-content">
             <h3 class="title is-caption is-colored is-regular u-vspace--4">{{item_name}}</h3>
             <p class="text is-small is-txtDocsGrey ">Preview text for guides</p>
