@@ -17,7 +17,7 @@ title: "Carto.js - Reference API"
 
 {% for item in site.data['carto-js']._data.sidebar_reference %}
     <div class="wrap-block wrap-block--parent u-vspace--40">
-        <div class="content-reference js-imported-content">
+        <div class="content-reference console-block--parent js-imported-content">
       
           {% capture item_section %}{% include_absolute carto-js/_includes/reference/imported_content/{{item.filename}} %}{% endcapture %}
           {{ item_section | liquify | markdownify }}

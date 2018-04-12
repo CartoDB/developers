@@ -13,7 +13,7 @@ module.exports = {
 		expand: true,
 		cwd: 'pythonsdk-repo/docs/reference',
 		src: '**/*.md',
-		dest: '<%= config.app %>/python-sdk/reference/imported_content/'
+		dest: '<%= config.app %>/python-sdk/_includes/reference/imported_content/'
 	},{
 		expand: true,
 		cwd: 'pythonsdk-repo/docs/support',
@@ -24,6 +24,11 @@ module.exports = {
 		cwd: 'pythonsdk-repo/docs/examples',
 		src: '**/*.md',
 		dest: '<%= config.app %>/python-sdk/_includes/examples/imported_content/'
+    },{
+        expand: true,
+        cwd: 'pythonsdk-repo/docs/examples',
+        src: '*.json',
+        dest: '<%= config.app %>/python-sdk/_data'
     },{
 		expand: true,
 		cwd: 'pythonsdk-repo/docs/python-sdk/support',

@@ -1,6 +1,6 @@
 //Guides sidebar
 function isGuide(){
-    var guideElement = document.getElementsByClassName("content-guide");
+    var guideElement = document.getElementsByClassName("docs-guide");
     return (guideElement.length > 0);
 }
 
