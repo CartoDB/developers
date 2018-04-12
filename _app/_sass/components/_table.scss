@@ -156,13 +156,13 @@ table.subparamsTable {
 }
 
 .content-reference-imported,
-.docs-guide {
+.docs-guide table:not(.rouge-table) {
   // Tables in reference
   @include standard-table();
 }
 
-.docs-guide table {
+.docs-guide table:not(.rouge-table) {
   font-size: 16px;
   line-height: 24px;
-  overflow-x: unset;
+  width: 80%;
 }
