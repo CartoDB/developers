@@ -1,3 +1,15 @@
+# Main points
+
+- [ ] Create layout for examples on python sdk
+
+- [ ] Create 'catalog' wording for data observatory: overview and menu
+
+- [ ] Create assets for all of the overviews
+
+- [ ] Create code snippets for all of the overviews
+
+- [ ] Create footer
+
 # Release
 
 - [ ] Infra hosting

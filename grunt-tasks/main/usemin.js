@@ -11,7 +11,7 @@ module.exports = {
 	            [/(js\/data\/.*?\.(?:json))/gm, 'Update the js to reference revved json']
 	        ],
 	        html: [
-	            [/(img\/.*?\.(?:gif|jpeg|jpg|png|webp|mp4|webm))/gm, 'Update the html to reference revved images'],
+	            [/(img\/.*?\.(?:gif|jpeg|jpg|png|webp|svg|mp4|webm))/gm, 'Update the html to reference revved images'],
 	            [/(css\/.*?\.css)/gm, 'Update the html to reference revved stylesheets'],
 	            [/(js\/.*?\.js)/gm, 'Update the html to reference revved scripts']
 	        ]
