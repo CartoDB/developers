@@ -4,6 +4,7 @@ further development stage */
 
 $(document).ready(function () {
 
+/* NAVBAR and SCROLL */
     if (window.scrollY < 70 ) {
         $('.js-stickyBar').addClass('fixed-zero');
     } else if (window.scrollY > 320) {
@@ -31,7 +32,7 @@ $(document).ready(function () {
         }
     });
 
-    /* EXAMPLES */
+/* EXAMPLES */
     /* Use location hash to show example tab (first by default) and show note */
     if (window.location.hash) {
         if ($(location.hash).length > 0) {
@@ -76,8 +77,8 @@ $(document).ready(function () {
         }
     });
 
-    /* CLIPBOARD */
-    /* Init clipboard to copy elements */
+/* REFERENCE PAGE */
+    /* Clipboard: Init clipboard to copy elements */
     var clip = new Clipboard('.clip');
 
     /* Feedback modal */
@@ -98,8 +99,7 @@ $(document).ready(function () {
         $(this).closest('.wrap-block').toggleClass('is-active');
     });
 
-    /* MOVE CODE BLOCKS TO CONSOLE IN REFERENCE */
-
+    /* Move code blocks to console column */
     var strongTips = $('strong');
     _.each(strongTips, function(element) {
         if($(element).text() == 'Example:') {
@@ -108,15 +108,8 @@ $(document).ready(function () {
             $(element).remove();
         }
     });
-    
 
-    //Init Hangar Alpha dropdowns
-    _.each($('.js-Dropdown'), function (el) {
-        new Hangar.Dropdown({
-        el: $(el)
-        });
-    });
-
+/* SEARCH */
     //Search navbar
     function displaySearchModal(){
         $(".search-modal").addClass("show");
@@ -141,10 +134,21 @@ $(document).ready(function () {
             hideSearchModal();
        }
    });
-   
+    
+
+/* OTHERS */
+    //Init Hangar Alpha dropdowns
+    _.each($('.js-Dropdown'), function (el) {
+        new Hangar.Dropdown({
+        el: $(el)
+        });
+    });
+
     //Init Hangar Alpha Fixed Navbar
     new Hangar.NavbarFixed({
         el: $('.js-stickyBar')[0],
         $header: $('.js-Header')[0]
     })
+
+
 });
