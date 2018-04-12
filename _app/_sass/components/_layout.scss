@@ -25,6 +25,9 @@
   @media (max-width: $layout-mobile) {
     display: block;
   }
+  &:first-child .console-block--parent:before {
+    display: none;
+  }
 }
 
 .circle-list {
