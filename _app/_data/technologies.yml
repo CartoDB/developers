@@ -107,7 +107,7 @@
   overview_name: Data Services API
   overview_text:
     - The CARTO Data Services API offers a set of location based services that can be used to programatically customize subsets of data for your visualizations. 
-    - For example, you can transform an address to a geometry with geocoding functions. You can also use isoline functions to calculate the travel distance for a defined area.
+    - To understand the fundamentals of Data Services API, [read the guides]({{site.baseurl}}/data-services-api/guides/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/dataservices-api) in Github and [contribute]({{site.baseurl}}/dataservices-api/support/contribute/). Otherwise, read the [full reference API]({{site.baseurl}}/dataservices-api/reference/), or find different [support options]({{site.baseurl}}/dataservices-api/support/).
   icon_path: '/img/icons/data-services-api.svg'
   header_title: Data Services API v2
   header_subtitle: Geocode your data and perform trade area analysis.
