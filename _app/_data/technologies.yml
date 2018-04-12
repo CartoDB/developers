@@ -246,7 +246,7 @@
   overview_name: Torque.js
   overview_text:
     - Torque.js is an efficient and stylish rendering method to animate your data. 
-    - Torque.js uses TileCubes, which are JSON representations of multidimensional data with geospatial coordinates, to render data on the client.
+    - Torque.js uses TileCubes, which are JSON representations of multidimensional data with geospatial coordinates, to render data on the client. To understand the fundamentals of Torque.js, [read the guides]({{site.baseurl}}/torque-js/guides/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/torque) in Github and [contribute]({{site.baseurl}}/torque-js/support/contribute/). Otherwise, view [examples]({{site.baseurl}}/torque-js/examples/), read the [full reference API]({{site.baseurl}}/torque-js/reference/), or find different [support options]({{site.baseurl}}/torque-js/support/).
   icon_path: '/img/icons/torque-js.svg'
   header_title: Torque.js v2
   header_subtitle: Torque.js is an efficient and stylish rendering method to animate your data.
