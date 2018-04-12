@@ -55,12 +55,8 @@ $dc-colors: (
     	section {
     		a {
     			color: #{$dc-color};
-			}
-			
-			a.is-sidebar {
-				color: #2e3c43 !important;
-			}
-    		
+    		}
+
     		.buttonLink svg path {
     			fill: #{$dc-color};
     		}
@@ -70,17 +66,42 @@ $dc-colors: (
 
 	.dc-#{$name} {
 		&.docs-reference {
-			.content {
+      .type-string,
+      .type-number {
+        color: #{$dc-color};
+      }
+
+      .menu-content {
+        .menu-item.active {
+          color: #{$dc-color};
+        }
+      }
+
+      .content, .api-content {
+
 				a {
 					color: #{$dc-color};
 				}
-				.clip svg g {
+
+        .clip svg g {
 					fill: #{$dc-color};
 				}
+
 				code {
-					// @include transparentBackgroundColorMixin(0.08, #{$dc-color});
+          color: #{$dc-color};
+          overflow: scroll;
 				}
 			}
+
+      .endpoint-wrap {
+        > span {
+          color: #{$dc-color};
+        }
+      }
+
+      .endpoint-wrap--url {
+        color: #{$dc-color};
+      }
 		}
 
 		&.docs-guide {
