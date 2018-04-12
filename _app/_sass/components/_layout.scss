@@ -152,16 +152,6 @@ header .Navbar .Navbar-link {
   width: 100%;
 }
 
-/*.left-content {
-  float: left;
-  margin: 0 16px 16px 0;
-}
-
-.right-content {
-  float: right;
-  margin: 0 0 16px 16px;
-}*/
-
 .NewButton > span {
   color: #fff;
   display: block;
@@ -194,6 +184,7 @@ header .Navbar .Navbar-link {
 .clip {
   cursor: pointer;
   margin-left: 12px;
+  display: flex;
 }
 
 .example-clip {

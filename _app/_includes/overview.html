@@ -2,8 +2,8 @@
 {% assign tech_info = site.data._data.technologies | where_exp: "t", "t.slug == tech" | first %}
 
 <section class="Section">
-   <div class="grid container u-wideMargin">
-      <div class="grid-cell grid-cell--col10 intro-tech">
+   <div class="grid container u-wideMargin--big">
+      <div class="grid-cell grid-cell--col10">
         <h2 class="title is-subheader u-vspace--8">What is {{ tech_info.overview_name }}?</h2>
         {% for paragraph in tech_info.overview_text %}
         {{ paragraph | liquify | markdownify }}
@@ -15,13 +15,13 @@
 <!-- GUIDES SECTION -->
 {% if tech_info.guide %}
 <section class="Section is-BorderTop">
-   <div class="grid container u-wideMargin">
+   <div class="grid container u-wideMargin--big">
       <div class="grid-cell grid-cell--col10">
         <h2 class="title is-subheader u-vspace--8">Guides</h2>
         <p class="text is-body is-txtBaseGrey u-vspace--24">Quick reference guides for learning how to use {{ tech_info.overview_name }} features.</p>
       </div>
     </div>
-    <ul class="grid container u-wideMargin">
+    <ul class="grid container u-wideMargin--big">
       {% if site.data[tech]._data.sidebar_guides %}
       {% for item in site.data[tech]._data.sidebar_guides limit:2 %}
       <li class="grid-cell grid-cell--col6 grid-cell--col12--mobile u-vspace--24">
@@ -52,7 +52,7 @@
 <!-- REFERENCE SECTION -->
 {% if tech_info.reference %}
 <section class="Section is-BorderTop">
-   <div class="grid container u-wideMargin">
+   <div class="grid container u-wideMargin--big">
       <div class="grid-cell grid-cell--col5">
         <h2 class="title is-subheader u-vspace--8">Reference</h2>
         <p class="text is-body is-txtBaseGrey u-vspace--24">Browse the interactive API documentation to search for specific {{ tech_info.overview_name }} methods, arguments, and sample code that can be used to build your applications.</p>
@@ -75,7 +75,7 @@
 <!-- EXAMPLES SECTION -->
 {% if tech_info.examples %}
 <section class="Section is-BorderTop">
-  <div class="grid container u-wideMargin">
+  <div class="grid container u-wideMargin--big">
       <div class="grid-cell grid-cell--col9">
         <h2 class="title is-subheader u-vspace--8">Examples</h2>
         <p class="text is-body is-txtBaseGrey u-vspace--48">Play with <a href="{{site.baseurl}}/{{tech}}/examples/">real examples</a> and learn by doing.</p>
@@ -106,16 +106,16 @@
 <!-- SUPPORT SECTION -->
 {% if tech_info.support %}
 <section class="Section is-BorderTop">
-  <div class="grid container u-wideMargin">
+  <div class="grid container u-wideMargin--big">
     <div class="grid-cell grid-cell--col9">
       <h2 class="title is-subheader u-vspace--8">Support</h2>
       <p class="text is-body is-txtBaseGrey u-vspace--48">Get help or learn about known issues.</p>
     </div>
   </div>
-  <ul class="grid container u-wideMargin">
+  <ul class="grid container u-wideMargin--big">
       <li class="grid-cell grid-cell--col4 grid-cell--col12--mobile u-vspace--24">
-        <a href="{{site.baseurl}}/{{tech}}/support/support-options/" class="box--overview u-noUnderline">
-          <div class="box--overview-content u-flex">
+        <a href="{{site.baseurl}}/{{tech}}/support/support-options/" class="box-text box-textLink">
+          <div class="u-flex">
             <img src="{{site.baseurl}}/img/icon-support-options.svg" class="u-rspace--16">
             <div>
               <h3 class="title is-caption is-colored is-regular u-vspace--4">Support Options</h3>
@@ -125,8 +125,8 @@
         </a>
       </li>
       <li class="grid-cell grid-cell--col4 grid-cell--col12--mobile u-vspace--24">
-        <a href="{{site.baseurl}}/{{tech}}/support/contribute/" class="box--overview u-noUnderline">
-          <div class="box--overview-content u-flex">
+        <a href="{{site.baseurl}}/{{tech}}/support/contribution/" class="box-text box-textLink">
+          <div class="u-flex">
             <img src="{{site.baseurl}}/img/icon-contribution.svg" class="u-rspace--16">
             <div>
               <h3 class="title is-caption is-colored is-regular u-vspace--4">Contribute</h3>
@@ -136,8 +136,8 @@
         </a>
       </li>
       <li class="grid-cell grid-cell--col4 grid-cell--col12--mobile u-vspace--24">
-        <a href="https://cartohq.typeform.com/to/mH6RRl" class="typeform-share box--overview u-noUnderline" data-mode="popup" target="_blank">
-          <div class="box--overview-content u-flex">
+        <a href="https://cartohq.typeform.com/to/mH6RRl" class="typeform-share box-text box-textLink" data-mode="popup" target="_blank">
+          <div class="u-flex">
             <img src="{{site.baseurl}}/img/icon-feedback.svg" class="u-rspace--16">
             <div>
               <h3 class="title is-caption is-colored is-regular u-vspace--4">Feedback</h3>

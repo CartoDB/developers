@@ -9,7 +9,11 @@
           {% unless tech_info.icon_path == empty %}
           <a href="{{ site.baseurl | prepend: tech_slug }}"><img src="{{tech_info.icon_path | prepend: site.baseurl}}" class="u-rspace--12"></a>
           {% endunless %}
-          <a href="{{ site.baseurl | prepend: tech_slug }}" class="u-noUnderline is-colored"><h1 class="title is-subheader is-colored">{{tech_info.header_title}}</h1></a>
+          <h1 class="title is-subheader is-colored">
+            <a href="{{ site.baseurl | prepend: tech_slug }}" class="u-noUnderline is-colored">
+              {{tech_info.header_title}}
+            </a>
+          </h1>
           <a class="u-flex u-lspace--12" target="_blank" href="{{tech_info.repository}}">{% include_absolute /img/icon-github.svg %}</a>
         </div>
         <p class="is-caption is-txtSoftGrey u-vspace--28">{{tech_info.header_subtitle}}</p>
