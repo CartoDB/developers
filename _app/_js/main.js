@@ -98,6 +98,17 @@ $(document).ready(function () {
         $(this).closest('.wrap-block').toggleClass('is-active');
     });
 
+    /* MOVE CODE BLOCKS TO CONSOLE IN REFERENCE */
+
+    var strongTips = $('strong');
+    _.each(strongTips, function(element) {
+        if($(element).text() == 'Example:') {
+            var codeBlock = $(element).parent().next('.highlighter-rouge');
+            $(element).parent().parent().next('.js-imported-code').append(codeBlock)
+            $(element).remove();
+        }
+    });
+    
 
     //Init Hangar Alpha dropdowns
     _.each($('.js-Dropdown'), function (el) {

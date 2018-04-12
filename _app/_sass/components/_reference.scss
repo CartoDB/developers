@@ -123,6 +123,12 @@
 	    	margin-bottom: 12px;
 	    }
 	}
+	code table {
+		border: none;
+		tr td {
+			border: none
+		}
+	}
 }
 
 .wrap-block-collapsed {

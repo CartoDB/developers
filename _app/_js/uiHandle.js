@@ -10,8 +10,13 @@ function isSupport(){
 }
 
 function isReference(){
-    var supportElement = document.getElementsByClassName("docs-reference");
-    return (supportElement.length > 0);
+    var referenceElement = document.getElementsByClassName("docs-reference");
+    return (referenceElement.length > 0);
+}
+
+function isReferenceImported(){
+    var referenceElement = document.getElementsByClassName("content-reference-imported");
+    return (referenceElement.length > 0);
 }
 
 function getSidebar(){
@@ -87,7 +92,6 @@ function currentSection(selectors){
 
 function selectElement(selectors){
     var section = currentSection(selectors);
-
     if(!section)
         return null;
     var elemToBold = document.querySelectorAll("a[href='#" + section.id + "']");
@@ -130,7 +134,7 @@ function openReferenceBlock(hash) {
 if (isGuide() || isSupport() || isReference()){
     window.addEventListener('scroll', function(e) {
         var sidebar = getSidebar();
-        if (isReference()) {
+        if (isReference() && !isReferenceImported()) {
             selectElement([".js-imported-content h2", "h4"]);
         } else {
             selectElement(["h3"]);
@@ -152,7 +156,7 @@ if (isGuide() || isSupport() || isReference()){
 
 
 // Syncronize sidebar with scrolling for reference pages
-if (isReference()) {
+if (isReference() && !isReferenceImported()) {
     window.addEventListener('scroll', function() {
         var currentElement = currentSection(["h2"]);
         var elementSidebar = document.querySelectorAll("a[href='#" + currentElement.id + "']");
