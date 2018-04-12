@@ -268,3 +268,12 @@ color:$docs-green;
 .intro-tech p {
   margin-bottom: 24px;
 }
+
+
+/* custom dropdown */
+.Dropdown-inner--dc {
+  padding: 24px 24px 10px 24px;
+}
+.Dropdown-link.is-active {
+  text-decoration: none;
+}
