@@ -70,7 +70,7 @@
     - [ ] Change that on the repo and make a PR.
 
 
-# Mobile SDK
+# Mobile SDK ---
 
 - Add assets for guides and api reference on the home.
 
