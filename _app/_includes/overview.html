@@ -81,6 +81,22 @@
         <p class="text is-body is-txtBaseGrey u-vspace--48">Play with <a href="{{site.baseurl}}/{{tech}}/examples/">real examples</a> and learn by doing.</p>
       </div>
   </div>
+  {% if tech == 'python-sdk' %}
+    <div class="grid container">
+      <div class="grid-cell grid-cell--col9">
+        <div class="exampleCode-examples">
+          {% capture item_section %}{% include_absolute {{tech}}/_includes/examples/imported_content/import/import-from-database.md %}{% endcapture %}
+          {{ item_section | liquify | markdownify }}
+        </div>
+      </div>
+      <div class="grid-cell grid-cell--col3">
+        <ul>
+          <li class="u-vspace--12"><a class="title is-caption is-regular" href="#">Import from database</a></li>
+          <li class="u-vspace--12"><a class="title is-caption is-regular" href="#">First example</a></li>
+        </ul>
+      </div>
+    </div>
+  {% else %}
   <div class="example-overview u-flex">
 
       {% if site.data[tech]._data.examples.main %}
@@ -99,6 +115,7 @@
       {% endif %}
     </div>
   </div>
+  {% endif %}
 </section>
 {% endif %}
 
