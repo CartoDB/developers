@@ -11,7 +11,7 @@ module.exports = {
             replacement: '<script src="https://cartodb.github.io/torque/dist/torque.full.uncompressed.js"></script>'
         }, {
             pattern: '<link rel="stylesheet" href="vendor/leaflet.css" />',
-            replacement: '<link rel="stylesheet" href="http://cartodb.github.io/torque/examples/vendor/leaflet.css" />'
+            replacement: '<link rel="stylesheet" href="https://cartodb.github.io/torque/examples/vendor/leaflet.css" />'
         }]
     }
 }
