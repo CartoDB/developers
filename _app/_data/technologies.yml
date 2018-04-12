@@ -49,7 +49,7 @@
   support: true
   reference: true
   examples: true
-  repository: https://github.com/CartoDB/renderer-prototype
+  repository: https://github.com/CartoDB/carto-vl
   section: Libraries
   priority: 1
 -
