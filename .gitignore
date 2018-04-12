@@ -26,3 +26,6 @@ _app/*/_includes/*/imported_content/*
 _app/*/_includes/imported_content/*
 !_app/fundamentals/_includes/imported_content/*
 _app/auth-api/reference/*.yaml
+_app/carto-vl/img/*
+_app/carto-js/img/*
+Pipfile

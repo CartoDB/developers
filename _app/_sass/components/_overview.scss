@@ -13,7 +13,6 @@
 	padding: 16px;
 	border: 1px solid rgba(0,0,0,0.10);
     border-radius: 4px;
-    border-top: none;
 }
 
 .example-overview {
@@ -36,4 +35,15 @@
 	flex-basis: 0;
 	flex-grow: 1;
 	margin-right: 8px;
+}
+
+.overview-rerferenceAsset {
+	.highlighter-rouge {
+		margin: 0;
+		overflow: scroll;
+		height: 390px;
+	}
+	.highlight {
+		margin: 0;
+	}
 }

@@ -4,6 +4,7 @@ further development stage */
 
 $(document).ready(function () {
 
+/* NAVBAR and SCROLL */
     if (window.scrollY < 70 ) {
         $('.js-stickyBar').addClass('fixed-zero');
     } else if (window.scrollY > 320) {
@@ -31,7 +32,7 @@ $(document).ready(function () {
         }
     });
 
-    /* EXAMPLES */
+/* EXAMPLES */
     /* Use location hash to show example tab (first by default) and show note */
     if (window.location.hash) {
         if ($(location.hash).length > 0) {
@@ -76,8 +77,8 @@ $(document).ready(function () {
         }
     });
 
-    /* CLIPBOARD */
-    /* Init clipboard to copy elements */
+/* REFERENCE PAGE */
+    /* Clipboard: Init clipboard to copy elements */
     var clip = new Clipboard('.clip');
 
     /* Feedback modal */
@@ -98,7 +99,44 @@ $(document).ready(function () {
         $(this).closest('.wrap-block').toggleClass('is-active');
     });
 
+    /* Move code blocks to console column */
+    var strongTips = $('strong');
+    _.each(strongTips, function(element) {
+        if($(element).text() == 'Example:') {
+            var codeBlock = $(element).parent().next('.highlighter-rouge');
+            $(element).parent().parent().next('.js-imported-code').append(codeBlock)
+            $(element).remove();
+        }
+    });
 
+/* SEARCH */
+    //Search navbar
+    function displaySearchModal(){
+        $(".search-modal").addClass("show");
+        $("body").addClass("u-noscroll");
+    }
+
+    function hideSearchModal(){
+        $(".search-modal").removeClass("show");
+        $("body").removeClass("u-noscroll");
+    }
+
+    $('.js-display-search').on('click', function(){
+        displaySearchModal();
+    });
+
+    $(".js-hide-search").on('click', function(){
+        hideSearchModal();
+    })
+
+    $(document).keyup(function(e) {
+        if (e.keyCode == 27) {
+            hideSearchModal();
+       }
+   });
+    
+
+/* OTHERS */
     //Init Hangar Alpha dropdowns
     _.each($('.js-Dropdown'), function (el) {
         new Hangar.Dropdown({
@@ -111,5 +149,6 @@ $(document).ready(function () {
         el: $('.js-stickyBar')[0],
         $header: $('.js-Header')[0]
     })
+
 
 });

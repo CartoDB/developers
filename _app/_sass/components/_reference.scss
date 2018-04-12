@@ -38,7 +38,8 @@
 
 	h2 {
 		@include title();
-    	@include is-subheader();
+		@include is-subheader();
+		margin-top:36px;
 	}
 
 	h3 {
@@ -122,6 +123,12 @@
 	    	display: inline;
 	    	margin-bottom: 12px;
 	    }
+	}
+	code table {
+		border: none;
+		tr td {
+			border: none
+		}
 	}
 }
 

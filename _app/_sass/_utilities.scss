@@ -60,6 +60,10 @@
   position: relative;
 }
 
+.u-noscroll{
+  overflow: hidden;
+}
+
 .u-horizontal-scroll {
   overflow-x: scroll;
   -webkit-overflow-scrolling: touch;
@@ -72,4 +76,12 @@
   &:hover {
     text-decoration: none;
   }
+}
+
+.is-BorderTop {
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.is-BorderBottom {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
 }

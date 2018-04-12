@@ -112,6 +112,8 @@ module.exports = function (grunt) {
 
       'onpremise-copy': require('./grunt-tasks/on-premise/copy'),
 
+      'pythonsdk-copy': require('./grunt-tasks/python-sdk/copy'),
+
       'sqlapi-copy': require('./grunt-tasks/sql-api/copy'),
 
       'torquejs-copy': require('./grunt-tasks/torque-js/copy')
@@ -123,7 +125,7 @@ module.exports = function (grunt) {
 
     htmlmin: require('./grunt-tasks/main/htmlmin'),
 
-    move: require('./grunt-tasks/python-sdk/move'),
+//    move: require('./grunt-tasks/python-sdk/move'),
 
     postcss: require('./grunt-tasks/main/postcss'),
 
@@ -175,7 +177,7 @@ module.exports = function (grunt) {
 
 
       'pythonsdk-gitclone': require('./grunt-tasks/python-sdk/shell-gitclone'),
-      'pythonsdk-convertformat': require('./grunt-tasks/python-sdk/shell-convertformat'),
+ //     'pythonsdk-convertformat': require('./grunt-tasks/python-sdk/shell-convertformat'),
 
       'sqlapi-gitclone': require('./grunt-tasks/sql-api/shell-gitclone'),
 
@@ -185,7 +187,7 @@ module.exports = function (grunt) {
     },
 
     'string-replace': {
-      'cartogs-examples': require('./grunt-tasks/carto-vl/string-replace-examples'),
+      'cartovl-examples': require('./grunt-tasks/carto-vl/string-replace-examples'),
 
       'cartojs-dist': require('./grunt-tasks/carto-js/string-replace-dist'),
       'cartojs-examples': require('./grunt-tasks/carto-js/string-replace-examples'),
@@ -219,7 +221,7 @@ module.exports = function (grunt) {
     'copy:cartovl-copy',
     // 'concat:cartovl-concat-wiki',
     'shell:cartovl-doc',
-    'string-replace:cartogs-examples',
+    'string-replace:cartovl-examples',
     'copy:cartovl-copy-examples',
     'clean:cartovl-postclone'
   ])
@@ -315,11 +317,18 @@ module.exports = function (grunt) {
   })
 
 /* PYTHON SDK TASK ROUTINE */
+  // grunt.registerTask('pythonsdkdoc', [
+  //   'clean:pythonsdk-preclone',
+  //   'shell:pythonsdk-gitclone',
+  //   'shell:pythonsdk-convertformat',
+  //   // 'move',
+  //   'clean:pythonsdk-postclone'
+  // ])
+
   grunt.registerTask('pythonsdkdoc', [
     'clean:pythonsdk-preclone',
     'shell:pythonsdk-gitclone',
-    'shell:pythonsdk-convertformat',
-    // 'move',
+    'copy:pythonsdk-copy',
     'clean:pythonsdk-postclone'
   ])
 

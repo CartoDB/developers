@@ -1,0 +1,17 @@
+<ul class="grid-cell grid-cell--col2 sidebar desktopTablet is-bgSoftGrey" id="js-exampletabs">
+    {% for category in categories %}
+        {% assign examples =  include.examples | where: 'title' , category | first %}
+        {% if examples.samples %}
+        <li class="u-vspace--8 u-lspace--16 u-tspace--32 title is-middle">{{ category }}</li>
+        <li>
+            <ul class="u-lspace--20 circle-list js-exampletabs">
+                {% for example in examples.samples %}
+                <li class="u-vspace--8 line-height--0">
+                    <a class="text is-sidebar is-small is-regular js-exampletab is-txtBaseGrey" href="#example-{{ example.title | replace: ' ', '-' | downcase }}">{{example.title}}</a>
+                </li>
+                {% endfor %}
+            </ul>
+        </li>
+        {% endif %}
+    {% endfor %}
+</ul>

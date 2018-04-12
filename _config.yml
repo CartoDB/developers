@@ -48,7 +48,7 @@ fundamental_docs: /documentation/fundamentals
 importapi_docs: '/documentation/import-api'
 mapsapi_docs: '/documentation/maps-api'
 mobilesdk_docs: '/documentation/mobile-sdk'
-pythondk_docs: '/documentation/mobile-sdk'
+pythonsdk_docs: '/documentation/mobile-sdk'
 sqlapi_docs: /documentation/sql-api'
 torque_docs: '/documentation/torque-sdk'
 cartovl_docs: '/documentation/carto-vl'
