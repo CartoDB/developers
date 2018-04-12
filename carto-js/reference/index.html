@@ -20,7 +20,7 @@
   
 
   <meta name="description" content="Integrate interactive maps and location data into your web applications and websites.">
-  <link rel="stylesheet" href="/documentation/css/main.de8eb8ca.css">
+  <link rel="stylesheet" href="/documentation/css/main.479276ef.css">
   <link rel="canonical" href="https://carto.com/documentation/carto-js/reference/">
   <link rel="alternate" type="application/rss+xml" title="Documentation — CARTO" href="https://carto.com/documentation/feed.xml">
 
@@ -412,7 +412,7 @@
 <div class="headerTechnology is-bgSoftGrey">
     <div class="grid u-wideMargin">
       <div class="grid-cell grid-cell--col10 u-noPadding">
-        <ul class="breadcrumbTechnology u-vspace--8">
+        <ul class="u-flex u-alignCenter u-vspace--8">
   <li class="breadcrumbTechnology-item">
     <a class="text is-small is-txtSoftGrey" href="/documentation">Developer Center</a>
   </li>
@@ -478,7 +478,7 @@
     </div>
   </li>
 </ul>
-        <div class="headerTechnology-title u-vspace--8">
+        <div class="u-flex u-alignCenter u-vspace--8">
           
           <a href="/documentation"><img src="/documentation/img/icons/carto-js.b17437d1.svg" class="u-rspace--12"></a>
           
@@ -2580,17 +2580,28 @@
 
 <p>CARTO.js is a JavaScript library that interacts with different CARTO APIs. It is part of the <a href="https://carto.com/pricing/engine/">CARTO Engine</a> ecosystem.</p>
 
-<p>To understand the fundamentals of CARTO.js 4.0, <a href="/documentation/carto-js/guides/quickstart/">read the guides</a>read the guides. To view the source code, browse the <a href="https://github.com/CartoDB/cartodb.js">open-source repository</a> in Github and contribute. Otherwise, view <a href="/documentation/carto-js/examples/">examples with Leaflet and Google Maps</a> or find different <a href="{site.cartojs_docs}}/support/">support options</a>.</p>
+<p>To understand the fundamentals of CARTO.js 4.0, <a href="/documentation/carto-js/guides/quickstart/">read the guides</a>. To view the source code, browse the <a href="https://github.com/CartoDB/cartodb.js">open-source repository</a> in Github and contribute. Otherwise, view <a href="/documentation/carto-js/examples/">examples with Leaflet and Google Maps</a> or find different <a href="{site.cartojs_docs}}/support/">support options</a>.</p>
 
 <p>If you find any trouble understanding any term written in this reference, please visit our <a href="/documentation/carto-js/guides/glossary/">glossary</a></p>
 
 <p>The contents described in this document are subject to CARTO’s <a href="https://carto.com/legal/">Terms of Service</a></p>
 
-<h2 id="authentication">Authentication</h2>
+      
+        </div>
+    <div class="console-block u-tspace--24  js-imported-code"></div>
+  </div>
+
+    <div class="wrap-block wrap-block--parent u-vspace--40">
+        <div class="content-reference js-imported-content">
+      
+          
+          <h2 id="authentication">Authentication</h2>
 
 <p>CARTO.js 4.0 requires using an API Key. From your CARTO dashboard, click <em><a href="https://carto.com/login">Your API keys</a></em> from the avatar drop-down menu to view your uniquely generated API Key for managing data with CARTO Engine.</p>
 
 <p><img src="../img/avatar.gif" alt="Your API Keys" /></p>
+
+<p>Learn more about the <a href="/documentation/fundamentals/authorization/">basics of authorization</a>, or dig into the details of <a href="/documentation/auth-api/">Auth API</a>, if you want to know more about this part of CARTO platform.</p>
 
 <p>The examples in this documentation include a placeholder for the API Key. Ensure that you modify any placeholder parameters with your own credentials. You will have to supply your unique API Key to a <a href="#cartoclient"><code class="highlighter-rouge">carto.Client</code></a>.</p>
 
@@ -2604,7 +2615,16 @@
 <span class="p">});</span>
 </pre></td></tr></tbody></table></code></pre></div></div>
 
-<h2 id="versioning">Versioning</h2>
+      
+        </div>
+    <div class="console-block u-tspace--24  js-imported-code"></div>
+  </div>
+
+    <div class="wrap-block wrap-block--parent u-vspace--40">
+        <div class="content-reference js-imported-content">
+      
+          
+          <h2 id="versioning">Versioning</h2>
 
 <p>CARTO.js uses <a href="http://semver.org/">Semantic Versioning</a>. View our Github repository to find tags for each <a href="https://github.com/CartoDB/cartodb.js/releases">release</a>.</p>
 
@@ -2616,7 +2636,16 @@
 <span class="c1">// returns the version of the library</span>
 </pre></td></tr></tbody></table></code></pre></div></div>
 
-<h2 id="loading-the-library">Loading the Library</h2>
+      
+        </div>
+    <div class="console-block u-tspace--24  js-imported-code"></div>
+  </div>
+
+    <div class="wrap-block wrap-block--parent u-vspace--40">
+        <div class="content-reference js-imported-content">
+      
+          
+          <h2 id="loading-the-library">Loading the Library</h2>
 <p>CARTO.js is hosted on a CDN for easy loading. You can load the full source “carto.js” file or the minified version “carto.min.js”. Once the script is loaded, you will have a global <code class="highlighter-rouge">carto</code> namespace.
 CARTO.js is hosted in NPM as well. You can require it as a dependency in your custom apps.</p>
 
@@ -2646,7 +2675,16 @@ CARTO.js is hosted in NPM as well. You can require it as a dependency in your cu
 <span class="kd">var</span> <span class="nx">carto</span> <span class="o">=</span> <span class="nx">require</span><span class="p">(</span><span class="s1">'carto.js'</span><span class="p">);</span>
 </pre></td></tr></tbody></table></code></pre></div></div>
 
-<h2 id="error-handling">Error Handling</h2>
+      
+        </div>
+    <div class="console-block u-tspace--24  js-imported-code"></div>
+  </div>
+
+    <div class="wrap-block wrap-block--parent u-vspace--40">
+        <div class="content-reference js-imported-content">
+      
+          
+          <h2 id="error-handling">Error Handling</h2>
 
 <p>Most of the errors fired by the library are handled by the client itself. The client will trigger a <code class="highlighter-rouge">CartoError</code> every time an error happens.</p>
 
@@ -3019,6 +3057,43 @@ The client takes care of the communication between CARTO.js and the server for y
 	      
 	To create a new client you need a CARTO account, where you will be able to get
 your API key and username.
+
+	    	
+	</p>
+	
+
+	 
+	
+		
+	 
+	 
+
+	 
+	 
+
+	
+		
+	 
+	 
+
+	 
+	 
+
+	
+		
+	 
+	 
+
+	 
+	 
+
+	
+
+	 
+	 <p>
+	    
+	      
+	If you want to learn more about authorization and authentication, please read the authorization fundamentals section of our Developer Center.
 
 	    	
 	</p>
@@ -34388,7 +34463,8 @@ through any async action or by listening to 'error' events on particular objects
 </div>
    </div>
 
-   <footer class="Footer-container">
+   <section class="is-BorderTop">
+<footer class="Footer-container">
   <div class="grid Footer mobile--flex container">
     <div class="grid-cell grid-cell--col12 u-vspace--8">
       <p class="title is-small">Products</p>
@@ -34475,6 +34551,7 @@ through any async action or by listening to 'error' events on particular objects
   </div>
 </footer>
 
+</section>
     
     <script src="/documentation/js/vendor.6f9bf2f7.js"></script>
 

@@ -20,7 +20,7 @@
   
 
   <meta name="description" content="This document is intended for existing developers who have used previous versions of CARTO.js.">
-  <link rel="stylesheet" href="/documentation/css/main.de8eb8ca.css">
+  <link rel="stylesheet" href="/documentation/css/main.479276ef.css">
   <link rel="canonical" href="https://carto.com/documentation/carto-js/guides/upgrade-considerations/">
   <link rel="alternate" type="application/rss+xml" title="Documentation — CARTO" href="https://carto.com/documentation/feed.xml">
 
@@ -411,7 +411,7 @@
 <div class="headerTechnology is-bgSoftGrey">
     <div class="grid u-wideMargin">
       <div class="grid-cell grid-cell--col10 u-noPadding">
-        <ul class="breadcrumbTechnology u-vspace--8">
+        <ul class="u-flex u-alignCenter u-vspace--8">
   <li class="breadcrumbTechnology-item">
     <a class="text is-small is-txtSoftGrey" href="/documentation">Developer Center</a>
   </li>
@@ -477,7 +477,7 @@
     </div>
   </li>
 </ul>
-        <div class="headerTechnology-title u-vspace--8">
+        <div class="u-flex u-alignCenter u-vspace--8">
           
           <a href="/documentation"><img src="/documentation/img/icons/carto-js.b17437d1.svg" class="u-rspace--12"></a>
           
@@ -587,7 +587,7 @@
 
 <p>This guide describes how the CARTO.js library has changed to support additional functionality. It outlines the basic workflow for creating an application and includes an example of updating an old application using the new library.</p>
 
-<p><strong>Tip</strong>: The authorization system behaves in a uniform way for any version of CARTO.js. You can read about the <a href="/documentation/fundamentals/">fundamentals of authorization</a> or know implementation details of the <a href="/documentation/auth-api/">Auth API</a> under the hood.</p>
+<p><strong>Tip</strong>: The authorization system behaves in a uniform way for any version of CARTO.js. You can read about the <a href="/documentation/fundamentals/authorization/">fundamentals of authorization</a> or know implementation details of the <a href="/documentation/auth-api/">Auth API</a> under the hood.</p>
 
 <p>At a high-level, the workflow consists of:</p>
 
@@ -617,7 +617,7 @@
 
 <h4 id="dataset-privacy">Dataset Privacy</h4>
 
-<p>Since we are still working on the Authentication feature, which is directly related to dataset privacy, datasets must be public when testing the Beta library. A future enhancement will include the ability to work with private data. View the <a href="https://carto.com//documentation/carto-js/support/faq/">FAQs</a> for temporary limitations and known issues.</p>
+<p>Since we now have a new authorization system for the entire CARTO platform, directly related to dataset privacy, datasets can be public and private as well. Read the <a href="/documentation/fundamentals/authorization/">basics of authorization</a> to learn more about this aspect of the CARTO platform.</p>
 
 <h4 id="map-workflow">Map Workflow</h4>
 
@@ -633,7 +633,7 @@
 
 <h4 id="sql-api-integration">SQL API Integration</h4>
 
-<p>CARTO.js no longer includes a client for the SQL API. Developers looking to get data from their CARTO account can query SQL API with AJAX or the new <a href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API">JS Fetch API</a>.</p>
+<p>CARTO.js no longer includes a client for the SQL API. Developers looking to get data from their CARTO account can query SQL API with AJAX or the new <a href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API">JS Fetch API</a>..</p>
 
 <h2 id="upgrading-an-existing-application">Upgrading an Existing Application</h2>
 
@@ -883,13 +883,14 @@
 
 <h4 id="conclusion">Conclusion</h4>
 
-<p>For more details about how to use CARTO.js, view the Examples section for specific features of CARTO.js in action.</p>
+<p>For more details about how to use CARTO.js, <a href="/documentation/carto-js/examples/">view the examples</a> section for specific features of CARTO.js in action.</p>
 
             </div>
         </div>
    </div>
 
-   <footer class="Footer-container">
+   <section class="is-BorderTop">
+<footer class="Footer-container">
   <div class="grid Footer mobile--flex container">
     <div class="grid-cell grid-cell--col12 u-vspace--8">
       <p class="title is-small">Products</p>
@@ -976,6 +977,7 @@
   </div>
 </footer>
 
+</section>
     
     <script src="/documentation/js/vendor.6f9bf2f7.js"></script>
 
