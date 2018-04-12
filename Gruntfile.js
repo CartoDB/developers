@@ -328,7 +328,7 @@ module.exports = function (grunt) {
   grunt.registerTask('pythonsdkdoc', [
     'clean:pythonsdk-preclone',
     'shell:pythonsdk-gitclone',
-    'shell:pythonsdk-copy',
+    'copy:pythonsdk-copy',
     'clean:pythonsdk-postclone'
   ])
 
