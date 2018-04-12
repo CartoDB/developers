@@ -19,13 +19,13 @@
   
   
 
-  <meta name="description" content="Windshaft-cartodb metrics">
+  <meta name="description" content="See metrics guide to understand the full picture.">
   <link rel="stylesheet" href="/documentation/css/main.11fd71ff.css">
   <link rel="canonical" href="https://carto.com/documentation/maps-api/support/metrics/">
   <link rel="alternate" type="application/rss+xml" title="Documentation — CARTO" href="https://carto.com/documentation/feed.xml">
 
   <meta property="og:title" content="Maps API - Metrics — Documentation — CARTO"/>
-  <meta property="og:description" content="Windshaft-cartodb metrics">
+  <meta property="og:description" content="See metrics guide to understand the full picture.">
   <meta property="og:type" content="website"/>
   <meta property="og:url" content="https://carto.com/documentation/maps-api/support/metrics/"/>
 <!--   <meta property="og:image" content="/documentation/img/carto-icon.png"/> -->
@@ -286,7 +286,7 @@
 	            
 	            
 	            <li class="u-rspace--24 is-currentBlack">
-	              <a href="/documentation/maps-api/support/metrics/" class="title is-small is-regular is-colored">Support</a>
+	              <a href="/documentation/maps-api/support/support-options/" class="title is-small is-regular is-colored">Support</a>
 	            </li>
 	            
 	          </ul>
@@ -557,7 +557,7 @@
             
             
             <li class="Navbar-item is-currentBlack">
-              <a href="/documentation/maps-api/support/metrics/" class="Navbar-link title is-caption is-regular is-colored">Support</a>
+              <a href="/documentation/maps-api/support/support-options/" class="Navbar-link title is-caption is-regular is-colored">Support</a>
             </li>
             
           </ul>
@@ -581,14 +581,6 @@
         
             <li class="u-vspace--16">
                 
-                <a class="title is-middle is-current js-selectedElement" href="/documentation/maps-api/support/metrics/">Metrics</a>
-            </li>
-        
-        
-        
-        
-            <li class="u-vspace--16">
-                
                 <a class="title is-middle is-regular" href="/documentation/maps-api/support/support-options/">Support options</a>
             </li>
         
@@ -600,6 +592,30 @@
                 <a class="title is-middle is-regular" href="/documentation/maps-api/support/contribute/">Contribute</a>
             </li>
         
+        
+        
+        
+            <li class="u-vspace--16">
+                
+                <a class="title is-middle is-regular" href="/documentation/maps-api/support/rate-limiting/">Rate limiting</a>
+            </li>
+        
+        
+        
+        
+            <li class="u-vspace--16">
+                
+                <a class="title is-middle is-regular" href="/documentation/maps-api/support/timeout-limiting/">Timeout limiting</a>
+            </li>
+        
+        
+        
+        
+            <li class="u-vspace--16">
+                
+                <a class="title is-middle is-current js-selectedElement" href="/documentation/maps-api/support/metrics/">Metrics</a>
+            </li>
+        
     </ul>
 </div>
 
@@ -608,11 +624,11 @@
             <div class="u-tspace--32 u-lspace--0--tablet u-lspace--24">
               <h2 id="metrics">Metrics</h2>
 
-<h1 id="windshaft-cartodb-metrics">Windshaft-cartodb metrics</h1>
-<p>See <a href="https://github.com/CartoDB/Windshaft/blob/master/doc/metrics.md">Windshaft metrics documentation</a> to understand the full picture.</p>
+<p>See <a href="https://github.com/CartoDB/Windshaft/blob/master/doc/metrics.md">metrics guide</a> to understand the full picture.</p>
 
 <p>The next list includes the API endpoints, each endpoint may have several inner timers, some of them are displayed within this list as subitems. Find the description for them in the Inner timers section.</p>
-<h2 id="timers">Timers</h2>
+
+<h3 id="timers">Timers</h3>
 <ul>
   <li><strong>windshaft-cartodb.flush_cache</strong>: time to flush the tile and sql cache</li>
   <li><strong>windshaft-cartodb.get_template</strong>: time to retrieve an specific template</li>

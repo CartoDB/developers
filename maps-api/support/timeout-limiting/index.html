@@ -15,19 +15,19 @@
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Auth API - Contribue</title>
+  <title>Maps API - Timeout limiting</title>
   
   
 
-  <meta name="description" content="CARTO platform is an open-source ecosystem. You can read about the fundamentals of CARTO architecture and its components.">
+  <meta name="description" content="Our APIs work following a request &lt;-&gt; response model. While CARTO is busy getting that action done or retrieving that information, part of our infrastructure is devoted to that process and is therefore unavailable for any other user. Typically this is not a problem, as most requests get serviced quickly enough. However, certain requests can take a long time to process, either by design (e.g., updating a huge table) or by mistake. To prevent this long-running queries from effectively blocking the usage of our platform resources, CARTO will discard requests that cannot be fulfilled in less than a certain amount of time.">
   <link rel="stylesheet" href="/documentation/css/main.11fd71ff.css">
-  <link rel="canonical" href="https://carto.com/documentation/auth-api/support/contribue/">
+  <link rel="canonical" href="https://carto.com/documentation/maps-api/support/timeout-limiting/">
   <link rel="alternate" type="application/rss+xml" title="Documentation — CARTO" href="https://carto.com/documentation/feed.xml">
 
-  <meta property="og:title" content="Auth API - Contribue — Documentation — CARTO"/>
-  <meta property="og:description" content="CARTO platform is an open-source ecosystem. You can read about the fundamentals of CARTO architecture and its components.">
+  <meta property="og:title" content="Maps API - Timeout limiting — Documentation — CARTO"/>
+  <meta property="og:description" content="Our APIs work following a request &lt;-&gt; response model. While CARTO is busy getting that action done or retrieving that information, part of our infrastructure is devoted to that process and is therefore unavailable for any other user. Typically this is not a problem, as most requests get serviced quickly enough. However, certain requests can take a long time to process, either by design (e.g., updating a huge table) or by mistake. To prevent this long-running queries from effectively blocking the usage of our platform resources, CARTO will discard requests that cannot be fulfilled in less than a certain amount of time.">
   <meta property="og:type" content="website"/>
-  <meta property="og:url" content="https://carto.com/documentation/auth-api/support/contribue/"/>
+  <meta property="og:url" content="https://carto.com/documentation/maps-api/support/timeout-limiting/"/>
 <!--   <meta property="og:image" content="/documentation/img/carto-icon.png"/> -->
   <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700' rel='stylesheet' type='text/css'>
   <link href='https://fonts.googleapis.com/css?family=Montserrat:400,500,600,700' rel='stylesheet' type='text/css'>
@@ -36,7 +36,7 @@
 </head>
 
   
-  <body class="dc-auth-api docs-support">
+  <body class="dc-maps-api docs-support">
    <header class="header js-Header is-bgBaseGrey">
 
   <nav class="Navbar Navbar-DC js-Navbar is-bgBaseGrey u-wideMargin grid-cell grid-cell--col8">
@@ -138,7 +138,7 @@
         
         <ul class="grid u-vspace--10">
           
-            <li class="Dropdown-item text is-small grid-cell--col6"><a href="/documentation/auth-api/" class="Dropdown-link text is-small u-linkDocsGreen is-active">Auth API</a></li>
+            <li class="Dropdown-item text is-small grid-cell--col6"><a href="/documentation/auth-api/" class="Dropdown-link text is-small u-linkDocsGreen ">Auth API</a></li>
           
             <li class="Dropdown-item text is-small grid-cell--col6"><a href="/documentation/import-api/" class="Dropdown-link text is-small u-linkDocsGreen ">Import API</a></li>
           
@@ -146,7 +146,7 @@
           
             <li class="Dropdown-item text is-small grid-cell--col6"><a href="/documentation/data-services-api/" class="Dropdown-link text is-small u-linkDocsGreen ">Data Services API</a></li>
           
-            <li class="Dropdown-item text is-small grid-cell--col6"><a href="/documentation/maps-api/" class="Dropdown-link text is-small u-linkDocsGreen ">Maps API</a></li>
+            <li class="Dropdown-item text is-small grid-cell--col6"><a href="/documentation/maps-api/" class="Dropdown-link text is-small u-linkDocsGreen is-active">Maps API</a></li>
           
         </ul>
       
@@ -246,16 +246,16 @@
 <nav class="stickyBar js-Navbar js-stickyBar is-bgWhite">
 	<div class="stickyBar-left ">
 		
-		<a href="/documentation/auth-api"><img src="/documentation/img/icons/auth-api.898e5c91.svg" class="u-rspace--12"></a>
+		<a href="/documentation/maps-api"><img src="/documentation/img/icons/maps-api.9a670e13.svg" class="u-rspace--12"></a>
 		
 		<div class="stickyBar-left--inner ">
-			<a href="/documentation/auth-api" class="title is-subtitle is-colored u-noUnderline">Auth API v1</a>
+			<a href="/documentation/maps-api" class="title is-subtitle is-colored u-noUnderline">Maps API v2</a>
 			
 			<ul class="stickyBar-list">
 	            <!-- OVERVIEW TAB -->
 	            
 	            <li class="u-rspace--24 ">
-	              <a href="/documentation/auth-api/" class="title is-small is-regular is-colored">Overview</a>
+	              <a href="/documentation/maps-api/" class="title is-small is-regular is-colored">Overview</a>
 	            </li>
 	            <!-- GUIDES TAB -->
 	            
@@ -264,7 +264,7 @@
 	              
 	              
 	              <li class="u-rspace--24 ">
-	                <a href="/documentation/auth-api/guides/CARTO-Authorization/" class="title is-small is-regular is-colored">Guides</a>
+	                <a href="/documentation/maps-api/guides/quickstart/" class="title is-small is-regular is-colored">Guides</a>
 	              </li>
 	              
 	            
@@ -273,7 +273,7 @@
 	            
 	            
 	            <li class="u-rspace--24 ">
-	              <a href="/documentation/auth-api/reference/" class="title is-small is-regular is-colored">Reference</a>
+	              <a href="/documentation/maps-api/reference/" class="title is-small is-regular is-colored">Reference</a>
 	            </li>
 	            
 
@@ -286,7 +286,7 @@
 	            
 	            
 	            <li class="u-rspace--24 is-currentBlack">
-	              <a href="/documentation/auth-api/support/support-options/" class="title is-small is-regular is-colored">Support</a>
+	              <a href="/documentation/maps-api/support/support-options/" class="title is-small is-regular is-colored">Support</a>
 	            </li>
 	            
 	          </ul>
@@ -332,7 +332,7 @@
                   <li class="Dropdown-divisor text is-small grid-cell--col12"><span>API</span></li>
                   
                   
-                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/auth-api/" class="Dropdown-link text is-small u-linkDocsGreen is-active">Auth API</a></li>
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/auth-api/" class="Dropdown-link text is-small u-linkDocsGreen ">Auth API</a></li>
                   
                     <li class="Dropdown-item grid-cell--col6"><a href="/documentation/import-api/" class="Dropdown-link text is-small u-linkDocsGreen ">Import API</a></li>
                   
@@ -340,7 +340,7 @@
                   
                     <li class="Dropdown-item grid-cell--col6"><a href="/documentation/data-services-api/" class="Dropdown-link text is-small u-linkDocsGreen ">Data Services API</a></li>
                   
-                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/maps-api/" class="Dropdown-link text is-small u-linkDocsGreen ">Maps API</a></li>
+                    <li class="Dropdown-item grid-cell--col6"><a href="/documentation/maps-api/" class="Dropdown-link text is-small u-linkDocsGreen is-active">Maps API</a></li>
                   
                 
               
@@ -428,7 +428,7 @@
     <a class="text is-small is-txtSoftGrey" href="/documentation">Developer Center</a>
   </li>
   <li class="breadcrumbTechnology-item Dropdown js-Dropdown js-Dropdown-target">
-    <a href="/documentation/auth-api/" class="text is-small is-txtBaseGrey is-semibold js-Dropdown-target">Auth API
+    <a href="/documentation/maps-api/" class="text is-small is-txtBaseGrey is-semibold js-Dropdown-target">Maps API
         <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
           <polygon id="Chevron" fill="currentColor" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon>
         </svg>
@@ -471,7 +471,7 @@
         
         <ul class="grid u-vspace--10">
           
-            <li class="Dropdown-item text is-small grid-cell--col6"><a href="/documentation/auth-api/" class="Dropdown-link text is-small u-linkDocsGreen is-active">Auth API</a></li>
+            <li class="Dropdown-item text is-small grid-cell--col6"><a href="/documentation/auth-api/" class="Dropdown-link text is-small u-linkDocsGreen ">Auth API</a></li>
           
             <li class="Dropdown-item text is-small grid-cell--col6"><a href="/documentation/import-api/" class="Dropdown-link text is-small u-linkDocsGreen ">Import API</a></li>
           
@@ -479,7 +479,7 @@
           
             <li class="Dropdown-item text is-small grid-cell--col6"><a href="/documentation/data-services-api/" class="Dropdown-link text is-small u-linkDocsGreen ">Data Services API</a></li>
           
-            <li class="Dropdown-item text is-small grid-cell--col6"><a href="/documentation/maps-api/" class="Dropdown-link text is-small u-linkDocsGreen ">Maps API</a></li>
+            <li class="Dropdown-item text is-small grid-cell--col6"><a href="/documentation/maps-api/" class="Dropdown-link text is-small u-linkDocsGreen is-active">Maps API</a></li>
           
         </ul>
       
@@ -507,16 +507,16 @@
 </ul>
         <div class="u-flex u-alignCenter u-vspace--8">
           
-          <a href="/documentation"><img src="/documentation/img/icons/auth-api.898e5c91.svg" class="u-rspace--12"></a>
+          <a href="/documentation"><img src="/documentation/img/icons/maps-api.9a670e13.svg" class="u-rspace--12"></a>
           
           <h1 class="title is-subheader is-colored">
             <a href="/documentation" class="u-noUnderline is-colored">
-              Auth API v1
+              Maps API v2
             </a>
           </h1>
-          <a class="u-flex u-lspace--12" target="_blank" href="https://github.com/CartoDB/cartodb"><svg height="24" fill="#cccccc" class="octicon octicon-mark-github" viewBox="0 0 16 16" version="1.1" width="24" aria-hidden="true"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg></a>
+          <a class="u-flex u-lspace--12" target="_blank" href="https://github.com/CartoDB/Windshaft-cartodb/tree/developer-center"><svg height="24" fill="#cccccc" class="octicon octicon-mark-github" viewBox="0 0 16 16" version="1.1" width="24" aria-hidden="true"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg></a>
         </div>
-        <p class="is-caption is-txtSoftGrey u-vspace--28">Create your projects and apps using CARTO API keys credentials.</p>
+        <p class="is-caption is-txtSoftGrey u-vspace--28">The CARTO Maps API allows you to generate maps based on data hosted in your CARTO account.</p>
       </div>
       
       <div class="grid-cell grid-cell--col12 u-noPadding">
@@ -525,7 +525,7 @@
             <!-- OVERVIEW TAB -->
             
             <li class="Navbar-item ">
-              <a href="/documentation/auth-api/" class="Navbar-link title is-caption is-regular is-colored">Overview</a>
+              <a href="/documentation/maps-api/" class="Navbar-link title is-caption is-regular is-colored">Overview</a>
             </li>
             
             <!-- GUIDES TAB -->
@@ -535,7 +535,7 @@
               
               
               <li class="Navbar-item ">
-                <a href="/documentation/auth-api/guides/CARTO-Authorization/" class="Navbar-link title is-caption is-regular is-colored">Guides</a>
+                <a href="/documentation/maps-api/guides/quickstart/" class="Navbar-link title is-caption is-regular is-colored">Guides</a>
               </li>
               
             
@@ -544,7 +544,7 @@
             
             
             <li class="Navbar-item ">
-              <a href="/documentation/auth-api/reference/" class="Navbar-link title is-caption is-regular is-colored">Reference</a>
+              <a href="/documentation/maps-api/reference/" class="Navbar-link title is-caption is-regular is-colored">Reference</a>
             </li>
             
 
@@ -557,7 +557,7 @@
             
             
             <li class="Navbar-item is-currentBlack">
-              <a href="/documentation/auth-api/support/support-options/" class="Navbar-link title is-caption is-regular is-colored">Support</a>
+              <a href="/documentation/maps-api/support/support-options/" class="Navbar-link title is-caption is-regular is-colored">Support</a>
             </li>
             
           </ul>
@@ -581,7 +581,7 @@
         
             <li class="u-vspace--16">
                 
-                <a class="title is-middle is-regular" href="/documentation/auth-api/support/support-options/">Support options</a>
+                <a class="title is-middle is-regular" href="/documentation/maps-api/support/support-options/">Support options</a>
             </li>
         
         
@@ -589,7 +589,31 @@
         
             <li class="u-vspace--16">
                 
-                <a class="title is-middle is-current js-selectedElement" href="/documentation/auth-api/support/contribue/">Contribue</a>
+                <a class="title is-middle is-regular" href="/documentation/maps-api/support/contribute/">Contribute</a>
+            </li>
+        
+        
+        
+        
+            <li class="u-vspace--16">
+                
+                <a class="title is-middle is-regular" href="/documentation/maps-api/support/rate-limiting/">Rate limiting</a>
+            </li>
+        
+        
+        
+        
+            <li class="u-vspace--16">
+                
+                <a class="title is-middle is-current js-selectedElement" href="/documentation/maps-api/support/timeout-limiting/">Timeout limiting</a>
+            </li>
+        
+        
+        
+        
+            <li class="u-vspace--16">
+                
+                <a class="title is-middle is-regular" href="/documentation/maps-api/support/metrics/">Metrics</a>
             </li>
         
     </ul>
@@ -598,46 +622,53 @@
 
         <section class="grid-cell grid-cell--col8 content-guide grid-cell--col12--tablet u-vspace--32">
             <div class="u-tspace--32 u-lspace--0--tablet u-lspace--24">
-              <h2 id="contribute">Contribute</h2>
+              <h2 id="timeout-limit">Timeout limit</h2>
 
-<p>CARTO platform is an open-source ecosystem. You can read about the <a href="/documentation/fundamentals/components/">fundamentals</a> of CARTO architecture and its components.
-We are more than happy to receive your contributions to the code and the documentation as well.</p>
+<p>Our APIs work following a request &lt;-&gt; response model. While CARTO is busy getting that action done or retrieving that information, part of our infrastructure is devoted to that process and is therefore unavailable for any other user. Typically this is not a problem, as most requests get serviced quickly enough. However, certain requests can take a long time to process, either by design (e.g., updating a huge table) or by mistake. To prevent this long-running queries from effectively blocking the usage of our platform resources, CARTO will discard requests that cannot be fulfilled in less than a certain amount of time.</p>
 
-<h2 id="filling-a-ticket">Filling a ticket</h2>
+<p>Maps API is affected by this kind of limiting.</p>
 
-<p>If you want to open a new issue in our repository, please follow these instructions:</p>
+<h3 id="per-user">Per User</h3>
 
-<ol>
-  <li>Descriptive title.</li>
-  <li>Write a good description, it always helps.</li>
-  <li>Specify the steps to reproduce the problem.</li>
-  <li>Try to add an example showing the problem.</li>
-</ol>
+<p>Timeout limit is on a per-user basis (or more accurately described, per user access).</p>
 
-<h2 id="contributing-code">Contributing code</h2>
+<h3 id="how-it-works">How it works</h3>
 
-<p>Best part of open source, collaborate in Auth API code!. We like hearing from you, so if you have any bug fixed, or a new feature ready to be merged, those are the steps you should follow:</p>
+<p>Every query has a statement timeout. When a request reaches that value, the response returns an error.</p>
 
-<ol>
-  <li>Fork the repository.</li>
-  <li>Create a new branch in your forked repository.</li>
-  <li>Commit your changes. Add new tests if it is necessary.</li>
-  <li>Open a pull request.</li>
-  <li>Any of the maintainers will take a look.</li>
-  <li>If everything works, it will merged and released \o/.</li>
-</ol>
+<h3 id="response-codes">Response Codes</h3>
 
-<p>If you want more detailed information, this <a href="https://guides.github.com/activities/contributing-to-open-source/">GitHub guide</a> is a must.</p>
+<p>When query exceeds the timeout limit, the API will return an HTTP <code class="highlighter-rouge">429 Too Many Requests</code> error.</p>
 
-<h2 id="completing-documentation">Completing documentation</h2>
+<h3 id="tips">Tips</h3>
 
-<p>Auth API documentation is located in <code class="highlighter-rouge">docs/</code>. That folder is the content that appears in the <a href="http://carto.com/developer-center/auth-api/">Developer Center</a>. Just follow the instructions described in <a href="#contributing-code">contributing code</a> and after accepting your pull request, we will make it appear online :).</p>
+<p>You are able to avoid common issues that trigger timeout limits following these actions:</p>
 
-<p><strong>Tip:</strong> A convenient, easy way of proposing changes in documentation is by using the GitHub editor directly on the web. You can easily create a branch with your changes and make a PR from there.</p>
+<ul>
+  <li>Always use database indexes</li>
+  <li>Try to use batch API to insert/update/delete data</li>
+</ul>
 
-<h2 id="submitting-contributions">Submitting contributions</h2>
+<h3 id="timeout-limits-chart">Timeout Limits Chart</h3>
 
-<p>You will need to sign a Contributor License Agreement (CLA) before making a submission. <a href="https://carto.com/contributions">Learn more here</a>.</p>
+<p>Below, you can find the values of the timeout limit by user account type.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Enterprise plans</th>
+      <th>Professional plans</th>
+      <th>Free plans</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>25 seconds</td>
+      <td>15 seconds</td>
+      <td>5 seconds</td>
+    </tr>
+  </tbody>
+</table>
 
             </div>
         </section>
