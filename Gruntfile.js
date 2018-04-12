@@ -116,7 +116,8 @@ module.exports = function (grunt) {
 
       'sqlapi-copy': require('./grunt-tasks/sql-api/copy'),
 
-      'torquejs-copy': require('./grunt-tasks/torque-js/copy')
+      'torquejs-copy': require('./grunt-tasks/torque-js/copy'),
+      'torquejs-copy-examples': require('./grunt-tasks/torque-js/copy-examples'),
     },
 
     filerev: require('./grunt-tasks/main/filerev'),
@@ -193,6 +194,7 @@ module.exports = function (grunt) {
       'cartojs-examples': require('./grunt-tasks/carto-js/string-replace-examples'),
 
       'onpremise-img': require('./grunt-tasks/on-premise/string-replace-img'),
+      'torquejs-examples': require('./grunt-tasks/torque-js/string-replace-examples'),
     },
 
     useminPrepare: require('./grunt-tasks/main/useminPrepare'),
@@ -357,8 +359,11 @@ module.exports = function (grunt) {
     'clean:torquejs-preclone',
     'shell:torquejs-gitclone',
     'copy:torquejs-copy',
+    'string-replace:torquejs-examples',
+    'copy:torquejs-copy-examples',
     'clean:torquejs-postclone'
   ])
+
 
 /* DOCUMENTATION IMPORT TASK ROUTINE */
  grunt.registerTask('doc', [
