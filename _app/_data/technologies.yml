@@ -3,10 +3,10 @@
   overview_name: Auth API
   overview_text: 
     - Auth API is the piece of CARTO platform that enables a consistent, uniform way of accessing data, datasets, and APIs.
-    - You are able to handle authorization trough the UI, login into your CARTO dashboard and managing the different API Keys and its resources in there, or through the Auth API in a more programatic way.
+    - You are able to handle authorization either trough the UI, using your CARTO dashboard, or through the Auth API in a more programatic way. To understand the fundamentals of Auth API, [read the guides]({{site.baseurl}}/auth-api/guides/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/cartodb) in Github and [contribute]({{site.baseurl}}/auth-api/support/contribute/). Otherwise, read the [full reference API]({{site.baseurl}}/auth-api/reference/), or find different [support options]({{site.baseurl}}/auth-api/support/).
   icon_path: '/img/icons/auth-api.svg'
   header_title: Auth API v1
-  header_subtitle: Create your projects and apps using CARTO API Keys credentials.
+  header_subtitle: Create your projects and apps using CARTO API keys credentials.
   sub_navbar: true
   overview: true
   guide: true
