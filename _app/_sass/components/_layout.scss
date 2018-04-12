@@ -274,3 +274,6 @@ color:$docs-green;
 .Dropdown-inner--dc {
   padding: 24px 24px 10px 24px;
 }
+.Dropdown-link.is-active {
+  text-decoration: none;
+}
