@@ -73,6 +73,7 @@
   li {
     @include text();
     @include is-caption();
+    margin-bottom: 24px;
     color: $base-grey;
     p:first-child {
       display: inline-block;

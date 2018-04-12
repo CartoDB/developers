@@ -161,7 +161,7 @@
   overview_name: Mobile SDK
   overview_text:
     - Create custom maps for mobile applications by using CARTO API’s with our cross-platform SDK. 
-    - This Mobile SDK supports all major mobile development platforms and programming languages; including Java for Android, Objective-C and Swift for iOS, and C# (.Net) for Windows, Android (Xamarin), and iOS (Xamarin). You can develop online and offline maps, apply raster and vector tiles, add 3D features, display turn-by-turn routing, and much more.
+    - This Mobile SDK supports all major mobile development platforms and programming languages; including Java for Android, Objective-C and Swift for iOS, and C# (.Net) for Windows, Android (Xamarin), and iOS (Xamarin). To understand the fundamentals of Mobile SDK, [read the guides]({{site.baseurl}}/mobile-sdk/guides/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/mobile-sdk) in Github and [contribute]({{site.baseurl}}/python-sdk/support/contribute/). Otherwise, read the [full reference API]({{site.baseurl}}/mobile-sdk/reference/), or find different [support options]({{site.baseurl}}/mobile-sdk/support/).
   icon_path: '/img/icons/mobile-sdk.svg'
   header_title: Mobile SDK
   header_subtitle: Mobile SDK allows you to create mobile apps over CARTO platform.
@@ -196,7 +196,7 @@
   overview_name: Python SDK
   overview_text:
     - Python SDK is a full, backwards incompatible rewrite of the deprecated cartodb-python SDK. 
-    - Since the initial rewrite, Python SDK has been loaded with a lot of new features, not present in old cartodb-python.
+    - Since the initial rewrite, Python SDK has been loaded with a lot of new features, not present in old cartodb-python. To understand the fundamentals of Python SDK, [read the guides]({{site.baseurl}}/python-sdk/guides/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/carto-python) in Github and [contribute]({{site.baseurl}}/python-sdk/support/contribute/). Otherwise, view [examples]({{site.baseurl}}/python-sdk/examples/), read the [full reference API]({{site.baseurl}}/python-sdk/reference/), or find different [support options]({{site.baseurl}}/python-sdk/support/).
   icon_path: '/img/icons/python-sdk.svg'
   header_title: Python SDK v2
   header_subtitle: Create custom map applications using our Python library.
@@ -255,7 +255,7 @@
   guide: true
   support: true
   reference: true
-  examples: false
+  examples: true
   repository: https://github.com/CartoDB/torque/tree/developer-center
   section: Libraries
   priority: 6
