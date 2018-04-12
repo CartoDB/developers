@@ -214,7 +214,7 @@
   overview_name: SQL API
   overview_text:
     - CARTO’s SQL API allows you to interact with your tables and data inside CARTO, as if you were running SQL statements against a normal database. 
-    - You can use the SQL API to insert, update or delete data (i.e., insert a new column with a latitude and longitude data) or to select data from public tables in order to use it on your website or application (i.e., display the 10 closest records to a particular location). You can also use the SQL Batch API, which supports a REST endpoint for long-running queries.
+    - You can use the SQL API to insert, update or delete data, or to select data from public tables in order to use it on your website or application. To understand the fundamentals of SQL API, [read the guides]({{site.baseurl}}/sql-api/guides/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/cartoDB-SQL-API) in Github and [contribute]({{site.baseurl}}/sql-api/support/contribute/). Otherwise, read the [full reference API]({{site.baseurl}}/sql-api/reference/), or find different [support options]({{site.baseurl}}/sql-api/support/).
   icon_path: '/img/icons/sql-api.svg'
   header_title: SQL API v2
   header_subtitle: Interact with your tables and data inside CARTO, as if you were running SQL statements.

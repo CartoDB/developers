@@ -155,7 +155,14 @@ table.subparamsTable {
 
 }
 
-.content-reference-imported {
+.content-reference-imported,
+.docs-guide {
   // Tables in reference
   @include standard-table();
+}
+
+.docs-guide table {
+  font-size: 16px;
+  line-height: 24px;
+  overflow-x: unset;
 }
