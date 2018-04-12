@@ -13,6 +13,17 @@
 - [ ] Change repo name
 
 
+# UI
+
+- [ ] Some kind of smooth behaviour when scrolling through anchor links
+
+- [ ] Some kind of basic format for tables
+
+- [ ] A basic footer with the main links
+
+- [ ] 
+
+
 # CARTO.js ---
 
 - Remove all the references to the internal, alpha, or beta release.
@@ -384,6 +395,12 @@
 
     - http://final-release.documentation.carto-staging.com/documentation/tools/cartocolors/
 
+    - [ ] Make a PR.
+
+- Add content for Airship
+
+    - airship repo
+    
     - [ ] Make a PR.
 
 # Python SDK

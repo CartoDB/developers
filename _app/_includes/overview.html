@@ -1,7 +1,7 @@
 {% assign tech = page.path | split: '/' | first %}
 {% assign tech_info = site.data._data.technologies | where_exp: "t", "t.slug == tech" | first %}
 
-<section class="section section--overview">
+<section class="Section">
    <div class="grid container u-wideMargin">
       <div class="grid-cell grid-cell--col10">
         <h2 class="title is-subheader u-vspace--8">What is {{ tech_info.overview_name }}?</h2>
@@ -14,7 +14,7 @@
 </section>
 <!-- GUIDES SECTION -->
 {% if tech_info.guide %}
-<section class="section is-BorderTop">
+<section class="Section is-BorderTop">
    <div class="grid container u-wideMargin">
       <div class="grid-cell grid-cell--col10">
         <h2 class="title is-subheader u-vspace--8">Guides</h2>
@@ -63,11 +63,9 @@
       </div>
       <div class="grid-cell grid-cell--col1">
       </div>
-      <div class="grid-cell grid-cell--col5 overview-rerferenceAsset">
-        {% if tech_info.slug == 'carto-js'%}
-            {% capture item_section %} {% include_absolute img/assets/{{tech_info.slug}}/reference.md %}{% endcapture %}
-          {{ item_section | liquify | markdownify }}
-        {% endif %}
+      <div class="grid-cell grid-cell--col6 overview-rerferenceAsset">
+        {% capture item_section %} {% include_absolute img/assets/{{tech_info.slug}}/reference.md %}{% endcapture %}
+        {{ item_section | liquify | markdownify }}
       </div>
     </div>
 </section>
@@ -127,7 +125,7 @@
         </a>
       </li>
       <li class="grid-cell grid-cell--col4 grid-cell--col12--mobile u-vspace--24">
-        <a href="{{site.baseurl}}/{{tech}}/support/contribution/" class="box--overview u-noUnderline">
+        <a href="{{site.baseurl}}/{{tech}}/support/contribute/" class="box--overview u-noUnderline">
           <div class="box--overview-content u-flex">
             <img src="{{site.baseurl}}/img/icon-contribution.svg" class="u-rspace--16">
             <div>

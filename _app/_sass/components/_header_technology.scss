@@ -3,19 +3,9 @@
 
 .headerTechnology {
   padding: 20px 0 0 0;
-  border-bottom: 1px solid #dedede;
-  background: #f9f9f9;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
 }
 
-.headerTechnology-title {
-  display: flex;
-  align-items: center;
-}
-
-.breadcrumbTechnology {
-  display: flex;
-  align-items: center;
-}
 .breadcrumbTechnology-item {
   display: flex;
   align-items: center;
@@ -32,14 +22,15 @@
   }
 }
 
-
 .stickyBar {
-  padding: 16px 24px 0 8px;
+  padding: 11px 24px 0 16px;
   justify-content: space-between;
   display: none;
   align-items: flex-start;
-  min-height: 76px;
+  min-height: 72px;
   border-bottom: 1px solid #EEEEEE;
+  align-items: center;
+
   .stickyBar-left {
     display: flex;
     .stickyBar-left--inner {
@@ -51,7 +42,7 @@
   }
   .stickyBar-list {
     display: -webkit-box;
-    margin-top: -4px;
+    margin-top: -7px;
   }
   &.Navbar--fixed.is-active {
     display: flex;
