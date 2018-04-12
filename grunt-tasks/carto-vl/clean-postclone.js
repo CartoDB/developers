@@ -3,8 +3,6 @@ module.exports = {
         dot: true,
         src: [
             'cartovl-repo',
-            'test-cartovl.tar.gz',
-            'renderer-prototype.wiki',
-        ]
+            'test-cartovl.tar.gz'        ]
     }]
 }

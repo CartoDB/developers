@@ -6,11 +6,11 @@
   <body class="dc-{{tech}} docs-support">
    {% include header.html %}
 
-   <div class="grid u-vspace--48">
+   <div class="grid">
         {% assign sidebar_data = site.data[tech]._data.sidebar_support %}
         {% include sidebar.html sidebar_data=sidebar_data section="support" tech=tech%}
 
-        <section class="grid-cell grid-cell--col8 content-guide grid-cell--col12--tablet">
+        <section class="grid-cell grid-cell--col8 content-guide grid-cell--col12--tablet u-vspace--32">
             <div class="u-tspace--32 u-lspace--0--tablet u-lspace--24">
               {{ page.imported_content | liquify | markdownify }}
             </div>

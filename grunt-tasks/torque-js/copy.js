@@ -27,11 +27,6 @@ module.exports = {
     },{
 		expand: true,
 		cwd: 'torquejs-repo/examples',
-		src: '**/*.html',
-		dest: '<%= config.app %>/torque-js/examples/maps/'
-    },{
-		expand: true,
-		cwd: 'torquejs-repo/examples',
 		src: '**/*.json',
 		dest: '<%= config.app %>/torque-js/_data/'
     }]
