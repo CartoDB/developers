@@ -377,21 +377,21 @@
     - [ ] Talk to Cillas to change that.
 
 
-# Tools
+# Tools ---
 
-- Review turbo carto
+- Review turbo carto ---
 
     - http://final-release.documentation.carto-staging.com/documentation/tools/turbocarto/
 
     - [ ] Make a PR.
 
-- Review cartocss
+- Review cartocss ---
 
     - http://final-release.documentation.carto-staging.com/documentation/tools/cartocss/
 
     - [ ] Make a PR.
 
-- Review carto color
+- Review carto color ---
 
     - http://final-release.documentation.carto-staging.com/documentation/tools/cartocolors/
 
@@ -403,7 +403,11 @@
     
     - [ ] Make a PR.
 
-# Python SDK
+- Fix images
+
+    - [ ] Images are not being displayed
+
+# Python SDK ---
 
 - Index Guide should be the first page of the guides section:
 
