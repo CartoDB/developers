@@ -102,7 +102,7 @@
     - [ ] Make a PR.
 
 
-# Torque.js
+# Torque.js ---
 
 - Add assets for guides and api reference on the home.
 
