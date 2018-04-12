@@ -21,7 +21,7 @@
 
 - [ ] A basic footer with the main links
 
-- [ ] 
+- [ ] Add alt images as caption images
 
 
 # CARTO.js ---
