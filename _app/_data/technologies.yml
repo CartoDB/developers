@@ -255,7 +255,7 @@
   guide: true
   support: true
   reference: true
-  examples: false
+  examples: true
   repository: https://github.com/CartoDB/torque/tree/developer-center
   section: Libraries
   priority: 6
