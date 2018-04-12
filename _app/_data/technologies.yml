@@ -179,7 +179,8 @@
   overview_name: On-premise
   overview_text:
     - CARTO can be installed on a local server, or set of servers, either directly or using our commercial installer. 
-    - CARTO’s commercial on-premises version is created regularly by freezing specific versions of the open-source CARTO components, testing them throughly and wrapping them around a installer that simplifies the installation and upgrade processes for CentOS or RHEL. It also includes enterprise-level support from our engineers.
+    - CARTO's commercial on-premises version is created regularly by freezing specific versions of the open-source [CARTO components]({{site.baseurl}}/fundamentals/components/), testing them throughly and wrapping them around a installer that simplifies the installation and upgrade processes for CentOS or RHEL. It also includes enterprise-level support from our engineers.
+    - To understand the fundamentals of on-premise, [read the guides]({{site.baseurl}}/on-premise/guides/). Otherwise, read the find different [support options]({{site.baseurl}}/on-premise/support/).
   icon_path: '/img/icons/on-premise.svg'
   header_title: On-premise
   header_subtitle: CARTO can be installed on a local server, or set of servers, either directly or using our commercial installer. 
