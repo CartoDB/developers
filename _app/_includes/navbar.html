@@ -1,103 +1,91 @@
-<nav class="Navbar Navbar-DC js-Navbar grid-cell grid-cell--col8 u-wideMargin {% if page.url != '/'' %}is-bgBaseGrey{%endif%}">
-  <div class="Navbar-inner">
-    <div class="Navbar-header">
-      <a class="Logo js-Navbar-logo u-rspace--40" href="{{site.baseurl}}/">
-        <div class="Logo--negative">
-          <img src="{{site.baseurl}}/img/logo-developer-center.svg" class="u-rspace--4">
+<nav class="Navbar Navbar-DC js-Navbar {% if page.url != '/'' %}is-bgBaseGrey u-wideMargin grid-cell grid-cell--col8{%endif%}">
+  <div class="{% if page.url == '/'' %}grid container{%endif%}">
+    <div class="Navbar-inner {% if page.url == '/'' %}grid-cell grid-cell--col12{%endif%}">
+      <div class="Navbar-header">
+        <a class="Logo js-Navbar-logo u-rspace--40" href="{{site.baseurl}}/">
+          <div class="Logo--negative">
+            <img src="{{site.baseurl}}/img/logo-developer-center.svg" class="u-rspace--4">
+          </div>
+          <div class="Logo--positive">
+            {% include hangaralpha/logos/logo_carto_positive.svg %}
+          </div>
+        </a>
+        <div class="Navbar-buttonMenu js-Navbar-button">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>  
         </div>
-        <div class="Logo--positive">
-          {% include hangaralpha/logos/logo_carto_positive.svg %}
-        </div>
-      </a>
-      <div class="Navbar-buttonMenu js-Navbar-button">
-          <span></span>
-          <span></span>
-          <span></span>
-          <span></span>  
       </div>
-  </div>
 
-<!--Navbar mobile -->
-  <div class="NavbarMobile js-Navbar js-Navbar-mobile">
-    <ul class="NavbarMobile-collapse js-ScrollbarY">
-      <li class="Navbar-item">
-        <a href="{{site.baseurl}}/carto-js/" class="Navbar-link">
-          <span class="title u-negative">Overview</span>
-        </a>
-      </li>
-      <li class="Navbar-item">
-        <a href="{{site.baseurl}}/carto-js/guides/quickstart/" class="Navbar-link">
-          <span class="title u-negative">Guides</span>
-        </a>
-      </li>
-      <li class="Navbar-item">
-        <a href="{{{site.baseurl}}/carto-js/reference/" class="Navbar-link">
-          <span class="title u-negative">Reference</span>
-        </a>
-      </li>
-      <li class="Navbar-item">
-        <a href="{{site.baseurl}}/carto-js/examples/" class="Navbar-link">
-          <span class="title u-negative">Examples</span>
-        </a>
-      </li>
-      <li class="Navbar-item">
-        <a href="{{site.baseurl}}/carto-js/support/" class="Navbar-link">
-          <span class="title u-negative">Support</span>
-        </a>
-      </li>
-    </ul>
-  </div>
+      <!--Navbar mobile -->
+      <div class="NavbarMobile js-Navbar js-Navbar-mobile">
+        <ul class="NavbarMobile-collapse js-ScrollbarY">
+          <li class="Navbar-item">
+            <a href="{{site.baseurl}}/carto-js/" class="Navbar-link">
+              <span class="title u-negative">Overview</span>
+            </a>
+          </li>
+          <li class="Navbar-item">
+            <a href="{{site.baseurl}}/carto-js/guides/quickstart/" class="Navbar-link">
+              <span class="title u-negative">Guides</span>
+            </a>
+          </li>
+          <li class="Navbar-item">
+            <a href="{{{site.baseurl}}/carto-js/reference/" class="Navbar-link">
+              <span class="title u-negative">Reference</span>
+            </a>
+          </li>
+          <li class="Navbar-item">
+            <a href="{{site.baseurl}}/carto-js/examples/" class="Navbar-link">
+              <span class="title u-negative">Examples</span>
+            </a>
+          </li>
+          <li class="Navbar-item">
+            <a href="{{site.baseurl}}/carto-js/support/" class="Navbar-link">
+              <span class="title u-negative">Support</span>
+            </a>
+          </li>
+        </ul>
+      </div>
 
-<!-- End Navbar mobile -->
-
-  <div class="Navbar-buttonMenu desktopTablet--flex">
-      <ul class="Navbar-list">
-        <li class="Navbar-item Dropdown js-Dropdown">
-          <a href="{{site.baseurl}}/" class="Navbar-link title is-regular is-small js-Dropdown-target">
-            Docs
-            <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-              <polygon id="Chevron" fill="#FFFFFF" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon>
-            </svg>
-          </a>
-          <div class="Dropdown-inner Dropdown--2columns js-Dropdown-inner">
-            <ul class="grid">
-              {% assign technologieGrouped = site.data._data.technologies | group_by: "section" | sort: "name", "first" | reverse%}
-              {% for section in technologieGrouped %}
-                {%unless section.name == "none"%}
-                  <li class="Dropdown-divisor text is-small grid-cell--col12"><span>{{section.name}}</span></li>
-                  {%assign items = section.items | sort: "priority", "last" %}
-                  {% for element in items %}
-                    <li class="Dropdown-item grid-cell--col6"><a href="{{ element.slug | append: '/' | prepend: '/' | prepend: site.baseurl}}" class="Dropdown-link text is-small u-linkDocsGreen {% if page.url contains element.slug %}is-active{% endif %}">{{ element.overview_name }}</a></li>
+      <!-- End Navbar mobile -->
+      <div class="Navbar-buttonMenu desktopTablet--flex">
+          <ul class="Navbar-list">
+            <li class="Navbar-item Dropdown js-Dropdown">
+              <a href="{{site.baseurl}}/" class="Navbar-link title is-regular is-small js-Dropdown-target">
+                Docs
+                <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+                  <polygon id="Chevron" fill="#FFFFFF" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon>
+                </svg>
+              </a>
+              {% include dropdown_technology.html %}
+            </li>
+        
+            <li class="Navbar-item Dropdown js-Dropdown">
+              <a href="{{site.baseurl}}/fundamentals/" class="Navbar-link title {% if page.url contains '/fundamentals/' %}is-bold{% else %}is-regular{% endif %} is-small js-Dropdown-target">
+                Fundamentals
+                <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"> <polygon id="Chevron" fill="#FFFFFF" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon> </svg>
+              </a>
+              <div class="Dropdown-inner js-Dropdown-inner">
+                <ul>
+                  {% for item in site.data.fundamentals._data.sidebar %}
+                    {% assign order = item.filename | split: "-" | first %}
+                    {% assign item_slug = item.filename | remove: order | remove_first : "-"| remove: '.md' %}
+                    {% assign item_name = item_slug | replace: '-', ' ' | capitalize %}
+                    <li class="Dropdown-item">
+                      <a class="Dropdown-link text is-small u-linkDocsGreen {% if page.url contains item.slug %}is-active{% endif %}" href="{{site.baseurl}}/fundamentals/{{ item_slug }}/">{{ item_name }}</a>
+                    </li>
                   {% endfor %}
-                {%endunless%}
-              {% endfor %}
-            </ul>
-          </div>
-        </li>
-    
-        <li class="Navbar-item Dropdown js-Dropdown">
-          <a href="{{site.baseurl}}/fundamentals/" class="Navbar-link title {% if page.url contains '/fundamentals/' %}is-bold{% else %}is-regular{% endif %} is-small js-Dropdown-target">
-            Fundamentals
-            <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"> <polygon id="Chevron" fill="#FFFFFF" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon> </svg>
-          </a>
-          <div class="Dropdown-inner js-Dropdown-inner">
-            <ul>
-              {% for item in site.data.fundamentals._data.sidebar %}
-                {% assign order = item.filename | split: "-" | first %}
-                {% assign item_slug = item.filename | remove: order | remove_first : "-"| remove: '.md' %}
-                {% assign item_name = item_slug | replace: '-', ' ' | capitalize %}
-                <li class="Dropdown-item">
-                  <a class="Dropdown-link text is-small u-linkDocsGreen {% if page.url contains item.slug %}is-active{% endif %}" href="{{site.baseurl}}/fundamentals/{{ item_slug }}/">{{ item_name }}</a>
-                </li>
-              {% endfor %}
-            </ul>
-          </div>
-        </li>
-        <li><a class="title is-small is-txtWhite is-regular" href="https://carto.com/login/"><span>Request API Key</span></a></li>
-        <li><span class="is-txtWhite search-icon js-display-search">{% include icons/search.svg %}</span></li>
-    </ul>
+                </ul>
+              </div>
+            </li>
+            <li><a class="title is-small is-txtWhite is-regular" href="https://carto.com/login/"><span>Request API Key</span></a></li>
+            <li><span class="is-txtWhite search-icon js-display-search">{% include icons/search.svg %}</span></li>
+        </ul>
+      </div>
+    </div>
   </div>
-
 </nav>
 
 <div class="search-modal">

@@ -205,7 +205,7 @@
   guide: true
   support: true
   reference: true
-  examples: true
+  examples: false
   repository: https://github.com/CartoDB/carto-python/tree/developer-center
   section: Libraries
   priority: 2

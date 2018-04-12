@@ -6,7 +6,7 @@
   <body class="dc-{{tech}} docs-guide">
    {% include header.html %}   
 
-   <div class="grid grid-wrapper u-vspace--48">
+   <div class="grid grid-wrapper">
         {% if tech == 'tools' %}
             {% assign sidebar_data = site.data.tools._data.sidebar %}
             {% assign section = "tools"%}
@@ -19,9 +19,15 @@
         {% endif %}
         {% include sidebar.html sidebar_data=sidebar_data section=section tech=tech%}
 
-        <div class="grid-cell grid-cell--col8 content-guide grid-cell--col12--tablet is-borderLeft">
-            <div class="u-tspace--32 u-lspace--0--tablet u-lspace--24">
-                {{ page.imported_content | liquify| markdownify }}
+        <div class="grid-cell grid-cell--noPadding grid-cell--col8 content-guide grid-cell--col12--tablet is-borderLeft">
+            <div class="container container--dc">
+              <div class="u-tspace--32 u-lspace--0--tablet u-lspace--32">
+                <div class="grid">
+                  <div class="grid-cell grid-cell--noPadding grid-cell--col12 grid-cell--col12--tablet  u-vspace--32">
+                    {{ page.imported_content | liquify| markdownify }}
+                  </div>
+                </div>
+              </div>
             </div>
         </div>
    </div>
