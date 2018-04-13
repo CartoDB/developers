@@ -28,7 +28,6 @@ title: "Python SDK - Examples"
           <p>{{sample.desc}}</p>
           {% capture item_section %}{% include_absolute python-sdk/_includes/examples/imported_content/{{sample.file}} %}{% endcapture %}
           {{ item_section | liquify | markdownify }}
-          </div>
         </div>
       {% endfor %}
     {% endfor %}
