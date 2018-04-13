@@ -1,25 +1,16 @@
-```javascript
-// Create new client
-var client = new carto.Client({
-  apiKey: 'YOUR_API_KEY_HERE',
-  username: 'YOUR_USERNAME_HERE'
-});
+```bash
+# Single SQL Statement
+curl -X GET \
+https://username.carto.com/api/v2/sql?q=SELECT count(*) FROM cities
 
-// Add a dataview to the client
-client.addDataview(dataview)
- .then(() => {
-   console.log('Dataview added');
- })
- .catch(cartoError => {
-   console.error(cartoError.message);
- });
+# SQL Statement
+curl -X POST -H "Content-Type: application/json" -d '{ \
+  "query": "SELECT count(*) FROM cities", \
+  "filename": "number_of_cities.json" \
+}' "https://username.carto.com/api/v2/sql"
 
- // Add a layer to the client
-client.addLayer(layer)
- .then(() => {
-   console.log('Layer added');
- })
- .catch(cartoError => {
-   console.error(cartoError.message);
- });
+# Batch Queries
+curl -X POST -H "Content-Type: application/json" -d '{ \
+  "query": "UPDATE nasdaq SET price = '$101.00' WHERE company = 'CARTO'", \
+}' "https://username.carto.com/api/v2/sql/job"
 ```

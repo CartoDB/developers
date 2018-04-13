@@ -1,25 +1,17 @@
 ```javascript
-// Create new client
-var client = new carto.Client({
-  apiKey: 'YOUR_API_KEY_HERE',
-  username: 'YOUR_USERNAME_HERE'
+// Create new Torque Layer
+var torqueLayer = new L.TorqueLayer({
+  user: 'viz2',
+  table: 'ow',
+  cartocss: '<cartocss here>'
 });
 
-// Add a dataview to the client
-client.addDataview(dataview)
- .then(() => {
-   console.log('Dataview added');
- })
- .catch(cartoError => {
-   console.error(cartoError.message);
- });
+map.addLayer(torqueLayer);
 
- // Add a layer to the client
-client.addLayer(layer)
- .then(() => {
-   console.log('Layer added');
- })
- .catch(cartoError => {
-   console.error(cartoError.message);
- });
+// An event example to print the current step to the console log.
+
+torqueLayer.on('change:steps', function(step) {
+  // do something with step
+  console.log('Current step is ' + step);
+});
 ```
