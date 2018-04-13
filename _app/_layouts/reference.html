@@ -7,21 +7,22 @@
   <body class="dc-{{tech}} docs-reference">
    {% include header.html %}
 
-   <div class="grid grid-wrapper">
+   <div class="grid grid-wrapper docs-reference-content">
     {{content}}
    </div>
 
    {% include footer.html %}
-    
+
     <!-- build:js(.tmp) {{ site.baseurl }}/js/vendor.js -->
     <script src="{{site.baseurl}}/js/vendor/jquery-min.js"></script>
     <script src="{{site.baseurl}}/js/vendor/jquery-ui-min.js"></script>
     <script src="{{site.baseurl}}/js/vendor/underscore-min.js"></script>
     <script src="{{site.baseurl}}/js/vendor/backbone-min.js"></script>
     <script src="{{site.baseurl}}/js/vendor/clipboard-min.js"></script>
+    <script src="{{site.baseurl}}/js/vendor/tocbot-min.js"></script>
     <!-- endbuild -->
 
-    <!-- build:js(.tmp) {{ site.baseurl }}/js/hangaralpha.js --> 
+    <!-- build:js(.tmp) {{ site.baseurl }}/js/hangaralpha.js -->
     <script src="{{ site.baseurl }}/js/hangaralpha/hangaralpha.min.js"></script>
     <!-- endbuild -->
 
@@ -29,7 +30,7 @@
     <script src="{{ site.baseurl }}/js/main.js"></script>
     <script src="{{ site.baseurl }}/js/uiHandle.js"></script>
     <!-- endbuild -->
-    
+
   </body>
 
 </html>

@@ -2,12 +2,12 @@
     {% for category in categories %}
         {% assign examples =  include.examples | where: 'title' , category | first %}
         {% if examples.samples %}
-        <li class="u-vspace--8 u-lspace--16 u-tspace--32 title is-middle">{{ category }}</li>
+        <li class="u-lspace--16 u-tspace--16 title">{{ category }}</li>
         <li>
             <ul class="u-lspace--20 circle-list js-exampletabs">
                 {% for example in examples.samples %}
-                <li class="u-vspace--8 line-height--0">
-                    <a class="text is-sidebar is-small is-regular js-exampletab is-txtBaseGrey" href="#example-{{ example.title | replace: ' ', '-' | downcase }}">{{example.title}}</a>
+                <li class="line-height--2">
+                    <a class="text is-sidebar is-regular js-exampletab is-txtBaseGrey" href="#example-{{ example.title | replace: ' ', '-' | downcase }}">{{example.title}}</a>
                 </li>
                 {% endfor %}
             </ul>

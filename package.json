@@ -30,7 +30,8 @@
     "hangar-alpha": "^0.1.33",
     "jit-grunt": "^0.9.1",
     "load-grunt-tasks": "^0.6.0",
-    "time-grunt": "~1.1.0"
+    "time-grunt": "~1.1.0",
+    "tocbot": "^4.3.0"
   },
   "devDependencies": {
     "grunt-file-append": "0.0.7",

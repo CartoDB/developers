@@ -1,3 +1,7 @@
+.console-block--parent:before {
+	display: none;
+}
+
 .reference-block--parent {
 	&:before {
 		content: "";
