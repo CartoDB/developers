@@ -2,13 +2,13 @@
 
 # Site settings
 source: '_app'
-destination: '_site/documentation'
+destination: '_site/developers'
 title: 'Documentation — CARTO'
 description: >
   Documentation - CARTO
-baseurl: "/documentation"
+baseurl: "/developers"
 url: "https://carto.com"
-ghpages: "https://cartodb.github.io/documentation"
+ghpages: "https://cartodb.github.io/developers"
 
 # Build settings
 markdown: kramdown
