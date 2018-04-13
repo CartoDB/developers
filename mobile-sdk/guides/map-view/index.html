@@ -15,19 +15,19 @@
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mobile SDK - Map listeners</title>
+  <title>Mobile SDK - Map view</title>
   
   
 
-  <meta name="description" content="SDK contains various Listener hooks that are used to receive">
-  <link rel="stylesheet" href="/documentation/css/main.11fd71ff.css">
-  <link rel="canonical" href="https://carto.com/documentation/mobile-sdk/guides/map-listeners/">
+  <meta name="description" content="CARTO SDK MapView is the central map object to be added to your application screen - Storyboard or Layout. Technically it is platform-specific, so some details could be different on different platforms, but in general it provides same features cross-platform.">
+  <link rel="stylesheet" href="/documentation/css/main.aa93ebc3.css">
+  <link rel="canonical" href="https://carto.com/documentation/mobile-sdk/guides/map-view/">
   <link rel="alternate" type="application/rss+xml" title="Documentation — CARTO" href="https://carto.com/documentation/feed.xml">
 
-  <meta property="og:title" content="Mobile SDK - Map listeners — Documentation — CARTO"/>
-  <meta property="og:description" content="SDK contains various Listener hooks that are used to receive">
+  <meta property="og:title" content="Mobile SDK - Map view — Documentation — CARTO"/>
+  <meta property="og:description" content="CARTO SDK MapView is the central map object to be added to your application screen - Storyboard or Layout. Technically it is platform-specific, so some details could be different on different platforms, but in general it provides same features cross-platform.">
   <meta property="og:type" content="website"/>
-  <meta property="og:url" content="https://carto.com/documentation/mobile-sdk/guides/map-listeners/"/>
+  <meta property="og:url" content="https://carto.com/documentation/mobile-sdk/guides/map-view/"/>
 <!--   <meta property="og:image" content="/documentation/img/carto-icon.png"/> -->
   <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700' rel='stylesheet' type='text/css'>
   <link href='https://fonts.googleapis.com/css?family=Montserrat:400,500,600,700' rel='stylesheet' type='text/css'>
@@ -589,7 +589,7 @@
         
             <li class="u-vspace--16">
                 
-                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/data-sources/">Data sources</a>
+                <a class="title is-middle is-current js-selectedElement" href="/documentation/mobile-sdk/guides/map-view/">Map view</a>
             </li>
         
         
@@ -597,7 +597,7 @@
         
             <li class="u-vspace--16">
                 
-                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/vector-elements/">Vector elements</a>
+                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/layers-and-data-sources/">Layers and data sources</a>
             </li>
         
         
@@ -605,7 +605,15 @@
         
             <li class="u-vspace--16">
                 
-                <a class="title is-middle is-current js-selectedElement" href="/documentation/mobile-sdk/guides/map-listeners/">Map listeners</a>
+                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/vector-objects-on-map/">Vector objects on map</a>
+            </li>
+        
+        
+        
+        
+            <li class="u-vspace--16">
+                
+                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/offline-maps/">Offline maps</a>
             </li>
         
         
@@ -645,14 +653,6 @@
         
             <li class="u-vspace--16">
                 
-                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/custom-offline-data/">Custom offline data</a>
-            </li>
-        
-        
-        
-        
-            <li class="u-vspace--16">
-                
                 <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/clustering/">Clustering</a>
             </li>
         
@@ -677,6 +677,14 @@
         
             <li class="u-vspace--16">
                 
+                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/performance-enhancements/">Performance enhancements</a>
+            </li>
+        
+        
+        
+        
+            <li class="u-vspace--16">
+                
                 <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/API-keys/">Api keys</a>
             </li>
         
@@ -689,57 +697,73 @@
               <div class="u-tspace--32 u-lspace--0--tablet u-lspace--32">
                 <div class="grid">
                   <div class="grid-cell grid-cell--noPadding grid-cell--col12 grid-cell--col12--tablet  u-vspace--32">
-                    <h2 id="listening-to-events">Listening to Events</h2>
+                    <h2 id="map-view">Map View</h2>
 
-<p>SDK contains various <strong>Listener</strong> hooks that are used to receive
-various events from the SDK.</p>
+<p>CARTO SDK <strong>MapView</strong> is the central map object to be added to your application screen - Storyboard or Layout. Technically it is platform-specific, so some details could be different on different platforms, but in general it provides same features cross-platform.</p>
 
-<p>There are listeners for user interaction related events, rendering events and
-map download events among others.</p>
+<p>Following figure provides summary of MapView most used properties, methods and relationships with other SDK classes:</p>
 
-<h3 id="listening-to-map-events">Listening to Map Events</h3>
+<p><img src="../../img/mobile-api-overview.png" alt="SDK overview" /></p>
 
-<p>An app can register a custom <code class="highlighter-rouge">MapEventListener</code> to receive notifications
-about various events, such as:</p>
+<h3 id="mapview-manipulation">MapView manipulation</h3>
+
+<p>First step with MapView is always RegisterLicense, this is needed to connect to our map servers. Typical next step is to add your Layers, which are shown in same order as they are added. You can change layer order later, make layers invisible also. Typically you have basemap layer, such as <code class="highlighter-rouge">CartoOnlineVectorTileLayer</code>. Brand new map view is empty, with no map data.</p>
+
+<p>MapView has direct methods to zoom, pan, rotate and tilt map. Also you can request coordinates of the map view etc.</p>
+
+<h3 id="mapview-options">MapView options</h3>
+
+<p>CARTO SDK MapView has various configuration options and settings, some of them are generic enough to be useful for almost any mobile app. SDK overview above lists some of them:</p>
 
 <ul>
-  <li>
-    <p>Map is being moved or zoomed (<code class="highlighter-rouge">onMapMoved</code>)</p>
-  </li>
-  <li>
-    <p>Map has reached ‘stable state’, all tiles and data has been loaded displayed (<code class="highlighter-rouge">onMapStable</code>)</p>
-  </li>
-  <li>
-    <p>Map has been clicked (<code class="highlighter-rouge">onMapClicked</code>)</p>
-  </li>
+  <li>Parameters to limit interaction: zooming, panning rotating, tilting, touches</li>
+  <li>Finetune performance - number of threads/workers to load data. Set bigger for multi-core devices</li>
+  <li>Set custom map and sky background patterns and clors</li>
+  <li>etc</li>
 </ul>
 
-<p><strong>NOTE</strong>: If you wish to listen to vector element clicks, you need to implement <code class="highlighter-rouge">VectorElementEventListener</code> and attach it to a <code class="highlighter-rouge">Vectorlayer</code>.</p>
+<h3 id="listening-to-events">Listening to Events</h3>
+
+<p>SDK contains various <strong>Listener</strong> hooks that are used to receive various events from the SDK.</p>
+
+<p>There are listeners for user interaction related events, rendering events and map download events among others:</p>
+<ul>
+  <li><code class="highlighter-rouge">MapEventListener</code> - map touches and movements - attach it to your <code class="highlighter-rouge">MapView</code>. See below for details</li>
+  <li><code class="highlighter-rouge">VectorElementEventListener</code> - listen Vector Element touches/clicks, attach it to the related <code class="highlighter-rouge">VectorLayer</code>.</li>
+</ul>
 
 <h4 id="implementing-mapeventlistener">Implementing MapEventListener</h4>
 
+<p>An app can implement a custom <code class="highlighter-rouge">MapEventListener</code> to receive notifications about various events, such as:</p>
+
+<ul>
+  <li>Map is being moved or zoomed (<code class="highlighter-rouge">onMapMoved</code>)</li>
+  <li>Map has reached ‘stable state’, all tiles and data has been loaded displayed (<code class="highlighter-rouge">onMapStable</code>)</li>
+  <li>Map has been clicked (<code class="highlighter-rouge">onMapClicked</code>)</li>
+</ul>
+
 <p>Create a new class called <strong>MyMapEventListener</strong> which implements MapEventListner interface.</p>
 
-<div class="js-TabPanes">
-  <ul class="Tabs">
-    <li class="Tab js-Tabpanes-navItem--lang is-active">
-      <a href="#/0" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--java">Java</a>
+<div class="js-tabs-mobilesdk">
+  <ul class="tab-navigation">
+    <li class="tab-navigationItem">
+      <a href="#tab-java">Java</a>
     </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/1" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--csharp">C#</a>
+    <li class="tab-navigationItem">
+      <a href="#tab-csharp">C#</a>
     </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/2" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--objective-c">Objective-C</a>
+    <li class="tab-navigationItem">
+      <a href="#tab-objectivec">Objective-C</a>
     </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/3" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--swift">Swift</a>
+    <li class="tab-navigationItem">
+      <a href="#tab-swift">Swift</a>
     </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/3" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--kotlin">Kotlin</a>
+    <li class="tab-navigationItem">
+      <a href="#tab-kotlin">Kotlin</a>
     </li>
   </ul>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--java is-active">
+  <div id="tab-java">
     <figure class="highlight"><pre><code class="language-java" data-lang="java">    <span class="kd">public</span> <span class="kd">class</span> <span class="nc">MyMapEventListener</span> <span class="kd">extends</span> <span class="n">MapEventListener</span> <span class="o">{</span>
         <span class="kd">private</span> <span class="n">MapView</span> <span class="n">mapView</span><span class="o">;</span>
         <span class="kd">private</span> <span class="n">LocalVectorDataSource</span> <span class="n">vectorDataSource</span><span class="o">;</span>
@@ -797,14 +821,13 @@ about various events, such as:</p>
     <span class="o">}</span>
 
     </code></pre></figure>
-  </div>
-
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--csharp">
-    <figure class="highlight"><pre><code class="language-c##" data-lang="c##">    public class MyMapListener : MapEventListener
+</div>
+<div id="tab-csharp">
+  <figure class="highlight"><pre><code class="language-c##" data-lang="c##">  public class MyMapListener : MapEventListener
     {
         MapView mapView;
         LocalVectorDataSource dataSource;
-		
+    
         BalloonPopup _oldClickLabel;
 
         public MyMapListener(MapView mapView, LocalVectorDataSource dataSource)
@@ -832,7 +855,7 @@ about various events, such as:</p>
 
             // Check the type of the click
             ClickType type = mapClickInfo.ClickType;
-                	
+                  
             string clickMsg = "Unknown click Type";
 
             if (type == ClickType.ClickTypeSingle)
@@ -868,11 +891,9 @@ about various events, such as:</p>
 
         }
     }
-
     </code></pre></figure>
-  </div>
-
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--objective-c">
+</div>
+<div id="tab-objectivec">
     <figure class="highlight"><pre><code class="language-objc" data-lang="objc">    <span class="k">@interface</span>  <span class="nc">MyMapEventListener</span> <span class="p">:</span> <span class="nc">NTMapEventListener</span>
 
     <span class="k">@property</span> <span class="n">NTMapView</span><span class="o">*</span> <span class="n">mapView</span><span class="p">;</span>
@@ -943,9 +964,8 @@ about various events, such as:</p>
     <span class="k">@end</span>
 
     </code></pre></figure>
-  </div>
-
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--swift">
+</div>
+<div id="tab-swift">
     <figure class="highlight"><pre><code class="language-swift" data-lang="swift">  
     <span class="kd">public</span> <span class="kd">class</span> <span class="kt">MyMapEventListener</span> <span class="p">:</span> <span class="kt">NTMapEventListener</span> <span class="p">{</span>
         <span class="k">var</span> <span class="nv">mapView</span><span class="p">:</span> <span class="kt">NTMapView</span><span class="p">?</span>
@@ -1013,9 +1033,8 @@ about various events, such as:</p>
     <span class="p">}</span>
 
     </code></pre></figure>
-  </div>
-
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--kotlin">
+</div>
+<div id="tab-kotlin">
     <figure class="highlight"><pre><code class="language-kotlin" data-lang="kotlin">  
     <span class="kd">class</span> <span class="nc">MyMapEventListener</span><span class="p">(</span><span class="kd">var</span> <span class="py">mapView</span><span class="p">:</span> <span class="n">MapView</span><span class="p">?,</span> <span class="kd">var</span> <span class="py">vectorDataSource</span><span class="p">:</span> <span class="n">LocalVectorDataSource</span><span class="p">?)</span> <span class="p">:</span> <span class="n">MapEventListener</span><span class="p">()</span> <span class="p">{</span>
         <span class="kd">var</span> <span class="py">mapView</span><span class="p">:</span> <span class="n">MapView</span><span class="p">?</span> <span class="p">=</span> <span class="k">null</span>
@@ -1082,78 +1101,65 @@ about various events, such as:</p>
 <p><code class="highlighter-rouge">MyMapEventListener</code> contains special functionality that shows, or hides, a small label text over a clicked object. The following label click event rules apply:</p>
 
 <ul>
-  <li>
-    <p>If you click on an object, it creates another map object as a <strong>BalloonPopup</strong>. This contains the text from the metadata of the clicked object</p>
-
-    <p>For this reason, our samples apps include a <em>Metadata field value</em>. You can use the metadata value directly, or use the <strong>object unique ID</strong> as the metadata, to query details about the clicked object from the database.</p>
-  </li>
-  <li>
-    <p>When a viewer clicks a new location on the map (or click another map object), the original BalloonPopup is deleted, and new one appears at the click location</p>
-  </li>
-  <li>
-    <p>The BalloonPopup is added to the DataSource, which is linked existing map layers. The same DataSource is used for other vector elements on a map</p>
-  </li>
+  <li>If you click on an object, it creates another map object as a <strong>BalloonPopup</strong>. This contains the text from the metadata of the clicked object. For this reason, our samples apps include a <em>Metadata field value</em>. You can use the metadata value directly, or use the <strong>object unique ID</strong> as the metadata, to query details about the clicked object from the database.</li>
+  <li>When a viewer clicks a new location on the map (or click another map object), the original BalloonPopup is deleted, and new one appears at the click location</li>
+  <li>The BalloonPopup is added to the DataSource, which is linked existing map layers. The same DataSource is used for other vector elements on a map</li>
 </ul>
 
 <h4 id="initializing-listener">Initializing Listener</h4>
 
 <p>Apply the following code to initialize listener events for map clicks.</p>
 
-<div class="js-TabPanes">
-  <ul class="Tabs">
-    <li class="Tab js-Tabpanes-navItem--lang is-active">
-      <a href="#/0" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--java">Java</a>
+<div class="js-tabs-mobilesdk">
+  <ul class="tab-navigation">
+    <li class="tab-navigationItem">
+      <a href="#tab-java">Java</a>
     </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/1" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--csharp">C#</a>
+    <li class="tab-navigationItem">
+      <a href="#tab-csharp">C#</a>
     </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/2" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--objective-c">Objective-C</a>
+    <li class="tab-navigationItem">
+      <a href="#tab-objectivec">Objective-C</a>
     </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/3" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--swift">Swift</a>
+    <li class="tab-navigationItem">
+      <a href="#tab-swift">Swift</a>
     </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/3" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--kotlin">Kotlin</a>
+    <li class="tab-navigationItem">
+      <a href="#tab-kotlin">Kotlin</a>
     </li>
   </ul>
-
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--java is-active">
+  <div id="tab-java">
     <figure class="highlight"><pre><code class="language-java" data-lang="java">  
     <span class="n">mapView</span><span class="o">.</span><span class="na">setMapEventListener</span><span class="o">(</span><span class="k">new</span> <span class="n">MyMapEventListener</span><span class="o">(</span><span class="n">mapView</span><span class="o">,</span> <span class="n">source</span><span class="o">));</span>
 
     </code></pre></figure>
-  </div>
-
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--csharp">
+</div>
+<div id="tab-csharp">
     <figure class="highlight"><pre><code class="language-c##" data-lang="c##">  
     MapView.MapEventListener = new MyMapListener(MapView, source);
 
     </code></pre></figure>
-  </div>
-
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--objective-c">
+</div>
+<div id="tab-objectivec">
     <figure class="highlight"><pre><code class="language-objc" data-lang="objc">  
     <span class="n">MyMapEventListener</span><span class="o">*</span> <span class="n">listener</span> <span class="o">=</span> <span class="p">[[</span><span class="n">MyMapEventListener</span> <span class="nf">alloc</span><span class="p">]</span> <span class="nf">init</span><span class="p">];</span>
     <span class="p">[</span><span class="n">listener</span> <span class="nf">setMapView</span><span class="p">:</span><span class="n">mapView</span> <span class="nf">vectorDataSource</span><span class="p">:</span><span class="n">vectorDataSource</span><span class="p">];</span>
     <span class="p">[</span><span class="n">mapView</span> <span class="nf">setMapEventListener</span><span class="p">:</span><span class="n">listener</span><span class="p">];</span>
 
     </code></pre></figure>
-  </div>
-
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--swift">
+</div>
+<div id="tab-swift">
     <figure class="highlight"><pre><code class="language-swift" data-lang="swift">  
     <span class="n">mapView</span><span class="p">?</span><span class="o">.</span><span class="nf">setMapEventListener</span><span class="p">(</span><span class="kt">MyMapEventListener</span><span class="p">(</span><span class="nv">mapView</span><span class="p">:</span> <span class="n">mapView</span><span class="p">,</span> <span class="nv">vectorDataSource</span><span class="p">:</span> <span class="n">source</span><span class="p">))</span>
 
     </code></pre></figure>
-  </div>
+</div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--kotlin">
+<div id="tab-kotlin">
     <figure class="highlight"><pre><code class="language-swift" data-lang="swift">    <span class="n">mapView</span><span class="p">?</span><span class="o">.</span><span class="n">mapEventListener</span> <span class="o">=</span> <span class="kt">MyMapEventListener</span><span class="p">(</span><span class="n">mapView</span><span class="p">,</span> <span class="n">source</span><span class="p">)</span>
 
     </code></pre></figure>
   </div>
-    
 </div>
 
                   </div>
@@ -1270,7 +1276,7 @@ about various events, such as:</p>
 
     <script src="/documentation/js/hangaralpha.10e1eafe.js"></script>
 
-    <script src="/documentation/js/main-uiHandle.d6998b0f.js"></script>
+    <script src="/documentation/js/main-uiHandle.6e93e470.js"></script>
     
   </body>
 

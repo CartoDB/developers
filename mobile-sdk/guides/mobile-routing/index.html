@@ -19,13 +19,13 @@
   
   
 
-  <meta name="description" content="from a defined start location to a defined end location.">
-  <link rel="stylesheet" href="/documentation/css/main.11fd71ff.css">
+  <meta name="description" content="The resulting Route includes waypoints and instructions. It can be displayed as turn-by-turn directions on your map, or just a line or list of instructions. Routing functionality through the Mobile SDK includes online routing, based on CARTOs online service (or third party services), and offline routing, which requires that you install an offline data package. Offline packages have to be downloaded via Package Manager.">
+  <link rel="stylesheet" href="/documentation/css/main.aa93ebc3.css">
   <link rel="canonical" href="https://carto.com/documentation/mobile-sdk/guides/mobile-routing/">
   <link rel="alternate" type="application/rss+xml" title="Documentation — CARTO" href="https://carto.com/documentation/feed.xml">
 
   <meta property="og:title" content="Mobile SDK - Mobile routing — Documentation — CARTO"/>
-  <meta property="og:description" content="from a defined start location to a defined end location.">
+  <meta property="og:description" content="The resulting Route includes waypoints and instructions. It can be displayed as turn-by-turn directions on your map, or just a line or list of instructions. Routing functionality through the Mobile SDK includes online routing, based on CARTOs online service (or third party services), and offline routing, which requires that you install an offline data package. Offline packages have to be downloaded via Package Manager.">
   <meta property="og:type" content="website"/>
   <meta property="og:url" content="https://carto.com/documentation/mobile-sdk/guides/mobile-routing/"/>
 <!--   <meta property="og:image" content="/documentation/img/carto-icon.png"/> -->
@@ -589,7 +589,7 @@
         
             <li class="u-vspace--16">
                 
-                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/data-sources/">Data sources</a>
+                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/map-view/">Map view</a>
             </li>
         
         
@@ -597,7 +597,7 @@
         
             <li class="u-vspace--16">
                 
-                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/vector-elements/">Vector elements</a>
+                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/layers-and-data-sources/">Layers and data sources</a>
             </li>
         
         
@@ -605,7 +605,15 @@
         
             <li class="u-vspace--16">
                 
-                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/map-listeners/">Map listeners</a>
+                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/vector-objects-on-map/">Vector objects on map</a>
+            </li>
+        
+        
+        
+        
+            <li class="u-vspace--16">
+                
+                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/offline-maps/">Offline maps</a>
             </li>
         
         
@@ -645,14 +653,6 @@
         
             <li class="u-vspace--16">
                 
-                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/custom-offline-data/">Custom offline data</a>
-            </li>
-        
-        
-        
-        
-            <li class="u-vspace--16">
-                
                 <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/clustering/">Clustering</a>
             </li>
         
@@ -677,6 +677,14 @@
         
             <li class="u-vspace--16">
                 
+                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/performance-enhancements/">Performance enhancements</a>
+            </li>
+        
+        
+        
+        
+            <li class="u-vspace--16">
+                
                 <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/API-keys/">Api keys</a>
             </li>
         
@@ -691,210 +699,56 @@
                   <div class="grid-cell grid-cell--noPadding grid-cell--col12 grid-cell--col12--tablet  u-vspace--32">
                     <h2 id="mobile-routing">Mobile Routing</h2>
 
-<p><strong>Routing</strong> in CARTO Mobile SDK provides navigation info
-from a defined start location to a defined end location.</p>
+<p><strong>Routing</strong> in CARTO Mobile SDK provides fastest path between two or more geographic locations.</p>
 
-<p>The calculated route includes waypoints and instructions.
-It can be displayed as turn-by-turn directions on your map,
-based on the transportation mode that you specified.
-Routing functionality through the Mobile SDK includes
-<a href="#online-routing">online routing</a>, based on CARTOs online service (or third party services),
-and <a href="#offline-routing">offline routing</a>, which requires that you install an offline data package 
-(usually through <strong>Package Manager</strong>) on your local device.</p>
+<p>The resulting Route includes waypoints and instructions. It can be displayed as turn-by-turn directions on your map, or just a line or list of instructions. Routing functionality through the Mobile SDK includes <a href="#online-routing">online routing</a>, based on CARTOs online service (or third party services), and <a href="#offline-routing">offline routing</a>, which requires that you install an offline data package. Offline packages have to be downloaded via <strong>Package Manager</strong>.</p>
 
 <p>Mobile SDK supports the following routing features:</p>
 
 <ul>
-  <li>Find the fastest route from A to B</li>
-  <li>Find the fastest route between X points, in a given order</li>
-  <li>Get the complete result by route geometry and display it on the map</li>
-  <li>Get instructions for navigation actions (turn left/right, u-turn, leave roundabout etc.)</li>
-  <li>Specify instruction details, such as the street name, turn angle, azimuth, distance and time for the next leg</li>
-  <li>Plan for turn restrictions and one-way streets as part of the route</li>
-  <li>Fast calculations even in offline mode, approximately 50-300 ms is expected, even for long routes</li>
-  <li>Multi-country route calculations, even in offline mode</li>
+  <li>Find the <strong>fastest route from A to B</strong></li>
+  <li>Find the <strong>fastest route between X points</strong>, in a given order</li>
+  <li>Get the complete result by <strong>route geometry</strong> and display it on the map</li>
+  <li>Get instructions for <strong>navigation actions</strong> (turn left/right, u-turn, leave roundabout etc.)</li>
+  <li>Specify <strong>instruction details</strong>, such as the street name, turn angle, azimuth, distance and time for the next leg</li>
+  <li>Plan for <strong>turn restrictions</strong> and <strong>one-way streets</strong> as part of the route</li>
+  <li><strong>Fast calculations even in offline mode</strong>, approximately 50-300 ms is expected, even for long routes</li>
+  <li><strong>Multi-country route calculations</strong>, even in offline mode</li>
 </ul>
 
-<h4 id="existing-samples">Existing Samples</h4>
-
-<p>For minimal routing implementation, use our sample app code for different mobile platforms. You can add this sample code to your mobile project.</p>
-
-<ul>
-  <li>
-    <p>iOS Platform:</p>
-
-    <ul>
-      <li>
-        <p><a href="https://github.com/CartoDB/mobile-ios-samples">Sample app repository</a></p>
-      </li>
-      <li>
-        <p><a href="https://github.com/CartoDB/mobile-ios-samples/blob/master/AdvancedMap.Objective-C/AdvancedMap/OfflineRoutingController.mm"><code class="highlighter-rouge">OfflineRoutingController.mm</code></a></p>
-      </li>
-    </ul>
-  </li>
-  <li>
-    <p>Android Platform:</p>
-
-    <ul>
-      <li>
-        <p><a href="https://github.com/CartoDB/mobile-android-samples">Sample app repository</a></p>
-      </li>
-      <li>
-        <p><a href="https://github.com/CartoDB/mobile-android-samples/blob/master/AdvancedMapAndroid/app/src/main/java/com/carto/advancedmap/sections/routing/offline/OfflineRoutingActivity.java"><code class="highlighter-rouge">OfflineRoutingActivity.java</code></a></p>
-      </li>
-    </ul>
-  </li>
-  <li>
-    <p>Xamarin (Android, iOS):</p>
-
-    <ul>
-      <li>
-        <p><a href="https://github.com/CartoDB/mobile-dotnet-samples">Sample app repository</a></p>
-      </li>
-      <li>
-        <p><a href="https://github.com/CartoDB/mobile-dotnet-samples/blob/master/AdvancedMap.Droid/Sections/Routing/OfflineRouting/OfflineRoutingActivity.cs"><code class="highlighter-rouge">OfflineRouting.cs</code></a></p>
-      </li>
-    </ul>
-  </li>
-</ul>
-
-<h4 id="example-procedure">Example Procedure</h4>
-
-<p>The following procedure describes how to apply the sample routing code in your mobile app project.</p>
-
-<ol>
-  <li>
-    <p>Download the <a href="#prepackaged-sample-code">sample code</a> to your mobile app project</p>
-
-    <p>The pre-coded, offline route packages are automatically loaded.</p>
-
-    <p><strong>Tip:</strong> For this example, Estonia and Latvia are downloaded by default. <em>You can easily change the code to download any other country or state.</em></p>
-  </li>
-  <li>
-    <p>Press and hold (long-click) on map to set route start point. Long-click a second time to set the end point</p>
-
-    <p><strong>Tip:</strong> See <a href="/docs/carto-engine/mobile-sdk/04-map-listeners/#implementing-mapeventlistener">Listening to Events</a> for details about the <code class="highlighter-rouge">CLICK_TYPE_LONG</code> ClickType.</p>
-  </li>
-  <li>
-    <p>Once the end-point is set, the route is automatically calculated</p>
-  </li>
-  <li>
-    <p>The route is shown as a line on map, and the navigation instructions appear as markers</p>
-  </li>
-</ol>
-
-<p>See this video demonstration of how routing appears in a mobile app.</p>
-
-<iframe width="420" height="315" src="https://www.youtube.com/embed/8u-DpOAt0zQ" frameborder="0" allowfullscreen=""></iframe>
-
-<p><em>Note the following simplifications applied within the sample code</em> You may need to adjust your code accordingly if want to apply different options:</p>
-
-<ul>
-  <li>
-    <p>The background map is online</p>
-  </li>
-  <li>
-    <p>Online routing is applied before any offline routing is completed. For offline routing, wait a few minutes until the download finishes. The download progress is not indicated in the app</p>
-  </li>
-  <li>
-    <p>To prevent routing errors, ensure the route start and end points are within the downloaded package areas. If the shortest route passes another country or area that is not downloaded, routing fails</p>
-  </li>
-  <li>
-    <p>If the route start and route stop points are in located in different countries, you must also find and download each country package that will appear along the route</p>
-  </li>
-</ul>
-
-<p>The following <em>Online Routing</em> and <em>Offline Routing</em> procedures demonstrate the required routing code.</p>
-
-<h4 id="online-routing">Online Routing</h4>
+<h3 id="online-routing">Online Routing</h3>
 
 <p>Online routing requires that you create a simple call and request to calculate the route.</p>
 
-<p>1) Create the <code class="highlighter-rouge">CartoOnlineRoutingService</code> call</p>
+<p>First create the <code class="highlighter-rouge">CartoOnlineRoutingService</code> and then  the route with the <code class="highlighter-rouge">calculateRoute</code> request.</p>
 
-<div class="js-TabPanes">
-  <ul class="Tabs">
-    <li class="Tab js-Tabpanes-navItem--lang is-active">
-      <a href="#/0" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--java">Java</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/1" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--csharp">C#</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/2" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--objective-c">Objective-C</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/3" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--swift">Swift</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/3" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--kotlin">Kotlin</a>
-    </li>
-  </ul>
+<p><strong>Note:</strong> Calculating online routing makes a network call, so do NOT do it in UI thread.</p>
+
+<div class="js-tabs-mobilesdk">
+   <ul class="tab-navigation">
+     <li class="tab-navigationItem">
+       <a href="#tab-java">Java</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-csharp">C#</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-objectivec">Objective-C</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-swift">Swift</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-kotlin">Kotlin</a>
+     </li>
+   </ul>
 
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--java is-active">
+  <div id="tab-java">
     <figure class="highlight"><pre><code class="language-java" data-lang="java">    <span class="n">CartoOnlineRoutingService</span> <span class="n">onlineRoutingService</span> <span class="o">=</span> <span class="k">new</span> <span class="n">CartoOnlineRoutingService</span><span class="o">(</span><span class="s">"nutiteq.osm.car"</span><span class="o">);</span>
-
-    </code></pre></figure>
-  </div>
-
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--csharp">
-    <figure class="highlight"><pre><code class="language-csharp" data-lang="csharp">  
-    <span class="kt">var</span> <span class="n">onlineRoutingService</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">CartoOnlineRoutingService</span><span class="p">(</span><span class="s">"nutiteq.osm.car"</span><span class="p">);</span>
-
-    </code></pre></figure>
-  </div>
-
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--objective-c">
-    <figure class="highlight"><pre><code class="language-objc" data-lang="objc">  
-    <span class="n">NTCartoOnlineRoutingService</span><span class="o">*</span> <span class="n">onlineRoutingService</span> <span class="o">=</span> <span class="p">[[</span><span class="n">NTCartoOnlineRoutingService</span> <span class="nf">alloc</span><span class="p">]</span> <span class="nf">initWithApiKey</span><span class="p">:</span><span class="s">@"nutiteq.osm.car"</span><span class="p">];</span>
-
-    </code></pre></figure>
-  </div>
-
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--swift">
-    <figure class="highlight"><pre><code class="language-swift" data-lang="swift">  
-    <span class="k">let</span> <span class="nv">onlineRoutingService</span> <span class="o">=</span> <span class="kt">NTCartoOnlineRoutingService</span><span class="p">(</span><span class="nv">source</span><span class="p">:</span> <span class="s">"nutiteq.osm.car"</span><span class="p">);</span>
-
-    </code></pre></figure>
-  </div>
-
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--kotlin">
-    <figure class="highlight"><pre><code class="language-kotlin" data-lang="kotlin">  
-    <span class="kd">val</span> <span class="py">onlineRoutingService</span> <span class="p">=</span> <span class="n">CartoOnlineRoutingService</span><span class="p">(</span><span class="s">"nutiteq.osm.car"</span><span class="p">);</span>
-
-    </code></pre></figure>
-  </div>
     
-</div>
-
-<p>2) Calculate the route with the <code class="highlighter-rouge">calculateRoute</code> request</p>
-
-<p>Calculating routing requests are expensive (in quota consumption and in processing times). It is recommended to use a background task for more efficient performance. Otherwise, the original routing task can be blocked for a few seconds on slower mobile devices.</p>
-
-<p>These code samples display how to show navigation instructions on the map, as indicated by line and markers.</p>
-
-<div class="js-TabPanes">
-  <ul class="Tabs">
-    <li class="Tab js-Tabpanes-navItem--lang is-active">
-      <a href="#/0" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--java">Java</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/1" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--csharp">C#</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/2" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--objective-c">Objective-C</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/3" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--swift">Swift</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/3" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--kotlin">Kotlin</a>
-    </li>
-  </ul>
-
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--java is-active">
-    <figure class="highlight"><pre><code class="language-java" data-lang="java">  
+    <span class="c1">// create separate task, as network request is done</span>
+    
     <span class="n">AsyncTask</span><span class="o">&lt;</span><span class="n">Void</span><span class="o">,</span> <span class="n">Void</span><span class="o">,</span> <span class="n">RoutingResult</span><span class="o">&gt;</span> <span class="n">task</span> <span class="o">=</span> <span class="k">new</span> <span class="n">AsyncTask</span><span class="o">&lt;</span><span class="n">Void</span><span class="o">,</span> <span class="n">Void</span><span class="o">,</span> <span class="n">RoutingResult</span><span class="o">&gt;()</span> <span class="o">{</span>
 
         <span class="kd">protected</span> <span class="n">RoutingResult</span> <span class="nf">doInBackground</span><span class="o">(</span><span class="n">Void</span><span class="o">...</span> <span class="n">v</span><span class="o">)</span> <span class="o">{</span>
@@ -902,6 +756,8 @@ and <a href="#offline-routing">offline routing</a>, which requires that you inst
             <span class="n">poses</span><span class="o">.</span><span class="na">add</span><span class="o">(</span><span class="n">startPos</span><span class="o">);</span>
             <span class="n">poses</span><span class="o">.</span><span class="na">add</span><span class="o">(</span><span class="n">stopPos</span><span class="o">);</span>
             <span class="n">RoutingRequest</span> <span class="n">request</span> <span class="o">=</span> <span class="k">new</span> <span class="n">RoutingRequest</span><span class="o">(</span><span class="n">baseProjection</span><span class="o">,</span> <span class="n">poses</span><span class="o">);</span>
+            
+            <span class="c1">// Routing request is done here:</span>
             <span class="n">RoutingResult</span> <span class="n">result</span> <span class="o">=</span> <span class="n">onlineRoutingService</span><span class="o">.</span><span class="na">calculateRoute</span><span class="o">(</span><span class="n">request</span><span class="o">);</span>
 
             <span class="k">return</span> <span class="n">result</span><span class="o">;</span>
@@ -930,12 +786,16 @@ and <a href="#offline-routing">offline routing</a>, which requires that you inst
     <span class="o">};</span>
 
     <span class="n">task</span><span class="o">.</span><span class="na">execute</span><span class="o">();</span>
+    
 
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--csharp">
+  <div id="tab-csharp">
     <figure class="highlight"><pre><code class="language-csharp" data-lang="csharp">  
+    <span class="kt">var</span> <span class="n">onlineRoutingService</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">CartoOnlineRoutingService</span><span class="p">(</span><span class="s">"nutiteq.osm.car"</span><span class="p">);</span>
+
+    <span class="c1">// create separate task, as network request is done</span>
     <span class="n">ThreadPool</span><span class="p">.</span><span class="nf">QueueUserWorkItem</span><span class="p">(</span><span class="k">delegate</span>
     <span class="p">{</span>
         <span class="n">MapPosVector</span> <span class="n">poses</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">MapPosVector</span><span class="p">();</span>
@@ -964,8 +824,11 @@ and <a href="#offline-routing">offline routing</a>, which requires that you inst
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--objective-c">
-    <figure class="highlight"><pre><code class="language-objc" data-lang="objc">    <span class="c1">// Set route start end end points</span>
+  <div id="tab-objectivec">
+    <figure class="highlight"><pre><code class="language-objc" data-lang="objc">  
+    <span class="n">NTCartoOnlineRoutingService</span><span class="o">*</span> <span class="n">onlineRoutingService</span> <span class="o">=</span> <span class="p">[[</span><span class="n">NTCartoOnlineRoutingService</span> <span class="nf">alloc</span><span class="p">]</span> <span class="nf">initWithApiKey</span><span class="p">:</span><span class="s">@"nutiteq.osm.car"</span><span class="p">];</span>
+
+    <span class="c1">// Set route start end end points</span>
     <span class="n">NTMapPosVector</span><span class="o">*</span> <span class="n">poses</span> <span class="o">=</span> <span class="p">[[</span><span class="n">NTMapPosVector</span> <span class="nf">alloc</span><span class="p">]</span> <span class="nf">init</span><span class="p">];</span>
     <span class="p">[</span><span class="n">poses</span> <span class="nf">add</span><span class="p">:</span><span class="n">startPos</span><span class="p">];</span>
     <span class="p">[</span><span class="n">poses</span> <span class="nf">add</span><span class="p">:</span><span class="n">stopPos</span><span class="p">];</span>
@@ -1005,8 +868,10 @@ and <a href="#offline-routing">offline routing</a>, which requires that you inst
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--swift">
+  <div id="tab-swift">
     <figure class="highlight"><pre><code class="language-swift" data-lang="swift">  
+    <span class="k">let</span> <span class="nv">onlineRoutingService</span> <span class="o">=</span> <span class="kt">NTCartoOnlineRoutingService</span><span class="p">(</span><span class="nv">source</span><span class="p">:</span> <span class="s">"nutiteq.osm.car"</span><span class="p">);</span>
+
     <span class="c1">// Sample positions, from from Tallinn (Estonia) to Tartu (Estonia)</span>
     <span class="k">let</span> <span class="nv">startPos</span> <span class="o">=</span> <span class="n">projection</span><span class="p">?</span><span class="o">.</span><span class="nf">fromWgs84</span><span class="p">(</span><span class="kt">NTMapPos</span><span class="p">(</span><span class="nv">x</span><span class="p">:</span> <span class="mf">24.7536</span><span class="p">,</span> <span class="nv">y</span><span class="p">:</span> <span class="mf">59.4370</span><span class="p">))</span>
     <span class="k">let</span> <span class="nv">stopPos</span> <span class="o">=</span> <span class="n">projection</span><span class="p">?</span><span class="o">.</span><span class="nf">fromWgs84</span><span class="p">(</span><span class="kt">NTMapPos</span><span class="p">(</span><span class="nv">x</span><span class="p">:</span> <span class="mf">26.7290</span><span class="p">,</span> <span class="nv">y</span><span class="p">:</span> <span class="mf">58.3776</span><span class="p">))</span>
@@ -1038,8 +903,10 @@ and <a href="#offline-routing">offline routing</a>, which requires that you inst
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--kotlin">
+  <div id="tab-kotlin">
     <figure class="highlight"><pre><code class="language-kotlin" data-lang="kotlin">  
+    <span class="kd">val</span> <span class="py">onlineRoutingService</span> <span class="p">=</span> <span class="n">CartoOnlineRoutingService</span><span class="p">(</span><span class="s">"nutiteq.osm.car"</span><span class="p">);</span>
+
     <span class="c1">// Sample positions, from from Tallinn (Estonia) to Tartu (Estonia)</span>
     <span class="kd">val</span> <span class="py">startPos</span> <span class="p">=</span> <span class="n">projection</span><span class="o">?.</span><span class="n">fromWgs84</span><span class="p">(</span><span class="n">MapPos</span><span class="p">(</span><span class="m">24.7536</span><span class="p">,</span> <span class="m">59.4370</span><span class="p">))</span>
     <span class="kd">val</span> <span class="py">stopPos</span> <span class="p">=</span> <span class="n">projection</span><span class="o">?.</span><span class="n">fromWgs84</span><span class="p">(</span><span class="n">MapPos</span><span class="p">(</span><span class="m">26.7290</span><span class="p">,</span> <span class="m">58.3776</span><span class="p">))</span>
@@ -1072,69 +939,83 @@ and <a href="#offline-routing">offline routing</a>, which requires that you inst
     
 </div>
 
-<h4 id="offline-routing">Offline Routing</h4>
+<h3 id="offline-routing">Offline Routing</h3>
 
 <p>Offline routing requires a more complicated preparation of your offline map packages, listener events, package initialization, and routing calculation parameters.</p>
 
-<p>First, you need to initialize a package manager and a listener to download packages. View the <a href="/docs/carto-engine/mobile-sdk/05-package-manager/">PackageManager</a> documentation to find more about offline packages.</p>
+<p>First, you need to initialize a package manager and a listener to download packages, and then download routing map package using this. View the <strong>PackageManager</strong> page to find more about it.</p>
 
-<p>If all required routing packages are downloaded and routing service is ready, you can calculate routing.</p>
+<p>If the required routing packages are downloaded and routing service is ready, you can calculate routing.</p>
 
 <ul>
-  <li>
-    <p>Create the <code class="highlighter-rouge">PackageManagerValhallaRoutingService</code> call</p>
-
-    <p>Define the <code class="highlighter-rouge">RoutingRequest</code> with at least two points. Start routing with the service and read response as <em>RoutingResult</em>.</p>
-  </li>
-  <li>
-    <p>Calculate the route with the <code class="highlighter-rouge">calculateRoute</code> request</p>
-  </li>
+  <li>Create <code class="highlighter-rouge">PackageManagerValhallaRoutingService</code></li>
+  <li>Define <code class="highlighter-rouge">RoutingRequest</code> with at least two points.</li>
+  <li>Calculate the route with the <code class="highlighter-rouge">calculateRoute</code> request, read response as <em>RoutingResult</em>.</li>
 </ul>
-
-<p><strong>Note:</strong> This step is identical to the <a href="/docs/carto-engine/mobile-sdk/mobile-routing/#online-routing">online routing calculation code</a>.</p>
 
 <h4 id="limitations-of-offline-routing">Limitations of offline routing</h4>
 
-<p>CARTO Mobile SDK provides two built-in offline routing engines: the legacy
-routing engine (based loosely on OSRM project) and Valhalla routing engine.
-The legacy routing engine is better optimized for low memory usage and calculation speed,
-including very large road networks using <em>Contraction Hierarchy</em> representation and algorithms.
-As a result, this creates some expected limitations:</p>
+<p>CARTO Mobile SDK provides two built-in offline routing engines: the legacy routing engine is based on <strong>OSRM project</strong> and newer one is using <strong>Valhalla routing engine</strong>. The OSRM-based routing engine is better optimized for low memory usage and calculation speed, including very large road networks using <em>Contraction Hierarchy</em> representation and algorithms. However, this has some expected limitations:</p>
 
 <ul>
-  <li>
-    <p>Route profile is precalculated and hardcoded in the data. For different profiles, such as driving or walking, download different map data packages to accomodate for offline routing</p>
-  </li>
-  <li>
-    <p>Only the fastest route is calculated, there is no shortest route choice</p>
-  </li>
-  <li>
-    <p>There are no alternative routes provided</p>
-  </li>
-  <li>
-    <p>There is no live data in routing, traffic and temporarily closed roads do not appear</p>
-  </li>
+  <li>Route profile is precalculated and hardcoded in the data. For different profiles, such as driving or walking, download different map data packages to accomodate for offline routing</li>
+  <li>Only the fastest route is calculated, there is no shortest route choice</li>
+  <li>There are no alternative routes provided</li>
+  <li>There is no live data in routing, traffic and temporarily closed roads do not appear</li>
+  <li>You have to download whole country package, no custom bounding box area downloads are possible</li>
 </ul>
 
 <p>Valhalla routing engine is more flexible, but requires more memory and is slower.</p>
 
-<p><strong>Note:</strong> Routing does not include live navigation features, such as following a GPS location, initiating automatic recalculations, or guided voice instructions. However, these features can be built on top of routing by your device application.</p>
+<p><strong>Note:</strong> SDK itself does not include live navigation features, such as following a GPS location, initiating automatic recalculations, or guided voice instructions. These features can still be built on top of routing by your device application, and our sample apps have code for this.</p>
 
-<h4 id="offline-packages">Offline Packages</h4>
+<p>To download <em>Valhalla</em> routing engine offline packages using <code class="highlighter-rouge">PackageManager</code>, use <code class="highlighter-rouge">"routing:carto.streets"</code>  as source ID. You can then request list of country packages (we have all countries in the world covered, but some are divided to smaller parts), or use custom bounding box area to download route data for e.g. smaller metropolitan area.</p>
 
-<p>CARTO has created a customized routing package, similar to other offline map packages, that contain <strong>world-wide offline route packages</strong>. This routing package includes the corresponding online service for most common profiles, using <strong>osm.car</strong> and <strong>osm.foot</strong> OpenStreetMap data, as the map source.</p>
+<p>Note that the routing is very similar to online routing, just the service name is different. Following code assumes that you already have <code class="highlighter-rouge">PackageManager</code> with correct packages, and have downloaded a package.</p>
 
-<ul>
-  <li>
-    <p>The list of country packages for routing is the same as other offline maps. See <a href="https://github.com/CartoDB/mobile-sdk/wiki/List-of-Offline-map-packages">Offline Map Packages</a> for the full list of offline packages</p>
-  </li>
-  <li>
-    <p>The download size of the offline routing package is significantly larger (10-40% greater) than the size of the corresponding offline map package. Car profile packages are considerably smaller than walking packages</p>
-  </li>
-  <li>
-    <p>For Enterprise accounts, offline routing packages can include an extra agreement to include <strong>HERE.com map data</strong>. In many countries, especially outside Europe, offline routing packages contain more granular results. In addition, HERE includes address data. Please <a href="mailto:sales@carto.com">contact us</a> if you are interested in extra Enterprise mobile features</p>
-  </li>
-</ul>
+<figure class="highlight"><pre><code class="language-java" data-lang="java">    <span class="n">PackageManagerValhallaRoutingService</span> <span class="n">service</span> <span class="o">=</span>
+                    <span class="k">new</span> <span class="nf">PackageManagerValhallaRoutingService</span><span class="o">(</span><span class="n">packageManager</span><span class="o">);</span>
+    
+    <span class="c1">// create separate task, as network request is done</span>
+    
+    <span class="n">AsyncTask</span><span class="o">&lt;</span><span class="n">Void</span><span class="o">,</span> <span class="n">Void</span><span class="o">,</span> <span class="n">RoutingResult</span><span class="o">&gt;</span> <span class="n">task</span> <span class="o">=</span> <span class="k">new</span> <span class="n">AsyncTask</span><span class="o">&lt;</span><span class="n">Void</span><span class="o">,</span> <span class="n">Void</span><span class="o">,</span> <span class="n">RoutingResult</span><span class="o">&gt;()</span> <span class="o">{</span>
+
+        <span class="kd">protected</span> <span class="n">RoutingResult</span> <span class="nf">doInBackground</span><span class="o">(</span><span class="n">Void</span><span class="o">...</span> <span class="n">v</span><span class="o">)</span> <span class="o">{</span>
+            <span class="n">MapPosVector</span> <span class="n">poses</span> <span class="o">=</span> <span class="k">new</span> <span class="n">MapPosVector</span><span class="o">();</span>
+            <span class="n">poses</span><span class="o">.</span><span class="na">add</span><span class="o">(</span><span class="n">startPos</span><span class="o">);</span>
+            <span class="n">poses</span><span class="o">.</span><span class="na">add</span><span class="o">(</span><span class="n">stopPos</span><span class="o">);</span>
+            <span class="n">RoutingRequest</span> <span class="n">request</span> <span class="o">=</span> <span class="k">new</span> <span class="n">RoutingRequest</span><span class="o">(</span><span class="n">baseProjection</span><span class="o">,</span> <span class="n">poses</span><span class="o">);</span>
+            
+            <span class="c1">// Routing request is done here:</span>
+            <span class="n">RoutingResult</span> <span class="n">result</span> <span class="o">=</span> <span class="n">service</span><span class="o">.</span><span class="na">calculateRoute</span><span class="o">(</span><span class="n">request</span><span class="o">);</span>
+
+            <span class="k">return</span> <span class="n">result</span><span class="o">;</span>
+        <span class="o">}</span>
+
+        <span class="kd">protected</span> <span class="kt">void</span> <span class="nf">onPostExecute</span><span class="o">(</span><span class="n">RoutingResult</span> <span class="n">result</span><span class="o">)</span> <span class="o">{</span>
+            <span class="k">if</span> <span class="o">(</span><span class="n">result</span> <span class="o">==</span> <span class="kc">null</span><span class="o">)</span> <span class="o">{</span>
+                <span class="n">Log</span><span class="o">.</span><span class="na">e</span><span class="o">(</span><span class="n">Const</span><span class="o">.</span><span class="na">LOG_TAG</span><span class="o">,</span><span class="s">"routing error"</span><span class="o">);</span>
+                <span class="k">return</span><span class="o">;</span>
+            <span class="o">}</span>
+
+            <span class="n">String</span> <span class="n">routeText</span> <span class="o">=</span> <span class="s">"The route is "</span> <span class="o">+</span> <span class="o">(</span><span class="kt">int</span><span class="o">)</span> <span class="o">(</span><span class="n">result</span><span class="o">.</span><span class="na">getTotalDistance</span><span class="o">()</span> <span class="o">/</span> <span class="mi">100</span><span class="o">)</span> <span class="o">/</span> <span class="mi">10</span><span class="n">f</span> <span class="o">+</span> <span class="s">"km ("</span> <span class="o">+</span> <span class="n">result</span><span class="o">.</span><span class="na">getTotalTime</span><span class="o">()</span> <span class="o">+</span> <span class="s">" s)"</span><span class="o">;</span>
+            <span class="n">Log</span><span class="o">.</span><span class="na">i</span><span class="o">(</span><span class="n">Const</span><span class="o">.</span><span class="na">LOG_TAG</span><span class="o">,</span><span class="n">routeText</span><span class="o">);</span>
+
+            <span class="c1">// get instruction details</span>
+            <span class="n">RoutingInstructionVector</span> <span class="n">instructions</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="na">getInstructions</span><span class="o">();</span>
+
+            <span class="c1">// Remember: Put your operations back on the main thread to change the UI</span>
+            
+            <span class="k">for</span> <span class="o">(</span><span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">instructions</span><span class="o">.</span><span class="na">size</span><span class="o">();</span> <span class="n">i</span><span class="o">++)</span> <span class="o">{</span>
+                <span class="n">RoutingInstruction</span> <span class="n">instruction</span> <span class="o">=</span> <span class="n">instructions</span><span class="o">.</span><span class="na">get</span><span class="o">(</span><span class="n">i</span><span class="o">);</span>
+                <span class="n">Log</span><span class="o">.</span><span class="na">d</span><span class="o">(</span><span class="n">Const</span><span class="o">.</span><span class="na">LOG_TAG</span><span class="o">,</span> <span class="n">instruction</span><span class="o">.</span><span class="na">toString</span><span class="o">());</span>
+            <span class="o">}</span>
+
+        <span class="o">}</span>
+    <span class="o">};</span>
+
+    <span class="n">task</span><span class="o">.</span><span class="na">execute</span><span class="o">();</span>
+    </code></pre></figure>
 
                   </div>
                 </div>
@@ -1250,7 +1131,7 @@ As a result, this creates some expected limitations:</p>
 
     <script src="/documentation/js/hangaralpha.10e1eafe.js"></script>
 
-    <script src="/documentation/js/main-uiHandle.d6998b0f.js"></script>
+    <script src="/documentation/js/main-uiHandle.6e93e470.js"></script>
     
   </body>
 

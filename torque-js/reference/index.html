@@ -20,7 +20,7 @@
   
 
   <meta name="description" content="Torque.js is an efficient and stylish rendering method to animate your data.">
-  <link rel="stylesheet" href="/documentation/css/main.11fd71ff.css">
+  <link rel="stylesheet" href="/documentation/css/main.aa93ebc3.css">
   <link rel="canonical" href="https://carto.com/documentation/torque-js/reference/">
   <link rel="alternate" type="application/rss+xml" title="Documentation — CARTO" href="https://carto.com/documentation/feed.xml">
 
@@ -592,6 +592,20 @@
         
         
             <li class="u-vspace--16">
+                <a class="title is-middle js-listElement is-regular" href="#introduction">Introduction</a>
+            </li>
+        
+        
+        
+        
+            <li class="u-vspace--16">
+                <a class="title is-middle js-listElement is-regular" href="#versioning">Versioning</a>
+            </li>
+        
+        
+        
+        
+            <li class="u-vspace--16">
                 <a class="title is-middle js-listElement is-regular" href="#ltorquelayer">L.torquelayer</a>
             </li>
         
@@ -671,7 +685,35 @@
         <div class="content-reference content-reference-imported js-imported-content">
       
           
-          <h3 id="ltorquelayer">L.TorqueLayer</h3>
+          <h2 id="introduction">Introduction</h2>
+
+<p>Torque.js is an efficient and stylish rendering method to animate your data.</p>
+
+<p>The contents described in this document are subject to CARTO’s <a href="https://carto.com/legal/">Terms of Service</a></p>
+
+      
+        </div>
+    <div class="console-block u-tspace--24  js-imported-code"></div>
+  </div>
+
+    <div class="wrap-block wrap-block--parent u-vspace--40">
+        <div class="content-reference content-reference-imported js-imported-content">
+      
+          
+          <h2 id="versioning">Versioning</h2>
+
+<p>Torque.js uses <a href="http://semver.org/">Semantic Versioning</a>. View our Github repository to find tags for each <a href="https://github.com/CartoDB/torque/releases">release</a>.</p>
+
+      
+        </div>
+    <div class="console-block u-tspace--24  js-imported-code"></div>
+  </div>
+
+    <div class="wrap-block wrap-block--parent u-vspace--40">
+        <div class="content-reference content-reference-imported js-imported-content">
+      
+          
+          <h2 id="ltorquelayer">L.TorqueLayer</h2>
 
 <p>A layer to be added to a Leaflet map. It works as a regular tiled layer within the Leaflet tile pane, but instead of containing <code class="highlighter-rouge">&lt;img&gt;</code> elements, it’s composed of a single <a href="https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API"><code class="highlighter-rouge">&lt;canvas&gt;</code></a> where all markers are drawn.</p>
 
@@ -692,7 +734,7 @@
 <span class="nx">map</span><span class="p">.</span><span class="nx">addLayer</span><span class="p">(</span><span class="nx">torqueLayer</span><span class="p">);</span>
 </pre></td></tr></tbody></table></code></pre></div></div>
 
-<h4 id="options">Options</h4>
+<h3 id="options">Options</h3>
 
 <table>
   <thead>
@@ -750,7 +792,7 @@
         <div class="content-reference content-reference-imported js-imported-content">
       
           
-          <h3 id="using-a-carto-table-directly">Using a CARTO table directly</h3>
+          <h2 id="using-a-carto-table-directly">Using a CARTO table directly</h2>
 
 <table>
   <thead>
@@ -780,7 +822,7 @@
         <div class="content-reference content-reference-imported js-imported-content">
       
           
-          <h3 id="using-a-custom-sql-query">Using a custom SQL query</h3>
+          <h2 id="using-a-custom-sql-query">Using a custom SQL query</h2>
 <p>Name | Description
 — | —
 query | A string object, the SQL query to be performed to fetch the data. Default value is <code class="highlighter-rouge">null</code>.<br /><br />You must use this param or table, but not at the same time
@@ -795,7 +837,7 @@ query | A string object, the SQL query to be performed to fetch the data. Defaul
         <div class="content-reference content-reference-imported js-imported-content">
       
           
-          <h3 id="providing-a-tilejson-file">Providing a TileJSON file</h3>
+          <h2 id="providing-a-tilejson-file">Providing a TileJSON file</h2>
 
 <table>
   <thead>
@@ -824,7 +866,7 @@ query | A string object, the SQL query to be performed to fetch the data. Defaul
         <div class="content-reference content-reference-imported js-imported-content">
       
           
-          <h3 id="time-methods">Time Methods</h3>
+          <h2 id="time-methods">Time Methods</h2>
 
 <table>
   <thead>
@@ -898,7 +940,7 @@ query | A string object, the SQL query to be performed to fetch the data. Defaul
         <div class="content-reference content-reference-imported js-imported-content">
       
           
-          <h3 id="layer-control-methods">Layer Control Methods</h3>
+          <h2 id="layer-control-methods">Layer Control Methods</h2>
 
 <table>
   <thead>
@@ -934,7 +976,7 @@ query | A string object, the SQL query to be performed to fetch the data. Defaul
         <div class="content-reference content-reference-imported js-imported-content">
       
           
-          <h3 id="style-methods">Style Methods</h3>
+          <h2 id="style-methods">Style Methods</h2>
 
 <table>
   <thead>
@@ -1011,7 +1053,7 @@ query | A string object, the SQL query to be performed to fetch the data. Defaul
         <div class="content-reference content-reference-imported js-imported-content">
       
           
-          <h3 id="data-methods">Data Methods</h3>
+          <h2 id="data-methods">Data Methods</h2>
 
 <table>
   <thead>
@@ -1052,7 +1094,7 @@ torqueLayer.setSQL(“SELECT * FROM table LIMIT 100”);</p>
         <div class="content-reference content-reference-imported js-imported-content">
       
           
-          <h3 id="events">Events</h3>
+          <h2 id="events">Events</h2>
 
 <p>Events in Torque follow the format:</p>
 
@@ -1130,14 +1172,14 @@ torqueLayer.setSQL(“SELECT * FROM table LIMIT 100”);</p>
         <div class="content-reference content-reference-imported js-imported-content">
       
           
-          <h3 id="google-maps-layers">Google Maps Layers</h3>
+          <h2 id="google-maps-layers">Google Maps Layers</h2>
 
-<h4 id="gmapstorquelayeroptions">GMapsTorqueLayer(<em>options</em>)</h4>
+<h3 id="gmapstorquelayeroptions">GMapsTorqueLayer(<em>options</em>)</h3>
 
 <p>This class does exactly the same as <code class="highlighter-rouge">L.TorqueLayer</code> but using Google Maps instead. The main difference is that this class
 is not a layer but is an overlay, so in order to add it to the a map use, <code class="highlighter-rouge">layer.setMap</code> instead of <code class="highlighter-rouge">overlayMapTypes</code>. See the <a href="https://developers.google.com/maps/documentation/javascript/reference#OverlayView">Overlay View</a> reference in Google Maps API doc.</p>
 
-<h5 id="options">Options</h5>
+<h4 id="options">Options</h4>
 
 <table>
   <thead>
@@ -1273,7 +1315,7 @@ is not a layer but is an overlay, so in order to add it to the a map use, <code 
 
     <script src="/documentation/js/hangaralpha.10e1eafe.js"></script>
 
-    <script src="/documentation/js/main-uiHandle.d6998b0f.js"></script>
+    <script src="/documentation/js/main-uiHandle.6e93e470.js"></script>
 
   </body>
 

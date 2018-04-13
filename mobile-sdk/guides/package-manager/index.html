@@ -20,7 +20,7 @@
   
 
   <meta name="description" content="that you pre-download map data. For this we provide SDK internal API called">
-  <link rel="stylesheet" href="/documentation/css/main.11fd71ff.css">
+  <link rel="stylesheet" href="/documentation/css/main.aa93ebc3.css">
   <link rel="canonical" href="https://carto.com/documentation/mobile-sdk/guides/package-manager/">
   <link rel="alternate" type="application/rss+xml" title="Documentation — CARTO" href="https://carto.com/documentation/feed.xml">
 
@@ -589,7 +589,7 @@
         
             <li class="u-vspace--16">
                 
-                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/data-sources/">Data sources</a>
+                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/map-view/">Map view</a>
             </li>
         
         
@@ -597,7 +597,7 @@
         
             <li class="u-vspace--16">
                 
-                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/vector-elements/">Vector elements</a>
+                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/layers-and-data-sources/">Layers and data sources</a>
             </li>
         
         
@@ -605,7 +605,15 @@
         
             <li class="u-vspace--16">
                 
-                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/map-listeners/">Map listeners</a>
+                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/vector-objects-on-map/">Vector objects on map</a>
+            </li>
+        
+        
+        
+        
+            <li class="u-vspace--16">
+                
+                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/offline-maps/">Offline maps</a>
             </li>
         
         
@@ -645,14 +653,6 @@
         
             <li class="u-vspace--16">
                 
-                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/custom-offline-data/">Custom offline data</a>
-            </li>
-        
-        
-        
-        
-            <li class="u-vspace--16">
-                
                 <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/clustering/">Clustering</a>
             </li>
         
@@ -670,6 +670,14 @@
             <li class="u-vspace--16">
                 
                 <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/pro-extensions/">Pro extensions</a>
+            </li>
+        
+        
+        
+        
+            <li class="u-vspace--16">
+                
+                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/performance-enhancements/">Performance enhancements</a>
             </li>
         
         
@@ -725,26 +733,26 @@ and can be updated or removed through the PackageManager as the app requires.</p
 
 <p>App has to decide to which folder the map files are stored. Typically you use standard file locations there, depending on platform. Note that each package source ID should be stored in a different folder, e.g. <code class="highlighter-rouge">mappackages</code>, <code class="highlighter-rouge">routingpackages</code>, <code class="highlighter-rouge">geocodingpackages</code>.</p>
 
-<div class="js-TabPanes">
-  <ul class="Tabs">
-    <li class="Tab js-Tabpanes-navItem--lang is-active">
-      <a href="#/0" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--java">Java</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/1" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--csharp">C#</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/2" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--objective-c">Objective-C</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/3" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--swift">Swift</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/3" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--kotlin">Kotlin</a>
-    </li>
-  </ul>
+<div class="js-tabs-mobilesdk">
+   <ul class="tab-navigation">
+     <li class="tab-navigationItem">
+       <a href="#tab-java">Java</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-csharp">C#</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-objectivec">Objective-C</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-swift">Swift</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-kotlin">Kotlin</a>
+     </li>
+   </ul>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--java is-active">
+  <div id="tab-java">
     <figure class="highlight"><pre><code class="language-java" data-lang="java">    <span class="c1">// Create PackageManager instance for dealing with offline packages</span>
     <span class="n">File</span> <span class="n">packageFolder</span> <span class="o">=</span> <span class="k">new</span> <span class="n">File</span><span class="o">(</span><span class="n">getApplicationContext</span><span class="o">().</span><span class="na">getExternalFilesDir</span><span class="o">(</span><span class="kc">null</span><span class="o">),</span> <span class="s">"foldername"</span><span class="o">);</span>
         
@@ -761,7 +769,7 @@ and can be updated or removed through the PackageManager as the app requires.</p
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--csharp">
+  <div id="tab-csharp">
     <figure class="highlight"><pre><code class="language-csharp" data-lang="csharp">	
     <span class="c1">// Create PackageManager instance for dealing with offline packages</span>
     <span class="kt">var</span> <span class="n">packageFolder</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">File</span><span class="p">(</span><span class="nf">GetExternalFilesDir</span><span class="p">(</span><span class="k">null</span><span class="p">),</span> <span class="s">"foldername"</span><span class="p">);</span>
@@ -776,7 +784,7 @@ and can be updated or removed through the PackageManager as the app requires.</p
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--objective-c">
+  <div id="tab-objectivec">
     <figure class="highlight"><pre><code class="language-objc" data-lang="objc">    <span class="c1">// Define PackageManger to download offline packages</span>
     <span class="c1">// Create folder for package manager. Package manager needs persistent writable folder.</span>
     <span class="n">NSArray</span><span class="o">*</span> <span class="n">paths</span> <span class="o">=</span> <span class="n">NSSearchPathForDirectoriesInDomains</span><span class="p">(</span><span class="n">NSApplicationSupportDirectory</span><span class="p">,</span> <span class="n">NSUserDomainMask</span><span class="p">,</span><span class="nb">YES</span><span class="p">);</span>
@@ -790,7 +798,7 @@ and can be updated or removed through the PackageManager as the app requires.</p
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--swift">
+  <div id="tab-swift">
     <figure class="highlight"><pre><code class="language-swift" data-lang="swift">    <span class="c1">// Define PackageManger to download offline packages</span>
     <span class="c1">// Create folder for package manager. Package manager needs persistent writable folder.</span>
     <span class="k">let</span> <span class="nv">packageFolder</span> <span class="o">=</span> <span class="kt">NTAssetUtils</span><span class="o">.</span><span class="nf">calculateWritablePath</span><span class="p">(</span><span class="s">"foldername"</span><span class="p">)</span>
@@ -807,7 +815,7 @@ and can be updated or removed through the PackageManager as the app requires.</p
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--kotlin">
+  <div id="tab-kotlin">
     <figure class="highlight"><pre><code class="language-kotlin" data-lang="kotlin">  
     <span class="c1">// Create PackageManager instance for dealing with offline packages</span>
     <span class="kd">val</span> <span class="py">packageFolder</span> <span class="p">=</span> <span class="n">File</span><span class="p">(</span><span class="n">applicationContext</span><span class="p">.</span><span class="n">getExternalFilesDir</span><span class="p">(</span><span class="k">null</span><span class="p">),</span> <span class="s">"foldername"</span><span class="p">)</span>
@@ -835,26 +843,26 @@ and can be updated or removed through the PackageManager as the app requires.</p
 
 <p>You see that <code class="highlighter-rouge">onPackageListUpdated()</code> callback starts immediately download of some packages, as we are quite impatient here. Real download starts when initialization is done and PackageManager is started.</p>
 
-<div class="js-TabPanes">
-  <ul class="Tabs">
-    <li class="Tab js-Tabpanes-navItem--lang is-active">
-      <a href="#/0" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--java">Java</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/1" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--csharp">C#</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/2" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--objective-c">Objective-C</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/3" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--swift">Swift</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/3" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--kotlin">Kotlin</a>
-    </li>
-  </ul>
+<div class="js-tabs-mobilesdk">
+   <ul class="tab-navigation">
+     <li class="tab-navigationItem">
+       <a href="#tab-java">Java</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-csharp">C#</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-objectivec">Objective-C</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-swift">Swift</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-kotlin">Kotlin</a>
+     </li>
+   </ul>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--java is-active">
+  <div id="tab-java">
     <figure class="highlight"><pre><code class="language-java" data-lang="java">  
     <span class="kd">public</span> <span class="kd">class</span> <span class="nc">MyPackageManagerListener</span> <span class="kd">extends</span> <span class="n">PackageManagerListener</span> <span class="o">{</span>
         <span class="n">PackageManager</span> <span class="n">packageManager</span><span class="o">;</span>
@@ -901,7 +909,7 @@ and can be updated or removed through the PackageManager as the app requires.</p
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--csharp">
+  <div id="tab-csharp">
     <figure class="highlight"><pre><code class="language-csharp" data-lang="csharp">  
     <span class="k">public</span> <span class="k">class</span> <span class="nc">MyPackageManagerListener</span> <span class="p">:</span> <span class="n">PackageManagerListener</span>
     <span class="p">{</span>
@@ -949,7 +957,7 @@ and can be updated or removed through the PackageManager as the app requires.</p
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--objective-c">
+  <div id="tab-objectivec">
     <figure class="highlight"><pre><code class="language-objc" data-lang="objc">    
     <span class="k">@interface</span> <span class="nc">MyPackageManagerListener</span> <span class="p">:</span> <span class="nc">NTPackageManagerListener</span>
 
@@ -1003,7 +1011,7 @@ and can be updated or removed through the PackageManager as the app requires.</p
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--swift">
+  <div id="tab-swift">
     <figure class="highlight"><pre><code class="language-swift" data-lang="swift">      
     <span class="kd">public</span> <span class="kd">class</span> <span class="kt">MyPackageManagerListener</span> <span class="p">:</span> <span class="kt">NTPackageManagerListener</span> <span class="p">{</span>
         <span class="k">var</span> <span class="nv">packageManager</span><span class="p">:</span> <span class="kt">NTPackageManager</span><span class="p">?</span>
@@ -1044,7 +1052,7 @@ and can be updated or removed through the PackageManager as the app requires.</p
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--kotlin">
+  <div id="tab-kotlin">
     <figure class="highlight"><pre><code class="language-kotlin" data-lang="kotlin">  
     <span class="kd">class</span> <span class="nc">MyPackageManagerListener</span><span class="p">(</span><span class="kd">val</span> <span class="py">packageManager</span><span class="p">:</span> <span class="n">CartoPackageManager</span><span class="p">)</span> <span class="p">:</span> <span class="n">PackageManagerListener</span><span class="p">()</span> <span class="p">{</span>
         <span class="kd">var</span> <span class="py">packageManager</span><span class="p">:</span> <span class="n">PackageManager</span><span class="p">?</span> <span class="p">=</span> <span class="k">null</span>
@@ -1091,26 +1099,26 @@ and can be updated or removed through the PackageManager as the app requires.</p
 
 <p>To link PackageManagerListener with PackageManager, apply the following code.</p>
 
-<div class="js-TabPanes">
-  <ul class="Tabs">
-    <li class="Tab js-Tabpanes-navItem--lang is-active">
-      <a href="#/0" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--java">Java</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/1" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--csharp">C#</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/2" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--objective-c">Objective-C</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/3" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--swift">Swift</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/3" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--kotlin">Kotlin</a>
-    </li>
-  </ul>
+<div class="js-tabs-mobilesdk">
+   <ul class="tab-navigation">
+     <li class="tab-navigationItem">
+       <a href="#tab-java">Java</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-csharp">C#</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-objectivec">Objective-C</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-swift">Swift</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-kotlin">Kotlin</a>
+     </li>
+   </ul>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--java is-active">
+  <div id="tab-java">
     <figure class="highlight"><pre><code class="language-java" data-lang="java">    <span class="c1">// 1. Set listener, and start PackageManager</span>
     <span class="n">packageManager</span><span class="o">.</span><span class="na">setPackageManagerListener</span><span class="o">(</span><span class="k">new</span> <span class="n">MyPackageManagerListener</span><span class="o">(</span><span class="n">packageManager</span><span class="o">));</span>
     <span class="n">packageManager</span><span class="o">.</span><span class="na">start</span><span class="o">();</span>
@@ -1121,7 +1129,7 @@ and can be updated or removed through the PackageManager as the app requires.</p
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--csharp">
+  <div id="tab-csharp">
     <figure class="highlight"><pre><code class="language-csharp" data-lang="csharp">    <span class="c1">// 1. Create and set listener, and start PackageManager</span>
     <span class="n">packageManager</span><span class="p">.</span><span class="n">PackageManagerListener</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">MyPackageManagerListener</span><span class="p">(</span><span class="n">packageManager</span><span class="p">);</span>
     <span class="n">packageManager</span><span class="p">.</span><span class="nf">Start</span><span class="p">();</span>
@@ -1133,7 +1141,7 @@ and can be updated or removed through the PackageManager as the app requires.</p
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--objective-c">
+  <div id="tab-objectivec">
     <figure class="highlight"><pre><code class="language-objc" data-lang="objc">    <span class="n">NTCartoPackageManager</span><span class="o">*</span> <span class="n">packageManager</span> <span class="o">=</span> <span class="p">[[</span><span class="n">NTCartoPackageManager</span> <span class="nf">alloc</span><span class="p">]</span> <span class="nf">initWithSource</span><span class="p">:</span><span class="s">@"&lt;your-package-source&gt;"</span> <span class="nf">dataFolder</span><span class="p">:</span><span class="n">packagesDir</span><span class="p">];</span>
         
     <span class="c1">// 1. Create PackageManagerListener with your listener class</span>
@@ -1152,7 +1160,7 @@ and can be updated or removed through the PackageManager as the app requires.</p
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--swift">
+  <div id="tab-swift">
     <figure class="highlight"><pre><code class="language-swift" data-lang="swift">    <span class="c1">// Create PackageManager instance for dealing with offline packages</span>
     <span class="k">var</span> <span class="nv">packageManager</span> <span class="o">=</span>  <span class="kt">NTCartoPackageManager</span><span class="p">(</span><span class="nv">source</span><span class="p">:</span> <span class="s">"&lt;your-package-source&gt;"</span><span class="p">,</span> <span class="nv">dataFolder</span><span class="p">:</span> <span class="n">packageFolder</span><span class="p">)</span>
 
@@ -1168,7 +1176,7 @@ and can be updated or removed through the PackageManager as the app requires.</p
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--kotlin">
+  <div id="tab-kotlin">
     <figure class="highlight"><pre><code class="language-kotlin" data-lang="kotlin">    <span class="c1">// 1. Set listener, and start PackageManager</span>
     <span class="n">packageManager</span><span class="o">?.</span><span class="n">packageManagerListener</span> <span class="p">=</span> <span class="n">MyPackageManagerListener</span><span class="p">(</span><span class="n">packageManager</span><span class="p">)</span>
     <span class="n">packageManager</span><span class="p">.</span><span class="n">start</span><span class="p">()</span>
@@ -1229,35 +1237,25 @@ and can be updated or removed through the PackageManager as the app requires.</p
 
 <p>There is no special event or method to check package updates, so updates can be checked and controlled by application using following logic. You can call this logic as soon as you feel appropriate. Different packages can be updated in different point of time, and with different frequency.</p>
 
-<ol>
+<ul>
   <li>Use packagemanager <em>startPackageListDownload</em> to get server packages</li>
   <li>Wait for listener’s <em>onPackageListUpdated</em> event, now server packages were downloaded</li>
   <li>Use packageManager <em>getLocalPackages</em> to get already downloaded packages (local packages)</li>
   <li>Iterate list of local packages, check from metadata if server package list has newer version of some</li>
   <li>If there is newer version, then this package is updated</li>
   <li>Updated package download is like normal first download</li>
-</ol>
+</ul>
 
 <p>During re-download of same package application shows old map until download is complete. So the update can run in background safely.</p>
 
 <h4 id="additional-notes-1">Additional notes</h4>
 
 <ul>
-  <li>
-    <p><em>startPackageListDownload</em> method does not need to be called every time when package list is required. In fact, once package list is successfully downloaded, it will remain locally available. But refreshing the contents once a day or perhaps once a week is recommended as some older packages may become available once newer versions are uploaded. <em>getServerPackageListAge</em> method can be used to check the age of the package list data.</p>
-  </li>
-  <li>
-    <p>Package manager keeps persistent task queue of all submitted requests. Even when it is stopped, downloads will automatically resume when it is started next time.</p>
-  </li>
-  <li>
-    <p>It is possible to pause downloads by setting task priority to -1. Downloads will resume once priority is set to non-negative number.</p>
-  </li>
-  <li>
-    <p><em>PackageInfo</em> class provides two methods for human-readable package names: <em>getName</em> and <em>getNames</em>. <em>getNames</em> takes language argument and will return localized name of the package (assuming the language is supported, currently only major languages such as English, German, French are supported). <em>getNames</em> returns list of names, as some packages can be placed under multiple categories. So, using <em>getNames</em> should be preferred over <em>getName</em>.</p>
-  </li>
-  <li>
-    <p>Each package includes <strong>tile mask</strong>. Tile mask basically lists all tiles of the package up to a certain zoom level (currently 10). Tile mask can be used to quickly find a package corresponding to given tile coordinates or to find a package containing given tile.</p>
-  </li>
+  <li><em>startPackageListDownload</em> method does not need to be called every time when package list is required. In fact, once package list is successfully downloaded, it will remain locally available. But refreshing the contents once a day or perhaps once a week is recommended as some older packages may become available once newer versions are uploaded. <em>getServerPackageListAge</em> method can be used to check the age of the package list data.</li>
+  <li>Package manager keeps persistent task queue of all submitted requests. Even when it is stopped, downloads will automatically resume when it is started next time.</li>
+  <li>It is possible to pause downloads by setting task priority to -1. Downloads will resume once priority is set to non-negative number.</li>
+  <li><em>PackageInfo</em> class provides two methods for human-readable package names: <em>getName</em> and <em>getNames</em>. <em>getNames</em> takes language argument and will return localized name of the package (assuming the language is supported, currently only major languages such as English, German, French are supported). <em>getNames</em> returns list of names, as some packages can be placed under multiple categories. So, using <em>getNames</em> should be preferred over <em>getName</em>.</li>
+  <li>Each package includes <strong>tile mask</strong>. Tile mask basically lists all tiles of the package up to a certain zoom level (currently 10). Tile mask can be used to quickly find a package corresponding to given tile coordinates or to find a package containing given tile.</li>
 </ul>
 
                   </div>
@@ -1374,7 +1372,7 @@ and can be updated or removed through the PackageManager as the app requires.</p
 
     <script src="/documentation/js/hangaralpha.10e1eafe.js"></script>
 
-    <script src="/documentation/js/main-uiHandle.d6998b0f.js"></script>
+    <script src="/documentation/js/main-uiHandle.6e93e470.js"></script>
     
   </body>
 

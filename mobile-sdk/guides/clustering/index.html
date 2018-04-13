@@ -19,13 +19,13 @@
   
   
 
-  <meta name="description" content="CARTO Mobile SDK can effectively cluster point data if large amounts">
-  <link rel="stylesheet" href="/documentation/css/main.11fd71ff.css">
+  <meta name="description" content="s## Clustering">
+  <link rel="stylesheet" href="/documentation/css/main.aa93ebc3.css">
   <link rel="canonical" href="https://carto.com/documentation/mobile-sdk/guides/clustering/">
   <link rel="alternate" type="application/rss+xml" title="Documentation — CARTO" href="https://carto.com/documentation/feed.xml">
 
   <meta property="og:title" content="Mobile SDK - Clustering — Documentation — CARTO"/>
-  <meta property="og:description" content="CARTO Mobile SDK can effectively cluster point data if large amounts">
+  <meta property="og:description" content="s## Clustering">
   <meta property="og:type" content="website"/>
   <meta property="og:url" content="https://carto.com/documentation/mobile-sdk/guides/clustering/"/>
 <!--   <meta property="og:image" content="/documentation/img/carto-icon.png"/> -->
@@ -589,7 +589,7 @@
         
             <li class="u-vspace--16">
                 
-                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/data-sources/">Data sources</a>
+                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/map-view/">Map view</a>
             </li>
         
         
@@ -597,7 +597,7 @@
         
             <li class="u-vspace--16">
                 
-                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/vector-elements/">Vector elements</a>
+                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/layers-and-data-sources/">Layers and data sources</a>
             </li>
         
         
@@ -605,7 +605,15 @@
         
             <li class="u-vspace--16">
                 
-                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/map-listeners/">Map listeners</a>
+                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/vector-objects-on-map/">Vector objects on map</a>
+            </li>
+        
+        
+        
+        
+            <li class="u-vspace--16">
+                
+                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/offline-maps/">Offline maps</a>
             </li>
         
         
@@ -645,14 +653,6 @@
         
             <li class="u-vspace--16">
                 
-                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/custom-offline-data/">Custom offline data</a>
-            </li>
-        
-        
-        
-        
-            <li class="u-vspace--16">
-                
                 <a class="title is-middle is-current js-selectedElement" href="/documentation/mobile-sdk/guides/clustering/">Clustering</a>
             </li>
         
@@ -677,6 +677,14 @@
         
             <li class="u-vspace--16">
                 
+                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/performance-enhancements/">Performance enhancements</a>
+            </li>
+        
+        
+        
+        
+            <li class="u-vspace--16">
+                
                 <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/API-keys/">Api keys</a>
             </li>
         
@@ -689,14 +697,9 @@
               <div class="u-tspace--32 u-lspace--0--tablet u-lspace--32">
                 <div class="grid">
                   <div class="grid-cell grid-cell--noPadding grid-cell--col12 grid-cell--col12--tablet  u-vspace--32">
-                    <h2 id="clustering">Clustering</h2>
+                    <p>s## Clustering</p>
 
-<p>CARTO Mobile SDK can effectively cluster point data if large amounts
-of points need to be shown without cluttering the MapView. Clusters
-are formed based on the map zoom level and spatially close points
-are placed into the same cluster.</p>
-
-<h3 id="clusters">Clusters</h3>
+<p>CARTO Mobile SDK can dynamically cluster point data if large amounts of points need to be shown without cluttering the MapView. Clusters are formed based on the map zoom level and spatially close points are placed into the same cluster.</p>
 
 <p>Clusters are usually markers which display a location of several objects, and typically indicate the number of markers within each object.</p>
 
@@ -709,52 +712,42 @@ are placed into the same cluster.</p>
   <li>Dynamically generate cluster object styles. For example, automatically display the number of objects in each cluster</li>
   <li>Define the minimum zoom level for clusters</li>
   <li>Set the minimum distance between objects, before it becomes a cluster</li>
-  <li>
-    <p>Indicate the action when clicking on marker. For example, zoom in, or expand the cluster without zooming</p>
-
-    <p><strong>Tip:</strong> The cluster expand feature is useful for small clusters (containing up to four objects inside)</p>
-  </li>
+  <li>Indicate the action when clicking on marker. For example, zoom in, or expand the cluster without zooming</li>
 </ul>
+
+<p><strong>Tip:</strong> The cluster expand feature is useful for small clusters (containing up to four objects inside)</p>
 
 <p>Depending on the device, the Mobile SDK can cluster 100,000 points in less than a second.</p>
 
-<h4 id="api-methods-for-clusters">API Methods for Clusters</h4>
+<h3 id="implementing-clustering">Implementing clustering</h3>
 
 <p>Clusters are generated dynamically, based on <code class="highlighter-rouge">VectorDataSource</code> data that loads the map layer. If using an API, it works as a unique layer with the <code class="highlighter-rouge">ClusteredVectorLayer</code> method, and includes the following parameters in the a hierarchal order:</p>
 
 <ol>
-  <li>
-    <p>Select the layer <code class="highlighter-rouge">DataSource</code></p>
-
-    <p>In most cases,  the <code class="highlighter-rouge">LocalVectorDataSource</code> function contains all the elements to request the data. It is important that the DataSource displays all elements in a layer, and does not limit it to the current map visualization bbox (bounding box)</p>
-  </li>
-  <li>
-    <p><code class="highlighter-rouge">ClusterElementBuilder</code> defines a single method <code class="highlighter-rouge">buildClusterElement</code></p>
-  </li>
+  <li>Select the layer <code class="highlighter-rouge">DataSource</code>  In most cases,  the <code class="highlighter-rouge">LocalVectorDataSource</code> function contains all the elements to request the data. It is important that the DataSource displays all elements in a layer, and does not limit it to the current map visualization bbox (bounding box)</li>
+  <li><code class="highlighter-rouge">ClusterElementBuilder</code> defines a single method <code class="highlighter-rouge">buildClusterElement</code></li>
 </ol>
 
-<h4 id="define-cluster-data-and-layer">Define Cluster Data and Layer</h4>
+<div class="js-tabs-mobilesdk">
+   <ul class="tab-navigation">
+     <li class="tab-navigationItem">
+       <a href="#tab-java">Java</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-csharp">C#</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-objectivec">Objective-C</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-swift">Swift</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-kotlin">Kotlin</a>
+     </li>
+   </ul>
 
-<div class="js-TabPanes">
-  <ul class="Tabs">
-    <li class="Tab js-Tabpanes-navItem--lang is-active">
-      <a href="#/0" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--java">Java</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/1" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--csharp">C#</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/2" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--objective-c">Objective-C</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/3" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--swift">Swift</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/3" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--kotlin">Kotlin</a>
-    </li>
-  </ul>
-
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--java is-active">
+  <div id="tab-java">
     <figure class="highlight"><pre><code class="language-java" data-lang="java">    <span class="c1">// 1. Initialize a local vector data source</span>
     <span class="n">LocalVectorDataSource</span> <span class="n">vectorDataSource1</span> <span class="o">=</span> <span class="k">new</span> <span class="n">LocalVectorDataSource</span><span class="o">(</span><span class="n">mapView</span><span class="o">.</span><span class="na">getOptions</span><span class="o">().</span><span class="na">getBaseProjection</span><span class="o">());</span>
 
@@ -771,7 +764,7 @@ are placed into the same cluster.</p>
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--csharp">
+  <div>
     <figure class="highlight"><pre><code class="language-c##" data-lang="c##">    // 1. Create overlay layer for markers
     var dataSource = new LocalVectorDataSource(MapView.Options.BaseProjection);
 
@@ -787,7 +780,7 @@ are placed into the same cluster.</p>
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--objective-c">
+  <div id="tab-objectivec">
     <figure class="highlight"><pre><code class="language-objc" data-lang="objc">    <span class="c1">// 1. Initialize a local vector data source</span>
     <span class="n">NTProjection</span><span class="o">*</span> <span class="n">proj</span> <span class="o">=</span> <span class="p">[[</span><span class="n">mapView</span> <span class="nf">getOptions</span><span class="p">]</span> <span class="nf">getBaseProjection</span><span class="p">];</span>
     <span class="n">NTLocalVectorDataSource</span><span class="o">*</span> <span class="n">vectorDataSource</span> <span class="o">=</span> <span class="p">[[</span><span class="n">NTLocalVectorDataSource</span> <span class="nf">alloc</span><span class="p">]</span> <span class="nf">initWithProjection</span><span class="p">:</span><span class="n">proj</span><span class="p">];</span>
@@ -806,7 +799,7 @@ are placed into the same cluster.</p>
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--swift">
+  <div id="tab-swift">
     <figure class="highlight"><pre><code class="language-swift" data-lang="swift">  
     <span class="c1">// 1. Initialize a local vector data source</span>
     <span class="k">let</span> <span class="nv">vectorDataSource1</span> <span class="o">=</span> <span class="kt">NTLocalVectorDataSource</span><span class="p">(</span><span class="nv">projection</span><span class="p">:</span> <span class="n">mapView</span><span class="p">?</span><span class="o">.</span><span class="nf">getOptions</span><span class="p">()</span><span class="o">.</span><span class="nf">getBaseProjection</span><span class="p">())</span>
@@ -826,7 +819,7 @@ are placed into the same cluster.</p>
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--kotlin">
+  <div id="tab-kotlin">
     <figure class="highlight"><pre><code class="language-kotlin" data-lang="kotlin">    <span class="c1">// 1. Initialize a local vector data source</span>
     <span class="kd">val</span> <span class="py">vectorDataSource1</span> <span class="p">=</span> <span class="n">LocalVectorDataSource</span><span class="p">(</span><span class="n">mapView</span><span class="o">?.</span><span class="n">options</span><span class="o">?.</span><span class="n">baseProjection</span><span class="p">)</span>
 
@@ -852,23 +845,23 @@ are placed into the same cluster.</p>
 
 <p><strong>Note:</strong> It is highly recommended to reuse and cache styles to reduce memory usage. For example, a marker style with a specific number is only created once. Android and iOS samples use platform-specific graphic APIs to generate the bitmap for the marker. .NET example only uses BalloonPopup, which is slower but works the same across all platforms.</p>
 
-<div class="js-TabPanes">
-  <ul class="Tabs">
-    <li class="Tab js-Tabpanes-navItem--lang is-active">
-      <a href="#/0" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--java">Java</a>
+<div class="js-tabs-mobilesdk">
+  <ul class="tab-navigation">
+    <li class="tab-navigationItem">
+      <a href="#/0">Java</a>
     </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/1" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--csharp">C#</a>
+    <li class="tab-navigationItem">
+      <a href="#/1">C#</a>
     </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/2" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--objective-c">Objective-C</a>
+    <li class="tab-navigationItem">
+      <a href="#/2">Objective-C</a>
     </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/3" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--swift">Swift</a>
+    <li class="tab-navigationItem">
+      <a href="#/3">Swift</a>
     </li>
   </ul>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--java is-active">
+  <div id="tab-java">
     <figure class="highlight"><pre><code class="language-java" data-lang="java">  
     <span class="kd">private</span> <span class="kd">class</span> <span class="nc">MyClusterElementBuilder</span> <span class="kd">extends</span> <span class="n">ClusterElementBuilder</span> <span class="o">{</span>
 
@@ -919,7 +912,7 @@ are placed into the same cluster.</p>
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--csharp">
+  <div>
     <figure class="highlight"><pre><code class="language-c##" data-lang="c##">    public class MyClusterElementBuilder : ClusterElementBuilder
     {
         BalloonPopupStyleBuilder balloonPopupStyleBuilder;
@@ -944,7 +937,7 @@ are placed into the same cluster.</p>
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--objective-c">
+  <div id="tab-objectivec">
     <figure class="highlight"><pre><code class="language-objc" data-lang="objc">    <span class="c1">// .h</span>
 
     <span class="k">@interface</span> <span class="nc">MyMarkerClusterElementBuilder</span> <span class="p">:</span> <span class="nc">NTClusterElementBuilder</span>
@@ -1016,7 +1009,7 @@ are placed into the same cluster.</p>
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--swift">
+  <div id="tab-swift">
     <figure class="highlight"><pre><code class="language-swift" data-lang="swift">  
     <span class="kd">public</span> <span class="kd">class</span> <span class="kt">MyClusterElementBuilder</span> <span class="p">:</span> <span class="kt">NTClusterElementBuilder</span> <span class="p">{</span>
         
@@ -1082,7 +1075,7 @@ are placed into the same cluster.</p>
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--kotlin">
+  <div id="tab-kotlin">
     <figure class="highlight"><pre><code class="language-kotlin" data-lang="kotlin">  
     <span class="k">private</span> <span class="k">inner</span> <span class="kd">class</span> <span class="nc">MyClusterElementBuilder</span> <span class="k">internal</span> <span class="k">constructor</span><span class="p">(</span><span class="n">context</span><span class="p">:</span> <span class="n">Context</span><span class="p">)</span> <span class="p">:</span> <span class="n">ClusterElementBuilder</span><span class="p">()</span> <span class="p">{</span>
 
@@ -1253,7 +1246,7 @@ are placed into the same cluster.</p>
 
     <script src="/documentation/js/hangaralpha.10e1eafe.js"></script>
 
-    <script src="/documentation/js/main-uiHandle.d6998b0f.js"></script>
+    <script src="/documentation/js/main-uiHandle.6e93e470.js"></script>
     
   </body>
 

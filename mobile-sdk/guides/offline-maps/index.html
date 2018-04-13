@@ -15,19 +15,19 @@
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mobile SDK - Custom offline data</title>
+  <title>Mobile SDK - Offline maps</title>
   
   
 
-  <meta name="description" content="CARTO Mobile SDK supports several different types of custom sources:">
-  <link rel="stylesheet" href="/documentation/css/main.11fd71ff.css">
-  <link rel="canonical" href="https://carto.com/documentation/mobile-sdk/guides/custom-offline-data/">
+  <meta name="description" content="CARTO Mobile SDK supports several different types and levels of offline maps">
+  <link rel="stylesheet" href="/documentation/css/main.aa93ebc3.css">
+  <link rel="canonical" href="https://carto.com/documentation/mobile-sdk/guides/offline-maps/">
   <link rel="alternate" type="application/rss+xml" title="Documentation — CARTO" href="https://carto.com/documentation/feed.xml">
 
-  <meta property="og:title" content="Mobile SDK - Custom offline data — Documentation — CARTO"/>
-  <meta property="og:description" content="CARTO Mobile SDK supports several different types of custom sources:">
+  <meta property="og:title" content="Mobile SDK - Offline maps — Documentation — CARTO"/>
+  <meta property="og:description" content="CARTO Mobile SDK supports several different types and levels of offline maps">
   <meta property="og:type" content="website"/>
-  <meta property="og:url" content="https://carto.com/documentation/mobile-sdk/guides/custom-offline-data/"/>
+  <meta property="og:url" content="https://carto.com/documentation/mobile-sdk/guides/offline-maps/"/>
 <!--   <meta property="og:image" content="/documentation/img/carto-icon.png"/> -->
   <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700' rel='stylesheet' type='text/css'>
   <link href='https://fonts.googleapis.com/css?family=Montserrat:400,500,600,700' rel='stylesheet' type='text/css'>
@@ -589,7 +589,7 @@
         
             <li class="u-vspace--16">
                 
-                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/data-sources/">Data sources</a>
+                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/map-view/">Map view</a>
             </li>
         
         
@@ -597,7 +597,7 @@
         
             <li class="u-vspace--16">
                 
-                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/vector-elements/">Vector elements</a>
+                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/layers-and-data-sources/">Layers and data sources</a>
             </li>
         
         
@@ -605,7 +605,15 @@
         
             <li class="u-vspace--16">
                 
-                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/map-listeners/">Map listeners</a>
+                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/vector-objects-on-map/">Vector objects on map</a>
+            </li>
+        
+        
+        
+        
+            <li class="u-vspace--16">
+                
+                <a class="title is-middle is-current js-selectedElement" href="/documentation/mobile-sdk/guides/offline-maps/">Offline maps</a>
             </li>
         
         
@@ -645,14 +653,6 @@
         
             <li class="u-vspace--16">
                 
-                <a class="title is-middle is-current js-selectedElement" href="/documentation/mobile-sdk/guides/custom-offline-data/">Custom offline data</a>
-            </li>
-        
-        
-        
-        
-            <li class="u-vspace--16">
-                
                 <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/clustering/">Clustering</a>
             </li>
         
@@ -677,6 +677,14 @@
         
             <li class="u-vspace--16">
                 
+                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/performance-enhancements/">Performance enhancements</a>
+            </li>
+        
+        
+        
+        
+            <li class="u-vspace--16">
+                
                 <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/API-keys/">Api keys</a>
             </li>
         
@@ -689,278 +697,583 @@
               <div class="u-tspace--32 u-lspace--0--tablet u-lspace--32">
                 <div class="grid">
                   <div class="grid-cell grid-cell--noPadding grid-cell--col12 grid-cell--col12--tablet  u-vspace--32">
-                    <h2 id="custom-offline-data">Custom Offline Data</h2>
+                    <h2 id="offline-maps">Offline Maps</h2>
 
-<h3 id="types">Types</h3>
-
-<p>CARTO Mobile SDK supports several different types of custom sources:</p>
+<p>CARTO Mobile SDK supports several different types and levels of offline maps</p>
 
 <ul>
-  <li>Bundled MBtiles</li>
-  <li>Bundled GeoJson</li>
-  <li>Tile Download</li>
+  <li><strong>Offline country-wide basemap</strong> packages managed by CARTO, consumed using <em>PackageManager</em></li>
+  <li><strong>Offline area basemap</strong> packages (e.g. cities or other custom areas), also using <em>PackageManager</em></li>
+  <li><strong>Persistently cached online map</strong> - connect to online map and SDK keeps offline cache</li>
+  <li><strong>Tile pre-download</strong> - download online tiles for given area and zoom range, and cache on device</li>
+  <li><strong>MBtiles</strong> file with your own data. You can bundle it with app, or download from your server</li>
+  <li><strong>Bundled GeoJson</strong> with your own data</li>
+  <li><strong>Offline package from CARTO</strong> account data</li>
 </ul>
 
-<h3 id="mbtiles">MBTiles</h3>
+<h3 id="offline-global-basemaps">Offline global basemaps</h3>
 
-<p>MBTiles is a file format for storing tilesets. It is designed so that you can package thousands of files that make up a tileset and move them around; eventually uploading to <a href="https://www.mapbox.com/help/define-mbtiles/">Mapbox</a> or to use in a web or mobile application. MBTiles is an open specification and is based on the SQLite database. MBTiles can contain raster or vector tilesets.</p>
+<p>Creation and management of <code class="highlighter-rouge">PackageManager</code>, which handles offline package discovery, updates and downloads is covered in detail the next chapter. Once you have it, you should add <code class="highlighter-rouge">CartoOfflineVectorTileLayer</code> to the MapView, using PackageManager and map style for offline map layer as constructor parameters.</p>
 
-<p>The following example displays how you can load MBtiles from bundled assets and render it on the map:</p>
+<p><strong>Note:</strong> If map package is not yet downloaded, then this layer will have no map. So you may want to add another online tiled layer with same style, which will be replaced once offline map is downloaded</p>
 
-<div class="js-TabPanes">
-  <ul class="Tabs">
-    <li class="Tab js-Tabpanes-navItem--lang is-active">
-      <a href="#/0" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--java">Java</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/1" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--csharp">C#</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/2" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--objective-c">Objective-C</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/3" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--swift">Swift</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/3" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--kotlin">Kotlin</a>
-    </li>
-  </ul>
+<figure class="highlight"><pre><code class="language-java" data-lang="java">  <span class="n">CartoOfflineVectorTileLayer</span> <span class="n">layer</span> <span class="o">=</span> <span class="k">new</span> <span class="n">CartoOfflineVectorTileLayer</span><span class="o">(</span><span class="n">cartoPackageManager</span><span class="o">,</span> <span class="n">CartoBaseMapStyle</span><span class="o">.</span><span class="na">CARTO_BASEMAP_STYLE_VOYAGER</span><span class="o">);</span>
+  <span class="n">mapView</span><span class="o">.</span><span class="na">getLayers</span><span class="o">().</span><span class="na">add</span><span class="o">(</span><span class="n">layer</span><span class="o">);</span>
+  </code></pre></figure>
 
-   <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--java is-active">
-    <figure class="highlight"><pre><code class="language-java" data-lang="java">    <span class="c1">// Copy this method to your class</span>
-    <span class="kd">protected</span> <span class="n">TileDataSource</span> <span class="nf">createTileDataSource</span><span class="o">()</span> <span class="o">{</span>
+<h3 id="cached-online-tiled-map">Cached online tiled map</h3>
 
-        <span class="c1">// Offline map data source</span>
-        <span class="n">String</span> <span class="n">mbTileFile</span> <span class="o">=</span> <span class="s">"rome_ntvt.mbtiles"</span><span class="o">;</span>
+<p><code class="highlighter-rouge">PersistentCacheTileDataSource</code> caches HTTP tiles to a persistent sqlite database file. If the tile already exists in the database, the request to the original DataSource is ignored. This can be applied for <strong>both raster and vector tiles</strong>. The original DataSource’s expired headers are taken into account as part of the processing.</p>
 
-        <span class="k">try</span> <span class="o">{</span>
-            <span class="n">String</span> <span class="n">localDir</span> <span class="o">=</span> <span class="n">getExternalFilesDir</span><span class="o">(</span><span class="kc">null</span><span class="o">).</span><span class="na">toString</span><span class="o">();</span>
-            <span class="n">copyAssetToSDCard</span><span class="o">(</span><span class="n">getAssets</span><span class="o">(),</span> <span class="n">mbTileFile</span><span class="o">,</span> <span class="n">localDir</span><span class="o">);</span>
+<p>This DataSource is used as “virtual datasource” - it you create it on top of another datasource, normally <code class="highlighter-rouge">HTTPTileDataSource</code>.</p>
 
-            <span class="n">String</span> <span class="n">path</span> <span class="o">=</span> <span class="n">localDir</span> <span class="o">+</span> <span class="s">"/"</span> <span class="o">+</span> <span class="n">mbTileFile</span><span class="o">;</span>
-            <span class="n">Log</span><span class="o">.</span><span class="na">i</span><span class="o">(</span><span class="n">MapApplication</span><span class="o">.</span><span class="na">LOG_TAG</span><span class="o">,</span><span class="s">"copy done to "</span> <span class="o">+</span> <span class="n">path</span><span class="o">);</span>
-            <span class="n">MBTilesTileDataSource</span> <span class="n">vectorTileDataSource</span> <span class="o">=</span> <span class="k">new</span> <span class="n">MBTilesTileDataSource</span><span class="o">(</span><span class="mi">0</span><span class="o">,</span> <span class="mi">19</span><span class="o">,</span> <span class="n">path</span><span class="o">);</span>
+<div class="js-tabs-mobilesdk">
+   <ul class="tab-navigation">
+     <li class="tab-navigationItem">
+       <a href="#tab-java">Java</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-csharp">C#</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-objectivec">Objective-C</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-swift">Swift</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-kotlin">Kotlin</a>
+     </li>
+   </ul>
 
-            <span class="k">return</span> <span class="n">vectorTileDataSource</span><span class="o">;</span>
+  <div id="tab-java">
+    <figure class="highlight"><pre><code class="language-java" data-lang="java">    <span class="c1">// 1. Create a Bing raster data source. Note: tiles start from level 1</span>
+    <span class="n">String</span> <span class="n">url</span> <span class="o">=</span> <span class="s">"http://ecn.t3.tiles.virtualearth.net/tiles/a{quadkey}.jpeg?g=471&amp;mkt=en-US"</span><span class="o">;</span>
+    <span class="n">TileDataSource</span> <span class="n">baseRasterTileDataSource</span> <span class="o">=</span> <span class="k">new</span> <span class="n">HTTPTileDataSource</span><span class="o">(</span><span class="mi">1</span><span class="o">,</span> <span class="mi">19</span><span class="o">,</span> <span class="n">url</span><span class="o">);</span>
 
-        <span class="o">}</span> <span class="k">catch</span> <span class="o">(</span><span class="n">IOException</span> <span class="n">e</span><span class="o">)</span> <span class="o">{</span>
-            <span class="n">Log</span><span class="o">.</span><span class="na">e</span><span class="o">(</span><span class="n">MapApplication</span><span class="o">.</span><span class="na">LOG_TAG</span><span class="o">,</span> <span class="s">"mbTileFile cannot be copied: "</span> <span class="o">+</span> <span class="n">mbTileFile</span><span class="o">);</span>
-            <span class="n">Log</span><span class="o">.</span><span class="na">e</span><span class="o">(</span><span class="n">MapApplication</span><span class="o">.</span><span class="na">LOG_TAG</span><span class="o">,</span> <span class="n">e</span><span class="o">.</span><span class="na">getLocalizedMessage</span><span class="o">());</span>
-        <span class="o">}</span>
+    <span class="c1">// 2. Add persistent caching datasource, tiles will be stored locally on persistent storage</span>
+    <span class="n">PersistentCacheTileDataSource</span> <span class="n">cachedDataSource</span> <span class="o">=</span> <span class="k">new</span> <span class="n">PersistentCacheTileDataSource</span><span class="o">(</span><span class="n">baseRasterTileDataSource</span><span class="o">,</span> <span class="n">getExternalFilesDir</span><span class="o">(</span><span class="kc">null</span><span class="o">)</span> <span class="o">+</span> <span class="s">"/mapcache.db"</span><span class="o">);</span>
 
-      <span class="k">return</span> <span class="kc">null</span><span class="o">;</span>
-    <span class="o">}</span>
-
-    <span class="c1">// This one as well</span>
-    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">copyAssetToSDCard</span><span class="o">(</span><span class="n">AssetManager</span> <span class="n">assetManager</span><span class="o">,</span> <span class="n">String</span> <span class="n">fileName</span><span class="o">,</span> <span class="n">String</span> <span class="n">toDir</span><span class="o">)</span> <span class="kd">throws</span> <span class="n">IOException</span> <span class="o">{</span>
-
-        <span class="n">InputStream</span> <span class="n">in</span> <span class="o">=</span> <span class="n">assetManager</span><span class="o">.</span><span class="na">open</span><span class="o">(</span><span class="n">fileName</span><span class="o">);</span>
-        <span class="n">File</span> <span class="n">outFile</span> <span class="o">=</span> <span class="k">new</span> <span class="n">File</span><span class="o">(</span><span class="n">toDir</span><span class="o">,</span> <span class="n">fileName</span><span class="o">);</span>
-
-        <span class="c1">// Note: Remember to check if storage is available and has enough space</span>
-
-        <span class="k">if</span> <span class="o">(</span><span class="n">outFile</span><span class="o">.</span><span class="na">exists</span><span class="o">())</span> <span class="o">{</span>
-            <span class="c1">// File already exists, no need to recreate</span>
-            <span class="k">return</span><span class="o">;</span>
-        <span class="o">}</span>
-
-        <span class="n">OutputStream</span> <span class="n">out</span> <span class="o">=</span> <span class="k">new</span> <span class="n">FileOutputStream</span><span class="o">(</span><span class="n">outFile</span><span class="o">);</span>
-        <span class="n">copyFile</span><span class="o">(</span><span class="n">in</span><span class="o">,</span> <span class="n">out</span><span class="o">);</span>
-        <span class="n">in</span><span class="o">.</span><span class="na">close</span><span class="o">();</span>
-        <span class="n">in</span> <span class="o">=</span> <span class="kc">null</span><span class="o">;</span>
-        <span class="n">out</span><span class="o">.</span><span class="na">flush</span><span class="o">();</span>
-        <span class="n">out</span><span class="o">.</span><span class="na">close</span><span class="o">();</span>
-        <span class="n">out</span> <span class="o">=</span> <span class="kc">null</span><span class="o">;</span>
-    <span class="o">}</span>
-
-    <span class="c1">// Initialize your layer:</span>
-    <span class="n">addBaseLayer</span><span class="o">(</span><span class="n">CartoBaseMapStyle</span><span class="o">.</span><span class="na">CARTO_BASEMAP_STYLE_VOYAGER</span><span class="o">);</span>
-
-    <span class="n">TileDataSource</span> <span class="n">source</span> <span class="o">=</span> <span class="n">createTileDataSource</span><span class="o">();</span>
-
-    <span class="c1">// Get decoder from current layer,</span>
-    <span class="c1">// we do not need a style asset to create a decoder from scratch</span>
-    <span class="n">MBVectorTileDecoder</span> <span class="n">decoder</span> <span class="o">=</span> <span class="o">(</span><span class="n">MBVectorTileDecoder</span><span class="o">)((</span><span class="n">VectorTileLayer</span><span class="o">)</span><span class="n">mapView</span><span class="o">.</span><span class="na">getLayers</span><span class="o">().</span><span class="na">get</span><span class="o">(</span><span class="mi">0</span><span class="o">)).</span><span class="na">getTileDecoder</span><span class="o">();</span>
-
-    <span class="c1">// Remove default baselayer</span>
-    <span class="n">mapView</span><span class="o">.</span><span class="na">getLayers</span><span class="o">().</span><span class="na">clear</span><span class="o">();</span>
-
-    <span class="c1">// Add new layer</span>
-    <span class="n">VectorTileLayer</span> <span class="n">layer</span> <span class="o">=</span> <span class="k">new</span> <span class="n">VectorTileLayer</span><span class="o">(</span><span class="n">source</span><span class="o">,</span> <span class="n">decoder</span><span class="o">);</span>
-    <span class="n">mapView</span><span class="o">.</span><span class="na">getLayers</span><span class="o">().</span><span class="na">insert</span><span class="o">(</span><span class="mi">0</span><span class="o">,</span> <span class="n">layer</span><span class="o">);</span>
+    <span class="c1">// 3. Create layer and add to map</span>
+    <span class="n">TileLayer</span> <span class="n">baseLayer</span> <span class="o">=</span> <span class="k">new</span> <span class="n">RasterTileLayer</span><span class="o">(</span><span class="n">cachedDataSource</span><span class="o">);</span>
+    <span class="n">mapView</span><span class="o">.</span><span class="na">getLayers</span><span class="o">().</span><span class="na">add</span><span class="o">(</span><span class="n">baseLayer</span><span class="o">);</span>
 
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--csharp">
+  <div id="tab-csharp">
+    <figure class="highlight"><pre><code class="language-csharp" data-lang="csharp">    <span class="c1">// 1. Create a Bing raster data source. Note: tiles start from level 1, there is no single root tile!</span>
+    <span class="kt">var</span> <span class="n">url</span> <span class="p">=</span> <span class="s">"http://ecn.t3.tiles.virtualearth.net/tiles/a{quadkey}.jpeg?g=471&amp;mkt=en-US"</span><span class="p">;</span>
+    <span class="kt">var</span> <span class="n">baseRasterTileDataSource</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">HTTPTileDataSource</span><span class="p">(</span><span class="m">1</span><span class="p">,</span> <span class="m">19</span><span class="p">,</span> <span class="n">url</span><span class="p">);</span>
+
+    <span class="c1">// Add persistent caching datasource, tiles will be stored locally on persistent storage</span>
+    <span class="c1">// fileDir must be a directory where files can be written - this is platform-specific</span>
+    <span class="kt">var</span> <span class="n">cachedDataSource</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">PersistentCacheTileDataSource</span><span class="p">(</span><span class="n">baseRasterTileDataSource</span><span class="p">,</span> <span class="n">fileDir</span> <span class="p">+</span> <span class="s">"/mapcache.db"</span><span class="p">);</span>
+
+    <span class="c1">// 2. Create layer and add to map</span>
+    <span class="kt">var</span> <span class="n">baseLayer</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">RasterTileLayer</span><span class="p">(</span><span class="n">cachedDataSource</span><span class="p">);</span>
+    <span class="n">MapView</span><span class="p">.</span><span class="n">Layers</span><span class="p">.</span><span class="nf">Add</span><span class="p">(</span><span class="n">baseLayer</span><span class="p">);</span>
+
+    </code></pre></figure>
+  </div>
+
+  <div id="tab-objectivec">
+    <figure class="highlight"><pre><code class="language-objc" data-lang="objc">    <span class="c1">// 1. Initialize a OSM raster data source from MapQuest Open Tiles</span>
+    <span class="n">NSString</span><span class="o">*</span> <span class="n">url</span> <span class="o">=</span> <span class="s">@"http://ecn.t3.tiles.virtualearth.net/tiles/a{quadkey}.jpeg?g=471&amp;mkt=en-US"</span><span class="p">;</span>
+    <span class="n">NTHTTPTileDataSource</span><span class="o">*</span> <span class="n">baseRasterTileDataSource</span> <span class="o">=</span> <span class="p">[[</span><span class="n">NTHTTPTileDataSource</span> <span class="nf">alloc</span><span class="p">]</span> <span class="nf">initWithMinZoom</span><span class="p">:</span><span class="mi">1</span> <span class="nf">maxZoom</span><span class="p">:</span><span class="mi">19</span> <span class="n">baseURL</span><span class="o">:</span> <span class="n">url</span><span class="p">];</span>
+
+    <span class="c1">// 2. Create persistent cache for the given data source  </span>
+    <span class="n">NTPersistentCacheTileDataSource</span><span class="o">*</span> <span class="n">cachedDataSource</span> <span class="o">=</span> <span class="p">[[</span><span class="n">NTPersistentCacheTileDataSource</span> <span class="nf">alloc</span><span class="p">]</span> <span class="nf">initWithDataSource</span><span class="p">:</span><span class="n">baseRasterTileDataSource</span> <span class="nf">databasePath</span><span class="p">:[</span><span class="n">NTAssetUtils</span> <span class="nf">calculateWritablePath</span><span class="p">:</span><span class="s">@"mycache.db"</span><span class="p">]];</span>
+
+    <span class="c1">// 3. Initialize a raster layer with the previous data source</span>
+    <span class="n">NTRasterTileLayer</span><span class="o">*</span> <span class="n">baseLayer</span> <span class="o">=</span> <span class="p">[[</span><span class="n">NTRasterTileLayer</span> <span class="nf">alloc</span><span class="p">]</span> <span class="nf">initWithDataSource</span><span class="p">:</span><span class="n">cachedDataSource</span><span class="p">];</span>
+
+    <span class="c1">// 4. Add the previous raster layer to the map</span>
+    <span class="p">[[</span><span class="n">self</span><span class="p">.</span><span class="n">mapView</span> <span class="nf">getLayers</span><span class="p">]</span> <span class="nf">add</span><span class="p">:</span><span class="n">baseLayer</span><span class="p">];</span>
+
+    </code></pre></figure>
+  </div>
+
+  <div id="tab-swift">
+    <figure class="highlight"><pre><code class="language-swift" data-lang="swift">    <span class="c1">// 1. Create a Bing raster data source. Note: tiles start from level 1, there is no single root tile!</span>
+    <span class="k">let</span> <span class="nv">url</span> <span class="o">=</span> <span class="s">"http://ecn.t3.tiles.virtualearth.net/tiles/a{quadkey}.jpeg?g=471&amp;mkt=en-US"</span>
+    <span class="k">let</span> <span class="nv">baseRasterTileDataSource</span> <span class="o">=</span> <span class="kt">NTHTTPTileDataSource</span><span class="p">(</span><span class="nv">minZoom</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="nv">maxZoom</span><span class="p">:</span> <span class="mi">19</span><span class="p">,</span> <span class="nv">baseURL</span><span class="p">:</span> <span class="n">url</span><span class="p">)</span>
+
+    <span class="c1">// 2. Add persistent caching datasource, tiles will be stored locally on persistent storage</span>
+    <span class="k">let</span> <span class="nv">path</span> <span class="o">=</span> <span class="kt">NTAssetUtils</span><span class="o">.</span><span class="nf">calculateWritablePath</span><span class="p">(</span><span class="s">"mapcache.db"</span><span class="p">)</span>
+    <span class="k">let</span> <span class="nv">cachedDataSource</span> <span class="o">=</span> <span class="kt">NTPersistentCacheTileDataSource</span><span class="p">(</span><span class="nv">dataSource</span><span class="p">:</span> <span class="n">baseRasterTileDataSource</span><span class="p">,</span> <span class="nv">databasePath</span><span class="p">:</span> <span class="n">path</span><span class="p">)</span>
+
+    <span class="c1">// 3. Create layer and add to map</span>
+    <span class="k">let</span> <span class="nv">baseLayer</span> <span class="o">=</span> <span class="kt">NTRasterTileLayer</span><span class="p">(</span><span class="nv">dataSource</span><span class="p">:</span> <span class="n">cachedDataSource</span><span class="p">)</span>
+
+    <span class="c1">// 4. Add the previous raster layer to the map</span>
+    <span class="n">mapView</span><span class="p">?</span><span class="o">.</span><span class="nf">getLayers</span><span class="p">()?</span><span class="o">.</span><span class="nf">add</span><span class="p">(</span><span class="n">baseLayer</span><span class="p">)</span>
+
+    </code></pre></figure>
+  </div>
+
+  <div id="tab-kotlin">
+    <figure class="highlight"><pre><code class="language-kotlin" data-lang="kotlin">    <span class="c1">// 1. Create a Bing raster data source. Note: tiles start from level 1, there is no single root tile!</span>
+    <span class="kd">val</span> <span class="py">url</span> <span class="p">=</span> <span class="s">"http://ecn.t3.tiles.virtualearth.net/tiles/a{quadkey}.jpeg?g=471&amp;mkt=en-US"</span>
+    <span class="kd">val</span> <span class="py">baseRasterTileDataSource</span> <span class="p">=</span> <span class="n">HTTPTileDataSource</span><span class="p">(</span><span class="m">1</span><span class="p">,</span> <span class="m">19</span><span class="p">,</span> <span class="n">url</span><span class="p">)</span>
+
+    <span class="c1">// 2. Add persistent caching datasource, tiles will be stored locally on persistent storage</span>
+    <span class="kd">val</span> <span class="py">path</span> <span class="p">=</span> <span class="n">getExternalFilesDir</span><span class="p">(</span><span class="k">null</span><span class="p">).</span><span class="n">path</span> <span class="p">+</span> <span class="s">"/mapcache.db"</span>
+    <span class="kd">val</span> <span class="py">cachedDataSource</span> <span class="p">=</span> <span class="n">PersistentCacheTileDataSource</span><span class="p">(</span><span class="n">baseRasterTileDataSource</span><span class="p">,</span> <span class="n">path</span><span class="p">)</span>
+
+    <span class="c1">// 3. Create layer and add to map</span>
+    <span class="kd">val</span> <span class="py">baseLayer</span> <span class="p">=</span> <span class="n">RasterTileLayer</span><span class="p">(</span><span class="n">cachedDataSource</span><span class="p">)</span>
+
+    <span class="c1">// 4. Add the previous raster layer to the map</span>
+    <span class="n">mapView</span><span class="o">?.</span><span class="n">layers</span><span class="o">?.</span><span class="n">add</span><span class="p">(</span><span class="n">baseLayer</span><span class="p">)</span>
+
+    </code></pre></figure>
+  </div>
+    
+</div>
+
+<h3 id="tile-pre-downloading">Tile pre-downloading</h3>
+
+<p>CARTO Mobile SDK also enables you to download needed map tiles from online to your device and keep them in your cache, indefinitely. The specified download location will always be available to you offline. Download is using persistent map cache <code class="highlighter-rouge">PersistentCacheTileDataSource</code>’s function <code class="highlighter-rouge">startDownloadArea</code></p>
+
+<p><strong>Note:</strong> Most public map tile servers <strong>do not allow</strong> such bulk tile downloading, so this feature is meant to be used with your own server. Also check that the download would not be too big. You can check number of downloaded tiles with <a href="https://www.mapbox.com/help/offline-estimator/">tile count estimator</a>. We do not suggest let users to download larger areas than few thousand tiles.</p>
+
+<div class="js-tabs-mobilesdk">
+   <ul class="tab-navigation">
+     <li class="tab-navigationItem">
+       <a href="#tab-java">Java</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-csharp">C#</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-objectivec">Objective-C</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-swift">Swift</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-kotlin">Kotlin</a>
+     </li>
+   </ul>
+
+  <div id="tab-java">
+    <figure class="highlight"><pre><code class="language-java" data-lang="java">    <span class="n">Projection</span> <span class="n">projection</span> <span class="o">=</span> <span class="n">contentView</span><span class="o">.</span><span class="na">mapView</span><span class="o">.</span><span class="na">getOptions</span><span class="o">().</span><span class="na">getBaseProjection</span><span class="o">();</span>
+
+    <span class="n">String</span> <span class="n">url</span> <span class="o">=</span> <span class="s">"http://YOUR-SERVER/{z}/{x}/{y}.png"</span><span class="o">;</span>
+    <span class="n">String</span> <span class="n">path</span> <span class="o">=</span> <span class="n">getExternalFilesDir</span><span class="o">(</span><span class="kc">null</span><span class="o">).</span><span class="na">getAbsolutePath</span><span class="o">()</span> <span class="o">+</span> <span class="s">"/cache.db"</span><span class="o">;</span>
+
+    <span class="c1">// Approximately downtown Washington DC</span>
+    <span class="n">MapPos</span> <span class="n">min</span> <span class="o">=</span> <span class="n">projection</span><span class="o">.</span><span class="na">fromWgs84</span><span class="o">(</span><span class="k">new</span> <span class="n">MapPos</span><span class="o">(-</span><span class="mf">77.08</span><span class="o">,</span> <span class="mf">38.85</span><span class="o">));</span>
+    <span class="n">MapPos</span> <span class="n">max</span> <span class="o">=</span> <span class="n">projection</span><span class="o">.</span><span class="na">fromWgs84</span><span class="o">(</span><span class="k">new</span> <span class="n">MapPos</span><span class="o">(-</span><span class="mf">76.94</span><span class="o">,</span> <span class="mf">38.93</span><span class="o">));</span>
+    <span class="n">MapBounds</span> <span class="n">bounds</span> <span class="o">=</span> <span class="k">new</span> <span class="n">MapBounds</span><span class="o">(</span><span class="n">min</span><span class="o">,</span> <span class="n">max</span><span class="o">);</span>
+
+    <span class="c1">// This source can be anything, even aero picture etc.,</span>
+    <span class="c1">// using the most basic variant for this example</span>
+    <span class="n">HTTPTileDataSource</span> <span class="n">source</span> <span class="o">=</span> <span class="k">new</span> <span class="n">HTTPTileDataSource</span><span class="o">(</span><span class="mi">0</span><span class="o">,</span> <span class="mi">18</span><span class="o">,</span> <span class="n">url</span><span class="o">);</span>
+    <span class="n">PersistentCacheTileDataSource</span> <span class="n">cache</span> <span class="o">=</span> <span class="k">new</span> <span class="n">PersistentCacheTileDataSource</span><span class="o">(</span><span class="n">source</span><span class="o">,</span> <span class="n">path</span><span class="o">);</span>
+
+    <span class="c1">// Only uses cached tiles, does not download any new tiles during zoom</span>
+    <span class="n">cache</span><span class="o">.</span><span class="na">setCacheOnlyMode</span><span class="o">(</span><span class="kc">true</span><span class="o">);</span>
+
+    <span class="n">cache</span><span class="o">.</span><span class="na">startDownloadArea</span><span class="o">(</span><span class="n">bounds</span><span class="o">,</span> <span class="mi">0</span><span class="o">,</span> <span class="mi">10</span><span class="o">,</span> <span class="k">new</span> <span class="n">TileDownloadListener</span><span class="o">()</span> <span class="o">{</span>
+        <span class="nd">@Override</span>
+        <span class="kd">public</span> <span class="kt">void</span> <span class="nf">onDownloadProgress</span><span class="o">(</span><span class="kt">float</span> <span class="n">progress</span><span class="o">)</span> <span class="o">{</span>
+
+        <span class="o">}</span>
+
+        <span class="nd">@Override</span>
+        <span class="kd">public</span> <span class="kt">void</span> <span class="nf">onDownloadCompleted</span><span class="o">()</span> <span class="o">{</span>
+
+        <span class="o">}</span>
+    <span class="o">});</span>
+
+    <span class="n">RasterTileLayer</span> <span class="n">layer</span> <span class="o">=</span> <span class="k">new</span> <span class="n">RasterTileLayer</span><span class="o">(</span><span class="n">cache</span><span class="o">);</span>
+
+    <span class="n">contentView</span><span class="o">.</span><span class="na">mapView</span><span class="o">.</span><span class="na">getLayers</span><span class="o">().</span><span class="na">add</span><span class="o">(</span><span class="n">layer</span><span class="o">);</span>
+
+    </code></pre></figure>
+  </div>
+
+  <div id="tab-csharp">
     <figure class="highlight"><pre><code class="language-csharp" data-lang="csharp">      
-    <span class="c1">// Copy this method to your class</span>
-    <span class="n">TileDataSource</span> <span class="nf">CreateTileDataSource</span><span class="p">()</span>
+    <span class="n">Projection</span> <span class="n">projection</span> <span class="p">=</span> <span class="n">ContentView</span><span class="p">.</span><span class="n">MapView</span><span class="p">.</span><span class="n">Options</span><span class="p">.</span><span class="n">BaseProjection</span><span class="p">;</span>
+
+    <span class="kt">string</span> <span class="n">url</span> <span class="p">=</span> <span class="s">"http://YOUR-SERVER/{z}/{x}/{y}.png"</span><span class="p">;</span>
+    <span class="kt">string</span> <span class="n">path</span> <span class="p">=</span> <span class="nf">GetExternalFilesDir</span><span class="p">(</span><span class="k">null</span><span class="p">).</span><span class="n">AbsolutePath</span> <span class="p">+</span> <span class="s">"/cache.db"</span><span class="p">;</span>
+
+    <span class="c1">// Approximately downtown Washington DC</span>
+    <span class="n">MapPos</span> <span class="n">min</span> <span class="p">=</span> <span class="n">projection</span><span class="p">.</span><span class="nf">FromWgs84</span><span class="p">(</span><span class="k">new</span> <span class="nf">MapPos</span><span class="p">(-</span><span class="m">77.08</span><span class="p">,</span> <span class="m">38.85</span><span class="p">));</span>
+    <span class="n">MapPos</span> <span class="n">max</span> <span class="p">=</span> <span class="n">projection</span><span class="p">.</span><span class="nf">FromWgs84</span><span class="p">(</span><span class="k">new</span> <span class="nf">MapPos</span><span class="p">(-</span><span class="m">76.94</span><span class="p">,</span> <span class="m">38.93</span><span class="p">));</span>
+    <span class="kt">var</span> <span class="n">bounds</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">MapBounds</span><span class="p">(</span><span class="n">min</span><span class="p">,</span> <span class="n">max</span><span class="p">);</span>
+
+    <span class="c1">// This source can be anything, even aero picture etc.,</span>
+    <span class="c1">// using the most basic variant for this example</span>
+    <span class="kt">var</span> <span class="n">source</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">HTTPTileDataSource</span><span class="p">(</span><span class="m">0</span><span class="p">,</span> <span class="m">18</span><span class="p">,</span> <span class="n">url</span><span class="p">);</span>
+    <span class="kt">var</span> <span class="n">cache</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">PersistentCacheTileDataSource</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">path</span><span class="p">);</span>
+
+    <span class="c1">// Only uses cached tiles, does not download any new tiles during zoom</span>
+    <span class="n">cache</span><span class="p">.</span><span class="n">CacheOnlyMode</span> <span class="p">=</span> <span class="k">true</span><span class="p">;</span>
+
+    <span class="kt">var</span> <span class="n">listener</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">DownloadListener</span><span class="p">();</span>
+    <span class="n">cache</span><span class="p">.</span><span class="nf">StartDownloadArea</span><span class="p">(</span><span class="n">bounds</span><span class="p">,</span> <span class="m">0</span><span class="p">,</span> <span class="m">10</span><span class="p">,</span> <span class="n">listener</span><span class="p">);</span>
+
+    <span class="kt">var</span> <span class="n">layer</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">RasterTileLayer</span><span class="p">(</span><span class="n">cache</span><span class="p">);</span>
+
+    <span class="n">ContentView</span><span class="p">.</span><span class="n">MapView</span><span class="p">.</span><span class="n">Layers</span><span class="p">.</span><span class="nf">Add</span><span class="p">(</span><span class="n">layer</span><span class="p">);</span>
+
+    <span class="cm">/*
+     * DownloadListener implementation
+     */</span>
+    <span class="k">public</span> <span class="k">class</span> <span class="nc">DownloadListener</span> <span class="p">:</span> <span class="n">TileDownloadListener</span>
     <span class="p">{</span>
-        <span class="c1">// offline map data source</span>
-        <span class="kt">string</span> <span class="n">fileName</span> <span class="p">=</span> <span class="s">"&lt;bundled-asset-name&gt;"</span><span class="p">;</span>
-
-        <span class="k">try</span>
+        <span class="k">public</span> <span class="k">override</span> <span class="k">void</span> <span class="nf">OnDownloadProgress</span><span class="p">(</span><span class="kt">float</span> <span class="n">progress</span><span class="p">)</span>
         <span class="p">{</span>
-            <span class="kt">string</span> <span class="n">directory</span> <span class="p">=</span> <span class="nf">GetExternalFilesDir</span><span class="p">(</span><span class="k">null</span><span class="p">).</span><span class="nf">ToString</span><span class="p">();</span>
-            <span class="kt">string</span> <span class="n">path</span> <span class="p">=</span> <span class="n">directory</span> <span class="p">+</span> <span class="s">"/"</span> <span class="p">+</span> <span class="n">fileName</span><span class="p">;</span>
-
-            <span class="n">Assets</span><span class="p">.</span><span class="nf">CopyAssetToSDCard</span><span class="p">(</span><span class="n">fileName</span><span class="p">,</span> <span class="n">path</span><span class="p">);</span>
-            <span class="n">Log</span><span class="p">.</span><span class="nf">Debug</span><span class="p">(</span><span class="s">"Copy done to "</span> <span class="p">+</span> <span class="n">path</span><span class="p">);</span>
-
-            <span class="n">MBTilesTileDataSource</span> <span class="n">source</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">MBTilesTileDataSource</span><span class="p">(</span><span class="m">0</span><span class="p">,</span> <span class="m">14</span><span class="p">,</span> <span class="n">path</span><span class="p">);</span>
-
-            <span class="k">return</span> <span class="k">new</span> <span class="nf">MemoryCacheTileDataSource</span><span class="p">(</span><span class="n">source</span><span class="p">);</span>
-        <span class="p">}</span>
-        <span class="k">catch</span> <span class="p">(</span><span class="n">IOException</span> <span class="n">e</span><span class="p">)</span>
-        <span class="p">{</span>
-            <span class="n">Log</span><span class="p">.</span><span class="nf">Debug</span><span class="p">(</span><span class="s">"MbTileFile cannot be copied: "</span> <span class="p">+</span> <span class="n">fileName</span><span class="p">);</span>
-            <span class="n">Log</span><span class="p">.</span><span class="nf">Debug</span><span class="p">(</span><span class="s">"Message"</span> <span class="p">+</span> <span class="n">e</span><span class="p">.</span><span class="n">LocalizedMessage</span><span class="p">);</span>
+            
         <span class="p">}</span>
 
-        <span class="k">return</span> <span class="k">null</span><span class="p">;</span>
+        <span class="k">public</span> <span class="k">override</span> <span class="k">void</span> <span class="nf">OnDownloadCompleted</span><span class="p">()</span>
+        <span class="p">{</span>
+            
+        <span class="p">}</span>
     <span class="p">}</span>
 
-    <span class="c1">// Call it:</span>
-    <span class="nf">AddOnlineBaseLayer</span><span class="p">(</span><span class="n">CartoBaseMapStyle</span><span class="p">.</span><span class="n">CartoBasemapStyleDefault</span><span class="p">);</span>
-
-    <span class="c1">// Get decoder from current layer,</span>
-    <span class="c1">// we do not need a style asset to create a decoder from scratch</span>
-    <span class="n">MBVectorTileDecoder</span> <span class="n">decoder</span> <span class="p">=</span> <span class="p">(</span><span class="n">MBVectorTileDecoder</span><span class="p">)(</span><span class="n">MapView</span><span class="p">.</span><span class="n">Layers</span><span class="p">[</span><span class="m">0</span><span class="p">]</span> <span class="k">as</span> <span class="n">VectorTileLayer</span><span class="p">).</span><span class="n">TileDecoder</span><span class="p">;</span>
-
-    <span class="c1">// Remove default baselayer</span>
-    <span class="n">MapView</span><span class="p">.</span><span class="n">Layers</span><span class="p">.</span><span class="nf">Clear</span><span class="p">();</span>
-
-    <span class="c1">// Do the actual copying and source creation on another thread so it does not block the main thread</span>
-    <span class="n">System</span><span class="p">.</span><span class="n">Threading</span><span class="p">.</span><span class="n">Tasks</span><span class="p">.</span><span class="n">Task</span><span class="p">.</span><span class="nf">Run</span><span class="p">(</span><span class="k">delegate</span>
-    <span class="p">{</span>
-        <span class="n">TileDataSource</span> <span class="n">source</span> <span class="p">=</span> <span class="nf">CreateTileDataSource</span><span class="p">();</span>
-
-        <span class="kt">var</span> <span class="n">layer</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">VectorTileLayer</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">decoder</span><span class="p">);</span>
-
-        <span class="c1">// However, actual layer insertion should be done on the main thread</span>
-        <span class="nf">RunOnUiThread</span><span class="p">(</span><span class="k">delegate</span>
-        <span class="p">{</span>
-            <span class="n">MapView</span><span class="p">.</span><span class="n">Layers</span><span class="p">.</span><span class="nf">Insert</span><span class="p">(</span><span class="m">0</span><span class="p">,</span> <span class="n">layer</span><span class="p">);</span>
-        <span class="p">});</span>
-    <span class="p">});</span>
-      
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--objective-c">
-    <figure class="highlight"><pre><code class="language-objc" data-lang="objc">    <span class="c1">// Copy this function to your class</span>
-    <span class="k">-</span> <span class="p">(</span><span class="n">NTTileDataSource</span><span class="o">*</span><span class="p">)</span><span class="n">createTileDataSource</span>
-    <span class="p">{</span>
-        <span class="n">NSString</span><span class="o">*</span> <span class="n">name</span> <span class="o">=</span> <span class="s">@"&lt;your-file-name&gt;"</span><span class="p">;</span>
-        <span class="n">NSString</span><span class="o">*</span> <span class="n">extension</span> <span class="o">=</span> <span class="s">@"mbtiles"</span><span class="p">;</span>
+  <div id="tab-objectivec">
+    <figure class="highlight"><pre><code class="language-objc" data-lang="objc">    <span class="n">NTProjection</span><span class="o">*</span> <span class="n">projection</span> <span class="o">=</span> <span class="p">[[</span><span class="n">mapView</span> <span class="nf">getOptions</span><span class="p">]</span> <span class="nf">getBaseProjection</span><span class="p">];</span>
         
-        <span class="c1">// file-based local offline datasource</span>
-        <span class="n">NSString</span><span class="o">*</span> <span class="n">source</span> <span class="o">=</span> <span class="p">[[</span><span class="n">NSBundle</span> <span class="nf">mainBundle</span><span class="p">]</span> <span class="nf">pathForResource</span><span class="p">:</span><span class="n">name</span> <span class="nf">ofType</span><span class="p">:</span><span class="n">extension</span><span class="p">];</span>
+    <span class="n">NSString</span><span class="o">*</span> <span class="n">url</span> <span class="o">=</span> <span class="s">@"http://YOUR-SERVER/{z}/{x}/{y}.png"</span><span class="p">;</span>
         
-        <span class="n">NTTileDataSource</span><span class="o">*</span> <span class="n">vectorTileDataSource</span> <span class="o">=</span> <span class="p">[[</span><span class="n">NTMBTilesTileDataSource</span> <span class="nf">alloc</span><span class="p">]</span> <span class="nf">initWithMinZoom</span><span class="p">:</span><span class="mi">0</span> <span class="nf">maxZoom</span><span class="p">:</span><span class="mi">14</span> <span class="n">path</span><span class="o">:</span><span class="n">source</span><span class="p">];</span>
-        <span class="k">return</span> <span class="n">vectorTileDataSource</span><span class="p">;</span>
+    <span class="c1">// Create folder for the database file</span>
+    <span class="n">NSArray</span><span class="o">*</span> <span class="n">paths</span> <span class="o">=</span> <span class="n">NSSearchPathForDirectoriesInDomains</span><span class="p">(</span><span class="n">NSApplicationSupportDirectory</span><span class="p">,</span> <span class="n">NSUserDomainMask</span><span class="p">,</span><span class="nb">YES</span><span class="p">);</span>
+    <span class="n">NSString</span><span class="o">*</span> <span class="n">appSupportDir</span> <span class="o">=</span> <span class="p">[</span><span class="n">paths</span> <span class="nf">objectAtIndex</span><span class="p">:</span> <span class="mi">0</span><span class="p">];</span>
+    <span class="n">NSString</span><span class="o">*</span> <span class="n">path</span> <span class="o">=</span> <span class="p">[</span><span class="n">appSupportDir</span> <span class="nf">stringByAppendingString</span><span class="p">:</span><span class="s">@"/cache.db"</span><span class="p">];</span>
+        
+    <span class="c1">// Approximately downtown Washington DC</span>
+    <span class="n">NTMapPos</span><span class="o">*</span> <span class="n">min</span> <span class="o">=</span> <span class="p">[</span><span class="n">projection</span> <span class="nf">fromWgs84</span><span class="p">:[[</span><span class="n">NTMapPos</span> <span class="nf">alloc</span><span class="p">]</span> <span class="nf">initWithX</span><span class="p">:</span><span class="o">-</span><span class="mi">77</span><span class="p">.</span><span class="mi">08</span> <span class="nf">y</span><span class="p">:</span><span class="mi">38</span><span class="p">.</span><span class="mi">85</span><span class="p">]];</span>
+    <span class="n">NTMapPos</span><span class="o">*</span> <span class="n">max</span> <span class="o">=</span> <span class="p">[</span><span class="n">projection</span> <span class="nf">fromWgs84</span><span class="p">:[[</span><span class="n">NTMapPos</span> <span class="nf">alloc</span><span class="p">]</span> <span class="nf">initWithX</span><span class="p">:</span><span class="o">-</span><span class="mi">76</span><span class="p">.</span><span class="mi">948</span> <span class="nf">y</span><span class="p">:</span><span class="mi">38</span><span class="p">.</span><span class="mi">93</span><span class="p">]];</span>
+    <span class="n">NTMapBounds</span><span class="o">*</span> <span class="n">bounds</span> <span class="o">=</span> <span class="p">[[</span><span class="n">NTMapBounds</span> <span class="nf">alloc</span><span class="p">]</span> <span class="nf">initWithMin</span><span class="p">:</span><span class="n">min</span> <span class="nf">max</span><span class="p">:</span><span class="n">max</span><span class="p">];</span>
+        
+    <span class="c1">// This source can be anything, even aero picture etc.,</span>
+    <span class="c1">// using the most basic variant for this example</span>
+    <span class="n">NTHTTPTileDataSource</span><span class="o">*</span> <span class="n">source</span> <span class="o">=</span> <span class="p">[[</span><span class="n">NTHTTPTileDataSource</span> <span class="nf">alloc</span><span class="p">]</span> <span class="nf">initWithMinZoom</span><span class="p">:</span><span class="mi">0</span> <span class="nf">maxZoom</span><span class="p">:</span><span class="mi">18</span> <span class="n">baseURL</span><span class="o">:</span><span class="n">url</span><span class="p">];</span>
+    <span class="n">NTPersistentCacheTileDataSource</span><span class="o">*</span> <span class="n">cache</span> <span class="o">=</span> <span class="p">[[</span><span class="n">NTPersistentCacheTileDataSource</span> <span class="nf">alloc</span><span class="p">]</span> <span class="nf">initWithDataSource</span><span class="p">:</span><span class="n">source</span> <span class="nf">databasePath</span><span class="p">:</span><span class="n">path</span><span class="p">];</span>
+        
+    <span class="c1">// Only uses cached tiles, does not download any new tiles during zoom</span>
+    <span class="p">[</span><span class="n">cache</span> <span class="nf">setCacheOnlyMode</span><span class="p">:</span><span class="nb">YES</span><span class="p">];</span>
+        
+    <span class="n">DownloadListener</span><span class="o">*</span> <span class="n">listener</span> <span class="o">=</span> <span class="p">[[</span><span class="n">DownloadListener</span> <span class="nf">alloc</span><span class="p">]</span> <span class="nf">init</span><span class="p">];</span>
+    <span class="p">[</span><span class="n">cache</span> <span class="nf">startDownloadArea</span><span class="p">:</span><span class="n">bounds</span> <span class="nf">minZoom</span><span class="p">:</span><span class="mi">0</span> <span class="n">maxZoom</span><span class="o">:</span><span class="mi">10</span> <span class="n">tileDownloadListener</span><span class="o">:</span><span class="n">listener</span><span class="p">];</span>
+        
+    <span class="n">NTRasterTileLayer</span><span class="o">*</span> <span class="n">layer</span> <span class="o">=</span> <span class="p">[[</span><span class="n">NTRasterTileLayer</span> <span class="nf">alloc</span><span class="p">]</span> <span class="nf">initWithDataSource</span><span class="p">:</span><span class="n">cache</span><span class="p">];</span>
+    <span class="p">[[</span><span class="n">mapView</span> <span class="nf">getLayers</span><span class="p">]</span> <span class="nf">add</span><span class="p">:</span><span class="n">layer</span><span class="p">];</span>
+
+    <span class="cm">/*
+     * DownloadListener implementation
+     */</span>
+    <span class="k">@interface</span> <span class="nc">DownloadListener</span> <span class="p">:</span> <span class="nc">NTTileDownloadListener</span>
+
+    <span class="k">@end</span>
+
+    <span class="k">@implementation</span> <span class="nc">DownloadListener</span>
+
+    <span class="k">-</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">onDownloadProgress</span><span class="p">:(</span><span class="kt">float</span><span class="p">)</span><span class="nv">progress</span> <span class="p">{</span>
+        
     <span class="p">}</span>
 
-    <span class="c1">// Call it and create the layer:</span>
-
-    <span class="c1">// Get the base projection set in the base class</span>
-    <span class="n">NTProjection</span><span class="o">*</span> <span class="n">projection</span> <span class="o">=</span> <span class="p">[[</span><span class="n">self</span><span class="p">.</span><span class="n">mapView</span> <span class="nf">getOptions</span><span class="p">]</span> <span class="nf">getBaseProjection</span><span class="p">];</span>
-    <span class="n">NTTileDataSource</span><span class="o">*</span> <span class="n">source</span><span class="o">=</span> <span class="p">[</span><span class="n">self</span> <span class="nf">createTileDataSource</span><span class="p">];</span>
-
-    <span class="n">NTCartoOnlineVectorTileLayer</span><span class="o">*</span> <span class="n">baseLayer</span> <span class="o">=</span> <span class="p">[[</span><span class="n">NTCartoOnlineVectorTileLayer</span> <span class="nf">alloc</span><span class="p">]</span> <span class="nf">initWithStyle</span><span class="p">:</span><span class="n">NT_CARTO_BASEMAP_STYLE_VOYAGER</span><span class="p">];</span>
-    <span class="n">NTVectorTileDecoder</span><span class="o">*</span> <span class="n">decoder</span> <span class="o">=</span> <span class="p">[</span><span class="n">baseLayer</span> <span class="nf">getTileDecoder</span><span class="p">];</span>
+    <span class="k">-</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">onDownloadCompleted</span> <span class="p">{</span>
         
-    <span class="n">NTVectorTileLayer</span><span class="o">*</span> <span class="n">layer</span> <span class="o">=</span> <span class="p">[[</span><span class="n">NTVectorTileLayer</span> <span class="nf">alloc</span><span class="p">]</span> <span class="nf">initWithDataSource</span><span class="p">:</span><span class="n">source</span> <span class="nf">decoder</span><span class="p">:</span><span class="n">decoder</span><span class="p">];</span>
-    <span class="p">[[</span><span class="n">self</span><span class="p">.</span><span class="n">mapView</span> <span class="nf">getLayers</span><span class="p">]</span> <span class="nf">add</span><span class="p">:</span><span class="n">layer</span><span class="p">];</span>
-        
+    <span class="p">}</span>
+
+    <span class="k">@end</span>
+
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--swift">
+  <div id="tab-swift">
     <figure class="highlight"><pre><code class="language-swift" data-lang="swift">      
-    <span class="k">let</span> <span class="nv">baseLayer</span> <span class="o">=</span> <span class="kt">NTCartoOnlineVectorTileLayer</span><span class="p">(</span><span class="nv">style</span><span class="p">:</span> <span class="o">.</span><span class="kt">CARTO_BASEMAP_STYLE_VOYAGER</span><span class="p">);</span>
-    <span class="k">let</span> <span class="nv">decoder</span> <span class="o">=</span> <span class="n">baseLayer</span><span class="p">?</span><span class="o">.</span><span class="nf">getTileDecoder</span><span class="p">()</span>
+    <span class="k">let</span> <span class="nv">projection</span> <span class="o">=</span> <span class="n">contentView</span><span class="o">.</span><span class="n">map</span><span class="o">.</span><span class="nf">getOptions</span><span class="p">()</span><span class="o">.</span><span class="nf">getBaseProjection</span><span class="p">()</span>
         
-    <span class="c1">// Do the actual copying and source creation on another thread so it does not block the main thread</span>
-    <span class="kt">DispatchQueue</span><span class="o">.</span><span class="nf">global</span><span class="p">()</span><span class="o">.</span><span class="n">async</span> <span class="p">{</span>
+    <span class="k">let</span> <span class="nv">url</span> <span class="o">=</span> <span class="s">"http://YOUR-SERVER{z}/{x}/{y}.png"</span>
         
-        <span class="k">let</span> <span class="nv">path</span> <span class="o">=</span> <span class="kt">Bundle</span><span class="o">.</span><span class="n">main</span><span class="o">.</span><span class="nf">path</span><span class="p">(</span><span class="nv">forResource</span><span class="p">:</span> <span class="s">"&lt;your-file-name"</span><span class="p">,</span> <span class="nv">ofType</span><span class="p">:</span> <span class="s">"mbtiles"</span><span class="p">)</span>
-        <span class="k">let</span> <span class="nv">source</span> <span class="o">=</span> <span class="kt">NTMBTilesTileDataSource</span><span class="p">(</span><span class="nv">minZoom</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="nv">maxZoom</span><span class="p">:</span> <span class="mi">14</span><span class="p">,</span> <span class="nv">path</span><span class="p">:</span> <span class="n">path</span><span class="p">)</span>
-        <span class="k">let</span> <span class="nv">layer</span> <span class="o">=</span> <span class="kt">NTVectorTileLayer</span><span class="p">(</span><span class="nv">dataSource</span><span class="p">:</span> <span class="n">source</span><span class="p">,</span> <span class="nv">decoder</span><span class="p">:</span> <span class="n">decoder</span><span class="p">)</span>
+    <span class="k">let</span> <span class="nv">documentDir</span> <span class="o">=</span> <span class="kt">NSSearchPathForDirectoriesInDomains</span><span class="p">(</span><span class="o">.</span><span class="n">documentDirectory</span><span class="p">,</span> <span class="o">.</span><span class="n">userDomainMask</span><span class="p">,</span> <span class="kc">true</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">let</span> <span class="nv">path</span> <span class="o">=</span> <span class="n">documentDir</span> <span class="o">+</span> <span class="s">"/cache.db"</span>
         
-        <span class="kt">DispatchQueue</span><span class="o">.</span><span class="n">main</span><span class="o">.</span><span class="n">async</span> <span class="p">{</span>
-            <span class="c1">// But add the layer on the main thread</span>
-            <span class="k">self</span><span class="o">.</span><span class="n">contentView</span><span class="o">.</span><span class="n">map</span><span class="o">.</span><span class="nf">getLayers</span><span class="p">()</span><span class="o">.</span><span class="nf">add</span><span class="p">(</span><span class="n">layer</span><span class="p">)</span>
+    <span class="c1">// Approximately downtown Washington DC</span>
+    <span class="k">let</span> <span class="nv">min</span> <span class="o">=</span> <span class="n">projection</span><span class="p">?</span><span class="o">.</span><span class="nf">fromWgs84</span><span class="p">(</span><span class="kt">NTMapPos</span><span class="p">(</span><span class="nv">x</span><span class="p">:</span> <span class="o">-</span><span class="mf">77.08</span><span class="p">,</span> <span class="nv">y</span><span class="p">:</span> <span class="mf">38.85</span><span class="p">))</span>
+    <span class="k">let</span> <span class="nv">max</span> <span class="o">=</span> <span class="n">projection</span><span class="p">?</span><span class="o">.</span><span class="nf">fromWgs84</span><span class="p">(</span><span class="kt">NTMapPos</span><span class="p">(</span><span class="nv">x</span><span class="p">:</span> <span class="o">-</span><span class="mf">76.94</span><span class="p">,</span> <span class="nv">y</span><span class="p">:</span> <span class="mf">38.93</span><span class="p">))</span>
+    <span class="k">let</span> <span class="nv">bounds</span> <span class="o">=</span> <span class="kt">NTMapBounds</span><span class="p">(</span><span class="nv">min</span><span class="p">:</span> <span class="n">min</span><span class="p">,</span> <span class="nv">max</span><span class="p">:</span> <span class="n">max</span><span class="p">)</span>
+        
+    <span class="c1">// This source can be anything, even aero picture etc.,</span>
+    <span class="c1">// using the most basic variant for this example</span>
+    <span class="k">let</span> <span class="nv">source</span> <span class="o">=</span> <span class="kt">NTHTTPTileDataSource</span><span class="p">(</span><span class="nv">minZoom</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="nv">maxZoom</span><span class="p">:</span> <span class="mi">18</span><span class="p">,</span> <span class="nv">baseURL</span><span class="p">:</span> <span class="n">url</span><span class="p">)</span>
+    <span class="k">let</span> <span class="nv">cache</span> <span class="o">=</span> <span class="kt">NTPersistentCacheTileDataSource</span><span class="p">(</span><span class="nv">dataSource</span><span class="p">:</span> <span class="n">source</span><span class="p">,</span> <span class="nv">databasePath</span><span class="p">:</span> <span class="n">path</span><span class="p">)</span>
+        
+    <span class="c1">// Only uses cached tiles, does not download any new tiles during zoom</span>
+    <span class="n">cache</span><span class="p">?</span><span class="o">.</span><span class="nf">setCacheOnlyMode</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span>
+        
+    <span class="k">let</span> <span class="nv">listener</span> <span class="o">=</span> <span class="kt">DownloadListener</span><span class="p">()</span>
+    <span class="n">cache</span><span class="p">?</span><span class="o">.</span><span class="nf">startDownloadArea</span><span class="p">(</span><span class="n">bounds</span><span class="p">,</span> <span class="nv">minZoom</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="nv">maxZoom</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="nv">tileDownloadListener</span><span class="p">:</span> <span class="n">listener</span><span class="p">)</span>
+        
+    <span class="k">let</span> <span class="nv">layer</span> <span class="o">=</span> <span class="kt">NTRasterTileLayer</span><span class="p">(</span><span class="nv">dataSource</span><span class="p">:</span> <span class="n">cache</span><span class="p">)</span>
+        
+    <span class="n">contentView</span><span class="o">.</span><span class="n">map</span><span class="o">.</span><span class="nf">getLayers</span><span class="p">()</span><span class="o">.</span><span class="nf">add</span><span class="p">(</span><span class="n">layer</span><span class="p">)</span>
+
+    <span class="cm">/*
+     * DownloadListener implementation
+     */</span>
+    <span class="kd">class</span> <span class="kt">DownloadListener</span> <span class="p">:</span> <span class="kt">NTTileDownloadListener</span> <span class="p">{</span>
+        
+        <span class="k">override</span> <span class="kd">func</span> <span class="nf">onDownloadProgress</span><span class="p">(</span><span class="n">_</span> <span class="nv">progress</span><span class="p">:</span> <span class="kt">Float</span><span class="p">)</span> <span class="p">{</span>
+        
+        <span class="p">}</span>
+        
+        <span class="k">override</span> <span class="kd">func</span> <span class="nf">onDownloadCompleted</span><span class="p">()</span> <span class="p">{</span>
+            
         <span class="p">}</span>
     <span class="p">}</span>
 
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--kotlin">
+  <div id="tab-kotlin">
     <figure class="highlight"><pre><code class="language-kotlin" data-lang="kotlin">      
-    <span class="kd">val</span> <span class="py">baseLayer</span> <span class="p">=</span> <span class="n">CartoOnlineVectorTileLayer</span><span class="p">(</span><span class="n">CartoBaseMapStyle</span><span class="p">.</span><span class="n">CARTO_BASEMAP_STYLE_VOYAGER</span><span class="p">)</span>
-    <span class="kd">val</span> <span class="py">decoder</span> <span class="p">=</span> <span class="n">baseLayer</span><span class="p">.</span><span class="n">tileDecoder</span>
+    <span class="kd">val</span> <span class="py">projection</span> <span class="p">=</span> <span class="n">contentView</span><span class="o">!!</span><span class="p">.</span><span class="n">map</span><span class="p">.</span><span class="n">options</span><span class="p">.</span><span class="n">baseProjection</span>
 
-    <span class="c1">// Do the actual copying and source creation on another thread so it does not block the main thread</span>
-    <span class="c1">// This requires the anko coroutines library:</span>
-    <span class="c1">// compile "org.jetbrains.anko:anko-sdk25-coroutines:$anko_version"</span>
-    <span class="n">doAsync</span> <span class="p">{</span>
+    <span class="kd">val</span> <span class="py">url</span> <span class="p">=</span> <span class="s">"http://YOUR-SERVER/{z}/{x}/{y}.png"</span>
+    <span class="kd">val</span> <span class="py">path</span> <span class="p">=</span> <span class="n">getExternalFilesDir</span><span class="p">(</span><span class="k">null</span><span class="p">).</span><span class="n">absolutePath</span> <span class="p">+</span> <span class="s">"/cache.db"</span>
 
-        <span class="kd">val</span> <span class="py">filename</span> <span class="p">=</span> <span class="s">"&lt;your-file-name&gt;.mbtiles"</span>
-        <span class="kd">val</span> <span class="py">directory</span> <span class="p">=</span> <span class="n">getExternalFilesDir</span><span class="p">(</span><span class="k">null</span><span class="p">).</span><span class="n">toString</span><span class="p">()</span>
-        <span class="kd">val</span> <span class="py">path</span> <span class="p">=</span> <span class="n">directory</span> <span class="p">+</span> <span class="s">"/"</span> <span class="p">+</span> <span class="n">filename</span>
+    <span class="c1">// Approximately downtown Washington DC</span>
+    <span class="kd">val</span> <span class="py">min</span> <span class="p">=</span> <span class="n">projection</span><span class="p">.</span><span class="n">fromWgs84</span><span class="p">(</span><span class="n">MapPos</span><span class="p">(-</span><span class="m">77.08</span><span class="p">,</span> <span class="m">38.85</span><span class="p">))</span>
+    <span class="kd">val</span> <span class="py">max</span> <span class="p">=</span> <span class="n">projection</span><span class="p">.</span><span class="n">fromWgs84</span><span class="p">(</span><span class="n">MapPos</span><span class="p">(-</span><span class="m">76.94</span><span class="p">,</span> <span class="m">38.93</span><span class="p">))</span>
+    <span class="kd">val</span> <span class="py">bounds</span> <span class="p">=</span> <span class="n">MapBounds</span><span class="p">(</span><span class="n">min</span><span class="p">,</span> <span class="n">max</span><span class="p">)</span>
 
-        <span class="c1">// Copy assets to SD card</span>
-        <span class="kd">val</span> <span class="py">input</span> <span class="p">=</span> <span class="n">assets</span><span class="p">.</span><span class="k">open</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
-        <span class="kd">val</span> <span class="py">outFile</span> <span class="p">=</span> <span class="n">File</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">directory</span><span class="p">)</span>
+    <span class="c1">// This source can be anything, even aero picture etc.,</span>
+    <span class="c1">// using the most basic variant for this example</span>
+    <span class="kd">val</span> <span class="py">source</span> <span class="p">=</span> <span class="n">HTTPTileDataSource</span><span class="p">(</span><span class="m">0</span><span class="p">,</span> <span class="m">18</span><span class="p">,</span> <span class="n">url</span><span class="p">)</span>
+    <span class="kd">val</span> <span class="py">cache</span> <span class="p">=</span> <span class="n">PersistentCacheTileDataSource</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">path</span><span class="p">)</span>
 
-        <span class="k">if</span> <span class="p">(!</span><span class="n">outFile</span><span class="p">.</span><span class="n">exists</span><span class="p">())</span> <span class="p">{</span>
-            <span class="kd">val</span> <span class="py">output</span> <span class="p">=</span> <span class="n">FileOutputStream</span><span class="p">(</span><span class="n">outFile</span><span class="p">)</span>
-            <span class="n">input</span><span class="p">.</span><span class="n">copyTo</span><span class="p">(</span><span class="n">output</span><span class="p">)</span>
-            <span class="n">input</span><span class="p">.</span><span class="n">close</span><span class="p">()</span>
-            <span class="n">output</span><span class="p">.</span><span class="n">close</span><span class="p">()</span>
+    <span class="c1">// Only uses cached tiles, does not download any new tiles during zoom</span>
+    <span class="n">cache</span><span class="p">.</span><span class="n">isCacheOnlyMode</span> <span class="p">=</span> <span class="k">true</span>
+
+    <span class="n">cache</span><span class="p">.</span><span class="n">startDownloadArea</span><span class="p">(</span><span class="n">bounds</span><span class="p">,</span> <span class="m">0</span><span class="p">,</span> <span class="m">10</span><span class="p">,</span> <span class="k">object</span><span class="p">:</span> <span class="n">TileDownloadListener</span><span class="p">()</span> <span class="p">{</span>
+        <span class="k">override</span> <span class="k">fun</span> <span class="n">onDownloadProgress</span><span class="p">(</span><span class="n">progress</span><span class="p">:</span> <span class="n">Float</span><span class="p">)</span> <span class="p">{</span>
+            <span class="n">print</span><span class="p">(</span><span class="s">"Download progress: "</span> <span class="p">+</span> <span class="n">progress</span><span class="p">.</span><span class="n">toString</span><span class="p">())</span>
         <span class="p">}</span>
 
-        <span class="kd">val</span> <span class="py">source</span> <span class="p">=</span> <span class="n">MBTilesTileDataSource</span><span class="p">(</span><span class="m">0</span><span class="p">,</span> <span class="m">14</span><span class="p">,</span> <span class="n">path</span><span class="p">)</span>
-        <span class="kd">val</span> <span class="py">layer</span> <span class="p">=</span> <span class="n">VectorTileLayer</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">decoder</span><span class="p">)</span>
-        
-        <span class="n">runOnUiThread</span> <span class="p">{</span>
-            <span class="n">contentView</span><span class="o">!!</span><span class="p">.</span><span class="n">map</span><span class="p">.</span><span class="n">layers</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">layer</span><span class="p">)</span>
+        <span class="k">override</span> <span class="k">fun</span> <span class="n">onDownloadCompleted</span><span class="p">()</span> <span class="p">{</span>
+            <span class="n">print</span><span class="p">(</span><span class="s">"Download complete"</span><span class="p">)</span>
         <span class="p">}</span>
-    <span class="p">}</span>
+    <span class="p">})</span>
+
+    <span class="kd">val</span> <span class="py">layer</span> <span class="p">=</span> <span class="n">RasterTileLayer</span><span class="p">(</span><span class="n">cache</span><span class="p">)</span>
+
+    <span class="n">contentView</span><span class="o">!!</span><span class="p">.</span><span class="n">map</span><span class="p">.</span><span class="n">layers</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">layer</span><span class="p">)</span>
 
     </code></pre></figure>
   </div>
+</div>
+
+<h3 id="mbtiles-files">MBTiles files</h3>
+
+<p>Following code samples assume that you have already mbtiles file in device file system, and know the file full path. How you exactly get it, from app bundle or download it from your server, depends on app.</p>
+
+<p>You can use your favorite MBTiles file creator go convert your data to MBTiles, e.g. MBTiler.</p>
+
+<p><strong>Note:</strong> You cannot open mbtiles file directly from Android assets (i.e. APK file), instead you need to copy the file to file storage, and open it from there. On iOS this is not needed.</p>
+
+<h4 id="raster-mbtiles">Raster MBTiles</h4>
+
+<div class="js-tabs-mobilesdk">
+   <ul class="tab-navigation">
+     <li class="tab-navigationItem">
+       <a href="#tab-java">Java</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-csharp">C#</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-objectivec">Objective-C</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-swift">Swift</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-kotlin">Kotlin</a>
+     </li>
+   </ul>
+
+  <div id="tab-java">
+    <figure class="highlight"><pre><code class="language-java" data-lang="java">    <span class="n">MBTilesTileDataSource</span> <span class="n">tileDataSource</span> <span class="o">=</span> <span class="k">new</span> <span class="n">MBTilesTileDataSource</span><span class="o">(</span><span class="s">"MBTILES_FILE_FULL_PATH"</span><span class="o">);</span>
+    <span class="n">RasterTileLayer</span> <span class="n">mbTilesLayer</span> <span class="o">=</span> <span class="k">new</span> <span class="n">RasterTileLayer</span><span class="o">(</span><span class="n">tileDataSource</span><span class="o">);</span>
+    
+    <span class="n">mapView</span><span class="o">.</span><span class="na">getLayers</span><span class="o">().</span><span class="na">add</span><span class="o">(</span><span class="n">mbTilesLayer</span><span class="o">);</span>
+
+    </code></pre></figure>
+  </div>
+
+  <div id="tab-csharp">
+    <figure class="highlight"><pre><code class="language-csharp" data-lang="csharp">  
+    <span class="kt">var</span> <span class="n">tileDataSource</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">MBTilesTileDataSource</span><span class="p">(</span><span class="n">filePath</span><span class="p">);</span>
+    <span class="kt">var</span> <span class="n">mbTilesLayer</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">RasterTileLayer</span><span class="p">(</span><span class="n">tileDataSource</span><span class="p">);</span>
+
+    <span class="n">MapView</span><span class="p">.</span><span class="n">Layers</span><span class="p">.</span><span class="nf">Add</span><span class="p">(</span><span class="n">mbTilesLayer</span><span class="p">);</span>
+
+    </code></pre></figure>
+  </div>
+
+  <div id="tab-objectivec">
+    <figure class="highlight"><pre><code class="language-objc" data-lang="objc">  
+    <span class="n">NTTileDataSource</span><span class="o">*</span> <span class="n">tileDataSource</span> <span class="o">=</span> <span class="p">[[</span><span class="n">NTMBTilesTileDataSource</span> <span class="nf">alloc</span><span class="p">]</span> <span class="nf">initWithPath</span><span class="p">:</span> <span class="s">@"MBTILES_FILE_FULL_PATH"</span><span class="p">];</span>
+    <span class="n">NTRasterTileLayer</span><span class="o">*</span> <span class="n">mbTilesLayer</span> <span class="o">=</span> <span class="p">[[</span><span class="n">NTRasterTileLayer</span> <span class="nf">alloc</span><span class="p">]</span> <span class="nf">initWithDataSource</span><span class="p">:</span><span class="n">tileDataSource</span><span class="p">];</span>
+    
+    <span class="p">[[</span><span class="n">mapView</span> <span class="nf">getLayers</span><span class="p">]</span> <span class="nf">add</span><span class="p">:</span><span class="n">mbTilesLayer</span><span class="p">];</span>
+
+    </code></pre></figure>
+  </div>
+
+  <div id="tab-swift">
+    <figure class="highlight"><pre><code class="language-swift" data-lang="swift">  
+    <span class="k">let</span> <span class="nv">tileDataSource</span> <span class="o">=</span> <span class="kt">NTMBTilesTileDataSource</span><span class="p">(</span><span class="nv">path</span><span class="p">:</span> <span class="s">"MBTILES_FILE_FULL_PATH"</span><span class="p">)</span>
+    <span class="k">let</span> <span class="nv">mbTilesLayer</span> <span class="o">=</span> <span class="kt">NTRasterTileLayer</span><span class="p">(</span><span class="nv">dataSource</span><span class="p">:</span> <span class="n">tileDataSource</span><span class="p">)</span>
+        
+    <span class="n">mapView</span><span class="p">?</span><span class="o">.</span><span class="nf">getLayers</span><span class="p">()?</span><span class="o">.</span><span class="nf">add</span><span class="p">(</span><span class="n">mbTilesLayer</span><span class="p">)</span>
+
+    </code></pre></figure>
+  </div>
+
+  <div>
+    <figure class="highlight"><pre><code class="language-swift" data-lang="swift">  
+    <span class="n">val</span> <span class="n">tileDataSource</span> <span class="o">=</span> <span class="kt">MBTilesTileDataSource</span><span class="p">(</span><span class="s">"MBTILES_FILE_FULL_PATH"</span><span class="p">)</span>
+    <span class="n">val</span> <span class="n">mbTilesLayer</span> <span class="o">=</span> <span class="kt">RasterTileLayer</span><span class="p">(</span><span class="n">tileDataSource</span><span class="p">)</span>
+    
+    <span class="n">mapView</span><span class="p">?</span><span class="o">.</span><span class="n">layers</span><span class="p">?</span><span class="o">.</span><span class="nf">add</span><span class="p">(</span><span class="n">mbTilesLayer</span><span class="p">)</span>
+
+    </code></pre></figure>
+  </div>
+    
+</div>
+
+<h4 id="mbtiles-as-vectortilelayer">MBTiles as VectorTileLayer</h4>
+
+<p>Vector maps always need proper <strong>style definitions</strong>. Style definition must match with specific data schema (i.e. layers and tags there), and if you have your custom data inside vector tiles, then the style must be compatible with that. Building suitable style asset is described for the case of customized basemap styles in SDK wiki <a href="https://github.com/CartoDB/mobile-sdk/wiki/Creating-custom-basemap-styles">“Creating custom basemap styles”</a>. Basemap styling and overlay styling with vector tiles is technically same, so same style package format is used there.</p>
+
+<p>You can also use <strong>CARTO Builder</strong> to define map styling using web interface , see chapter <strong>Offline CARTO map</strong> below how to get data to mobile offline from this.</p>
+
+<p>In this sample we use mbtiles downloaded from openmaptiles.org, these are in <a href="http://openmaptiles.org/schema">openmaptiles schema</a>. As also CARTO bundled vector maps use same schema, then the built-in <em>CARTO_BASEMAP_STYLE_VOYAGER</em> and other styles happen to be compatible with this, and can be used to render the data.</p>
+
+<div class="js-tabs-mobilesdk">
+   <ul class="tab-navigation">
+     <li class="tab-navigationItem">
+       <a href="#tab-java">Java</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-csharp">C#</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-objectivec">Objective-C</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-swift">Swift</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-kotlin">Kotlin</a>
+     </li>
+   </ul>
+
+  <div id="tab-java">
+    <figure class="highlight"><pre><code class="language-java" data-lang="java">    <span class="n">MBTilesTileDataSource</span> <span class="n">tileDataSource</span> <span class="o">=</span> <span class="k">new</span> <span class="n">MBTilesTileDataSource</span><span class="o">(</span><span class="s">"estonia.mbtiles"</span><span class="o">);</span>
+
+    <span class="c1">// Create tile decoder based on Voyager style and VectorTileLayer</span>
+    <span class="n">VectorTileDecoder</span> <span class="n">tileDecoder</span> <span class="o">=</span> <span class="n">CartoVectorTileLayer</span><span class="o">.</span><span class="na">createTileDecoder</span><span class="o">(</span><span class="n">CartoBaseMapStyle</span><span class="o">.</span><span class="na">CARTO_BASEMAP_STYLE_VOYAGER</span><span class="o">);</span>
+    <span class="n">VectorTileLayer</span> <span class="n">offlineLayer</span> <span class="o">=</span> <span class="k">new</span> <span class="n">VectorTileLayer</span><span class="o">(</span><span class="n">tileDataSource</span><span class="o">,</span> <span class="n">tileDecoder</span><span class="o">);</span>
+
+    <span class="n">mapView</span><span class="o">.</span><span class="na">getLayers</span><span class="o">().</span><span class="na">add</span><span class="o">(</span><span class="n">offlineLayer</span><span class="o">);</span>
+
+    </code></pre></figure>
+  </div>
+
+  <div id="tab-csharp">
+    <figure class="highlight"><pre><code class="language-csharp" data-lang="csharp">    <span class="kt">var</span> <span class="n">tileDataSource</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">MBTilesTileDataSource</span><span class="p">(</span><span class="s">"estonia.mbtiles"</span><span class="p">);</span>
+
+    <span class="c1">// Create tile decoder based on Voyager style and VectorTileLayer</span>
+    <span class="kt">var</span> <span class="n">tileDecoder</span> <span class="p">=</span> <span class="n">CartoVectorTileLayer</span><span class="p">.</span><span class="nf">CreateTileDecoder</span><span class="p">(</span><span class="n">CartoBaseMapStyle</span><span class="p">.</span><span class="n">CartoBasemapStyleVoyager</span><span class="p">);</span>
+    <span class="kt">var</span> <span class="n">offlineLayer</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">VectorTileLayer</span><span class="p">(</span><span class="n">tileDataSource</span><span class="p">,</span> <span class="n">tileDecoder</span><span class="p">);</span>
+
+    <span class="n">mapView</span><span class="p">.</span><span class="n">Layers</span><span class="p">.</span><span class="nf">Add</span><span class="p">(</span><span class="n">offlineLayer</span><span class="p">);</span>
+
+    </code></pre></figure>
+  </div>
+
+  <div id="tab-objectivec">
+    <figure class="highlight"><pre><code class="language-objc" data-lang="objc">  
+    <span class="n">NSString</span><span class="o">*</span> <span class="n">path</span> <span class="o">=</span> <span class="p">[[</span><span class="n">NSBundle</span> <span class="nf">mainBundle</span><span class="p">]</span> <span class="nf">pathForResource</span><span class="p">:</span><span class="s">@"estonia"</span> <span class="nf">ofType</span><span class="p">:</span><span class="s">@"mbtiles"</span><span class="p">];</span>
+    <span class="n">NTMBTilesTileDataSource</span><span class="o">*</span> <span class="n">tileDataSource</span> <span class="o">=</span> <span class="p">[[</span><span class="n">NTMBTilesTileDataSource</span> <span class="nf">alloc</span><span class="p">]</span> <span class="nf">initWithPath</span><span class="p">:</span><span class="n">path</span><span class="p">];</span>
+    
+    <span class="c1">// Create tile decoder based on Voyager style and VectorTileLayer</span>
+    <span class="n">NTMBVectorTileDecoder</span><span class="o">*</span> <span class="n">tileDecoder</span> <span class="o">=</span> <span class="p">[</span><span class="n">NTCartoVectorTileLayer</span> <span class="nf">createTileDecoder</span><span class="p">:</span> <span class="n">NT_CARTO_BASEMAP_STYLE_VOYAGER</span><span class="p">];</span>
+    <span class="n">NTVectorTileLayer</span><span class="o">*</span> <span class="n">offlineLayer</span> <span class="o">=</span> <span class="p">[[</span><span class="n">NTVectorTileLayer</span> <span class="nf">alloc</span><span class="p">]</span> <span class="nf">initWithDataSource</span><span class="p">:</span><span class="n">tileDataSource</span> <span class="nf">decoder</span><span class="p">:</span><span class="n">tileDecoder</span><span class="p">];</span>
+    
+    <span class="p">[[</span><span class="n">mapView</span> <span class="nf">getLayers</span><span class="p">]</span> <span class="nf">add</span><span class="p">:</span><span class="n">offlineLayer</span><span class="p">];</span>
+
+    </code></pre></figure>
+  </div>
+
+  <div id="tab-swift">
+    <figure class="highlight"><pre><code class="language-swift" data-lang="swift">    <span class="k">let</span> <span class="nv">tileDataSource</span> <span class="o">=</span> <span class="kt">NTMBTilesTileDataSource</span><span class="p">(</span><span class="nv">path</span><span class="p">:</span> <span class="kt">Bundle</span><span class="o">.</span><span class="n">main</span><span class="o">.</span><span class="nf">path</span><span class="p">(</span><span class="nv">forResource</span><span class="p">:</span> <span class="s">"estonia"</span><span class="p">,</span> <span class="nv">ofType</span><span class="p">:</span> <span class="s">"mbtiles"</span><span class="p">))</span>
+    
+    <span class="c1">// Create tile decoder based on Voyager style and VectorTileLayer</span>
+    <span class="k">let</span> <span class="nv">tileDecoder</span> <span class="o">=</span> <span class="kt">NTCartoVectorTileLayer</span><span class="o">.</span><span class="nf">createTileDecoder</span><span class="p">(</span><span class="kt">CartoBaseMapStyle</span><span class="o">.</span><span class="kt">CARTO_BASEMAP_STYLE_VOYAGER</span><span class="p">)</span>
+    <span class="k">let</span> <span class="nv">offlineLayer</span> <span class="o">=</span> <span class="kt">NTVectorTileLayer</span><span class="p">(</span><span class="n">tileDataSource</span><span class="p">,</span> <span class="n">tileDecoder</span><span class="p">)</span>
+    
+    <span class="n">mapView</span><span class="p">?</span><span class="o">.</span><span class="n">layers</span><span class="p">?</span><span class="o">.</span><span class="nf">add</span><span class="p">(</span><span class="n">offlineLayer</span><span class="p">)</span>
+
+    </code></pre></figure>
+  </div>
+
+  <div id="tab-kotlin">
+    <figure class="highlight"><pre><code class="language-kotlin" data-lang="kotlin">  
+    <span class="kd">val</span> <span class="py">tileDataSource</span> <span class="p">=</span> <span class="n">MBTilesTileDataSource</span><span class="p">(</span><span class="s">"estonia.mbtiles"</span><span class="p">)</span>
+    
+    <span class="c1">// Create tile decoder based on Voyager style and VectorTileLayer</span>
+    <span class="kd">val</span> <span class="py">tileDecoder</span> <span class="p">=</span> <span class="n">CartoVectorTileLayer</span><span class="p">.</span><span class="n">createTileDecoder</span><span class="p">(</span><span class="n">CartoBaseMapStyle</span><span class="p">.</span><span class="n">CARTO_BASEMAP_STYLE_VOYAGER</span><span class="p">)</span>
+    <span class="kd">val</span> <span class="py">offlineLayer</span> <span class="p">=</span> <span class="n">VectorTileLayer</span><span class="p">(</span><span class="n">tileDataSource</span><span class="p">,</span> <span class="n">tileDecoder</span><span class="p">)</span>
+
+    <span class="n">mapView</span><span class="o">?.</span><span class="n">layers</span><span class="o">?.</span><span class="n">add</span><span class="p">(</span><span class="n">offlineLayer</span><span class="p">)</span>
+
+    </code></pre></figure>
+  </div>
+    
 </div>
 
 <h3 id="geojson">GeoJson</h3>
 
 <p><a href="http://geojson.org/">GeoJSON</a> is a format for encoding a variety of geographic data structures. GeoJSON supports the following geometry types: Point, LineString, Polygon, MultiPoint, MultiLineString, and MultiPolygon. Geometric objects with additional properties are Feature objects. Sets of features are contained by FeatureCollection objects.</p>
 
-<p>The following example displays how you can load GeoJSON from bundled assets and render it on the map (make sure you have cities15000.geojson as a bundled Asset (Android) or Resource (iOS):</p>
+<p>The following example displays how you can load GeoJSON from bundled assets and render it on the map. Make sure you have the loaded .geojson file as a bundled Asset (Android) or Resource (iOS), you can get a copy from <a href="https://github.com/CartoDB/mobile-dotnet-samples/blob/master/AdvancedMap.Droid/Assets/cities15000.geojson">here</a></p>
 
-<div class="js-TabPanes">
-  <ul class="Tabs">
-    <li class="Tab js-Tabpanes-navItem--lang is-active">
-      <a href="#/0" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--java">Java</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/1" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--csharp">C#</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/2" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--objective-c">Objective-C</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/3" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--swift">Swift</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/3" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--kotlin">Kotlin</a>
-    </li>
-  </ul>
+<div class="js-tabs-mobilesdk">
+   <ul class="tab-navigation">
+     <li class="tab-navigationItem">
+       <a href="#tab-java">Java</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-csharp">C#</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-objectivec">Objective-C</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-swift">Swift</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-kotlin">Kotlin</a>
+     </li>
+   </ul>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--java is-active">
+  <div>
   <figure class="highlight"><pre><code class="language-java" data-lang="java">    <span class="c1">// Initialize a local vector data source</span>
     <span class="kd">final</span> <span class="n">Projection</span> <span class="n">projection</span> <span class="o">=</span> <span class="n">mapView</span><span class="o">.</span><span class="na">getOptions</span><span class="o">().</span><span class="na">getBaseProjection</span><span class="o">();</span>
     <span class="kd">final</span> <span class="n">LocalVectorDataSource</span> <span class="n">source</span> <span class="o">=</span> <span class="k">new</span> <span class="n">LocalVectorDataSource</span><span class="o">(</span><span class="n">projection</span><span class="o">);</span>
@@ -1018,7 +1331,7 @@
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--csharp">
+  <div id="tab-csharp">
     <figure class="highlight"><pre><code class="language-csharp" data-lang="csharp">      
     <span class="c1">// Read json from assets and add to map</span>
     <span class="kt">string</span> <span class="n">json</span><span class="p">;</span>
@@ -1068,7 +1381,7 @@
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--objective-c">
+  <div id="tab-objectivec">
     <figure class="highlight"><pre><code class="language-objc" data-lang="objc">    <span class="c1">// Initialize a local vector data source</span>
     <span class="n">NTProjection</span><span class="o">*</span> <span class="n">projection</span> <span class="o">=</span> <span class="p">[[</span><span class="n">self</span><span class="p">.</span><span class="n">mapView</span> <span class="nf">getOptions</span><span class="p">]</span> <span class="nf">getBaseProjection</span><span class="p">];</span>
     <span class="n">NTLocalVectorDataSource</span><span class="o">*</span> <span class="n">source</span> <span class="o">=</span> <span class="p">[[</span><span class="n">NTLocalVectorDataSource</span> <span class="nf">alloc</span><span class="p">]</span> <span class="nf">initWithProjection</span><span class="p">:</span><span class="n">projection</span><span class="p">];</span>
@@ -1106,7 +1419,7 @@
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--swift">
+  <div id="tab-swift">
     <figure class="highlight"><pre><code class="language-swift" data-lang="swift">    <span class="k">let</span> <span class="nv">projection</span> <span class="o">=</span> <span class="n">contentView</span><span class="o">.</span><span class="n">map</span><span class="o">.</span><span class="nf">getOptions</span><span class="p">()</span><span class="o">.</span><span class="nf">getBaseProjection</span><span class="p">()</span>
     <span class="k">let</span> <span class="nv">source</span> <span class="o">=</span> <span class="kt">NTLocalVectorDataSource</span><span class="p">(</span><span class="nv">projection</span><span class="p">:</span> <span class="n">projection</span><span class="p">)</span>
     <span class="k">let</span> <span class="nv">layer</span> <span class="o">=</span> <span class="kt">NTVectorLayer</span><span class="p">(</span><span class="nv">dataSource</span><span class="p">:</span> <span class="n">source</span><span class="p">)</span>
@@ -1149,7 +1462,7 @@
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--kotlin">
+  <div id="tab-kotlin">
     <figure class="highlight"><pre><code class="language-kotlin" data-lang="kotlin">      
     <span class="kd">val</span> <span class="py">source</span> <span class="p">=</span> <span class="n">LocalVectorDataSource</span><span class="p">(</span><span class="n">contentView</span><span class="o">!!</span><span class="p">.</span><span class="n">map</span><span class="p">.</span><span class="n">options</span><span class="p">.</span><span class="n">baseProjection</span><span class="p">)</span>
     <span class="kd">val</span> <span class="py">layer</span> <span class="p">=</span> <span class="n">VectorLayer</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
@@ -1195,249 +1508,56 @@
   </div>
 </div>
 
-<h3 id="tile-download">Tile Download</h3>
+<h3 id="offline-carto-map">Offline CARTO map</h3>
 
-<p>CARTO Mobile SDK enables you to download tiles to your app and keep them in your cache, indefinitely. The specified download location will always be available to you offline.</p>
+<p>You can create offline map package is via CARTO platform, from a dataset in BUILDER:</p>
 
-<p><code class="highlighter-rouge">PersistentCacheTileDataSource</code>’s function <code class="highlighter-rouge">startDownloadArea</code> is used to achieve this, as shown in the following example:</p>
+<ul>
+  <li>Upload your data to CARTO, create a new Map with CARTO Builder, define map  layer styling</li>
+  <li>Use the <a href="https://github.com/CartoDB/mobile-tile-packager">Mobile Tile Packager</a> tool to create the offline map data package from the map, as MBTiles file.</li>
+  <li>Add the package file to the mobile app - you can have your app download it from your server, or add it as bundled asset to your app.</li>
+  <li>Add the map to MapView, as a <code class="highlighter-rouge">VectorTileLayer</code>, from <code class="highlighter-rouge">MBTilesTileDataSource</code> and apply CartoCSS as String for styling. You can take and copy-paste CartoCSS from BUILDER’s Layer Styling tab and “CARTOCSS” view: check the toggle in bottom of the screen.</li>
+</ul>
 
-<div class="js-TabPanes">
-  <ul class="Tabs">
-    <li class="Tab js-Tabpanes-navItem--lang is-active">
-      <a href="#/0" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--java">Java</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/1" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--csharp">C#</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/2" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--objective-c">Objective-C</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/3" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--swift">Swift</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/3" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--kotlin">Kotlin</a>
-    </li>
-  </ul>
+<p>This method enables you to create two in one: optimized vector tiles and suitable CartoCSS styling for your map.</p>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--java is-active">
-    <figure class="highlight"><pre><code class="language-java" data-lang="java">    <span class="n">Projection</span> <span class="n">projection</span> <span class="o">=</span> <span class="n">contentView</span><span class="o">.</span><span class="na">mapView</span><span class="o">.</span><span class="na">getOptions</span><span class="o">().</span><span class="na">getBaseProjection</span><span class="o">();</span>
+<p><strong>Note:</strong> If you use text labels, then you need to bundle and add Font package .zip file to the app and TileDecoder, as in sample below. You can get one from <a href="https://github.com/CartoDB/mobile-dotnet-samples/blob/master/AdvancedMap.Droid/Assets/carto-fonts.zip">here</a>, copy it to your app bundled assets.</p>
 
-    <span class="n">String</span> <span class="n">url</span> <span class="o">=</span> <span class="s">"http://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png"</span><span class="o">;</span>
-    <span class="n">String</span> <span class="n">path</span> <span class="o">=</span> <span class="n">getExternalFilesDir</span><span class="o">(</span><span class="kc">null</span><span class="o">).</span><span class="na">getAbsolutePath</span><span class="o">()</span> <span class="o">+</span> <span class="s">"/cache.db"</span><span class="o">;</span>
-
-    <span class="c1">// Approximately downtown Washington DC</span>
-    <span class="n">MapPos</span> <span class="n">min</span> <span class="o">=</span> <span class="n">projection</span><span class="o">.</span><span class="na">fromWgs84</span><span class="o">(</span><span class="k">new</span> <span class="n">MapPos</span><span class="o">(-</span><span class="mf">77.08</span><span class="o">,</span> <span class="mf">38.85</span><span class="o">));</span>
-    <span class="n">MapPos</span> <span class="n">max</span> <span class="o">=</span> <span class="n">projection</span><span class="o">.</span><span class="na">fromWgs84</span><span class="o">(</span><span class="k">new</span> <span class="n">MapPos</span><span class="o">(-</span><span class="mf">76.94</span><span class="o">,</span> <span class="mf">38.93</span><span class="o">));</span>
-    <span class="n">MapBounds</span> <span class="n">bounds</span> <span class="o">=</span> <span class="k">new</span> <span class="n">MapBounds</span><span class="o">(</span><span class="n">min</span><span class="o">,</span> <span class="n">max</span><span class="o">);</span>
-
-    <span class="c1">// This source can be anything, even aero picture etc.,</span>
-    <span class="c1">// using the most basic variant for this example</span>
-    <span class="n">HTTPTileDataSource</span> <span class="n">source</span> <span class="o">=</span> <span class="k">new</span> <span class="n">HTTPTileDataSource</span><span class="o">(</span><span class="mi">0</span><span class="o">,</span> <span class="mi">24</span><span class="o">,</span> <span class="n">url</span><span class="o">);</span>
-    <span class="n">PersistentCacheTileDataSource</span> <span class="n">cache</span> <span class="o">=</span> <span class="k">new</span> <span class="n">PersistentCacheTileDataSource</span><span class="o">(</span><span class="n">source</span><span class="o">,</span> <span class="n">path</span><span class="o">);</span>
-
-    <span class="c1">// Only uses cached tiles, does not download any new tiles during zoom</span>
-    <span class="n">cache</span><span class="o">.</span><span class="na">setCacheOnlyMode</span><span class="o">(</span><span class="kc">true</span><span class="o">);</span>
-
-    <span class="n">cache</span><span class="o">.</span><span class="na">startDownloadArea</span><span class="o">(</span><span class="n">bounds</span><span class="o">,</span> <span class="mi">0</span><span class="o">,</span> <span class="mi">10</span><span class="o">,</span> <span class="k">new</span> <span class="n">TileDownloadListener</span><span class="o">()</span> <span class="o">{</span>
-        <span class="nd">@Override</span>
-        <span class="kd">public</span> <span class="kt">void</span> <span class="nf">onDownloadProgress</span><span class="o">(</span><span class="kt">float</span> <span class="n">progress</span><span class="o">)</span> <span class="o">{</span>
-
-        <span class="o">}</span>
-
-        <span class="nd">@Override</span>
-        <span class="kd">public</span> <span class="kt">void</span> <span class="nf">onDownloadCompleted</span><span class="o">()</span> <span class="o">{</span>
-
-        <span class="o">}</span>
-    <span class="o">});</span>
-
-    <span class="n">RasterTileLayer</span> <span class="n">layer</span> <span class="o">=</span> <span class="k">new</span> <span class="n">RasterTileLayer</span><span class="o">(</span><span class="n">cache</span><span class="o">);</span>
-
-    <span class="n">contentView</span><span class="o">.</span><span class="na">mapView</span><span class="o">.</span><span class="na">getLayers</span><span class="o">().</span><span class="na">add</span><span class="o">(</span><span class="n">layer</span><span class="o">);</span>
-
-    </code></pre></figure>
-  </div>
-
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--csharp">
-    <figure class="highlight"><pre><code class="language-csharp" data-lang="csharp">      
-    <span class="n">Projection</span> <span class="n">projection</span> <span class="p">=</span> <span class="n">ContentView</span><span class="p">.</span><span class="n">MapView</span><span class="p">.</span><span class="n">Options</span><span class="p">.</span><span class="n">BaseProjection</span><span class="p">;</span>
-
-    <span class="kt">string</span> <span class="n">url</span> <span class="p">=</span> <span class="s">"http://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png"</span><span class="p">;</span>
-    <span class="kt">string</span> <span class="n">path</span> <span class="p">=</span> <span class="nf">GetExternalFilesDir</span><span class="p">(</span><span class="k">null</span><span class="p">).</span><span class="n">AbsolutePath</span> <span class="p">+</span> <span class="s">"/cache.db"</span><span class="p">;</span>
-
-    <span class="c1">// Approximately downtown Washington DC</span>
-    <span class="n">MapPos</span> <span class="n">min</span> <span class="p">=</span> <span class="n">projection</span><span class="p">.</span><span class="nf">FromWgs84</span><span class="p">(</span><span class="k">new</span> <span class="nf">MapPos</span><span class="p">(-</span><span class="m">77.08</span><span class="p">,</span> <span class="m">38.85</span><span class="p">));</span>
-    <span class="n">MapPos</span> <span class="n">max</span> <span class="p">=</span> <span class="n">projection</span><span class="p">.</span><span class="nf">FromWgs84</span><span class="p">(</span><span class="k">new</span> <span class="nf">MapPos</span><span class="p">(-</span><span class="m">76.94</span><span class="p">,</span> <span class="m">38.93</span><span class="p">));</span>
-    <span class="kt">var</span> <span class="n">bounds</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">MapBounds</span><span class="p">(</span><span class="n">min</span><span class="p">,</span> <span class="n">max</span><span class="p">);</span>
-
-    <span class="c1">// This source can be anything, even aero picture etc.,</span>
-    <span class="c1">// using the most basic variant for this example</span>
-    <span class="kt">var</span> <span class="n">source</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">HTTPTileDataSource</span><span class="p">(</span><span class="m">0</span><span class="p">,</span> <span class="m">24</span><span class="p">,</span> <span class="n">url</span><span class="p">);</span>
-    <span class="kt">var</span> <span class="n">cache</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">PersistentCacheTileDataSource</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">path</span><span class="p">);</span>
-
-    <span class="c1">// Only uses cached tiles, does not download any new tiles during zoom</span>
-    <span class="n">cache</span><span class="p">.</span><span class="n">CacheOnlyMode</span> <span class="p">=</span> <span class="k">true</span><span class="p">;</span>
-
-    <span class="kt">var</span> <span class="n">listener</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">DownloadListener</span><span class="p">();</span>
-    <span class="n">cache</span><span class="p">.</span><span class="nf">StartDownloadArea</span><span class="p">(</span><span class="n">bounds</span><span class="p">,</span> <span class="m">0</span><span class="p">,</span> <span class="m">10</span><span class="p">,</span> <span class="n">listener</span><span class="p">);</span>
-
-    <span class="kt">var</span> <span class="n">layer</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">RasterTileLayer</span><span class="p">(</span><span class="n">cache</span><span class="p">);</span>
-
-    <span class="n">ContentView</span><span class="p">.</span><span class="n">MapView</span><span class="p">.</span><span class="n">Layers</span><span class="p">.</span><span class="nf">Add</span><span class="p">(</span><span class="n">layer</span><span class="p">);</span>
-
-    <span class="cm">/*
-     * DownloadListener implementation
-     */</span>
-    <span class="k">public</span> <span class="k">class</span> <span class="nc">DownloadListener</span> <span class="p">:</span> <span class="n">TileDownloadListener</span>
-    <span class="p">{</span>
-        <span class="k">public</span> <span class="k">override</span> <span class="k">void</span> <span class="nf">OnDownloadProgress</span><span class="p">(</span><span class="kt">float</span> <span class="n">progress</span><span class="p">)</span>
-        <span class="p">{</span>
-            
-        <span class="p">}</span>
-
-        <span class="k">public</span> <span class="k">override</span> <span class="k">void</span> <span class="nf">OnDownloadCompleted</span><span class="p">()</span>
-        <span class="p">{</span>
-            
-        <span class="p">}</span>
-    <span class="p">}</span>
-
-    </code></pre></figure>
-  </div>
-
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--objective-c">
-    <figure class="highlight"><pre><code class="language-objc" data-lang="objc">    <span class="n">NTProjection</span><span class="o">*</span> <span class="n">projection</span> <span class="o">=</span> <span class="p">[[</span><span class="n">mapView</span> <span class="nf">getOptions</span><span class="p">]</span> <span class="nf">getBaseProjection</span><span class="p">];</span>
+<figure class="highlight"><pre><code class="language-java" data-lang="java">  
+        <span class="c1">// Below "text-placement: nutibillboard;" does not work in BUILDER web, it is special placement for 3D mobile maps</span>
         
-    <span class="n">NSString</span><span class="o">*</span> <span class="n">url</span> <span class="o">=</span> <span class="s">@"http://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png"</span><span class="p">;</span>
-        
-    <span class="c1">// Create folder for the database file</span>
-    <span class="n">NSArray</span><span class="o">*</span> <span class="n">paths</span> <span class="o">=</span> <span class="n">NSSearchPathForDirectoriesInDomains</span><span class="p">(</span><span class="n">NSApplicationSupportDirectory</span><span class="p">,</span> <span class="n">NSUserDomainMask</span><span class="p">,</span><span class="nb">YES</span><span class="p">);</span>
-    <span class="n">NSString</span><span class="o">*</span> <span class="n">appSupportDir</span> <span class="o">=</span> <span class="p">[</span><span class="n">paths</span> <span class="nf">objectAtIndex</span><span class="p">:</span> <span class="mi">0</span><span class="p">];</span>
-    <span class="n">NSString</span><span class="o">*</span> <span class="n">path</span> <span class="o">=</span> <span class="p">[</span><span class="n">appSupportDir</span> <span class="nf">stringByAppendingString</span><span class="p">:</span><span class="s">@"/cache.db"</span><span class="p">];</span>
-        
-    <span class="c1">// Approximately downtown Washington DC</span>
-    <span class="n">NTMapPos</span><span class="o">*</span> <span class="n">min</span> <span class="o">=</span> <span class="p">[</span><span class="n">projection</span> <span class="nf">fromWgs84</span><span class="p">:[[</span><span class="n">NTMapPos</span> <span class="nf">alloc</span><span class="p">]</span> <span class="nf">initWithX</span><span class="p">:</span><span class="o">-</span><span class="mi">77</span><span class="p">.</span><span class="mi">08</span> <span class="nf">y</span><span class="p">:</span><span class="mi">38</span><span class="p">.</span><span class="mi">85</span><span class="p">]];</span>
-    <span class="n">NTMapPos</span><span class="o">*</span> <span class="n">max</span> <span class="o">=</span> <span class="p">[</span><span class="n">projection</span> <span class="nf">fromWgs84</span><span class="p">:[[</span><span class="n">NTMapPos</span> <span class="nf">alloc</span><span class="p">]</span> <span class="nf">initWithX</span><span class="p">:</span><span class="o">-</span><span class="mi">76</span><span class="p">.</span><span class="mi">948</span> <span class="nf">y</span><span class="p">:</span><span class="mi">38</span><span class="p">.</span><span class="mi">93</span><span class="p">]];</span>
-    <span class="n">NTMapBounds</span><span class="o">*</span> <span class="n">bounds</span> <span class="o">=</span> <span class="p">[[</span><span class="n">NTMapBounds</span> <span class="nf">alloc</span><span class="p">]</span> <span class="nf">initWithMin</span><span class="p">:</span><span class="n">min</span> <span class="nf">max</span><span class="p">:</span><span class="n">max</span><span class="p">];</span>
-        
-    <span class="c1">// This source can be anything, even aero picture etc.,</span>
-    <span class="c1">// using the most basic variant for this example</span>
-    <span class="n">NTHTTPTileDataSource</span><span class="o">*</span> <span class="n">source</span> <span class="o">=</span> <span class="p">[[</span><span class="n">NTHTTPTileDataSource</span> <span class="nf">alloc</span><span class="p">]</span> <span class="nf">initWithMinZoom</span><span class="p">:</span><span class="mi">0</span> <span class="nf">maxZoom</span><span class="p">:</span><span class="mi">24</span> <span class="n">baseURL</span><span class="o">:</span><span class="n">url</span><span class="p">];</span>
-    <span class="n">NTPersistentCacheTileDataSource</span><span class="o">*</span> <span class="n">cache</span> <span class="o">=</span> <span class="p">[[</span><span class="n">NTPersistentCacheTileDataSource</span> <span class="nf">alloc</span><span class="p">]</span> <span class="nf">initWithDataSource</span><span class="p">:</span><span class="n">source</span> <span class="nf">databasePath</span><span class="p">:</span><span class="n">path</span><span class="p">];</span>
-        
-    <span class="c1">// Only uses cached tiles, does not download any new tiles during zoom</span>
-    <span class="p">[</span><span class="n">cache</span> <span class="nf">setCacheOnlyMode</span><span class="p">:</span><span class="nb">YES</span><span class="p">];</span>
-        
-    <span class="n">DownloadListener</span><span class="o">*</span> <span class="n">listener</span> <span class="o">=</span> <span class="p">[[</span><span class="n">DownloadListener</span> <span class="nf">alloc</span><span class="p">]</span> <span class="nf">init</span><span class="p">];</span>
-    <span class="p">[</span><span class="n">cache</span> <span class="nf">startDownloadArea</span><span class="p">:</span><span class="n">bounds</span> <span class="nf">minZoom</span><span class="p">:</span><span class="mi">0</span> <span class="n">maxZoom</span><span class="o">:</span><span class="mi">10</span> <span class="n">tileDownloadListener</span><span class="o">:</span><span class="n">listener</span><span class="p">];</span>
-        
-    <span class="n">NTRasterTileLayer</span><span class="o">*</span> <span class="n">layer</span> <span class="o">=</span> <span class="p">[[</span><span class="n">NTRasterTileLayer</span> <span class="nf">alloc</span><span class="p">]</span> <span class="nf">initWithDataSource</span><span class="p">:</span><span class="n">cache</span><span class="p">];</span>
-    <span class="p">[[</span><span class="n">mapView</span> <span class="nf">getLayers</span><span class="p">]</span> <span class="nf">add</span><span class="p">:</span><span class="n">layer</span><span class="p">];</span>
+        <span class="n">String</span> <span class="n">cartoCss</span> <span class="o">=</span>
+                <span class="s">"#offlinepackages {\n"</span> <span class="o">+</span>
+                <span class="s">"  polygon-fill: #374C70;\n"</span> <span class="o">+</span>
+                <span class="s">"  polygon-opacity: 0.9;\n"</span> <span class="o">+</span>
+                <span class="s">"  polygon-gamma: 0.5;\n"</span> <span class="o">+</span>
+                        <span class="s">" ::outline {"</span> <span class="o">+</span>
+                        <span class="s">" line-color: #FFF;\n"</span> <span class="o">+</span>
+                        <span class="s">"}"</span> <span class="o">+</span>
+                <span class="s">"#offlinepackages::labels {\n"</span> <span class="o">+</span>
+                <span class="s">"  text-name: [package_id];\n"</span> <span class="o">+</span>
+                <span class="s">"  text-face-name: 'DejaVu Sans Book';\n"</span> <span class="o">+</span>
+                <span class="s">"  text-size: 10;\n"</span> <span class="o">+</span>
+                <span class="s">"  text-fill: #130505;\n"</span> <span class="o">+</span>
+                <span class="s">"  text-label-position-tolerance: 0;\n"</span> <span class="o">+</span>
+                <span class="s">"  text-halo-radius: 1;\n"</span> <span class="o">+</span>
+                <span class="s">"  text-halo-fill: #dee3e7;\n"</span> <span class="o">+</span>
+                <span class="s">"  text-dy: -10;\n"</span> <span class="o">+</span>
+                <span class="s">"  text-allow-overlap: false;\n"</span> <span class="o">+</span>
+                <span class="s">"  text-placement: nutibillboard;\n"</span> <span class="o">+</span>
+                <span class="s">"  text-placement-type: dummy;\n"</span> <span class="o">+</span>
+                <span class="s">"}"</span><span class="o">;</span>
 
-    <span class="cm">/*
-     * DownloadListener implementation
-     */</span>
-    <span class="k">@interface</span> <span class="nc">DownloadListener</span> <span class="p">:</span> <span class="nc">NTTileDownloadListener</span>
+        <span class="n">BinaryData</span> <span class="n">styleAsset</span> <span class="o">=</span> <span class="n">AssetUtils</span><span class="o">.</span><span class="na">loadAsset</span><span class="o">(</span><span class="s">"carto-fonts.zip"</span><span class="o">);</span>
+        <span class="n">ZippedAssetPackage</span> <span class="n">assetPackage</span> <span class="o">=</span> <span class="k">new</span> <span class="n">ZippedAssetPackage</span><span class="o">(</span><span class="n">styleAsset</span><span class="o">);</span>
 
-    <span class="k">@end</span>
+        <span class="n">MBVectorTileDecoder</span> <span class="n">decoder</span> <span class="o">=</span> <span class="k">new</span> <span class="n">MBVectorTileDecoder</span><span class="o">(</span><span class="k">new</span> <span class="n">CartoCSSStyleSet</span><span class="o">(</span><span class="n">cartoCss</span><span class="o">,</span> <span class="n">assetPackage</span><span class="o">));</span>
 
-    <span class="k">@implementation</span> <span class="nc">DownloadListener</span>
+        <span class="n">MBTilesTileDataSource</span> <span class="n">mbDataSource</span> <span class="o">=</span> <span class="n">createMbtilesDataSourceFromAsset</span><span class="o">(</span><span class="n">mbTileFile</span><span class="o">);</span>
+        <span class="n">VectorTileLayer</span> <span class="n">mbLayer</span> <span class="o">=</span> <span class="k">new</span> <span class="n">VectorTileLayer</span><span class="o">(</span><span class="n">mbDataSource</span><span class="o">,</span><span class="n">decoder</span><span class="o">);</span>
+        <span class="n">mapView</span><span class="o">.</span><span class="na">getLayers</span><span class="o">().</span><span class="na">add</span><span class="o">(</span><span class="n">mbLayer</span><span class="o">);</span>
 
-    <span class="k">-</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">onDownloadProgress</span><span class="p">:(</span><span class="kt">float</span><span class="p">)</span><span class="nv">progress</span> <span class="p">{</span>
-        
-    <span class="p">}</span>
-
-    <span class="k">-</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">onDownloadCompleted</span> <span class="p">{</span>
-        
-    <span class="p">}</span>
-
-    <span class="k">@end</span>
-
-    </code></pre></figure>
-  </div>
-
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--swift">
-    <figure class="highlight"><pre><code class="language-swift" data-lang="swift">      
-    <span class="k">let</span> <span class="nv">projection</span> <span class="o">=</span> <span class="n">contentView</span><span class="o">.</span><span class="n">map</span><span class="o">.</span><span class="nf">getOptions</span><span class="p">()</span><span class="o">.</span><span class="nf">getBaseProjection</span><span class="p">()</span>
-        
-    <span class="k">let</span> <span class="nv">url</span> <span class="o">=</span> <span class="s">"http://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png"</span>
-        
-    <span class="k">let</span> <span class="nv">documentDir</span> <span class="o">=</span> <span class="kt">NSSearchPathForDirectoriesInDomains</span><span class="p">(</span><span class="o">.</span><span class="n">documentDirectory</span><span class="p">,</span> <span class="o">.</span><span class="n">userDomainMask</span><span class="p">,</span> <span class="kc">true</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
-    <span class="k">let</span> <span class="nv">path</span> <span class="o">=</span> <span class="n">documentDir</span> <span class="o">+</span> <span class="s">"/cache.db"</span>
-        
-    <span class="c1">// Approximately downtown Washington DC</span>
-    <span class="k">let</span> <span class="nv">min</span> <span class="o">=</span> <span class="n">projection</span><span class="p">?</span><span class="o">.</span><span class="nf">fromWgs84</span><span class="p">(</span><span class="kt">NTMapPos</span><span class="p">(</span><span class="nv">x</span><span class="p">:</span> <span class="o">-</span><span class="mf">77.08</span><span class="p">,</span> <span class="nv">y</span><span class="p">:</span> <span class="mf">38.85</span><span class="p">))</span>
-    <span class="k">let</span> <span class="nv">max</span> <span class="o">=</span> <span class="n">projection</span><span class="p">?</span><span class="o">.</span><span class="nf">fromWgs84</span><span class="p">(</span><span class="kt">NTMapPos</span><span class="p">(</span><span class="nv">x</span><span class="p">:</span> <span class="o">-</span><span class="mf">76.94</span><span class="p">,</span> <span class="nv">y</span><span class="p">:</span> <span class="mf">38.93</span><span class="p">))</span>
-    <span class="k">let</span> <span class="nv">bounds</span> <span class="o">=</span> <span class="kt">NTMapBounds</span><span class="p">(</span><span class="nv">min</span><span class="p">:</span> <span class="n">min</span><span class="p">,</span> <span class="nv">max</span><span class="p">:</span> <span class="n">max</span><span class="p">)</span>
-        
-    <span class="c1">// This source can be anything, even aero picture etc.,</span>
-    <span class="c1">// using the most basic variant for this example</span>
-    <span class="k">let</span> <span class="nv">source</span> <span class="o">=</span> <span class="kt">NTHTTPTileDataSource</span><span class="p">(</span><span class="nv">minZoom</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="nv">maxZoom</span><span class="p">:</span> <span class="mi">24</span><span class="p">,</span> <span class="nv">baseURL</span><span class="p">:</span> <span class="n">url</span><span class="p">)</span>
-    <span class="k">let</span> <span class="nv">cache</span> <span class="o">=</span> <span class="kt">NTPersistentCacheTileDataSource</span><span class="p">(</span><span class="nv">dataSource</span><span class="p">:</span> <span class="n">source</span><span class="p">,</span> <span class="nv">databasePath</span><span class="p">:</span> <span class="n">path</span><span class="p">)</span>
-        
-    <span class="c1">// Only uses cached tiles, does not download any new tiles during zoom</span>
-    <span class="n">cache</span><span class="p">?</span><span class="o">.</span><span class="nf">setCacheOnlyMode</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span>
-        
-    <span class="k">let</span> <span class="nv">listener</span> <span class="o">=</span> <span class="kt">DownloadListener</span><span class="p">()</span>
-    <span class="n">cache</span><span class="p">?</span><span class="o">.</span><span class="nf">startDownloadArea</span><span class="p">(</span><span class="n">bounds</span><span class="p">,</span> <span class="nv">minZoom</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="nv">maxZoom</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="nv">tileDownloadListener</span><span class="p">:</span> <span class="n">listener</span><span class="p">)</span>
-        
-    <span class="k">let</span> <span class="nv">layer</span> <span class="o">=</span> <span class="kt">NTRasterTileLayer</span><span class="p">(</span><span class="nv">dataSource</span><span class="p">:</span> <span class="n">cache</span><span class="p">)</span>
-        
-    <span class="n">contentView</span><span class="o">.</span><span class="n">map</span><span class="o">.</span><span class="nf">getLayers</span><span class="p">()</span><span class="o">.</span><span class="nf">add</span><span class="p">(</span><span class="n">layer</span><span class="p">)</span>
-
-    <span class="cm">/*
-     * DownloadListener implementation
-     */</span>
-    <span class="kd">class</span> <span class="kt">DownloadListener</span> <span class="p">:</span> <span class="kt">NTTileDownloadListener</span> <span class="p">{</span>
-        
-        <span class="k">override</span> <span class="kd">func</span> <span class="nf">onDownloadProgress</span><span class="p">(</span><span class="n">_</span> <span class="nv">progress</span><span class="p">:</span> <span class="kt">Float</span><span class="p">)</span> <span class="p">{</span>
-        
-        <span class="p">}</span>
-        
-        <span class="k">override</span> <span class="kd">func</span> <span class="nf">onDownloadCompleted</span><span class="p">()</span> <span class="p">{</span>
-            
-        <span class="p">}</span>
-    <span class="p">}</span>
-
-    </code></pre></figure>
-  </div>
-
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--kotlin">
-    <figure class="highlight"><pre><code class="language-kotlin" data-lang="kotlin">      
-    <span class="kd">val</span> <span class="py">projection</span> <span class="p">=</span> <span class="n">contentView</span><span class="o">!!</span><span class="p">.</span><span class="n">map</span><span class="p">.</span><span class="n">options</span><span class="p">.</span><span class="n">baseProjection</span>
-
-    <span class="kd">val</span> <span class="py">url</span> <span class="p">=</span> <span class="s">"http://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png"</span>
-    <span class="kd">val</span> <span class="py">path</span> <span class="p">=</span> <span class="n">getExternalFilesDir</span><span class="p">(</span><span class="k">null</span><span class="p">).</span><span class="n">absolutePath</span> <span class="p">+</span> <span class="s">"/cache.db"</span>
-
-    <span class="c1">// Approximately downtown Washington DC</span>
-    <span class="kd">val</span> <span class="py">min</span> <span class="p">=</span> <span class="n">projection</span><span class="p">.</span><span class="n">fromWgs84</span><span class="p">(</span><span class="n">MapPos</span><span class="p">(-</span><span class="m">77.08</span><span class="p">,</span> <span class="m">38.85</span><span class="p">))</span>
-    <span class="kd">val</span> <span class="py">max</span> <span class="p">=</span> <span class="n">projection</span><span class="p">.</span><span class="n">fromWgs84</span><span class="p">(</span><span class="n">MapPos</span><span class="p">(-</span><span class="m">76.94</span><span class="p">,</span> <span class="m">38.93</span><span class="p">))</span>
-    <span class="kd">val</span> <span class="py">bounds</span> <span class="p">=</span> <span class="n">MapBounds</span><span class="p">(</span><span class="n">min</span><span class="p">,</span> <span class="n">max</span><span class="p">)</span>
-
-    <span class="c1">// This source can be anything, even aero picture etc.,</span>
-    <span class="c1">// using the most basic variant for this example</span>
-    <span class="kd">val</span> <span class="py">source</span> <span class="p">=</span> <span class="n">HTTPTileDataSource</span><span class="p">(</span><span class="m">0</span><span class="p">,</span> <span class="m">24</span><span class="p">,</span> <span class="n">url</span><span class="p">)</span>
-    <span class="kd">val</span> <span class="py">cache</span> <span class="p">=</span> <span class="n">PersistentCacheTileDataSource</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">path</span><span class="p">)</span>
-
-    <span class="c1">// Only uses cached tiles, does not download any new tiles during zoom</span>
-    <span class="n">cache</span><span class="p">.</span><span class="n">isCacheOnlyMode</span> <span class="p">=</span> <span class="k">true</span>
-
-    <span class="n">cache</span><span class="p">.</span><span class="n">startDownloadArea</span><span class="p">(</span><span class="n">bounds</span><span class="p">,</span> <span class="m">0</span><span class="p">,</span> <span class="m">10</span><span class="p">,</span> <span class="k">object</span><span class="p">:</span> <span class="n">TileDownloadListener</span><span class="p">()</span> <span class="p">{</span>
-        <span class="k">override</span> <span class="k">fun</span> <span class="n">onDownloadProgress</span><span class="p">(</span><span class="n">progress</span><span class="p">:</span> <span class="n">Float</span><span class="p">)</span> <span class="p">{</span>
-            <span class="n">print</span><span class="p">(</span><span class="s">"Download progress: "</span> <span class="p">+</span> <span class="n">progress</span><span class="p">.</span><span class="n">toString</span><span class="p">())</span>
-        <span class="p">}</span>
-
-        <span class="k">override</span> <span class="k">fun</span> <span class="n">onDownloadCompleted</span><span class="p">()</span> <span class="p">{</span>
-            <span class="n">print</span><span class="p">(</span><span class="s">"Download complete"</span><span class="p">)</span>
-        <span class="p">}</span>
-    <span class="p">})</span>
-
-    <span class="kd">val</span> <span class="py">layer</span> <span class="p">=</span> <span class="n">RasterTileLayer</span><span class="p">(</span><span class="n">cache</span><span class="p">)</span>
-
-    <span class="n">contentView</span><span class="o">!!</span><span class="p">.</span><span class="n">map</span><span class="p">.</span><span class="n">layers</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">layer</span><span class="p">)</span>
-
-    </code></pre></figure>
-  </div>
-</div>
+ </code></pre></figure>
 
                   </div>
                 </div>
@@ -1553,7 +1673,7 @@
 
     <script src="/documentation/js/hangaralpha.10e1eafe.js"></script>
 
-    <script src="/documentation/js/main-uiHandle.d6998b0f.js"></script>
+    <script src="/documentation/js/main-uiHandle.6e93e470.js"></script>
     
   </body>
 

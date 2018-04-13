@@ -20,7 +20,7 @@
   
 
   <meta name="description" content="Access to a catalog of analyzed data methods, and apply the results to your own datasets.">
-  <link rel="stylesheet" href="/documentation/css/main.11fd71ff.css">
+  <link rel="stylesheet" href="/documentation/css/main.aa93ebc3.css">
   <link rel="canonical" href="https://carto.com/documentation/data-observatory/reference/">
   <link rel="alternate" type="application/rss+xml" title="Documentation — CARTO" href="https://carto.com/documentation/feed.xml">
 
@@ -274,7 +274,7 @@
 	            
 	            
 	            <li class="u-rspace--24 is-currentBlack">
-	              <a href="/documentation/data-observatory/reference/" class="title is-small is-regular is-colored">Reference</a>
+	              <a href="/documentation/data-observatory/reference/" class="title is-small is-regular is-colored">Catalog</a>
 	            </li>
 	            
 
@@ -545,7 +545,7 @@
             
             
             <li class="Navbar-item is-currentBlack">
-              <a href="/documentation/data-observatory/reference/" class="Navbar-link title is-caption is-regular is-colored">Reference</a>
+              <a href="/documentation/data-observatory/reference/" class="Navbar-link title is-caption is-regular is-colored">Catalog</a>
             </li>
             
 
@@ -573,23 +573,124 @@
 
     <div class="grid grid-wrapper">
   <!-- SIDEBAR -->
-  <div class="grid-cell grid-cell--col2 sidebar desktopTablet">
-  </div>
+    
+    
+    
+    
+    <div class="grid-cell grid-cell--col2 sidebar desktopTablet is-bgSoftGrey js-sidebar">
+    <ul class="grid-cell--col2 scrollable-sidebar js-sidebar-inner">
+        
+        
+        
+        
+            <li class="u-vspace--16">
+                <a class="title is-middle js-listElement is-regular" href="#introduction">Introduction</a>
+            </li>
+        
+        
+        
+        
+            <li class="u-vspace--16">
+                <a class="title is-middle js-listElement is-regular" href="#authentication">Authentication</a>
+            </li>
+        
+        
+        
+        
+            <li class="u-vspace--16">
+                <a class="title is-middle js-listElement is-regular" href="#versioning">Versioning</a>
+            </li>
+        
+        
+        
+        
+            <li class="u-vspace--16">
+                <a class="title is-middle js-listElement is-regular" href="#measures-functions">Measures functions</a>
+            </li>
+        
+        
+        
+        
+            <li class="u-vspace--16">
+                <a class="title is-middle js-listElement is-regular" href="#boundary-functions">Boundary functions</a>
+            </li>
+        
+        
+        
+        
+            <li class="u-vspace--16">
+                <a class="title is-middle js-listElement is-regular" href="#discovery-functions">Discovery functions</a>
+            </li>
+        
+    </ul>
+</div>
 
   <!-- CONTENT -->
-  <div class="grid-cell grid-cell--col10 content grid-cell--col12--tablet">
-  	
-  		
-		
-  			# Measures Functions
+  <div class="grid-cell grid-cell--col10 grid-cell--noPadding content grid-cell--col12--tablet u-tspace--32">
 
-<p><a href="https://carto.com/docs/carto-engine/data/overview/#measures-methods">Data Observatory Measures</a> are the numerical location data you can access. The measure functions allow you to access individual measures to augment your own data or integrate in your analysis workflows. Measures are used by sending an identifier or a geometry (point or polygon) and receiving back a measure (an absolute value) for that location.</p>
+
+
+
+    <div class="wrap-block wrap-block--parent u-vspace--40">
+        <div class="content-reference content-reference-imported js-imported-content">
+      
+          
+          <h2 id="introduction">Introduction</h2>
+
+<p>The Data Observatory, available for Enterprise accounts, provides access to a catalog of analyzed data methods, and enables you to apply the results to your own datasets.</p>
+
+<p>The contents described in this document are subject to CARTO’s <a href="https://carto.com/legal/">Terms of Service</a></p>
+
+      
+        </div>
+    <div class="console-block u-tspace--24  js-imported-code"></div>
+  </div>
+
+    <div class="wrap-block wrap-block--parent u-vspace--40">
+        <div class="content-reference content-reference-imported js-imported-content">
+      
+          
+          <h2 id="authentication">Authentication</h2>
+
+<p>Data Observatory, like any other <a href="/documentation/fundamentals/components/">CARTO platform’s component</a>, requires using an API Key. From your CARTO dashboard, click <em><a href="https://carto.com/login">Your API keys</a></em> from the avatar drop-down menu to view your uniquely generated API Key for managing data with CARTO Engine.</p>
+
+<p><img src="../img/avatar.gif" alt="Your API Keys" /></p>
+
+<p>Learn more about the <a href="/documentation/fundamentals/authorization/">basics of authorization</a>, or dig into the details of <a href="/documentation/auth-api/">Auth API</a>, if you want to know more about this part of CARTO platform.</p>
+
+<p>The examples in this documentation may include a placeholder for the API Key. Ensure that you modify any placeholder parameters with your own credentials.</p>
+
+      
+        </div>
+    <div class="console-block u-tspace--24  js-imported-code"></div>
+  </div>
+
+    <div class="wrap-block wrap-block--parent u-vspace--40">
+        <div class="content-reference content-reference-imported js-imported-content">
+      
+          
+          <h2 id="versioning">Versioning</h2>
+
+<p>Data Observartory uses <a href="http://semver.org/">Semantic Versioning</a>. View our Github repository to find tags for each <a href="https://github.com/CartoDB/observatory-extension/releases">release</a>.</p>
+
+      
+        </div>
+    <div class="console-block u-tspace--24  js-imported-code"></div>
+  </div>
+
+    <div class="wrap-block wrap-block--parent u-vspace--40">
+        <div class="content-reference content-reference-imported js-imported-content">
+      
+          
+          <h2 id="measures-functions">Measures Functions</h2>
+
+<p><a href="/documentation/data-observatory/guides/overview/#methods-overview">Data Observatory Measures</a> are the numerical location data you can access. The measure functions allow you to access individual measures to augment your own data or integrate in your analysis workflows. Measures are used by sending an identifier or a geometry (point or polygon) and receiving back a measure (an absolute value) for that location.</p>
 
 <p>There are hundreds of measures and the list is growing with each release. You can currently discover and learn about measures contained in the Data Observatory by downloading our <a href="https://cartodb.github.io/bigmetadata/index.html">Data Catalog</a>.</p>
 
-<p>You can <a href="https://carto.com/docs/carto-engine/data/accessing">access</a> measures through CARTO Builder. The same methods will work if you are using the CARTO Engine to develop your application. We <a href="https://carto.com/docs/carto-engine/data/accessing/#best-practices">encourage you</a> to use table modifying methods (UPDATE and INSERT) over dynamic methods (SELECT).</p>
+<p>You can <a href="/documentation/data-observatory/guides/overview/accessing-the-data-observatory/">access</a> measures through CARTO Builder. The same methods will work if you are using the CARTO Engine to develop your application. We <a href="/documentation/data-observatory/guides/overview/accessing-the-data-observatory/">encourage you</a> to use table modifying methods (UPDATE and INSERT) over dynamic methods (SELECT).</p>
 
-<h2 id="obs_getuscensusmeasurepoint-geometry-measure_name-text">OBS_GetUSCensusMeasure(point geometry, measure_name text)</h2>
+<h3 id="obs_getuscensusmeasurepoint-geometry-measure_name-text">OBS_GetUSCensusMeasure(point geometry, measure_name text)</h3>
 
 <p>The <code class="highlighter-rouge">OBS_GetUSCensusMeasure(point, measure_name)</code> function returns a measure based on a subset of the US Census variables at a point location. The <code class="highlighter-rouge">OBS_GetUSCensusMeasure</code> function is limited to only a subset of all measures that are available in the Data Observatory. To access the full list, use measure IDs with the <code class="highlighter-rouge">OBS_GetMeasure</code> function below.</p>
 
@@ -649,11 +750,13 @@
 
 <p>Add a measure to an empty numeric column based on point locations in your table.</p>
 
-<pre><code class="language-SQL">UPDATE tablename
-SET total_population = OBS_GetUSCensusMeasure(the_geom, 'Total Population')
-</code></pre>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+</pre></td><td class="rouge-code"><pre><span class="k">UPDATE</span> <span class="n">tablename</span>
+<span class="k">SET</span> <span class="n">total_population</span> <span class="o">=</span> <span class="n">OBS_GetUSCensusMeasure</span><span class="p">(</span><span class="n">the_geom</span><span class="p">,</span> <span class="s1">'Total Population'</span><span class="p">)</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
 
-<h2 id="obs_getuscensusmeasurepolygon-geometry-measure_name-text">OBS_GetUSCensusMeasure(polygon geometry, measure_name text)</h2>
+<h3 id="obs_getuscensusmeasurepolygon-geometry-measure_name-text">OBS_GetUSCensusMeasure(polygon geometry, measure_name text)</h3>
 
 <p>The <code class="highlighter-rouge">OBS_GetUSCensusMeasure(polygon, measure_name)</code> function returns a measure based on a subset of the US Census variables within a given polygon. The <code class="highlighter-rouge">OBS_GetUSCensusMeasure</code> function is limited to only a subset of all measures that are available in the Data Observatory. To access the full list, use the <code class="highlighter-rouge">OBS_GetMeasure</code> function below.</p>
 
@@ -713,11 +816,13 @@ SET total_population = OBS_GetUSCensusMeasure(the_geom, 'Total Population')
 
 <p>Add a measure to an empty numeric column based on polygons in your table</p>
 
-<pre><code class="language-SQL">UPDATE tablename
-SET local_male_population = OBS_GetUSCensusMeasure(the_geom, 'Male Population')
-</code></pre>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+</pre></td><td class="rouge-code"><pre><span class="k">UPDATE</span> <span class="n">tablename</span>
+<span class="k">SET</span> <span class="n">local_male_population</span> <span class="o">=</span> <span class="n">OBS_GetUSCensusMeasure</span><span class="p">(</span><span class="n">the_geom</span><span class="p">,</span> <span class="s1">'Male Population'</span><span class="p">)</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
 
-<h2 id="obs_getmeasurepoint-geometry-measure_id-text">OBS_GetMeasure(point geometry, measure_id text)</h2>
+<h3 id="obs_getmeasurepoint-geometry-measure_id-text">OBS_GetMeasure(point geometry, measure_id text)</h3>
 
 <p>The <code class="highlighter-rouge">OBS_GetMeasure(point, measure_id)</code> function returns any Data Observatory measure at a point location. You can browse all available Measures in the <a href="https://cartodb.github.io/bigmetadata/index.html">Catalog</a>.</p>
 
@@ -777,11 +882,13 @@ SET local_male_population = OBS_GetUSCensusMeasure(the_geom, 'Male Population')
 
 <p>Add a measure to an empty numeric column based on point locations in your table</p>
 
-<pre><code class="language-SQL">UPDATE tablename
-SET median_home_value_sqft = OBS_GetMeasure(the_geom, 'us.zillow.AllHomes_MedianValuePerSqft')
-</code></pre>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+</pre></td><td class="rouge-code"><pre><span class="k">UPDATE</span> <span class="n">tablename</span>
+<span class="k">SET</span> <span class="n">median_home_value_sqft</span> <span class="o">=</span> <span class="n">OBS_GetMeasure</span><span class="p">(</span><span class="n">the_geom</span><span class="p">,</span> <span class="s1">'us.zillow.AllHomes_MedianValuePerSqft'</span><span class="p">)</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
 
-<h2 id="obs_getmeasurepolygon-geometry-measure_id-text">OBS_GetMeasure(polygon geometry, measure_id text)</h2>
+<h3 id="obs_getmeasurepolygon-geometry-measure_id-text">OBS_GetMeasure(polygon geometry, measure_id text)</h3>
 
 <p>The <code class="highlighter-rouge">OBS_GetMeasure(polygon, measure_id)</code> function returns any Data Observatory measure calculated within a polygon.</p>
 
@@ -841,9 +948,11 @@ SET median_home_value_sqft = OBS_GetMeasure(the_geom, 'us.zillow.AllHomes_Median
 
 <p>Add a measure to an empty column based on polygons in your table</p>
 
-<pre><code class="language-SQL">UPDATE tablename
-SET household_count = OBS_GetMeasure(the_geom, 'us.census.acs.B11001001')
-</code></pre>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+</pre></td><td class="rouge-code"><pre><span class="k">UPDATE</span> <span class="n">tablename</span>
+<span class="k">SET</span> <span class="n">household_count</span> <span class="o">=</span> <span class="n">OBS_GetMeasure</span><span class="p">(</span><span class="n">the_geom</span><span class="p">,</span> <span class="s1">'us.census.acs.B11001001'</span><span class="p">)</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
 
 <h4 id="errors">Errors</h4>
 
@@ -851,7 +960,7 @@ SET household_count = OBS_GetMeasure(the_geom, 'us.census.acs.B11001001')
   <li>If an unrecognized normalization type is input, raises error: <code class="highlighter-rouge">'Only valid inputs for "normalize" are "area" (default) and "denominator".</code></li>
 </ul>
 
-<h2 id="obs_getmeasurebyidgeom_ref-text-measure_id-text-boundary_id-text">OBS_GetMeasureById(geom_ref text, measure_id text, boundary_id text)</h2>
+<h3 id="obs_getmeasurebyidgeom_ref-text-measure_id-text-boundary_id-text">OBS_GetMeasureById(geom_ref text, measure_id text, boundary_id text)</h3>
 
 <p>The <code class="highlighter-rouge">OBS_GetMeasureById(geom_ref, measure_id, boundary_id)</code> function returns any Data Observatory measure that corresponds to the boundary in <code class="highlighter-rouge">boundary_id</code> that has a geometry reference of <code class="highlighter-rouge">geom_ref</code>.</p>
 
@@ -907,9 +1016,11 @@ SET household_count = OBS_GetMeasure(the_geom, 'us.census.acs.B11001001')
 
 <p>Add a measure to an empty column based on county geoids in your table</p>
 
-<pre><code class="language-SQL">UPDATE tablename
-SET household_count = OBS_GetMeasureById(geoid_column, 'us.census.acs.B11001001', 'us.census.tiger.county')
-</code></pre>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+</pre></td><td class="rouge-code"><pre><span class="k">UPDATE</span> <span class="n">tablename</span>
+<span class="k">SET</span> <span class="n">household_count</span> <span class="o">=</span> <span class="n">OBS_GetMeasureById</span><span class="p">(</span><span class="n">geoid_column</span><span class="p">,</span> <span class="s1">'us.census.acs.B11001001'</span><span class="p">,</span> <span class="s1">'us.census.tiger.county'</span><span class="p">)</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
 
 <h4 id="errors-1">Errors</h4>
 
@@ -965,11 +1076,13 @@ SET household_count = OBS_GetMeasureById(geoid_column, 'us.census.acs.B11001001'
 
 <p>Add the Category to an empty column text column based on point locations in your table</p>
 
-<pre><code class="language-SQL">UPDATE tablename
-SET segmentation = OBS_GetCategory(the_geom, 'us.census.spielman_singleton_segments.X55')
-</code></pre>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+</pre></td><td class="rouge-code"><pre><span class="k">UPDATE</span> <span class="n">tablename</span>
+<span class="k">SET</span> <span class="n">segmentation</span> <span class="o">=</span> <span class="n">OBS_GetCategory</span><span class="p">(</span><span class="n">the_geom</span><span class="p">,</span> <span class="s1">'us.census.spielman_singleton_segments.X55'</span><span class="p">)</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
 
-<h2 id="obs_getmetaextent-geometry-metadata-json-max_timespan_rank-max_score_rank-target_geoms">OBS_GetMeta(extent geometry, metadata json, max_timespan_rank, max_score_rank, target_geoms)</h2>
+<h3 id="obs_getmetaextent-geometry-metadata-json-max_timespan_rank-max_score_rank-target_geoms">OBS_GetMeta(extent geometry, metadata json, max_timespan_rank, max_score_rank, target_geoms)</h3>
 
 <p>The <code class="highlighter-rouge">OBS_GetMeta(extent, metadata)</code> function returns a completed Data
 Observatory metadata JSON Object for use in <code class="highlighter-rouge">OBS_GetData(geomvals,
@@ -1243,37 +1356,55 @@ data, using a boundary relevant for the geometry provided and latest timespan.
 Limit to only the most recent column most relevant to the extent &amp; density of
 input geometries in <code class="highlighter-rouge">tablename</code>.</p>
 
-<pre><code class="language-SQL">SELECT OBS_GetMeta(
-  ST_SetSRID(ST_Extent(the_geom), 4326),
-  '[{"numer_id": "us.census.acs.B01003001"}]',
-  1, 1,
-  COUNT(*)
-) FROM tablename
-</code></pre>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+</pre></td><td class="rouge-code"><pre><span class="k">SELECT</span> <span class="n">OBS_GetMeta</span><span class="p">(</span>
+  <span class="n">ST_SetSRID</span><span class="p">(</span><span class="n">ST_Extent</span><span class="p">(</span><span class="n">the_geom</span><span class="p">),</span> <span class="mi">4326</span><span class="p">),</span>
+  <span class="s1">'[{"numer_id": "us.census.acs.B01003001"}]'</span><span class="p">,</span>
+  <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span>
+  <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span>
+<span class="p">)</span> <span class="k">FROM</span> <span class="n">tablename</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
 
 <p>Obtain metadata that can augment with one additional column of US population
 data, using census tract boundaries.</p>
 
-<pre><code class="language-SQL">SELECT OBS_GetMeta(
-  ST_SetSRID(ST_Extent(the_geom), 4326),
-  '[{"numer_id": "us.census.acs.B01003001", "geom_id": "us.census.tiger.census_tract"}]',
-  1, 1,
-  COUNT(*)
-) FROM tablename
-</code></pre>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+</pre></td><td class="rouge-code"><pre><span class="k">SELECT</span> <span class="n">OBS_GetMeta</span><span class="p">(</span>
+  <span class="n">ST_SetSRID</span><span class="p">(</span><span class="n">ST_Extent</span><span class="p">(</span><span class="n">the_geom</span><span class="p">),</span> <span class="mi">4326</span><span class="p">),</span>
+  <span class="s1">'[{"numer_id": "us.census.acs.B01003001", "geom_id": "us.census.tiger.census_tract"}]'</span><span class="p">,</span>
+  <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span>
+  <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span>
+<span class="p">)</span> <span class="k">FROM</span> <span class="n">tablename</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
 
 <p>Obtain metadata that can augment with two additional columns, one for total
 population and one for male population.</p>
 
-<pre><code class="language-SQL">SELECT OBS_GetMeta(
-  ST_SetSRID(ST_Extent(the_geom), 4326),
-  '[{"numer_id": "us.census.acs.B01003001"}, {"numer_id": "us.census.acs.B01001002"}]',
-  1, 1,
-  COUNT(*)
-) FROM tablename
-</code></pre>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+</pre></td><td class="rouge-code"><pre><span class="k">SELECT</span> <span class="n">OBS_GetMeta</span><span class="p">(</span>
+  <span class="n">ST_SetSRID</span><span class="p">(</span><span class="n">ST_Extent</span><span class="p">(</span><span class="n">the_geom</span><span class="p">),</span> <span class="mi">4326</span><span class="p">),</span>
+  <span class="s1">'[{"numer_id": "us.census.acs.B01003001"}, {"numer_id": "us.census.acs.B01001002"}]'</span><span class="p">,</span>
+  <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span>
+  <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span>
+<span class="p">)</span> <span class="k">FROM</span> <span class="n">tablename</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
 
-<h2 id="obs_metadatavalidationextent-geometry-geometry_type-text-metadata-json-target_geoms">OBS_MetadataValidation(extent geometry, geometry_type text, metadata json, target_geoms)</h2>
+<h3 id="obs_metadatavalidationextent-geometry-geometry_type-text-metadata-json-target_geoms">OBS_MetadataValidation(extent geometry, geometry_type text, metadata json, target_geoms)</h3>
 
 <p>The <code class="highlighter-rouge">OBS_MetadataValidation</code> function performs a validation check over the known issues using the extent, type of geometry, and metadata that is being used in the <code class="highlighter-rouge">OBS_GetMeta</code> function.</p>
 
@@ -1384,16 +1515,23 @@ population and one for male population.</p>
 
 <p>Validate metadata with two additional columns of US census data; using a boundary relevant for the geometry provided and the latest timespan. Limited to the most recent column, and the most relevant, based on the extent and density of input geometries in <code class="highlighter-rouge">tablename</code>.</p>
 
-<pre><code class="language-SQL">SELECT OBS_MetadataValidation(
-  ST_SetSRID(ST_Extent(the_geom), 4326),
-  ST_GeometryType(the_geom),
-  '[{"numer_id": "us.census.acs.B01003001"}, {"numer_id": "us.census.acs.B01001002"}]',
-  COUNT(*)::INTEGER
-) FROM tablename
-GROUP BY ST_GeometryType(the_geom)
-</code></pre>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+</pre></td><td class="rouge-code"><pre><span class="k">SELECT</span> <span class="n">OBS_MetadataValidation</span><span class="p">(</span>
+  <span class="n">ST_SetSRID</span><span class="p">(</span><span class="n">ST_Extent</span><span class="p">(</span><span class="n">the_geom</span><span class="p">),</span> <span class="mi">4326</span><span class="p">),</span>
+  <span class="n">ST_GeometryType</span><span class="p">(</span><span class="n">the_geom</span><span class="p">),</span>
+  <span class="s1">'[{"numer_id": "us.census.acs.B01003001"}, {"numer_id": "us.census.acs.B01001002"}]'</span><span class="p">,</span>
+  <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)::</span><span class="n">INTEGER</span>
+<span class="p">)</span> <span class="k">FROM</span> <span class="n">tablename</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="n">ST_GeometryType</span><span class="p">(</span><span class="n">the_geom</span><span class="p">)</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
 
-<h2 id="obs_getdatageomvals-arraygeomval-metadata-json">OBS_GetData(geomvals array[geomval], metadata json)</h2>
+<h3 id="obs_getdatageomvals-arraygeomval-metadata-json">OBS_GetData(geomvals array[geomval], metadata json)</h3>
 
 <p>The <code class="highlighter-rouge">OBS_GetData(geomvals, metadata)</code> function returns a measure and/or
 geometry corresponding to the <code class="highlighter-rouge">metadata</code> JSON array for each every Geometry of
@@ -1473,58 +1611,98 @@ array.</p>
 
 <p>Obtain population densities for every geometry in a table, keyed by cartodb_id:</p>
 
-<pre><code class="language-SQL">WITH meta AS (
-  SELECT OBS_GetMeta(
-    ST_SetSRID(ST_Extent(the_geom), 4326),
-    '[{"numer_id": "us.census.acs.B01003001"}]',
-    1, 1, COUNT(*)
-) meta FROM tablename)
-SELECT id AS cartodb_id, (data-&gt;0-&gt;&gt;'value')::Numeric AS pop_density
-FROM OBS_GetData((SELECT ARRAY_AGG((the_geom, cartodb_id)::geomval) FROM tablename),
-                 (SELECT meta FROM meta))
-</code></pre>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+</pre></td><td class="rouge-code"><pre><span class="k">WITH</span> <span class="n">meta</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> <span class="n">OBS_GetMeta</span><span class="p">(</span>
+    <span class="n">ST_SetSRID</span><span class="p">(</span><span class="n">ST_Extent</span><span class="p">(</span><span class="n">the_geom</span><span class="p">),</span> <span class="mi">4326</span><span class="p">),</span>
+    <span class="s1">'[{"numer_id": "us.census.acs.B01003001"}]'</span><span class="p">,</span>
+    <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span>
+<span class="p">)</span> <span class="n">meta</span> <span class="k">FROM</span> <span class="n">tablename</span><span class="p">)</span>
+<span class="k">SELECT</span> <span class="n">id</span> <span class="k">AS</span> <span class="n">cartodb_id</span><span class="p">,</span> <span class="p">(</span><span class="k">data</span><span class="o">-&gt;</span><span class="mi">0</span><span class="o">-&gt;&gt;</span><span class="s1">'value'</span><span class="p">)::</span><span class="n">Numeric</span> <span class="k">AS</span> <span class="n">pop_density</span>
+<span class="k">FROM</span> <span class="n">OBS_GetData</span><span class="p">((</span><span class="k">SELECT</span> <span class="n">ARRAY_AGG</span><span class="p">((</span><span class="n">the_geom</span><span class="p">,</span> <span class="n">cartodb_id</span><span class="p">)::</span><span class="n">geomval</span><span class="p">)</span> <span class="k">FROM</span> <span class="n">tablename</span><span class="p">),</span>
+                 <span class="p">(</span><span class="k">SELECT</span> <span class="n">meta</span> <span class="k">FROM</span> <span class="n">meta</span><span class="p">))</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
 
 <p>Update a table with a blank numeric column called <code class="highlighter-rouge">pop_density</code> with population
 densities:</p>
 
-<pre><code class="language-SQL">WITH meta AS (
-  SELECT OBS_GetMeta(
-    ST_SetSRID(ST_Extent(the_geom), 4326),
-    '[{"numer_id": "us.census.acs.B01003001"}]',
-    1, 1, COUNT(*)
-) meta FROM tablename),
-data AS (
-  SELECT id AS cartodb_id, (data-&gt;0-&gt;&gt;'value')::Numeric AS pop_density
-  FROM OBS_GetData((SELECT ARRAY_AGG((the_geom, cartodb_id)::geomval) FROM tablename),
-                   (SELECT meta FROM meta)))
-UPDATE tablename
-SET pop_density = data.pop_density
-FROM data
-WHERE cartodb_id = data.id
-</code></pre>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+</pre></td><td class="rouge-code"><pre><span class="k">WITH</span> <span class="n">meta</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> <span class="n">OBS_GetMeta</span><span class="p">(</span>
+    <span class="n">ST_SetSRID</span><span class="p">(</span><span class="n">ST_Extent</span><span class="p">(</span><span class="n">the_geom</span><span class="p">),</span> <span class="mi">4326</span><span class="p">),</span>
+    <span class="s1">'[{"numer_id": "us.census.acs.B01003001"}]'</span><span class="p">,</span>
+    <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span>
+<span class="p">)</span> <span class="n">meta</span> <span class="k">FROM</span> <span class="n">tablename</span><span class="p">),</span>
+<span class="k">data</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> <span class="n">id</span> <span class="k">AS</span> <span class="n">cartodb_id</span><span class="p">,</span> <span class="p">(</span><span class="k">data</span><span class="o">-&gt;</span><span class="mi">0</span><span class="o">-&gt;&gt;</span><span class="s1">'value'</span><span class="p">)::</span><span class="n">Numeric</span> <span class="k">AS</span> <span class="n">pop_density</span>
+  <span class="k">FROM</span> <span class="n">OBS_GetData</span><span class="p">((</span><span class="k">SELECT</span> <span class="n">ARRAY_AGG</span><span class="p">((</span><span class="n">the_geom</span><span class="p">,</span> <span class="n">cartodb_id</span><span class="p">)::</span><span class="n">geomval</span><span class="p">)</span> <span class="k">FROM</span> <span class="n">tablename</span><span class="p">),</span>
+                   <span class="p">(</span><span class="k">SELECT</span> <span class="n">meta</span> <span class="k">FROM</span> <span class="n">meta</span><span class="p">)))</span>
+<span class="k">UPDATE</span> <span class="n">tablename</span>
+<span class="k">SET</span> <span class="n">pop_density</span> <span class="o">=</span> <span class="k">data</span><span class="p">.</span><span class="n">pop_density</span>
+<span class="k">FROM</span> <span class="k">data</span>
+<span class="k">WHERE</span> <span class="n">cartodb_id</span> <span class="o">=</span> <span class="k">data</span><span class="p">.</span><span class="n">id</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
 
 <p>Update a table with two measurements at once, population density and household
 density.  The table should already have a Numeric column <code class="highlighter-rouge">pop_density</code> and
 <code class="highlighter-rouge">household_density</code>.</p>
 
-<pre><code class="language-SQL">WITH meta AS (
-  SELECT OBS_GetMeta(
-    ST_SetSRID(ST_Extent(the_geom),4326),
-    '[{"numer_id": "us.census.acs.B01003001"},{"numer_id": "us.census.acs.B11001001"}]',
-    1, 1, COUNT(*)
-) meta from tablename),
-data AS (
-  SELECT id,
-     data-&gt;0-&gt;&gt;'value' AS pop_density,
-     data-&gt;1-&gt;&gt;'value' AS household_density
-  FROM OBS_GetData((SELECT ARRAY_AGG((the_geom, cartodb_id)::geomval) FROM tablename),
-                   (SELECT meta FROM meta)))
-UPDATE tablename
-SET pop_density = data.pop_density,
-    household_density = data.household_density
-FROM data
-WHERE cartodb_id = data.id
-</code></pre>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+</pre></td><td class="rouge-code"><pre><span class="k">WITH</span> <span class="n">meta</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> <span class="n">OBS_GetMeta</span><span class="p">(</span>
+    <span class="n">ST_SetSRID</span><span class="p">(</span><span class="n">ST_Extent</span><span class="p">(</span><span class="n">the_geom</span><span class="p">),</span><span class="mi">4326</span><span class="p">),</span>
+    <span class="s1">'[{"numer_id": "us.census.acs.B01003001"},{"numer_id": "us.census.acs.B11001001"}]'</span><span class="p">,</span>
+    <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span>
+<span class="p">)</span> <span class="n">meta</span> <span class="k">from</span> <span class="n">tablename</span><span class="p">),</span>
+<span class="k">data</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> <span class="n">id</span><span class="p">,</span>
+     <span class="k">data</span><span class="o">-&gt;</span><span class="mi">0</span><span class="o">-&gt;&gt;</span><span class="s1">'value'</span> <span class="k">AS</span> <span class="n">pop_density</span><span class="p">,</span>
+     <span class="k">data</span><span class="o">-&gt;</span><span class="mi">1</span><span class="o">-&gt;&gt;</span><span class="s1">'value'</span> <span class="k">AS</span> <span class="n">household_density</span>
+  <span class="k">FROM</span> <span class="n">OBS_GetData</span><span class="p">((</span><span class="k">SELECT</span> <span class="n">ARRAY_AGG</span><span class="p">((</span><span class="n">the_geom</span><span class="p">,</span> <span class="n">cartodb_id</span><span class="p">)::</span><span class="n">geomval</span><span class="p">)</span> <span class="k">FROM</span> <span class="n">tablename</span><span class="p">),</span>
+                   <span class="p">(</span><span class="k">SELECT</span> <span class="n">meta</span> <span class="k">FROM</span> <span class="n">meta</span><span class="p">)))</span>
+<span class="k">UPDATE</span> <span class="n">tablename</span>
+<span class="k">SET</span> <span class="n">pop_density</span> <span class="o">=</span> <span class="k">data</span><span class="p">.</span><span class="n">pop_density</span><span class="p">,</span>
+    <span class="n">household_density</span> <span class="o">=</span> <span class="k">data</span><span class="p">.</span><span class="n">household_density</span>
+<span class="k">FROM</span> <span class="k">data</span>
+<span class="k">WHERE</span> <span class="n">cartodb_id</span> <span class="o">=</span> <span class="k">data</span><span class="p">.</span><span class="n">id</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
 
 <h2 id="obs_getdataids-arraytext-metadata-json">OBS_GetData(ids array[text], metadata json)</h2>
 
@@ -1611,46 +1789,72 @@ array.</p>
 <p>Obtain population densities for every row of a table with FIPS code county IDs
 (USA).</p>
 
-<pre><code class="language-SQL">WITH meta AS (
-  SELECT OBS_GetMeta(
-    ST_SetSRID(ST_Extent(the_geom), 4326),
-    '[{"numer_id": "us.census.acs.B01003001", "geom_id": "us.census.tiger.county"}]'
-) meta FROM tablename)
-SELECT id AS fips, (data-&gt;0-&gt;&gt;'value')::Numeric AS pop_density
-FROM OBS_GetData((SELECT ARRAY_AGG(fips) FROM tablename),
-                 (SELECT meta FROM meta))
-</code></pre>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+</pre></td><td class="rouge-code"><pre><span class="k">WITH</span> <span class="n">meta</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> <span class="n">OBS_GetMeta</span><span class="p">(</span>
+    <span class="n">ST_SetSRID</span><span class="p">(</span><span class="n">ST_Extent</span><span class="p">(</span><span class="n">the_geom</span><span class="p">),</span> <span class="mi">4326</span><span class="p">),</span>
+    <span class="s1">'[{"numer_id": "us.census.acs.B01003001", "geom_id": "us.census.tiger.county"}]'</span>
+<span class="p">)</span> <span class="n">meta</span> <span class="k">FROM</span> <span class="n">tablename</span><span class="p">)</span>
+<span class="k">SELECT</span> <span class="n">id</span> <span class="k">AS</span> <span class="n">fips</span><span class="p">,</span> <span class="p">(</span><span class="k">data</span><span class="o">-&gt;</span><span class="mi">0</span><span class="o">-&gt;&gt;</span><span class="s1">'value'</span><span class="p">)::</span><span class="n">Numeric</span> <span class="k">AS</span> <span class="n">pop_density</span>
+<span class="k">FROM</span> <span class="n">OBS_GetData</span><span class="p">((</span><span class="k">SELECT</span> <span class="n">ARRAY_AGG</span><span class="p">(</span><span class="n">fips</span><span class="p">)</span> <span class="k">FROM</span> <span class="n">tablename</span><span class="p">),</span>
+                 <span class="p">(</span><span class="k">SELECT</span> <span class="n">meta</span> <span class="k">FROM</span> <span class="n">meta</span><span class="p">))</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
 
 <p>Update a table with population densities for every FIPS code county ID (USA).
 This table has a blank column called <code class="highlighter-rouge">pop_density</code> and fips codes stored in a
 column <code class="highlighter-rouge">fips</code>.</p>
 
-<pre><code class="language-SQL">WITH meta AS (
-  SELECT OBS_GetMeta(
-    ST_SetSRID(ST_Extent(the_geom), 4326),
-    '[{"numer_id": "us.census.acs.B01003001", "geom_id": "us.census.tiger.county"}]'
-) meta FROM tablename),
-data as (
-  SELECT id AS fips, (data-&gt;0-&gt;&gt;'value') AS pop_density
-  FROM OBS_GetData((SELECT ARRAY_AGG(fips) FROM tablename),
-                   (SELECT meta FROM meta)))
-UPDATE tablename
-SET pop_density = data.pop_density
-FROM data
-WHERE fips = data.id
-</code></pre>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+</pre></td><td class="rouge-code"><pre><span class="k">WITH</span> <span class="n">meta</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> <span class="n">OBS_GetMeta</span><span class="p">(</span>
+    <span class="n">ST_SetSRID</span><span class="p">(</span><span class="n">ST_Extent</span><span class="p">(</span><span class="n">the_geom</span><span class="p">),</span> <span class="mi">4326</span><span class="p">),</span>
+    <span class="s1">'[{"numer_id": "us.census.acs.B01003001", "geom_id": "us.census.tiger.county"}]'</span>
+<span class="p">)</span> <span class="n">meta</span> <span class="k">FROM</span> <span class="n">tablename</span><span class="p">),</span>
+<span class="k">data</span> <span class="k">as</span> <span class="p">(</span>
+  <span class="k">SELECT</span> <span class="n">id</span> <span class="k">AS</span> <span class="n">fips</span><span class="p">,</span> <span class="p">(</span><span class="k">data</span><span class="o">-&gt;</span><span class="mi">0</span><span class="o">-&gt;&gt;</span><span class="s1">'value'</span><span class="p">)</span> <span class="k">AS</span> <span class="n">pop_density</span>
+  <span class="k">FROM</span> <span class="n">OBS_GetData</span><span class="p">((</span><span class="k">SELECT</span> <span class="n">ARRAY_AGG</span><span class="p">(</span><span class="n">fips</span><span class="p">)</span> <span class="k">FROM</span> <span class="n">tablename</span><span class="p">),</span>
+                   <span class="p">(</span><span class="k">SELECT</span> <span class="n">meta</span> <span class="k">FROM</span> <span class="n">meta</span><span class="p">)))</span>
+<span class="k">UPDATE</span> <span class="n">tablename</span>
+<span class="k">SET</span> <span class="n">pop_density</span> <span class="o">=</span> <span class="k">data</span><span class="p">.</span><span class="n">pop_density</span>
+<span class="k">FROM</span> <span class="k">data</span>
+<span class="k">WHERE</span> <span class="n">fips</span> <span class="o">=</span> <span class="k">data</span><span class="p">.</span><span class="n">id</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
 
+      
+        </div>
+    <div class="console-block u-tspace--24  js-imported-code"></div>
+  </div>
 
-  	
-  		
-		
-  			# Boundary Functions
+    <div class="wrap-block wrap-block--parent u-vspace--40">
+        <div class="content-reference content-reference-imported js-imported-content">
+      
+          
+          <h2 id="boundary-functions">Boundary Functions</h2>
 
 <p>Use the following functions to retrieve <a href="https://carto.com/docs/carto-engine/data/overview/#boundary-data">Boundary</a> data. Data ranges from small areas (e.g. US Census Block Groups) to large areas (e.g. Countries). You can access boundaries by point location lookup, bounding box lookup, direct ID access and several other methods described below.</p>
 
 <p>You can <a href="https://carto.com/docs/carto-engine/data/accessing">access</a> boundaries through CARTO Builder. The same methods will work if you are using the CARTO Engine to develop your application. We <a href="https://carto.com/docs/carto-engine/data/accessing/#best-practices">encourage you</a> to use table modifying methods (UPDATE and INSERT) over dynamic methods (SELECT).</p>
 
-<h2 id="obs_getboundariesbygeometrygeom-geometry-geometry_id-text">OBS_GetBoundariesByGeometry(geom geometry, geometry_id text)</h2>
+<h3 id="obs_getboundariesbygeometrygeom-geometry-geometry_id-text">OBS_GetBoundariesByGeometry(geom geometry, geometry_id text)</h3>
 
 <p>The <code class="highlighter-rouge">OBS_GetBoundariesByGeometry(geometry, geometry_id)</code> method returns a set of boundary geometries that intersect a supplied geometry. This can be used to find all boundaries that are within or overlap a bounding box. You have the ability to choose whether to retrieve all boundaries that intersect your supplied bounding box or only those that fall entirely inside of your bounding box.</p>
 
@@ -1818,7 +2022,7 @@ WHERE fips = data.id
   <li>If a geometry other than a point is passed as the first argument, an error is thrown: <code class="highlighter-rouge">Invalid geometry type (ST_Point), expecting 'ST_MultiPolygon' or 'ST_Polygon'</code></li>
 </ul>
 
-<h2 id="obs_getboundarypoint_geometry-boundary_id">OBS_GetBoundary(point_geometry, boundary_id)</h2>
+<h3 id="obs_getboundarypoint_geometry-boundary_id">OBS_GetBoundary(point_geometry, boundary_id)</h3>
 
 <p>The <code class="highlighter-rouge">OBS_GetBoundary(point_geometry, boundary_id)</code> method returns a boundary geometry defined as overlapping the point geometry and from the desired boundary set (e.g. Census Tracts). See the <a href="https://carto.com/docs/carto-engine/data/glossary/#boundary-ids">Boundary ID Glossary</a>. This is a useful method for performing aggregations of points.</p>
 
@@ -1870,9 +2074,11 @@ WHERE fips = data.id
 
 <p>Overwrite a point geometry with a boundary geometry that contains it in your table</p>
 
-<pre><code class="language-SQL">UPDATE tablename
-SET the_geom = OBS_GetBoundary(the_geom, 'us.census.tiger.block_group')
-</code></pre>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+</pre></td><td class="rouge-code"><pre><span class="k">UPDATE</span> <span class="n">tablename</span>
+<span class="k">SET</span> <span class="n">the_geom</span> <span class="o">=</span> <span class="n">OBS_GetBoundary</span><span class="p">(</span><span class="n">the_geom</span><span class="p">,</span> <span class="s1">'us.census.tiger.block_group'</span><span class="p">)</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
 
 <h4 id="errors-2">Errors</h4>
 
@@ -1880,7 +2086,7 @@ SET the_geom = OBS_GetBoundary(the_geom, 'us.census.tiger.block_group')
   <li>If a geometry other than a point is passed, an error is thrown: <code class="highlighter-rouge">Invalid geometry type (ST_Line), expecting 'ST_Point'</code></li>
 </ul>
 
-<h2 id="obs_getboundaryidpoint_geometry-boundary_id">OBS_GetBoundaryId(point_geometry, boundary_id)</h2>
+<h3 id="obs_getboundaryidpoint_geometry-boundary_id">OBS_GetBoundaryId(point_geometry, boundary_id)</h3>
 
 <p>The <code class="highlighter-rouge">OBS_GetBoundaryId(point_geometry, boundary_id)</code> returns a unique geometry_id for the boundary geometry that contains a given point geometry. See the <a href="https://carto.com/docs/carto-engine/data/glossary/#boundary-ids">Boundary ID Glossary</a>. The method can be combined with <code class="highlighter-rouge">OBS_GetBoundaryById(geometry_id)</code> to create a point aggregation workflow.</p>
 
@@ -1932,9 +2138,11 @@ SET the_geom = OBS_GetBoundary(the_geom, 'us.census.tiger.block_group')
 
 <p>Write the US Census block group geoid that contains the point geometry for every row as a new column in your table.</p>
 
-<pre><code class="language-SQL">UPDATE tablename
-SET geometry_id = OBS_GetBoundaryId(the_geom, 'us.census.tiger.block_group')
-</code></pre>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+</pre></td><td class="rouge-code"><pre><span class="k">UPDATE</span> <span class="n">tablename</span>
+<span class="k">SET</span> <span class="n">geometry_id</span> <span class="o">=</span> <span class="n">OBS_GetBoundaryId</span><span class="p">(</span><span class="n">the_geom</span><span class="p">,</span> <span class="s1">'us.census.tiger.block_group'</span><span class="p">)</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
 
 <h4 id="errors-3">Errors</h4>
 
@@ -1942,7 +2150,7 @@ SET geometry_id = OBS_GetBoundaryId(the_geom, 'us.census.tiger.block_group')
   <li>If a geometry other than a point is passed, an error is thrown: <code class="highlighter-rouge">Invalid geometry type (ST_Line), expecting 'ST_Point'</code></li>
 </ul>
 
-<h2 id="obs_getboundarybyidgeometry_id-boundary_id">OBS_GetBoundaryById(geometry_id, boundary_id)</h2>
+<h3 id="obs_getboundarybyidgeometry_id-boundary_id">OBS_GetBoundaryById(geometry_id, boundary_id)</h3>
 
 <p>The <code class="highlighter-rouge">OBS_GetBoundaryById(geometry_id, boundary_id)</code> returns the boundary geometry for a unique geometry_id. A geometry_id can be found using the <code class="highlighter-rouge">OBS_GetBoundaryId(point_geometry, boundary_id)</code> method described above.</p>
 
@@ -1994,16 +2202,23 @@ SET geometry_id = OBS_GetBoundaryId(the_geom, 'us.census.tiger.block_group')
 
 <p>Use a table of <code class="highlighter-rouge">geometry_id</code>s (e.g., geoid from the U.S. Census) to select the unique boundaries that they correspond to and insert into a table called, <code class="highlighter-rouge">overlapping_polygons</code>. This is a useful method for creating new choropleths of aggregate data.</p>
 
-<pre><code class="language-SQL">INSERT INTO overlapping_polygons (the_geom, geometry_id, point_count)
-SELECT
-  OBS_GetBoundaryById(geometry_id, 'us.census.tiger.county') As the_geom,
-  geometry_id,
-  count(*)
-FROM tablename
-GROUP BY geometry_id
-</code></pre>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+</pre></td><td class="rouge-code"><pre><span class="k">INSERT</span> <span class="k">INTO</span> <span class="n">overlapping_polygons</span> <span class="p">(</span><span class="n">the_geom</span><span class="p">,</span> <span class="n">geometry_id</span><span class="p">,</span> <span class="n">point_count</span><span class="p">)</span>
+<span class="k">SELECT</span>
+  <span class="n">OBS_GetBoundaryById</span><span class="p">(</span><span class="n">geometry_id</span><span class="p">,</span> <span class="s1">'us.census.tiger.county'</span><span class="p">)</span> <span class="k">As</span> <span class="n">the_geom</span><span class="p">,</span>
+  <span class="n">geometry_id</span><span class="p">,</span>
+  <span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span>
+<span class="k">FROM</span> <span class="n">tablename</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="n">geometry_id</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
 
-<h2 id="obs_getboundariesbypointandradiuspoint-geometry-radius-numeric-boundary_id-text">OBS_GetBoundariesByPointAndRadius(point geometry, radius numeric, boundary_id text)</h2>
+<h3 id="obs_getboundariesbypointandradiuspoint-geometry-radius-numeric-boundary_id-text">OBS_GetBoundariesByPointAndRadius(point geometry, radius numeric, boundary_id text)</h3>
 
 <p>The <code class="highlighter-rouge">OBS_GetBoundariesByPointAndRadius(point, radius, boundary_id)</code> method returns boundary geometries and their geographical identifiers that intersect (or are contained by) a circle centered on a point with a radius.</p>
 
@@ -2089,7 +2304,7 @@ GROUP BY geometry_id
   <li>If a geometry other than a point is passed, an error is thrown. E.g., <code class="highlighter-rouge">Invalid geometry type (ST_Line), expecting 'ST_Point'</code></li>
 </ul>
 
-<h2 id="obs_getpointsbypointandradiuspoint-geometry-radius-numeric-boundary_id-text">OBS_GetPointsByPointAndRadius(point geometry, radius numeric, boundary_id text)</h2>
+<h3 id="obs_getpointsbypointandradiuspoint-geometry-radius-numeric-boundary_id-text">OBS_GetPointsByPointAndRadius(point geometry, radius numeric, boundary_id text)</h3>
 
 <p>The <code class="highlighter-rouge">OBS_GetPointsByPointAndRadius(point, radius, boundary_id)</code> method returns point geometries on boundaries (e.g., a point that lies on a Census tract) and their geographical identifiers that intersect (or are contained by) a circle centered on a point with a radius.</p>
 
@@ -2175,15 +2390,20 @@ GROUP BY geometry_id
   <li>If a geometry other than a point is passed, an error is thrown. E.g., <code class="highlighter-rouge">Invalid geometry type (ST_Line), expecting 'ST_Point'</code></li>
 </ul>
 
+      
+        </div>
+    <div class="console-block u-tspace--24  js-imported-code"></div>
+  </div>
 
-  	
-  		
-		
-  			# Discovery Functions
+    <div class="wrap-block wrap-block--parent u-vspace--40">
+        <div class="content-reference content-reference-imported js-imported-content">
+      
+          
+          <h2 id="discovery-functions">Discovery Functions</h2>
 
 <p>If you are using the <a href="/documentation/data-observatory/guides/overview/#discovery-methods">discovery methods</a> from the Data Observatory, use the following functions to retrieve <a href="/documentation/data-observatory/guides/overview/#boundary-data">boundary</a> and <a href="/documentation/data-observatory/guides/overview/#measures-data">measures</a> data.</p>
 
-<h2 id="obs_searchsearch_term">OBS_Search(search_term)</h2>
+<h3 id="obs_searchsearch_term">OBS_Search(search_term)</h3>
 
 <p>Use arbitrary text to search all available measures</p>
 
@@ -2245,10 +2465,11 @@ GROUP BY geometry_id
 
 <h4 id="example">Example</h4>
 
-<pre><code class="language-SQL">SELECT * FROM OBS_Search('home value')
-</code></pre>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+</pre></td><td class="rouge-code"><pre><span class="k">SELECT</span> <span class="o">*</span> <span class="k">FROM</span> <span class="n">OBS_Search</span><span class="p">(</span><span class="s1">'home value'</span><span class="p">)</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
 
-<h2 id="obs_getavailableboundariespoint_geometry">OBS_GetAvailableBoundaries(point_geometry)</h2>
+<h3 id="obs_getavailableboundariespoint_geometry">OBS_GetAvailableBoundaries(point_geometry)</h3>
 
 <p>Returns available <code class="highlighter-rouge">boundary_id</code>s at a given point geometry.</p>
 
@@ -2298,10 +2519,11 @@ GROUP BY geometry_id
 
 <h4 id="example-1">Example</h4>
 
-<pre><code class="language-SQL">SELECT * FROM OBS_GetAvailableBoundaries(CDB_LatLng(40.7, -73.9))
-</code></pre>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+</pre></td><td class="rouge-code"><pre><span class="k">SELECT</span> <span class="o">*</span> <span class="k">FROM</span> <span class="n">OBS_GetAvailableBoundaries</span><span class="p">(</span><span class="n">CDB_LatLng</span><span class="p">(</span><span class="mi">40</span><span class="p">.</span><span class="mi">7</span><span class="p">,</span> <span class="o">-</span><span class="mi">73</span><span class="p">.</span><span class="mi">9</span><span class="p">))</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
 
-<h2 id="obs_getavailablenumeratorsbounds-filter_tags-denom_id-geom_id-timespan">OBS_GetAvailableNumerators(bounds, filter_tags, denom_id, geom_id, timespan)</h2>
+<h3 id="obs_getavailablenumeratorsbounds-filter_tags-denom_id-geom_id-timespan">OBS_GetAvailableNumerators(bounds, filter_tags, denom_id, geom_id, timespan)</h3>
 
 <p>Return available numerators within a boundary and with the specified
 <code class="highlighter-rouge">filter_tags</code>.</p>
@@ -2430,55 +2652,72 @@ GROUP BY geometry_id
 
 <p>Obtain all numerators that are available within a small rectangle.</p>
 
-<pre><code class="language-SQL">SELECT * FROM OBS_GetAvailableNumerators(
-  ST_MakeEnvelope(-74, 41, -73, 40, 4326))
-</code></pre>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+</pre></td><td class="rouge-code"><pre><span class="k">SELECT</span> <span class="o">*</span> <span class="k">FROM</span> <span class="n">OBS_GetAvailableNumerators</span><span class="p">(</span>
+  <span class="n">ST_MakeEnvelope</span><span class="p">(</span><span class="o">-</span><span class="mi">74</span><span class="p">,</span> <span class="mi">41</span><span class="p">,</span> <span class="o">-</span><span class="mi">73</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">4326</span><span class="p">))</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
 
 <p>Obtain all numerators that are available within a small rectangle and are for
 the United States only.</p>
 
-<pre><code class="language-SQL">SELECT * FROM OBS_GetAvailableNumerators(
-  ST_MakeEnvelope(-74, 41, -73, 40, 4326), '{section/tags.united_states}');
-</code></pre>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+</pre></td><td class="rouge-code"><pre><span class="k">SELECT</span> <span class="o">*</span> <span class="k">FROM</span> <span class="n">OBS_GetAvailableNumerators</span><span class="p">(</span>
+  <span class="n">ST_MakeEnvelope</span><span class="p">(</span><span class="o">-</span><span class="mi">74</span><span class="p">,</span> <span class="mi">41</span><span class="p">,</span> <span class="o">-</span><span class="mi">73</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">4326</span><span class="p">),</span> <span class="s1">'{section/tags.united_states}'</span><span class="p">);</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
 
 <p>Obtain all numerators that are available within a small rectangle and are
 employment related for the United States only.</p>
 
-<pre><code class="language-SQL">SELECT * FROM OBS_GetAvailableNumerators(
-  ST_MakeEnvelope(-74, 41, -73, 40, 4326), '{section/tags.united_states, subsection/tags.employment}');
-</code></pre>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+</pre></td><td class="rouge-code"><pre><span class="k">SELECT</span> <span class="o">*</span> <span class="k">FROM</span> <span class="n">OBS_GetAvailableNumerators</span><span class="p">(</span>
+  <span class="n">ST_MakeEnvelope</span><span class="p">(</span><span class="o">-</span><span class="mi">74</span><span class="p">,</span> <span class="mi">41</span><span class="p">,</span> <span class="o">-</span><span class="mi">73</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">4326</span><span class="p">),</span> <span class="s1">'{section/tags.united_states, subsection/tags.employment}'</span><span class="p">);</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
 
 <p>Obtain all numerators that are available within a small rectangle and are
 related to both employment and age &amp; gender for the United States only.</p>
 
-<pre><code class="language-SQL">SELECT * FROM OBS_GetAvailableNumerators(
-  ST_MakeEnvelope(-74, 41, -73, 40, 4326), '{section/tags.united_states, subsection/tags.employment, subsection/tags.age_gender}');
-</code></pre>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+</pre></td><td class="rouge-code"><pre><span class="k">SELECT</span> <span class="o">*</span> <span class="k">FROM</span> <span class="n">OBS_GetAvailableNumerators</span><span class="p">(</span>
+  <span class="n">ST_MakeEnvelope</span><span class="p">(</span><span class="o">-</span><span class="mi">74</span><span class="p">,</span> <span class="mi">41</span><span class="p">,</span> <span class="o">-</span><span class="mi">73</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">4326</span><span class="p">),</span> <span class="s1">'{section/tags.united_states, subsection/tags.employment, subsection/tags.age_gender}'</span><span class="p">);</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
 
 <p>Obtain all numerators that work with US population (<code class="highlighter-rouge">us.census.acs.B01003001</code>)
 as a denominator.</p>
 
-<pre><code class="language-SQL">SELECT * FROM OBS_GetAvailableNumerators(
-  ST_MakeEnvelope(-74, 41, -73, 40, 4326), NULL, 'us.census.acs.B01003001')
-WHERE valid_denom IS True;
-</code></pre>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+</pre></td><td class="rouge-code"><pre><span class="k">SELECT</span> <span class="o">*</span> <span class="k">FROM</span> <span class="n">OBS_GetAvailableNumerators</span><span class="p">(</span>
+  <span class="n">ST_MakeEnvelope</span><span class="p">(</span><span class="o">-</span><span class="mi">74</span><span class="p">,</span> <span class="mi">41</span><span class="p">,</span> <span class="o">-</span><span class="mi">73</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">4326</span><span class="p">),</span> <span class="k">NULL</span><span class="p">,</span> <span class="s1">'us.census.acs.B01003001'</span><span class="p">)</span>
+<span class="k">WHERE</span> <span class="n">valid_denom</span> <span class="k">IS</span> <span class="k">True</span><span class="p">;</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
 
 <p>Obtain all numerators that work with US states (<code class="highlighter-rouge">us.census.tiger.state</code>)
 as a geometry.</p>
 
-<pre><code class="language-SQL">SELECT * FROM OBS_GetAvailableNumerators(
-  ST_MakeEnvelope(-74, 41, -73, 40, 4326), NULL, NULL, 'us.census.tiger.state')
-WHERE valid_geom IS True;
-</code></pre>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+</pre></td><td class="rouge-code"><pre><span class="k">SELECT</span> <span class="o">*</span> <span class="k">FROM</span> <span class="n">OBS_GetAvailableNumerators</span><span class="p">(</span>
+  <span class="n">ST_MakeEnvelope</span><span class="p">(</span><span class="o">-</span><span class="mi">74</span><span class="p">,</span> <span class="mi">41</span><span class="p">,</span> <span class="o">-</span><span class="mi">73</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">4326</span><span class="p">),</span> <span class="k">NULL</span><span class="p">,</span> <span class="k">NULL</span><span class="p">,</span> <span class="s1">'us.census.tiger.state'</span><span class="p">)</span>
+<span class="k">WHERE</span> <span class="n">valid_geom</span> <span class="k">IS</span> <span class="k">True</span><span class="p">;</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
 
 <p>Obtain all numerators available in the timespan <code class="highlighter-rouge">2011 - 2015</code>.</p>
 
-<pre><code class="language-SQL">SELECT * FROM OBS_GetAvailableNumerators(
-  ST_MakeEnvelope(-74, 41, -73, 40, 4326), NULL, NULL, NULL, '2011 - 2015')
-WHERE valid_timespan IS True;
-</code></pre>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+</pre></td><td class="rouge-code"><pre><span class="k">SELECT</span> <span class="o">*</span> <span class="k">FROM</span> <span class="n">OBS_GetAvailableNumerators</span><span class="p">(</span>
+  <span class="n">ST_MakeEnvelope</span><span class="p">(</span><span class="o">-</span><span class="mi">74</span><span class="p">,</span> <span class="mi">41</span><span class="p">,</span> <span class="o">-</span><span class="mi">73</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">4326</span><span class="p">),</span> <span class="k">NULL</span><span class="p">,</span> <span class="k">NULL</span><span class="p">,</span> <span class="k">NULL</span><span class="p">,</span> <span class="s1">'2011 - 2015'</span><span class="p">)</span>
+<span class="k">WHERE</span> <span class="n">valid_timespan</span> <span class="k">IS</span> <span class="k">True</span><span class="p">;</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
 
-<h2 id="obs_getavailabledenominatorsbounds-filter_tags-numer_id-geom_id-timespan">OBS_GetAvailableDenominators(bounds, filter_tags, numer_id, geom_id, timespan)</h2>
+<h3 id="obs_getavailabledenominatorsbounds-filter_tags-numer_id-geom_id-timespan">OBS_GetAvailableDenominators(bounds, filter_tags, numer_id, geom_id, timespan)</h3>
 
 <p>Return available denominators within a boundary and with the specified
 <code class="highlighter-rouge">filter_tags</code>.</p>
@@ -2607,40 +2846,53 @@ WHERE valid_timespan IS True;
 
 <p>Obtain all denominators that are available within a small rectangle.</p>
 
-<pre><code class="language-SQL">SELECT * FROM OBS_GetAvailableDenominators(
-  ST_MakeEnvelope(-74, 41, -73, 40, 4326));
-</code></pre>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+</pre></td><td class="rouge-code"><pre><span class="k">SELECT</span> <span class="o">*</span> <span class="k">FROM</span> <span class="n">OBS_GetAvailableDenominators</span><span class="p">(</span>
+  <span class="n">ST_MakeEnvelope</span><span class="p">(</span><span class="o">-</span><span class="mi">74</span><span class="p">,</span> <span class="mi">41</span><span class="p">,</span> <span class="o">-</span><span class="mi">73</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">4326</span><span class="p">));</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
 
 <p>Obtain all denominators that are available within a small rectangle and are for
 the United States only.</p>
 
-<pre><code class="language-SQL">SELECT * FROM OBS_GetAvailableDenominators(
-  ST_MakeEnvelope(-74, 41, -73, 40, 4326), '{section/tags.united_states}');
-</code></pre>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+</pre></td><td class="rouge-code"><pre><span class="k">SELECT</span> <span class="o">*</span> <span class="k">FROM</span> <span class="n">OBS_GetAvailableDenominators</span><span class="p">(</span>
+  <span class="n">ST_MakeEnvelope</span><span class="p">(</span><span class="o">-</span><span class="mi">74</span><span class="p">,</span> <span class="mi">41</span><span class="p">,</span> <span class="o">-</span><span class="mi">73</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">4326</span><span class="p">),</span> <span class="s1">'{section/tags.united_states}'</span><span class="p">);</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
 
 <p>Obtain all denominators for male population (<code class="highlighter-rouge">us.census.acs.B01001002</code>).</p>
 
-<pre><code class="language-SQL">SELECT * FROM OBS_GetAvailableDenominators(
-  ST_MakeEnvelope(-74, 41, -73, 40, 4326), NULL, 'us.census.acs.B01001002')
-WHERE valid_numer IS True;
-</code></pre>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+</pre></td><td class="rouge-code"><pre><span class="k">SELECT</span> <span class="o">*</span> <span class="k">FROM</span> <span class="n">OBS_GetAvailableDenominators</span><span class="p">(</span>
+  <span class="n">ST_MakeEnvelope</span><span class="p">(</span><span class="o">-</span><span class="mi">74</span><span class="p">,</span> <span class="mi">41</span><span class="p">,</span> <span class="o">-</span><span class="mi">73</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">4326</span><span class="p">),</span> <span class="k">NULL</span><span class="p">,</span> <span class="s1">'us.census.acs.B01001002'</span><span class="p">)</span>
+<span class="k">WHERE</span> <span class="n">valid_numer</span> <span class="k">IS</span> <span class="k">True</span><span class="p">;</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
 
 <p>Obtain all denominators that work with US states (<code class="highlighter-rouge">us.census.tiger.state</code>)
 as a geometry.</p>
 
-<pre><code class="language-SQL">SELECT * FROM OBS_GetAvailableDenominators(
-  ST_MakeEnvelope(-74, 41, -73, 40, 4326), NULL, NULL, 'us.census.tiger.state')
-WHERE valid_geom IS True;
-</code></pre>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+</pre></td><td class="rouge-code"><pre><span class="k">SELECT</span> <span class="o">*</span> <span class="k">FROM</span> <span class="n">OBS_GetAvailableDenominators</span><span class="p">(</span>
+  <span class="n">ST_MakeEnvelope</span><span class="p">(</span><span class="o">-</span><span class="mi">74</span><span class="p">,</span> <span class="mi">41</span><span class="p">,</span> <span class="o">-</span><span class="mi">73</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">4326</span><span class="p">),</span> <span class="k">NULL</span><span class="p">,</span> <span class="k">NULL</span><span class="p">,</span> <span class="s1">'us.census.tiger.state'</span><span class="p">)</span>
+<span class="k">WHERE</span> <span class="n">valid_geom</span> <span class="k">IS</span> <span class="k">True</span><span class="p">;</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
 
 <p>Obtain all denominators available in the timespan <code class="highlighter-rouge">2011 - 2015</code>.</p>
 
-<pre><code class="language-SQL">SELECT * FROM OBS_GetAvailableDenominators(
-  ST_MakeEnvelope(-74, 41, -73, 40, 4326), NULL, NULL, NULL, '2011 - 2015')
-WHERE valid_timespan IS True;
-</code></pre>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+</pre></td><td class="rouge-code"><pre><span class="k">SELECT</span> <span class="o">*</span> <span class="k">FROM</span> <span class="n">OBS_GetAvailableDenominators</span><span class="p">(</span>
+  <span class="n">ST_MakeEnvelope</span><span class="p">(</span><span class="o">-</span><span class="mi">74</span><span class="p">,</span> <span class="mi">41</span><span class="p">,</span> <span class="o">-</span><span class="mi">73</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">4326</span><span class="p">),</span> <span class="k">NULL</span><span class="p">,</span> <span class="k">NULL</span><span class="p">,</span> <span class="k">NULL</span><span class="p">,</span> <span class="s1">'2011 - 2015'</span><span class="p">)</span>
+<span class="k">WHERE</span> <span class="n">valid_timespan</span> <span class="k">IS</span> <span class="k">True</span><span class="p">;</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
 
-<h2 id="obs_getavailablegeometriesbounds-filter_tags-numer_id-denom_id-timespan-number_geometries">OBS_GetAvailableGeometries(bounds, filter_tags, numer_id, denom_id, timespan, number_geometries)</h2>
+<h3 id="obs_getavailablegeometriesbounds-filter_tags-numer_id-denom_id-timespan-number_geometries">OBS_GetAvailableGeometries(bounds, filter_tags, numer_id, denom_id, timespan, number_geometries)</h3>
 
 <p>Return available geometries within a boundary and with the specified
 <code class="highlighter-rouge">filter_tags</code>.</p>
@@ -2804,30 +3056,40 @@ WHERE valid_timespan IS True;
 
 <p>Obtain all geometries that are available within a small rectangle.</p>
 
-<pre><code class="language-SQL">SELECT * FROM OBS_GetAvailableGeometries(
-  ST_MakeEnvelope(-74, 41, -73, 40, 4326));
-</code></pre>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+</pre></td><td class="rouge-code"><pre><span class="k">SELECT</span> <span class="o">*</span> <span class="k">FROM</span> <span class="n">OBS_GetAvailableGeometries</span><span class="p">(</span>
+  <span class="n">ST_MakeEnvelope</span><span class="p">(</span><span class="o">-</span><span class="mi">74</span><span class="p">,</span> <span class="mi">41</span><span class="p">,</span> <span class="o">-</span><span class="mi">73</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">4326</span><span class="p">));</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
 
 <p>Obtain all geometries that are available within a small rectangle and are for
 the United States only.</p>
 
-<pre><code class="language-SQL">SELECT * FROM OBS_GetAvailableGeometries(
-  ST_MakeEnvelope(-74, 41, -73, 40, 4326), '{section/tags.united_states}');
-</code></pre>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+</pre></td><td class="rouge-code"><pre><span class="k">SELECT</span> <span class="o">*</span> <span class="k">FROM</span> <span class="n">OBS_GetAvailableGeometries</span><span class="p">(</span>
+  <span class="n">ST_MakeEnvelope</span><span class="p">(</span><span class="o">-</span><span class="mi">74</span><span class="p">,</span> <span class="mi">41</span><span class="p">,</span> <span class="o">-</span><span class="mi">73</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">4326</span><span class="p">),</span> <span class="s1">'{section/tags.united_states}'</span><span class="p">);</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
 
 <p>Obtain all geometries that work with total population (<code class="highlighter-rouge">us.census.acs.B01003001</code>).</p>
 
-<pre><code class="language-SQL">SELECT * FROM OBS_GetAvailableGeometries(
-  ST_MakeEnvelope(-74, 41, -73, 40, 4326), NULL, 'us.census.acs.B01003001')
-WHERE valid_numer IS True;
-</code></pre>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+</pre></td><td class="rouge-code"><pre><span class="k">SELECT</span> <span class="o">*</span> <span class="k">FROM</span> <span class="n">OBS_GetAvailableGeometries</span><span class="p">(</span>
+  <span class="n">ST_MakeEnvelope</span><span class="p">(</span><span class="o">-</span><span class="mi">74</span><span class="p">,</span> <span class="mi">41</span><span class="p">,</span> <span class="o">-</span><span class="mi">73</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">4326</span><span class="p">),</span> <span class="k">NULL</span><span class="p">,</span> <span class="s1">'us.census.acs.B01003001'</span><span class="p">)</span>
+<span class="k">WHERE</span> <span class="n">valid_numer</span> <span class="k">IS</span> <span class="k">True</span><span class="p">;</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
 
 <p>Obtain all geometries with timespan  <code class="highlighter-rouge">2015</code>.</p>
 
-<pre><code class="language-SQL">SELECT * FROM OBS_GetAvailableGeometries(
-  ST_MakeEnvelope(-74, 41, -73, 40, 4326), NULL, NULL, NULL, '2015')
-WHERE valid_timespan IS True;
-</code></pre>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+</pre></td><td class="rouge-code"><pre><span class="k">SELECT</span> <span class="o">*</span> <span class="k">FROM</span> <span class="n">OBS_GetAvailableGeometries</span><span class="p">(</span>
+  <span class="n">ST_MakeEnvelope</span><span class="p">(</span><span class="o">-</span><span class="mi">74</span><span class="p">,</span> <span class="mi">41</span><span class="p">,</span> <span class="o">-</span><span class="mi">73</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">4326</span><span class="p">),</span> <span class="k">NULL</span><span class="p">,</span> <span class="k">NULL</span><span class="p">,</span> <span class="k">NULL</span><span class="p">,</span> <span class="s1">'2015'</span><span class="p">)</span>
+<span class="k">WHERE</span> <span class="n">valid_timespan</span> <span class="k">IS</span> <span class="k">True</span><span class="p">;</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
 
 <h2 id="obs_getavailabletimespansbounds-filter_tags-numer_id-denom_id-geom_id">OBS_GetAvailableTimespans(bounds, filter_tags, numer_id, denom_id, geom_id)</h2>
 
@@ -2958,29 +3220,43 @@ WHERE valid_timespan IS True;
 
 <p>Obtain all timespans that are available within a small rectangle.</p>
 
-<pre><code class="language-SQL">SELECT * FROM OBS_GetAvailableTimespans(
-  ST_MakeEnvelope(-74, 41, -73, 40, 4326));
-</code></pre>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+</pre></td><td class="rouge-code"><pre><span class="k">SELECT</span> <span class="o">*</span> <span class="k">FROM</span> <span class="n">OBS_GetAvailableTimespans</span><span class="p">(</span>
+  <span class="n">ST_MakeEnvelope</span><span class="p">(</span><span class="o">-</span><span class="mi">74</span><span class="p">,</span> <span class="mi">41</span><span class="p">,</span> <span class="o">-</span><span class="mi">73</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">4326</span><span class="p">));</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
 
 <p>Obtain all timespans for total population (<code class="highlighter-rouge">us.census.acs.B01003001</code>).</p>
 
-<pre><code class="language-SQL">SELECT * FROM OBS_GetAvailableTimespans(
-  ST_MakeEnvelope(-74, 41, -73, 40, 4326), NULL, 'us.census.acs.B01003001')
-WHERE valid_numer IS True;
-</code></pre>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+</pre></td><td class="rouge-code"><pre><span class="k">SELECT</span> <span class="o">*</span> <span class="k">FROM</span> <span class="n">OBS_GetAvailableTimespans</span><span class="p">(</span>
+  <span class="n">ST_MakeEnvelope</span><span class="p">(</span><span class="o">-</span><span class="mi">74</span><span class="p">,</span> <span class="mi">41</span><span class="p">,</span> <span class="o">-</span><span class="mi">73</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">4326</span><span class="p">),</span> <span class="k">NULL</span><span class="p">,</span> <span class="s1">'us.census.acs.B01003001'</span><span class="p">)</span>
+<span class="k">WHERE</span> <span class="n">valid_numer</span> <span class="k">IS</span> <span class="k">True</span><span class="p">;</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
 
 <p>Obtain all timespans that work with US states (<code class="highlighter-rouge">us.census.tiger.state</code>)
 as a geometry.</p>
 
-<pre><code class="language-SQL">SELECT * FROM OBS_GetAvailableTimespans(
-  ST_MakeEnvelope(-74, 41, -73, 40, 4326), NULL, NULL, NULL, 'us.census.tiger.state')
-WHERE valid_geom IS True;
-</code></pre>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+</pre></td><td class="rouge-code"><pre><span class="k">SELECT</span> <span class="o">*</span> <span class="k">FROM</span> <span class="n">OBS_GetAvailableTimespans</span><span class="p">(</span>
+  <span class="n">ST_MakeEnvelope</span><span class="p">(</span><span class="o">-</span><span class="mi">74</span><span class="p">,</span> <span class="mi">41</span><span class="p">,</span> <span class="o">-</span><span class="mi">73</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">4326</span><span class="p">),</span> <span class="k">NULL</span><span class="p">,</span> <span class="k">NULL</span><span class="p">,</span> <span class="k">NULL</span><span class="p">,</span> <span class="s1">'us.census.tiger.state'</span><span class="p">)</span>
+<span class="k">WHERE</span> <span class="n">valid_geom</span> <span class="k">IS</span> <span class="k">True</span><span class="p">;</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
 
-
-  	
+      
+        </div>
+    <div class="console-block u-tspace--24  js-imported-code"></div>
   </div>
 
+  </div>
+
+  <!-- CONSOLE -->
+  <div class="console desktop" id="console">
+  </div>
 </div>
 
    <a href="https://cartohq.typeform.com/to/mH6RRl" class="typeform-share button-feedback" data-mode="popup" target="_blank">
@@ -3090,7 +3366,7 @@ WHERE valid_geom IS True;
 
     <script src="/documentation/js/hangaralpha.10e1eafe.js"></script>
 
-    <script src="/documentation/js/main-uiHandle.d6998b0f.js"></script>
+    <script src="/documentation/js/main-uiHandle.6e93e470.js"></script>
 
   </body>
 

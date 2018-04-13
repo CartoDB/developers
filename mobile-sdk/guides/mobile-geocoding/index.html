@@ -19,13 +19,13 @@
   
   
 
-  <meta name="description" content="In layman’s terms, geocoding is when you enter an address (text) and the output is latitude/longitude or geometric shape describing the identity (polygon of the building, for example).">
-  <link rel="stylesheet" href="/documentation/css/main.11fd71ff.css">
+  <meta name="description" content="Terms:">
+  <link rel="stylesheet" href="/documentation/css/main.aa93ebc3.css">
   <link rel="canonical" href="https://carto.com/documentation/mobile-sdk/guides/mobile-geocoding/">
   <link rel="alternate" type="application/rss+xml" title="Documentation — CARTO" href="https://carto.com/documentation/feed.xml">
 
   <meta property="og:title" content="Mobile SDK - Mobile geocoding — Documentation — CARTO"/>
-  <meta property="og:description" content="In layman’s terms, geocoding is when you enter an address (text) and the output is latitude/longitude or geometric shape describing the identity (polygon of the building, for example).">
+  <meta property="og:description" content="Terms:">
   <meta property="og:type" content="website"/>
   <meta property="og:url" content="https://carto.com/documentation/mobile-sdk/guides/mobile-geocoding/"/>
 <!--   <meta property="og:image" content="/documentation/img/carto-icon.png"/> -->
@@ -589,7 +589,7 @@
         
             <li class="u-vspace--16">
                 
-                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/data-sources/">Data sources</a>
+                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/map-view/">Map view</a>
             </li>
         
         
@@ -597,7 +597,7 @@
         
             <li class="u-vspace--16">
                 
-                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/vector-elements/">Vector elements</a>
+                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/layers-and-data-sources/">Layers and data sources</a>
             </li>
         
         
@@ -605,7 +605,15 @@
         
             <li class="u-vspace--16">
                 
-                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/map-listeners/">Map listeners</a>
+                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/vector-objects-on-map/">Vector objects on map</a>
+            </li>
+        
+        
+        
+        
+            <li class="u-vspace--16">
+                
+                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/offline-maps/">Offline maps</a>
             </li>
         
         
@@ -645,14 +653,6 @@
         
             <li class="u-vspace--16">
                 
-                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/custom-offline-data/">Custom offline data</a>
-            </li>
-        
-        
-        
-        
-            <li class="u-vspace--16">
-                
                 <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/clustering/">Clustering</a>
             </li>
         
@@ -677,6 +677,14 @@
         
             <li class="u-vspace--16">
                 
+                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/performance-enhancements/">Performance enhancements</a>
+            </li>
+        
+        
+        
+        
+            <li class="u-vspace--16">
+                
                 <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/API-keys/">Api keys</a>
             </li>
         
@@ -691,84 +699,56 @@
                   <div class="grid-cell grid-cell--noPadding grid-cell--col12 grid-cell--col12--tablet  u-vspace--32">
                     <h2 id="mobile-geocoding">Mobile Geocoding</h2>
 
-<p><strong>Geocoding</strong> is the process of transforming textual address to a location or a geographic identity.
-<strong>Reverse geocoding</strong> converts geographic coordinates to a description of a location, usually the name of a place or an addressable location.</p>
+<p>Terms:</p>
 
-<p>In layman’s terms, geocoding is when you enter an address (text) and the output is latitude/longitude or geometric shape describing the identity (polygon of the building, for example).
-Reverse geocoding is when you click on the map and it finds a nearby address, or point of interest.</p>
+<ul>
+  <li><strong>Geocoding</strong> is the process of transforming textual address to a location or a geographic identity, basically same as <strong>Address Search</strong></li>
+  <li><strong>Reverse geocoding</strong> converts geographic location coordinates back to an address.</li>
+</ul>
 
-<p>CARTO Mobile SDK supports both geocoding and reverse geocoding and is available in both online and offline modes.
-Offline geocoding requires that you install an offline data package 
-(usually through <strong>Package Manager</strong>) on your local device.</p>
+<p>CARTO Mobile SDK supports both geocoding and reverse geocoding and both are available in online and offline modes. Offline geocoding requires that you download special offline data package through <strong>Package Manager</strong>, see chapter above for more about this.</p>
 
 <p>Mobile SDK supports the following geocoding features:</p>
 
 <ul>
   <li>Free-form text input. A specific order of the address components is not assumed.</li>
-  <li>Autocomplete support, get geocoding results while typing.</li>
+  <li>Autocomplete support, get results while typing.</li>
   <li>Location bias for geocoding. SDK will prefer the addresses close to specified location.</li>
   <li>Localization of addresses. The geocoding addresses will be returned in specified language, if possible.</li>
 </ul>
 
-<h3 id="existing-samples">Existing Samples</h3>
-
-<p>For minimal geocoding implementation, use our sample app code for different mobile platforms. You can add this sample code to your mobile project.</p>
-
-<ul>
-  <li>iOS:
-    <ul>
-      <li><a href="https://github.com/CartoDB/mobile-ios-samples">Sample app repository</a></li>
-      <li><a href="https://github.com/CartoDB/mobile-ios-samples/blob/master/AdvancedMap.Objective-C/AdvancedMap/BaseGeocodingController.m"><code class="highlighter-rouge">BaseGeocodingController.m</code></a></li>
-    </ul>
-  </li>
-  <li>Android:
-    <ul>
-      <li><a href="https://github.com/CartoDB/mobile-android-samples">Sample app repository</a></li>
-      <li><a href="https://github.com/CartoDB/mobile-android-samples/blob/master/AdvancedMapAndroid/app/src/main/java/com/carto/advancedmap/sections/geocoding/base/BaseGeocodingActivity.java"><code class="highlighter-rouge">BaseGeocodingActivity.java</code></a></li>
-    </ul>
-  </li>
-  <li>Xamarin (Android, iOS):
-    <ul>
-      <li><a href="https://github.com/CartoDB/mobile-dotnet-samples">Sample app repository</a></li>
-      <li><a href="https://github.com/CartoDB/mobile-dotnet-samples/blob/master/Shared/PackageManagerClient/Geocoding/Geocoding.cs"><code class="highlighter-rouge">Geocoding.cs</code></a></li>
-    </ul>
-  </li>
-</ul>
-
 <h3 id="online-geocoding">Online Geocoding</h3>
 
-<p>Online geocoding is available through multiple online service providers.
-SDK has built-in support for Mapbox, TomTom and Pelias (former MapZen) geocoders.
-For all these services you need to get a token or an API key from the service
-provider. For example, if you plan to use Mapbox service, sign up at <a href="https://www.mapbox.com/">https://www.mapbox.com/</a> to obtain your token.</p>
+<p>CARTO Online geocoding is an API wrapper to external online service provider. CARTO does not currently provide own service, so SDK has built-in support for <strong>Mapbox</strong>, <strong>TomTom</strong> and <strong>Pelias</strong> (former MapZen) online geocoding APIs. For all these services you need either a token or an API key from the service provider, or you can use <strong>custom URL</strong> to connect to your on-premises instance.</p>
 
-<p>The following sample uses Mapbox service, but TomTom and Pelias services can be
-used instead by replacing <code class="highlighter-rouge">MapBoxOnlineGeocodingService</code> with <code class="highlighter-rouge">PeliasOnlineGeocodingService</code> or <code class="highlighter-rouge">TomTomOnlineGeocodingService</code>.</p>
+<p>The following sample uses TomTom service, but Mapbox and Pelias services can be used instead by replacing <code class="highlighter-rouge">TomTomOnlineGeocodingService</code> with <code class="highlighter-rouge">PeliasOnlineGeocodingService</code> or <code class="highlighter-rouge">MapboxOnlineGeocodingService</code>.</p>
 
-<p>Implement online geocoding to initialize the service, create the request, and calculate addresses:</p>
+<p>The resulting <code class="highlighter-rouge">GeocodingResultVector</code> is just a list of results, you can loop through it as you would with any other list. From your <code class="highlighter-rouge">GeocodingResult</code> objects, you can find <code class="highlighter-rouge">name</code>, <code class="highlighter-rouge">locality</code>, <code class="highlighter-rouge">country</code> etc. properties and display them to the user.</p>
 
-<div class="js-TabPanes">
-  <ul class="Tabs">
-    <li class="Tab js-Tabpanes-navItem--lang is-active">
-      <a href="#/0" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--java">Java</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/1" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--csharp">C#</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/2" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--objective-c">Objective-C</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/3" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--swift">Swift</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/3" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--kotlin">Kotlin</a>
-    </li>
-  </ul>
+<p><strong>Note:</strong> As the service is making web requests, then you should NOT call <code class="highlighter-rouge">CalculateAddresses</code> from your UI thread.</p>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--java is-active">
+<div class="js-tabs-mobilesdk">
+   <ul class="tab-navigation">
+     <li class="tab-navigationItem">
+       <a href="#tab-java">Java</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-csharp">C#</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-objectivec">Objective-C</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-swift">Swift</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-kotlin">Kotlin</a>
+     </li>
+   </ul>
+
+  <div id="tab-java">
     <figure class="highlight"><pre><code class="language-java" data-lang="java">  
-    <span class="n">MapBoxOnlineGeocodingService</span> <span class="n">service</span> <span class="o">=</span> <span class="k">new</span> <span class="n">MapBoxOnlineGeocodingService</span><span class="o">(</span><span class="s">"&lt;your-mapbox-token&gt;"</span><span class="o">);</span>
+    <span class="n">TomTomOnlineGeocodingService</span> <span class="n">service</span> <span class="o">=</span> <span class="k">new</span> <span class="n">TomTomOnlineGeocodingService</span><span class="o">(</span><span class="s">"&lt;your-tomtom-key&gt;"</span><span class="o">);</span>
     <span class="n">GeocodingRequest</span> <span class="n">request</span> <span class="o">=</span> <span class="k">new</span> <span class="n">GeocodingRequest</span><span class="o">(</span><span class="n">mapView</span><span class="o">.</span><span class="na">getOptions</span><span class="o">().</span><span class="na">getBaseProjection</span><span class="o">(),</span> <span class="s">"Fifth Avenue, New York"</span><span class="o">);</span>
 
     <span class="c1">// Note: Geocoding is a complicated process and should not be done on the main thread</span>
@@ -777,8 +757,8 @@ used instead by replacing <code class="highlighter-rouge">MapBoxOnlineGeocodingS
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--csharp">
-    <figure class="highlight"><pre><code class="language-csharp" data-lang="csharp">    <span class="kt">var</span> <span class="n">service</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">MapBoxOnlineGeocodingService</span><span class="p">(</span><span class="s">"&lt;your-mapbox-token&gt;"</span><span class="p">);</span>
+  <div id="tab-csharp">
+    <figure class="highlight"><pre><code class="language-csharp" data-lang="csharp">    <span class="kt">var</span> <span class="n">service</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">TomTomOnlineGeocodingService</span><span class="p">(</span><span class="s">"&lt;your-tomtom-key&gt;"</span><span class="p">);</span>
     <span class="kt">var</span> <span class="n">request</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">GeocodingRequest</span><span class="p">(</span><span class="n">mapView</span><span class="p">.</span><span class="n">Options</span><span class="p">.</span><span class="n">BaseProjection</span><span class="p">,</span> <span class="s">"Fifth Avenue, New York"</span><span class="p">);</span>
 
     <span class="c1">// Note: Geocoding is a complicated process and should not be done on the main thread</span>
@@ -787,9 +767,9 @@ used instead by replacing <code class="highlighter-rouge">MapBoxOnlineGeocodingS
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--objective-c">
+  <div id="tab-objectivec">
     <figure class="highlight"><pre><code class="language-objc" data-lang="objc">  
-    <span class="n">NTMapBoxOnlineGeocodingService</span><span class="o">*</span> <span class="n">service</span> <span class="o">=</span> <span class="p">[[</span><span class="n">NTMapBoxOnlineGeocodingService</span> <span class="nf">alloc</span><span class="p">]</span> <span class="nf">initWithApiKey</span><span class="p">:</span><span class="s">@"&lt;your-mapbox-key&gt;"</span><span class="p">];</span>
+    <span class="n">NTTomTomOnlineGeocodingService</span><span class="o">*</span> <span class="n">service</span> <span class="o">=</span> <span class="p">[[</span><span class="n">NTTomTomOnlineGeocodingService</span> <span class="nf">alloc</span><span class="p">]</span> <span class="nf">initWithApiKey</span><span class="p">:</span><span class="s">@"&lt;your-tomtom-key&gt;"</span><span class="p">];</span>
     <span class="n">NTProjection</span><span class="o">*</span> <span class="n">projection</span> <span class="o">=</span> <span class="p">[[</span><span class="n">self</span><span class="p">.</span><span class="n">mapView</span> <span class="nf">getOptions</span><span class="p">]</span> <span class="nf">getBaseProjection</span><span class="p">];</span>
     <span class="n">NTGeocodingRequest</span><span class="o">*</span> <span class="n">request</span> <span class="o">=</span> <span class="p">[[</span><span class="n">NTGeocodingRequest</span> <span class="nf">alloc</span><span class="p">]</span> <span class="nf">initWithProjection</span><span class="p">:</span><span class="n">projection</span> <span class="nf">query</span><span class="p">:</span><span class="s">@"text"</span><span class="p">];</span>
 
@@ -799,9 +779,9 @@ used instead by replacing <code class="highlighter-rouge">MapBoxOnlineGeocodingS
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--swift">
+  <div id="tab-swift">
     <figure class="highlight"><pre><code class="language-swift" data-lang="swift">  
-    <span class="k">let</span> <span class="nv">service</span> <span class="o">=</span> <span class="kt">NTMapBoxOnlineGeocodingService</span><span class="p">(</span><span class="nv">apiKey</span><span class="p">:</span> <span class="s">"&lt;your-mapbox-key&gt;"</span><span class="p">)</span>
+    <span class="k">let</span> <span class="nv">service</span> <span class="o">=</span> <span class="kt">NTTomTomOnlineGeocodingService</span><span class="p">(</span><span class="nv">apiKey</span><span class="p">:</span> <span class="s">"&lt;your-tomtom-key&gt;"</span><span class="p">)</span>
     <span class="k">let</span> <span class="nv">request</span> <span class="o">=</span> <span class="kt">NTGeocodingRequest</span><span class="p">(</span><span class="nv">projection</span><span class="p">:</span> <span class="k">self</span><span class="o">.</span><span class="n">contentView</span><span class="o">.</span><span class="n">map</span><span class="o">.</span><span class="nf">getOptions</span><span class="p">()</span><span class="o">.</span><span class="nf">getBaseProjection</span><span class="p">(),</span> <span class="nv">query</span><span class="p">:</span> <span class="s">"Fifth Avenue, New York"</span><span class="p">)</span>
 
     <span class="c1">// Note: Geocoding is a complicated process and should not be done on the main thread</span>
@@ -810,8 +790,8 @@ used instead by replacing <code class="highlighter-rouge">MapBoxOnlineGeocodingS
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--kotlin">
-    <figure class="highlight"><pre><code class="language-kotlin" data-lang="kotlin">    <span class="kd">val</span> <span class="py">service</span> <span class="p">=</span> <span class="n">MapBoxOnlineGeocodingService</span><span class="p">(</span><span class="s">"&lt;your-mapbox-token&gt;"</span><span class="p">)</span>
+  <div id="tab-kotlin">
+    <figure class="highlight"><pre><code class="language-kotlin" data-lang="kotlin">    <span class="kd">val</span> <span class="py">service</span> <span class="p">=</span> <span class="n">TomTomOnlineGeocodingService</span><span class="p">(</span><span class="s">"&lt;your-tomtom-key&gt;"</span><span class="p">)</span>
     <span class="kd">val</span> <span class="py">request</span> <span class="p">=</span> <span class="n">GeocodingRequest</span><span class="p">(</span><span class="n">map</span><span class="p">.</span><span class="n">options</span><span class="p">.</span><span class="n">baseProjection</span><span class="p">,</span> <span class="s">"Fifth Avenue, New York"</span><span class="p">)</span>
 
     <span class="c1">// Note: Geocoding is a complicated process and should not be done on the main thread</span>
@@ -821,42 +801,37 @@ used instead by replacing <code class="highlighter-rouge">MapBoxOnlineGeocodingS
   </div>
 </div>
 
-<p><code class="highlighter-rouge">GeocodingResultVector</code> is just a list of results, you can loop through it as you would with any other list.</p>
-
-<p>From your <code class="highlighter-rouge">GeocodingResult</code> objects, you can simply access <code class="highlighter-rouge">name</code>, <code class="highlighter-rouge">locality</code>, <code class="highlighter-rouge">country</code> etc. properties and display them to the user.</p>
-
 <h3 id="reverse-geocoding">Reverse Geocoding</h3>
 
-<p>Like online geocoding, online reverse geocoding is available through multiple online service providers.
-SDK has built-in support for Mapbox, TomTom and Pelias (former MapZen) reverse geocoders.</p>
+<p>Like online geocoding, online reverse geocoding is available through multiple online service providers. SDK has built-in support for Mapbox, TomTom and Pelias (former MapZen) reverse geocoders.</p>
 
-<p>For all these services you need to get a token or an API key from the service
-provider.</p>
+<p>For these services you need to get a token or an API key from the service provider, or use custom URL as optional method for on-premises servers.</p>
 
-<p>The following sample uses Mapbox service, but TomTom and Pelias services can be
-used instead by replacing <code class="highlighter-rouge">MapBoxOnlineReverseGeocodingService</code> with <code class="highlighter-rouge">PeliasOnlineReverseGeocodingService</code> or <code class="highlighter-rouge">TomTomOnlineReverseGeocodingService</code>.</p>
+<p>The following sample uses TomTom service, but Mapbox and Pelias services can be used instead by replacing <code class="highlighter-rouge">TomTomOnlineReverseGeocodingService</code> with <code class="highlighter-rouge">PeliasOnlineReverseGeocodingService</code> or <code class="highlighter-rouge">MapboxOnlineReverseGeocodingService</code>.</p>
 
-<div class="js-TabPanes">
-  <ul class="Tabs">
-    <li class="Tab js-Tabpanes-navItem--lang is-active">
-      <a href="#/0" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--java">Java</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/1" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--csharp">C#</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/2" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--objective-c">Objective-C</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/3" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--swift">Swift</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/3" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--kotlin">Kotlin</a>
-    </li>
-  </ul>
+<p><strong>Note:</strong> As the service is making web requests, then you should NOT call <code class="highlighter-rouge">CalculateAddresses</code> from your UI thread.</p>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--java is-active">
-    <figure class="highlight"><pre><code class="language-java" data-lang="java">    <span class="n">ReverseGeocodingService</span> <span class="n">service</span> <span class="o">=</span> <span class="k">new</span> <span class="n">MapBoxOnlineReverseGeocodingService</span><span class="o">(</span><span class="s">"&lt;your-mapbox-token&gt;"</span><span class="o">);</span>
+<div class="js-tabs-mobilesdk">
+   <ul class="tab-navigation">
+     <li class="tab-navigationItem">
+       <a href="#tab-java">Java</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-csharp">C#</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-objectivec">Objective-C</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-swift">Swift</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-kotlin">Kotlin</a>
+     </li>
+   </ul>
+
+  <div id="tab-java">
+    <figure class="highlight"><pre><code class="language-java" data-lang="java">    <span class="n">ReverseGeocodingService</span> <span class="n">service</span> <span class="o">=</span> <span class="k">new</span> <span class="n">TomTomOnlineReverseGeocodingService</span><span class="o">(</span><span class="s">"&lt;your-tomtom-token&gt;"</span><span class="o">);</span>
 
     <span class="c1">// Center of New York. Reverse Geocoding these coordinates will find City Hall Park</span>
     <span class="n">MapPos</span> <span class="n">newYork</span> <span class="o">=</span> <span class="n">projection</span><span class="o">.</span><span class="na">fromLatLong</span><span class="o">(</span><span class="mf">40.7128</span><span class="o">,</span> <span class="o">-</span><span class="mf">74.0059</span><span class="o">);</span>
@@ -870,8 +845,8 @@ used instead by replacing <code class="highlighter-rouge">MapBoxOnlineReverseGeo
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--csharp">
-    <figure class="highlight"><pre><code class="language-csharp" data-lang="csharp">    <span class="kt">var</span> <span class="n">service</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">MapBoxOnlineReverseGeocodingService</span><span class="p">(</span><span class="s">"&lt;your-mapbox-token&gt;"</span><span class="p">);</span>
+  <div id="tab-csharp">
+    <figure class="highlight"><pre><code class="language-csharp" data-lang="csharp">    <span class="kt">var</span> <span class="n">service</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">TomTomOnlineReverseGeocodingService</span><span class="p">(</span><span class="s">"&lt;your-tomtom-token&gt;"</span><span class="p">);</span>
 
     <span class="c1">// Center of New York. Reverse Geocoding these coordinates will find City Hall Park</span>
     <span class="n">MapPos</span> <span class="n">newYork</span> <span class="p">=</span> <span class="n">projection</span><span class="p">.</span><span class="nf">FromLatLong</span><span class="p">(</span><span class="m">40.7128</span><span class="p">,</span> <span class="p">-</span><span class="m">74.0059</span><span class="p">);</span>
@@ -885,8 +860,8 @@ used instead by replacing <code class="highlighter-rouge">MapBoxOnlineReverseGeo
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--objective-c">
-    <figure class="highlight"><pre><code class="language-objc" data-lang="objc">    <span class="n">NTReverseGeocodingService</span><span class="o">*</span> <span class="n">service</span> <span class="o">=</span> <span class="p">[[</span><span class="n">NTMapBoxOnlineReverseGeocodingService</span> <span class="nf">alloc</span><span class="p">]</span> <span class="nf">initWithApiKey</span><span class="p">:</span><span class="s">@"&lt;mapbox-token&gt;"</span><span class="p">];</span>
+  <div id="tab-objectivec">
+    <figure class="highlight"><pre><code class="language-objc" data-lang="objc">    <span class="n">NTReverseGeocodingService</span><span class="o">*</span> <span class="n">service</span> <span class="o">=</span> <span class="p">[[</span><span class="n">NTTomTomOnlineReverseGeocodingService</span> <span class="nf">alloc</span><span class="p">]</span> <span class="nf">initWithApiKey</span><span class="p">:</span><span class="s">@"&lt;your-tomtom-key&gt;"</span><span class="p">];</span>
 
     <span class="c1">// Center of New York. Reverse Geocoding these coordinates will find City Hall Park</span>
     <span class="n">NTMapPos</span><span class="o">*</span> <span class="n">newYork</span> <span class="o">=</span> <span class="p">[</span><span class="n">projection</span> <span class="nf">fromLat</span><span class="p">:</span><span class="mi">40</span><span class="p">.</span><span class="mi">7128</span> <span class="nf">lng</span><span class="p">:</span><span class="o">-</span><span class="mi">74</span><span class="p">.</span><span class="mo">005</span><span class="mi">9</span><span class="p">];</span>
@@ -900,8 +875,8 @@ used instead by replacing <code class="highlighter-rouge">MapBoxOnlineReverseGeo
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--swift">
-    <figure class="highlight"><pre><code class="language-swift" data-lang="swift">    <span class="k">let</span> <span class="nv">service</span> <span class="o">=</span> <span class="kt">NTMapBoxOnlineReverseGeocodingService</span><span class="p">(</span><span class="nv">apiKey</span><span class="p">:</span> <span class="s">"&lt;your-mapbox-token&gt;"</span><span class="p">)</span>
+  <div id="tab-swift">
+    <figure class="highlight"><pre><code class="language-swift" data-lang="swift">    <span class="k">let</span> <span class="nv">service</span> <span class="o">=</span> <span class="kt">NTTomTomOnlineReverseGeocodingService</span><span class="p">(</span><span class="nv">apiKey</span><span class="p">:</span> <span class="s">"&lt;your-tomtom-key&gt;"</span><span class="p">)</span>
 
     <span class="c1">// Center of New York. Reverse Geocoding these coordinates will find City Hall Park</span>
     <span class="k">let</span> <span class="nv">newYork</span> <span class="o">=</span> <span class="n">projection</span><span class="o">.</span><span class="nf">fromLat</span><span class="p">(</span><span class="mf">40.7128</span><span class="p">,</span> <span class="nv">lng</span><span class="p">:</span> <span class="o">-</span><span class="mf">74.0059</span><span class="p">)</span>
@@ -915,8 +890,8 @@ used instead by replacing <code class="highlighter-rouge">MapBoxOnlineReverseGeo
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--kotlin">
-    <figure class="highlight"><pre><code class="language-kotlin" data-lang="kotlin">    <span class="kd">val</span> <span class="py">service</span> <span class="p">=</span> <span class="n">MapBoxOnlineReverseGeocodingService</span><span class="p">(</span><span class="s">"&lt;your-mapbox-token&gt;"</span><span class="p">)</span>
+  <div id="tab-kotlin">
+    <figure class="highlight"><pre><code class="language-kotlin" data-lang="kotlin">    <span class="kd">val</span> <span class="py">service</span> <span class="p">=</span> <span class="n">TomTomOnlineReverseGeocodingService</span><span class="p">(</span><span class="s">"&lt;your-tomtom-key&gt;"</span><span class="p">)</span>
 
     <span class="c1">// Center of New York. Reverse Geocoding these coordinates will find City Hall Park</span>
     <span class="kd">val</span> <span class="py">newYork</span> <span class="p">=</span> <span class="n">contentView</span><span class="o">?.</span><span class="n">projection</span><span class="o">?.</span><span class="n">fromLatLong</span><span class="p">(</span><span class="m">40.7128</span><span class="p">,</span> <span class="p">-</span><span class="m">74.0059</span><span class="p">)</span>
@@ -933,54 +908,57 @@ used instead by replacing <code class="highlighter-rouge">MapBoxOnlineReverseGeo
 
 <h3 id="offline-geocoding">Offline Geocoding</h3>
 
-<p>CARTO Mobile SDK also supports offline geocoding and reverse geocoding, In order to geocode offline, you must first download the required country packages. You will not be able to geocode without data!</p>
+<p>CARTO Mobile SDK also supports offline geocoding and reverse geocoding, In order to geocode offline, you must first download the required country geocoding data packages.</p>
+
+<p><strong>Note:</strong> You will not be able to geocode without downloaded data packages, and the geocoding packages are different from Offline Map packages, do not mix them up !</p>
 
 <p>The list of country packages for geocoding is the same as other offline maps. See <a href="https://github.com/CartoDB/mobile-sdk/wiki/List-of-Offline-map-packages">Offline Map Packages</a> for the full list of offline packages. The download size of an offline geocoding package is somewhat smaller (10-40%) than the size of the corresponding offline map package.</p>
 
-<p>Offline geocoding requires a more complicated preparation of your offline map packages, listener events, package initialization, and geocoding calculation parameters.</p>
+<p>First, you need to initialize a package manager and a listener to download packages, and then download package for the country what you need. See <strong>PackageManager page</strong> above to find more about offline packages. If relevant package(s) are downloaded and (reverse) geocoding service is ready, you can start geocoding:</p>
 
-<p>First, you need to initialize a package manager and a listener to download packages. See <a href="/docs/carto-engine/mobile-sdk/packagemanager/">PackageManager</a> documentation to find more about offline packages.</p>
+<p>Use your <code class="highlighter-rouge">PackageManager</code> within <code class="highlighter-rouge">PackageManagerReverseGeocodingService</code> or <code class="highlighter-rouge">PackageManagerGeocodingService</code> as given in sample below. Then define the <code class="highlighter-rouge">GeocodingRequest</code> and start geocoding using service’s <code class="highlighter-rouge">calculateAddresses</code> and read response as <code class="highlighter-rouge">GeocodingResult</code>, just as in Online Geocoding and Reverse Geocoding samples above.</p>
 
-<p>If relevant packages are downloaded and (reverse) geocoding service is ready, you can start geocoding:</p>
+<div class="js-tabs-mobilesdk">
+   <ul class="tab-navigation">
+     <li class="tab-navigationItem">
+       <a href="#tab-java">Java</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-csharp">C#</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-objectivec">Objective-C</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-swift">Swift</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-kotlin">Kotlin</a>
+     </li>
+   </ul>
 
-<p>Create a <code class="highlighter-rouge">PackageManager</code> and <code class="highlighter-rouge">PackageManagerReverseGeocodingService</code> or <code class="highlighter-rouge">PackageManagerGeocodingService</code>. Then define the <code class="highlighter-rouge">GeocodingRequest</code> with at least two points. Start geocoding with the service and read response as <code class="highlighter-rouge">GeocodingResult</code>:</p>
-
-<div class="js-TabPanes">
-  <ul class="Tabs">
-    <li class="Tab js-Tabpanes-navItem--lang is-active">
-      <a href="#/0" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--java">Java</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/1" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--csharp">C#</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/2" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--objective-c">Objective-C</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/3" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--swift">Swift</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/3" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--kotlin">Kotlin</a>
-    </li>
-  </ul>
-
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--java is-active">
+  <div id="tab-java">
     <figure class="highlight"><pre><code class="language-java" data-lang="java">    <span class="c1">// Note: Provide an absolute path for your geocoding package folder</span>
     <span class="n">CartoPackageManager</span> <span class="n">packageManager</span> <span class="o">=</span> <span class="k">new</span> <span class="n">CartoPackageManager</span><span class="o">(</span><span class="s">"geocoding:carto.streets"</span><span class="o">,</span> <span class="s">"folder/geocodingpackages"</span><span class="o">);</span>
+    <span class="o">...</span>
+    <span class="c1">// Now define also PackageManagerListener and download your selected package or map area, wait via listener until it is downloaded!</span>
+
 
     <span class="c1">// Geocoding service</span>
-    <span class="n">PackageManagerGeocodingService</span> <span class="n">service</span> <span class="o">=</span> <span class="k">new</span> <span class="n">PackageManagerGeocodingService</span><span class="o">(</span><span class="n">manager</span><span class="o">);</span>
+    <span class="n">PackageManagerGeocodingService</span> <span class="n">service</span> <span class="o">=</span> <span class="k">new</span> <span class="n">PackageManagerGeocodingService</span><span class="o">(</span><span class="n">packageManager</span><span class="o">);</span>
 
     <span class="c1">// Reverse geocoding service</span>
-    <span class="n">PackageManagerReverseGeocodingService</span> <span class="n">service</span> <span class="o">=</span> <span class="k">new</span> <span class="n">PackageManagerReverseGeocodingService</span><span class="o">(</span><span class="n">manager</span><span class="o">);</span>
+    <span class="n">PackageManagerReverseGeocodingService</span> <span class="n">service</span> <span class="o">=</span> <span class="k">new</span> <span class="n">PackageManagerReverseGeocodingService</span><span class="o">(</span><span class="n">packageManager</span><span class="o">);</span>
 
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--csharp">
+  <div id="tab-csharp">
     <figure class="highlight"><pre><code class="language-csharp" data-lang="csharp">  
     <span class="c1">// Note: Provide an absolute path for your geocoding package folder</span>
     <span class="kt">var</span> <span class="n">packageManager</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">CartoPackageManager</span><span class="p">(</span><span class="s">"geocoding:carto.streets"</span><span class="p">,</span> <span class="s">"folder/geocodingpackages"</span><span class="p">);</span>
+    <span class="p">...</span>
+    <span class="c1">// Now define also PackageManagerListener and download your selected package or map area, wait via listener until it is downloaded!</span>
 
     <span class="c1">// Geocoding service</span>
     <span class="kt">var</span> <span class="n">service</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">PackageManagerGeocodingService</span><span class="p">(</span><span class="n">packageManager</span><span class="p">);</span>
@@ -991,9 +969,11 @@ used instead by replacing <code class="highlighter-rouge">MapBoxOnlineReverseGeo
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--objective-c">
+  <div id="tab-objectivec">
     <figure class="highlight"><pre><code class="language-objc" data-lang="objc">    <span class="c1">// Note: Provide an absolute path for your geocoding package folder</span>
     <span class="n">NTCartoPackageManager</span><span class="o">*</span> <span class="n">packageManager</span> <span class="o">=</span> <span class="p">[[</span><span class="n">NTCartoPackageManager</span> <span class="nf">alloc</span><span class="p">]</span> <span class="nf">initWithSource</span><span class="p">:</span><span class="s">@"geocoding:carto.streets"</span> <span class="nf">dataFolder</span><span class="p">:</span><span class="s">@"folder/geocodingpackages"</span><span class="p">];</span>
+    <span class="p">...</span>
+    <span class="c1">// Now define also PackageManagerListener and download your selected package or map area, wait via listener until it is downloaded!</span>
 
     <span class="c1">// Geocoding service</span>
     <span class="n">NTPackageManagerGeocodingService</span><span class="o">*</span> <span class="n">service</span> <span class="o">=</span> <span class="p">[[</span><span class="n">NTPackageManagerGeocodingService</span> <span class="nf">alloc</span><span class="p">]</span> <span class="nf">initWithPackageManager</span><span class="p">:</span><span class="n">self</span><span class="p">.</span><span class="n">packageManager</span><span class="p">];</span>
@@ -1004,10 +984,12 @@ used instead by replacing <code class="highlighter-rouge">MapBoxOnlineReverseGeo
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--swift">
+  <div id="tab-swift">
     <figure class="highlight"><pre><code class="language-swift" data-lang="swift">  
     <span class="c1">// Note: Provide an absolute path for your geocoding package folder</span>
     <span class="k">let</span> <span class="nv">packageManager</span> <span class="o">=</span> <span class="kt">NTCartoPackageManager</span><span class="p">(</span><span class="nv">source</span><span class="p">:</span> <span class="s">"geocoding:carto.streets"</span><span class="p">,</span> <span class="nv">dataFolder</span><span class="p">:</span> <span class="s">"folder/geocodingpackages"</span><span class="p">)</span>
+    <span class="o">...</span>
+    <span class="c1">// Now define also PackageManagerListener and download your selected package or map area, wait via listener until it is downloaded!</span>
 
     <span class="c1">// Geocoding service</span>
     <span class="k">let</span> <span class="nv">service</span> <span class="o">=</span> <span class="kt">NTPackageManagerGeocodingService</span><span class="p">(</span><span class="nv">packageManager</span><span class="p">:</span> <span class="n">packageManager</span><span class="p">)</span>
@@ -1018,9 +1000,11 @@ used instead by replacing <code class="highlighter-rouge">MapBoxOnlineReverseGeo
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--kotlin">
+  <div id="tab-kotlin">
     <figure class="highlight"><pre><code class="language-kotlin" data-lang="kotlin">    <span class="c1">// Note: Provide an absolute path for your geocoding package folder</span>
     <span class="kd">val</span> <span class="py">packageManager</span> <span class="p">=</span> <span class="n">CartoPackageManager</span><span class="p">(</span><span class="s">"geocoding:carto.streets"</span><span class="p">,</span> <span class="s">"folder/geocodingpackages"</span><span class="p">)</span>
+    <span class="o">..</span><span class="p">.</span>
+    <span class="c1">// Now define also PackageManagerListener and download your selected package or map area, wait via listener until it is downloaded!</span>
 
     <span class="c1">// Geocoding service</span>
     <span class="kd">val</span> <span class="py">service</span> <span class="p">=</span> <span class="n">PackageManagerGeocodingService</span><span class="p">(</span><span class="n">packageManager</span><span class="p">)</span>
@@ -1032,371 +1016,6 @@ used instead by replacing <code class="highlighter-rouge">MapBoxOnlineReverseGeo
   </div>
 </div>
 
-<p>… Lastly, simply call <code class="highlighter-rouge">calculateAddresses</code> with the appropriate arguments, as presented in our online geocoding sample.</p>
-
-<h3 id="parsing-results">Parsing Results</h3>
-
-<p>The following example displays how to parse your <code class="highlighter-rouge">GeocodingResult</code> into a readable string. This is only a suggestion, you can parse results however you prefer.</p>
-
-<div class="js-TabPanes">
-  <ul class="Tabs">
-    <li class="Tab js-Tabpanes-navItem--lang is-active">
-      <a href="#/0" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--java">Java</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/1" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--csharp">C#</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/2" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--objective-c">Objective-C</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/3" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--swift">Swift</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/3" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--kotlin">Kotlin</a>
-    </li>
-  </ul>
-
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--java is-active">
-    <figure class="highlight"><pre><code class="language-java" data-lang="java">  
-    <span class="kd">public</span> <span class="kd">class</span> <span class="nc">GeocodingUtils</span> <span class="o">{</span>
-
-        <span class="kd">public</span> <span class="kd">static</span> <span class="n">String</span> <span class="nf">getPrettyAddress</span><span class="o">(</span><span class="n">Address</span> <span class="n">address</span><span class="o">)</span> <span class="o">{</span>
-
-            <span class="n">String</span> <span class="n">string</span> <span class="o">=</span> <span class="s">""</span><span class="o">;</span>
-
-            <span class="k">if</span> <span class="o">(!</span><span class="n">address</span><span class="o">.</span><span class="na">getName</span><span class="o">().</span><span class="na">isEmpty</span><span class="o">())</span> <span class="o">{</span>
-                <span class="n">string</span> <span class="o">+=</span> <span class="n">address</span><span class="o">.</span><span class="na">getName</span><span class="o">();</span>
-            <span class="o">}</span>
-
-            <span class="k">if</span> <span class="o">(!</span><span class="n">address</span><span class="o">.</span><span class="na">getStreet</span><span class="o">().</span><span class="na">isEmpty</span><span class="o">())</span> <span class="o">{</span>
-                <span class="k">if</span> <span class="o">(</span><span class="n">string</span><span class="o">.</span><span class="na">length</span><span class="o">()</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="o">)</span> <span class="o">{</span>
-                    <span class="n">string</span> <span class="o">+=</span> <span class="s">", "</span><span class="o">;</span>
-                <span class="o">}</span>
-                <span class="n">string</span> <span class="o">+=</span> <span class="n">address</span><span class="o">.</span><span class="na">getStreet</span><span class="o">();</span>
-            <span class="o">}</span>
-
-            <span class="k">if</span> <span class="o">(!</span><span class="n">address</span><span class="o">.</span><span class="na">getHouseNumber</span><span class="o">().</span><span class="na">isEmpty</span><span class="o">())</span> <span class="o">{</span>
-                <span class="n">string</span> <span class="o">+=</span> <span class="s">" "</span> <span class="o">+</span> <span class="n">address</span><span class="o">.</span><span class="na">getHouseNumber</span><span class="o">();</span>
-            <span class="o">}</span>
-
-            <span class="k">if</span> <span class="o">(!</span><span class="n">address</span><span class="o">.</span><span class="na">getNeighbourhood</span><span class="o">().</span><span class="na">isEmpty</span><span class="o">())</span> <span class="o">{</span>
-                <span class="k">if</span> <span class="o">(</span><span class="n">string</span><span class="o">.</span><span class="na">length</span><span class="o">()</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="o">)</span> <span class="o">{</span>
-                    <span class="n">string</span> <span class="o">+=</span> <span class="s">", "</span><span class="o">;</span>
-                <span class="o">}</span>
-                <span class="n">string</span> <span class="o">+=</span> <span class="n">address</span><span class="o">.</span><span class="na">getNeighbourhood</span><span class="o">();</span>
-            <span class="o">}</span>
-
-            <span class="k">if</span> <span class="o">(!</span><span class="n">address</span><span class="o">.</span><span class="na">getLocality</span><span class="o">().</span><span class="na">isEmpty</span><span class="o">())</span> <span class="o">{</span>
-                <span class="k">if</span> <span class="o">(</span><span class="n">string</span><span class="o">.</span><span class="na">length</span><span class="o">()</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="o">)</span> <span class="o">{</span>
-                    <span class="n">string</span> <span class="o">+=</span> <span class="s">", "</span><span class="o">;</span>
-                <span class="o">}</span>
-                <span class="n">string</span> <span class="o">+=</span> <span class="n">address</span><span class="o">.</span><span class="na">getLocality</span><span class="o">();</span>
-            <span class="o">}</span>
-
-            <span class="k">if</span> <span class="o">(!</span><span class="n">address</span><span class="o">.</span><span class="na">getCounty</span><span class="o">().</span><span class="na">isEmpty</span><span class="o">())</span> <span class="o">{</span>
-                <span class="k">if</span> <span class="o">(</span><span class="n">string</span><span class="o">.</span><span class="na">length</span><span class="o">()</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="o">)</span> <span class="o">{</span>
-                    <span class="n">string</span> <span class="o">+=</span> <span class="s">", "</span><span class="o">;</span>
-                <span class="o">}</span>
-                <span class="n">string</span> <span class="o">+=</span> <span class="n">address</span><span class="o">.</span><span class="na">getCounty</span><span class="o">();</span>
-            <span class="o">}</span>
-
-            <span class="k">if</span> <span class="o">(!</span><span class="n">address</span><span class="o">.</span><span class="na">getRegion</span><span class="o">().</span><span class="na">isEmpty</span><span class="o">())</span> <span class="o">{</span>
-                <span class="k">if</span> <span class="o">(</span><span class="n">string</span><span class="o">.</span><span class="na">length</span><span class="o">()</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="o">)</span> <span class="o">{</span>
-                    <span class="n">string</span> <span class="o">+=</span> <span class="s">", "</span><span class="o">;</span>
-                <span class="o">}</span>
-                <span class="n">string</span> <span class="o">+=</span> <span class="n">address</span><span class="o">.</span><span class="na">getRegion</span><span class="o">();</span>
-            <span class="o">}</span>
-
-            <span class="k">if</span> <span class="o">(!</span><span class="n">address</span><span class="o">.</span><span class="na">getCountry</span><span class="o">().</span><span class="na">isEmpty</span><span class="o">())</span> <span class="o">{</span>
-                <span class="k">if</span> <span class="o">(</span><span class="n">string</span><span class="o">.</span><span class="na">length</span><span class="o">()</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="o">)</span> <span class="o">{</span>
-                    <span class="n">string</span> <span class="o">+=</span> <span class="s">", "</span><span class="o">;</span>
-                <span class="o">}</span>
-                <span class="n">string</span> <span class="o">+=</span> <span class="n">address</span><span class="o">.</span><span class="na">getCountry</span><span class="o">();</span>
-            <span class="o">}</span>
-    		
-            <span class="c1">// If you use this method to parse your GeocodingResult, the output string will be e.g.</span>
-            <span class="c1">// "Fifth Avenue, Fifth Avenue, Gainesville, Alachua County, Florida, United States" or</span>
-            <span class="c1">// "Fifth Street, Fifth Street, Fort Bend County, Texas, United States"</span>
-            <span class="k">return</span> <span class="n">string</span><span class="o">;</span>
-        <span class="o">}</span>
-    <span class="o">}</span>
-
-    </code></pre></figure>
-  </div>
-
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--csharp">
-    <figure class="highlight"><pre><code class="language-csharp" data-lang="csharp">    <span class="k">public</span> <span class="k">static</span> <span class="k">class</span> <span class="nc">GeocodingExtensions</span>
-    <span class="p">{</span>
-        <span class="k">public</span> <span class="k">static</span> <span class="kt">string</span> <span class="nf">GetPrettyAddress</span><span class="p">(</span><span class="k">this</span> <span class="n">GeocodingResult</span> <span class="n">result</span><span class="p">)</span>
-        <span class="p">{</span>
-            <span class="kt">var</span> <span class="n">parsed</span> <span class="p">=</span> <span class="s">""</span><span class="p">;</span>
-            <span class="kt">var</span> <span class="n">address</span> <span class="p">=</span> <span class="n">result</span><span class="p">.</span><span class="n">Address</span><span class="p">;</span>
-
-            <span class="k">if</span> <span class="p">(</span><span class="n">address</span><span class="p">.</span><span class="n">Name</span><span class="p">.</span><span class="nf">IsNotEmpty</span><span class="p">())</span>
-            <span class="p">{</span>
-                <span class="n">parsed</span> <span class="p">+=</span> <span class="n">address</span><span class="p">.</span><span class="n">Name</span><span class="p">;</span>
-            <span class="p">}</span>
-
-            <span class="k">if</span> <span class="p">(</span><span class="n">address</span><span class="p">.</span><span class="n">Street</span><span class="p">.</span><span class="nf">IsNotEmpty</span><span class="p">())</span>
-            <span class="p">{</span>
-                <span class="n">parsed</span> <span class="p">+=</span> <span class="n">parsed</span><span class="p">.</span><span class="nf">AddCommaIfNecessary</span><span class="p">();</span>
-                <span class="n">parsed</span> <span class="p">+=</span> <span class="n">address</span><span class="p">.</span><span class="n">Street</span><span class="p">;</span>
-            <span class="p">}</span>
-
-            <span class="k">if</span> <span class="p">(</span><span class="n">address</span><span class="p">.</span><span class="n">HouseNumber</span><span class="p">.</span><span class="nf">IsNotEmpty</span><span class="p">())</span>
-            <span class="p">{</span>
-                <span class="n">parsed</span> <span class="p">+=</span> <span class="s">" "</span> <span class="p">+</span> <span class="n">address</span><span class="p">.</span><span class="n">HouseNumber</span><span class="p">;</span>
-            <span class="p">}</span>
-
-            <span class="k">if</span> <span class="p">(</span><span class="n">address</span><span class="p">.</span><span class="n">Neighbourhood</span><span class="p">.</span><span class="nf">IsNotEmpty</span><span class="p">())</span>
-            <span class="p">{</span>
-                <span class="n">parsed</span> <span class="p">+=</span> <span class="n">parsed</span><span class="p">.</span><span class="nf">AddCommaIfNecessary</span><span class="p">();</span>
-                <span class="n">parsed</span> <span class="p">+=</span> <span class="n">address</span><span class="p">.</span><span class="n">Neighbourhood</span><span class="p">;</span>
-            <span class="p">}</span>
-
-            <span class="k">if</span> <span class="p">(</span><span class="n">address</span><span class="p">.</span><span class="n">Locality</span><span class="p">.</span><span class="nf">IsNotEmpty</span><span class="p">())</span>
-            <span class="p">{</span>
-                <span class="n">parsed</span> <span class="p">+=</span> <span class="n">parsed</span><span class="p">.</span><span class="nf">AddCommaIfNecessary</span><span class="p">();</span>
-                <span class="n">parsed</span> <span class="p">+=</span> <span class="n">address</span><span class="p">.</span><span class="n">Locality</span><span class="p">;</span>
-            <span class="p">}</span>
-
-            <span class="k">if</span> <span class="p">(</span><span class="n">address</span><span class="p">.</span><span class="n">County</span><span class="p">.</span><span class="nf">IsNotEmpty</span><span class="p">())</span>
-            <span class="p">{</span>
-                <span class="n">parsed</span> <span class="p">+=</span> <span class="n">parsed</span><span class="p">.</span><span class="nf">AddCommaIfNecessary</span><span class="p">();</span>
-                <span class="n">parsed</span> <span class="p">+=</span> <span class="n">address</span><span class="p">.</span><span class="n">County</span><span class="p">;</span>
-            <span class="p">}</span>
-
-            <span class="k">if</span> <span class="p">(</span><span class="n">address</span><span class="p">.</span><span class="n">Region</span><span class="p">.</span><span class="nf">IsNotEmpty</span><span class="p">())</span>
-            <span class="p">{</span>
-                <span class="n">parsed</span> <span class="p">+=</span> <span class="n">parsed</span><span class="p">.</span><span class="nf">AddCommaIfNecessary</span><span class="p">();</span>
-                <span class="n">parsed</span> <span class="p">+=</span> <span class="n">address</span><span class="p">.</span><span class="n">Region</span><span class="p">;</span>
-            <span class="p">}</span>
-
-            <span class="k">if</span> <span class="p">(</span><span class="n">address</span><span class="p">.</span><span class="n">Country</span><span class="p">.</span><span class="nf">IsNotEmpty</span><span class="p">())</span>
-            <span class="p">{</span>
-                <span class="n">parsed</span> <span class="p">+=</span> <span class="n">parsed</span><span class="p">.</span><span class="nf">AddCommaIfNecessary</span><span class="p">();</span>
-                <span class="n">parsed</span> <span class="p">+=</span> <span class="n">address</span><span class="p">.</span><span class="n">Country</span><span class="p">;</span>
-            <span class="p">}</span>
-            
-            <span class="c1">// If you use this method to parse your GeocodingResult, the output string will be e.g.</span>
-            <span class="c1">// "Fifth Avenue, Fifth Avenue, Gainesville, Alachua County, Florida, United States" or</span>
-            <span class="c1">// "Fifth Street, Fifth Street, Fort Bend County, Texas, United States"</span>
-            <span class="k">return</span> <span class="n">parsed</span><span class="p">;</span>
-        <span class="p">}</span>
-
-        <span class="k">public</span> <span class="k">static</span> <span class="kt">string</span> <span class="nf">AddCommaIfNecessary</span><span class="p">(</span><span class="k">this</span> <span class="kt">string</span> <span class="n">original</span><span class="p">)</span>
-        <span class="p">{</span>
-            <span class="k">if</span> <span class="p">(</span><span class="n">original</span><span class="p">.</span><span class="n">Length</span> <span class="p">&gt;</span> <span class="m">0</span><span class="p">)</span>
-            <span class="p">{</span>
-                <span class="k">return</span> <span class="s">", "</span><span class="p">;</span>
-            <span class="p">}</span>
-
-            <span class="k">return</span> <span class="s">""</span><span class="p">;</span>
-        <span class="p">}</span>
-
-        <span class="k">public</span> <span class="k">static</span> <span class="kt">bool</span> <span class="nf">IsNotEmpty</span><span class="p">(</span><span class="k">this</span> <span class="kt">string</span> <span class="n">original</span><span class="p">)</span>
-        <span class="p">{</span>
-            <span class="k">return</span> <span class="p">!</span><span class="kt">string</span><span class="p">.</span><span class="nf">IsNullOrWhiteSpace</span><span class="p">(</span><span class="n">original</span><span class="p">);</span>
-        <span class="p">}</span>
-    <span class="p">}</span>
-
-    </code></pre></figure>
-  </div>
-
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--objective-c">
-    <figure class="highlight"><pre><code class="language-objc" data-lang="objc">  
-    <span class="k">-</span> <span class="p">(</span><span class="n">NSString</span><span class="o">*</span><span class="p">)</span><span class="nf">getPrettyAddress</span><span class="p">:(</span><span class="n">NTGeocodingResult</span><span class="o">*</span><span class="p">)</span><span class="nv">result</span> <span class="p">{</span>
-        
-        <span class="n">NTAddress</span><span class="o">*</span> <span class="n">address</span> <span class="o">=</span> <span class="p">[</span><span class="n">result</span> <span class="nf">getAddress</span><span class="p">];</span>
-        <span class="n">NSString</span><span class="o">*</span> <span class="n">string</span> <span class="o">=</span> <span class="s">@""</span><span class="p">;</span>
-        
-        <span class="k">if</span> <span class="p">([</span><span class="n">address</span> <span class="nf">getName</span><span class="p">].</span><span class="n">length</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
-            <span class="n">string</span> <span class="o">=</span> <span class="p">[</span><span class="n">string</span> <span class="nf">stringByAppendingString</span><span class="p">:[</span><span class="n">address</span> <span class="nf">getName</span><span class="p">]];</span>
-        <span class="p">}</span>
-        
-        <span class="k">if</span> <span class="p">([</span><span class="n">address</span> <span class="nf">getStreet</span><span class="p">].</span><span class="n">length</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
-            <span class="k">if</span> <span class="p">(</span><span class="n">string</span><span class="p">.</span><span class="n">length</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
-                <span class="n">string</span> <span class="o">=</span> <span class="p">[</span><span class="n">string</span> <span class="nf">stringByAppendingString</span><span class="p">:</span><span class="s">@", "</span><span class="p">];</span>
-            <span class="p">}</span>
-            <span class="n">string</span> <span class="o">=</span> <span class="p">[</span><span class="n">string</span> <span class="nf">stringByAppendingString</span><span class="p">:</span> <span class="p">[</span><span class="n">address</span> <span class="nf">getStreet</span><span class="p">]];</span>
-        <span class="p">}</span>
-        
-        <span class="k">if</span> <span class="p">([</span><span class="n">address</span> <span class="nf">getHouseNumber</span><span class="p">].</span><span class="n">length</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
-            <span class="n">string</span> <span class="o">=</span> <span class="p">[</span><span class="n">string</span> <span class="nf">stringByAppendingString</span><span class="p">:</span><span class="s">@" "</span><span class="p">];</span>
-            <span class="n">string</span> <span class="o">=</span> <span class="p">[</span><span class="n">string</span> <span class="nf">stringByAppendingString</span><span class="p">:[</span><span class="n">address</span> <span class="nf">getHouseNumber</span><span class="p">]];</span>
-        <span class="p">}</span>
-        
-        <span class="k">if</span> <span class="p">([</span><span class="n">address</span> <span class="nf">getNeighbourhood</span><span class="p">].</span><span class="n">length</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
-            <span class="k">if</span> <span class="p">(</span><span class="n">string</span><span class="p">.</span><span class="n">length</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
-                <span class="n">string</span> <span class="o">=</span> <span class="p">[</span><span class="n">string</span> <span class="nf">stringByAppendingString</span><span class="p">:</span><span class="s">@", "</span><span class="p">];</span>
-            <span class="p">}</span>
-            <span class="n">string</span> <span class="o">=</span> <span class="p">[</span><span class="n">string</span> <span class="nf">stringByAppendingString</span><span class="p">:</span> <span class="p">[</span><span class="n">address</span> <span class="nf">getNeighbourhood</span><span class="p">]];</span>
-        <span class="p">}</span>
-        
-        <span class="k">if</span> <span class="p">([</span><span class="n">address</span> <span class="nf">getLocality</span><span class="p">].</span><span class="n">length</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
-            <span class="k">if</span> <span class="p">(</span><span class="n">string</span><span class="p">.</span><span class="n">length</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
-                <span class="n">string</span> <span class="o">=</span> <span class="p">[</span><span class="n">string</span> <span class="nf">stringByAppendingString</span><span class="p">:</span><span class="s">@", "</span><span class="p">];</span>
-            <span class="p">}</span>
-            <span class="n">string</span> <span class="o">=</span> <span class="p">[</span><span class="n">string</span> <span class="nf">stringByAppendingString</span><span class="p">:</span> <span class="p">[</span><span class="n">address</span> <span class="nf">getLocality</span><span class="p">]];</span>
-        <span class="p">}</span>
-        
-        <span class="k">if</span> <span class="p">([</span><span class="n">address</span> <span class="nf">getCounty</span><span class="p">].</span><span class="n">length</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
-            <span class="k">if</span> <span class="p">(</span><span class="n">string</span><span class="p">.</span><span class="n">length</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
-                <span class="n">string</span> <span class="o">=</span> <span class="p">[</span><span class="n">string</span> <span class="nf">stringByAppendingString</span><span class="p">:</span><span class="s">@", "</span><span class="p">];</span>
-            <span class="p">}</span>
-            <span class="n">string</span> <span class="o">=</span> <span class="p">[</span><span class="n">string</span> <span class="nf">stringByAppendingString</span><span class="p">:</span> <span class="p">[</span><span class="n">address</span> <span class="nf">getCounty</span><span class="p">]];</span>
-        <span class="p">}</span>
-        
-        <span class="k">if</span> <span class="p">([</span><span class="n">address</span> <span class="nf">getRegion</span><span class="p">].</span><span class="n">length</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
-            <span class="k">if</span> <span class="p">(</span><span class="n">string</span><span class="p">.</span><span class="n">length</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
-                <span class="n">string</span> <span class="o">=</span> <span class="p">[</span><span class="n">string</span> <span class="nf">stringByAppendingString</span><span class="p">:</span><span class="s">@", "</span><span class="p">];</span>
-            <span class="p">}</span>
-            <span class="n">string</span> <span class="o">=</span> <span class="p">[</span><span class="n">string</span> <span class="nf">stringByAppendingString</span><span class="p">:</span> <span class="p">[</span><span class="n">address</span> <span class="nf">getRegion</span><span class="p">]];</span>
-        <span class="p">}</span>
-        
-        <span class="k">if</span> <span class="p">([</span><span class="n">address</span> <span class="nf">getCountry</span><span class="p">].</span><span class="n">length</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
-            <span class="k">if</span> <span class="p">(</span><span class="n">string</span><span class="p">.</span><span class="n">length</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
-                <span class="n">string</span> <span class="o">=</span> <span class="p">[</span><span class="n">string</span> <span class="nf">stringByAppendingString</span><span class="p">:</span><span class="s">@", "</span><span class="p">];</span>
-            <span class="p">}</span>
-            <span class="n">string</span> <span class="o">=</span> <span class="p">[</span><span class="n">string</span> <span class="nf">stringByAppendingString</span><span class="p">:</span> <span class="p">[</span><span class="n">address</span> <span class="nf">getCountry</span><span class="p">]];</span>
-        <span class="p">}</span>
-        
-        <span class="c1">// If you use this method to parse your GeocodingResult, the output string will be e.g.</span>
-        <span class="c1">// "Fifth Avenue, Fifth Avenue, Gainesville, Alachua County, Florida, United States" or</span>
-        <span class="c1">// "Fifth Street, Fifth Street, Fort Bend County, Texas, United States"</span>
-        <span class="k">return</span> <span class="n">string</span><span class="p">;</span>
-    <span class="p">}</span>
-
-    </code></pre></figure>
-  </div>
-
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--swift">
-    <figure class="highlight"><pre><code class="language-swift" data-lang="swift">  
-    <span class="kd">extension</span> <span class="kt">NTGeocodingResult</span> <span class="p">{</span>
-        
-        <span class="kd">func</span> <span class="nf">getPrettyAddress</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kt">String</span> <span class="p">{</span>
-            
-            <span class="k">let</span> <span class="nv">address</span> <span class="o">=</span> <span class="k">self</span><span class="o">.</span><span class="nf">getAddress</span><span class="p">()</span>
-            <span class="k">var</span> <span class="nv">string</span> <span class="o">=</span> <span class="s">""</span>
-            
-            <span class="k">if</span> <span class="p">((</span><span class="n">address</span><span class="p">?</span><span class="o">.</span><span class="nf">getName</span><span class="p">()</span><span class="o">.</span><span class="n">characters</span><span class="o">.</span><span class="n">count</span><span class="p">)</span><span class="o">!</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
-                <span class="n">string</span> <span class="o">+=</span> <span class="p">(</span><span class="n">address</span><span class="p">?</span><span class="o">.</span><span class="nf">getName</span><span class="p">())</span><span class="o">!</span>
-            <span class="p">}</span>
-            
-            <span class="k">if</span> <span class="p">((</span><span class="n">address</span><span class="p">?</span><span class="o">.</span><span class="nf">getStreet</span><span class="p">()</span><span class="o">.</span><span class="n">characters</span><span class="o">.</span><span class="n">count</span><span class="p">)</span><span class="o">!</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
-                <span class="n">string</span><span class="o">.</span><span class="nf">addCommaIfNecessary</span><span class="p">()</span>
-                <span class="n">string</span> <span class="o">+=</span> <span class="p">(</span><span class="n">address</span><span class="p">?</span><span class="o">.</span><span class="nf">getStreet</span><span class="p">())</span><span class="o">!</span>
-            <span class="p">}</span>
-            
-            <span class="k">if</span> <span class="p">((</span><span class="n">address</span><span class="p">?</span><span class="o">.</span><span class="nf">getHouseNumber</span><span class="p">()</span><span class="o">.</span><span class="n">characters</span><span class="o">.</span><span class="n">count</span><span class="p">)</span><span class="o">!</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
-                <span class="n">string</span> <span class="o">+=</span> <span class="s">" "</span> <span class="o">+</span> <span class="p">(</span><span class="n">address</span><span class="p">?</span><span class="o">.</span><span class="nf">getHouseNumber</span><span class="p">())</span><span class="o">!</span>
-            <span class="p">}</span>
-            
-            <span class="k">if</span> <span class="p">((</span><span class="n">address</span><span class="p">?</span><span class="o">.</span><span class="nf">getNeighbourhood</span><span class="p">()</span><span class="o">.</span><span class="n">characters</span><span class="o">.</span><span class="n">count</span><span class="p">)</span><span class="o">!</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
-                <span class="n">string</span><span class="o">.</span><span class="nf">addCommaIfNecessary</span><span class="p">()</span>
-                <span class="n">string</span> <span class="o">+=</span> <span class="p">(</span><span class="n">address</span><span class="p">?</span><span class="o">.</span><span class="nf">getNeighbourhood</span><span class="p">())</span><span class="o">!</span>
-            <span class="p">}</span>
-            
-            <span class="k">if</span> <span class="p">((</span><span class="n">address</span><span class="p">?</span><span class="o">.</span><span class="nf">getLocality</span><span class="p">()</span><span class="o">.</span><span class="n">characters</span><span class="o">.</span><span class="n">count</span><span class="p">)</span><span class="o">!</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
-                <span class="n">string</span><span class="o">.</span><span class="nf">addCommaIfNecessary</span><span class="p">()</span>
-                <span class="n">string</span> <span class="o">+=</span> <span class="p">(</span><span class="n">address</span><span class="p">?</span><span class="o">.</span><span class="nf">getLocality</span><span class="p">())</span><span class="o">!</span>
-            <span class="p">}</span>
-            
-            <span class="k">if</span> <span class="p">((</span><span class="n">address</span><span class="p">?</span><span class="o">.</span><span class="nf">getCounty</span><span class="p">()</span><span class="o">.</span><span class="n">characters</span><span class="o">.</span><span class="n">count</span><span class="p">)</span><span class="o">!</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
-                <span class="n">string</span><span class="o">.</span><span class="nf">addCommaIfNecessary</span><span class="p">()</span>
-                <span class="n">string</span> <span class="o">+=</span> <span class="p">(</span><span class="n">address</span><span class="p">?</span><span class="o">.</span><span class="nf">getCounty</span><span class="p">())</span><span class="o">!</span>
-            <span class="p">}</span>
-            
-            <span class="k">if</span> <span class="p">((</span><span class="n">address</span><span class="p">?</span><span class="o">.</span><span class="nf">getRegion</span><span class="p">()</span><span class="o">.</span><span class="n">characters</span><span class="o">.</span><span class="n">count</span><span class="p">)</span><span class="o">!</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
-                <span class="n">string</span><span class="o">.</span><span class="nf">addCommaIfNecessary</span><span class="p">()</span>
-                <span class="n">string</span> <span class="o">+=</span> <span class="p">(</span><span class="n">address</span><span class="p">?</span><span class="o">.</span><span class="nf">getRegion</span><span class="p">())</span><span class="o">!</span>
-            <span class="p">}</span>
-            
-            <span class="k">if</span> <span class="p">((</span><span class="n">address</span><span class="p">?</span><span class="o">.</span><span class="nf">getCountry</span><span class="p">()</span><span class="o">.</span><span class="n">characters</span><span class="o">.</span><span class="n">count</span><span class="p">)</span><span class="o">!</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
-                <span class="n">string</span><span class="o">.</span><span class="nf">addCommaIfNecessary</span><span class="p">()</span>
-                <span class="n">string</span> <span class="o">+=</span> <span class="p">(</span><span class="n">address</span><span class="p">?</span><span class="o">.</span><span class="nf">getCountry</span><span class="p">())</span><span class="o">!</span>
-            <span class="p">}</span>
-            
-            <span class="c1">// If you use this method to parse your GeocodingResult, the output string will be e.g.</span>
-            <span class="c1">// "Fifth Avenue, Fifth Avenue, Gainesville, Alachua County, Florida, United States" or</span>
-            <span class="c1">// "Fifth Street, Fifth Street, Fort Bend County, Texas, United States"</span>
-            <span class="k">return</span> <span class="n">string</span>
-        <span class="p">}</span>
-    <span class="p">}</span>
-
-    <span class="kd">extension</span> <span class="kt">String</span> <span class="p">{</span>
-        <span class="k">mutating</span> <span class="kd">func</span> <span class="nf">addCommaIfNecessary</span><span class="p">()</span> <span class="p">{</span>
-            <span class="k">if</span> <span class="p">(</span><span class="n">characters</span><span class="o">.</span><span class="n">count</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
-                <span class="k">self</span> <span class="o">+=</span> <span class="s">", "</span>
-            <span class="p">}</span>
-        <span class="p">}</span>
-    <span class="p">}</span>
-
-    </code></pre></figure>
-  </div>
-
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--kotlin">
-    <figure class="highlight"><pre><code class="language-kotlin" data-lang="kotlin">    <span class="k">fun</span> <span class="n">GeocodingResult</span><span class="p">.</span><span class="n">getPrettyAddress</span><span class="p">():</span> <span class="n">String</span> <span class="p">{</span>
-
-        <span class="kd">var</span> <span class="py">string</span> <span class="p">=</span> <span class="s">""</span>
-
-        <span class="k">if</span> <span class="p">(</span><span class="n">address</span><span class="p">.</span><span class="n">name</span><span class="p">.</span><span class="n">isNotEmpty</span><span class="p">())</span> <span class="p">{</span>
-            <span class="n">string</span> <span class="p">+=</span> <span class="n">address</span><span class="p">.</span><span class="n">name</span>
-        <span class="p">}</span>
-
-        <span class="k">if</span> <span class="p">(</span><span class="n">address</span><span class="p">.</span><span class="n">street</span><span class="p">.</span><span class="n">isNotEmpty</span><span class="p">())</span> <span class="p">{</span>
-            <span class="n">string</span> <span class="p">+=</span> <span class="n">string</span><span class="p">.</span><span class="n">addCommaIfNecessary</span><span class="p">()</span>
-            <span class="n">string</span> <span class="p">+=</span> <span class="n">address</span><span class="p">.</span><span class="n">street</span>
-        <span class="p">}</span>
-
-        <span class="k">if</span> <span class="p">(</span><span class="n">address</span><span class="p">.</span><span class="n">houseNumber</span><span class="p">.</span><span class="n">isNotEmpty</span><span class="p">())</span> <span class="p">{</span>
-            <span class="n">string</span> <span class="p">+=</span> <span class="s">" "</span> <span class="p">+</span> <span class="n">address</span><span class="p">.</span><span class="n">houseNumber</span>
-        <span class="p">}</span>
-
-        <span class="k">if</span> <span class="p">(</span><span class="n">address</span><span class="p">.</span><span class="n">neighbourhood</span><span class="p">.</span><span class="n">isNotEmpty</span><span class="p">())</span> <span class="p">{</span>
-            <span class="n">string</span> <span class="p">+=</span> <span class="n">string</span><span class="p">.</span><span class="n">addCommaIfNecessary</span><span class="p">()</span>
-            <span class="n">string</span> <span class="p">+=</span> <span class="n">address</span><span class="p">.</span><span class="n">neighbourhood</span>
-        <span class="p">}</span>
-
-        <span class="k">if</span> <span class="p">(</span><span class="n">address</span><span class="p">.</span><span class="n">locality</span><span class="p">.</span><span class="n">isNotEmpty</span><span class="p">())</span> <span class="p">{</span>
-            <span class="n">string</span> <span class="p">+=</span> <span class="n">string</span><span class="p">.</span><span class="n">addCommaIfNecessary</span><span class="p">()</span>
-            <span class="n">string</span> <span class="p">+=</span> <span class="n">address</span><span class="p">.</span><span class="n">locality</span>
-        <span class="p">}</span>
-
-        <span class="k">if</span> <span class="p">(</span><span class="n">address</span><span class="p">.</span><span class="n">county</span><span class="p">.</span><span class="n">isNotEmpty</span><span class="p">())</span> <span class="p">{</span>
-            <span class="n">string</span> <span class="p">+=</span> <span class="n">string</span><span class="p">.</span><span class="n">addCommaIfNecessary</span><span class="p">()</span>
-            <span class="n">string</span> <span class="p">+=</span> <span class="n">address</span><span class="p">.</span><span class="n">county</span>
-        <span class="p">}</span>
-
-        <span class="k">if</span> <span class="p">(</span><span class="n">address</span><span class="p">.</span><span class="n">region</span><span class="p">.</span><span class="n">isNotEmpty</span><span class="p">())</span> <span class="p">{</span>
-            <span class="n">string</span> <span class="p">+=</span> <span class="n">string</span><span class="p">.</span><span class="n">addCommaIfNecessary</span><span class="p">()</span>
-            <span class="n">string</span> <span class="p">+=</span> <span class="n">address</span><span class="p">.</span><span class="n">region</span>
-        <span class="p">}</span>
-
-        <span class="k">if</span> <span class="p">(</span><span class="n">address</span><span class="p">.</span><span class="n">country</span><span class="p">.</span><span class="n">isNotEmpty</span><span class="p">())</span> <span class="p">{</span>
-            <span class="n">string</span> <span class="p">+=</span> <span class="n">string</span><span class="p">.</span><span class="n">addCommaIfNecessary</span><span class="p">()</span>
-            <span class="n">string</span> <span class="p">+=</span> <span class="n">address</span><span class="p">.</span><span class="n">country</span>
-        <span class="p">}</span>
-
-        <span class="c1">// If you use this method to parse your GeocodingResult, the output string will be e.g.</span>
-        <span class="c1">// "Fifth Avenue, Fifth Avenue, Gainesville, Alachua County, Florida, United States" or</span>
-        <span class="c1">// "Fifth Street, Fifth Street, Fort Bend County, Texas, United States"</span>
-        <span class="k">return</span> <span class="n">string</span>
-    <span class="p">}</span>
-
-    <span class="k">fun</span> <span class="n">String</span><span class="p">.</span><span class="n">addCommaIfNecessary</span><span class="p">():</span> <span class="n">String</span> <span class="p">{</span>
-
-        <span class="k">if</span> <span class="p">(</span><span class="n">length</span> <span class="p">&gt;</span> <span class="m">0</span><span class="p">)</span> <span class="p">{</span>
-            <span class="k">return</span> <span class="s">", "</span>
-        <span class="p">}</span>
-
-        <span class="k">return</span> <span class="s">""</span>
-    <span class="p">}</span>
-
-    </code></pre></figure>
-  </div>
-</div>
 
                   </div>
                 </div>
@@ -1512,7 +1131,7 @@ used instead by replacing <code class="highlighter-rouge">MapBoxOnlineReverseGeo
 
     <script src="/documentation/js/hangaralpha.10e1eafe.js"></script>
 
-    <script src="/documentation/js/main-uiHandle.d6998b0f.js"></script>
+    <script src="/documentation/js/main-uiHandle.6e93e470.js"></script>
     
   </body>
 

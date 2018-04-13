@@ -15,19 +15,19 @@
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mobile SDK - Vector elements</title>
+  <title>Mobile SDK - Vector objects on map</title>
   
   
 
-  <meta name="description" content="In following examples, Vector Elements (Markers, Points, Lines, Polygons, Texts and BalloonPopups) are added by the application.">
-  <link rel="stylesheet" href="/documentation/css/main.11fd71ff.css">
-  <link rel="canonical" href="https://carto.com/documentation/mobile-sdk/guides/vector-elements/">
+  <meta name="description" content="s## Vector Objects on Map">
+  <link rel="stylesheet" href="/documentation/css/main.aa93ebc3.css">
+  <link rel="canonical" href="https://carto.com/documentation/mobile-sdk/guides/vector-objects-on-map/">
   <link rel="alternate" type="application/rss+xml" title="Documentation — CARTO" href="https://carto.com/documentation/feed.xml">
 
-  <meta property="og:title" content="Mobile SDK - Vector elements — Documentation — CARTO"/>
-  <meta property="og:description" content="In following examples, Vector Elements (Markers, Points, Lines, Polygons, Texts and BalloonPopups) are added by the application.">
+  <meta property="og:title" content="Mobile SDK - Vector objects on map — Documentation — CARTO"/>
+  <meta property="og:description" content="s## Vector Objects on Map">
   <meta property="og:type" content="website"/>
-  <meta property="og:url" content="https://carto.com/documentation/mobile-sdk/guides/vector-elements/"/>
+  <meta property="og:url" content="https://carto.com/documentation/mobile-sdk/guides/vector-objects-on-map/"/>
 <!--   <meta property="og:image" content="/documentation/img/carto-icon.png"/> -->
   <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700' rel='stylesheet' type='text/css'>
   <link href='https://fonts.googleapis.com/css?family=Montserrat:400,500,600,700' rel='stylesheet' type='text/css'>
@@ -589,7 +589,7 @@
         
             <li class="u-vspace--16">
                 
-                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/data-sources/">Data sources</a>
+                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/map-view/">Map view</a>
             </li>
         
         
@@ -597,7 +597,7 @@
         
             <li class="u-vspace--16">
                 
-                <a class="title is-middle is-current js-selectedElement" href="/documentation/mobile-sdk/guides/vector-elements/">Vector elements</a>
+                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/layers-and-data-sources/">Layers and data sources</a>
             </li>
         
         
@@ -605,7 +605,15 @@
         
             <li class="u-vspace--16">
                 
-                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/map-listeners/">Map listeners</a>
+                <a class="title is-middle is-current js-selectedElement" href="/documentation/mobile-sdk/guides/vector-objects-on-map/">Vector objects on map</a>
+            </li>
+        
+        
+        
+        
+            <li class="u-vspace--16">
+                
+                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/offline-maps/">Offline maps</a>
             </li>
         
         
@@ -645,14 +653,6 @@
         
             <li class="u-vspace--16">
                 
-                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/custom-offline-data/">Custom offline data</a>
-            </li>
-        
-        
-        
-        
-            <li class="u-vspace--16">
-                
                 <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/clustering/">Clustering</a>
             </li>
         
@@ -677,6 +677,14 @@
         
             <li class="u-vspace--16">
                 
+                <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/performance-enhancements/">Performance enhancements</a>
+            </li>
+        
+        
+        
+        
+            <li class="u-vspace--16">
+                
                 <a class="title is-middle is-regular" href="/documentation/mobile-sdk/guides/API-keys/">Api keys</a>
             </li>
         
@@ -689,41 +697,56 @@
               <div class="u-tspace--32 u-lspace--0--tablet u-lspace--32">
                 <div class="grid">
                   <div class="grid-cell grid-cell--noPadding grid-cell--col12 grid-cell--col12--tablet  u-vspace--32">
-                    <h3 id="vector-elements">Vector Elements</h3>
+                    <p>s## Vector Objects on Map</p>
 
-<p>In following examples, <strong>Vector Elements</strong> (Markers, Points, Lines, Polygons, Texts and BalloonPopups) are added by the application.
+<p>In following examples, <strong>Vector Elements</strong>  - Markers, Points, Lines, Polygons, Texts, BalloonPopups and a 3D model  - are added by the application.
 For each object, the styling is defined and objects are created based on given coordinates.</p>
 
-<p>The examples assume <code class="highlighter-rouge">LocalVectorVectorDataSource</code> object named ‘vectorDataSource1’ that
-is attached to a <code class="highlighter-rouge">VectorLayer</code> which is added to a <code class="highlighter-rouge">MapView</code>.</p>
+<p>In the first example there is creatio of <code class="highlighter-rouge">LocalVectorVectorDataSource</code> object named ‘vectorDataSource1’ that is attached to a <code class="highlighter-rouge">VectorLayer</code> which is added to a <code class="highlighter-rouge">MapView</code>. Other samples do not repeat this.</p>
 
-<p><strong>Note:</strong> A popup (callout, bubble) which appears when you click on map is a vector element of its own, and should be added using map click listener. For details, see <a href="#add-a-balloonpopup">Add a BalloonPopup</a>.</p>
+<p><strong>Note:</strong> A popup (callout, bubble) which appears when you click on map is a vector element of its own, and should be added using <strong>map click listener</strong>.</p>
 
-<h4 id="add-a-marker">Add a Marker</h4>
+<h3 id="marker">Marker</h3>
 
 <p>Add a marker and apply marker styling using the following code:</p>
 
-<div class="js-TabPanes">
-  <ul class="Tabs">
-    <li class="Tab js-Tabpanes-navItem--lang is-active">
-      <a href="#/0" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--java">Java</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/1" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--csharp">C#</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/2" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--objective-c">Objective-C</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/3" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--swift">Swift</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/3" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--kotlin">Kotlin</a>
-    </li>
-  </ul>
+<div class="js-tabs-mobilesdk">
+   <ul class="tab-navigation">
+     <li class="tab-navigationItem">
+       <a href="#tab-java">Java</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-csharp">C#</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-objectivec">Objective-C</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-swift">Swift</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-kotlin">Kotlin</a>
+     </li>
+   </ul>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--java is-active">
-    <figure class="highlight"><pre><code class="language-java" data-lang="java">    <span class="c1">// 1. Create marker style</span>
+  <div id="tab-java">
+    <figure class="highlight"><pre><code class="language-java" data-lang="java">    
+    <span class="c1">// Preparation - create layer and datasource</span>
+    <span class="c1">// this will be used later in several places</span>
+    <span class="n">Projection</span> <span class="n">proj</span> <span class="o">=</span> <span class="n">mapView</span><span class="o">.</span><span class="na">getOptions</span><span class="o">().</span><span class="na">getBaseProjection</span><span class="o">();</span>
+
+    <span class="c1">// 1. Initialize an vector data source where to put the elements</span>
+    <span class="n">LocalVectorDataSource</span> <span class="n">vectorDataSource1</span> <span class="o">=</span> <span class="k">new</span> <span class="n">LocalVectorDataSource</span><span class="o">(</span><span class="n">proj</span><span class="o">);</span>
+
+    <span class="c1">// 2. Initialize a vector layer with the previous data source</span>
+    <span class="n">VectorLayer</span> <span class="n">vectorLayer1</span> <span class="o">=</span> <span class="k">new</span> <span class="n">VectorLayer</span><span class="o">(</span><span class="n">vectorDataSource1</span><span class="o">);</span>
+
+    <span class="c1">// 3. Add the previous vector layer to the map</span>
+    <span class="n">mapView</span><span class="o">.</span><span class="na">getLayers</span><span class="o">().</span><span class="na">add</span><span class="o">(</span><span class="n">vectorLayer1</span><span class="o">);</span>
+    
+    <span class="c1">// Now real adding objects</span>
+    
+    <span class="c1">// 1. Create marker style</span>
     <span class="n">MarkerStyleBuilder</span> <span class="n">markerStyleBuilder</span> <span class="o">=</span> <span class="k">new</span> <span class="n">MarkerStyleBuilder</span><span class="o">();</span>
     <span class="n">markerStyleBuilder</span><span class="o">.</span><span class="na">setSize</span><span class="o">(</span><span class="mi">30</span><span class="o">);</span>
     <span class="n">markerStyleBuilder</span><span class="o">.</span><span class="na">setColor</span><span class="o">(</span><span class="k">new</span> <span class="n">Color</span><span class="o">(</span><span class="mh">0xFF00FF00</span><span class="o">));</span> <span class="c1">// green</span>
@@ -739,8 +762,25 @@ is attached to a <code class="highlighter-rouge">VectorLayer</code> which is add
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--csharp">
-    <figure class="highlight"><pre><code class="language-csharp" data-lang="csharp">    <span class="c1">// 1. Create marker style</span>
+  <div id="tab-csharp">
+    <figure class="highlight"><pre><code class="language-csharp" data-lang="csharp">    
+    <span class="c1">// Preparation - create layer and datasource</span>
+    
+    <span class="c1">// projection will be needed later</span>
+    <span class="n">Projection</span> <span class="n">proj</span> <span class="p">=</span> <span class="n">MapView</span><span class="p">.</span><span class="n">Options</span><span class="p">.</span><span class="n">BaseProjection</span><span class="p">;</span>
+
+    <span class="c1">// 1. Initialize an local data source - a bucket for your objects created in code</span>
+    <span class="n">LocalVectorDataSource</span> <span class="n">vectorDataSource1</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">LocalVectorDataSource</span><span class="p">(</span><span class="n">proj</span><span class="p">);</span>
+
+    <span class="c1">// 2. Initialize a vector layer with the previous data source</span>
+    <span class="n">VectorLayer</span> <span class="n">vectorLayer1</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">VectorLayer</span><span class="p">(</span><span class="n">vectorDataSource1</span><span class="p">);</span>
+
+    <span class="c1">// 3. Add the previous vector layer to the map</span>
+    <span class="n">MapView</span><span class="p">.</span><span class="n">Layers</span><span class="p">.</span><span class="nf">Add</span><span class="p">(</span><span class="n">vectorLayer1</span><span class="p">);</span>
+    
+    <span class="c1">// Now real adding objects</span>
+    
+    <span class="c1">// 1. Create marker style</span>
     <span class="n">MarkerStyleBuilder</span> <span class="n">markerStyleBuilder</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">MarkerStyleBuilder</span><span class="p">();</span>
     <span class="n">markerStyleBuilder</span><span class="p">.</span><span class="n">Size</span> <span class="p">=</span> <span class="m">30</span><span class="p">;</span>
     <span class="n">markerStyleBuilder</span><span class="p">.</span><span class="n">Color</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">Color</span><span class="p">(</span><span class="m">0</span><span class="p">,</span> <span class="m">255</span><span class="p">,</span> <span class="m">0</span><span class="p">,</span> <span class="m">255</span><span class="p">);</span> <span class="c1">// green</span>
@@ -755,8 +795,23 @@ is attached to a <code class="highlighter-rouge">VectorLayer</code> which is add
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--objective-c">
-    <figure class="highlight"><pre><code class="language-objc" data-lang="objc">    <span class="c1">// 1. Create a marker style, using default marker bitmap here</span>
+  <div id="tab-objectivec">
+    <figure class="highlight"><pre><code class="language-objc" data-lang="objc">    <span class="c1">// Preparation - create layer and datasource</span>
+    
+    <span class="c1">// we'll need projection later</span>
+    <span class="n">NTEPSG3857</span><span class="o">*</span> <span class="n">proj</span> <span class="o">=</span> <span class="p">[[</span><span class="n">NTEPSG3857</span> <span class="nf">alloc</span><span class="p">]</span> <span class="nf">init</span><span class="p">];</span>
+
+    <span class="c1">// 1. Create a vector data source, bucket where we'll put objects</span>
+    <span class="n">NTLocalVectorDataSource</span><span class="o">*</span> <span class="n">vectorDataSource1</span> <span class="o">=</span> <span class="p">[[</span><span class="n">NTLocalVectorDataSource</span> <span class="nf">alloc</span><span class="p">]</span> <span class="nf">initWithProjection</span><span class="p">:</span><span class="n">proj</span><span class="p">];</span>
+
+    <span class="c1">// 2. Initialize a vector layer with the previous data source</span>
+    <span class="n">NTVectorLayer</span><span class="o">*</span> <span class="n">vectorLayer1</span> <span class="o">=</span> <span class="p">[[</span><span class="n">NTVectorLayer</span> <span class="nf">alloc</span><span class="p">]</span> <span class="nf">initWithDataSource</span><span class="p">:</span><span class="n">vectorDataSource1</span><span class="p">];</span>
+
+    <span class="c1">// 3. Add the previous vector layer to the map</span>
+    <span class="p">[[</span><span class="n">self</span> <span class="nf">getLayers</span><span class="p">]</span> <span class="nf">add</span><span class="p">:</span><span class="n">vectorLayer1</span><span class="p">];</span>
+    
+    <span class="c1">// Now real adding objects</span>
+    <span class="c1">// 1. Create a marker style, using default marker bitmap here</span>
     <span class="n">NTMarkerStyleBuilder</span><span class="o">*</span> <span class="n">markerStyleBuilder</span> <span class="o">=</span> <span class="p">[[</span><span class="n">NTMarkerStyleBuilder</span> <span class="nf">alloc</span><span class="p">]</span> <span class="nf">init</span><span class="p">];</span>
     <span class="p">[</span><span class="n">markerStyleBuilder</span> <span class="nf">setSize</span><span class="p">:</span><span class="mi">30</span><span class="p">];</span>
     <span class="p">[</span><span class="n">markerStyleBuilder</span> <span class="nf">setColor</span><span class="p">:[[</span><span class="n">NTColor</span> <span class="nf">alloc</span><span class="p">]</span> <span class="nf">initWithColor</span><span class="p">:</span><span class="mh">0xFF00FF00</span><span class="p">]];</span> <span class="c1">// green</span>
@@ -771,8 +826,24 @@ is attached to a <code class="highlighter-rouge">VectorLayer</code> which is add
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--swift">
-    <figure class="highlight"><pre><code class="language-swift" data-lang="swift">    <span class="c1">// 1. Create a marker style, using default marker bitmap here</span>
+  <div id="tab-swift">
+    <figure class="highlight"><pre><code class="language-swift" data-lang="swift">     <span class="c1">// Preparation - create layer and datasource</span>
+    
+    <span class="c1">// Get base projection from mapView</span>
+    <span class="k">let</span> <span class="nv">projection</span> <span class="o">=</span> <span class="n">mapView</span><span class="p">?</span><span class="o">.</span><span class="nf">getOptions</span><span class="p">()</span><span class="o">.</span><span class="nf">getBaseProjection</span><span class="p">();</span>
+    
+   <span class="c1">// Create a vector data source, bucket where we'll put objects</span>
+    <span class="k">let</span> <span class="nv">source</span> <span class="o">=</span> <span class="kt">NTLocalVectorDataSource</span><span class="p">(</span><span class="nv">projection</span><span class="p">:</span> <span class="n">projection</span><span class="p">);</span>
+    
+    <span class="c1">// Initialize layer</span>
+    <span class="k">let</span> <span class="nv">layer</span> <span class="o">=</span> <span class="kt">NTVectorLayer</span><span class="p">(</span><span class="nv">dataSource</span><span class="p">:</span> <span class="n">source</span><span class="p">);</span>
+    
+    <span class="c1">// Add layer</span>
+    <span class="n">mapView</span><span class="p">?</span><span class="o">.</span><span class="nf">getLayers</span><span class="p">()</span><span class="o">.</span><span class="nf">add</span><span class="p">(</span><span class="n">layer</span><span class="p">);</span>    
+    
+    <span class="c1">// Now real adding objects</span>
+    
+    <span class="c1">// 1. Create a marker style, using default marker bitmap here</span>
     <span class="k">let</span> <span class="nv">markerStyleBuilder</span> <span class="o">=</span> <span class="kt">NTMarkerStyleBuilder</span><span class="p">();</span>
     <span class="n">markerStyleBuilder</span><span class="p">?</span><span class="o">.</span><span class="nf">setSize</span><span class="p">(</span><span class="mi">30</span><span class="p">);</span>
     <span class="n">markerStyleBuilder</span><span class="p">?</span><span class="o">.</span><span class="nf">setColor</span><span class="p">(</span><span class="kt">NTColor</span><span class="o">.</span><span class="nf">init</span><span class="p">(</span><span class="nv">r</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="nv">g</span><span class="p">:</span> <span class="mi">255</span><span class="p">,</span> <span class="nv">b</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="nv">a</span><span class="p">:</span> <span class="mi">255</span><span class="p">));</span> <span class="c1">// green</span>
@@ -787,8 +858,23 @@ is attached to a <code class="highlighter-rouge">VectorLayer</code> which is add
     </code></pre></figure>
   </div>
     
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--kotlin">
-    <figure class="highlight"><pre><code class="language-kotlin" data-lang="kotlin">    <span class="c1">// 1. Create a marker style, using default marker bitmap here</span>
+  <div id="tab-kotlin">
+    <figure class="highlight"><pre><code class="language-kotlin" data-lang="kotlin">    
+    <span class="c1">// Preparation - create layer and datasource</span>
+    
+    <span class="c1">// Get base projection from mapView, we'll need it later</span>
+    <span class="kd">val</span> <span class="py">projection</span> <span class="p">=</span> <span class="n">mapView</span><span class="o">?.</span><span class="n">options</span><span class="o">?.</span><span class="n">baseProjection</span>
+
+    <span class="c1">//1. Create a vector data source where to put the elements</span>
+    <span class="kd">val</span> <span class="py">source</span> <span class="p">=</span> <span class="n">LocalVectorDataSource</span><span class="p">(</span><span class="n">projection</span><span class="p">)</span>
+
+    <span class="c1">// 2. Initialize layer, add to MapView</span>
+    <span class="kd">val</span> <span class="py">layer</span> <span class="p">=</span> <span class="n">VectorLayer</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
+    <span class="n">mapView</span><span class="o">?.</span><span class="n">layers</span><span class="o">?.</span><span class="n">add</span><span class="p">(</span><span class="n">layer</span><span class="p">)</span>
+    
+    <span class="c1">// Now real adding objects </span>
+    
+    <span class="c1">// 1. Create a marker style, using default marker bitmap here</span>
     <span class="kd">val</span> <span class="py">markerStyleBuilder</span> <span class="p">=</span> <span class="n">MarkerStyleBuilder</span><span class="p">()</span>
     <span class="n">markerStyleBuilder</span><span class="p">.</span><span class="n">size</span> <span class="p">=</span> <span class="m">30F</span>
     <span class="n">markerStyleBuilder</span><span class="p">.</span><span class="n">color</span> <span class="p">=</span> <span class="n">Color</span><span class="p">(</span><span class="m">0</span><span class="p">,</span> <span class="m">255</span><span class="p">,</span> <span class="m">0</span><span class="p">,</span> <span class="m">255</span><span class="p">)</span> <span class="c1">// green</span>
@@ -805,47 +891,43 @@ is attached to a <code class="highlighter-rouge">VectorLayer</code> which is add
     
 </div>
 
-<h5 id="example-marker-on-a-mobile-map">Example Marker on a Mobile Map</h5>
+<h4 id="example-marker-on-a-mobile-map">Example Marker on a Mobile Map</h4>
 
 <p><img src="https://raw.githubusercontent.com/CartoDB/mobile-dotnet-samples/master/images/pin.png" alt="pin" /></p>
 
-<h4 id="add-a-point">Add a Point</h4>
+<h3 id="point">Point</h3>
 
 <p>Points are used to indicating specific location points on a map, similar to Markers. However, Points do not have overlapping controls and cannot be use with billboard style version 2.5D. If you have a lot of data (thousands of points) and are not using 2.5D views, use Points as an alternative to Markers. Your rendering time will be significantly faster.</p>
 
 <p>You can add any type of vector objects to the same Layer and <code class="highlighter-rouge">LocalVectorDataSource</code>. This enables you to reuse settings for a defined Marker. It is recommended to define different Layers and DataSources for managing your objects, as it allows you to:</p>
 
 <ul>
-  <li>
-    <p>Select and delete all objects of DataSource</p>
-  </li>
-  <li>
-    <p>Specify the drawing order of layers. The drawing order within a single Layer is undefined. For multiple layers, layers that are added are drawn underneath the initial map layer</p>
-  </li>
+  <li>Select and delete all objects of DataSource</li>
+  <li>Specify the drawing order of layers. The drawing order within a single Layer is undefined. For multiple layers, layers that are added are drawn underneath the initial map layer</li>
 </ul>
 
 <p>Add a point and apply point styling using the following code:</p>
 
-<div class="js-TabPanes">
-  <ul class="Tabs">
-    <li class="Tab js-Tabpanes-navItem--lang is-active">
-      <a href="#/0" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--java">Java</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/1" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--csharp">C#</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/2" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--objective-c">Objective-C</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/3" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--swift">Swift</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/3" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--kotlin">Kotlin</a>
-    </li>
-  </ul>
+<div class="js-tabs-mobilesdk">
+   <ul class="tab-navigation">
+     <li class="tab-navigationItem">
+       <a href="#tab-java">Java</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-csharp">C#</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-objectivec">Objective-C</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-swift">Swift</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-kotlin">Kotlin</a>
+     </li>
+   </ul>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--java is-active">
+  <div id="tab-java">
     <figure class="highlight"><pre><code class="language-java" data-lang="java">    <span class="c1">// 1. Set marker position</span>
     <span class="n">MapPos</span> <span class="n">tallinn</span> <span class="o">=</span> <span class="n">proj</span><span class="o">.</span><span class="na">FromWgs84</span><span class="o">(</span><span class="k">new</span> <span class="n">MapPos</span><span class="o">(</span><span class="mf">24.646469</span><span class="o">,</span> <span class="mf">59.426939</span><span class="o">));</span>
 
@@ -862,7 +944,7 @@ is attached to a <code class="highlighter-rouge">VectorLayer</code> which is add
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--csharp">
+  <div id="tab-csharp">
     <figure class="highlight"><pre><code class="language-csharp" data-lang="csharp">    <span class="c1">// 1. Set point position</span>
     <span class="n">MapPos</span> <span class="n">tallinn</span> <span class="p">=</span> <span class="n">proj</span><span class="p">.</span><span class="nf">FromWgs84</span><span class="p">(</span><span class="k">new</span> <span class="nf">MapPos</span><span class="p">(</span><span class="m">24.646469</span><span class="p">,</span> <span class="m">59.426939</span><span class="p">));</span>
 
@@ -879,7 +961,7 @@ is attached to a <code class="highlighter-rouge">VectorLayer</code> which is add
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--objective-c">
+  <div id="tab-objectivec">
     <figure class="highlight"><pre><code class="language-objc" data-lang="objc">    <span class="c1">// 1. Set point position</span>
     <span class="n">NTMapPos</span><span class="o">*</span> <span class="n">tallinn</span> <span class="o">=</span> <span class="p">[</span><span class="n">proj</span> <span class="nf">fromWgs84</span><span class="p">:[[</span><span class="n">NTMapPos</span> <span class="nf">alloc</span><span class="p">]</span> <span class="nf">initWithX</span><span class="p">:</span><span class="mi">24</span><span class="p">.</span><span class="mi">646469</span> <span class="nf">y</span><span class="p">:</span><span class="mi">59</span><span class="p">.</span><span class="mi">426939</span><span class="p">]];</span>
 
@@ -896,7 +978,7 @@ is attached to a <code class="highlighter-rouge">VectorLayer</code> which is add
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--swift">
+  <div id="tab-swift">
     <figure class="highlight"><pre><code class="language-swift" data-lang="swift">    <span class="c1">// 1. Set marker position</span>
     <span class="k">let</span> <span class="nv">tallinn</span> <span class="o">=</span> <span class="n">projection</span><span class="p">?</span><span class="o">.</span><span class="nf">fromWgs84</span><span class="p">(</span><span class="kt">NTMapPos</span><span class="p">(</span><span class="nv">x</span><span class="p">:</span> <span class="mf">24.646469</span><span class="p">,</span> <span class="nv">y</span><span class="p">:</span> <span class="mf">59.426939</span><span class="p">))</span>
 
@@ -913,7 +995,7 @@ is attached to a <code class="highlighter-rouge">VectorLayer</code> which is add
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--kotlin">
+  <div id="tab-kotlin">
     <figure class="highlight"><pre><code class="language-kotlin" data-lang="kotlin">    <span class="c1">// 1. Set marker position</span>
     <span class="kd">val</span> <span class="py">tallinn</span> <span class="p">=</span> <span class="n">projection</span><span class="o">?.</span><span class="n">fromWgs84</span><span class="p">(</span><span class="n">MapPos</span><span class="p">(</span><span class="m">24.646469</span><span class="p">,</span> <span class="m">59.426939</span><span class="p">))</span>
 
@@ -932,30 +1014,30 @@ is attached to a <code class="highlighter-rouge">VectorLayer</code> which is add
   
 </div>
 
-<h4 id="add-a-line">Add a Line</h4>
+<h3 id="line-or-polyline">Line or Polyline</h3>
 
-<p>Lines can be added to the same VectorDataSource. Add a line and apply line styling using the following code:</p>
+<p>Lines can be added to the same VectorDataSource, it is defined by an array of MapPos locations, which goes to <em>MapPosVector</em> object:</p>
 
-<div class="js-TabPanes">
-  <ul class="Tabs">
-    <li class="Tab js-Tabpanes-navItem--lang is-active">
-      <a href="#/0" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--java">Java</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/1" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--csharp">C#</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/2" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--objective-c">Objective-C</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/3" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--swift">Swift</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/3" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--kotlin">Kotlin</a>
-    </li>
-  </ul>
+<div class="js-tabs-mobilesdk">
+   <ul class="tab-navigation">
+     <li class="tab-navigationItem">
+       <a href="#tab-java">Java</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-csharp">C#</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-objectivec">Objective-C</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-swift">Swift</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-kotlin">Kotlin</a>
+     </li>
+   </ul>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--java is-active">
+  <div id="tab-java">
     <figure class="highlight"><pre><code class="language-java" data-lang="java">    <span class="c1">// 1. Create line style, and line poses</span>
     <span class="n">LineStyleBuilder</span> <span class="n">lineStyleBuilder</span> <span class="o">=</span> <span class="k">new</span> <span class="n">LineStyleBuilder</span><span class="o">();</span>
     <span class="n">lineStyleBuilder</span><span class="o">.</span><span class="na">setColor</span><span class="o">(</span><span class="k">new</span> <span class="n">Color</span><span class="o">(</span><span class="mh">0xFFFF0000</span><span class="o">));</span>
@@ -980,7 +1062,7 @@ is attached to a <code class="highlighter-rouge">VectorLayer</code> which is add
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--csharp">
+  <div id="tab-csharp">
     <figure class="highlight"><pre><code class="language-csharp" data-lang="csharp">    <span class="c1">// 1. Create line style, and line poses</span>
     <span class="kt">var</span> <span class="n">lineStyleBuilder</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">LineStyleBuilder</span><span class="p">();</span>
     <span class="n">lineStyleBuilder</span><span class="p">.</span><span class="n">Color</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">Color</span><span class="p">(</span><span class="m">255</span><span class="p">,</span> <span class="m">0</span><span class="p">,</span> <span class="m">0</span><span class="p">,</span> <span class="m">255</span><span class="p">);</span> <span class="c1">// Red</span>
@@ -1003,7 +1085,7 @@ is attached to a <code class="highlighter-rouge">VectorLayer</code> which is add
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--objective-c">
+  <div id="tab-objectivec">
     <figure class="highlight"><pre><code class="language-objc" data-lang="objc">    <span class="c1">// 1. Define line style</span>
     <span class="n">NTLineStyleBuilder</span><span class="o">*</span> <span class="n">lineStyleBuilder</span> <span class="o">=</span> <span class="p">[[</span><span class="n">NTLineStyleBuilder</span> <span class="nf">alloc</span><span class="p">]</span> <span class="nf">init</span><span class="p">];</span>
     <span class="p">[</span><span class="n">lineStyleBuilder</span> <span class="nf">setColor</span><span class="p">:[[</span><span class="n">NTColor</span> <span class="nf">alloc</span><span class="p">]</span> <span class="nf">initWithColor</span><span class="p">:</span><span class="mh">0xFFFF0000</span><span class="p">]];</span>
@@ -1028,7 +1110,7 @@ is attached to a <code class="highlighter-rouge">VectorLayer</code> which is add
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--swift">
+  <div id="tab-swift">
     <figure class="highlight"><pre><code class="language-swift" data-lang="swift">    <span class="c1">// 1. Create line style, and line poses</span>
     <span class="k">let</span> <span class="nv">lineStyleBuilder</span> <span class="o">=</span> <span class="kt">NTLineStyleBuilder</span><span class="p">()</span>
     <span class="n">lineStyleBuilder</span><span class="p">?</span><span class="o">.</span><span class="nf">setColor</span><span class="p">(</span><span class="kt">NTColor</span><span class="p">(</span><span class="nv">r</span><span class="p">:</span> <span class="mi">255</span><span class="p">,</span> <span class="nv">g</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="nv">b</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="nv">a</span><span class="p">:</span> <span class="mi">255</span><span class="p">))</span>
@@ -1054,7 +1136,7 @@ is attached to a <code class="highlighter-rouge">VectorLayer</code> which is add
     </code></pre></figure>
   </div>
     
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--kotlin">
+  <div id="tab-kotlin">
     <figure class="highlight"><pre><code class="language-kotlin" data-lang="kotlin">    <span class="c1">// 1. Create line style, and line poses</span>
     <span class="kd">val</span> <span class="py">lineStyleBuilder</span> <span class="p">=</span> <span class="n">LineStyleBuilder</span><span class="p">()</span>
     <span class="n">lineStyleBuilder</span><span class="p">.</span><span class="n">color</span> <span class="p">=</span> <span class="n">Color</span><span class="p">(</span><span class="m">255</span><span class="p">,</span> <span class="m">0</span><span class="p">,</span> <span class="m">0</span><span class="p">,</span> <span class="m">255</span><span class="p">)</span>
@@ -1083,34 +1165,34 @@ is attached to a <code class="highlighter-rouge">VectorLayer</code> which is add
     
 </div>
 
-<h5 id="example-line-on-a-mobile-map">Example Line on a Mobile Map</h5>
+<h4 id="example-line-on-a-mobile-map">Example Line on a Mobile Map</h4>
 
 <p><img src="https://raw.githubusercontent.com/CartoDB/mobile-dotnet-samples/master/images/line.png" alt="line" /></p>
 
-<h4 id="add-a-polygon">Add a Polygon</h4>
+<h3 id="polygon-or-multi-polygon">Polygon or Multi-Polygon</h3>
 
-<p>Add a polygon and apply polygon styling using the following code. The following examples add a polygon with polygon holes:</p>
+<p>Add a polygon and apply polygon styling using the following code. The following examples add a polygon with polygon holes, note that you need to use <code class="highlighter-rouge">MapPosVector</code> object for polygon coordinate arrays :</p>
 
-<div class="js-TabPanes">
-  <ul class="Tabs">
-    <li class="Tab js-Tabpanes-navItem--lang is-active">
-      <a href="#/0" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--java">Java</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/1" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--csharp">C#</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/2" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--objective-c">Objective-C</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/3" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--swift">Swift</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/3" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--kotlin">Kotlin</a>
-    </li>
-  </ul>
+<div class="js-tabs-mobilesdk">
+   <ul class="tab-navigation">
+     <li class="tab-navigationItem">
+       <a href="#tab-java">Java</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-csharp">C#</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-objectivec">Objective-C</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-swift">Swift</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-kotlin">Kotlin</a>
+     </li>
+   </ul>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--java is-active">
+  <div id="tab-java">
     <figure class="highlight"><pre><code class="language-java" data-lang="java">    <span class="c1">// 1. Create polygon style and poses</span>
     <span class="n">PolygonStyleBuilder</span> <span class="n">polygonStyleBuilder</span> <span class="o">=</span> <span class="k">new</span> <span class="n">PolygonStyleBuilder</span><span class="o">();</span>
     <span class="n">polygonStyleBuilder</span><span class="o">.</span><span class="na">setColor</span><span class="o">(</span><span class="k">new</span> <span class="n">Color</span><span class="o">(</span><span class="mh">0xFFFF0000</span><span class="o">));</span> <span class="c1">// red</span>
@@ -1156,7 +1238,7 @@ is attached to a <code class="highlighter-rouge">VectorLayer</code> which is add
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--csharp">
+  <div id="tab-csharp">
     <figure class="highlight"><pre><code class="language-csharp" data-lang="csharp">    <span class="c1">// 1. Create polygon style and poses</span>
     <span class="n">PolygonStyleBuilder</span> <span class="n">polygonStyleBuilder</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">PolygonStyleBuilder</span><span class="p">();</span>
     <span class="n">polygonStyleBuilder</span><span class="p">.</span><span class="n">Color</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">Color</span><span class="p">(</span><span class="m">255</span><span class="p">,</span> <span class="m">0</span><span class="p">,</span> <span class="m">0</span><span class="p">,</span> <span class="m">255</span><span class="p">);</span> <span class="c1">// red</span>
@@ -1204,7 +1286,7 @@ is attached to a <code class="highlighter-rouge">VectorLayer</code> which is add
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--objective-c">
+  <div id="tab-objectivec">
     <figure class="highlight"><pre><code class="language-objc" data-lang="objc">    <span class="c1">// 1. Create polygon style</span>
     <span class="n">NTPolygonStyleBuilder</span><span class="o">*</span> <span class="n">polygonStyleBuilder</span> <span class="o">=</span> <span class="p">[[</span><span class="n">NTPolygonStyleBuilder</span> <span class="nf">alloc</span><span class="p">]</span> <span class="nf">init</span><span class="p">];</span>
     <span class="p">[</span><span class="n">polygonStyleBuilder</span> <span class="nf">setColor</span><span class="p">:[[</span><span class="n">NTColor</span> <span class="nf">alloc</span><span class="p">]</span> <span class="nf">initWithColor</span><span class="p">:</span><span class="mh">0xFFFF0000</span><span class="p">]];</span>
@@ -1252,7 +1334,7 @@ is attached to a <code class="highlighter-rouge">VectorLayer</code> which is add
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--swift">
+  <div id="tab-swift">
     <figure class="highlight"><pre><code class="language-swift" data-lang="swift">    <span class="c1">// 1. Create polygon style and poses</span>
     <span class="k">let</span> <span class="nv">polygonStyleBuilder</span> <span class="o">=</span> <span class="kt">NTPolygonStyleBuilder</span><span class="p">()</span>
     <span class="n">polygonStyleBuilder</span><span class="p">?</span><span class="o">.</span><span class="nf">setColor</span><span class="p">(</span><span class="kt">NTColor</span><span class="p">(</span><span class="nv">r</span><span class="p">:</span> <span class="mi">255</span><span class="p">,</span> <span class="nv">g</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="nv">b</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="nv">a</span><span class="p">:</span> <span class="mi">255</span><span class="p">))</span>
@@ -1300,7 +1382,7 @@ is attached to a <code class="highlighter-rouge">VectorLayer</code> which is add
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--kotlin">
+  <div id="tab-kotlin">
     <figure class="highlight"><pre><code class="language-kotlin" data-lang="kotlin">    <span class="c1">// 1. Create polygon style and poses</span>
     <span class="kd">val</span> <span class="py">polygonStyleBuilder</span> <span class="p">=</span> <span class="n">PolygonStyleBuilder</span><span class="p">()</span>
     <span class="n">polygonStyleBuilder</span><span class="p">.</span><span class="n">color</span> <span class="p">=</span> <span class="n">Color</span><span class="p">(</span><span class="m">0</span><span class="n">xFFFF0000</span><span class="p">.</span><span class="n">toInt</span><span class="p">())</span>
@@ -1348,45 +1430,41 @@ is attached to a <code class="highlighter-rouge">VectorLayer</code> which is add
     
 </div>
 
-<h5 id="example-polygon-on-a-mobile-app">Example Polygon on a Mobile App</h5>
+<h4 id="example-polygon-on-a-mobile-app">Example Polygon on a Mobile App</h4>
 
 <p><img src="https://raw.githubusercontent.com/CartoDB/mobile-dotnet-samples/master/images/polygon.png" alt="polygon" /></p>
 
-<h4 id="add-text">Add Text</h4>
+<h3 id="text">Text</h3>
 
 <p>Text style parameters are similar to Markers, as both are Billboards - which are MapView objects that contain the following features:</p>
 
 <ul>
-  <li>
-    <p>Control and prohibit text overlapping, based on priority and the location of where the text appears</p>
-  </li>
-  <li>
-    <p>Display text as billboards in 2.5D (tilted) view by defining the <code class="highlighter-rouge">OrientationMode</code> parameter. There are 3 options: show on ground, and rotate with map (like street names), show on ground (do not rotate with map), or show as billboard (no rotation).</p>
-  </li>
+  <li>Control and prohibit text overlapping, based on priority and the location of where the text appears</li>
+  <li>Display text as billboards in 2.5D (tilted) view by defining the <code class="highlighter-rouge">OrientationMode</code> parameter. There are 3 options: show on ground, and rotate with map (like street names), show on ground (do not rotate with map), or show as billboard (no rotation).</li>
 </ul>
 
 <p>Add text and apply text styling using the following code.</p>
 
-<div class="js-TabPanes">
-  <ul class="Tabs">
-    <li class="Tab js-Tabpanes-navItem--lang is-active">
-      <a href="#/0" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--java">Java</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/1" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--csharp">C#</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/2" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--objective-c">Objective-C</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/3" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--swift">Swift</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/3" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--kotlin">Kotlin</a>
-    </li>
-  </ul>
+<div class="js-tabs-mobilesdk">
+   <ul class="tab-navigation">
+     <li class="tab-navigationItem">
+       <a href="#tab-java">Java</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-csharp">C#</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-objectivec">Objective-C</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-swift">Swift</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-kotlin">Kotlin</a>
+     </li>
+   </ul>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--java is-active">
+  <div id="tab-java">
     <figure class="highlight"><pre><code class="language-java" data-lang="java">    <span class="c1">// 1. Create text style</span>
     <span class="n">TextStyleBuilder</span> <span class="n">textStyleBuilder</span> <span class="o">=</span> <span class="k">new</span> <span class="n">TextStyleBuilder</span><span class="o">();</span>
     <span class="n">textStyleBuilder</span><span class="o">.</span><span class="na">setColor</span><span class="o">(</span><span class="k">new</span> <span class="n">Color</span><span class="o">(</span><span class="mh">0xFFFF0000</span><span class="o">));</span>
@@ -1403,7 +1481,7 @@ is attached to a <code class="highlighter-rouge">VectorLayer</code> which is add
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--csharp">
+  <div id="tab-csharp">
     <figure class="highlight"><pre><code class="language-csharp" data-lang="csharp">    <span class="c1">// 1. Create text style</span>
     <span class="n">TextStyleBuilder</span> <span class="n">textStyleBuilder</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">TextStyleBuilder</span><span class="p">();</span>
     <span class="n">textStyleBuilder</span><span class="p">.</span><span class="nf">setColor</span><span class="p">(</span><span class="k">new</span> <span class="nf">Color</span><span class="p">(</span><span class="m">0xFFFF0000</span><span class="p">));</span>
@@ -1421,7 +1499,7 @@ is attached to a <code class="highlighter-rouge">VectorLayer</code> which is add
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--objective-c">
+  <div id="tab-objectivec">
     <figure class="highlight"><pre><code class="language-objc" data-lang="objc">    <span class="c1">// 1. Create text style</span>
     <span class="n">NTTextStyleBuilder</span><span class="o">*</span> <span class="n">textStyleBuilder</span> <span class="o">=</span> <span class="p">[[</span><span class="n">NTTextStyleBuilder</span> <span class="nf">alloc</span><span class="p">]</span> <span class="nf">init</span><span class="p">];</span>
     <span class="p">[</span><span class="n">textStyleBuilder</span> <span class="nf">setColor</span><span class="p">:[[</span><span class="n">NTColor</span> <span class="nf">alloc</span><span class="p">]</span> <span class="nf">initWithColor</span><span class="p">:</span><span class="mh">0xFFFF0000</span><span class="p">]];</span>
@@ -1439,7 +1517,7 @@ is attached to a <code class="highlighter-rouge">VectorLayer</code> which is add
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--swift">
+  <div id="tab-swift">
     <figure class="highlight"><pre><code class="language-swift" data-lang="swift">    <span class="c1">// 1. Create text style</span>
     <span class="k">let</span> <span class="nv">textStyleBuilder</span> <span class="o">=</span> <span class="kt">NTTextStyleBuilder</span><span class="p">()</span>
     <span class="n">textStyleBuilder</span><span class="p">?</span><span class="o">.</span><span class="nf">setColor</span><span class="p">(</span><span class="kt">NTColor</span><span class="p">(</span><span class="nv">r</span><span class="p">:</span> <span class="mi">255</span><span class="p">,</span> <span class="nv">g</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="nv">b</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="nv">a</span><span class="p">:</span> <span class="mi">255</span><span class="p">))</span>
@@ -1456,7 +1534,7 @@ is attached to a <code class="highlighter-rouge">VectorLayer</code> which is add
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--kotlin">
+  <div id="tab-kotlin">
     <figure class="highlight"><pre><code class="language-kotlin" data-lang="kotlin">    <span class="c1">// 1. Create text style</span>
     <span class="kd">val</span> <span class="py">textStyleBuilder</span> <span class="p">=</span> <span class="n">TextStyleBuilder</span><span class="p">()</span>
     <span class="n">textStyleBuilder</span><span class="p">.</span><span class="n">color</span> <span class="p">=</span> <span class="n">Color</span><span class="p">(</span><span class="m">0</span><span class="n">xFFFF0000</span><span class="p">.</span><span class="n">toInt</span><span class="p">())</span>
@@ -1474,13 +1552,13 @@ is attached to a <code class="highlighter-rouge">VectorLayer</code> which is add
   </div>  
 </div>
 
-<h5 id="example-text-on-a-mobile-map">Example Text on a Mobile Map</h5>
+<h4 id="example-text-on-a-mobile-map">Example Text on a Mobile Map</h4>
 
 <p><img src="https://raw.githubusercontent.com/CartoDB/mobile-dotnet-samples/master/images/text.png" alt="text" /></p>
 
-<h4 id="add-a-balloonpopup">Add a BalloonPopup</h4>
+<h3 id="balloonpopup">BalloonPopup</h3>
 
-<p>A BalloonPopup appears based on click event of an object. You can also add a defined BalloonPopup. Add BalloonPops using the following code. Note that these examples contain several special styling elements, such as:</p>
+<p>A BalloonPopup appears often based on click event of an object, but you can use it also as stand-alone visual object instead of Marker, as you can define always-on text on it. Note that these examples contain several special styling elements, such as:</p>
 
 <ul>
   <li>Image (<em>info.png</em>) as the “Left Image”</li>
@@ -1488,28 +1566,28 @@ is attached to a <code class="highlighter-rouge">VectorLayer</code> which is add
   <li>Styled appearance of tuned radius values</li>
 </ul>
 
-<p><strong>Tip:</strong> To use these styling elements as part of your own project, copy the above .png files, (available from the <a href="/docs/carto-engine/mobile-sdk/01-getting-started/#sample-apps">Sample Apps</a>), to your local map application project.</p>
+<p><strong>Tip:</strong> To use these styling elements as part of your own project, copy the above .png files, to your local map application project. These are in our [sample apps in github}(https://github.com/CartoDB/mobile-sdk-samples/).</p>
 
-<div class="js-TabPanes">
-  <ul class="Tabs">
-    <li class="Tab js-Tabpanes-navItem--lang is-active">
-      <a href="#/0" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--java">Java</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/1" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--csharp">C#</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/2" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--objective-c">Objective-C</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/3" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--swift">Swift</a>
-    </li>
-        <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/3" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--kotlin">Kotlin</a>
-    </li>
-  </ul>
+<div class="js-tabs-mobilesdk">
+   <ul class="tab-navigation">
+     <li class="tab-navigationItem">
+       <a href="#tab-java">Java</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-csharp">C#</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-objectivec">Objective-C</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-swift">Swift</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-kotlin">Kotlin</a>
+     </li>
+   </ul>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--java is-active">
+  <div id="tab-java">
     <figure class="highlight"><pre><code class="language-java" data-lang="java">    <span class="c1">// 1. Load bitmaps to show on the label</span>
     <span class="n">Bitmap</span> <span class="n">infoImage</span> <span class="o">=</span> <span class="n">BitmapFactory</span><span class="o">.</span><span class="na">decodeResource</span><span class="o">(</span><span class="n">getResources</span><span class="o">(),</span> <span class="n">R</span><span class="o">.</span><span class="na">drawable</span><span class="o">.</span><span class="na">info</span><span class="o">);</span>
     <span class="n">Bitmap</span> <span class="n">arrowImage</span> <span class="o">=</span> <span class="n">BitmapFactory</span><span class="o">.</span><span class="na">decodeResource</span><span class="o">(</span><span class="n">getResources</span><span class="o">(),</span> <span class="n">R</span><span class="o">.</span><span class="na">drawable</span><span class="o">.</span><span class="na">arrow</span><span class="o">);</span>
@@ -1531,7 +1609,7 @@ is attached to a <code class="highlighter-rouge">VectorLayer</code> which is add
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--csharp">
+  <div id="tab-csharp">
     <figure class="highlight"><pre><code class="language-csharp" data-lang="csharp">    <span class="c1">// 1. Load bitmaps to show on the label</span>
 
     <span class="c1">// Android code</span>
@@ -1569,7 +1647,7 @@ is attached to a <code class="highlighter-rouge">VectorLayer</code> which is add
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--objective-c">
+  <div id="tab-objective">
     <figure class="highlight"><pre><code class="language-objc" data-lang="objc">    <span class="c1">// 1. Load bitmaps to show on the label</span>
     <span class="n">UIImage</span><span class="o">*</span> <span class="n">infoImage</span> <span class="o">=</span> <span class="p">[</span><span class="n">UIImage</span> <span class="nf">imageNamed</span><span class="p">:</span><span class="s">@"info.png"</span><span class="p">];</span>
     <span class="n">UIImage</span><span class="o">*</span> <span class="n">arrowImage</span> <span class="o">=</span> <span class="p">[</span><span class="n">UIImage</span> <span class="nf">imageNamed</span><span class="p">:</span><span class="s">@"arrow.png"</span><span class="p">];</span>
@@ -1594,7 +1672,7 @@ is attached to a <code class="highlighter-rouge">VectorLayer</code> which is add
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--swift">
+  <div id="tab-swift">
     <figure class="highlight"><pre><code class="language-swift" data-lang="swift">    <span class="c1">// 1. Load bitmaps to show on the label</span>
     <span class="k">let</span> <span class="nv">infoImage</span> <span class="o">=</span> <span class="kt">NTBitmapUtils</span><span class="o">.</span><span class="nf">createBitmap</span><span class="p">(</span><span class="nv">from</span><span class="p">:</span> <span class="kt">UIImage</span><span class="p">(</span><span class="nv">named</span><span class="p">:</span> <span class="s">"info.png"</span><span class="p">));</span>
     <span class="k">let</span> <span class="nv">arrowImage</span> <span class="o">=</span> <span class="kt">NTBitmapUtils</span><span class="o">.</span><span class="nf">createBitmap</span><span class="p">(</span><span class="nv">from</span><span class="p">:</span> <span class="kt">UIImage</span><span class="p">(</span><span class="nv">named</span><span class="p">:</span> <span class="s">"arrow.png"</span><span class="p">));</span>
@@ -1616,7 +1694,7 @@ is attached to a <code class="highlighter-rouge">VectorLayer</code> which is add
     </code></pre></figure>
   </div>
     
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--kotlin">
+  <div id="tab-kotlin">
     <figure class="highlight"><pre><code class="language-kotlin" data-lang="kotlin">    <span class="c1">// 1. Load bitmaps to show on the label</span>
     <span class="kd">val</span> <span class="py">infoImage</span> <span class="p">=</span> <span class="n">BitmapFactory</span><span class="p">.</span><span class="n">decodeResource</span><span class="p">(</span><span class="n">resources</span><span class="p">,</span> <span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">info</span><span class="p">)</span>
     <span class="kd">val</span> <span class="py">arrowImage</span> <span class="p">=</span> <span class="n">BitmapFactory</span><span class="p">.</span><span class="n">decodeResource</span><span class="p">(</span><span class="n">resources</span><span class="p">,</span> <span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">arrow</span><span class="p">)</span>
@@ -1640,56 +1718,44 @@ is attached to a <code class="highlighter-rouge">VectorLayer</code> which is add
     
 </div>
 
-<h5 id="example-balloonpopup-on-a-mobile-map">Example BalloonPopup on a Mobile Map</h5>
+<h4 id="example-balloonpopup-on-a-mobile-map">Example BalloonPopup on a Mobile Map</h4>
 
 <p><img src="https://raw.githubusercontent.com/CartoDB/mobile-dotnet-samples/master/images/popup.png" alt="popup" /></p>
 
-<h4 id="add-3d-model-objects">Add 3D Model Objects</h4>
+<h3 id="3d-model-objects">3D Model Objects</h3>
 
-<p>One special feature of the Mobile SDK is that you can add 3D objects (models) to a mobile map. For example, you can add small moving car or other decorative or informative elements.</p>
+<p>One special feature of the Mobile SDK is that you can add 3D objects (3D models) to a mobile map. For example, you can add small moving car or other decorative or informative elements.</p>
 
-<p><strong>Note:</strong> 3D objects are added to the same <code class="highlighter-rouge">LocalVectorDataSource</code> as 2D objects. However, 3D objects are only supported using the <em>Nutiteq 3D Model</em> (<strong>NML</strong>) format. This custom format is optimized for the multi-resolution of 3D files on mobile apps. <em>For details about tuning the performance of 3D models, see <a href="#localvectordatasource-performance"><code class="highlighter-rouge">LocalVectorDataSource</code> Performance</a>.</em></p>
+<p><strong>Note:</strong> 3D objects are added to the same <code class="highlighter-rouge">LocalVectorDataSource</code> as 2D objects. However, 3D objects are only supported using the <em>Nutiteq 3D Model</em> (<strong>NML</strong>) format. This custom format is optimized for the multi-resolution of 3D files on mobile apps.</p>
 
 <p>The following procedure describes how to setup and add a 3D object to your mobile MapView:</p>
 
-<ol>
-  <li>
-    <p>Select a <em>NML file</em></p>
+<ul>
+  <li>Select a <em>NML file</em>. You can retrieve some free samples from <a href="https://github.com/nutiteq/hellomap3d/wiki/NML-model-samples">Nutiteq’s NML sample page</a>. If you have own model as Collada DAE (or KMZ) format, then you would need <a href="https://github.com/CartoDB/mobile-sdk/wiki/NML-converter">CARTO Mobile 3D converter</a> to convert it to NML, so it can be used in mobile.</li>
+  <li>Adjust the file size of the 3D object for rendering. Typically, NML files are smaller than 100K. Anything larger than that takes too long to render. Consider applying lower detail models for your 3D objects, before you convert it to NML. You can then add these models to the <strong>res/raw</strong> folder of your Android app, or as a <strong>resource file</strong> in your iOS project.</li>
+  <li>Load the model file in the code to add it to your map application by using the following code:</li>
+</ul>
 
-    <p><strong>Tip:</strong> You can retrieve some free samples from <a href="https://github.com/nutiteq/hellomap3d/wiki/NML-model-samples">Nutiteq’s NML sample page</a>.</p>
+<div class="js-tabs-mobilesdk">
+   <ul class="tab-navigation">
+     <li class="tab-navigationItem">
+       <a href="#tab-java">Java</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-csharp">C#</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-objectivec">Objective-C</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-swift">Swift</a>
+     </li>
+     <li class="tab-navigationItem">
+       <a href="#tab-kotlin">Kotlin</a>
+     </li>
+   </ul>
 
-    <p>If you have own model as Collada DAE (or KMZ) format, then you would need <strong>CARTO Mobile 3D converter tools</strong> to convert it to NML, so it can be used in mobile. Please <a href="mailto:sales@carto.com">contact us</a> for more information.</p>
-  </li>
-  <li>
-    <p>Adjust the file size of the 3D object for rendering</p>
-
-    <p><strong>Note:</strong> Typically, NML files are smaller than 100K. Anything larger than that takes too long to render. Consider applying lower detail models for your 3D objects. You can then add these models to the <strong>res/raw</strong> folder of your Android app, or as a <strong>resource file</strong> in your iOS project.</p>
-  </li>
-  <li>
-    <p>Load the model file in the code to add it to your map application by using the following code:</p>
-  </li>
-</ol>
-
-<div class="js-TabPanes">
-  <ul class="Tabs">
-    <li class="Tab js-Tabpanes-navItem--lang is-active">
-      <a href="#/0" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--java">Java</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/1" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--csharp">C#</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/2" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--objective-c">Objective-C</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/3" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--swift">Swift</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/3" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--kotlin">Kotlin</a>
-    </li>
-  </ul>
-
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--java is-active">
+  <div id="tab-java">
     <figure class="highlight"><pre><code class="language-java" data-lang="java">    <span class="c1">// 1. Load NML model from a file</span>
     <span class="n">BinaryData</span> <span class="n">modelData</span> <span class="o">=</span> <span class="n">AssetUtils</span><span class="o">.</span><span class="na">loadAsset</span><span class="o">(</span><span class="s">"fcd_auto.nml"</span><span class="o">);</span>
 
@@ -1706,7 +1772,7 @@ is attached to a <code class="highlighter-rouge">VectorLayer</code> which is add
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--csharp">
+  <div id="tab-csharp">
     <figure class="highlight"><pre><code class="language-csharp" data-lang="csharp">    <span class="c1">// 1. Load NML model from a file</span>
     <span class="kt">var</span> <span class="n">modelData</span> <span class="p">=</span> <span class="n">AssetUtils</span><span class="p">.</span><span class="nf">LoadAsset</span><span class="p">(</span><span class="s">"fcd_auto.nml"</span><span class="p">);</span>
 
@@ -1723,7 +1789,7 @@ is attached to a <code class="highlighter-rouge">VectorLayer</code> which is add
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--objective-c">
+  <div id="tab-objectivec">
     <figure class="highlight"><pre><code class="language-objc" data-lang="objc">    <span class="c1">// 1. Load NML model from a file</span>
     <span class="n">NTBinaryData</span><span class="o">*</span> <span class="n">modelData</span> <span class="o">=</span> <span class="p">[</span><span class="n">NTAssetUtils</span> <span class="nf">loadAsset</span><span class="p">:</span><span class="s">@"fcd_auto.nml"</span><span class="p">];</span>
 
@@ -1740,7 +1806,7 @@ is attached to a <code class="highlighter-rouge">VectorLayer</code> which is add
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--swift">
+  <div id="tab-swift">
     <figure class="highlight"><pre><code class="language-swift" data-lang="swift">    <span class="c1">// 1. Load NML model from a file (be sure it's targeted by your application)</span>
     <span class="k">let</span> <span class="nv">modelData</span> <span class="o">=</span> <span class="kt">NTAssetUtils</span><span class="o">.</span><span class="nf">loadAsset</span><span class="p">(</span><span class="s">"fcd_auto.nml"</span><span class="p">)</span>
 
@@ -1757,7 +1823,7 @@ is attached to a <code class="highlighter-rouge">VectorLayer</code> which is add
     </code></pre></figure>
   </div>
 
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--kotlin">
+  <div id="tab-kotlin">
     <figure class="highlight"><pre><code class="language-kotlin" data-lang="kotlin">    <span class="c1">// 1. Load NML model from a file</span>
     <span class="kd">val</span> <span class="py">modelData</span> <span class="p">=</span> <span class="n">AssetUtils</span><span class="p">.</span><span class="n">loadAsset</span><span class="p">(</span><span class="s">"fcd_auto.nml"</span><span class="p">)</span>
 
@@ -1773,143 +1839,11 @@ is attached to a <code class="highlighter-rouge">VectorLayer</code> which is add
     <span class="n">vectorDataSource1</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
     </code></pre></figure>
   </div>
-    
 </div>
 
-<h5 id="example-3d-model-object-on-a-mobile-map">Example 3D Model Object on a Mobile Map</h5>
+<h4 id="example-3d-model-object-on-a-mobile-map">Example 3D Model Object on a Mobile Map</h4>
 
 <p><img src="https://github.com/CartoDB/mobile-ios-samples/blob/gh-pages/carto-mobile-sdk-animated.gif?raw=true" alt="3d animated" /></p>
-
-<h5 id="localvectordatasource-performance">LocalVectorDataSource Performance</h5>
-
-<p>You can define the <code class="highlighter-rouge">spatialIndexType</code> of the <code class="highlighter-rouge">LocalVectorDataSource</code> to improve the performance of how a 3D model loads, by defining a spatial index to the DataSource. By default, no spatial index is defined. The following rules apply:</p>
-
-<ul>
-  <li>
-    <p>Do not define a spatial index if the number of elements is small, below ~1000 points or markers (or even less if you have complex lines and polygons). <em>This is the default option</em></p>
-  </li>
-  <li>
-    <p>Apply <code class="highlighter-rouge">NT_LOCAL_SPATIAL_INDEX_TYPE_KDTREE</code> as the index type if there are a larger number of elements</p>
-  </li>
-</ul>
-
-<p>The advantage of defining a spatial index is that CPU usage decreases for large number of objects, improving the map performance of panning and zooming. However, displaying overlays may slightly delay the map response, as the spatial index is not loaded immediately when your move the map, it only moves after some hundred milliseconds.</p>
-
-<p>The overall maximum number of objects on map is limited to the RAM available for the app. Systems define several hundred MB for iOS apps, and closer to tens of MB for Android apps, but it depends on the device and app settings (as well as the density of the data). It is recommended to test your app with the targeted mobile platform and full dataset for the actual performance.</p>
-
-<p>The following code describes how to adjust the <code class="highlighter-rouge">LocalVectorDataSource</code> performance by defining a spatial index:</p>
-
-<div class="js-TabPanes">
-  <ul class="Tabs">
-    <li class="Tab js-Tabpanes-navItem--lang is-active">
-      <a href="#/0" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--java">Java</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/1" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--csharp">C#</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/2" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--objective-c">Objective-C</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/3" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--swift">Swift</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/3" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--kotlin">Kotlin</a>
-    </li>
-  </ul>
-
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--java is-active">
-    <figure class="highlight"><pre><code class="language-java" data-lang="java">    <span class="n">LocalVectorDataSource</span> <span class="n">vectorDataSource2</span> <span class="o">=</span> <span class="k">new</span> <span class="n">LocalVectorDataSource</span><span class="o">(</span><span class="n">proj</span><span class="o">,</span> <span class="n">LocalSpatialIndexType</span><span class="o">.</span><span class="na">LOCAL_SPATIAL_INDEX_TYPE_KDTREE</span><span class="o">);</span>
-    </code></pre></figure>
-  </div>
-
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--csharp">
-    <figure class="highlight"><pre><code class="language-csharp" data-lang="csharp">    <span class="kt">var</span> <span class="n">vectorDataSource2</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">LocalVectorDataSource</span><span class="p">(</span><span class="n">proj</span><span class="p">,</span> <span class="n">LocalSpatialIndexType</span><span class="p">.</span><span class="n">LocalSpatialIndexTypeKdtree</span><span class="p">);</span>
-    </code></pre></figure>
-  </div>
-
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--objective-c">
-    <figure class="highlight"><pre><code class="language-objc" data-lang="objc">    <span class="n">NTLocalVectorDataSource</span><span class="o">*</span> <span class="n">vectorDataSource2</span> <span class="o">=</span>
-        <span class="p">[[</span><span class="n">NTLocalVectorDataSource</span> <span class="nf">alloc</span><span class="p">]</span> <span class="nf">initWithProjection</span><span class="p">:</span><span class="n">proj</span>
-                                         <span class="nf">spatialIndexType</span><span class="p">:</span> <span class="n">NTLocalSpatialIndexType</span><span class="o">::</span><span class="n">NT_LOCAL_SPATIAL_INDEX_TYPE_KDTREE</span><span class="p">];</span>
-    </code></pre></figure>
-  </div>
-
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--swift">
-    <figure class="highlight"><pre><code class="language-swift" data-lang="swift">    <span class="k">let</span> <span class="nv">vectorDataSource2</span> <span class="o">=</span> <span class="kt">NTLocalVectorDataSource</span><span class="p">(</span><span class="nv">projection</span><span class="p">:</span> <span class="n">projection</span><span class="p">,</span> <span class="nv">spatialIndexType</span><span class="p">:</span> <span class="kt">NTLocalSpatialIndexType</span><span class="o">.</span><span class="kt">LOCAL_SPATIAL_INDEX_TYPE_KDTREE</span><span class="p">)</span>
-    </code></pre></figure>
-  </div>
-
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--kotlin">
-    <figure class="highlight"><pre><code class="language-kotlin" data-lang="kotlin">    <span class="kd">val</span> <span class="py">vectorDataSource2</span> <span class="p">=</span> <span class="n">LocalVectorDataSource</span><span class="p">(</span><span class="n">projection</span><span class="p">,</span> <span class="n">LocalSpatialIndexType</span><span class="p">.</span><span class="n">LOCAL_SPATIAL_INDEX_TYPE_KDTREE</span><span class="p">)</span>
-    </code></pre></figure>
-  </div>
-  
-</div>
-
-<p><br /><br /><strong>Note:</strong> If you have <strong>very complex lines or polygons</strong>, this creates objects with high numbers (more than hundreds of points per object) of vertexes. For example, the GPS traces for long periods of time, recording a point every second or so.</p>
-
-<p>Spatial indexing will not help in this case, as you need to show the whole track on the screen. In this case, apply the <strong>automatic line simplification</strong> parameter for the <code class="highlighter-rouge">LocalVectorDataSource</code>. This reduces the number of polygon and line points, while maintaining the original object shape.</p>
-
-<p><strong>Tip:</strong> Automatic simplification is zoom-dependent. When a map is zoomed out, more aggressive simplification is used. When you zoom in, less simplification is applied until you see the original details.</p>
-
-<p>There are several ways to simplify geometries for automatic simplification by using the following code. Note that simplification is applied in two passes:</p>
-
-<ul>
-  <li>First pass applies fast Radial Distance vertex rejection</li>
-  <li>Second pass applies Ramer-Douglas-Peuckerworst algorithm (with the worst case quadratic complexity)</li>
-</ul>
-
-<p>All this is can be applied with just one line of code - as shown in the following example (under iOS) for minimal 1-pixel simplification, the result is invisible but effects are significant, depending on your DataSource:</p>
-
-<div class="js-TabPanes">
-  <ul class="Tabs">
-    <li class="Tab js-Tabpanes-navItem--lang is-active">
-      <a href="#/0" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--java">Java</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/1" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--csharp">C#</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/2" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--objective-c">Objective-C</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/3" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--swift">Swift</a>
-    </li>
-    <li class="Tab js-Tabpanes-navItem--lang">
-      <a href="#/3" class="js-Tabpanes-navLink--lang js-Tabpanes-navLink--lang--kotlin">Kotlin</a>
-    </li>
-  </ul>
-
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--java is-active">
-    <figure class="highlight"><pre><code class="language-java" data-lang="java">    <span class="n">vectorDataSource2</span><span class="o">.</span><span class="na">setGeometrySimplifier</span><span class="o">(</span><span class="k">new</span> <span class="n">DouglasPeuckerGeometrySimplifier</span><span class="o">(</span><span class="mf">1.0f</span> <span class="o">/</span> <span class="mf">320.0f</span><span class="o">));</span>
-    </code></pre></figure>
-  </div>
-
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--csharp">
-    <figure class="highlight"><pre><code class="language-csharp" data-lang="csharp">    <span class="n">vectorDataSource2</span><span class="p">.</span><span class="n">GeometrySimplifier</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">DouglasPeuckerGeometrySimplifier</span><span class="p">(</span><span class="m">1.0f</span> <span class="p">/</span> <span class="m">320.0f</span><span class="p">);</span>
-    </code></pre></figure>
-  </div>
-
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--objective-c">
-    <figure class="highlight"><pre><code class="language-objc" data-lang="objc">    <span class="p">[</span><span class="n">vectorDataSource2</span> <span class="nf">setGeometrySimplifier</span><span class="p">:</span>
-      <span class="p">[[</span><span class="n">NTDouglasPeuckerGeometrySimplifier</span> <span class="nf">alloc</span><span class="p">]</span> <span class="nf">initWithTolerance</span><span class="p">:</span> <span class="mi">1</span><span class="p">.</span><span class="mi">0</span><span class="n">f</span> <span class="o">/</span> <span class="mi">320</span><span class="p">.</span><span class="mi">0</span><span class="n">f</span><span class="p">]];</span>
-    </code></pre></figure>
-  </div>
-
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--swift">
-    <figure class="highlight"><pre><code class="language-swift" data-lang="swift">    <span class="n">vectorDataSource2</span><span class="p">?</span><span class="o">.</span><span class="nf">setGeometrySimplifier</span><span class="p">(</span><span class="kt">NTDouglasPeuckerGeometrySimplifier</span><span class="p">(</span><span class="nv">tolerance</span><span class="p">:</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="mf">320.0</span><span class="p">))</span>
-    </code></pre></figure>
-  </div>
-
-  <div class="Carousel-item js-Tabpanes-item--lang js-Tabpanes-item--lang--kotlin">
-    <figure class="highlight"><pre><code class="language-kotlin" data-lang="kotlin">    <span class="n">vectorDataSource2</span><span class="p">.</span><span class="n">geometrySimplifier</span> <span class="p">=</span> <span class="n">DouglasPeuckerGeometrySimplifier</span><span class="p">(</span><span class="m">1.0f</span> <span class="p">/</span> <span class="m">320.0f</span><span class="p">)</span>
-    </code></pre></figure>
-  </div>
-    
-</div>
-
-<p>The automatic simplification makes renderingfaster with some additional computation on the CPU.</p>
 
 
                   </div>
@@ -2026,7 +1960,7 @@ is attached to a <code class="highlighter-rouge">VectorLayer</code> which is add
 
     <script src="/documentation/js/hangaralpha.10e1eafe.js"></script>
 
-    <script src="/documentation/js/main-uiHandle.d6998b0f.js"></script>
+    <script src="/documentation/js/main-uiHandle.6e93e470.js"></script>
     
   </body>
 

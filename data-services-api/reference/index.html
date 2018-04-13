@@ -20,7 +20,7 @@
   
 
   <meta name="description" content="Geocode your data and perform trade area analysis.">
-  <link rel="stylesheet" href="/documentation/css/main.11fd71ff.css">
+  <link rel="stylesheet" href="/documentation/css/main.aa93ebc3.css">
   <link rel="canonical" href="https://carto.com/documentation/data-services-api/reference/">
   <link rel="alternate" type="application/rss+xml" title="Documentation — CARTO" href="https://carto.com/documentation/feed.xml">
 
@@ -573,19 +573,156 @@
 
     <div class="grid grid-wrapper">
   <!-- SIDEBAR -->
-  <div class="grid-cell grid-cell--col2 sidebar desktopTablet">
-  </div>
+    
+    
+    
+    
+    <div class="grid-cell grid-cell--col2 sidebar desktopTablet is-bgSoftGrey js-sidebar">
+    <ul class="grid-cell--col2 scrollable-sidebar js-sidebar-inner">
+        
+        
+        
+        
+            <li class="u-vspace--16">
+                <a class="title is-middle js-listElement is-regular" href="#introduction">Introduction</a>
+            </li>
+        
+        
+        
+        
+            <li class="u-vspace--16">
+                <a class="title is-middle js-listElement is-regular" href="#authentication">Authentication</a>
+            </li>
+        
+        
+        
+        
+            <li class="u-vspace--16">
+                <a class="title is-middle js-listElement is-regular" href="#versioning">Versioning</a>
+            </li>
+        
+        
+        
+        
+            <li class="u-vspace--16">
+                <a class="title is-middle js-listElement is-regular" href="#error-handling">Error handling</a>
+            </li>
+        
+        
+        
+        
+            <li class="u-vspace--16">
+                <a class="title is-middle js-listElement is-regular" href="#geocoding-functions">Geocoding functions</a>
+            </li>
+        
+        
+        
+        
+            <li class="u-vspace--16">
+                <a class="title is-middle js-listElement is-regular" href="#isoline-functions">Isoline functions</a>
+            </li>
+        
+        
+        
+        
+            <li class="u-vspace--16">
+                <a class="title is-middle js-listElement is-regular" href="#demographic-functions">Demographic functions</a>
+            </li>
+        
+        
+        
+        
+            <li class="u-vspace--16">
+                <a class="title is-middle js-listElement is-regular" href="#routing-functions">Routing functions</a>
+            </li>
+        
+        
+        
+        
+            <li class="u-vspace--16">
+                <a class="title is-middle js-listElement is-regular" href="#segementation-functions">Segementation functions</a>
+            </li>
+        
+    </ul>
+</div>
 
   <!-- CONTENT -->
   <div class="grid-cell grid-cell--col10 grid-cell--noPadding content grid-cell--col12--tablet u-tspace--32">
-  	
-  		
-		
-  			## Geocoding Functions
+
+
+
+
+    <div class="wrap-block wrap-block--parent u-vspace--40">
+        <div class="content-reference content-reference-imported js-imported-content">
+      
+          
+          <h2 id="introduction">Introduction</h2>
+
+<p>The CARTO Data Services API offers a set of location based services that can be used to programatically customize subsets of data for your visualizations.</p>
+
+<p>The contents described in this document are subject to CARTO’s <a href="https://carto.com/legal/">Terms of Service</a></p>
+
+      
+        </div>
+    <div class="console-block u-tspace--24  js-imported-code"></div>
+  </div>
+
+    <div class="wrap-block wrap-block--parent u-vspace--40">
+        <div class="content-reference content-reference-imported js-imported-content">
+      
+          
+          <h2 id="authentication">Authentication</h2>
+
+<p>Data Services API, like any other <a href="/documentation/fundamentals/components/">CARTO platform’s component</a>, requires using an API Key. From your CARTO dashboard, click <em><a href="https://carto.com/login">Your API keys</a></em> from the avatar drop-down menu to view your uniquely generated API Key for managing data with CARTO Engine.</p>
+
+<p><img src="../img/avatar.gif" alt="Your API Keys" /></p>
+
+<p>Learn more about the <a href="/documentation/fundamentals/authorization/">basics of authorization</a>, or dig into the details of <a href="/documentation/auth-api/">Auth API</a>, if you want to know more about this part of CARTO platform.</p>
+
+<p>The examples in this documentation may include a placeholder for the API Key. Ensure that you modify any placeholder parameters with your own credentials.</p>
+
+      
+        </div>
+    <div class="console-block u-tspace--24  js-imported-code"></div>
+  </div>
+
+    <div class="wrap-block wrap-block--parent u-vspace--40">
+        <div class="content-reference content-reference-imported js-imported-content">
+      
+          
+          <h2 id="versioning">Versioning</h2>
+
+<p>Data Services API uses <a href="http://semver.org/">Semantic Versioning</a>. View our Github repository to find tags for each <a href="https://github.com/CartoDB/data-services-api/releases">release</a>.</p>
+
+      
+        </div>
+    <div class="console-block u-tspace--24  js-imported-code"></div>
+  </div>
+
+    <div class="wrap-block wrap-block--parent u-vspace--40">
+        <div class="content-reference content-reference-imported js-imported-content">
+      
+          
+          <h2 id="error-handling">Error handling</h2>
+
+<p>Most of the errors fired by the API are handled by the API itself. It triggers a <code class="highlighter-rouge">CartoError</code> every time an error happens.</p>
+
+<p>A cartoError is an object containing a single <code class="highlighter-rouge">message</code> field with a string explaining the error.</p>
+
+      
+        </div>
+    <div class="console-block u-tspace--24  js-imported-code"></div>
+  </div>
+
+    <div class="wrap-block wrap-block--parent u-vspace--40">
+        <div class="content-reference content-reference-imported js-imported-content">
+      
+          
+          <h2 id="geocoding-functions">Geocoding Functions</h2>
 
 <p>The <a href="https://carto.com/data/geocoder-api/">geocoder</a> functions allow you to match your data with geometries on your map. This geocoding service can be used programatically to geocode datasets via the CARTO SQL API. It is fed from <em>Open Data</em> and it serves geometries for countries, provinces, states, cities, postal codes, IP addresses and street addresses. CARTO provides functions for several different categories of geocoding through the Data Services API.</p>
 
-<p><em><strong>This service is subject to quota limitations and extra fees may apply</strong>. View the <a href="https://carto.com/docs/carto-engine/dataservices-api/quota-information/">Quota Information</a> section for details and recommendations about to quota consumption.</em></p>
+<p><strong>Warning:</strong> This service is subject to quota limitations and extra fees may apply. View the <a href="/documentation/data-services-api/support/quota-information/">Quota Information</a> section for details and recommendations about to quota consumption.</p>
 
 <p>The following example displays how to geocode a single country:</p>
 
@@ -638,16 +775,15 @@
 
 <p>Geometry (polygon, EPSG 4326) or null</p>
 
-<h5 id="example">Example</h5>
+<h3 id="example">Example</h3>
 
-<h6 id="update-the-geometry-of-a-table-to-geocode-it">Update the geometry of a table to geocode it</h6>
+<h4 id="update-the-geometry-of-a-table-to-geocode-it">Update the geometry of a table to geocode it</h4>
 
 <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
 </pre></td><td class="rouge-code"><pre>UPDATE <span class="o">{</span>tablename<span class="o">}</span> SET the_geom <span class="o">=</span> cdb_geocode_admin0_polygon<span class="o">({</span>country_column<span class="o">})</span>
 </pre></td></tr></tbody></table></code></pre></div></div>
 
-<h6 id="insert-a-geocoded-row-into-a-table">Insert a geocoded row into a table</h6>
-
+<h4 id="insert-a-geocoded-row-into-a-table">Insert a geocoded row into a table</h4>
 <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
 </pre></td><td class="rouge-code"><pre>INSERT INTO <span class="o">{</span>tablename<span class="o">}</span> <span class="o">(</span>the_geom<span class="o">)</span> SELECT cdb_geocode_admin0_polygon<span class="o">(</span><span class="s1">'France'</span><span class="o">)</span>
 </pre></td></tr></tbody></table></code></pre></div></div>
@@ -1090,11 +1226,16 @@
 </pre></td><td class="rouge-code"><pre>INSERT INTO <span class="o">{</span>tablename<span class="o">}</span> <span class="o">(</span>the_geom<span class="o">)</span> SELECT cdb_geocode_street_point<span class="o">(</span><span class="s1">'651 Lombard Street'</span>, <span class="s1">'San Francisco'</span>, <span class="s1">'California'</span>, <span class="s1">'United States'</span><span class="o">)</span>
 </pre></td></tr></tbody></table></code></pre></div></div>
 
+      
+        </div>
+    <div class="console-block u-tspace--24  js-imported-code"></div>
+  </div>
 
-  	
-  		
-		
-  			## Isoline Functions
+    <div class="wrap-block wrap-block--parent u-vspace--40">
+        <div class="content-reference content-reference-imported js-imported-content">
+      
+          
+          <h2 id="isoline-functions">Isoline Functions</h2>
 
 <p><a href="https://carto.com/data/isolines/">Isolines</a> are contoured lines that display equally calculated levels over a given surface area. This enables you to view polygon dimensions by forward or reverse measurements. Isoline functions are calculated as the intersection of areas from the origin point, measured by distance (isodistance) or time (isochrone). For example, the distance of a road from a sidewalk. Isoline services through CARTO are available by requesting a single function in the Data Services API.</p>
 
@@ -1318,11 +1459,16 @@
   </tbody>
 </table>
 
+      
+        </div>
+    <div class="console-block u-tspace--24  js-imported-code"></div>
+  </div>
 
-  	
-  		
-		
-  			### Demographic Functions
+    <div class="wrap-block wrap-block--parent u-vspace--40">
+        <div class="content-reference content-reference-imported js-imported-content">
+      
+          
+          <h3 id="demographic-functions">Demographic Functions</h3>
 
 <p>The Demographic Snapshot enables you to collect demographic reports around a point location. For example, you can take the coordinates of a coffee shop and find the average population characteristics, such as total population, educational attainment, housing and income information around that location. You can use raw street addresses by combining the Demographic Snapshot with CARTO’s geocoding features. If you need help creating coordinates from addresses, see the <a href="https://carto.com/docs/carto-engine/dataservices-api/geocoding-functions/">Geocoding Functions</a> documentation.</p>
 
@@ -1965,11 +2111,16 @@ OBS_GetDemographicSnapshot<span class="o">(</span>CDB_LatLng<span class="o">(</s
   </tbody>
 </table>
 
+      
+        </div>
+    <div class="console-block u-tspace--24  js-imported-code"></div>
+  </div>
 
-  	
-  		
-		
-  			## Routing Functions
+    <div class="wrap-block wrap-block--parent u-vspace--40">
+        <div class="content-reference content-reference-imported js-imported-content">
+      
+          
+          <h2 id="routing-functions">Routing Functions</h2>
 
 <p>Routing is the navigation from a defined start location to a defined end location. The calculated results are displayed as turn-by-turn directions on your map, based on the transportation mode that you specified. Routing services through CARTO are available by using the available functions in the Data Services API.</p>
 
@@ -2174,11 +2325,16 @@ OBS_GetDemographicSnapshot<span class="o">(</span>CDB_LatLng<span class="o">(</s
   </tbody>
 </table>
 
+      
+        </div>
+    <div class="console-block u-tspace--24  js-imported-code"></div>
+  </div>
 
-  	
-  		
-		
-  			## Segmentation Functions
+    <div class="wrap-block wrap-block--parent u-vspace--40">
+        <div class="content-reference content-reference-imported js-imported-content">
+      
+          
+          <h2 id="segmentation-functions">Segmentation Functions</h2>
 
 <p>The Segmentation Snapshot functions enable you to determine the pre-calculated population segment for a location. Segmentation is a method that divides a populations into subclassifications based on common traits. For example, you can take the a store location and determine what classification of population exists around that location. If you need help creating coordinates from addresses, see the <a href="https://carto.com/docs/carto-engine/dataservices-api/geocoding-functions/">Geocoding Functions</a> documentation.</p>
 
@@ -2437,10 +2593,16 @@ OBS_GetSegmentSnapshot<span class="o">(</span>CDB_LatLng<span class="o">(</span>
 OBS_GetSegmentSnapshot<span class="o">(</span>CDB_LatLng<span class="o">(</span>40.704512, <span class="nt">-73</span>.936669<span class="o">))</span>
 </pre></td></tr></tbody></table></code></pre></div></div>
 
-
-  	
+      
+        </div>
+    <div class="console-block u-tspace--24  js-imported-code"></div>
   </div>
 
+  </div>
+
+  <!-- CONSOLE -->
+  <div class="console desktop" id="console">
+  </div>
 </div>
 
    <a href="https://cartohq.typeform.com/to/mH6RRl" class="typeform-share button-feedback" data-mode="popup" target="_blank">
@@ -2550,7 +2712,7 @@ OBS_GetSegmentSnapshot<span class="o">(</span>CDB_LatLng<span class="o">(</span>
 
     <script src="/documentation/js/hangaralpha.10e1eafe.js"></script>
 
-    <script src="/documentation/js/main-uiHandle.d6998b0f.js"></script>
+    <script src="/documentation/js/main-uiHandle.6e93e470.js"></script>
 
   </body>
 
