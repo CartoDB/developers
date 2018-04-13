@@ -32,9 +32,17 @@ layout: null
             {%-capture file_content-%}
                 {% include_absolute  {{slug}}/_includes/guides/imported_content/{{file.location}} %}
             {%- endcapture -%}
-            {%- assign size = file.location | size | minus: 6 -%}
-            {%-assign sectionUrlName = file.location | slice: 3, size -%}
-            {%-assign title = sectionUrlName | replace: '-', ' ' -%}
+            {%- assign size = file.location | size | minus: 3 -%}
+            {%-assign sectionUrlName = file.location | slice: 0, size -%}
+            {%-assign numberElements = sectionUrlName | split: "/" | size -%}
+            {% if numberElements > 1 %}
+                {%-assign title = sectionUrlName | split: "/" | last -%}
+            {% else %}
+                {%- assign size = sectionUrlName | size | minus: 3 -%}
+                {%-assign sectionUrlName = sectionUrlName | slice: 3, size -%}
+                {%-assign title = sectionUrlName -%}
+            {%endif%}
+            {%-assign title = title | replace: '-', ' ' -%}
             {
                 "content":{{file_content | liquify | markdownify | strip_html | strip_newlines | jsonify}},
                 "technology":"{{slug}}",

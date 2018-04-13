@@ -53,7 +53,7 @@
     justify-content: center;
     position: fixed;
     top: 0px;
-    z-index: 100;
+    z-index: 1000;
   }
   .search-box{
     width: 90vw;
@@ -64,4 +64,14 @@
     right: 70px;
     cursor: pointer;
   }
+}
+
+.Navbar-DC.u-wideMargin {
+  margin-left: calc(16.6667% + 32px);
+}
+
+
+/* to fix in hangar */
+.Navbar-item {
+  border-bottom: 4px solid transparent;
 }

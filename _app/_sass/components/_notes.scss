@@ -2,7 +2,8 @@
 /* Content/Tip note */
 
 .Content-note,
-.Content-tip{
+.Content-tip,
+.note{
   position: relative;
   padding: 24px;
   background-color: #fbfbfb;
@@ -87,12 +88,14 @@
   }
 }
 
-.Content-tip:before{
+.Content-tip:before,
+.note{
   content: 'TIP';
 }
 
 .Content-warning,
-.Content-alert{
+.Content-alert,
+.warning{
   position: relative;
   padding: 24px;
   background-color: #FFFFEB;
@@ -177,8 +180,12 @@
   }
 }
 
-.Content-warning:before{
+.Content-warning:before,
+.warning{
   content: 'WARNING';
 }
 
+.admonition-title {
+  display: none;
+}
 /* End of content/tip notes */

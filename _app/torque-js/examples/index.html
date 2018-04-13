@@ -5,29 +5,28 @@ title: "Torque.js - Examples"
 
 {% assign categories =  site.data.torque-js._data.examples.categories | map: "title" %}
 <section>
-  <div class="grid u-vspace--48">
+  <div class="grid">
     <!-- SIDEBAR -->
     {% assign examples = site.data.torque-js._data.examples.categories %}
     {% include sidebar_examples.html examples=examples%}
     <!-- End SIDEBAR -->
-
     <!-- CONTENT -->
     {% assign examples_list =  site.data.torque-js._data.examples.categories | map: "samples" %}
-
-        <div class="grid-cell grid-cell--col8 content-guide grid-cell--col12--tablet js-examples">
-            <div class="u-tspace--32 u-lspace--0--tablet u-lspace--24">
-
-
+    <div class="grid-cell--col10 grid-cell--col12--tablet is-borderLeft highlight--dark js-examples">
       {% for examples in examples_list %}
         {% if forloop.first %}{% assign first = true %}{% else %}{% assign first = false %}{% endif %}
 
         {% for sample in examples %}
-
-        <div id="example-{{ sample.title | replace: ' ', '-' | downcase }}" class="example {% if forloop.first and first %}is-first{% endif %} {% if sample.file.leaflet != empty %}maptabs{% endif %}">
-          <h2>{{sample.title}}</h2>
-          <p>{{sample.desc}}</p>
-          {% capture item_section %}{% include_absolute torque-js/_includes/examples/imported_content/{{sample.file}} %}{% endcapture %}
-          {{ item_section | liquify | markdownify }}
+          <div id="example-{{ sample.title | replace: ' ', '-' | downcase }}" class="example {% if forloop.first and first %}is-first{% endif %}">
+            
+            <div class="menu-map grid grid-cell u-noPadding">
+              <div class="title-map grid-cell--col12 is-bgBaseGrey">
+                <h2 class="title is-caption is-txtWhite">{{ sample.title }}</h2>
+                <p class="is-txtWhite">{{ sample.desc }}</p>
+              </div>
+              <div class="grid-cell--col12">
+                {% include reference/map.html file=sample.file type="na" title=sample.title first=forloop.first %}
+              </div>
           </div>
         </div>
       {% endfor %}

@@ -38,7 +38,6 @@ $dc-colors: (
 
 @each $name, $dc-color in $dc-colors {
   .dc-#{$name} {
-
     .is-colored {
       color: #{$dc-color};
     }
@@ -48,11 +47,9 @@ $dc-colors: (
     }
 
     .is-semibold-colored {
-      font-weight: 600;
-
-      text-decoration: none;
-
       color: #{$dc-color};
+      font-weight: 600;
+      text-decoration: none;
     }
 
     .is-currentBlack .is-colored {
@@ -64,17 +61,19 @@ $dc-colors: (
         color: #{$dc-color};
       }
 
-      a.is-sidebar {
-        color: #2e3c43 !important;
-      }
-
       .buttonLink svg path {
         fill: #{$dc-color};
       }
     }
-  }
 
-  .dc-#{$name} {
+    a.is-sidebar {
+      color: #2e3c43 !important;
+    }
+
+    .buttonLink svg path {
+      fill: #{$dc-color};
+    }
+
     &.docs-reference {
       .content {
         a {
@@ -83,6 +82,43 @@ $dc-colors: (
         .clip svg g {
           fill: #{$dc-color};
         }
+      }
+
+      .type-string,
+      .type-number {
+        color: #{$dc-color};
+      }
+
+      .menu-content {
+        .menu-item.active {
+          color: #2e3c43 !important;
+        }
+      }
+
+      .content,
+      .api-content {
+        a {
+          color: #{$dc-color};
+        }
+
+        .clip svg g {
+          fill: #{$dc-color};
+        }
+
+        code {
+          color: #{$dc-color};
+          overflow: scroll;
+        }
+      }
+
+      .endpoint-wrap {
+        > span {
+          color: #{$dc-color};
+        }
+      }
+
+      .endpoint-wrap--url {
+        color: #{$dc-color};
       }
     }
 

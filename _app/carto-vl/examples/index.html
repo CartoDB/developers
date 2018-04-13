@@ -1,9 +1,10 @@
 ---
 layout: default
+title: CARTO VL - Examples
 ---
 {% assign categories =  site.data.carto-vl._data.examples.categories | map: "title" %}
 <section>
-  <div class="grid u-vspace--48">
+  <div class="grid">
     <!-- SIDEBAR -->
     {% assign examples = site.data.carto-vl._data.examples.categories %}
     {% include sidebar_examples.html examples=examples%}
