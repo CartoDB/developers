@@ -142,3 +142,13 @@ ul.tab-navigation {
     }
   }
 }
+
+li.tab-overviewExamples {
+  padding: 12px;
+  &.is-active {
+    background-color: #F9F9F9;
+    a {
+      color: $base-grey;
+    }
+  }
+}

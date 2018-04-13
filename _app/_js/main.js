@@ -83,6 +83,12 @@ $(document).ready(function () {
             "ui-tabs-active": "is-active"
         }
     });
+    $(".js-tabs-overviewExamples" ).tabs({
+        active: 0,
+        classes: {
+            "ui-tabs-active": "is-active"
+        }
+    });
 
 /* REFERENCE PAGE */
     /* Clipboard: Init clipboard to copy elements */
