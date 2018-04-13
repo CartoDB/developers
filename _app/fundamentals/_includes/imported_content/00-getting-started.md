@@ -11,6 +11,12 @@ Below, you’ll find tips to help you get up and running according to different 
 |Prepare and upload your data to CARTO|[CARTOFrames]({{site.baseurl}}/carto-frames/), [Python SDK]({{site.baseurl}}/python-sdk/guides/import_api/), [Import API]({{site.baseurl}}/import-api/guides/quickstart/), [SQL API]({{site.baseurl}}/sql-api/)|
 |Analyze your data|[CARTOFrames]({{site.baseurl}}/carto-frames/), [Python SDK]({{site.baseurl}}/python-sdk/), [SQL API]({{site.baseurl}}/sql-api/)|
 |Visualize your data|[CARTO.js]({{site.baseurl}}/carto-js/), [CartoVL]({{site.baseurl}}/carto-vl/), [CARTOFrames]({{site.baseurl}}/carto-frames/), [Maps API]({{site.baseurl}}/maps-api/)|
+|Visualize your data with animations|[CARTO.js]({{site.baseurl}}/carto-js/), [CartoVL]({{site.baseurl}}/carto-vl/), [Torque.js]({{site.baseurl}}/torque-js/), [Maps API]({{site.baseurl}}/maps-api/)|
+|Build a mobile app|[Mobile SDK]({{site.baseurl}}/mobile-sdk/), [Maps API]({{site.baseurl}}/maps-api/), [SQL API]({{site.baseurl}}/sql-api/)|
+|Manage your own infrastructure|[On-premise]({{site.baseurl}}/on-premise/), [SQL API]({{site.baseurl}}/sql-api/), [Import API]({{site.baseurl}}/import-api/)|
+|Enrich your data|[Data Observatory]({{site.baseurl}}/data-observatory/), [SQL API]({{site.baseurl}}/sql-api/), [Data Services API]({{site.baseurl}}/data-services-api/)|
+
+**Note:** [Auth API]({{site.baseurl}}/auth-api/) is a fundamental piece regardless your needs. Learn the [basics about authorization]({{site.baseurl}}/fundamentals/authorization/) to understand how CARTO platform works.
 
 
 ### Platform details
