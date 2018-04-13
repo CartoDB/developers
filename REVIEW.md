@@ -1,6 +1,6 @@
 # Main points
 
-- [ ] Talk to Cillas about Data Services API reference. It's a .md file like Torque.js reference.
+- [x] Talk to Cillas about Data Services API reference. It's a .md file like Torque.js reference.
  
 - [ ] Fill examples.json on Data Observatory repo with 3 categories
 
@@ -17,6 +17,12 @@
 - [ ] Create code snippets for all of the overviews
 
 - [ ] Create footer
+
+- [ ] Create dropdown blocks for h3 in data observatory reference
+
+- [ ] Fix sticky header
+
+- [ ] Fix colors on reference thirdbar
 
 # Release
 
