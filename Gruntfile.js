@@ -11,7 +11,7 @@ module.exports = function (grunt) {
     app: '_app',
     tmp: '.tmp',
     dist: '_site',
-    baseurl: '/documentation',
+    baseurl: '/developers',
     tag: 'v4.0.0-beta.25',
     branch: 'v4'
   }
@@ -557,14 +557,14 @@ module.exports = function (grunt) {
           dest: '_app/_includes/cartojs/examples/public/'
         }, {
           expand: true,
-          cwd: '_site/documentation/cartojs/examples/',
+          cwd: '_site/developers/cartojs/examples/',
           src: '**/*.html',
-          dest: '_site/documentation/cartojs/examples/'
+          dest: '_site/developers/cartojs/examples/'
         }, {
           expand: true,
-          cwd: '_site/documentation/cartojs/guides/',
+          cwd: '_site/developers/cartojs/guides/',
           src: '**/*.html',
-          dest: '_site/documentation/cartojs/guides/'
+          dest: '_site/developers/cartojs/guides/'
         }],
         options: {
           replacements: [{
