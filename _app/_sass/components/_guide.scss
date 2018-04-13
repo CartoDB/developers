@@ -70,29 +70,31 @@
     list-style-position: inside;
     margin: 0 0 24px 24px;
   }
+
   li {
     @include text();
     @include is-caption();
     margin-bottom: 24px;
     color: $base-grey;
+
     p:first-child {
       display: inline-block;
     }
   }
 
   table:not(.rouge-table){
-    th{
+    th {
       background-color: $softgrey;
       border: 1px solid #DDD;
       padding: 8px;
     }
-    td{
+    td {
       border: 1px solid #DDD;
       padding: 8px;
       max-width: 300px;
       overflow-x: unset;
     }
-    code{
+    code {
       white-space: nowrap;
     }
     margin: 32px 0px 32px 0px;

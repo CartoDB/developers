@@ -11,8 +11,7 @@ module FilterSidebar
     end
   end
 
-
-  private 
+  private
   def get_max_depth sidebar
     sidebar.max {|a,b| a['depth'] <=> b['depth'] }['depth']
   end

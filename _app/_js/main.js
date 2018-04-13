@@ -147,7 +147,7 @@ $(document).ready(function () {
             hideSearchModal();
        }
    });
-    
+
 
 /* OTHERS */
     //Init Hangar Alpha dropdowns
