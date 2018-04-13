@@ -1,25 +1,14 @@
-```javascript
-// Create new client
-var client = new carto.Client({
-  apiKey: 'YOUR_API_KEY_HERE',
-  username: 'YOUR_USERNAME_HERE'
-});
+```java
+Public void add (Layer layer)
+Adds a new layer to the layer stack. The new layer will be the last (and topmost) layer.
 
-// Add a dataview to the client
-client.addDataview(dataview)
- .then(() => {
-   console.log('Dataview added');
- })
- .catch(cartoError => {
-   console.error(cartoError.message);
- });
+Parameters
+layer	The layer to be added.
+public void addAll (LayerVector layers)
+Adds a a list of layers to the layer stack. The new layers will be the last (and topmost) layers.
 
- // Add a layer to the client
-client.addLayer(layer)
- .then(() => {
-   console.log('Layer added');
- })
- .catch(cartoError => {
-   console.error(cartoError.message);
- });
+Parameters
+layers	The layer list to be added.
+public void clear ()
+Clears the layer stack.
 ```

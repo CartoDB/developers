@@ -1,25 +1,19 @@
 ```javascript
-// Create new client
-var client = new carto.Client({
+// Interactivity
+const layer = new carto.Layer('layer', source, style);
+const interactivity = new carto.Interactivity(layer);
+interactivity.on('click', event => console.log(event));
+layer.addTo(myMap);
+
+// Dataset
+new carto.source.Dataset('european_cities', {
   apiKey: 'YOUR_API_KEY_HERE',
-  username: 'YOUR_USERNAME_HERE'
+  user: 'YOUR_USERNAME_HERE'
 });
 
-// Add a dataview to the client
-client.addDataview(dataview)
- .then(() => {
-   console.log('Dataview added');
- })
- .catch(cartoError => {
-   console.error(cartoError.message);
- });
-
- // Add a layer to the client
-client.addLayer(layer)
- .then(() => {
-   console.log('Layer added');
- })
- .catch(cartoError => {
-   console.error(cartoError.message);
- });
+ // Source SQL
+new carto.source.SQL('SELECT * FROM european_cities', {
+  apiKey: 'YOUR_API_KEY_HERE',
+  user: 'YOUR_USERNAME_HERE'
+});
 ```

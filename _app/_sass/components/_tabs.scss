@@ -146,11 +146,24 @@ ul.tab-navigation {
 }
 
 li.tab-overviewExamples {
-  padding: 12px;
+  padding: 6px 12px;
+  text-align: center;
   &.is-active {
     background-color: #F9F9F9;
+    border-radius: 4px;
+    text-align: center;
     a {
       color: $base-grey;
+      text-decoration: none;
     }
   }
+}
+
+li.tab-overviewExamples:hover {
+  background: #f9f9f9;
+  border-radius: 4px;
+}
+
+li.tab-overviewExamples a:hover {
+  text-decoration: none;
 }

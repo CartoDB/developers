@@ -1,25 +1,14 @@
 ---
 layout: reference
-permalink: '/maps-api/reference/'
 title: "Maps API - Reference API"
 ---
 
-<div class="grid grid-wrapper">
-  <!-- SIDEBAR -->
-  <div class="grid-cell grid-cell--col2 sidebar desktopTablet">
-
-  </div>
-
-  <!-- CONTENT -->
-  <div class="grid-cell grid-cell--col8 content-guide grid-cell--col12--tablet is-borderLeft">
-    <div class="u-tspace--32 u-lspace--0--tablet u-lspace--24">
-  	{% for item in site.data['maps-api']._data.sidebar_reference %}
-  		{% capture include_reference %}
-  			{% include_absolute maps-api/_includes/reference/imported_content/{{item.filename}} %}
-  		{% endcapture %}
-		{{ include_reference | liquify | markdownify }}
-  	{% endfor %}
-    </div>
-  </div>
-
-</div>
+<section>
+    <style type="text/css" scoped>
+      .redoc-wrap .menu-content {
+        top: 75px !important;
+      }
+    </style>
+    <redoc spec-url='./swagger.yaml' path-in-middle-panel=true no-auto-auth=true></redoc>
+    <script src="https://rawgit.com/CartoDB/ReDoc/react-rewrite/bundles/redoc.standalone.js"> </script>
+</section>
