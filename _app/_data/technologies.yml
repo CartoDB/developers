@@ -2,7 +2,7 @@
   slug: auth-api
   overview_name: Auth API
   overview_text: 
-    - Auth API is the piece of CARTO platform that enables a consistent, uniform way of accessing data, datasets, and APIs.
+    - Auth API is the piece of the CARTO platform that enables a consistent, uniform way of accessing data, datasets, and APIs.
     - You are able to handle authorization either trough the UI, using your CARTO dashboard, or through the Auth API in a more programatic way. To understand the fundamentals of Auth API, [read the guides]({{site.baseurl}}/auth-api/guides/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/cartodb) in Github and [contribute]({{site.baseurl}}/auth-api/support/contribute/). Otherwise, read the [full reference API]({{site.baseurl}}/auth-api/reference/), or find different [support options]({{site.baseurl}}/auth-api/support/).
   icon_path: '/img/icons/auth-api.svg'
   header_title: Auth API v1
@@ -75,7 +75,7 @@
   overview_name: Fundamentals
   icon_path: ''
   header_title: Fundamentals
-  header_subtitle: Learn about fundamental topics regarding CARTO platform.
+  header_subtitle: Learn everything you need to know to get started with the CARTO platform.
   sub_navbar: false
   overview: false
   guide: true
@@ -164,7 +164,7 @@
     - This Mobile SDK supports all major mobile development platforms and programming languages; including Java for Android, Objective-C and Swift for iOS, and C# (.Net) for Windows, Android (Xamarin), and iOS (Xamarin). To understand the fundamentals of Mobile SDK, [read the guides]({{site.baseurl}}/mobile-sdk/guides/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/mobile-sdk) in Github and [contribute]({{site.baseurl}}/mobile-sdk/support/contribute/). Otherwise, read the [full reference API]({{site.baseurl}}/mobile-sdk/reference/), or find different [support options]({{site.baseurl}}/mobile-sdk/support/).
   icon_path: '/img/icons/mobile-sdk.svg'
   header_title: Mobile SDK
-  header_subtitle: Mobile SDK allows you to create mobile apps over CARTO platform.
+  header_subtitle: Mobile SDK allows you to create mobile apps over the CARTO platform.
   sub_navbar: true
   overview: true
   guide: true
