@@ -80,7 +80,7 @@ module.exports = {
       folder: 'mobile-sdk',
       path: '/mobile-sdk',
       data: '/_data',
-      branch: 'master',
+      branch: 'doc-refactor-tabs',
       tag: ''
     },
     /* on-premise config */

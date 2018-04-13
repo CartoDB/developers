@@ -77,6 +77,19 @@ $(document).ready(function () {
         }
     });
 
+    $(".js-tabs-mobilesdk" ).tabs({
+        active: 0,
+        classes: {
+            "ui-tabs-active": "is-active"
+        }
+    });
+    $(".js-tabs-overviewExamples" ).tabs({
+        active: 0,
+        classes: {
+            "ui-tabs-active": "is-active"
+        }
+    });
+
 /* REFERENCE PAGE */
     /* Clipboard: Init clipboard to copy elements */
     var clip = new Clipboard('.clip');

@@ -128,3 +128,29 @@
     display: block;
   }
 }
+
+ul.tab-navigation {
+  list-style: none;
+  margin: 0;
+  width: 100%;
+  .tab-navigationItem {
+     padding: 8px 16px;
+     margin-bottom: 0;
+  }
+  .tab-navigationItem.is-active {
+    border-bottom: 4px solid $base-grey;
+    a {
+      color: $base-grey;
+    }
+  }
+}
+
+li.tab-overviewExamples {
+  padding: 12px;
+  &.is-active {
+    background-color: #F9F9F9;
+    a {
+      color: $base-grey;
+    }
+  }
+}
