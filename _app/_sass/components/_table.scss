@@ -155,7 +155,17 @@ table.subparamsTable {
 
 }
 
-.content-reference-imported {
+.content-reference-imported,
+.docs-guide table:not(.rouge-table),
+.docs-support table:not(.rouge-table) {
   // Tables in reference
   @include standard-table();
+}
+
+.docs-guide table:not(.rouge-table),
+.docs-support table:not(.rouge-table) {
+  font-size: 16px;
+  line-height: 24px;
+  width: 80%;
+  text-align: left;
 }

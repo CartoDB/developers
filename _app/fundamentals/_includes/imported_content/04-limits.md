@@ -18,6 +18,8 @@ Timeout limits are applied on a per-user basis or, more accurately described, pe
 
 **Tip:** Many times, long queries can be optimized to run in a shorter time. One simple way to achieve this is making sure you always have indexes on columns you are going to use for filtering, sorting, joining, or the like.
 
+You can know current timeout limits by looking into the [timeout limits chart of SQL API]({{site.baseurl}}/sql-api/support/timeout-limiting/) and [Maps API]({{site.baseurl}}/maps-api/support/timeout-limiting/). 
+
 ### Rate limits
 
 Timeouts work on individual requests, preventing each of them from blocking the access to platform resources for too long. Rate limits complement them by ensuring the platform is not flooded with so many requests it does not have the time and resources to service them all.
@@ -55,6 +57,8 @@ Use the HTTP headers in order to understand where the application is at for a gi
 * **Carto-Rate-Limit-Reset**: seconds until the limit will reset to its maximum capacity
 
 **Tip:** If you receive a rate limit error, you must wait for the number of seconds indicated by the `Retry-After` HTTP header (normally 1 second) before retrying.
+
+You can know current rate limits by looking into the [rate limits chart of SQL API]({{site.baseurl}}/sql-api/support/rate-limiting/) and [Maps API]({{site.baseurl}}/maps-api/support/rate-limiting/). 
 
 ### Quota limits
 

@@ -1,10 +1,18 @@
 # Main points
 
+- [ ] Talk to Cillas about Data Services API reference. It's a .md file like Torque.js reference.
+ 
+- [ ] Fill examples.json on Data Observatory repo with 3 categories
+
+- [ ] Fill examples.json on Torque.js repo
+
+- [ ] Complete examples.json on Python SDK repo
+
 - [ ] Create layout for examples on python sdk
 
-- [ ] Create 'catalog' wording for data observatory: overview and menu
+- [x] Create 'catalog' wording for data observatory: overview and menu
 
-- [ ] Create assets for all of the overviews
+- [x] Create assets for all of the overviews
 
 - [ ] Create code snippets for all of the overviews
 
