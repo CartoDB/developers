@@ -69,3 +69,9 @@
 .Navbar-DC.u-wideMargin {
   margin-left: calc(16.6667% + 32px);
 }
+
+
+/* to fix in hangar */
+.Navbar-item {
+  border-bottom: 4px solid transparent;
+}
