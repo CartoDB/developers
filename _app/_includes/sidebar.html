@@ -4,9 +4,9 @@
 {% assign parent_sidebar = include.sidebar_data | filter_sidebar: 2 %}
 
 <div class="grid-cell grid-cell--col2 sidebar desktopTablet is-bgSoftGrey js-sidebar">
-    <ul class="grid-cell--col2 scrollable-sidebar js-sidebar-inner">
+    <ul class="grid-cell--col2 sidebar scrollable-sidebar js-sidebar-inner">
         {% for ps in parent_sidebar %}
-        <li class="u-vspace--16 title is-middle">{{ ps | upcase }}</li>
+        <li class="title">{{ ps | upcase }}</li>
         {% for item in include.sidebar_data %}
             {% if item.location contains ps and item.location contains tag %}
             {% assign item_slug = item.location | remove: '.md' %}
