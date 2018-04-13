@@ -3,7 +3,7 @@ module.exports = {
     app: '_app',
     tmp: '.tmp',
     dist: '_site',
-    baseurl: '/documentation',
+    baseurl: '/developers',
     /* carto-js config */
     'carto-js': {
       repo: 'git://github.com/CartoDB/cartodb.js.git',
