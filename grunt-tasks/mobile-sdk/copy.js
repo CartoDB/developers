@@ -24,5 +24,15 @@ module.exports = {
 		cwd: 'mobilesdk-repo/docs/support',
 		src: '**/*.md',
 		dest: '<%= config.app %>/mobile-sdk/_includes/support/imported_content/'
+    },{
+		expand: true,
+		cwd: 'mobilesdk-repo/docs/support',
+		src: '**/*.md',
+		dest: '<%= config.app %>/mobile-sdk/_includes/support/imported_content/'
+    },{
+		expand: true,
+		cwd: 'mobilesdk-repo/docs/img',
+		src: '**/*.*',
+		dest: '<%= config.app %>/mobile-sdk/img/'
     }]
 }
