@@ -641,7 +641,7 @@
       </div>
       <div class="grid-cell grid-cell--col6 overview-rerferenceAsset">
         
-        <div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+        <div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
 2
 3
 4
@@ -651,42 +651,16 @@
 8
 9
 10
-11
-12
-13
-14
-15
-16
-17
-18
-19
-20
-21
-22
-23
-</pre></td><td class="rouge-code"><pre><span class="c1">// Create new client</span>
-<span class="kd">var</span> <span class="nx">client</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">carto</span><span class="p">.</span><span class="nx">Client</span><span class="p">({</span>
-  <span class="na">apiKey</span><span class="p">:</span> <span class="s1">'YOUR_API_KEY_HERE'</span><span class="p">,</span>
-  <span class="na">username</span><span class="p">:</span> <span class="s1">'YOUR_USERNAME_HERE'</span>
-<span class="p">});</span>
+</pre></td><td class="rouge-code"><pre><span class="o">#</span> <span class="n">Geocoding</span>
+<span class="n">curl</span> <span class="o">-</span><span class="n">X</span> <span class="k">GET</span> <span class="err">\</span>
+<span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">username</span><span class="p">.</span><span class="n">carto</span><span class="p">.</span><span class="n">com</span><span class="o">/</span><span class="n">api</span><span class="o">/</span><span class="n">v2</span><span class="o">/</span><span class="k">sql</span><span class="o">?</span><span class="n">q</span><span class="o">=</span><span class="k">SELECT</span> <span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">FROM</span> <span class="n">cities</span>
 
-<span class="c1">// Add a dataview to the client</span>
-<span class="nx">client</span><span class="p">.</span><span class="nx">addDataview</span><span class="p">(</span><span class="nx">dataview</span><span class="p">)</span>
- <span class="p">.</span><span class="nx">then</span><span class="p">(()</span> <span class="o">=&gt;</span> <span class="p">{</span>
-   <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'Dataview added'</span><span class="p">);</span>
- <span class="p">})</span>
- <span class="p">.</span><span class="k">catch</span><span class="p">(</span><span class="nx">cartoError</span> <span class="o">=&gt;</span> <span class="p">{</span>
-   <span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="nx">cartoError</span><span class="p">.</span><span class="nx">message</span><span class="p">);</span>
- <span class="p">});</span>
+<span class="o">#</span> <span class="n">Isoline</span>
+<span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="err">{</span><span class="n">username</span><span class="err">}</span><span class="p">.</span><span class="n">carto</span><span class="p">.</span><span class="n">com</span><span class="o">/</span><span class="n">api</span><span class="o">/</span><span class="n">v2</span><span class="o">/</span><span class="k">sql</span><span class="o">?</span><span class="n">q</span><span class="o">=</span><span class="k">INSERT</span> <span class="k">INTO</span> <span class="err">{</span><span class="k">table</span><span class="err">}</span> <span class="p">(</span><span class="n">the_geom</span><span class="p">)</span> <span class="k">SELECT</span>  <span class="n">the_geom</span> <span class="k">FROM</span> <span class="n">cdb_isodistance</span><span class="p">(</span><span class="s1">'POINT(-3.70568 40.42028)'</span><span class="p">::</span><span class="n">geometry</span><span class="p">,</span> <span class="s1">'car'</span><span class="p">,</span> <span class="n">ARRAY</span><span class="p">[</span><span class="mi">300</span><span class="p">,</span> <span class="mi">600</span><span class="p">,</span> <span class="mi">900</span><span class="p">]::</span><span class="n">integer</span><span class="p">[])</span><span class="o">&amp;</span><span class="n">api_key</span><span class="o">=</span><span class="err">{</span><span class="n">api_key</span><span class="err">}</span>
 
- <span class="c1">// Add a layer to the client</span>
-<span class="nx">client</span><span class="p">.</span><span class="nx">addLayer</span><span class="p">(</span><span class="nx">layer</span><span class="p">)</span>
- <span class="p">.</span><span class="nx">then</span><span class="p">(()</span> <span class="o">=&gt;</span> <span class="p">{</span>
-   <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'Layer added'</span><span class="p">);</span>
- <span class="p">})</span>
- <span class="p">.</span><span class="k">catch</span><span class="p">(</span><span class="nx">cartoError</span> <span class="o">=&gt;</span> <span class="p">{</span>
-   <span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="nx">cartoError</span><span class="p">.</span><span class="nx">message</span><span class="p">);</span>
- <span class="p">});</span>
+<span class="o">#</span> <span class="n">Demographic</span>
+<span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="err">{</span><span class="n">username</span><span class="err">}</span><span class="p">.</span><span class="n">carto</span><span class="p">.</span><span class="n">com</span><span class="o">/</span><span class="n">api</span><span class="o">/</span><span class="n">v2</span><span class="o">/</span><span class="k">sql</span><span class="o">?</span><span class="n">q</span><span class="o">=</span><span class="k">SELECT</span> <span class="o">*</span> <span class="k">FROM</span>
+<span class="n">OBS_GetDemographicSnapshot</span><span class="p">(</span><span class="n">CDB_LatLng</span><span class="p">(</span><span class="mi">40</span><span class="p">.</span><span class="mi">80</span><span class="p">,</span> <span class="o">-</span><span class="mi">73</span><span class="p">.</span><span class="mi">960</span><span class="p">))</span>
 </pre></td></tr></tbody></table></code></pre></div></div>
 
       </div>
