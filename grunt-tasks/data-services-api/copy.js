@@ -24,5 +24,10 @@ module.exports = {
 		cwd: 'dataservicesapi-repo/docs/support',
 		src: '**/*.md',
 		dest: '<%= config.app %>/data-services-api/_includes/support/imported_content/'
+    },{
+		expand: true,
+		cwd: 'dataservicesapi-repo/docs/img',
+		src: '**/*.*',
+		dest: '<%= config.app %>/data-services-api/img/'
     }]
 }
