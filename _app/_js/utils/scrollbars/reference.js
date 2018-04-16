@@ -1,6 +1,7 @@
 PerfectScrollbarSettings.selectors = [
   '.js-sidebar',
-  '.js-sidebar-inner'
+  '.js-sidebar-inner',
+  'code'
 ];
 
 PerfectScrollbarSettings.init();

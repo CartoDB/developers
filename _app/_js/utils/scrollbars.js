@@ -8,7 +8,8 @@ var PerfectScrollbarSettings = {
       var element$ = $(selector);
       if (element$.length) {
         element$.perfectScrollbar();
+        this.psElements.push(element$);
       }
-    });
+    }.bind(this));
   }
 };
