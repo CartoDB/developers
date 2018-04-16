@@ -1,20 +1,20 @@
 ## Components
 
-While developing a geospatial application with CARTO, you will find yourself interfacing with our APIs most of the time, either directly or through one of our SDKs. Our APIs are the gateway to all the services CARTO provide.
+While developing a geospatial application with CARTO, you will find yourself interfacing with our APIs most of the time, either directly or through one of our SDKs. Our APIs are the gateway to all the services CARTO provides.
 
 ### Engine
 
-All the SDKs, APIs and the basic services (map rendering and data management) CARTO provides are generally referred to as _Engine_. [Engine](https://carto.com/engine/) is the framework upon which developers implement their geospatial applications with CARTO. We ourselves develop geospatial applications using Engine, being [Builder](https://carto.com/builder/) the most prominent example.
+All the SDKs, APIs and the basic services (map rendering and data management) CARTO provides are generally referred to as _Engine_. [Engine](https://carto.com/engine/) is the framework upon which developers implement their geospatial applications with CARTO. We ourselves develop geospatial applications using Engine, with [Builder](https://carto.com/builder/) as the most prominent example.
 
 ### Libraries
 
-Our SDKs provide some degree of abstraction around our APIs. Some are generic frameworks that make it easier to develop geospatial applications on a given language, such as [CARTO.js]({{site.baseurl}}/carto-js/) our JavaScript SDK. Others are specifically designed to get the most out of CARTO on a specific field, such as [CARTOFrames]({{site.baseurl}}/carto-frames/), our data science kit for Python.
+Our SDKs provide some degree of abstraction around our APIs. Some are generic frameworks that make it easier to develop geospatial applications on a given language, such as our JavaScript SDK: [CARTO.js]({{site.baseurl}}/carto-js/). Others are specifically designed to get the most out of CARTO in a specific domain, such as [CARTOFrames]({{site.baseurl}}/carto-frames/), our data science kit for Python.
 
 ### APIs
 
 Even though many times you will be using our APIs indirectly, it is still a good idea to have at least a basic understanding of how our APIs work. There is no better way to get an overview of what CARTO has to offer from a development standpoint than taking a look at our APIs.
 
-Our APIs allows you to upload data into CARTO and give you controlled access to that data once it is in our PostgreSQL database. They will also get the tiles your need to build your maps or manage your Builder users. And much more.
+Our APIs allow you to upload data into CARTO and give you controlled access to that data once it is in your CARTO account's PostgreSQL database. They will also get the tiles you need to build your maps; geocode and enrich your data; or manage your Builder users. And much more.
 
 Our APIs are RESTy, transported over HTTPs. In this developer center you can find introductory topics like versioning, handling errors and limits, but also usage guides, examples, and full API references.
 
