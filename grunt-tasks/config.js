@@ -119,25 +119,25 @@ module.exports = {
       branch: 'developer-center',
       tag: ''
     },
-    /* TOOLS */
+    /* STYLING */
     'cartocss': {
       repo: 'git://github.com/CartoDB/cartodb.git',
-      folder: 'tools',
-      path: '/tools',
+      folder: 'styling',
+      path: '/styling',
       data: '/_data',
       branch: 'developer-center',
     },
     'turbocarto': {
       repo: 'git@github.com:CartoDB/turbo-carto.git',
-      folder: 'tools',
-      path: '/tools',
+      folder: 'styling',
+      path: '/styling',
       data: '/_data',
       branch: 'developer-center',
     },
     'cartocolors': {
       repo: 'https://github.com/CartoDB/CartoColor.wiki.git',
-      folder: 'tools',
-      path: '/tools',
+      folder: 'styling',
+      path: '/styling',
       data: '/_data',
       branch: '',
     }

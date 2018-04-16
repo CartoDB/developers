@@ -54,8 +54,8 @@ module.exports = {
             cwd  : '_app/torque-js/_includes/support/imported_content/'
         },{
             src  : ['cartocss.md', 'turbocarto.md', 'cartocolors.md'],
-            dest : '_app/tools/_data/sidebar.yml',
-            cwd  : '_app/tools/_includes/imported_content/'
+            dest : '_app/styling/_data/sidebar.yml',
+            cwd  : '_app/styling/_includes/imported_content/'
         },{
             src  : ['**/*.md'],
             dest : '_app/data-services-api/_data/sidebar_guides.yml',
