@@ -55,7 +55,7 @@ function generateSubtitles(tag){
     var subtitles = document.getElementsByTagName(tag);
     var ulSubtitles = document.createElement("UL");
     for(i=0; i < subtitles.length; i++){
-        var link = createLinkElement("text is-small is-txtBaseGrey u-lspace--8 js-listElement", "#" + subtitles[i].id, subtitles[i].textContent);
+        var link = createLinkElement("text is-small is-txtBaseGrey u-lspace--16 js-listElement", "#" + subtitles[i].id, subtitles[i].textContent);
         var listElement = createListElement(link);
         ulSubtitles.appendChild(listElement);
     }
@@ -97,11 +97,11 @@ function selectElement(selectors){
     var elemToBold = document.querySelectorAll("a[href='#" + section.id + "']");
     if(!elemToBold[0])
         return null;
-    if(!elemToBold[0].classList.contains("is-semibold-colored")){
+    if(!elemToBold[0].classList.contains("is-semibold-selected")){
         elements = document.getElementsByClassName("js-listElement");
-        removeClassFromElements(elements, "is-semibold-colored");
+        removeClassFromElements(elements, "is-semibold-selected");
     }
-    elemToBold[0].classList.add("is-semibold-colored");
+    elemToBold[0].classList.add("is-semibold-selected");
 }
 
 function getSubtitles(selectors) {
@@ -140,15 +140,15 @@ if (isGuide() || isSupport() || isReference()){
             selectElement(["h3"]);
         }
 
-        if(sidebar){
+        if(sidebar) {
             var paddingTop = parseFloat(window.getComputedStyle(sidebar).getPropertyValue('padding-top'))
-            if(sidebar.getBoundingClientRect().top < -paddingTop){
+            if(sidebar.getBoundingClientRect().top < -paddingTop) {
                 sidebar.firstElementChild.classList.add("fixed-top");
-                sidebar.firstElementChild.style.top = "0px";
+                // sidebar.firstElementChild.style.top = "0px";
                 if(sidebar.getBoundingClientRect().bottom < window.innerHeight)
                     sidebar.firstElementChild.style.top = (sidebar.getBoundingClientRect().bottom - window.innerHeight) + "px";
             }
-            else 
+            else
                 sidebar.firstElementChild.classList.remove("fixed-top");
         }
     });
