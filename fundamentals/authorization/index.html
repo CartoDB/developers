@@ -19,13 +19,13 @@
   
   
 
-  <meta name="description" content="You are able to manage authorization through the UI, by logging on to your CARTO account and managing everything in there. Here you have an example of the authorization dashboard in a real CARTO account.">
+  <meta name="description" content="Every call to CARTO’s APIs must be authorized, the only exception to that rule being some API calls that retrieve public user data. Once an API call has proven to be legit, by confirming the API key is valid, it still needs to be authorized to actually perform the requested operations on the selected resources.">
   <link rel="stylesheet" href="/developers/css/main.012dbfde.css">
   <link rel="canonical" href="https://carto.com/developers/fundamentals/authorization/">
   <link rel="alternate" type="application/rss+xml" title="Documentation — CARTO" href="https://carto.com/developers/feed.xml">
 
   <meta property="og:title" content="Fundamentals - Authorization — Documentation — CARTO"/>
-  <meta property="og:description" content="You are able to manage authorization through the UI, by logging on to your CARTO account and managing everything in there. Here you have an example of the authorization dashboard in a real CARTO account.">
+  <meta property="og:description" content="Every call to CARTO’s APIs must be authorized, the only exception to that rule being some API calls that retrieve public user data. Once an API call has proven to be legit, by confirming the API key is valid, it still needs to be authorized to actually perform the requested operations on the selected resources.">
   <meta property="og:type" content="website"/>
   <meta property="og:url" content="https://carto.com/developers/fundamentals/authorization/"/>
 <!--   <meta property="og:image" content="/developers/img/carto-icon.png"/> -->
@@ -55,7 +55,7 @@
             <span></span>
             <span></span>
             <span></span>
-            <span></span>  
+            <span></span>
         </div>
       </div>
 
@@ -217,7 +217,7 @@
 </div>
             </li>
 
-            <li><a class="title is-small is-txtWhite is-regular" href="https://carto.com/login/"><span>Request API Key</span></a></li>
+            <li><a class="title is-small is-txtWhite is-regular" href="fundamentals/authorization/#managing-your-api-keys"><span>Request API Key</span></a></li>
             <li><span class="is-txtWhite search-icon js-display-search"><svg width="11" height="10" xmlns="http://www.w3.org/2000/svg">
   <g stroke="currentColor" fill="none" fill-rule="evenodd">
     <path d="M6.5 6.5L10 10" stroke-linecap="round"/>
@@ -239,8 +239,9 @@
   </form>
 </div>
 
+
   
-     
+    
       
 <nav class="stickyBar js-Navbar js-stickyBar is-bgWhite">
 	<div class="stickyBar-left ">
@@ -251,7 +252,7 @@
           </div>
 	</div>
 
-	
+
 	<div class=".stickyBar--padding">
       <ul class="stickyBar-list">
         <li class="Dropdown js-Dropdown u-rspace--24">
@@ -364,7 +365,8 @@
           </div>
         </li>
 
-        <li><a class="title is-small is-regular" href="https://carto.com/login/"><span>Request API Key</span></a></li>
+				<!-- TODO: remove hardcoded absolute path -->
+        <li><a class="title is-small is-regular" href="/developers/fundamentals/authorization/#managing-your-api-keys"><span>Request API Key</span></a></li>
 				<li><span class="is-txtWhite search-icon js-display-search"><svg width="11" height="10" xmlns="http://www.w3.org/2000/svg">
   <g stroke="#000" stroke-width="1" fill="none" fill-rule="evenodd">
     <path d="M6.5 6.5L10 10" stroke-linecap="round"/>
@@ -534,21 +536,7 @@
               <div class="u-tspace--32 u-lspace--0--tablet u-lspace--32">
                 <div class="grid">
                   <div class="grid-cell grid-cell--noPadding grid-cell--col12 grid-cell--col12--tablet  u-vspace--32">
-                    <h2 id="authorization">Authorization</h2>
-
-<p>You are able to manage authorization through the UI, by <a href="https://carto.com">logging on to your CARTO account</a> and managing everything in there. Here you have an example of the authorization dashboard in a real CARTO account.</p>
-
-<p><img src="/developers/img/capture-dashboard-auth.c09ef9b6.png" alt="alt" /></p>
-
-<p>And here you can see the process of creating a new API key, managing its name and resources in terms of APIs and Datasets, including its permissions.</p>
-
-<p><img src="/developers/img/capture-auth-new-apikey.b857c3ce.png" alt="alt" /></p>
-
-<p>You are also able to manage authorization in a more programatic way using the <a href="/developers/auth-api/">Auth API</a> itself. You can read about the <a href="/developers/auth-api/guides/">basics</a> of Auth API, or browse the <a href="/developers/auth-api/reference/">Auth API Reference</a> in order to know its endpoints.</p>
-
-<p><strong>Warning:</strong> Changes to the key permissions are not possible once key is generated.</p>
-
-<h3 id="api-authorization">API authorization</h3>
+                    <h3 id="api-authorization">API authorization</h3>
 
 <p>Every call to CARTO’s APIs must be authorized, the only exception to that rule being some API calls that retrieve public user data. Once an API call has proven to be legit, by confirming the API key is valid, it still needs to be authorized to actually perform the requested operations on the selected resources.</p>
 
@@ -556,7 +544,7 @@
 
 <p><strong>Tip:</strong> Authorization system works in a uniform way for any library, API, service, or tool of CARTO platform in any of its versions.</p>
 
-<h3 id="api-keys">API Keys</h3>
+<h3 id="api-keys">API keys</h3>
 
 <p>API keys are long strings of randomly generated characters. They are attached to API requests that require authorization, like most of the requests accepted by CARTO’s APIs.</p>
 
@@ -572,7 +560,27 @@
 
 <p><strong>Warning:</strong> In particular, your master API key should be kept as secure and safe as possible, not using it unless absolutely necessary.</p>
 
-<h3 id="user-identification">User identification</h3>
+<h3 id="managing-your-api-keys">Managing your API keys</h3>
+
+<p>If you are already a CARTO Engine user, you can manage your API keys through the user interface after <a href="https://carto.com/login">logging on to your CARTO account</a>. If you are not, you can either <a href="https://carto.com/signup/">sign up for a 30-day Engine trial</a> or <a href="https://carto.com/contact/">contact our sales team</a> to get full access to our development platform.</p>
+
+<p>API keys are managed from your user profile.</p>
+
+<p><img src="/developers/img/api-keys.978baccf.gif" alt="alt" /></p>
+
+<p>This is an example of how the authorization dashboard looks like in Builder.</p>
+
+<p><img src="/developers/img/capture-dashboard-auth.c09ef9b6.png" alt="alt" /></p>
+
+<p>Creating a new API key is straightforward. Each API key has a name and defines permissions on a set of datasets for a given API.</p>
+
+<p><img src="/developers/img/capture-auth-new-apikey.b857c3ce.png" alt="alt" /></p>
+
+<p>It is also possible to manage your API keys directly using the <a href="/developers/auth-api/">Auth API</a> itself. You can read about the <a href="/developers/auth-api/guides/">basics</a> of the Auth API, or browse the <a href="/developers/auth-api/reference/">Auth API Reference</a> in order to know its endpoints.</p>
+
+<p><strong>Warning:</strong> Once an API key is generated, the set of permissions it defines cannot be changed.</p>
+
+<h3 id="authentication">Authentication</h3>
 
 <p>API endpoints include the name of the user account where the resource to be accessed lives. API endpoints are similar to</p>
 
