@@ -15,7 +15,7 @@ layout: null
             {%-endcapture-%}
             {%-assign technology = site.data._data.technologies | where_exp: "tech", "tech.slug == slug" | first-%}
             {%-assign title = technology.overview_name-%}
-            {% assign tags = site.data[{{slug}}]._data.autodoc | filter_apitag %}
+            {% assign tags = site.data[slug]._data.autodoc | filter_apitag %}
             "content":{{autodocContent | strip_html | strip_newlines | jsonify}},
             "technology":"{{slug}}",
             "title":"{{title}} - Reference API",
