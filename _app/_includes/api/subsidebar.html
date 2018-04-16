@@ -1,0 +1,28 @@
+{% assign memberof_tag = include.item.tags | where: 'title', 'memberof' | first %}
+
+<!-- Format ID -->
+{% capture id_dot %}{% if memberof_tag.description.size > 0 %}{{ memberof_tag.description }}{% endif %}{{include.item.name}}{% endcapture %}
+{% capture id %}{{ id_dot | remove: '.' | downcase }}{% endcapture %}
+<!-- End Format ID -->
+
+<h5 class=" u-tspace--8">
+  	<a class="title is-small is-bold u-ellipsis" href="#{{id}}">{% if memberof_tag.description.size > 0 %}{{memberof_tag.description }}.{% endif %}{{include.item.name}}</a>
+</h5>
+
+{% assign methods = "" %}
+{% assign methods =  items | get_methods: item %}
+
+{% if methods != empty %}
+
+    <ul class="sidebar-list list--level2">
+    {% for method in methods %}
+        <!-- Format ID -->
+        {% capture id_dot %}{{ memberof_tag.description }}{{include.item.name}}{{method.name}}{% endcapture %}
+        {% capture id %}{{ id_dot | remove: '.' | downcase }}{% endcapture %}
+        <!-- End Format ID -->
+
+		<li class="u-lspace--16 u-tspace--8"><a class="title is-small is-regular" href="#{{id}}">{{ method.name }}</a></li>
+
+    {% endfor %}
+	</ul>
+{% endif %}

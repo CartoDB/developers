@@ -1,0 +1,67 @@
+{% assign item_events = "" %}
+{% assign item_events = include.item.tags | where: 'title', 'fires'%}
+
+<!-- EVENTS -->
+
+{% if item_events != empty %}
+<div class="wrap-block">
+<div class="content-block content-block--title">
+    <h3 class="title is-subheader istitle--bPadding u-vspace--12 u-tspace--48 border-top-middle">Fires</h3>
+</div>
+</div>
+{% for item_event in item_events %}
+
+
+  {% assign event = events | where: 'name', item_event.description | first %}
+
+  {% if event.size > 0 %}
+
+    <div class="wrap-block">
+        <div class="content-block">
+            {% assign event_id = event.name | remove: '.' | downcase %}
+            <h4 class="title is-subtitle is-middle u-vspace--4" id="#{{event_id}}">{{ event.name }}{% include api/params_inline.html item=event %}</h4>
+
+            <!-- Description -->
+            {% include api/description.html desc = event.description.children %}
+
+            <!-- Returns and Type -->
+            {% assign type =  event.tags | where: "title", "type" | first %}
+
+            {% if type.size > 0 %}
+                <h5 class="title is-middle u-vspace--4 u-tspace--12 is-regular">Type</h5>
+                {% if site.data.variables contains type.type.name %}
+                    <code>{{ type.type.name }}</code>
+                {% elsif type.type.name | downcase contains 'carto' %}
+                    <a href="#{{ type.type.name | remove: '.' | downcase }}" class="title is-caption is-semibold is-DocsGreen">{{ type.type.name }}</a>
+                {% elsif type.type.type == 'UnionType' %}
+                    {% for element in type.type.elements%}
+                        {% include api/type.html t=element%}</br>
+                    {% endfor%}
+                {% else %}
+                    <p>{{ type.type.name }}</p>
+                {% endif %}
+            {% endif %}
+
+        </div>
+
+        <div class="console-block u-tspace--24 desktop">
+        </div>
+    </div>
+    
+    {% else %}
+
+    <div class="wrap-block">
+        <div class="content-block">
+            <h4 class="title is-subtitle is-middle u-vspace--4">{{ item_event.description }}</h4>
+        </div>
+
+        <div class="console-block u-tspace--24 desktop">
+        </div>
+    </div>
+
+    {% endif%}
+
+
+{% endfor %}
+
+{% endif %}
