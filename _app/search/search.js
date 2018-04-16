@@ -44,3 +44,14 @@ function searchQuery(){
     }
     return null;
 }
+
+function highlight(inputText, textToHighlight){
+    var replace = "(" + textToHighlight + ")";
+    var regex = new RegExp(replace, "gi");
+    var result = inputText.replace(regex, '<span class="search-highlight">$1</span>');
+    return result;
+}
+
+function capitalize(str) {
+    return str.charAt(0).toUpperCase() + str.slice(1);
+}
