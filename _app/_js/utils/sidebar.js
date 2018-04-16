@@ -97,11 +97,11 @@ function selectElement(selectors){
     var elemToBold = document.querySelectorAll("a[href='#" + section.id + "']");
     if(!elemToBold[0])
         return null;
-    if(!elemToBold[0].classList.contains("is-semibold-colored")){
+    if(!elemToBold[0].classList.contains("is-semibold-selected")){
         elements = document.getElementsByClassName("js-listElement");
-        removeClassFromElements(elements, "is-semibold-colored");
+        removeClassFromElements(elements, "is-semibold-selected");
     }
-    elemToBold[0].classList.add("is-semibold-colored");
+    elemToBold[0].classList.add("is-semibold-selected");
 }
 
 function getSubtitles(selectors) {

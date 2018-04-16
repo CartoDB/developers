@@ -1,6 +1,6 @@
 module.exports = {
     options: {
-        base: '<%= config.dist %>/documentation'
+        base: '<%= config.dist %>/developers'
     },
     src: ['**']
 }

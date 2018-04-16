@@ -38,17 +38,22 @@ $dc-colors: (
 
 @each $name, $dc-color in $dc-colors {
   .dc-#{$name} {
+
     .is-colored {
       color: #{$dc-color};
     }
-    .is-semibold-colored {
-      color: #{$dc-color};
+
+    .is-semibold-selected {
+      color: $black;
       font-weight: 600;
       text-decoration: none;
     }
+
+
     .is-currentBlack .is-colored {
       color: $black;
     }
+
     section {
       a {
         color: #{$dc-color};
@@ -57,6 +62,10 @@ $dc-colors: (
       .buttonLink svg path {
         fill: #{$dc-color};
       }
+    }
+
+    .sidebar a {
+      color: $black;
     }
   }
 
