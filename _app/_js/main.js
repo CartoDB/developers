@@ -72,16 +72,20 @@ $(document).ready(function () {
         classes: {
             "ui-tabs-active": "is-active"
         },
+        beforeLoad: function (e, ui) {
+            e.preventDefault();
+            $(ui.panel).parent().append($(ui.tab.parent()))
+        },
         activate: function(event, ui) {
             //Lazy load for maps
+            appendUIBox();
             var dataSrc = $('.js-examples').find('[id="' +  ui.newPanel.selector.split('#')[1] + '"] iframe').data('src');
             $('.js-examples').find('[id="' +  ui.newPanel.selector.split('#')[1] + '"] iframe').attr('src', dataSrc);
+
         }
     });
 
-
-    //Inject info and buttons in examples legend 
-    // var refreshIntervalId =  setInterval(function(){
+//Inject info and buttons in examples legend 
 
 function appendUIBox() {
     if ($('.example.is-active .js-maptab.is-active a').length > 0 ){
