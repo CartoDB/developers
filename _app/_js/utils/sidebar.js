@@ -118,8 +118,10 @@ function getArrayFromSelector(selector) {
 }
 
 function syncronizeSidebarScroll(element) {
-    var topPos = element.offsetTop - 200 ;
-    getSidebarInner().scrollTop = topPos;
+    if (element) {
+      var topPos = element.offsetTop - 200 ;
+      getSidebarInner().scrollTop = topPos;
+    }
 }
 
 // Open collapsed block when hash or when clicking sidebar item
