@@ -63,7 +63,7 @@ module.exports = function (grunt) {
       'sqlapi-preclone': require('./grunt-tasks/sql-api/clean-preclone'),
       'sqlapi-postclone': require('./grunt-tasks/sql-api/clean-postclone'),
 
-      'tools-clean': require('./grunt-tasks/styling/clean'),
+      'styling-clean': require('./grunt-tasks/styling/clean'),
 
       'torquejs-preclone': require('./grunt-tasks/torque-js/clean-preclone'),
       'torquejs-postclone': require('./grunt-tasks/torque-js/clean-postclone'),
@@ -342,9 +342,9 @@ module.exports = function (grunt) {
     'clean:sqlapi-postclone'
   ])
 
-/* TOOLS TASK ROUTINE */
-  grunt.registerTask('toolsdoc', [
-    'clean:tools-clean',
+/* STYLING TASK ROUTINE */
+  grunt.registerTask('stylingdoc', [
+    'clean:styling-clean',
     'concat:cartocss-concat',
     'shell:cartocolors-gitclone',
     'concat:cartocolors-concat',
@@ -381,7 +381,7 @@ module.exports = function (grunt) {
   'pythonsdkdoc',
   'sqlapidoc',
   'torquejsdoc',
-  'toolsdoc',
+  'stylingdoc',
   'clean:cartodb-postclone',
   'folder_list',
   ])
