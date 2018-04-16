@@ -1,5 +1,9 @@
 # Main points
 
+- [x] Change 'documentation' references to 'developers'
+
+- [ ] Change 'screenshots' to have false API keys
+
 - [ ] Change 'tools' reference to 'Styling'
 
 - [ ] Create footer
@@ -411,19 +415,19 @@
 
 - Review turbo carto ---
 
-    - http://final-release.documentation.carto-staging.com/documentation/tools/turbocarto/
+    - http://final-release.documentation.carto-staging.com/documentation/stylingturbocarto/
 
     - [ ] Make a PR.
 
 - Review cartocss ---
 
-    - http://final-release.documentation.carto-staging.com/documentation/tools/cartocss/
+    - http://final-release.documentation.carto-staging.com/documentation/stylingcartocss/
 
     - [ ] Make a PR.
 
 - Review carto color ---
 
-    - http://final-release.documentation.carto-staging.com/documentation/tools/cartocolors/
+    - http://final-release.documentation.carto-staging.com/documentation/stylingcartocolors/
 
     - [ ] Make a PR.
 

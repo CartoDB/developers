@@ -2,8 +2,8 @@ module.exports = {
 	files: [{
         dot: true,
         src: [
-            '<%= config.app %>/tools/_data/sidebar.yml',
-            '<%= config.app %>/tools/_includes/imported_content',
+            '<%= config.app %>/styling/_data/sidebar.yml',
+            '<%= config.app %>/styling/_includes/imported_content',
         ]
     }]
 }

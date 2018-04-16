@@ -17,7 +17,7 @@ _app/*/_includes/examples/*
 _app/carto-js/guides/*
 !_app/carto-js/guides/index.html
 _app/fundamentals/_data/sidebar.yml
-_app/tools/_data/sidebar.yml
+_app/styling/_data/sidebar.yml
 _app/fundamentals/_data/sidebar_guides.yml
 _app/*/_data/sidebar_guides.yml
 _app/*/_data/sidebar_support.yml

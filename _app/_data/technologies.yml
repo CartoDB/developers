@@ -142,7 +142,7 @@
   slug: maps-api
   overview_name: Maps API
   overview_text:
-    - The CARTO Maps API allows you to generate maps based on data hosted in [your CARTO account](https://carto.com/login) and apply [custom SQL]({{site.baseurl}}/sql-api/) and [CartoCSS]({{site.baseurl}}/tools/cartocss/) to the data. 
+    - The CARTO Maps API allows you to generate maps based on data hosted in [your CARTO account](https://carto.com/login) and apply [custom SQL]({{site.baseurl}}/sql-api/) and [CartoCSS]({{site.baseurl}}/styling/cartocss/) to the data. 
     - The API generates a XYZ-based URL to fetch Web Mercator projected tiles using web clients such as Leaflet, Google Maps, or OpenLayers. To understand the fundamentals of Maps API, [read the guides]({{site.baseurl}}/maps-api/guides/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/Windshaft-cartodb) in Github and [contribute]({{site.baseurl}}/maps-api/support/contribute/). Otherwise, read the [full reference API]({{site.baseurl}}/maps-api/reference/), or find different [support options]({{site.baseurl}}/maps-api/support/).
   icon_path: '/img/icons/maps-api.svg'
   header_title: Maps API v2

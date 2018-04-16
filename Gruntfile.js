@@ -23,7 +23,7 @@ module.exports = function (grunt) {
 
       dist: require('./grunt-tasks/main/clean-dist'),
 
-      'cartocolors-postclone': require('./grunt-tasks/tools/cartocolors/clean-postclone'),
+      'cartocolors-postclone': require('./grunt-tasks/styling/cartocolors/clean-postclone'),
 
       'cartoframes-preclone': require('./grunt-tasks/carto-frames/clean-preclone'),
       'cartoframes-postclone': require('./grunt-tasks/carto-frames/clean-postclone'),
@@ -63,20 +63,20 @@ module.exports = function (grunt) {
       'sqlapi-preclone': require('./grunt-tasks/sql-api/clean-preclone'),
       'sqlapi-postclone': require('./grunt-tasks/sql-api/clean-postclone'),
 
-      'tools-clean': require('./grunt-tasks/tools/clean'),
+      'tools-clean': require('./grunt-tasks/styling/clean'),
 
       'torquejs-preclone': require('./grunt-tasks/torque-js/clean-preclone'),
       'torquejs-postclone': require('./grunt-tasks/torque-js/clean-postclone'),
 
-      'turbocarto-postclone': require('./grunt-tasks/tools/turbocarto/clean-postclone')
+      'turbocarto-postclone': require('./grunt-tasks/styling/turbocarto/clean-postclone')
     },
 
     concat: {
-      'cartocolors-concat': require('./grunt-tasks/tools/cartocolors/concat'),
+      'cartocolors-concat': require('./grunt-tasks/styling/cartocolors/concat'),
 
-      'cartocss-concat': require('./grunt-tasks/tools/cartocss/concat'),
+      'cartocss-concat': require('./grunt-tasks/styling/cartocss/concat'),
 
-      'turbocarto-concat': require('./grunt-tasks/tools/turbocarto/concat'),
+      'turbocarto-concat': require('./grunt-tasks/styling/turbocarto/concat'),
 
       'cartovl-concat-wiki': require('./grunt-tasks/carto-vl/concat-wiki'),
     },
@@ -146,7 +146,7 @@ module.exports = function (grunt) {
         command: 'bundle exec jekyll build --config _config.yml,_config-prod.yml'
       },
 
-      'cartocolors-gitclone': require('./grunt-tasks/tools/cartocolors/shell-gitclone'),
+      'cartocolors-gitclone': require('./grunt-tasks/styling/cartocolors/shell-gitclone'),
 
       'cartoframes-gitclone': require('./grunt-tasks/carto-frames/shell-gitclone'),
       'cartoframes-convertformat': require('./grunt-tasks/carto-frames/shell-convertformat'),
@@ -184,7 +184,7 @@ module.exports = function (grunt) {
 
       'torquejs-gitclone': require('./grunt-tasks/torque-js/shell-gitclone'),
 
-      'turbocarto-gitclone': require('./grunt-tasks/tools/turbocarto/shell-gitclone'),
+      'turbocarto-gitclone': require('./grunt-tasks/styling/turbocarto/shell-gitclone'),
     },
 
     'string-replace': {
