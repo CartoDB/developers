@@ -276,8 +276,9 @@
                     </div>
                 </div>
                 <div class="grid-cell--col9 grid-cell--col12--mobile u-vspace--24 u-vspace--16--mobile">
+                    <% description = result.description ? result.description : (result.content.substring(0, 200) + "...") %>
                     <a href="<%= result.url %>" class="title is-regular is-subtitle u-linkDocsGreen"><%= highlight(capitalize(result.title), searchWords) %></a>
-                    <p class="text is-regular is-caption is-textGrey"><%= highlight(result.content.substring(0, 200), searchWords) %>...</p>
+                    <p class="text is-regular is-caption is-textGrey"><%= highlight(description, searchWords) %></p>
                 </div>
                 </div>
             </li>

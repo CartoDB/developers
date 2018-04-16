@@ -15,19 +15,19 @@
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>On-premise - On premises/lds/gettingstarted/components/external_providers</title>
+  <title>On-premise - On premises/builder/architecture/architecture</title>
   
   
 
-  <meta name="description" content="Currently, CARTO LDS can be integrated with HERE, Mapbox and Google">
+  <meta name="description" content="A common production CARTO Builder stack is splitted in diferent services">
   <link rel="stylesheet" href="/developers/css/main.ff456b45.css">
-  <link rel="canonical" href="https://carto.com/developers/on-premise/guides/on-premises/lds/gettingstarted/components/external_providers/">
+  <link rel="canonical" href="https://carto.com/developers/on-premise/guides/on-premises/builder/architecture/architecture/">
   <link rel="alternate" type="application/rss+xml" title="Documentation — CARTO" href="https://carto.com/developers/feed.xml">
 
-  <meta property="og:title" content="On-premise - On premises/lds/gettingstarted/components/external_providers — Documentation — CARTO"/>
-  <meta property="og:description" content="Currently, CARTO LDS can be integrated with HERE, Mapbox and Google">
+  <meta property="og:title" content="On-premise - On premises/builder/architecture/architecture — Documentation — CARTO"/>
+  <meta property="og:description" content="A common production CARTO Builder stack is splitted in diferent services">
   <meta property="og:type" content="website"/>
-  <meta property="og:url" content="https://carto.com/developers/on-premise/guides/on-premises/lds/gettingstarted/components/external_providers/"/>
+  <meta property="og:url" content="https://carto.com/developers/on-premise/guides/on-premises/builder/architecture/architecture/"/>
 <!--   <meta property="og:image" content="/developers/img/carto-icon.png"/> -->
   <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700' rel='stylesheet' type='text/css'>
   <link href='https://fonts.googleapis.com/css?family=Montserrat:400,500,600,700' rel='stylesheet' type='text/css'>
@@ -265,14 +265,14 @@
 	                  
 	                  
 	                  <li class="u-rspace--24 ">
-	                    <a href="/developers/on-premise/guides/on-premises-private/builder/backuprecovery/backuprecovery" class="title is-small is-regular is-colored">Guides BUILDER</a>
+	                    <a href="/developers/on-premise/guides/on-premises-private/builder/backuprecovery/backuprecovery" class="title is-small is-regular is-colored">Guides ON-PREMISES-PRIVATE</a>
 	                  </li>
 	              
 	                  
 	                  
 	                  
-	                  <li class="u-rspace--24 ">
-	                    <a href="/developers/on-premise/guides/on-premises-private/lds/backuprecovery/backuprecovery" class="title is-small is-regular is-colored">Guides LDS</a>
+	                  <li class="u-rspace--24 is-currentBlack">
+	                    <a href="/developers/on-premise/guides/on-premises-private/builder/backuprecovery/backuprecovery" class="title is-small is-regular is-colored">Guides ON-PREMISES</a>
 	                  </li>
 	              
 	            
@@ -531,14 +531,14 @@
                   
                   
                   <li class="Navbar-item ">
-                    <a href="/developers/on-premise/guides/on-premises-private/builder/backuprecovery/backuprecovery" class="Navbar-link title is-caption is-regular is-colored">Guides BUILDER</a>
+                    <a href="/developers/on-premise/guides/on-premises-private/builder/backuprecovery/backuprecovery" class="Navbar-link title is-caption is-regular is-colored">Guides ON-PREMISES-PRIVATE</a>
                   </li>
               
                   
                   
                   
-                  <li class="Navbar-item ">
-                    <a href="/developers/on-premise/guides/on-premises-private/lds/backuprecovery/backuprecovery" class="Navbar-link title is-caption is-regular is-colored">Guides LDS</a>
+                  <li class="Navbar-item is-currentBlack">
+                    <a href="/developers/on-premise/guides/on-premises-private/builder/backuprecovery/backuprecovery" class="Navbar-link title is-caption is-regular is-colored">Guides ON-PREMISES</a>
                   </li>
               
             
@@ -582,10 +582,242 @@
               <div class="u-tspace--32 u-lspace--0--tablet u-lspace--32">
                 <div class="grid">
                   <div class="grid-cell grid-cell--noPadding grid-cell--col12 grid-cell--col12--tablet  u-vspace--32">
-                    <h2 id="external-providers">External Providers</h2>
+                    <h2 id="stack-diagram">Stack diagram</h2>
 
-<p>Currently, CARTO LDS can be integrated with HERE, Mapbox and Google
-providers.</p>
+<p>A common production CARTO Builder stack is splitted in diferent services
+and roles. Some of them work in synchronous mode and some work in
+asynchronous mode. For example, when you render your dasboard, a map or
+perform SQL requests you will receive immediate responses. However, if
+you want to import a new dataset, once it has been uploaded, the process
+import will continue in the background.</p>
+
+<p>This is a very simple diagram of a simple architecture.</p>
+
+<p><img src="../../img/stack_diagram.png" alt="image" /></p>
+
+<p>Let’s review the main services in the stack.</p>
+
+<h2 id="nginx">Nginx</h2>
+
+<p>As described in the <a href="https://www.nginx.com/resources/wiki/">NGINX wiki</a>
+NGINX is a free, open-source, high-performance HTTP server and reverse
+proxy server. NGINX is known for its high performance, stability, rich
+feature set, simple configuration, and low resource consumption.</p>
+
+<p>Nginx is used to proxy and control the behavior of the HTTP requests to
+the backend applications. It’s also used as HTTP termination.</p>
+
+<h2 id="varnish">Varnish</h2>
+
+<p>As described in the <a href="https://varnish-cache.org/intro/index.html#intro">Varnish
+website</a> Varnish Cache
+is a web application accelerator also known as a caching HTTP reverse
+proxy.</p>
+
+<p>Sending SQL queries and rendering maps tiles may have a big impact on
+the resources usage of the platform. Common usage patterns of CARTO
+usually consist on requesting multiple times similar maps tiles or SQL
+queries. Under high requests load having a transparent cache in the
+middle of the client and the applications can improve performance in
+several orders of magnitud higher.</p>
+
+<h2 id="builder">Builder</h2>
+
+<p>Builder is the web management component of CARTO. Within Builder, you
+can find all the features available in CARTO. Some of the most
+significant tasks that you can achieve with Builder are:</p>
+
+<blockquote>
+  <ul>
+    <li>User management. Credentials, authorization, personal info and
+billing.</li>
+    <li>Connect datasets to your CARTO account, either by importing your
+own datasets or importing other publicly available data.</li>
+    <li>Create maps from your datasets.</li>
+    <li>Publishing and permissions management of datasets and maps.</li>
+    <li>Synchronized tables management.</li>
+  </ul>
+</blockquote>
+
+<p>Internally, Builder is the operations core of CARTO. It manages
+PostgreSQL metadata database, keep some metadata in sync with Redis,
+manages new datasets import queues with resque, etc..</p>
+
+<p>It is developed in Ruby on Rails and like the other components of CARTO,
+is Open Source. You can find the source code at
+<a href="https://github.com/CartoDB/cartodb">CartoDB/cartodb</a>.</p>
+
+<p>For user documentation, view <a href="https://carto.com/learn/guides">https://carto.com/learn/guides</a>.</p>
+
+<p>Although you can checkout any branch of the repository, most of them are
+usually a work in progress and are not guaranteed to work correctly. In
+order to run a production-ready Builder service, you need to use the
+<strong>master</strong> branch.</p>
+
+<h3 id="service-modes">Service Modes</h3>
+
+<p>The code of CARTO Builder needs to run in two different modes, HTTP
+server mode and background jobs mode.</p>
+
+<ul>
+  <li>The <strong>HTTP server</strong> processes the http requests sent to the service
+and returns a response synchronously. Any ruby rack server can be
+used to start Builder in this mode. Some examples of rack servers
+are mongrel, webrick, thin, or unicorn.</li>
+  <li>The <strong>background jobs</strong> mode is started with
+<a href="https://github.com/resque/resque">resque</a>. In this mode, the
+service keep polling some redis keys in order to find pending
+background jobs. When it finds one, it processes it and changes the
+state of the job in redis. CARTO uses this mode for different type
+of jobs, such as dataset imports or synchronized tables.</li>
+</ul>
+
+<h2 id="sql-api">SQL API</h2>
+
+<p>The SQL API provides a node.js based API for running SQL queries against
+CARTO.</p>
+
+<p>Like the other components of CARTO, is Open Source and you can find the
+source code at
+<a href="http://github.com/cartodb/cartodb-sql-api">CartoDB/CartoDB-SQL-API</a>.</p>
+
+<p>For user documentation, view
+<a href="https://carto.com/docs/carto-engine/sql-api/">https://carto.com/docs/carto-engine/sql-api/</a>.</p>
+
+<p>Although you can checkout any branch of the repository, most of them are
+usually a work in progress and are not guaranteed to work correctly. In
+order to run a production-ready SQL API service, you need to use
+<strong>master</strong> branch.</p>
+
+<h2 id="maps-api">Maps API</h2>
+
+<p>The Maps API provides a node.js based API that allows you to generate
+maps based on data hosted in your CARTO account, by applying custom SQL
+and CartoCSS to the data.</p>
+
+<p>Like the other components of CARTO, is Open Source and you can find the
+source code at
+<a href="https://github.com/CartoDB/windshaft-cartodb">CartoDB/Windshaft-cartodb</a>.</p>
+
+<p>For user documentation, view
+<a href="https://carto.com/docs/carto-engine/maps-api/">https://carto.com/docs/carto-engine/maps-api/</a>.</p>
+
+<p>Although you can checkout any branch of the repository, most of them are
+usually a work in progress and are not guaranteed to work correctly. In
+order to run a production-ready Maps API service, you need to use
+<strong>master</strong> branch.</p>
+
+<h2 id="postgresql">PostgreSQL</h2>
+
+<p><a href="http://postgresql.org">PostgreSQL</a> is the open source database powering
+CARTO.</p>
+
+<p>CARTO uses PostgreSQL for two purposes:</p>
+
+<ul>
+  <li><strong>Metadata Storage</strong>. This is the metadata used by CARTO Builder.
+Builder models such as user’s information, visualizations, or other
+metadata, is stored in this database. The name and connection
+information of this database is specified on the Rails
+<code class="highlighter-rouge">app_config.yml</code> configuration file.</li>
+  <li><strong>User Data Storage</strong>. Each single user, or organization, in CARTO
+has a individual PostgreSQL database. This database is created
+during the user signup process. Its database name and connection
+info is generated on the fly by the CARTO application during this
+process. Both values are stored within the user info in the metadata
+database. Every user database name contains the user UUID.</li>
+</ul>
+
+<p>Both the Metadata Storage and the User Data Storage databases can be
+hosted either in the same PostgreSQL cluster, or different ones. Having
+both in the same cluster is the recommended approach for small
+environments.</p>
+
+<p>Builder only knows how to connect to a Metadata Storage database.
+However, within every request it checks the connection info of the User
+Data Storage database; which is stored within the Metadata Storage
+database, as described above.</p>
+
+<p>Currently, CARTO requires PostgreSQL 9.5.x version.</p>
+
+<h3 id="postgis">PostGIS</h3>
+
+<p><a href="http://postgis.net">PostGIS</a> is the extension which adds spatial
+capabilities to PostgreSQL. It allows you to run geospatial functions in
+PostgreSQL. It is required for both the User Data Storage and the
+Metadata Storage databases.</p>
+
+<p>Currently, CARTO requires PostGIS 2.2.x version.</p>
+
+<h3 id="carto-postgresql-extension">CARTO PostgreSQL Extension</h3>
+
+<p>The CARTO PostgreSQL extension can be found at
+<a href="https://github.com/CartoDB/cartodb-postgresql">https://github.com/CartoDB/cartodb-postgresql</a>.</p>
+
+<p>This extension is required by all the components of CARTO and it must be
+installed in the server where user databases are stored.</p>
+
+<p>It provides functions (and other helpers) needed by Builder, Maps, and
+SQL APIs such as:</p>
+
+<blockquote>
+  <ul>
+    <li>CARTOfying functions, which convert raw PostgreSQL tables
+recognized by CARTO. It adds some additional columns and triggers.</li>
+    <li>Multiuser schema handling functions.</li>
+    <li>Quota helpers.</li>
+    <li>Cache helpers.</li>
+    <li>etc.</li>
+  </ul>
+</blockquote>
+
+<p>The CARTO extension depends on <a href="#postgis">PostGIS</a> and on the
+<a href="https://github.com/CartoDB/pg_schema_triggers">pg_schema_triggers</a>
+extension.</p>
+
+<h2 id="redis">Redis</h2>
+
+<p>Redis is a key-value store engine, used by most components of the CARTO
+application stack, to store configuration and cache.</p>
+
+<p>In contrast to the PostgreSQL metadata (which is used only by CARTO
+Builder), the metadata stored in Redis is shared among CARTO Builder,
+the SQL API, and the Maps API.</p>
+
+<div class="important">
+
+<div class="admonition-title">
+
+Important
+
+</div>
+
+</div>
+
+<blockquote>
+  <p>Even though it is used as a cache, there is also persistent data
+stored in Redis. In some environments, Redis is configured by default
+to act without persistency (see <a href="http://redis.io/topics/persistence">http://redis.io/topics/persistence</a>).</p>
+
+  <p>You must ensure Redis is configured properly to keep its data between
+restarts.</p>
+</blockquote>
+
+<ul>
+  <li>
+    <p>Data is stored in separate databases inside this Redis:</p>
+
+    <ul>
+      <li>Database 0: Table and visualization metadata, including map
+styles and named maps.</li>
+      <li>Database 3: OAuth credentials metadata.</li>
+      <li>Database 5: Metadata about the users, including API keys and
+database_hosts.</li>
+    </ul>
+  </li>
+</ul>
+
+<p>Currently, CARTO requires redis 3.x version.</p>
 
                   </div>
                 </div>

@@ -15,19 +15,19 @@
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>On-premise - On premises/builder/gettingstarted/components/varnish</title>
+  <title>On-premise - On premises/builder/pre installation/pre installation</title>
   
   
 
-  <meta name="description" content="CARTO can be installed on a local server, or set of servers, either directly or using our commercial installer.">
+  <meta name="description" content="For a normal installation of CARTO Builder On-Premises, the following">
   <link rel="stylesheet" href="/developers/css/main.ff456b45.css">
-  <link rel="canonical" href="https://carto.com/developers/on-premise/guides/on-premises/builder/gettingstarted/components/varnish/">
+  <link rel="canonical" href="https://carto.com/developers/on-premise/guides/on-premises/builder/pre-installation/pre-installation/">
   <link rel="alternate" type="application/rss+xml" title="Documentation — CARTO" href="https://carto.com/developers/feed.xml">
 
-  <meta property="og:title" content="On-premise - On premises/builder/gettingstarted/components/varnish — Documentation — CARTO"/>
-  <meta property="og:description" content="CARTO can be installed on a local server, or set of servers, either directly or using our commercial installer.">
+  <meta property="og:title" content="On-premise - On premises/builder/pre installation/pre installation — Documentation — CARTO"/>
+  <meta property="og:description" content="For a normal installation of CARTO Builder On-Premises, the following">
   <meta property="og:type" content="website"/>
-  <meta property="og:url" content="https://carto.com/developers/on-premise/guides/on-premises/builder/gettingstarted/components/varnish/"/>
+  <meta property="og:url" content="https://carto.com/developers/on-premise/guides/on-premises/builder/pre-installation/pre-installation/"/>
 <!--   <meta property="og:image" content="/developers/img/carto-icon.png"/> -->
   <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700' rel='stylesheet' type='text/css'>
   <link href='https://fonts.googleapis.com/css?family=Montserrat:400,500,600,700' rel='stylesheet' type='text/css'>
@@ -265,14 +265,14 @@
 	                  
 	                  
 	                  <li class="u-rspace--24 ">
-	                    <a href="/developers/on-premise/guides/on-premises-private/builder/backuprecovery/backuprecovery" class="title is-small is-regular is-colored">Guides BUILDER</a>
+	                    <a href="/developers/on-premise/guides/on-premises-private/builder/backuprecovery/backuprecovery" class="title is-small is-regular is-colored">Guides ON-PREMISES-PRIVATE</a>
 	                  </li>
 	              
 	                  
 	                  
 	                  
-	                  <li class="u-rspace--24 ">
-	                    <a href="/developers/on-premise/guides/on-premises-private/lds/backuprecovery/backuprecovery" class="title is-small is-regular is-colored">Guides LDS</a>
+	                  <li class="u-rspace--24 is-currentBlack">
+	                    <a href="/developers/on-premise/guides/on-premises-private/builder/backuprecovery/backuprecovery" class="title is-small is-regular is-colored">Guides ON-PREMISES</a>
 	                  </li>
 	              
 	            
@@ -531,14 +531,14 @@
                   
                   
                   <li class="Navbar-item ">
-                    <a href="/developers/on-premise/guides/on-premises-private/builder/backuprecovery/backuprecovery" class="Navbar-link title is-caption is-regular is-colored">Guides BUILDER</a>
+                    <a href="/developers/on-premise/guides/on-premises-private/builder/backuprecovery/backuprecovery" class="Navbar-link title is-caption is-regular is-colored">Guides ON-PREMISES-PRIVATE</a>
                   </li>
               
                   
                   
                   
-                  <li class="Navbar-item ">
-                    <a href="/developers/on-premise/guides/on-premises-private/lds/backuprecovery/backuprecovery" class="Navbar-link title is-caption is-regular is-colored">Guides LDS</a>
+                  <li class="Navbar-item is-currentBlack">
+                    <a href="/developers/on-premise/guides/on-premises-private/builder/backuprecovery/backuprecovery" class="Navbar-link title is-caption is-regular is-colored">Guides ON-PREMISES</a>
                   </li>
               
             
@@ -582,7 +582,157 @@
               <div class="u-tspace--32 u-lspace--0--tablet u-lspace--32">
                 <div class="grid">
                   <div class="grid-cell grid-cell--noPadding grid-cell--col12 grid-cell--col12--tablet  u-vspace--32">
-                    <h2 id="varnish">Varnish</h2>
+                    <h2 id="systems-requirements">Systems Requirements</h2>
+
+<p>For a normal installation of CARTO Builder On-Premises, the following
+hardware requirements are needed:</p>
+
+<ul>
+  <li>8GB memory</li>
+  <li>4 CPU cores</li>
+</ul>
+
+<p>Although it is possible that your installation may work with lower
+resources, stability of the platform is not guaranteed. It is
+recommended to use the the optimal requirements.</p>
+
+<p>The platform is only compatible with Red Hat and CentOS 6.x servers.</p>
+
+<p>A clean installation is required. No other service, or extra software,
+should be running in the same server. This ensures that you will avoid
+any incompatibility or resources sharing issues.</p>
+
+<p>The only <strong>extra</strong> packages required are <em>redhat-lsb-core</em> and <em>gcc</em>:
+(These prerequisites for the server should be installed before the
+On-Premises installation)</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+</pre></td><td class="rouge-code"><pre><span class="nb">sudo </span>yum <span class="nt">-y</span> <span class="nb">install </span>gcc redhat-lsb-core
+</pre></td></tr></tbody></table></code></pre></div></div>
+
+<h2 id="system-recommendations">System Recommendations</h2>
+
+<p>It is a very common need to perform debugging operations in the system
+where CARTO BUILDER is installed, especially when support is involved.
+The installation of the process, network, IO, and memory debugging tools
+is highly recommended.</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+</pre></td><td class="rouge-code"><pre><span class="nb">sudo </span>yum <span class="nt">-y</span> <span class="nb">install </span>tcpdump strace lsof net-tools sysstat procps
+</pre></td></tr></tbody></table></code></pre></div></div>
+
+<p>In order to avoid caching and logging issues is recommended to run a
+<em>Time Synchronization</em> software.</p>
+
+<h2 id="disk-considerations">Disk Considerations</h2>
+
+<p>Some parts of CARTO intensively use the disk. It is important to have a
+proper configuration of the disks in production, to avoid disk IO
+bottlenecks.</p>
+
+<p>There is no a silver bullet regarding the configuration of the disks.
+The performance of the disks may have a impact on the general
+performance of CARTO, but there are not any restriction to run CARTO on
+only one disk. For example, as long as the disks is big enough to store
+all the data, logs, backups, etc.</p>
+
+<p>There are several components that rely on sensible usage of disk space.</p>
+
+<h3 id="postgresql">PostgreSQL</h3>
+
+<p>In PostgreSQL, CARTO stores Builder metadata and user data. The more
+Builder is used, the bigger the usage of metadata storage in PostgreSQL.
+Metadata resource consumption will only be significant under very high
+Builder usage. With low usage, and a reduced number of Builder users,
+metadata disk usage should be less noticeable.</p>
+
+<p>Regarding user data, the disk usage in terms of size and performance
+depends on the amount of data CARTO users are storing, and the amount
+(and type) of queries that they are running. More complex queries
+against bigger datasets typically involve more disk IO operations;
+especially if the dataset is not in memory, if there are indexes
+missing, or if the queries require intensive sorting operations.</p>
+
+<h3 id="redis">Redis</h3>
+
+<p>In Redis, CARTO stores some type of application metadata that is
+normally used by the NodeJS APIs, and by Builder application. Redis can
+be configured to not persist data in disk. CARTO configuration persists
+data with redis. When redis decides that it needs to write memory data
+in disk, it forks the process and writes the data. The frequency that
+redis uses to store the data is configurable. The performance impact of
+this write operations in disk should be very low, even for loaded
+environments. Read operations will not have default disk IO impact,
+since all the data is configured to be in memory.</p>
+
+<h3 id="backups">Backups</h3>
+
+<p>Data backups should be done frequently. At the very minimum, there
+should be backups of redis and postgresql dbs.</p>
+
+<p>Regarding PostgreSQL, the strategy to write the WAL transactions to dist
+in order to do backups, or possible replications in the future, will
+impact directly on the disk size usage and the IO performance. There are
+several PostgreSQL configuration parameters that can be modified in
+order to have different transactions behavior. This involves
+transactions committing frequency, size thresholds, etc. You can have
+aggressive WAL transactions writing configurations, in order to minimize
+data loss in case of server crash, but this comes with a performance
+cost.</p>
+
+<h3 id="logs">Logs</h3>
+
+<p>Logs are another type of CARTO data that grows in time. It is
+recommended to have a good log rotation policy and send archived CARTO
+logs outside of the server.</p>
+
+<h3 id="temporal-data">Temporal Data</h3>
+
+<p>CARTO requires a certain amount of disk to perform temporal data
+processing. There are two main operations that will write temporal data.
+Importing and exporting. The performance of the disk for these
+operations must not be exceptionally high, but depending on the data the
+user is going to import in CARTO and export from it, there may be a
+required high disk partition. Once the import/export operation has
+finished, any data stored in this partition is useless and can be
+destroyed.</p>
+
+<h2 id="basemaps">Basemaps</h2>
+
+<h3 id="carto-basemaps">CARTO basemaps</h3>
+
+<p>CARTO serves public basemaps for a wide customer base. A public CARTO
+basemap URL might look like the
+following:</p>
+
+<p><code class="highlighter-rouge">https://cartodb-basemaps-{s}.global.ssl.fastly.net/light_all/{z}/{x}/{y}.png&gt;</code></p>
+
+<p>These URLs are included by default in your on-premise installation and
+are free to use. Keep in mind though that in order for these public
+basemaps to work, users must have internet access.</p>
+
+<p>On the other hand, basemaps are also required to do some server-side
+rendering: the Maps API (Windshaft) uses them in order to generate
+thumbnails for each map in your dashboard, so it must be able to access
+those URLs as well.</p>
+
+<h3 id="other-providers">Other providers</h3>
+
+<p>Builder can also be configured to use other basemap providers. For
+instance, the on-premise installation includes a tool to configure
+Builder to use Google basemaps. Run <code class="highlighter-rouge">carto-builder-google-basemaps.sh
+--help</code> on your on-premise server for usage instructions.</p>
+
+<p>Regardless of which basemap server you choose to use, please make sure
+to have proper DNS configuration in place so as to have basemaps URLs
+that are both:</p>
+
+<ul>
+  <li>Reachable by your users, so that Builder can fetch those basemaps.</li>
+  <li>Reachable by the on-premise server where the Maps API (Windshaft) is
+running, so that it can render adequate thumbnails for the maps in
+your dashboard.</li>
+</ul>
 
                   </div>
                 </div>

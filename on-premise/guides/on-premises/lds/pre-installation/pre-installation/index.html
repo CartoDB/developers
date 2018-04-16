@@ -15,19 +15,19 @@
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>On-premise - On premises/lds/gettingstarted/components/postgresql</title>
+  <title>On-premise - On premises/lds/pre installation/pre installation</title>
   
   
 
-  <meta name="description" content="CARTO.">
+  <meta name="description" content="For a normal installation of CARTO LDS On-Premises, the following">
   <link rel="stylesheet" href="/developers/css/main.ff456b45.css">
-  <link rel="canonical" href="https://carto.com/developers/on-premise/guides/on-premises/lds/gettingstarted/components/postgresql/">
+  <link rel="canonical" href="https://carto.com/developers/on-premise/guides/on-premises/lds/pre-installation/pre-installation/">
   <link rel="alternate" type="application/rss+xml" title="Documentation — CARTO" href="https://carto.com/developers/feed.xml">
 
-  <meta property="og:title" content="On-premise - On premises/lds/gettingstarted/components/postgresql — Documentation — CARTO"/>
-  <meta property="og:description" content="CARTO.">
+  <meta property="og:title" content="On-premise - On premises/lds/pre installation/pre installation — Documentation — CARTO"/>
+  <meta property="og:description" content="For a normal installation of CARTO LDS On-Premises, the following">
   <meta property="og:type" content="website"/>
-  <meta property="og:url" content="https://carto.com/developers/on-premise/guides/on-premises/lds/gettingstarted/components/postgresql/"/>
+  <meta property="og:url" content="https://carto.com/developers/on-premise/guides/on-premises/lds/pre-installation/pre-installation/"/>
 <!--   <meta property="og:image" content="/developers/img/carto-icon.png"/> -->
   <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700' rel='stylesheet' type='text/css'>
   <link href='https://fonts.googleapis.com/css?family=Montserrat:400,500,600,700' rel='stylesheet' type='text/css'>
@@ -265,14 +265,14 @@
 	                  
 	                  
 	                  <li class="u-rspace--24 ">
-	                    <a href="/developers/on-premise/guides/on-premises-private/builder/backuprecovery/backuprecovery" class="title is-small is-regular is-colored">Guides BUILDER</a>
+	                    <a href="/developers/on-premise/guides/on-premises-private/builder/backuprecovery/backuprecovery" class="title is-small is-regular is-colored">Guides ON-PREMISES-PRIVATE</a>
 	                  </li>
 	              
 	                  
 	                  
 	                  
-	                  <li class="u-rspace--24 ">
-	                    <a href="/developers/on-premise/guides/on-premises-private/lds/backuprecovery/backuprecovery" class="title is-small is-regular is-colored">Guides LDS</a>
+	                  <li class="u-rspace--24 is-currentBlack">
+	                    <a href="/developers/on-premise/guides/on-premises-private/builder/backuprecovery/backuprecovery" class="title is-small is-regular is-colored">Guides ON-PREMISES</a>
 	                  </li>
 	              
 	            
@@ -531,14 +531,14 @@
                   
                   
                   <li class="Navbar-item ">
-                    <a href="/developers/on-premise/guides/on-premises-private/builder/backuprecovery/backuprecovery" class="Navbar-link title is-caption is-regular is-colored">Guides BUILDER</a>
+                    <a href="/developers/on-premise/guides/on-premises-private/builder/backuprecovery/backuprecovery" class="Navbar-link title is-caption is-regular is-colored">Guides ON-PREMISES-PRIVATE</a>
                   </li>
               
                   
                   
                   
-                  <li class="Navbar-item ">
-                    <a href="/developers/on-premise/guides/on-premises-private/lds/backuprecovery/backuprecovery" class="Navbar-link title is-caption is-regular is-colored">Guides LDS</a>
+                  <li class="Navbar-item is-currentBlack">
+                    <a href="/developers/on-premise/guides/on-premises-private/builder/backuprecovery/backuprecovery" class="Navbar-link title is-caption is-regular is-colored">Guides ON-PREMISES</a>
                   </li>
               
             
@@ -582,108 +582,82 @@
               <div class="u-tspace--32 u-lspace--0--tablet u-lspace--32">
                 <div class="grid">
                   <div class="grid-cell grid-cell--noPadding grid-cell--col12 grid-cell--col12--tablet  u-vspace--32">
-                    <h2 id="postgresql">PostgreSQL</h2>
+                    <h2 id="systems-requirements">Systems Requirements</h2>
 
-<p><a href="http://postgresql.org">PostgreSQL</a> is the open source database powering
-CARTO.</p>
-
-<p>CARTO LDS uses PosgreSQL for several purposes:</p>
+<p>For a normal installation of CARTO LDS On-Premises, the following
+hardware requirements are needed:</p>
 
 <ul>
-  <li><strong>Geocoding</strong>. CARTO LDS provides its own internal geocoder,
-powering CARTO with geocoding capabilities.</li>
-  <li><strong>Data Observatory</strong>. Data Enrichment through data augmentation.</li>
-  <li><strong>External providers</strong>. CARTO LDS can be easily integrated with
-external providers such as HERE, Mapbox, or Google in order to
-provide geocoding, routing, isolines and matrix capabilities.</li>
+  <li>8GB memory</li>
+  <li>4 CPUs</li>
+  <li>300Gb HD</li>
 </ul>
 
-<p>Both CARTO Builder and CARTO LDS PostgreSQL are always separated
-PostgreSQL instances that can run in the same machine, or different
-ones.</p>
+<p>Although it is possible that your installation may work with lower
+resources, stability of the platform is not guaranteed. It is
+recommended to use the the optimal requirements.</p>
 
-<p>Currently, CARTO requires PostgreSQL 9.5.x version.</p>
+<p>The platform is only compatible with Red Hat and CentOS 6.x servers.</p>
 
-<h3 id="postgis">PostGIS</h3>
+<p>A clean installation is required. No other service, or extra software,
+should be running in the same server. This ensures that you will avoid
+any incompatibility or resources sharing issues.</p>
 
-<p><a href="http://postgis.net">PostGIS</a> is the extension which adds spatial
-capabilities to PostgreSQL. It allows you to run geospatial functions in
-PostgreSQL.. It is required for both the User Data Storage and the
-Metadata Storage databases.</p>
+<div class="note">
 
-<p>Currently, CARTO requires PostGIS 2.2.x version.</p>
+<div class="admonition-title">
 
-<h3 id="carto-postgresql-extension">CARTO PostgreSQL Extension</h3>
+Note
 
-<p>The CARTO PostgreSQL extension can be found at
-<a href="https://github.com/CartoDB/cartodb-postgresql">https://github.com/CartoDB/cartodb-postgresql</a>.</p>
+</div>
 
-<p>This extension is required by all the components of CARTO and it must be
-installed in the server where user databases are stored.</p>
+We do not recommend installing LDS on the same machine where Builder is
+installed. Both LDS and Builder run a PostgreSQL server, which tend to
+have a heavy resource consumption (CPU/Memory). Besides, each of the two
+PostgreSQL servers run different extensions, for which we highly advise
+against installing both products on the same machine.
 
-<p>It provides functions (and other helpers) needed by the Builder, Maps,
-and SQL APIs such as:</p>
+</div>
 
-<blockquote>
-  <ul>
-    <li>CARTOfying functions, which convert raw PostgreSQL tables
-recognized by CARTO. It adds some additional columns and triggers.</li>
-    <li>Multiuser schema handling functions.</li>
-    <li>Quota helpers.</li>
-    <li>Cache helpers.</li>
-    <li>etc.</li>
-  </ul>
-</blockquote>
+<h2 id="systems-recommendations">Systems Recommendations</h2>
 
-<p>The CARTO extension depends on
-<span data-role="ref">postgis_label_lds</span> and on the
-<a href="https://github.com/CartoDB/pg_schema_triggers">pg_schema_triggers</a>
-extension.</p>
+<p>It is a very common need to perform debugging operations in the system
+where CARTO BUILDER is installed, especially when support is involved.
+The installation of the process, network, IO, and memory debugging tools
+is highly recommended.</p>
 
-<h3 id="carto-lds-client-extension">CARTO LDS Client Extension</h3>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+</pre></td><td class="rouge-code"><pre><span class="nb">sudo </span>yum <span class="nt">-y</span> <span class="nb">install </span>tcpdump strace lsof net-tools sysstat procps
+</pre></td></tr></tbody></table></code></pre></div></div>
 
-<p>The CARTO LDS client extension can be found at
-<a href="https://github.com/CartoDB/dataservices-api">https://github.com/CartoDB/dataservices-api</a> and depends on
-<span data-role="ref">postgres_label_lds</span> extension.</p>
+<h2 id="disk-considerations">Disk Considerations</h2>
 
-<p>This extension is required to connect to CARTO LDS PostgreSQL instance
-and it must be installed in the server where user databases are stored
-(CARTO Builder product).</p>
+<p>Some parts of CARTO intensively use the disk. It is important to have a
+proper configuration of the disks in production, to avoid disk IO
+bottlenecks.</p>
 
-<h3 id="carto-lds-server-extension">CARTO LDS Server Extension</h3>
+<p>There is no a silver bullet regarding the configuration of the disks.
+The performance of the disks may have a impact on the general
+performance of CARTO, but there are not any restriction to run CARTO on
+only one disk. For example, as long as the disks is big enough to store
+all the data, logs, backups, etc.</p>
 
-<p>The CARTO LDS server extension can be found at
-<a href="https://github.com/CartoDB/dataservices-api">https://github.com/CartoDB/dataservices-api</a> and depends on
-<span data-role="ref">postgis_label_lds</span> and
-<span data-role="ref">geocoder_extension_lds</span> extension.</p>
+<p>There are several components that rely on sensible usage of disk space.</p>
 
-<p>This extension provides access to CARTO Geocoding functions, Data
-Observatory, and External providers.</p>
+<h3 id="postgresql">PostgreSQL</h3>
 
-<h3 id="carto-lds-geocoder-extension">CARTO LDS Geocoder Extension</h3>
+<p>CARTO LDS runs on top of PostgreSQL and it may store (depending on the
+configuration), Geocoder and Data Observatory data which could amount to
+150Gb of storage. In order to create snapshots, a minimum size of 300Gb
+is recommended. Queries can be complex and large datasets may not fit
+within your memory space so a well performing disk is highly
+recommended.</p>
 
-<p>The CARTO LDS Geocoder extension can be found at
-<a href="https://github.com/CartoDB/data-services">https://github.com/CartoDB/data-services</a>.</p>
+<h3 id="logs">Logs</h3>
 
-<p>This extension includes the functions and related objects needed to
-provide a geocoding service for administrative areas of level 0,
-administrative areas of level 1, postal codes, IP addresses and city
-names. It does not include the actual data used to geocode them.</p>
-
-<p>Please check <span data-role="ref">geocoding_database_lds</span> to
-load georeferenced data.</p>
-
-<h3 id="carto-lds-data-observatory-extension">CARTO LDS Data Observatory Extension</h3>
-
-<p>The CARTO LDS Data Observatory extension can be found at
-<a href="https://github.com/CartoDB/observatory-extension">https://github.com/CartoDB/observatory-extension</a>.</p>
-
-<p>This extension implements the row-level functions needed by the Data
-Observatory Service, but it does not include the actual data used by
-this service.</p>
-
-<p>Please check <span data-role="ref">observatory_database_lds</span> to
-load observatory data.</p>
+<p>Logs are another type of CARTO data that grows in time. It is
+recommended to have a good log rotation policy and send archived CARTO
+logs outside of the server.</p>
 
                   </div>
                 </div>
