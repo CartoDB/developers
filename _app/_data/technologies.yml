@@ -33,25 +33,25 @@
   examples: false
   repository: https://github.com/CartoDB/cartoframes 
   section: Libraries
-  priority: 5
--
-  slug: carto-vl
-  overview_name: CARTO VL
-  overview_text: 
-    - CARTO VL is a JavaScript library that interacts with different CARTO APIs to build custom apps leveraging vector rendering.
-    - To understand the fundamentals of CARTO VL, [read the guides]({{site.baseurl}}/carto-vl/guides/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/carto-vl) in Github and contribute. Otherwise, view [examples]({{site.baseurl}}/carto-vl/examples/), read the [full reference API]({{site.baseurl}}/carto-vl/reference/), or find different [support options]({{site.baseurl}}/carto-vl/support/).
-  icon_path: '/img/icons/carto-vl.svg'
-  header_title: CARTO VL
-  header_subtitle: CARTO VL is a JavaScript library to create custom location intelligence applications over vector rendering.
-  sub_navbar: true
-  overview: true
-  guide: true
-  support: true
-  reference: true
-  examples: true
-  repository: https://github.com/CartoDB/carto-vl
-  section: Libraries
-  priority: 1
+  priority: 3
+#-
+#  slug: carto-vl
+#  overview_name: CARTO VL
+#  overview_text: 
+#    - CARTO VL is a JavaScript library that interacts with different CARTO APIs to build custom apps leveraging vector rendering.
+#    - To understand the fundamentals of CARTO VL, [read the guides]({{site.baseurl}}/carto-vl/guides/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/carto-vl) in Github and contribute. Otherwise, view [examples]({{site.baseurl}}/carto-vl/examples/), read the [full reference API]({{site.baseurl}}/carto-vl/reference/), or find different [support options]({{site.baseurl}}/carto-vl/support/).
+#  icon_path: '/img/icons/carto-vl.svg'
+#  header_title: CARTO VL
+#  header_subtitle: CARTO VL is a JavaScript library to create custom location intelligence applications over vector rendering.
+#  sub_navbar: true
+#  overview: true
+#  guide: true
+#  support: true
+#  reference: true
+#  examples: true
+#  repository: https://github.com/CartoDB/carto-vl
+#  section: Libraries
+#  priority: 1
 -
   slug: carto-js
   overview_name: CARTO.js
@@ -69,7 +69,7 @@
   examples: true
   repository: https://github.com/CartoDB/cartodb.js/tree/v4
   section: Libraries
-  priority: 3
+  priority: 1
 -
   slug: fundamentals
   overview_name: Fundamentals
@@ -173,7 +173,7 @@
   examples: false
   repository: https://github.com/CartoDB/mobile-sdk
   section: Libraries
-  priority: 4
+  priority: 5
 -
   slug: on-premise
   overview_name: On-premise
@@ -259,4 +259,4 @@
   examples: true
   repository: https://github.com/CartoDB/torque/tree/developer-center
   section: Libraries
-  priority: 6
+  priority: 4

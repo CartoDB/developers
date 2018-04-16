@@ -36,36 +36,41 @@ $dc-colors: (
 "DocsGrey": $docs-grey
 );
 
-
-
-
 @each $name, $dc-color in $dc-colors {
-    .dc-#{$name} {
-    	.is-colored {
-    		color:  #{$dc-color};
-		}
-		.is-semibold-colored {
-			color: #{$dc-color};
-			font-weight: 600;
-			text-decoration: none;
-		}
-    	.is-currentBlack .is-colored {
-    			color: $black;
-    		}
-    	section {
-    		a {
-    			color: #{$dc-color};
-    		}
+  .dc-#{$name} {
 
-    		.buttonLink svg path {
-    			fill: #{$dc-color};
-    		}
-    	}
-	}
+    .is-colored {
+      color: #{$dc-color};
+    }
+
+    .is-semibold-selected {
+      color: $black;
+      font-weight: 600;
+      text-decoration: none;
+    }
 
 
-	.dc-#{$name} {
-		&.docs-reference {
+    .is-currentBlack .is-colored {
+      color: $black;
+    }
+
+    section {
+      a {
+        color: #{$dc-color};
+      }
+
+      .buttonLink svg path {
+        fill: #{$dc-color};
+      }
+    }
+
+    .sidebar a {
+      color: $black;
+    }
+  }
+
+  .dc-#{$name} {
+    &.docs-reference {
       .type-string,
       .type-number {
         color: #{$dc-color};
@@ -73,25 +78,20 @@ $dc-colors: (
 
       .menu-content {
         .menu-item.active {
-          color: #{$dc-color};
+          color: $black;
         }
       }
 
-      .content, .api-content {
-
-				a {
-					color: #{$dc-color};
-				}
+      .content,
+      .api-content {
+        a {
+          color: #{$dc-color};
+        }
 
         .clip svg g {
-					fill: #{$dc-color};
-				}
-
-				code {
-          //color: #{$dc-color};
-          //overflow: scroll;
-				}
-			}
+          fill: #{$dc-color};
+        }
+      }
 
       .endpoint-wrap {
         > span {
@@ -102,15 +102,14 @@ $dc-colors: (
       .endpoint-wrap--url {
         color: #{$dc-color};
       }
-		}
+    }
 
-		&.docs-guide {
-			.content-guide {
-				a {
-					color: #{$dc-color};
-				}
-			}
-		}
-
-	}
+    &.docs-guide {
+      .content-guide {
+        a {
+          color: #{$dc-color};
+        }
+      }
+    }
+  }
 }

@@ -70,6 +70,7 @@
     list-style-position: inside;
     margin: 0 0 24px 24px;
   }
+
   li {
     @include text();
     @include is-caption();
@@ -77,6 +78,12 @@
     color: $base-grey;
     p:first-child {
       display: inline-block;
+    }
+  }
+
+  .scrollable-sidebar {
+    li {
+      line-height: 1;
     }
   }
 
@@ -102,9 +109,5 @@
       display: none;
     }
   }
-}
-
-.docs-guide .scrollable-sidebar li {
-  line-height: 20px;
 }
 /* End GUIDE styling */

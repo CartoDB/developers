@@ -8,7 +8,7 @@
 
 - [ ] Create footer
 
-- [ ] Hide VL component
+- [x] Hide VL component
 
 - [ ] Create dropdown blocks for h3 in data observatory reference
 

@@ -1,14 +1,15 @@
 /* Sidebar */
 
 .sidebar {
-  padding: 32px 0px;
+  padding: 16px 0px;
 }
 
 .scrollable-sidebar{
   overflow-y: scroll;
   max-height: 100vh;
   width: 100%;
-  padding: 32px 16px;
+  padding: 16px;
+
   &:not(.fixed-top){
     max-width: unset;
   }
@@ -16,7 +17,7 @@
 
 .fixed-top{
   position: fixed;
-  top: 0px;
+  top: 75px;
   overflow-y: scroll;
 }
 
@@ -29,7 +30,6 @@
   white-space: nowrap;
   overflow: hidden;
 }
-
 
 .sidebar-nav {
   max-width: 16.6667%;

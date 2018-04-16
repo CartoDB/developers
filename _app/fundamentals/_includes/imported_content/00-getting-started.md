@@ -10,8 +10,8 @@ Below, you’ll find tips to help you get up and running according to different 
 |---|---|
 |Prepare and upload your data to CARTO|[CARTOFrames]({{site.baseurl}}/carto-frames/), [Python SDK]({{site.baseurl}}/python-sdk/guides/import_api/), [Import API]({{site.baseurl}}/import-api/guides/quickstart/), [SQL API]({{site.baseurl}}/sql-api/)|
 |Analyze your data|[CARTOFrames]({{site.baseurl}}/carto-frames/), [Python SDK]({{site.baseurl}}/python-sdk/), [SQL API]({{site.baseurl}}/sql-api/)|
-|Visualize your data|[CARTO.js]({{site.baseurl}}/carto-js/), [CartoVL]({{site.baseurl}}/carto-vl/), [CARTOFrames]({{site.baseurl}}/carto-frames/), [Maps API]({{site.baseurl}}/maps-api/)|
-|Visualize your data with animations|[CARTO.js]({{site.baseurl}}/carto-js/), [CartoVL]({{site.baseurl}}/carto-vl/), [Torque.js]({{site.baseurl}}/torque-js/), [Maps API]({{site.baseurl}}/maps-api/)|
+|Visualize your data|[CARTO.js]({{site.baseurl}}/carto-js/), [CARTOFrames]({{site.baseurl}}/carto-frames/), [Maps API]({{site.baseurl}}/maps-api/)|
+|Visualize your data with animations|[CARTO.js]({{site.baseurl}}/carto-js/), [Torque.js]({{site.baseurl}}/torque-js/), [Maps API]({{site.baseurl}}/maps-api/)|
 |Build a mobile app|[Mobile SDK]({{site.baseurl}}/mobile-sdk/), [Maps API]({{site.baseurl}}/maps-api/), [SQL API]({{site.baseurl}}/sql-api/)|
 |Manage your own infrastructure|[On-premise]({{site.baseurl}}/on-premise/), [SQL API]({{site.baseurl}}/sql-api/), [Import API]({{site.baseurl}}/import-api/)|
 |Enrich your data|[Data Observatory]({{site.baseurl}}/data-observatory/), [SQL API]({{site.baseurl}}/sql-api/), [Data Services API]({{site.baseurl}}/data-services-api/)|
@@ -39,7 +39,7 @@ We also provide a [Python framework for data scientists]({{site.baseurl}}/carto-
 
 #### Data visualization
 
-A geospatial app will typically end up displaying data at some point. Whether it is raw data, or the result of a complex analysis flow, CARTO's JavaScript SDKs, [CARTO.js]({{site.baseurl}}/carto-js/) and [CartoVL]({{site.baseurl}}/carto-vl/), and [Mobile SDK]({{site.baseurl}}/mobile-sdk/) simplifies the lives of developers who want to visualize geospatial information in a slick and interactive way. It is also possible to work with the underlying [Maps API]({{site.baseurl}}/maps-api/) directly for even greater flexibility or support from other programming languages.
+A geospatial app will typically end up displaying data at some point. Whether it is raw data, or the result of a complex analysis flow, CARTO's JavaScript SDKs, [CARTO.js]({{site.baseurl}}/carto-js/) and [Mobile SDK]({{site.baseurl}}/mobile-sdk/) simplifies the lives of developers who want to visualize geospatial information in a slick and interactive way. It is also possible to work with the underlying [Maps API]({{site.baseurl}}/maps-api/) directly for even greater flexibility or support from other programming languages.
 
 With these APIs and SDKs, developers have access to the building blocks of any geospatial application from a visualization standpoint: data frames and tiles. Data frames allow you to easily represent data on interactive widgets such as bar charts or time sliders, while tiles will typically be used to construct maps, from the basemap up to the data layers. CARTO supports both [raster and vector tiles]({{site.baseurl}}/maps-api/guides/anonymous-maps/#map-tile-rendering).
 
