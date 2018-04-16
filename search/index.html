@@ -21,7 +21,7 @@
 
   <meta name="description" content="Documentation - CARTO
 ">
-  <link rel="stylesheet" href="/developers/css/main.012dbfde.css">
+  <link rel="stylesheet" href="/developers/css/main.ff456b45.css">
   <link rel="canonical" href="https://carto.com/developers/search/">
   <link rel="alternate" type="application/rss+xml" title="Documentation — CARTO" href="https://carto.com/developers/feed.xml">
 
@@ -276,8 +276,8 @@
                     </div>
                 </div>
                 <div class="grid-cell--col9 grid-cell--col12--mobile u-vspace--24 u-vspace--16--mobile">
-                    <a href="<%= result.url %>" class="title is-regular is-subtitle u-linkDocsGreen"><%= result.title %></a>
-                    <p class="text is-regular is-caption is-textGrey"><%= result.content.substring(0, 200) %></p>
+                    <a href="<%= result.url %>" class="title is-regular is-subtitle u-linkDocsGreen"><%= highlight(capitalize(result.title), searchWords) %></a>
+                    <p class="text is-regular is-caption is-textGrey"><%= highlight(result.content.substring(0, 200), searchWords) %>...</p>
                 </div>
                 </div>
             </li>
