@@ -34,6 +34,9 @@
 
 - [x] Fix colors on reference thirdbar
 
+- [ ] Create basic search layout
+
+
 # Release
 
 - [ ] URls redirections list
@@ -47,6 +50,11 @@
     - Trigger manually when needed
 
 - [x] Change repo name
+
+- [ ] Create issues for auth system, carto.js and dev center.
+
+    - Order: auth, carto.js, dev center
+    - Order: data auth, banner + bell notification, feature flag, carto.js, dev center
 
 
 # UI
