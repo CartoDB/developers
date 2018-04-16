@@ -24,7 +24,7 @@
 	                  </li>
 	              {% endfor %}
 	            {% else %}
-	     
+
 	              {% if site.data[include.tech]._data.sidebar_guides %}
 	              {% assign first_guide_path = site.data[include.tech]._data.sidebar_guides.first.location | get_guide_slug | remove: '.md' %}
 	              {% assign g_tag = include.tech | prepend: '/' | append: '/guides/' %}
@@ -49,7 +49,7 @@
 	              <a href="{{site.baseurl}}/{{include.tech}}/examples/" class="title is-small is-regular is-colored">Examples</a>
 	            </li>
 	            {% endif %}
-	            
+
 	            <!-- SUPPORT TAB -->
 	            {% if site.data[include.tech]._data.sidebar_support %}
 	            {% assign first_support_path = site.data[include.tech]._data.sidebar_support.first.location | get_guide_slug | remove: '.md' %}
@@ -63,7 +63,7 @@
           </div>
 	</div>
 
-	
+
 	<div class=".stickyBar--padding">
       <ul class="stickyBar-list">
         <li class="Dropdown js-Dropdown u-rspace--24">
@@ -106,7 +106,8 @@
           </div>
         </li>
 
-        <li><a class="title is-small is-regular" href="https://carto.com/login/"><span>Request API Key</span></a></li>
+				<!-- TODO: remove hardcoded absolute path -->
+        <li><a class="title is-small is-regular" href="/developers/fundamentals/authorization/#managing-your-api-keys"><span>Request API Key</span></a></li>
 				<li><span class="is-txtWhite search-icon js-display-search">{% include icons/search-black.svg %}</span></li>
       </ul>
   </div>
