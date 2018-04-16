@@ -25,7 +25,7 @@ $(document).ready(function () {
     /* Offset to Fixed Navbar */
     window.addEventListener('scroll', function() {
         window.scrollY > 250 ? $('.sidebar-nav').addClass('is-scrolled') :  $('.sidebar-nav').removeClass('is-scrolled')
-        if (window.scrollY < 70 ) {
+        if (window.scrollY < 250 ) {
             $('.js-stickyBar').addClass('fixed-zero');
         } else if (window.scrollY > 320) {
             $('.js-stickyBar').removeClass('fixed-zero');
