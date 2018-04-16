@@ -34,7 +34,7 @@ module Jekyll
     end
 
     def pageGenerator site, tech_name
-      sidebar = (tech_name == 'fundamentals' or tech_name == 'tools') ? 'sidebar' : 'sidebar_guides'
+      sidebar = (tech_name == 'fundamentals' or tech_name == 'styling') ? 'sidebar' : 'sidebar_guides'
       technology = site.data['_data']['technologies'].select{|item| tech_name == item["slug"]}
       tech_info = technology[0]
       site.data[tech_name]['_data'][sidebar].each do |guide|
@@ -42,7 +42,7 @@ module Jekyll
         order = guide['filename'].split('-').first
         guide_file = get_guide_file order, guide['location']
         guide_name = guide_file.sub('.md', '')
-        guides_default = (tech_name == 'fundamentals' or tech_name == 'tools') ? '' : 'guides'
+        guides_default = (tech_name == 'fundamentals' or tech_name == 'styling') ? '' : 'guides'
         guide_title = guide_name.gsub("-", " ").capitalize
 
         file_namename = File.join('_app', tech_name, '_includes/'+ guides_default +'/imported_content', guide['location'])
