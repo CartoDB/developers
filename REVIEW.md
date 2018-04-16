@@ -1,5 +1,15 @@
 # Main points
 
+- [ ] Change 'tools' reference to 'Styling'
+
+- [ ] Create footer
+
+- [ ] Create dropdown blocks for h3 in data observatory reference
+
+- [ ] Fix sticky header
+
+- [ ] Fix root path to redirect to the first content 
+
 - [x] Talk to Cillas about Data Services API reference. It's a .md file like Torque.js reference.
  
 - [ ] Fill examples.json on Data Observatory repo with 3 categories
@@ -16,34 +26,28 @@
 
 - [ ] Create code snippets for all of the overviews
 
-- [ ] Create footer
-
-- [ ] Create dropdown blocks for h3 in data observatory reference
-
-- [ ] Fix sticky header
-
 - [x] Fix colors on reference thirdbar
 
 # Release
 
-- [ ] Infra hosting
-    - Change name 'documentation'
-
-- [ ] Workflow publishing
-    - Set up frequency to 12 hours
-    - Trigger manually when needed
-
 - [ ] URls redirections list
     - Make an URLS.md to list cases
 
-- [ ] Change repo name
+- [x] Infra hosting
+    - Change name 'documentation'
+
+- [x] Workflow publishing
+    - Set up frequency to 12 hours
+    - Trigger manually when needed
+
+- [x] Change repo name
 
 
 # UI
 
 - [ ] Some kind of smooth behaviour when scrolling through anchor links
 
-- [ ] Some kind of basic format for tables
+- [x] Some kind of basic format for tables
 
 - [ ] A basic footer with the main links
 
