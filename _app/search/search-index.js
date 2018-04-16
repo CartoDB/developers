@@ -37,6 +37,7 @@ layout: null
             {%- assign title = sectionUrlName | split: "/" | last | replace: '-', ' ' -%}
             {
                 "content":{{file_content | liquify | markdownify | strip_html | strip_newlines | jsonify}},
+                "description": {{file_content | liquify | first_paragraph_content | markdownify | strip_html | strip_newlines | jsonify }},
                 "technology":"{{slug}}",
                 "title":"{{title}}",
                 "type":"guide",
@@ -58,6 +59,7 @@ layout: null
             {%- assign title = sectionUrlName | replace: '-', ' '-%}
             {
                 "content":{{file_content | liquify | markdownify | strip_html | strip_newlines | jsonify}},
+                "description": {{file_content | liquify | first_paragraph_content | markdownify | strip_html | strip_newlines | jsonify }},
                 "technology":"{{slug}}",
                 "title":"{{title}}",
                 "type":"support",
