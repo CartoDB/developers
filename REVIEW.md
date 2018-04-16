@@ -4,9 +4,11 @@
 
 - [ ] Change 'screenshots' to have false API keys
 
-- [ ] Change 'tools' reference to 'Styling'
+- [x] Change 'tools' reference to 'Styling'
 
 - [ ] Create footer
+
+- [ ] Hide VL component
 
 - [ ] Create dropdown blocks for h3 in data observatory reference
 
