@@ -2,7 +2,8 @@ var idx = lunr(function () {
     this.ref('id')
     this.field('content')
     this.field('title')
-  
+    this.tokenizer.separator = /[\s\-\.\(\)]+/
+
     searchIndex.forEach(function (doc, iteration) {
         doc["id"]=iteration
         this.add(doc)
