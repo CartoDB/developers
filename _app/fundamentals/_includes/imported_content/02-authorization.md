@@ -26,7 +26,11 @@ API keys are sensitive. Please make sure you always transmit API keys over encry
 
 If you are already a CARTO Engine user, you can manage your API keys through the user interface after [logging on to your CARTO account](https://carto.com/login). If you are not, you can either [sign up for a 30-day Engine trial](https://carto.com/signup/) or [contact our sales team](https://carto.com/contact/) to get full access to our development platform.
 
-API keys are managed from your user profile. This is an example of how the authorization dashboard looks like in Builder.
+API keys are managed from your user profile.
+
+![alt]({{site.baseurl}}/img/api-keys.gif)
+
+This is an example of how the authorization dashboard looks like in Builder.
 
 ![alt]({{site.baseurl}}/img/capture-dashboard-auth.png)
 
