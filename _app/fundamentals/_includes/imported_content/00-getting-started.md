@@ -1,6 +1,6 @@
 ## Getting started with the CARTO platform
 
-CARTO provides you with everything you need to build web or mobile geospatial applications by adding geospatial capabilities to your development toolset. Geospatial applications range from simple visualizations of a few points on a map to fully-fledged decision-making frameworks. You can find lots of examples of geospatial applications in our gallery.
+CARTO provides you with everything you need to build web or mobile geospatial applications by adding geospatial capabilities to your development toolset. Geospatial applications range from simple visualizations of a few points on a map to fully-fledged decision-making frameworks. You can find lots of examples of geospatial applications in [our gallery](https://carto.com/gallery).
 
 Below, you’ll find tips to help you get up and running according to different needs and scenarios. You can also learn about the nature of the [CARTO platform's components]({{site.baseurl}}/fundamentals/components/), if you want to understand them better.
 
