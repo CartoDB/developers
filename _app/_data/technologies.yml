@@ -229,11 +229,11 @@
   section: API
   priority: 3
 -
-  slug: tools
-  overview_name: Tools
+  slug: styling
+  overview_name: Styling
   icon_path: ''
-  header_title: Tools
-  header_subtitle: Learn about other languages, helpers, and utilities to achieve your goals.
+  header_title: Styling
+  header_subtitle: Learn about styling on CARTO platform.
   sub_navbar: false
   overview: false
   guide: true

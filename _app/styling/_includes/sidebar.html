@@ -1,7 +1,7 @@
  <!-- SIDEBAR -->
 <div class="grid-cell grid-cell--col2 sidebar desktopTablet is-bgSoftGrey">
   <ul>
-  	{% for item in site.data.tools._data.sidebar %}
+  	{% for item in site.data.styling._data.sidebar %}
     {% assign item_slug = item.filename | get_guide_slug %}
     {% assign item_name = item_slug | replace: '-', ' ' | capitalize %}
     <li class="u-vspace--16">

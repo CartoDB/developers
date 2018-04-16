@@ -28,7 +28,7 @@
         {% assign item_slug_filename = item.filename | get_guide_slug_filename %}
         {% assign item_name = item_slug_filename | replace: '-', ' ' | capitalize %}
             <li class="u-vspace--16">
-                {% if include.tech == 'fundamentals' or include.tech == 'tools'"%}
+                {% if include.tech == 'fundamentals' or include.tech == 'styling'"%}
                     {% capture url_target %}{{site.baseurl}}/{{include.section}}/{{ item_slug }}/{% endcapture %}
                 {% else %}
                     {% capture url_target %}{{site.baseurl}}/{{include.tech}}/{{include.section}}/{{ item_slug }}/{% endcapture %}
