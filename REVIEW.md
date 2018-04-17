@@ -1,5 +1,11 @@
 # Main points
 
+- [ ] Refactor CARTOFrames slug to `cartoframes`
+
+- [ ] Update CARTOFrames branch to `documentation`
+
+- Update versions in `technologies.yml`
+
 - [x] Change 'documentation' references to 'developers'
 
 - [x] Change 'screenshots' to have false API keys
