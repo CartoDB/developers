@@ -14,9 +14,9 @@
             <h2 id="{{id}}">
                 {% if memberof_tag.description.size > 0 %}
                 {{memberof_tag.description }}.{% endif %}{{include.item.name}}
-                <span class="clip" data-clipboard-text="{{ id | prepend: '#' | prepend: page.url| prepend: site.baseurl | prepend: site.url }}">
-                    {% include tags/clip.svg %}
-                </span>
+                    <a href="{{ id | prepend: '#' }}" class="u-lspace--12 u-flex">
+                        {% include tags/clip.svg %}
+                    </a>
             </h2>
                         
             <!-- DESCRIPTION -->
