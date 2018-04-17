@@ -6,11 +6,11 @@ module.exports = {
     baseurl: '/developers',
     /* carto-js config */
     'carto-js': {
-      repo: 'git://github.com/CartoDB/cartodb.js.git',
+      repo: 'git://github.com/CartoDB/carto.js.git',
       path: '/carto-js',
       data: '/_data',
       branch: 'v4',
-      tag: 'v4.0.0-beta.42'
+      tag: 'v4.0.0'
     },
     /* auth-api config */
     'auth-api': {
