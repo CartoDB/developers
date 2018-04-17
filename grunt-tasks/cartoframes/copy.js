@@ -6,11 +6,6 @@ module.exports = {
 		dest: '<%= config.app %>/cartoframes/_includes/guides/imported_content/'
 	},{
 		expand: true,
-		cwd: 'cartoframes-repo/docs/guides',
-		src: '**/*.html',
-		dest: '<%= config.app %>/cartoframes/guides/'
-    },{
-		expand: true,
 		cwd: 'cartoframes-repo/docs/reference',
 		src: '**/*.md',
 		dest: '<%= config.app %>/cartoframes/_includes/reference/imported_content/'

@@ -130,6 +130,10 @@ module.exports = {
             cwd  : '_app/cartoframes/_includes/guides/imported_content/'
         },{
             src  : ['**/*.md'],
+            dest : '_app/cartoframes/_data/sidebar_reference.yml',
+            cwd  : '_app/cartoframes/_includes/reference/imported_content/'
+        },{
+            src  : ['**/*.md'],
             dest : '_app/mobile-sdk/_data/sidebar_reference.yml',
             cwd  : '_app/mobile-sdk/_includes/reference/imported_content/'
         },{
