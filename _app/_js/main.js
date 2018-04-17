@@ -172,14 +172,16 @@ appendUIBox();
     });
 
     /* Move code blocks to console column */
-    var strongTips = $('strong');
-    _.each(strongTips, function(element) {
-        if($(element).text() == 'Example:') {
-            var codeBlock = $(element).parent().next('.highlighter-rouge');
-            $(element).parent().parent().next('.js-imported-code').append(codeBlock)
-            $(element).remove();
-        }
-    });
+    if ($('.docs-reference').length) {
+        var strongTips = $('strong');
+        _.each(strongTips, function(element) {
+            if($(element).text() == 'Example:') {
+                var codeBlock = $(element).parent().next('.highlighter-rouge');
+                $(element).parent().parent().next('.js-imported-code').append(codeBlock)
+                $(element).remove();
+            }
+        });
+    }
 
 /* SEARCH */
     //Search navbar
