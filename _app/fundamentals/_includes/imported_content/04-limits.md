@@ -72,4 +72,4 @@ Some of the limits are always in place and will trigger a reaction, e.g. cancell
 
 Limits are in place for every CARTO user. However, the actual threshold values for those limits vary for every type of user. As you would expect, free users get lower thresholds than personal users, and personal users get lower thresholds than enterprise users.
 
-On-premises administrators are in control of how these limits are set up, so that they can fine tune their values to their specific needs.
+On-Premises administrators are in control of how these limits are set up, so that they can fine tune their values to their specific needs.

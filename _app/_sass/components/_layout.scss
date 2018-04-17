@@ -129,7 +129,8 @@ header .Navbar .Navbar-link {
   font-weight: bold;
 }
 
-.is-currentBlack {
+.is-currentBlack,
+.menu-subhome .Navbar-item.is-currentBlack {
   border-bottom: 4px solid #333;
   font-weight: bold;
 }
@@ -305,4 +306,25 @@ color:$docs-green;
 .container--dc {
   margin: 0;
   padding: 0;
+}
+
+.hide {
+  display: none;
+}
+
+.search-container {
+  margin-left: calc(16.6667% + 32px);
+}
+
+.search-container a {
+  color: #1FAC06;
+}
+
+.search-title {
+  font-weight: normal !important;
+  font-style: italic;
+}
+
+a#carto-vl {
+  display: none;
 }

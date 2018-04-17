@@ -1,0 +1,55 @@
+{% assign type_tag = include.item.tags | where: 'title', 'type' | first %}
+{% assign enum_tag = include.item.tags | where: 'title', 'enum' | first %}
+{% assign properties = site.data.autodoc | where: 'name', include.item.name | first %}
+{% assign properties_memberof = site.data.autodoc | where: 'memberof', include.item.name %}
+
+    <div class="wrap-block u-tspace--32">
+        <div class="content-block content-block--parent">
+            <!-- NAME -->
+            {% capture id %}{{ include.item.alias | remove: '.' | downcase }}{% endcapture %}
+            <h2 id="{{ id }}">
+            {{ include.item.alias }}
+                <a href="{{ id | prepend: '#' }}" class="u-lspace--12 u-flex">
+                    {% include tags/clip.svg %}
+                </a>
+            </h2>
+                                  
+            <!-- DESCRIPTION -->
+            {% include api/description.html desc = include.item.description.children %}
+
+            <!-- TYPE -->
+            <h5 class="title is-middle u-vspace--4 u-tspace--12 is-regular">Type</h5>
+            {% if include.item.type == 'text' %}
+            {{ include.item.value }}
+            {% elsif include.item.type == 'link' %}
+              <a href="#{{ description.url | remove: '.' | downcase }}" class="is-semibold is-DocsGreen">{{ include.item.children[0].value }}</a>
+            {% elsif include.item.type == 'inlineCode' %}
+                <code>{{ include.item.value }}</code>
+            {% elsif type_tag.size > 0 %}
+                <code>{{ type_tag.type.name }}</code>
+            {% elsif enum_tag.size > 0 %}
+                <code>{{ enum_tag.type.name }}</code>
+            {% else %}
+                <code>{{include.item.type.name}}</code>
+            {% endif %}
+
+            <!-- PROPERTIES -->
+            {% if properties.members.static.size > 0 %}
+                {% include api/properties_enum.html props=properties.members.static %}
+            {% elsif properties_memberof %}
+                {% include api/properties_enum.html props=properties_memberof %}
+            {% endif %}
+        </div>
+
+        <div class="console-block console-block--parent u-tspace--24 {% if include.item.examples == empty %}desktop{% endif %}">
+
+            {% if include.item.examples != empty %}
+            {% for example in include.item.examples %}
+                {% include api/example.html id=id example=example index=forloop.index %}
+            {% endfor %}
+            {% endif %}
+
+        </div>
+    </div> 
+
+

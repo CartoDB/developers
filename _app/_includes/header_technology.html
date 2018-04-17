@@ -29,8 +29,8 @@
             </li>
             
             <!-- GUIDES TAB -->
-            {% if include.tech == 'on-premise' %}
-              {% assign guide_sidebars = site.data[include.tech]._data.sidebar_guides | filter_sidebar: 3 %}
+            {% if include.tech == 'on-premises' %}
+              {% assign guide_sidebars = site.data[include.tech]._data.sidebar_guides | filter_sidebar: 2 %}
               {% for guide_sidebar in guide_sidebars %}
                   {% assign first_guide = site.data[include.tech]._data.sidebar_guides | where_exp: "item", "item.location contains guide_sidebar" | first  %}
                   {% assign first_guide_path = first_guide['location'] | remove: '.md' %}

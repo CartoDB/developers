@@ -1,0 +1,12 @@
+module.exports = {
+	files: [{
+        dot: true,
+        src: [
+            '<%= config.app %><%= config["cartoframes"].path %><%= config["cartoframes"].data %>/sidebar_*.yml',
+            '<%= config.app %><%= config["cartoframes"].path %>/_includes/*/imported_content',
+            '<%= config.app %><%= config["cartoframes"].path %>/reference/*.yaml',
+            'cartoframes-repo',
+            'test-cartoframes.tar.gz',
+        ]
+    }]
+}

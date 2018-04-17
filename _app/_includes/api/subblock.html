@@ -1,0 +1,54 @@
+{% assign methods = "" %}
+{% assign methods =  items | get_methods: item %}
+{% assign memberof_tag = include.item.tags | where: 'title', 'memberof' | first %}
+
+<!-- METHODS -->
+{% if methods != empty %}
+
+    <div class="wrap-block">
+        <div class="content-block content-block--title">
+            <h3 class="title is-subheader title--bPadding u-tspace--24 border-top-middle">Methods</h3>
+        </div>
+    </div>
+
+    {% for method in methods %}
+    <div class="wrap-block">
+        <!-- SINGLE METHOD -->
+        <!-- Format ID -->
+        {% capture id_dot %}{% if memberof_tag.description.size > 0 %}{{memberof_tag.description }}{% endif %}{{include.item.name}}{{method.name}}{% endcapture %}
+        {% capture id %}{{ id_dot | remove: '.' | downcase }}{% endcapture %}
+        <!-- End Format ID -->
+
+        <div class="content-block">
+            <h4 class="title is-subtitle is-middle u-vspace--4 border-top-lite" id="{{id}}">
+                {{ method.name }}{% include api/params_inline.html item=method %}
+                <a href="{{ id | prepend: '#' }}" class="u-lspace--12 u-flex">
+                    {% include tags/clip.svg %}
+                </a>
+            </h4>
+
+            {% assign method_desc = items | where: 'name', method.name | first %}
+            {% include api/description.html desc = method_desc.description.children %}
+
+            <!-- Params -->
+            {% include api/params.html params= method.params %}
+
+            <!-- Returns and Type -->
+            {% include api/returns.html return = method %}
+
+            <!-- Extends -->
+            {% assign method_extends_tag = method.tags | where: 'title', 'extends' | first %}
+            {% include api/extend.html extends=method_extends_tag %}
+        </div>
+
+        <div class="console-block u-tspace--24 {% if method.examples == empty %}desktop{% endif %}">
+            {% if method.examples != empty %}
+                {% for example in method.examples %}
+                  {% include api/example.html id=id example=example index=forloop.index %}
+                {% endfor %}
+            {% endif %}
+        </div>
+        <!-- End SINGLE METHOD -->
+    </div>
+    {% endfor %}
+{% endif %}

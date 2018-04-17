@@ -25,8 +25,8 @@ module.exports = function (grunt) {
 
       'cartocolors-postclone': require('./grunt-tasks/styling/cartocolors/clean-postclone'),
 
-      'cartoframes-preclone': require('./grunt-tasks/carto-frames/clean-preclone'),
-      'cartoframes-postclone': require('./grunt-tasks/carto-frames/clean-postclone'),
+      'cartoframes-preclone': require('./grunt-tasks/cartoframes/clean-preclone'),
+      'cartoframes-postclone': require('./grunt-tasks/cartoframes/clean-postclone'),
 
       'cartovl-preclone': require('./grunt-tasks/carto-vl/clean-preclone'),
       'cartovl-postclone': require('./grunt-tasks/carto-vl/clean-postclone'),
@@ -53,9 +53,9 @@ module.exports = function (grunt) {
       'mobilesdk-preclone': require('./grunt-tasks/mobile-sdk/clean-preclone'),
       'mobilesdk-postclone': require('./grunt-tasks/mobile-sdk/clean-postclone'),
 
-      'onpremise-preclone': require('./grunt-tasks/on-premise/clean-preclone'),
-      'onpremise-postclone': require('./grunt-tasks/on-premise/clean-postclone'),
-      'onpremise-index': require('./grunt-tasks/on-premise/clean-index'),
+      'onpremise-preclone': require('./grunt-tasks/on-premises/clean-preclone'),
+      'onpremise-postclone': require('./grunt-tasks/on-premises/clean-postclone'),
+      'onpremise-index': require('./grunt-tasks/on-premises/clean-index'),
 
       'onpremise-private-preclone': require('./grunt-tasks/on-premise-private/clean-preclone'),
       'onpremise-private-postclone': require('./grunt-tasks/on-premise-private/clean-postclone'),
@@ -102,6 +102,8 @@ module.exports = function (grunt) {
       'cartojs-guides': require('./grunt-tasks/carto-js/copy-guides'),
       'cartojs-support': require('./grunt-tasks/carto-js/copy-support'),
 
+      'cartoframes-copy': require('./grunt-tasks/cartoframes/copy'),
+
       'authapi-copy': require('./grunt-tasks/auth-api/copy'),
 
       'dataobservatory-copy': require('./grunt-tasks/data-observatory/copy'),
@@ -114,9 +116,8 @@ module.exports = function (grunt) {
 
       'mobilesdk-copy': require('./grunt-tasks/mobile-sdk/copy'),
 
-      'onpremise-copy': require('./grunt-tasks/on-premise/copy'),
-      
-      'onpremise-private copy': require('./grunt-tasks/on-premise-private/copy'),
+      'onpremise-copy': require('./grunt-tasks/on-premises/copy'),     
+      'onpremise-private-copy': require('./grunt-tasks/on-premises-private/copy'),
 
       'pythonsdk-copy': require('./grunt-tasks/python-sdk/copy'),
 
@@ -154,8 +155,8 @@ module.exports = function (grunt) {
 
       'cartocolors-gitclone': require('./grunt-tasks/styling/cartocolors/shell-gitclone'),
 
-      'cartoframes-gitclone': require('./grunt-tasks/carto-frames/shell-gitclone'),
-      'cartoframes-convertformat': require('./grunt-tasks/carto-frames/shell-convertformat'),
+      'cartoframes-gitclone': require('./grunt-tasks/cartoframes/shell-gitclone'),
+      //'cartoframes-convertformat': require('./grunt-tasks/cartoframes/shell-convertformat'),
 
       'cartovl-gitclone': require('./grunt-tasks/carto-vl/shell-gitclone'),
       'cartovl-gitclone-wiki': require('./grunt-tasks/carto-vl/shell-gitclone-wiki'),
@@ -177,10 +178,10 @@ module.exports = function (grunt) {
 
       'mobilesdk-gitclone': require('./grunt-tasks/mobile-sdk/shell-gitclone'),
 
-      'onpremise-gitclone': require('./grunt-tasks/on-premise/shell-gitclone'),
-      'onpremise-gitclone-dev': require('./grunt-tasks/on-premise/shell-gitclone-dev'),
-      'onpremise-convertformat': require('./grunt-tasks/on-premise/shell-convertformat'),
-      'onpremise-remove': require('./grunt-tasks/on-premise/shell-remove'),
+      'onpremise-gitclone': require('./grunt-tasks/on-premises/shell-gitclone'),
+      'onpremise-gitclone-dev': require('./grunt-tasks/on-premises/shell-gitclone-dev'),
+      'onpremise-convertformat': require('./grunt-tasks/on-premises/shell-convertformat'),
+      'onpremise-remove': require('./grunt-tasks/on-premises/shell-remove'),
 
       'onpremise-private-gitclone': require('./grunt-tasks/on-premise-private/shell-gitclone'),
       'onpremise-private-gitclone-dev': require('./grunt-tasks/on-premise-private/shell-gitclone-dev'),
@@ -204,8 +205,9 @@ module.exports = function (grunt) {
       'cartojs-dist': require('./grunt-tasks/carto-js/string-replace-dist'),
       'cartojs-examples': require('./grunt-tasks/carto-js/string-replace-examples'),
 
-      'onpremise-img': require('./grunt-tasks/on-premise/string-replace-img'),
-      'onpremise-private-img': require('./grunt-tasks/on-premise-private/string-replace-img'),
+      'onpremise-private-img': require('./grunt-tasks/on-premises-private/string-replace-img'),
+      'onpremise-img': require('./grunt-tasks/on-premises/string-replace-img'),
+
       'torquejs-examples': require('./grunt-tasks/torque-js/string-replace-examples'),
     },
 
@@ -222,9 +224,11 @@ module.exports = function (grunt) {
   grunt.registerTask('cartoframesdoc', [
     'clean:cartoframes-preclone',
     'shell:cartoframes-gitclone',
-    'shell:cartoframes-convertformat',
+    //'shell:cartoframes-convertformat',
+    'copy:cartoframes-copy',
     // 'move',
     'clean:cartoframes-postclone'
+    // 'shell:cartojs-gitcheckout',
   ])
 
   /* CARTOGL TASK ROUTINE */
@@ -313,6 +317,7 @@ module.exports = function (grunt) {
         'shell:onpremise-gitclone-dev',
         'shell:onpremise-convertformat',
         'shell:onpremise-remove',
+        'copy:onpremise-copy',
         'string-replace:onpremise-img',
         'clean:onpremise-index',
         'clean:onpremise-postclone'
@@ -323,6 +328,7 @@ module.exports = function (grunt) {
         'shell:onpremise-gitclone',
         'shell:onpremise-convertformat',
         'shell:onpremise-remove',
+        'copy:onpremise-copy',
         'string-replace:onpremise-img',
         'clean:onpremise-index',
         'clean:onpremise-postclone'

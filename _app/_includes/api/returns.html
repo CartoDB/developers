@@ -1,0 +1,12 @@
+{% assign return_tag = include.return.tags | where: 'title', 'return' | first %}
+{% if include.return.returns != empty %}
+{% assign description = include.return.returns[0].description.children %}
+{% assign type = include.return.returns[0].type %}
+
+{% if description != emtpy %}
+    <h5 class="title is-small u-tspace--24 u-vspace--0 title--bPadding">Returns</h5>
+    {% include api/description.html desc=description %}
+    {% include api/type.html t=type%}
+{% endif %}
+
+{% endif %}

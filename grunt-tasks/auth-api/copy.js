@@ -24,5 +24,10 @@ module.exports = {
 		cwd: 'cartodb-repo/docs/auth-api/support',
 		src: '**/*.md',
 		dest: '<%= config.app %>/auth-api/_includes/support/imported_content/'
-    }]
+    },{
+			expand: true,
+			cwd: 'cartodb-repo/docs/auth-api/img',
+			src: '**/*.*',
+			dest: '<%= config.app %>/auth-api/_includes/guides/img/'
+		}]
 }

@@ -13,12 +13,19 @@ module Jekyll
       
       self.data['title'] = tech_info["overview_name"] + " - " + guide_name
       self.data['title_meta'] = tech_info["overview_name"] + " - " + guide_name
-      self.data['subheader'] = "Prueba subheader"
       self.data['guide'] = guide
       self.data['tech'] = tech
       self.data['imported_content'] = content
       regex = /^(?!\w).+$/;
       self.data['description'] = content.gsub(regex, "").gsub(/^\n+/, "").lines.first
+      if first
+        add = File.join(site.baseurl, dir, '/')
+        r = (tech == 'fundamentals' or tech == 'styling') ? File.join('/', tech, '/') : File.join('/', tech, 'guides/')
+          redirect = RedirectPage.new(site, site.source, r, add)
+          redirect.render(site.layouts, site.site_payload)
+          redirect.write(site.dest)
+          site.pages << redirect
+      end
     end
   end
 
@@ -48,7 +55,7 @@ module Jekyll
         file_namename = File.join('_app', tech_name, '_includes/'+ guides_default +'/imported_content', guide['location'])
         file_content = File.read(file_namename);
 
-        site.pages << GuidePage.new(site, site.source, File.join(tech_name, guides_default , guide_name), tech_name , guide['filename'] , guide == site.data['carto-js']['_data']['sidebar_guides'].first, file_content, tech_info, guide_title)
+        site.pages << GuidePage.new(site, site.source, File.join(tech_name, guides_default , guide_name), tech_name , guide['filename'] , guide == site.data[tech_name]['_data'][sidebar].first, file_content, tech_info, guide_title)
       end if site.data[tech_name]['_data'][sidebar]
     end 
 
@@ -63,6 +70,22 @@ module Jekyll
         guide_location.gsub('.md', '')
       end
     end
+  end
+
+    # a class for generating the redirect pages.
+  class RedirectPage < Page
+    def initialize(site, base, path, destination)
+
+      @site = site
+      @base = base
+      @dir  = path
+      @name = 'index.html'
+      self.process(@name)
+
+      self.read_yaml(File.join(base, '_layouts'), 'redirect.html')
+      self.data['source_url'] = destination
+    end
+
   end
 
 end

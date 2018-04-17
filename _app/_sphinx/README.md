@@ -17,7 +17,7 @@ The script `generate_md_from_sphinx_doc.rb` basically takes a sphinx source dire
 
 The script ignores directories in the sphinx source that start with underscore characters `_`.
 
-For example, in order to generate on-premise documentation from the [onpremises repository](https://github.com/CartoDB/onpremises/) this is the command we need to run:
+For example, in order to generate On-Premises documentation from the [onpremises repository](https://github.com/CartoDB/onpremises/) this is the command we need to run:
 
 ``` bash
 bundle exec ruby generate_md_from_sphinx_doc.rb on-premises /my_carto_repositories_local_dir/onpremises/doc/source

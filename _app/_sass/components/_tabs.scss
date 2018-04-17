@@ -41,8 +41,12 @@
 
 /* Map tab examples */
 
+
+
 .maptabs {
   display: flex;
+  list-style: none;
+  padding-left: 0;
   @media (max-width: $layout-mobile) {
     flex-direction: row;
     margin: 24px 0;
@@ -128,6 +132,11 @@
     display: block;
   }
 }
+
+.example .maptabs {
+  display: none;
+}
+
 
 ul.tab-navigation {
   list-style: none;

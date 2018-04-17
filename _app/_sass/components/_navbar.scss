@@ -34,37 +34,52 @@
     border-bottom: 0;
 }
 
-.search-icon{
+
+/* search */
+.search-form {
   margin-left: calc(12px + 1vw);
-  &:hover { 
-    cursor: pointer;
+  display: flex;
+  justify-content: flex-end;
+  position: relative;
+  .search-icon {
+    position: absolute;
+    margin: 0;
+    right: 8px;
+    opacity: .24;
+    top: -2px;
   }
 }
 
-.search-modal{
-  display: none;
-  &.show{
-    display: flex;
-    height: 100vh;
-    width: 100vw;
-    background-color: #fff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: fixed;
-    top: 0px;
-    z-index: 1000;
+.search-box{
+  width: 200px;
+  padding: 8px 30px 8px 8px;
+  background: rgba(0, 0, 0, 0.24);
+  color: #fff;
+  transition: width ease-out 300ms;
+  border: 0;
+  &:focus {
+    width: 300px;
+    border: 0;
   }
-  .search-box{
-    width: 90vw;
-  }
-  .close-button{
-    position: fixed;
-    top: 40px;
-    right: 70px;
-    cursor: pointer;
+  &:hover {
+    border: 0;
   }
 }
+.stickyBar-list {
+  .search-form {
+    border: 1px solid #EEEEEE;
+    border-radius: 4px;
+  }
+  .search-icon {
+    opacity: 1;
+    color: #2e3c43;
+  }
+  .search-box{
+    background: #fff;
+    color: #2e3c43;
+  }
+}
+
 
 .Navbar-DC.u-wideMargin {
   margin-left: calc(16.6667% + 32px);
@@ -72,6 +87,6 @@
 
 
 /* to fix in hangar */
-.Navbar-item {
+.menu-subhome .Navbar-item {
   border-bottom: 4px solid transparent;
 }

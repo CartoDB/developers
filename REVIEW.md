@@ -1,14 +1,20 @@
 # Main points
 
+- [ ] Refactor CARTOFrames slug to `cartoframes`
+
+- [ ] Update CARTOFrames branch to `documentation`
+
+- Update versions in `technologies.yml`
+
 - [x] Change 'documentation' references to 'developers'
 
-- [ ] Change 'screenshots' to have false API keys
+- [x] Change 'screenshots' to have false API keys
 
 - [x] Change 'tools' reference to 'Styling'
 
 - [ ] Create footer
 
-- [ ] Hide VL component
+- [x] Hide VL component
 
 - [ ] Create dropdown blocks for h3 in data observatory reference
 
@@ -34,6 +40,9 @@
 
 - [x] Fix colors on reference thirdbar
 
+- [ ] Create basic search layout
+
+
 # Release
 
 - [ ] URls redirections list
@@ -48,6 +57,14 @@
 
 - [x] Change repo name
 
+- [ ] Create issues for auth system, carto.js and dev center.
+
+    - Order: auth, carto.js, dev center
+    - Order: data auth, banner + bell notification, feature flag, carto.js, dev center
+
+- [ ] Add link to the new documentation to the existing docs
+    - [ ] Merge https://github.com/CartoDB/docs/pull/1278
+    - [ ] [Deploy docs to production](http://deploy.int.cartodb.net/job/Deploy%20CartoDB%20Docs%20to%20Production)
 
 # UI
 
