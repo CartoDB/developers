@@ -310,3 +310,20 @@ color:$docs-green;
 .hide {
   display: none;
 }
+
+.search-container {
+  margin-left: calc(16.6667% + 32px);
+}
+
+.search-container a {
+  color: #1FAC06;
+}
+
+.search-title {
+  font-weight: normal !important;
+  font-style: italic;
+}
+
+a#carto-vl {
+  display: none;
+}
