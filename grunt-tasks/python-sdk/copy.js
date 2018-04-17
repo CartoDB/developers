@@ -25,10 +25,10 @@ module.exports = {
 		src: '**/*.md',
 		dest: '<%= config.app %>/python-sdk/_includes/examples/imported_content/'
     },{
-        expand: true,
-        cwd: 'pythonsdk-repo/docs/examples',
-        src: '*.json',
-        dest: '<%= config.app %>/python-sdk/_data'
+    expand: true,
+    cwd: 'pythonsdk-repo/docs/examples',
+    src: '*.json',
+    dest: '<%= config.app %>/python-sdk/_data'
     },{
 		expand: true,
 		cwd: 'pythonsdk-repo/docs/python-sdk/support',
