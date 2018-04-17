@@ -17,11 +17,6 @@ $(document).ready(function () {
         window.scrollTo(offsetX, offsetY - 80)
     }
 
-    /* Offset to anchors */
-    // window.addEventListener("hashchange", function () {
-    //     window.scrollTo(window.scrollX, window.scrollY - 80);
-    // });
-
     /* Offset to Fixed Navbar */
     window.addEventListener('scroll', function() {
         window.scrollY > 250 ? $('.sidebar-nav').addClass('is-scrolled') :  $('.sidebar-nav').removeClass('is-scrolled')
@@ -32,13 +27,10 @@ $(document).ready(function () {
         }
     });
 
-    // $('a[href^="#"]').click(function(event){
-     $('a[href^="#"]').on( "click", function( event ) {
+    $('a[href^="#"]').on( "click", function( event ) {
         event.preventDefault();
-        console.log(event)
         var hash = this.hash;
         if($(hash)){
-            console.log("THERE IS HASSSHHH");
             window.scrollTo({
                 top: $(hash).offset().top - 80,
                 behavior: "smooth"
@@ -46,6 +38,12 @@ $(document).ready(function () {
         }
         history.replaceState(null, null, hash);
         return false;
+    });
+
+    $( window ).on( "load", function() {
+        if(window.location.hash) {
+            window.scrollTo(window.scrollX, window.scrollY - 80);
+        }
     });
 
 /* EXAMPLES */
