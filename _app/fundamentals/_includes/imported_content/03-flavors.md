@@ -10,15 +10,15 @@ Our cloud services are available from different locations, and make use of world
 
 CARTO in the cloud is continuously being updated with new features, bug fixes and improvements. We offer commercial support to help you get the best out of the platform at any time.
 
-### On-premises
+### On-Premises
 
 CARTO can be installed on a local server, or set of servers, either directly or using our commercial installer. CARTO's commercial on-premises version is created regularly by freezing specific versions of the CARTO components, testing them throughly and wrapping them around a installer that simplifies the installation and upgrade processes for CentOS or Red Hat Enterprise Linux (RHEL). It also includes enterprise-level support from our engineers.
 
-On-premises installations are typically favored by users who have special security requirements or who want to integrate with features that are not available in the cloud, like certain authentication mechanisms or database connectors.
+On-Premises installations are typically favored by users who have special security requirements or who want to integrate with features that are not available in the cloud, like certain authentication mechanisms or database connectors.
 
 CARTO provides a set of management tools for our on-premises version that allows you to programmatically provision, monitor, and automate components of your environment.
 
-**Tip:** You can learn more about CARTO On-premises by browsing its [documentation]({{}}/on-premise/).
+**Tip:** You can learn more about CARTO On-Premises by browsing its [documentation]({{site.baseurl}}/on-premises/).
 
 ### Open Source
 

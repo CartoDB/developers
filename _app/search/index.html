@@ -12,25 +12,25 @@ title: Search Result
 </script>
 
 <script type="text/template" class="js-Results-template">
-    {% include_absolute search/_includes/header_search.html title="Search results for <%= searchWords %>"%}
-    <div class="grid container u-flex--ColumnCenter">
+    {% include_absolute search/_includes/header_search.html title="Search results for <span class='search-title'><%= searchWords %></span>"%}
+    <div class="search-container container u-tspace--48 u-vspace--48">
         <ul class="Search-result">
             <% _.each(results, function(result) { %>
-                <li class="Search-result Row Row--bBottom Grid-inner Grid-inner--nopadding">
-                    <div class="grid u-tspace--20 u-tspace--16--mobile">
+                <li class="Search-result Row Row--bBottom Grid-inner Grid-inner--nopadding u-vspace--48">
+                    <div class="grid u-tspace--28 u-tspace--16--mobile">
                         <div class="grid-cell--col1 desktop">
                             <div class="u-tspace--12">
-                                <img class="desktop u-rspace--20 category-image" width="50%" src="{{site.baseurl}}/img/icons/<%= result.technology %>.svg"/>
+                                <img class="desktop u-rspace--20 category-image" width="60%" src="{{site.baseurl}}/img/icons/<%= result.technology %>.svg"/>
                             </div>
                         </div>
-                        <div class="grid-cell--col2 grid-cell--col12--mobile u-tspace--8 u-tspace--0--mobile">
-                            <p class="title is-caption is-textGrey"><%= result.techName %></p>
-                            <p class="title is-regular is-small is-textGrey u-tspace--8 desktop"><%= capitalize(result.type) %></p>
+                        <div class="grid-cell--col2 grid-cell--col12--mobile u-tspace--12 u-tspace--0--mobile">
+                            <p class="title is-small is-textGrey"><%= result.techName %></p>
+                            <p class="title is-regular is-small is-txtBaseGrey u-tspace--8 desktop"><%= capitalize(result.type) %></p>
                         </div>
                         <div class="grid-cell--col9 grid-cell--col12--mobile u-vspace--24 u-vspace--16--mobile">
                             <% description = result.description ? result.description : (result.content.substring(0, 200) + "...") %>
                             <h2><a href="<%= result.url %>" class="title is-subtitle u-linkDocsGreen"><%= highlight(capitalize(result.title), searchWords) %></a></h2>
-                            <p class="text is-regular is-caption is-textGrey"><%= highlight(description, searchWords) %></p>
+                            <p class="text is-regular is-caption is-txtSoftGrey"><%= highlight(description, searchWords) %></p>
                         </div>
                     </div>
                 </li>

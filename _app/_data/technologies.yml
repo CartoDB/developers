@@ -50,14 +50,15 @@
   reference: true
   examples: true
   repository: https://github.com/CartoDB/carto-vl
-  section:
-  priority: 1
+  section: Libraries
+  priority: 99
 -
   slug: carto-js
   overview_name: CARTO.js
   overview_text:
     - CARTO.js is a JavaScript library that interacts with different CARTO APIs. It is part of the [CARTO Engine](https://carto.com/pricing/engine/) ecosystem.
-    - To understand the fundamentals of CARTO.js, [read the guides]({{site.baseurl}}/carto-js/guides/quickstart/) or the [release announcement]({{site.baseurl}}/carto-js/support/release-announcement/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/cartodb.js) in Github and contribute. Otherwise, view [examples with Leaflet and Google Maps]({{site.baseurl}}/carto-js/examples/), read the [full reference API]({{site.baseurl}}/carto-js/reference/), or find different [support options]({{site.baseurl}}/carto-js/support/).
+    - To understand the fundamentals of CARTO.js, read the [guides]({{site.baseurl}}/carto-js/guides/quickstart/) or the [release announcement]({{site.baseurl}}/carto-js/support/release-announcement/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/cartodb.js) in Github and contribute. You can also browse through the [examples]({{site.baseurl}}/carto-js/examples/), read the [full reference API]({{site.baseurl}}/carto-js/reference/), or learn about the different [support options]({{site.baseurl}}/carto-js/support/).
+    - '**Note:** Looking for CartoDB.js v3.15 docs? They are still available [here](https://carto.com/docs/carto-engine/carto-js/).'
   icon_path: '/img/icons/carto-js.svg'
   header_title: CARTO.js v4
   header_subtitle: Integrate interactive maps and location data into your web applications and websites.
@@ -175,14 +176,14 @@
   section: Libraries
   priority: 5
 -
-  slug: on-premise
-  overview_name: On-premise
+  slug: on-premises
+  overview_name: On-Premises
   overview_text:
     - CARTO can be installed on a local server, or set of servers, either directly or using our commercial installer. 
-    - CARTO's commercial on-premises version is created regularly by freezing specific versions of the open-source [CARTO components]({{site.baseurl}}/fundamentals/components/), testing them throughly and wrapping them around a installer that simplifies the installation and upgrade processes for CentOS or Red Hat Enterprise Linux (RHEL). It also includes enterprise-level support from our engineers.
-    - To understand the fundamentals of CARTO on-premise, [read the guides]({{site.baseurl}}/on-premise/guides/). Otherwise, read the find different [support options]({{site.baseurl}}/on-premise/support/).
-  icon_path: '/img/icons/on-premise.svg'
-  header_title: On-premise
+    - CARTO's commercial On-premises version is created regularly by freezing specific versions of the open-source [CARTO components]({{site.baseurl}}/fundamentals/components/), testing them throughly and wrapping them around a installer that simplifies the installation and upgrade processes for CentOS or Red Hat Enterprise Linux (RHEL). It also includes enterprise-level support from our engineers.
+    - To understand the fundamentals of CARTO On-premises, [read the guides]({{site.baseurl}}/on-premises/guides/). Otherwise, read the find different [support options]({{site.baseurl}}/on-premises/support/).
+  icon_path: '/img/icons/on-premises.svg'
+  header_title: On-Premises
   header_subtitle: CARTO can be installed on a local server, or set of servers, either directly or using our commercial installer. 
   sub_navbar: true
   overview: true

@@ -10,7 +10,6 @@ module Jekyll
 
       self.process(@name)
       self.read_yaml(File.join(base, '_layouts'), 'support.html')
-      
 
       self.data['title'] = tech_info["overview_name"] + " - " + guide_name
       self.data['title_meta'] = tech_info["overview_name"] + " - " + guide_name
@@ -20,6 +19,15 @@ module Jekyll
       self.data['imported_content'] = content
       regex = /^(?!\w).+$/;
       self.data['description'] = content.gsub(regex, "").gsub(/^\n+/, "").lines.first
+
+      if first
+        add = File.join(site.baseurl, dir, '/')
+        r =  File.join('/',tech, 'support/')
+          redirect = RedirectPage.new(site, site.source, r, add)
+          redirect.render(site.layouts, site.site_payload)
+          redirect.write(site.dest)
+          site.pages << redirect
+      end
        
     end
   end
@@ -72,6 +80,23 @@ module Jekyll
       end
     end
     
+
+  end
+
+
+      # a class for generating the redirect pages.
+  class RedirectPage < Page
+    def initialize(site, base, path, destination)
+
+      @site = site
+      @base = base
+      @dir  = path
+      @name = 'index.html'
+      self.process(@name)
+
+      self.read_yaml(File.join(base, '_layouts'), 'redirect.html')
+      self.data['source_url'] = destination
+    end
 
   end
 

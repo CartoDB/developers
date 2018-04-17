@@ -1,4 +1,4 @@
 module.exports = {
 	src: ['cartodb-repo/docs/cartocss/*.md'],
-	dest: '_app/styling/_includes/imported_content/cartocss.md'
+	dest: '_app/styling/_includes/imported_content/03-cartocss.md'
 }

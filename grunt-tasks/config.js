@@ -6,11 +6,11 @@ module.exports = {
     baseurl: '/developers',
     /* carto-js config */
     'carto-js': {
-      repo: 'git://github.com/CartoDB/cartodb.js.git',
+      repo: 'git://github.com/CartoDB/carto.js.git',
       path: '/carto-js',
       data: '/_data',
       branch: 'v4',
-      tag: 'v4.0.0-beta.41'
+      tag: 'v4.0.0'
     },
     /* auth-api config */
     'auth-api': {
@@ -83,11 +83,11 @@ module.exports = {
       branch: 'doc-refactor-tabs',
       tag: ''
     },
-    /* on-premise config */
-    'on-premise': {
+    /* on-premises config */
+    'on-premises': {
       repo: 'git://github.com/CartoDB/onpremises.git',
-      folder: 'on-premise',
-      path: '/on-premise',
+      folder: 'on-premises',
+      path: '/on-premises',
       data: '/_data',
       branch: 'master',
       tag: ''
