@@ -2,7 +2,7 @@
 
 - [x] Change 'documentation' references to 'developers'
 
-- [ ] Change 'screenshots' to have false API keys
+- [x] Change 'screenshots' to have false API keys
 
 - [x] Change 'tools' reference to 'Styling'
 
