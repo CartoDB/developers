@@ -40,7 +40,7 @@ function searchQuery(){
     for(i=0; i<items.length; i++){
         getElement = items[i].split("=");
         if (getElement[0] == "query")
-            return (decodeURIComponent(getElement[1]))
+            return (decodeURIComponent(getElement[1]).split("+").join(" "))
     }
     return null;
 }
@@ -48,7 +48,7 @@ function searchQuery(){
 function highlight(inputText, textToHighlight){
     var replace = "(" + textToHighlight + ")";
     var regex = new RegExp(replace, "gi");
-    var result = inputText.replace(regex, '<span class="search-highlight">$1</span>');
+    var result = inputText.replace(regex, '<em class="search-highlight">$1</em>');
     return result;
 }
 
