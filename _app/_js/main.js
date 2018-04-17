@@ -33,6 +33,8 @@ $(document).ready(function () {
     });
 
 /* EXAMPLES */
+if ($('.docs-examples').length) {
+
     /* Use location hash to show example tab (first by default) and show note */
     if (window.location.hash) {
         if ($(location.hash).length > 0) {
@@ -117,6 +119,8 @@ function appendUIBox() {
 }
 
 appendUIBox();
+
+}
 
     $(".js-tabs-mobilesdk" ).tabs({
         active: 0,

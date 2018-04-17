@@ -9,7 +9,7 @@ module.exports = {
       repo: 'git://github.com/CartoDB/cartodb.js.git',
       path: '/carto-js',
       data: '/_data',
-      branch: 'add-usage-box',
+      branch: 'v4',
       tag: 'v4.0.0-beta.25'
     },
     /* auth-api config */
