@@ -56,6 +56,9 @@
     - Order: auth, carto.js, dev center
     - Order: data auth, banner + bell notification, feature flag, carto.js, dev center
 
+- [ ] Add link to the new documentation to the existing docs
+    - [ ] Merge https://github.com/CartoDB/docs/pull/1278
+    - [ ] [Deploy docs to production](http://deploy.int.cartodb.net/job/Deploy%20CartoDB%20Docs%20to%20Production)
 
 # UI
 
