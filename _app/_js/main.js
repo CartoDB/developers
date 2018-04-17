@@ -18,9 +18,9 @@ $(document).ready(function () {
     }
 
     /* Offset to anchors */
-    window.addEventListener("hashchange", function () {
-        window.scrollTo(window.scrollX, window.scrollY - 80);
-    });
+    // window.addEventListener("hashchange", function () {
+    //     window.scrollTo(window.scrollX, window.scrollY - 80);
+    // });
 
     /* Offset to Fixed Navbar */
     window.addEventListener('scroll', function() {
@@ -30,6 +30,22 @@ $(document).ready(function () {
         } else if (window.scrollY > 320) {
             $('.js-stickyBar').removeClass('fixed-zero');
         }
+    });
+
+    // $('a[href^="#"]').click(function(event){
+     $('a[href^="#"]').on( "click", function( event ) {
+        event.preventDefault();
+        console.log(event)
+        var hash = this.hash;
+        if($(hash)){
+            console.log("THERE IS HASSSHHH");
+            window.scrollTo({
+                top: $(hash).offset().top - 80,
+                behavior: "smooth"
+            });
+        }
+        history.replaceState(null, null, hash);
+        return false;
     });
 
 /* EXAMPLES */
