@@ -53,9 +53,9 @@ module.exports = function (grunt) {
       'mobilesdk-preclone': require('./grunt-tasks/mobile-sdk/clean-preclone'),
       'mobilesdk-postclone': require('./grunt-tasks/mobile-sdk/clean-postclone'),
 
-      'onpremise-preclone': require('./grunt-tasks/on-premise/clean-preclone'),
-      'onpremise-postclone': require('./grunt-tasks/on-premise/clean-postclone'),
-      'onpremise-index': require('./grunt-tasks/on-premise/clean-index'),
+      'onpremise-preclone': require('./grunt-tasks/on-premises/clean-preclone'),
+      'onpremise-postclone': require('./grunt-tasks/on-premises/clean-postclone'),
+      'onpremise-index': require('./grunt-tasks/on-premises/clean-index'),
 
       'pythonsdk-preclone': require('./grunt-tasks/python-sdk/clean-preclone'),
       'pythonsdk-postclone': require('./grunt-tasks/python-sdk/clean-postclone'),
@@ -112,7 +112,7 @@ module.exports = function (grunt) {
 
       'mobilesdk-copy': require('./grunt-tasks/mobile-sdk/copy'),
 
-      'onpremise-copy': require('./grunt-tasks/on-premise/copy'),
+      'onpremise-copy': require('./grunt-tasks/on-premises/copy'),
 
       'pythonsdk-copy': require('./grunt-tasks/python-sdk/copy'),
 
@@ -173,10 +173,10 @@ module.exports = function (grunt) {
 
       'mobilesdk-gitclone': require('./grunt-tasks/mobile-sdk/shell-gitclone'),
 
-      'onpremise-gitclone': require('./grunt-tasks/on-premise/shell-gitclone'),
-      'onpremise-gitclone-dev': require('./grunt-tasks/on-premise/shell-gitclone-dev'),
-      'onpremise-convertformat': require('./grunt-tasks/on-premise/shell-convertformat'),
-      'onpremise-remove': require('./grunt-tasks/on-premise/shell-remove'),
+      'onpremise-gitclone': require('./grunt-tasks/on-premises/shell-gitclone'),
+      'onpremise-gitclone-dev': require('./grunt-tasks/on-premises/shell-gitclone-dev'),
+      'onpremise-convertformat': require('./grunt-tasks/on-premises/shell-convertformat'),
+      'onpremise-remove': require('./grunt-tasks/on-premises/shell-remove'),
 
 
       'pythonsdk-gitclone': require('./grunt-tasks/python-sdk/shell-gitclone'),
@@ -195,7 +195,7 @@ module.exports = function (grunt) {
       'cartojs-dist': require('./grunt-tasks/carto-js/string-replace-dist'),
       'cartojs-examples': require('./grunt-tasks/carto-js/string-replace-examples'),
 
-      'onpremise-img': require('./grunt-tasks/on-premise/string-replace-img'),
+      'onpremise-img': require('./grunt-tasks/on-premises/string-replace-img'),
       'torquejs-examples': require('./grunt-tasks/torque-js/string-replace-examples'),
     },
 
