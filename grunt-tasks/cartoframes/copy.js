@@ -24,5 +24,10 @@ module.exports = {
 		cwd: 'cartoframes-repo/docs/support',
 		src: '**/*.md',
 		dest: '<%= config.app %>/cartoframes/_includes/support/imported_content/'
+    },{
+		expand: true,
+		cwd: 'cartoframes-repo/docs/img',
+		src: '**/*.*',
+		dest: '<%= config.app %>/cartoframes/img/'
     }]
 }
