@@ -1,25 +1,20 @@
-```javascript
-// Create new client
-var client = new carto.Client({
-  apiKey: 'YOUR_API_KEY_HERE',
-  username: 'YOUR_USERNAME_HERE'
-});
+```python
+# Set your credentials.
+from cartoframes import Credentials, CartoContext
+cc = CartoContext(
+    creds=Credentials(key='{your\_api\_key}', username='{your\_user\_name}')
+)
 
-// Add a dataview to the client
-client.addDataview(dataview)
- .then(() => {
-   console.log('Dataview added');
- })
- .catch(cartoError => {
-   console.error(cartoError.message);
- });
+# Save/update credentials for later use.
+from cartoframes import Credentials, CartoContext
+creds = Credentials(username='eschbacher', key='abcdefg')
+creds.save()  \# save credentials for later use (not dependent on Python session)
 
- // Add a layer to the client
-client.addLayer(layer)
- .then(() => {
-   console.log('Layer added');
- })
- .catch(cartoError => {
-   console.error(cartoError.message);
- });
+# Write an existing pandas DataFrame to CARTO.
+import pandas as pd
+import cartoframes
+df = pd.read_csv('acadia_biodiversity.csv')
+cc = cartoframes.CartoContext(base_url=BASEURL,
+                              api_key=APIKEY)
+cc.write(df, 'acadia_biodiversity')
 ```

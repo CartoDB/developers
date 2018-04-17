@@ -96,10 +96,10 @@
         <p class="text is-body is-txtBaseGrey u-vspace--32">Play with <a href="{{site.baseurl}}/{{tech}}/examples/">real examples</a> and learn by doing.</p>
       </div>
   </div>
-  {% if tech == 'python-sdk' %}
+  {% if tech == 'python-sdk' or tech == 'cartoframes' %}
     <div class="grid container u-wideMargin--big js-tabs-overviewExamples">
       <div class="grid-cell grid-cell--col9">
-          {% assign examples_list =  site.data.python-sdk._data.examples.categories | first %}
+          {% assign examples_list =  site.data.tech._data.examples.categories | first %}
 
           {% for example in examples_list.samples | limit: 3 %}
         <div class="exampleCode-examples" id="tab-example-{{forloop.index}}">
