@@ -32,6 +32,7 @@ _app/mobile-sdk/img/*
 _app/data-observatory/img/*
 _app/data-services-api/img/*
 _app/auth-api/img/*
+_app/auth-api/guides/img/*
 Pipfile
 .bundle
 vendor
