@@ -18,7 +18,7 @@ On-premises installations are typically favored by users who have special securi
 
 CARTO provides a set of management tools for our on-premises version that allows you to programmatically provision, monitor, and automate components of your environment.
 
-**Tip:** You can learn more about CARTO On-premises by browsing its [documentation]({{}}/on-premise/).
+**Tip:** You can learn more about CARTO On-premises by browsing its [documentation]({{site.baseurl}}/on-premise/).
 
 ### Open Source
 
