@@ -12,11 +12,11 @@ title: Search Result
 </script>
 
 <script type="text/template" class="js-Results-template">
-    {% include_absolute search/_includes/header_search.html title="Search results for <%= searchWords %>"%}
+    {% include_absolute search/_includes/header_search.html title="Search results for <span class='search-title'><%= searchWords %></span>"%}
     <div class="search-container container u-tspace--48 u-vspace--48">
         <ul class="Search-result">
             <% _.each(results, function(result) { %>
-                <li class="Search-result Row Row--bBottom Grid-inner Grid-inner--nopadding u-vspace--20">
+                <li class="Search-result Row Row--bBottom Grid-inner Grid-inner--nopadding u-vspace--48">
                     <div class="grid u-tspace--28 u-tspace--16--mobile">
                         <div class="grid-cell--col1 desktop">
                             <div class="u-tspace--12">
