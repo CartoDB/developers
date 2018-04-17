@@ -21,7 +21,7 @@
 
   <meta name="description" content="Documentation - CARTO
 ">
-  <link rel="stylesheet" href="/developers/css/main.e0c98c02.css">
+  <link rel="stylesheet" href="/developers/css/main.c8137572.css">
   <link rel="canonical" href="https://carto.com/developers/search/">
   <link rel="alternate" type="application/rss+xml" title="Documentation — CARTO" href="https://carto.com/developers/feed.xml">
 
@@ -44,7 +44,7 @@
 
     <script src="/developers/js/hangaralpha.10e1eafe.js"></script>
 
-    <script src="/developers/js/main-uiHandle.e2b938d4.js"></script>
+    <script src="/developers/js/main-uiHandle.130a43d5.js"></script>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/lunr.js/2.1.6/lunr.min.js"></script>
     <script src="/developers/search/search-index.js"></script>
@@ -247,43 +247,72 @@
   <path d="M1 0l12 12m0-12L1 12" stroke="currentColor" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"/>
 </svg></span>
   <form action="/developers/search" method="get">
-    <input type="text" name="query" class="input search-box" placeholder="Search...">
+    <input type="text" name="query" class="input search-box" placeholder="Search..." autofocus>
   </form>
 </div>
 
     </header>
 
-    <div class="grid container u-flex--ColumnCenter">
     <div id="search-result-container">
 
-    </div>
 </div>
 
 <script type="text/template" class="js-noResult-template">
-    <h3>No results found</h3>
+    <div class="headerTechnology is-bgSoftGrey">
+    <div class="grid u-wideMargin">
+        <div class="grid-cell grid-cell--col10 u-noPadding">
+        <div class="u-flex u-alignCenter u-vspace--8">
+            <h1 class="title is-subheader is-colored">
+                No results found
+            </h1>
+        </div>
+        
+            <p class="is-caption is-txtSoftGrey u-vspace--28">
+                Try to make a different search or <a href="https://cartohq.typeform.com/to/mH6RRl" class="typeform-share" data-mode="popup" target="_blank">give us feedback.</a>
+            </p>
+        
+        </div>
+    </div>
+</div>
 </script>
 
 <script type="text/template" class="js-Results-template">
-    <h3 class="category-name title is-subtitle">Search results for: <%= searchWords %></h3>
-    <ul class="Search-result">
-        <% _.each(results, function(result) { %>
-            <li class="Search-result Row Row--bBottom Grid-inner Grid-inner--nopadding">
-                <div class="grid u-tspace--20 u-tspace--16--mobile">
-                <div class="grid-cell--col3 grid-cell--col12--mobile u-tspace--8 u-tspace--0--mobile">
-                    <div class="u-flex align-in-center">
-                    <img class="desktop u-rspace--20 category-image" width="24" src="/developers/img/icons/<%= result.technology %>.svg"/>
-                    <p class="title is-regular is-small is-textGrey uppercase"><%= result.type %></p>
+    <div class="headerTechnology is-bgSoftGrey">
+    <div class="grid u-wideMargin">
+        <div class="grid-cell grid-cell--col10 u-noPadding">
+        <div class="u-flex u-alignCenter u-vspace--8">
+            <h1 class="title is-subheader is-colored">
+                Search results for <%= searchWords %>
+            </h1>
+        </div>
+        
+        </div>
+    </div>
+</div>
+    <div class="grid container u-flex--ColumnCenter">
+        <ul class="Search-result">
+            <% _.each(results, function(result) { %>
+                <li class="Search-result Row Row--bBottom Grid-inner Grid-inner--nopadding">
+                    <div class="grid u-tspace--20 u-tspace--16--mobile">
+                        <div class="grid-cell--col1 desktop">
+                            <div class="u-tspace--12">
+                                <img class="desktop u-rspace--20 category-image" width="50%" src="/developers/img/icons/<%= result.technology %>.svg"/>
+                            </div>
+                        </div>
+                        <div class="grid-cell--col2 grid-cell--col12--mobile u-tspace--8 u-tspace--0--mobile">
+                            <p class="title is-caption is-textGrey"><%= result.techName %></p>
+                            <p class="title is-regular is-small is-textGrey u-tspace--8 desktop"><%= capitalize(result.type) %></p>
+                        </div>
+                        <div class="grid-cell--col9 grid-cell--col12--mobile u-vspace--24 u-vspace--16--mobile">
+                            <% description = result.description ? result.description : (result.content.substring(0, 200) + "...") %>
+                            <h2><a href="<%= result.url %>" class="title is-subtitle u-linkDocsGreen"><%= highlight(capitalize(result.title), searchWords) %></a></h2>
+                            <p class="text is-regular is-caption is-textGrey"><%= highlight(description, searchWords) %></p>
+                        </div>
                     </div>
-                </div>
-                <div class="grid-cell--col9 grid-cell--col12--mobile u-vspace--24 u-vspace--16--mobile">
-                    <% description = result.description ? result.description : (result.content.substring(0, 200) + "...") %>
-                    <a href="<%= result.url %>" class="title is-regular is-subtitle u-linkDocsGreen"><%= highlight(capitalize(result.title), searchWords) %></a>
-                    <p class="text is-regular is-caption is-textGrey"><%= highlight(description, searchWords) %></p>
-                </div>
-                </div>
-            </li>
-        <% }); %>
-    </ul>
+                </li>
+            <% }); %>
+        </ul>
+    </div>
 </script>
 
 <script>
