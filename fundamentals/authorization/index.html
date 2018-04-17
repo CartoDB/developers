@@ -19,13 +19,13 @@
   
   
 
-  <meta name="description" content="Every call to CARTO’s APIs must be authorized, the only exception to that rule being some API calls that retrieve public user data. Once an API call has proven to be legit, by confirming the API key is valid, it still needs to be authorized to actually perform the requested operations on the selected resources.">
+  <meta name="description" content="Every call to CARTO’s APIs must be authorized, the only exception to that rule being some API calls that retrieve public user data. Once an API call has proven to be legitimate, by confirming the API key is valid, it still needs to be authorized to actually perform the requested operations on the selected resources.">
   <link rel="stylesheet" href="/developers/css/main.e0c98c02.css">
   <link rel="canonical" href="https://carto.com/developers/fundamentals/authorization/">
   <link rel="alternate" type="application/rss+xml" title="Documentation — CARTO" href="https://carto.com/developers/feed.xml">
 
   <meta property="og:title" content="Fundamentals - Authorization — Documentation — CARTO"/>
-  <meta property="og:description" content="Every call to CARTO’s APIs must be authorized, the only exception to that rule being some API calls that retrieve public user data. Once an API call has proven to be legit, by confirming the API key is valid, it still needs to be authorized to actually perform the requested operations on the selected resources.">
+  <meta property="og:description" content="Every call to CARTO’s APIs must be authorized, the only exception to that rule being some API calls that retrieve public user data. Once an API call has proven to be legitimate, by confirming the API key is valid, it still needs to be authorized to actually perform the requested operations on the selected resources.">
   <meta property="og:type" content="website"/>
   <meta property="og:url" content="https://carto.com/developers/fundamentals/authorization/"/>
 <!--   <meta property="og:image" content="/developers/img/carto-icon.png"/> -->
@@ -479,7 +479,6 @@
   
 </header>
 
-
    <div class="grid grid-wrapper">
         
         
@@ -538,31 +537,31 @@
                   <div class="grid-cell grid-cell--noPadding grid-cell--col12 grid-cell--col12--tablet  u-vspace--32">
                     <h3 id="api-authorization">API authorization</h3>
 
-<p>Every call to CARTO’s APIs must be authorized, the only exception to that rule being some API calls that retrieve public user data. Once an API call has proven to be legit, by confirming the API key is valid, it still needs to be authorized to actually perform the requested operations on the selected resources.</p>
+<p>Every call to CARTO’s APIs must be authorized, the only exception to that rule being some API calls that retrieve public user data. Once an API call has proven to be legitimate, by confirming the API key is valid, it still needs to be authorized to actually perform the requested operations on the selected resources.</p>
 
 <p>Authorization is achieved by using API keys attached to the requests to be authorized.</p>
 
-<p><strong>Tip:</strong> Authorization system works in a uniform way for any library, API, service, or tool of CARTO platform in any of its versions.</p>
+<p><strong>Tip:</strong> The Authorization system works in a uniform way for any library, API, service, or tool of the CARTO platform in any of its versions.</p>
 
 <h3 id="api-keys">API keys</h3>
 
 <p>API keys are long strings of randomly generated characters. They are attached to API requests that require authorization, like most of the requests accepted by CARTO’s APIs.</p>
 
-<p>API keys can be managed from your user profile in CARTO or from the <a href="/developers/auth-api/">Auth API</a>. A variety of API keys can be created, each of those defining a different set of permissions around APIs and resources. You can see below an example of a real API key as it is displayed in a CARTO account.</p>
+<p>API keys can be managed from your user profile in CARTO or from the <a href="/developers/auth-api/">Auth API</a>. A variety of API keys can be created, each of them defining a different set of permissions around APIs and resources. You can see below an example of a real API key as it is displayed in a CARTO account.</p>
 
 <p><img src="/developers/img/capture-auth-apikey.ba3edf2f.png" alt="alt" /></p>
 
 <p>There is also a master API key that governs API key management and provides unrestricted access to all the APIs and resources. Below you have an example of a master API key.</p>
 
-<p><img src="/developers/img/capture-auth-apikey-master.17f796f1.png" alt="alt" /></p>
+<p><img src="/developers/img/capture-auth-apikey-master.288ced01.png" alt="alt" /></p>
 
-<p>API keys are sensitive. Please make sure you always transmit API keys over encrypted channels and never expose them to a different audience than what they were designed for. Depending on the type of access grant an API key is authorized for, misuse can be potentially dangerous.</p>
+<p>API keys are sensitive. Please make sure you always transmit API keys over encrypted channels and never expose them to a different audience than the one they were designed for. Depending on the type of access grant an API key is authorized for, misuse can be dangerous and result in unauthorized access, modification, or deletion of data by a malicious user.</p>
 
-<p><strong>Warning:</strong> In particular, your master API key should be kept as secure and safe as possible, not using it unless absolutely necessary.</p>
+<p><strong>Warning:</strong> In particular, your master API key should be kept as secure and safe as possible. Do not use it unless absolutely necessary, and <em>never</em> in a client-side (JavaScript) context.</p>
 
 <h3 id="managing-your-api-keys">Managing your API keys</h3>
 
-<p>If you are already a CARTO Engine user, you can manage your API keys through the user interface after <a href="https://carto.com/login">logging on to your CARTO account</a>. If you are not, you can either <a href="https://carto.com/signup/">sign up for a 30-day Engine trial</a> or <a href="https://carto.com/contact/">contact our sales team</a> to get full access to our development platform.</p>
+<p>If you are already a CARTO Engine user, you can manage your API keys through the user interface after <a href="https://carto.com/login">logging in to your CARTO account</a>. If you are not, you can either <a href="https://carto.com/signup/">sign up for a 30-day Engine trial</a> or <a href="https://carto.com/contact/">contact our sales team</a> to get full access to our development platform.</p>
 
 <p>API keys are managed from your user profile.</p>
 
@@ -570,7 +569,7 @@
 
 <p>This is an example of how the authorization dashboard looks like in Builder.</p>
 
-<p><img src="/developers/img/capture-dashboard-auth.c09ef9b6.png" alt="alt" /></p>
+<p><img src="/developers/img/capture-dashboard-auth.13386ef4.png" alt="alt" /></p>
 
 <p>Creating a new API key is straightforward. Each API key has a name and defines permissions on a set of datasets for a given API.</p>
 
@@ -585,11 +584,11 @@
 <p>API endpoints include the name of the user account where the resource to be accessed lives. API endpoints are similar to</p>
 
 <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
-</pre></td><td class="rouge-code"><pre><span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="p">{</span><span class="n">user</span> <span class="n">name</span><span class="p">}</span><span class="o">.</span><span class="n">carto</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">api</span><span class="o">/...</span>
+</pre></td><td class="rouge-code"><pre><span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="p">{</span><span class="n">user_name</span><span class="p">}</span><span class="o">.</span><span class="n">carto</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">api</span><span class="o">/...</span>
 </pre></td></tr></tbody></table></code></pre></div></div>
 <p>or</p>
 <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
-</pre></td><td class="rouge-code"><pre><span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="p">{</span><span class="n">organization</span> <span class="n">name</span><span class="p">}</span><span class="o">.</span><span class="n">carto</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">user</span><span class="o">/</span><span class="p">{</span><span class="n">user</span> <span class="n">name</span><span class="p">}</span><span class="o">/</span><span class="n">api</span><span class="o">/...</span>
+</pre></td><td class="rouge-code"><pre><span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="p">{</span><span class="n">organization_name</span><span class="p">}</span><span class="o">.</span><span class="n">carto</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">user</span><span class="o">/</span><span class="p">{</span><span class="n">user_name</span><span class="p">}</span><span class="o">/</span><span class="n">api</span><span class="o">/...</span>
 </pre></td></tr></tbody></table></code></pre></div></div>
 
 <p>So API keys refer to the CARTO account that holds the resource to be used. API keys will not identify or authenticate the user who is actually requesting access to the resource.</p>
