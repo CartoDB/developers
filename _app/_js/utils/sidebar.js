@@ -14,6 +14,11 @@ function isReference(){
     return (referenceElement.length > 0);
 }
 
+function isOverview(){
+    var overviewElement = document.getElementsByClassName("docs-overview");
+    return (overviewElement.length > 0);
+}
+
 function isReferenceImported(){
     var referenceElement = document.getElementsByClassName("content-reference-imported");
     return (referenceElement.length > 0);
@@ -204,7 +209,7 @@ function addClassByText(textToFind, classToAdd){
     }
 }
 
-if(isGuide() || isSupport()){
+if(isGuide() || isSupport() || isOverview()){
     addClassByText("Tip:", "Content-tip");
     addClassByText("Note:", "Content-note");
     addClassByText("Warning:", "Content-warning");

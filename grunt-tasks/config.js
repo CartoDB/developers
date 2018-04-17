@@ -10,7 +10,7 @@ module.exports = {
       path: '/carto-js',
       data: '/_data',
       branch: 'v4',
-      tag: 'v4.0.0-beta.41'
+      tag: 'v4.0.0-beta.42'
     },
     /* auth-api config */
     'auth-api': {
@@ -22,11 +22,11 @@ module.exports = {
       tag: ''
     },
     /* cartoframes config */
-    'carto-frames': {
+    'cartoframes': {
       repo: 'git://github.com/CartoDB/cartoframes.git',
-      path: '/carto-frames',
+      path: '/cartoframes',
       data: '/_data',
-      branch: 'master',
+      branch: 'documentation',
       tag: ''
     },
     /* carto-vl config */

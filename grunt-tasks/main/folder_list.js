@@ -122,12 +122,16 @@ module.exports = {
             cwd  : '_app/carto-vl/_includes/guides/imported_content/'
         },{
             src  : ['**/*.md'],
-            dest : '_app/carto-frames/_data/sidebar_support.yml',
-            cwd  : '_app/carto-frames/_includes/support/imported_content/'
+            dest : '_app/cartoframes/_data/sidebar_support.yml',
+            cwd  : '_app/cartoframes/_includes/support/imported_content/'
         },{
             src  : ['**/*.md'],
-            dest : '_app/carto-frames/_data/sidebar_guides.yml',
-            cwd  : '_app/carto-frames/_includes/guides/imported_content/'
+            dest : '_app/cartoframes/_data/sidebar_guides.yml',
+            cwd  : '_app/cartoframes/_includes/guides/imported_content/'
+        },{
+            src  : ['**/*.md'],
+            dest : '_app/cartoframes/_data/sidebar_reference.yml',
+            cwd  : '_app/cartoframes/_includes/reference/imported_content/'
         },{
             src  : ['**/*.md'],
             dest : '_app/mobile-sdk/_data/sidebar_reference.yml',
