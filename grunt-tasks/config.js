@@ -3,7 +3,7 @@ module.exports = {
     app: '_app',
     tmp: '.tmp',
     dist: '_site',
-    baseurl: '/documentation',
+    baseurl: '/developers',
     /* carto-js config */
     'carto-js': {
       repo: 'git://github.com/CartoDB/cartodb.js.git',
@@ -22,11 +22,11 @@ module.exports = {
       tag: ''
     },
     /* cartoframes config */
-    'carto-frames': {
+    'cartoframes': {
       repo: 'git://github.com/CartoDB/cartoframes.git',
-      path: '/carto-frames',
+      path: '/cartoframes',
       data: '/_data',
-      branch: 'master',
+      branch: 'documentation',
       tag: ''
     },
     /* carto-vl config */
@@ -80,7 +80,7 @@ module.exports = {
       folder: 'mobile-sdk',
       path: '/mobile-sdk',
       data: '/_data',
-      branch: 'master',
+      branch: 'doc-refactor-tabs',
       tag: ''
     },
     /* on-premise config */
@@ -98,7 +98,7 @@ module.exports = {
       folder: 'python-sdk',
       path: '/python-sdk',
       data: '/_data',
-      branch: 'master',
+      branch: 'dev-center-release',
       tag: ''
     },
     /* sql-api config */
@@ -119,25 +119,25 @@ module.exports = {
       branch: 'developer-center',
       tag: ''
     },
-    /* TOOLS */
+    /* STYLING */
     'cartocss': {
       repo: 'git://github.com/CartoDB/cartodb.git',
-      folder: 'tools',
-      path: '/tools',
+      folder: 'styling',
+      path: '/styling',
       data: '/_data',
       branch: 'developer-center',
     },
     'turbocarto': {
       repo: 'git@github.com:CartoDB/turbo-carto.git',
-      folder: 'tools',
-      path: '/tools',
+      folder: 'styling',
+      path: '/styling',
       data: '/_data',
       branch: 'developer-center',
     },
     'cartocolors': {
       repo: 'https://github.com/CartoDB/CartoColor.wiki.git',
-      folder: 'tools',
-      path: '/tools',
+      folder: 'styling',
+      path: '/styling',
       data: '/_data',
       branch: '',
     }

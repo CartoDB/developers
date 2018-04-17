@@ -2,7 +2,100 @@
 /* Content/Tip note */
 
 .Content-note,
-.Content-tip{
+.Content-tip,
+.note{
+  position: relative;
+  padding: 24px;
+  background-color: #fbfbfb;
+  margin-bottom: 32px;
+  border-left: solid 1px #bfbfbf;
+  font-size: 15px;
+  line-height: 24px;
+  color: #647083;
+
+  p, li {
+    font-size: 15px;
+    line-height: 24px;
+    color: #647083;
+  }
+
+  &:before{
+    content: 'NOTE';
+    display: block;
+    margin-bottom: 8px;
+    font: 700 12px 'Montserrat';
+    letter-spacing: 2px;
+  }
+
+  &:after{
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    border-width: 0 16px 16px 0;
+    border-style: solid;
+    border-color: #bfbfbf #fff;
+  }
+
+  > ul {
+    margin-top: 16px;
+    &:not(:last-child) {
+      margin-bottom: 16px;
+    }
+    > li {
+      list-style: disc;
+      margin-left: 40px;
+      margin-bottom: 16px;
+
+      &:last-child {
+        margin-bottom: 0px;
+      }
+
+      p {
+        margin-bottom: 16px;
+      }
+
+      > ol {
+        margin-bottom: 16px;
+        > li {
+          list-style: decimal;
+          margin-left: 40px;
+          margin-bottom: 16px;
+        }
+      }
+    }
+  }
+  > ol {
+    margin-bottom: 32px;
+    > li {
+      list-style: decimal;
+      margin-left: 40px;
+      margin-bottom: 16px;
+
+      p {
+        margin-bottom: 16px;
+      }
+
+      > ul {
+        margin-bottom: 16px;
+        > li {
+          list-style: disc;
+          margin-left: 40px;
+          margin-bottom: 16px;
+        }
+      }
+    }
+  }
+}
+
+.Content-tip:before,
+.note{
+  content: 'TIP';
+}
+
+.Content-warning,
+.Content-alert,
+.warning{
   position: relative;
   padding: 24px;
   background-color: #FFFFEB;
@@ -19,7 +112,7 @@
   }
 
   &:before{
-    content: 'NOTE';
+    content: 'ALERT';
     display: block;
     margin-bottom: 8px;
     font: 700 12px 'Montserrat';
@@ -87,8 +180,12 @@
   }
 }
 
-.Content-tip:before{
-  content: 'TIP';
+.Content-warning:before,
+.warning{
+  content: 'WARNING';
 }
 
+.admonition-title {
+  display: none;
+}
 /* End of content/tip notes */

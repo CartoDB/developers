@@ -1,7 +1,7 @@
 {% assign typedef_tag = include.item.tags | where: 'title', 'typedef' | first %}
 
 <div class="wrap-block wrap-block--parent">
-    <div class="content-reference reference-block--parent">
+    <div class="content-reference reference-block--parent {% if forloop.first %}reference-block--first{% endif %}">
         <!-- NAME -->
         {% capture id %}{{ typedef_tag.name | remove: '.' | downcase }}{% endcapture %}
         <div class="content-reference-title">
@@ -31,7 +31,7 @@
 
     </div>
 
-    <div class="console-block console-block--parent u-tspace--24 {% if include.item.examples == empty %}desktop{% endif %}">
+    <div class="console-block console-block--parent u-tspace--24 {% if include.item.examples == empty %}desktop{% endif %}  {% if forloop.first %}console-block--first{% endif %}">
 
         {% if include.item.examples != empty %}
         {% for example in include.item.examples %}

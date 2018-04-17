@@ -53,9 +53,9 @@ module.exports = {
             dest : '_app/torque-js/_data/sidebar_support.yml',
             cwd  : '_app/torque-js/_includes/support/imported_content/'
         },{
-            src  : ['**/*.md'],
-            dest : '_app/tools/_data/sidebar.yml',
-            cwd  : '_app/tools/_includes/imported_content/'
+            src  : ['cartocss.md', 'turbocarto.md', 'cartocolors.md'],
+            dest : '_app/styling/_data/sidebar.yml',
+            cwd  : '_app/styling/_includes/imported_content/'
         },{
             src  : ['**/*.md'],
             dest : '_app/data-services-api/_data/sidebar_guides.yml',
@@ -98,6 +98,10 @@ module.exports = {
             cwd  : '_app/python-sdk/_includes/guides/imported_content/'
         },{
             src  : ['**/*.md'],
+            dest : '_app/python-sdk/_data/sidebar_support.yml',
+            cwd  : '_app/python-sdk/_includes/support/imported_content/'
+        },{
+            src  : ['**/*.md'],
             dest : '_app/import-api/_data/sidebar_reference.yml',
             cwd  : '_app/import-api/_includes/reference/imported_content/'
         },{
@@ -118,12 +122,12 @@ module.exports = {
             cwd  : '_app/carto-vl/_includes/guides/imported_content/'
         },{
             src  : ['**/*.md'],
-            dest : '_app/carto-frames/_data/sidebar_support.yml',
-            cwd  : '_app/carto-frames/_includes/support/imported_content/'
+            dest : '_app/cartoframes/_data/sidebar_support.yml',
+            cwd  : '_app/cartoframes/_includes/support/imported_content/'
         },{
             src  : ['**/*.md'],
-            dest : '_app/carto-frames/_data/sidebar_guides.yml',
-            cwd  : '_app/carto-frames/_includes/guides/imported_content/'
+            dest : '_app/cartoframes/_data/sidebar_guides.yml',
+            cwd  : '_app/cartoframes/_includes/guides/imported_content/'
         },{
             src  : ['**/*.md'],
             dest : '_app/mobile-sdk/_data/sidebar_reference.yml',

@@ -1,0 +1,10 @@
+{% if include.t.type == 'TypeApplication' %}
+<code>{{include.t.expression.name}}</code>
+<a href="#{{ include.t.applications[0].name | remove: '.' | downcase }}" class="is-semibold is-DocsGreen">{{ include.t.applications[0].name }}</a>
+{% elsif include.t.type == 'NameExpression' %}
+	{% if include.t.name contains 'carto.'%}
+        <a href="#{{ include.t.name | remove: '.' | downcase }}" class="title is-caption is-semibold is-DocsGreen">{{ include.t.name }}</a>
+    {% else%}
+		<code>{{ include.t.name }}</code>
+	{% endif %}
+{% endif %}

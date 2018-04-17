@@ -17,7 +17,7 @@ _app/*/_includes/examples/*
 _app/carto-js/guides/*
 !_app/carto-js/guides/index.html
 _app/fundamentals/_data/sidebar.yml
-_app/tools/_data/sidebar.yml
+_app/styling/_data/sidebar.yml
 _app/fundamentals/_data/sidebar_guides.yml
 _app/*/_data/sidebar_guides.yml
 _app/*/_data/sidebar_support.yml
@@ -26,3 +26,11 @@ _app/*/_includes/*/imported_content/*
 _app/*/_includes/imported_content/*
 !_app/fundamentals/_includes/imported_content/*
 _app/auth-api/reference/*.yaml
+_app/carto-vl/img/*
+_app/carto-js/img/*
+_app/mobile-sdk/img/*
+_app/data-observatory/img/*
+_app/data-services-api/img/*
+Pipfile
+.bundle
+vendor

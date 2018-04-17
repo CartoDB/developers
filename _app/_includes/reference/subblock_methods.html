@@ -31,15 +31,14 @@
                         {% include tags/clip.svg %}
                         </span>
                     </div>
-                    <div>
+                    <div class="collapse-arrow">
                         <span class="js-collapse collapse-down">{% include tags/caret_reference_down.svg %}</span>
                         <span class="js-collapse collapse-up">{% include tags/caret_reference_up.svg %}</span>
                     </div>
                 </div>
                 <div class="reference-collapsed-info">
 
-                    {% assign method_desc = items | where: 'name', method.name | first %}
-                    {% include reference/description.html desc = method_desc.description.children %}
+                    {% include reference/description.html desc = method.description.children %}
 
                     <!-- Params -->
                     {% include reference/params.html params= method.params %}

@@ -1,32 +1,3 @@
-// .NavbarDocs {
-// 	background-color: $docs-purple;
-// 	padding: 14px 6px;
-// }
-
-// .NavbarDocs-Link {
-//   font-weight: 700;
-// }
-
-// .NavbarDocs-item {
-//   margin-right: 20px;
-//   font-weight: 700;
-//   color: $typo4;
-//   line-height: 1;
-//   display: flex;
-//   align-items: center;
-//   &:after {
-//     content: '/';
-//     display: inline;
-//     margin-left: 20px;
-//   }
-// }
-// 
-.Navbar-DC {
-  .Dropdown-inner {
-  
-  }
-}
-
 /* Fixes to mobile navbar */
 .Navbar-header, 
 .Navbar-buttonMenu {
@@ -61,4 +32,46 @@
 
 .Navbar--fixed {
     border-bottom: 0;
+}
+
+.search-icon{
+  margin-left: calc(12px + 1vw);
+  &:hover { 
+    cursor: pointer;
+  }
+}
+
+.search-modal{
+  display: none;
+  &.show{
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+    background-color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: 0px;
+    z-index: 1000;
+  }
+  .search-box{
+    width: 90vw;
+  }
+  .close-button{
+    position: fixed;
+    top: 40px;
+    right: 70px;
+    cursor: pointer;
+  }
+}
+
+.Navbar-DC.u-wideMargin {
+  margin-left: calc(16.6667% + 32px);
+}
+
+
+/* to fix in hangar */
+.Navbar-item {
+  border-bottom: 4px solid transparent;
 }
