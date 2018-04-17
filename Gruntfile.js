@@ -25,8 +25,8 @@ module.exports = function (grunt) {
 
       'cartocolors-postclone': require('./grunt-tasks/styling/cartocolors/clean-postclone'),
 
-      'cartoframes-preclone': require('./grunt-tasks/carto-frames/clean-preclone'),
-      'cartoframes-postclone': require('./grunt-tasks/carto-frames/clean-postclone'),
+      'cartoframes-preclone': require('./grunt-tasks/cartoframes/clean-preclone'),
+      'cartoframes-postclone': require('./grunt-tasks/cartoframes/clean-postclone'),
 
       'cartovl-preclone': require('./grunt-tasks/carto-vl/clean-preclone'),
       'cartovl-postclone': require('./grunt-tasks/carto-vl/clean-postclone'),
@@ -148,8 +148,8 @@ module.exports = function (grunt) {
 
       'cartocolors-gitclone': require('./grunt-tasks/styling/cartocolors/shell-gitclone'),
 
-      'cartoframes-gitclone': require('./grunt-tasks/carto-frames/shell-gitclone'),
-      'cartoframes-convertformat': require('./grunt-tasks/carto-frames/shell-convertformat'),
+      'cartoframes-gitclone': require('./grunt-tasks/cartoframes/shell-gitclone'),
+      'cartoframes-convertformat': require('./grunt-tasks/cartoframes/shell-convertformat'),
 
       'cartovl-gitclone': require('./grunt-tasks/carto-vl/shell-gitclone'),
       'cartovl-gitclone-wiki': require('./grunt-tasks/carto-vl/shell-gitclone-wiki'),

@@ -17,12 +17,12 @@
   section: API
   priority: 1
 -
-  slug: carto-frames
+  slug: cartoframes
   overview_name: CARTOFrames
   overview_text: 
     - CARTOFrames is a Python package for integrating CARTO maps, analysis, and data services into data science workflows. 
     - Python data analysis workflows often rely on the de facto standards pandas and Jupyter notebooks. Integrating CARTO into this workflow saves data scientists time and energy by not having to export datasets as files or retain multiple copies of the data. Instead, CARTOframes give the ability to communicate reproducible analysis while providing the ability to gain from CARTOs services like hosted, dynamic or static maps and Data Observatory augmentation.
-  icon_path: '/img/icons/carto-frames.svg'
+  icon_path: '/img/icons/cartoframes.svg'
   header_title: CARTOFrames
   header_subtitle: A Python package for integrating CARTO maps, analysis, and data services into data science workflows.
   sub_navbar: true
