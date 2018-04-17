@@ -1,6 +1,2 @@
-PerfectScrollbarSettings.selectors = [
-  '.exampleCode-overview',
-  '.highlighter-rouge'
-];
-
-PerfectScrollbarSettings.init();
+new PerfectScrollbar('.perfect-scrollbar');
+new PerfectScrollbar('.exampleCode-overview');
