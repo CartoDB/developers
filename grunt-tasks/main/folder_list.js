@@ -53,7 +53,7 @@ module.exports = {
             dest : '_app/torque-js/_data/sidebar_support.yml',
             cwd  : '_app/torque-js/_includes/support/imported_content/'
         },{
-            src  : ['cartocss.md', 'turbocarto.md', 'cartocolors.md'],
+            src  : ['**/*.md'],
             dest : '_app/styling/_data/sidebar.yml',
             cwd  : '_app/styling/_includes/imported_content/'
         },{

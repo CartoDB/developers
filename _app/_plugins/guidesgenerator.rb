@@ -19,10 +19,12 @@ module Jekyll
       regex = /^(?!\w).+$/;
       self.data['description'] = content.gsub(regex, "").gsub(/^\n+/, "").lines.first
       if first
-        puts 'first'
-        puts self.data['title']
-        self.data['redirect_from'] = '/' + tech_info["slug"] + '/guides/'
-        puts self.data['redirect_from']
+        add = File.join(site.baseurl, dir, '/')
+        r = (tech == 'fundamentals' or tech == 'styling') ? File.join('/', tech, '/') : File.join('/', tech, 'guides/')
+          redirect = RedirectPage.new(site, site.source, r, add)
+          redirect.render(site.layouts, site.site_payload)
+          redirect.write(site.dest)
+          site.pages << redirect
       end
     end
   end
@@ -68,6 +70,22 @@ module Jekyll
         guide_location.gsub('.md', '')
       end
     end
+  end
+
+    # a class for generating the redirect pages.
+  class RedirectPage < Page
+    def initialize(site, base, path, destination)
+
+      @site = site
+      @base = base
+      @dir  = path
+      @name = 'index.html'
+      self.process(@name)
+
+      self.read_yaml(File.join(base, '_layouts'), 'redirect.html')
+      self.data['source_url'] = destination
+    end
+
   end
 
 end
