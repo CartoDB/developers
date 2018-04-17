@@ -99,8 +99,7 @@
   {% if tech == 'python-sdk' or tech == 'cartoframes' %}
     <div class="grid container u-wideMargin--big js-tabs-overviewExamples">
       <div class="grid-cell grid-cell--col9">
-          {% assign examples_list =  site.data.tech._data.examples.categories | first %}
-
+          {% assign examples_list =  site.data[tech]._data.examples.categories | first %}
           {% for example in examples_list.samples | limit: 3 %}
         <div class="exampleCode-examples" id="tab-example-{{forloop.index}}">
           {% capture example_block %}{% include_absolute {{tech}}/_includes/examples/imported_content/{{example.file}} %}{% endcapture %}

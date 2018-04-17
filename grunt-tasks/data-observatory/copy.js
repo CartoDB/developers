@@ -28,6 +28,11 @@ module.exports = {
 		expand: true,
 		cwd: 'dataobservatory-repo/docs/img',
 		src: '**/*.*',
-		dest: '<%= config.app %>/data-observatory/img/'
-    }]
+		dest: '<%= config.app %>/data-observatory/_includes/guides/img/'
+		},{
+			expand: true,
+			cwd: 'dataobservatory-repo/docs/img',
+			src: '**/*.*',
+			dest: '<%= config.app %>/data-observatory/guides/img/'
+			}]
 }

@@ -29,7 +29,9 @@ _app/auth-api/reference/*.yaml
 _app/carto-vl/img/*
 _app/carto-js/img/*
 _app/mobile-sdk/img/*
+_app/data-observatory/guides/img/*
 _app/data-observatory/img/*
+_app/data-observatory/_includes/guides/img/*
 _app/data-services-api/img/*
 _app/auth-api/img/*
 _app/auth-api/guides/img/*
