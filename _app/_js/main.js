@@ -47,6 +47,8 @@ $(document).ready(function () {
     });
 
 /* EXAMPLES */
+if ($('.docs-examples').length) {
+
     /* Use location hash to show example tab (first by default) and show note */
     if (window.location.hash) {
         if ($(location.hash).length > 0) {
@@ -77,6 +79,8 @@ $(document).ready(function () {
         //Lazy load for maps
         var dataSrc = $('.js-examples').find('[id="' + selectedId + '"] iframe').data('src');
         $('.js-examples').find('[id="' + selectedId + '"] iframe').attr('src', dataSrc);
+        appendUIBox();
+
     })
     /* Click on map type  tabs */
     $(".maptabs" ).tabs({
@@ -84,12 +88,53 @@ $(document).ready(function () {
         classes: {
             "ui-tabs-active": "is-active"
         },
+        beforeLoad: function (e, ui) {
+            e.preventDefault();
+            $(ui.panel).parent().append($(ui.tab.parent()))
+        },
         activate: function(event, ui) {
             //Lazy load for maps
+            appendUIBox();
             var dataSrc = $('.js-examples').find('[id="' +  ui.newPanel.selector.split('#')[1] + '"] iframe').data('src');
             $('.js-examples').find('[id="' +  ui.newPanel.selector.split('#')[1] + '"] iframe').attr('src', dataSrc);
+
         }
     });
+
+//Inject info and buttons in examples legend 
+
+function appendUIBox() {
+    if ($('.example.is-active .js-maptab.is-active a').length > 0 ){
+        // If tabs
+        var activeId = $('.example.is-active .js-maptab.is-active a').attr('href').split('#')[1];
+    } else {
+        // If no tabs
+        var activeId = $('.example.is-active .js-examples').attr('id')
+    }
+    var activeiFrame =  $('#' + activeId + '-iframe')
+
+    var refreshIntervalId = setInterval(function(){
+        if (activeiFrame.contents().find('.js-source-link').length == 1) {
+            // Si tiene botón
+            var boton = activeiFrame.contents().find('.js-source-link')
+            var contenido = activeiFrame.next('.js-buttons-template')
+            boton.wrap(contenido)
+            // Su tiene tabs
+            if ($('.example.is-active .maptabs').length > 0) {
+                var tabs =  $('.example.is-active .maptabs');
+                var footer = activeiFrame.contents().find('.js-footer');
+                footer.append(tabs);
+            }
+            
+            clearInterval(refreshIntervalId);
+        }
+
+    }, 500)
+}
+
+appendUIBox();
+
+}
 
     $(".js-tabs-mobilesdk" ).tabs({
         active: 0,

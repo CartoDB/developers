@@ -56,7 +56,6 @@
     color: $base-grey;
     list-style: disc;
     line-height: 32px;
-    list-style-position: inside;
     margin: 0 0 24px 24px;
     width:80%;
   }
@@ -67,7 +66,6 @@
     color: $base-grey;
     list-style: decimal;
     line-height: 32px;
-    list-style-position: inside;
     margin: 0 0 24px 24px;
   }
 
@@ -76,9 +74,6 @@
     @include is-caption();
     margin-bottom: 24px;
     color: $base-grey;
-    p:first-child {
-      display: inline-block;
-    }
   }
 
   .scrollable-sidebar {
