@@ -31,6 +31,7 @@ _app/carto-js/img/*
 _app/mobile-sdk/img/*
 _app/data-observatory/img/*
 _app/data-services-api/img/*
+_app/auth-api/img/*
 Pipfile
 .bundle
 vendor
