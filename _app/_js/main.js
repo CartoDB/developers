@@ -17,11 +17,6 @@ $(document).ready(function () {
         window.scrollTo(offsetX, offsetY - 80)
     }
 
-    /* Offset to anchors */
-    window.addEventListener("hashchange", function () {
-        window.scrollTo(window.scrollX, window.scrollY - 80);
-    });
-
     /* Offset to Fixed Navbar */
     window.addEventListener('scroll', function() {
         window.scrollY > 250 ? $('.sidebar-nav').addClass('is-scrolled') :  $('.sidebar-nav').removeClass('is-scrolled')
@@ -29,6 +24,25 @@ $(document).ready(function () {
             $('.js-stickyBar').addClass('fixed-zero');
         } else if (window.scrollY > 320) {
             $('.js-stickyBar').removeClass('fixed-zero');
+        }
+    });
+
+    $('a[href^="#"]').on( "click", function( event ) {
+        event.preventDefault();
+        var hash = this.hash;
+        if($(hash)){
+            window.scrollTo({
+                top: $(hash).offset().top - 80,
+                behavior: "smooth"
+            });
+        }
+        history.replaceState(null, null, hash);
+        return false;
+    });
+
+    $( window ).on( "load", function() {
+        if(window.location.hash) {
+            window.scrollTo(window.scrollX, window.scrollY - 80);
         }
     });
 
