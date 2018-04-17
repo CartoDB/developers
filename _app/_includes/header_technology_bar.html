@@ -107,6 +107,12 @@
 
 		<!-- TODO: remove hardcoded absolute path -->
     <li><a class="title is-small is-regular" href="/developers/fundamentals/authorization/#managing-your-api-keys"><span>Request API Key</span></a></li>
-		<li><span class="is-txtWhite search-icon js-display-search">{% include icons/search-black.svg %}</span></li>
+    <li>
+    <li>
+     <form action="/developers/search" method="get" class="search-form">
+        <input type="text" name="query" class="input search-box" placeholder="Search in developers" >
+        <span class="is-txtWhite search-icon">{% include icons/search.svg %}</span>
+      </form>
+    </li>
   </ul>
 </nav>

@@ -46,6 +46,7 @@
     margin: 0;
     right: 8px;
     opacity: .24;
+    top: -2px;
   }
 }
 
@@ -58,12 +59,24 @@
   border: 0;
   &:focus {
     width: 300px;
+    border: 0;
   }
   &:hover {
     border: 0;
   }
+}
+.stickyBar-list {
+  .search-form {
+    border: 1px solid #EEEEEE;
+    border-radius: 4px;
+  }
+  .search-icon {
+    opacity: 1;
+    color: #2e3c43;
+  }
   .search-box{
-    width: 90vw;
+    background: #fff;
+    color: #2e3c43;
   }
 }
 
