@@ -23,7 +23,7 @@ module.exports = function (grunt) {
 
       dist: require('./grunt-tasks/main/clean-dist'),
 
-      'cartocolors-postclone': require('./grunt-tasks/tools/cartocolors/clean-postclone'),
+      'cartocolors-postclone': require('./grunt-tasks/styling/cartocolors/clean-postclone'),
 
       'cartoframes-preclone': require('./grunt-tasks/cartoframes/clean-preclone'),
       'cartoframes-postclone': require('./grunt-tasks/cartoframes/clean-postclone'),
@@ -63,20 +63,20 @@ module.exports = function (grunt) {
       'sqlapi-preclone': require('./grunt-tasks/sql-api/clean-preclone'),
       'sqlapi-postclone': require('./grunt-tasks/sql-api/clean-postclone'),
 
-      'tools-clean': require('./grunt-tasks/tools/clean'),
+      'styling-clean': require('./grunt-tasks/styling/clean'),
 
       'torquejs-preclone': require('./grunt-tasks/torque-js/clean-preclone'),
       'torquejs-postclone': require('./grunt-tasks/torque-js/clean-postclone'),
 
-      'turbocarto-postclone': require('./grunt-tasks/tools/turbocarto/clean-postclone')
+      'turbocarto-postclone': require('./grunt-tasks/styling/turbocarto/clean-postclone')
     },
 
     concat: {
-      'cartocolors-concat': require('./grunt-tasks/tools/cartocolors/concat'),
+      'cartocolors-concat': require('./grunt-tasks/styling/cartocolors/concat'),
 
-      'cartocss-concat': require('./grunt-tasks/tools/cartocss/concat'),
+      'cartocss-concat': require('./grunt-tasks/styling/cartocss/concat'),
 
-      'turbocarto-concat': require('./grunt-tasks/tools/turbocarto/concat'),
+      'turbocarto-concat': require('./grunt-tasks/styling/turbocarto/concat'),
 
       'cartovl-concat-wiki': require('./grunt-tasks/carto-vl/concat-wiki'),
     },
@@ -114,9 +114,12 @@ module.exports = function (grunt) {
 
       'onpremise-copy': require('./grunt-tasks/on-premise/copy'),
 
+      'pythonsdk-copy': require('./grunt-tasks/python-sdk/copy'),
+
       'sqlapi-copy': require('./grunt-tasks/sql-api/copy'),
 
-      'torquejs-copy': require('./grunt-tasks/torque-js/copy')
+      'torquejs-copy': require('./grunt-tasks/torque-js/copy'),
+      'torquejs-copy-examples': require('./grunt-tasks/torque-js/copy-examples'),
     },
 
     filerev: require('./grunt-tasks/main/filerev'),
@@ -125,7 +128,7 @@ module.exports = function (grunt) {
 
     htmlmin: require('./grunt-tasks/main/htmlmin'),
 
-    move: require('./grunt-tasks/python-sdk/move'),
+//    move: require('./grunt-tasks/python-sdk/move'),
 
     postcss: require('./grunt-tasks/main/postcss'),
 
@@ -145,7 +148,7 @@ module.exports = function (grunt) {
         command: 'bundle exec jekyll build --config _config.yml,_config-prod.yml'
       },
 
-      'cartocolors-gitclone': require('./grunt-tasks/tools/cartocolors/shell-gitclone'),
+      'cartocolors-gitclone': require('./grunt-tasks/styling/cartocolors/shell-gitclone'),
 
       'cartoframes-gitclone': require('./grunt-tasks/cartoframes/shell-gitclone'),
       'cartoframes-converformat': require('./grunt-tasks/cartoframes/shell-convertformat'),
@@ -173,24 +176,27 @@ module.exports = function (grunt) {
       'onpremise-gitclone': require('./grunt-tasks/on-premise/shell-gitclone'),
       'onpremise-gitclone-dev': require('./grunt-tasks/on-premise/shell-gitclone-dev'),
       'onpremise-convertformat': require('./grunt-tasks/on-premise/shell-convertformat'),
+      'onpremise-remove': require('./grunt-tasks/on-premise/shell-remove'),
+
 
       'pythonsdk-gitclone': require('./grunt-tasks/python-sdk/shell-gitclone'),
-      'pythonsdk-convertformat': require('./grunt-tasks/python-sdk/shell-convertformat'),
+ //     'pythonsdk-convertformat': require('./grunt-tasks/python-sdk/shell-convertformat'),
 
       'sqlapi-gitclone': require('./grunt-tasks/sql-api/shell-gitclone'),
 
       'torquejs-gitclone': require('./grunt-tasks/torque-js/shell-gitclone'),
 
-      'turbocarto-gitclone': require('./grunt-tasks/tools/turbocarto/shell-gitclone'),
+      'turbocarto-gitclone': require('./grunt-tasks/styling/turbocarto/shell-gitclone'),
     },
 
     'string-replace': {
-      'cartogs-examples': require('./grunt-tasks/carto-vl/string-replace-examples'),
+      'cartovl-examples': require('./grunt-tasks/carto-vl/string-replace-examples'),
 
       'cartojs-dist': require('./grunt-tasks/carto-js/string-replace-dist'),
       'cartojs-examples': require('./grunt-tasks/carto-js/string-replace-examples'),
 
       'onpremise-img': require('./grunt-tasks/on-premise/string-replace-img'),
+      'torquejs-examples': require('./grunt-tasks/torque-js/string-replace-examples'),
     },
 
     useminPrepare: require('./grunt-tasks/main/useminPrepare'),
@@ -219,7 +225,7 @@ module.exports = function (grunt) {
     'copy:cartovl-copy',
     // 'concat:cartovl-concat-wiki',
     'shell:cartovl-doc',
-    'string-replace:cartogs-examples',
+    'string-replace:cartovl-examples',
     'copy:cartovl-copy-examples',
     'clean:cartovl-postclone'
   ])
@@ -296,6 +302,7 @@ module.exports = function (grunt) {
         'clean:onpremise-preclone',
         'shell:onpremise-gitclone-dev',
         'shell:onpremise-convertformat',
+        'shell:onpremise-remove',
         'string-replace:onpremise-img',
         'clean:onpremise-index',
         'clean:onpremise-postclone'
@@ -305,6 +312,7 @@ module.exports = function (grunt) {
         'clean:onpremise-preclone',
         'shell:onpremise-gitclone',
         'shell:onpremise-convertformat',
+        'shell:onpremise-remove',
         'string-replace:onpremise-img',
         'clean:onpremise-index',
         'clean:onpremise-postclone'
@@ -313,11 +321,18 @@ module.exports = function (grunt) {
   })
 
 /* PYTHON SDK TASK ROUTINE */
+  // grunt.registerTask('pythonsdkdoc', [
+  //   'clean:pythonsdk-preclone',
+  //   'shell:pythonsdk-gitclone',
+  //   'shell:pythonsdk-convertformat',
+  //   // 'move',
+  //   'clean:pythonsdk-postclone'
+  // ])
+
   grunt.registerTask('pythonsdkdoc', [
     'clean:pythonsdk-preclone',
     'shell:pythonsdk-gitclone',
-    'shell:pythonsdk-convertformat',
-    // 'move',
+    'copy:pythonsdk-copy',
     'clean:pythonsdk-postclone'
   ])
 
@@ -329,9 +344,9 @@ module.exports = function (grunt) {
     'clean:sqlapi-postclone'
   ])
 
-/* TOOLS TASK ROUTINE */
-  grunt.registerTask('toolsdoc', [
-    'clean:tools-clean',
+/* STYLING TASK ROUTINE */
+  grunt.registerTask('stylingdoc', [
+    'clean:styling-clean',
     'concat:cartocss-concat',
     'shell:cartocolors-gitclone',
     'concat:cartocolors-concat',
@@ -346,8 +361,11 @@ module.exports = function (grunt) {
     'clean:torquejs-preclone',
     'shell:torquejs-gitclone',
     'copy:torquejs-copy',
+    'string-replace:torquejs-examples',
+    'copy:torquejs-copy-examples',
     'clean:torquejs-postclone'
   ])
+
 
 /* DOCUMENTATION IMPORT TASK ROUTINE */
  grunt.registerTask('doc', [
@@ -365,7 +383,7 @@ module.exports = function (grunt) {
   'pythonsdkdoc',
   'sqlapidoc',
   'torquejsdoc',
-  'toolsdoc',
+  'stylingdoc',
   'clean:cartodb-postclone',
   'folder_list',
   ])

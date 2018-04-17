@@ -1,0 +1,57 @@
+---
+layout: search
+title: Search Result
+---
+
+<div class="grid container u-flex--ColumnCenter">
+    <div id="search-result-container">
+
+    </div>
+</div>
+
+<script type="text/template" class="js-noResult-template">
+    <h3>No results found</h3>
+</script>
+
+<script type="text/template" class="js-Results-template">
+    <h3 class="category-name title is-subtitle">Search results for: <%= searchWords %></h3>
+    <ul class="Search-result">
+        <% _.each(results, function(result) { %>
+            <li class="Search-result Row Row--bBottom Grid-inner Grid-inner--nopadding">
+                <div class="grid u-tspace--20 u-tspace--16--mobile">
+                <div class="grid-cell--col3 grid-cell--col12--mobile u-tspace--8 u-tspace--0--mobile">
+                    <div class="u-flex align-in-center">
+                    <img class="desktop u-rspace--20 category-image" width="24" src="{{site.baseurl}}/img/icons/<%= result.technology %>.svg"/>
+                    <p class="title is-regular is-small is-textGrey uppercase"><%= result.type %></p>
+                    </div>
+                </div>
+                <div class="grid-cell--col9 grid-cell--col12--mobile u-vspace--24 u-vspace--16--mobile">
+                    <% description = result.description ? result.description : (result.content.substring(0, 200) + "...") %>
+                    <a href="<%= result.url %>" class="title is-regular is-subtitle u-linkDocsGreen"><%= highlight(capitalize(result.title), searchWords) %></a>
+                    <p class="text is-regular is-caption is-textGrey"><%= highlight(description, searchWords) %></p>
+                </div>
+                </div>
+            </li>
+        <% }); %>
+    </ul>
+</script>
+
+<script>
+    function showResult(){
+        var query = searchQuery();
+        var referenceResult = search(query);
+        var searchResult = resultArrayToDataArray(referenceResult)
+        if (!searchResult || searchResult.length < 1){
+            template = _.template($('.js-noResult-template').html());
+            $('#search-result-container').append(template())
+        } else {
+            var template = _.template($('.js-Results-template').html());
+            $('#search-result-container').append(template(
+                results = searchResult,
+                searchWords = query
+            ));
+        }
+    }
+
+    showResult();
+</script>

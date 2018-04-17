@@ -2,26 +2,14 @@
 // --------------------------------------------------
 
 .headerTechnology {
-  padding: 32px 0 0 0;
-  border-bottom: 1px solid #dedede;
-  background: #f9f9f9;
+  padding: 20px 0 0 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+}
+.headerTechnology .u-wideMargin {
+  margin-left: calc(16.6667% + 32px);
 }
 
-.headerTechnology-title {
-  display: flex;
-  align-items: center;
-}
-
-.headerTechnology-icon {
-  opacity: 0.4;
-  height: 32px;
-}
-
-.breadcrumbTechnology {
-  display: flex;
-  align-items: center;
-}
-.breadcrumbTechnology-item{
+.breadcrumbTechnology-item {
   display: flex;
   align-items: center;
   padding-bottom: 8px;
@@ -37,3 +25,33 @@
   }
 }
 
+.stickyBar {
+  padding: 11px 24px 0 16px;
+  justify-content: space-between;
+  display: none;
+  align-items: flex-start;
+  min-height: 72px;
+  border-bottom: 1px solid #EEEEEE;
+  align-items: center;
+
+  .stickyBar-left {
+    display: flex;
+    .stickyBar-left--inner {
+      margin-top: -4px;
+    }
+  }
+  .stickyBar--padding {
+    padding-top: 8px;
+  }
+  .stickyBar-list {
+    display: -webkit-box;
+    margin-top: -7px;
+  }
+  &.Navbar--fixed.is-active {
+    display: flex;
+    box-shadow: 0px 1px 1px #fafafa;
+  }
+  &.fixed-zero {
+    opacity: 0;
+  }
+}

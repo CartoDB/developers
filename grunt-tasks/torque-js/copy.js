@@ -24,5 +24,15 @@ module.exports = {
 		cwd: 'torquejs-repo/docs/support',
 		src: '**/*.md',
 		dest: '<%= config.app %>/torque-js/_includes/support/imported_content/'
+    },{
+		expand: true,
+		cwd: 'torquejs-repo/docs/img',
+		src: '**/*.*',
+		dest: '<%= config.app %>/data-services-api/img/'
+    },{
+		expand: true,
+		cwd: 'torquejs-repo/examples',
+		src: '**/*.json',
+		dest: '<%= config.app %>/torque-js/_data/'
     }]
 }

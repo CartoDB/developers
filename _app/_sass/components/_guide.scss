@@ -8,7 +8,7 @@
 
   h3 {
     @include title();
-    @include is-subheader();
+    font-size:28px;
     margin-bottom: 12px;
     margin-top: 48px;
   }
@@ -26,12 +26,29 @@
     color: $base-grey;
   }
 
+  img {
+    border: 1px solid #dedede;
+    box-shadow: 0 1px 5px 0 rgba(0,0,0,0.14);
+    -webkit-border-radius: 6px;
+    -moz-border-radius: 6px;
+    border-radius: 6px;
+    -moz-background-clip: padding;
+    -webkit-background-clip: padding-box;
+    background-clip: padding-box;
+    max-width: 100%;
+    height: auto!important;
+    margin: 10px 0 30px 0;
+  }
+
   p {
     @include text();
-    @include is-body();
+    @include is-caption();
     color: $base-grey;
     margin-bottom: 24px;
     width:80%;
+    @media (max-width: $layout-tablet) {
+      width: unset;
+    }
   }
   ul {
     @include text();
@@ -41,6 +58,7 @@
     line-height: 32px;
     list-style-position: inside;
     margin: 0 0 24px 24px;
+    width:80%;
   }
 
   ol {
@@ -52,10 +70,21 @@
     list-style-position: inside;
     margin: 0 0 24px 24px;
   }
+
   li {
     @include text();
     @include is-caption();
+    margin-bottom: 24px;
     color: $base-grey;
+    p:first-child {
+      display: inline-block;
+    }
+  }
+
+  .scrollable-sidebar {
+    li {
+      line-height: 1;
+    }
   }
 
   table:not(.rouge-table){
@@ -68,13 +97,17 @@
       border: 1px solid #DDD;
       padding: 8px;
       max-width: 300px;
-      overflow-x: scroll;
+      overflow-x: unset;
     }
     code{
       white-space: nowrap;
     }
     margin: 32px 0px 32px 0px;
   }
-
+  .example-map{
+    @media (max-width: $layout-mobile) {
+      display: none;
+    }
+  }
 }
 /* End GUIDE styling */

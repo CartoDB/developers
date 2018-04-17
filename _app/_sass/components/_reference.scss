@@ -5,19 +5,27 @@
     	border: 1px solid rgb(238,238,238);
     	margin: 24px 0;
 	}
+
+	&.reference-block--first {
+		&:before {
+			display: none;
+		}
+	}
 }
 
 .content-reference {
-	padding: 0 24px;
-	width: 50%;
+	padding: 0 32px;
+	width: 60%;
 	margin-bottom: 12px;
 	@include is-caption;
+
 	&:last-child {
 		margin-bottom: 0;
 	}
-	// @media (min-width: 2020px) {
-	// 	width: 35%;
-	// }
+}
+
+.docs-reference.content-reference:first-of-type {
+	background: red;
 }
 
 .content-reference,
@@ -32,7 +40,8 @@
 
 	h2 {
 		@include title();
-    	@include is-subheader();
+		@include is-subheader();
+		/*margin-top:36px;*/
 	}
 
 	h3 {
@@ -53,7 +62,7 @@
 		@include title();
 		@include is-small();
 		margin-top: 32px;
-		margin-bottom: 12px;
+		line-height: 1;
 	}
 
 	p {
@@ -65,6 +74,7 @@
 
 	code {
 		@include is-caption();
+		font-size: 14px;
 		@include is-regular();
 	}
 
@@ -74,6 +84,7 @@
 }
 
 .content-reference {
+
   	.content-reference-title {
   		display: flex;
     	align-items: center;
@@ -116,12 +127,22 @@
 	    	margin-bottom: 12px;
 	    }
 	}
+	code table {
+		border: none;
+		tr td {
+			border: none
+		}
+	}
 }
 
 .wrap-block-collapsed {
 	.reference-collapsed-info {
 		border-top: 1px solid #EEEEEE;
-		display: none;
+		// display: none;
+		visibility: hidden;
+		opacity: 0;
+		transition: visibility 0s, opacity 0.5s linear;
+		height: 0;
 	}
 	.reference-collapsed-title {
 		display: flex;
@@ -142,7 +163,11 @@
 	&.is-active {
 		.reference-collapsed-info {
 			margin-top: 12px;
-			display: block;
+			// display: block;
+			visibility: visible;
+			opacity: 1;
+			height: auto;
+			transition: visibility 1s, opacity 0.5s linear;
 		}
 		.collapse-down {
 			display: none;
@@ -156,13 +181,29 @@
 	}
 }
 
-.sidebar-nav {
-	.sidebar-category {
-		opacity: 0.64;
-		margin-top: 12px;
-		margin-bottom: 0;
+.collapse-arrow {
+	cursor: pointer;
+}
+
+// Redoc styles
+.docs-reference {
+	.content,
+	.middlePanel,
+	.api-content {
+		ol,
+		ul {
+			margin: 24px 16px;
+			padding-left: 0;
+			list-style: disc;
+
+			li > h1 {
+				padding-bottom: 16px;
+			}
+		}
 	}
-	li {
-		max-height: 26px;
-	}
+}
+
+.content-reference h4 {
+	margin-top: 24px;
+	margin-bottom: 12px;
 }

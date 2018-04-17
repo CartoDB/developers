@@ -2,13 +2,13 @@
 
 # Site settings
 source: '_app'
-destination: '_site/documentation'
+destination: '_site/developers'
 title: 'Documentation — CARTO'
 description: >
   Documentation - CARTO
-baseurl: "/documentation"
+baseurl: "/developers"
 url: "https://carto.com"
-ghpages: "https://cartodb.github.io/documentation"
+ghpages: "https://cartodb.github.io/developers"
 
 # Build settings
 markdown: kramdown
@@ -40,19 +40,19 @@ plugins:
 
 data_dir: /
 
-authapi_docs: '/documentation/auth-api'
-cartoframes_docs: '/documentation/cartoframes'
-cartojs_docs: '/documentation/carto-js'
-dataobservatory_docs: '/documentation/data-observatory'
-dataservicesapi_docs: '/documentation/data-services-api'
-fundamental_docs: '/documentation/fundamentals'
-importapi_docs: '/documentation/import-api'
-mapsapi_docs: '/documentation/maps-api'
-mobilesdk_docs: '/documentation/mobile-sdk'
-pythondk_docs: '/documentation/mobile-sdk'
-sqlapi_docs: '/documentation/sql-api'
-torque_docs: '/documentation/torque-sdk'
-cartovl_docs: '/documentation/carto-vl'
-tools_cartocss: '/documentation/tools/cartocss'
-tools_turbocarto: '/documentation/tools/turbocarto'
-tools_cartocolors: '/documentation/tools/cartocolors'
+
+authapi_docs: '/developers/auth-api'
+cartojs_docs: '/developers/carto-js'
+dataobservatory_docs: '/developers/data-observatory'
+dataservicesapi_docs: '/developers/data-services-api'
+fundamental_docs: /developers/fundamentals
+importapi_docs: '/developers/import-api'
+mapsapi_docs: '/developers/maps-api'
+mobilesdk_docs: '/developers/mobile-sdk'
+pythonsdk_docs: '/developers/mobile-sdk'
+sqlapi_docs: /developers/sql-api'
+torque_docs: '/developers/torque-sdk'
+cartovl_docs: '/developers/carto-vl'
+styling_cartocss: '/developers/styling/cartocss'
+styling_turbocarto: '/developers/styling/turbocarto'
+styling_cartocolors: '/developers/styling/cartocolors'

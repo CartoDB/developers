@@ -1,0 +1,18 @@
+PROJECT_NAME = ARGV[0]
+JEKYLL_GUIDES_PROJECT_BASE_PATH = "_app/#{PROJECT_NAME}/_includes/guides/imported_content"
+
+def remove_extra_sections
+	puts JEKYLL_GUIDES_PROJECT_BASE_PATH
+	 if File.directory?(JEKYLL_GUIDES_PROJECT_BASE_PATH)
+	 	folders = Dir.glob("#{JEKYLL_GUIDES_PROJECT_BASE_PATH}/**/*/")
+	 	files =  Dir.glob("#{JEKYLL_GUIDES_PROJECT_BASE_PATH}/**/*.md")
+
+	 	files.each do |file|
+	 		puts "Deleting #{file}"
+	 		File.delete(file) if folders.include?(file.gsub('.md', '/'))	 		
+	 	end
+	 end
+	
+end
+
+remove_extra_sections

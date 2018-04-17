@@ -41,7 +41,7 @@ module Jekyll
         technology = site.data['_data']['technologies'].select{|item| tech_name == item["slug"]}
         tech_info = technology[0]
         order = guide['filename'].split('-').first
-        guide_file = guide['filename'].sub(order + '-', '')
+        guide_file = get_guide_file order, guide['location']
         guide_name = guide_file.sub('.md', '')
         guide_title = guide_name.gsub("-", " ").capitalize
 
@@ -57,7 +57,19 @@ module Jekyll
           file_content,
           tech_info,
           guide_title)
-    end if site.data[tech_name]['_data']['sidebar_support']
+      end if site.data[tech_name]['_data']['sidebar_support']
+    end
+
+    def check_order order
+      order == "00" ? true : order.reverse.to_i.to_s == order.reverse or order.reverse.to_i.to_s == order.reverse
+    end
+
+    def get_guide_file order, guide_location
+      if check_order order
+        order == guide_location.gsub('.md','') ? guide_location : guide_location.gsub(guide_location.split('-').first + '-', '').gsub('.md','')
+      elsif !order.nil?
+        guide_location.gsub('.md', '')
+      end
     end
     
 

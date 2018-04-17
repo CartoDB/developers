@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+
+  {% include head.html %}
+
+  <body class="">
+    <!-- build:js(.tmp) {{ site.baseurl }}/js/vendor.js -->
+    <script src="{{site.baseurl}}/js/vendor/jquery-min.js"></script>
+    <script src="{{site.baseurl}}/js/vendor/jquery-ui-min.js"></script>
+    <script src="{{site.baseurl}}/js/vendor/underscore-min.js"></script>
+    <script src="{{site.baseurl}}/js/vendor/backbone-min.js"></script>
+    <script src="{{site.baseurl}}/js/vendor/clipboard-min.js"></script>
+    <script src="{{site.baseurl}}/js/vendor/perfect-scrollbar-min.js"></script>
+    <!-- endbuild -->
+
+
+    <!-- build:js(.tmp) {{ site.baseurl }}/js/hangaralpha.js -->
+    <script src="{{ site.baseurl }}/js/hangaralpha/hangaralpha.min.js"></script>
+    <!-- endbuild -->
+
+    <!-- build:js(.tmp) {{ site.baseurl }}/js/main-uiHandle.js -->
+    <script src="{{ site.baseurl }}/js/main.js"></script>
+    <script src="{{ site.baseurl }}/js/utils/sidebar.js"></script>
+  
+    <!-- endbuild -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lunr.js/2.1.6/lunr.min.js"></script>
+    <script src="{{ site.baseurl }}/search/search-index.js"></script>
+    <script src="{{ site.baseurl }}/search/search.js"></script>
+
+    <header class="header js-Header is-bgBaseGrey">
+      {% include navbar.html %}
+    </header>
+
+    {{ content }}
+
+    {% include footer.html %}
+
+  </body>
+
+</html>

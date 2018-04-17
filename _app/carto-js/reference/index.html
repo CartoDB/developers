@@ -1,23 +1,23 @@
 ---
 layout: reference
 permalink: '/carto-js/reference/'
+title: "Carto.js - Reference API"
 ---
 
 <div class="grid grid-wrapper">
   <!-- SIDEBAR -->
-  <div class="grid-cell grid-cell--col2 sidebar desktopTablet">
+  <div class="grid-cell grid-cell--col2 grid-cell--noPadding is-bgSoftGrey desktopTablet js-sidebar">
     {% include reference/sidebar.html %}
   </div>
 
   <!-- CONTENT -->
-  {% include reference/language_tabs.html %}
-  <div class="grid-cell grid-cell--col10 content grid-cell--col12--tablet u-tspace--48">
+  <div class="grid-cell grid-cell--col10 grid-cell--noPadding content grid-cell--col12--tablet u-tspace--32 u-vspace--24">
 
 
 
 {% for item in site.data['carto-js']._data.sidebar_reference %}
-    <div class="wrap-block wrap-block--parent">
-        <div class="content-reference js-imported-content">
+    <div class="wrap-block wrap-block--parent u-vspace--40">
+        <div class="content-reference console-block--parent js-imported-content">
       
           {% capture item_section %}{% include_absolute carto-js/_includes/reference/imported_content/{{item.filename}} %}{% endcapture %}
           {{ item_section | liquify | markdownify }}
@@ -27,8 +27,6 @@ permalink: '/carto-js/reference/'
   </div>
 {% endfor %}
 
-
-  
       {% include reference/content.html %}
   </div>
 

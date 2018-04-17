@@ -1,0 +1,12 @@
+<div class="grid-cell grid-cell--col2 sidebar desktopTablet is-bgSoftGrey js-sidebar">
+    <ul class="grid-cell--col2 scrollable-sidebar js-sidebar-inner">
+        {% for item in include.sidebar_data %}
+        {% assign item_slug = item.location | get_guide_slug %}
+        {% assign item_slug_filename = item.filename | get_guide_slug_filename %}
+        {% assign item_name = item_slug_filename | replace: '-', ' ' | capitalize %}
+            <li>
+                <a class="title is-middle js-listElement is-regular" href="#{{item_slug | downcase | remove: '.'}}">{{ item_name }}</a>
+            </li>
+        {% endfor %}
+    </ul>
+</div>

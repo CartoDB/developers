@@ -2,32 +2,37 @@
 <html>
 
   {% include head.html %}
-
-  <body class="">
-    {% include header.html %}   
+  {% assign tech = page.path | split: '/' | first %}
+  <body class="{% unless page.url == '/' %}dc-{{tech}}{% endunless %}">
+    {% include header.html %}
 
     {{ content }}
 
+    {% include feedback.html %}
+
     {% include footer.html %}
-    
+
     <!-- build:js(.tmp) {{ site.baseurl }}/js/vendor.js -->
     <script src="{{site.baseurl}}/js/vendor/jquery-min.js"></script>
     <script src="{{site.baseurl}}/js/vendor/jquery-ui-min.js"></script>
     <script src="{{site.baseurl}}/js/vendor/underscore-min.js"></script>
     <script src="{{site.baseurl}}/js/vendor/backbone-min.js"></script>
     <script src="{{site.baseurl}}/js/vendor/clipboard-min.js"></script>
+    <script src="{{site.baseurl}}/js/vendor/perfect-scrollbar-min.js"></script>
     <!-- endbuild -->
 
 
-    <!-- build:js(.tmp) {{ site.baseurl }}/js/hangaralpha.js --> 
+    <!-- build:js(.tmp) {{ site.baseurl }}/js/hangaralpha.js -->
     <script src="{{ site.baseurl }}/js/hangaralpha/hangaralpha.min.js"></script>
     <!-- endbuild -->
 
     <!-- build:js(.tmp) {{ site.baseurl }}/js/main-uiHandle.js -->
     <script src="{{ site.baseurl }}/js/main.js"></script>
-    <script src="{{ site.baseurl }}/js/uiHandle.js"></script>
+    <script src="{{ site.baseurl }}/js/utils/sidebar.js"></script>
+    <script src="{{ site.baseurl }}/js/utils/scrollbars.js"></script>
+    <script src="{{ site.baseurl }}/js/utils/scrollbars/default.js"></script>
     <!-- endbuild -->
-    
+
   </body>
 
 </html>
