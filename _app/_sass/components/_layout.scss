@@ -129,7 +129,8 @@ header .Navbar .Navbar-link {
   font-weight: bold;
 }
 
-.is-currentBlack {
+.is-currentBlack,
+.menu-subhome .Navbar-item.is-currentBlack {
   border-bottom: 4px solid #333;
   font-weight: bold;
 }

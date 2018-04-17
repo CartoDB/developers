@@ -3,8 +3,9 @@
 		{% unless tech_info.icon_path == empty %}
 		<a href="{{ site.baseurl }}/{{tech_info.slug }}"><img src="{{tech_info.icon_path | prepend: site.baseurl}}" class="u-rspace--12"></a>
 		{% endunless %}
-		<div class="stickyBar-left--inner {% unless tech_info.sub_navbar %}stickyBar--padding{% endunless %}">
-			<a href="{{ site.baseurl }}/{{tech_info.slug }}" class="title is-subtitle is-colored u-noUnderline">{{tech_info.header_title}}</a>
+    <div class="stickyBar-left--inner">
+<!-- 		<div class="stickyBar-left--inner {% unless tech_info.sub_navbar %}stickyBar--padding{% endunless %}">
+ -->			<a href="{{ site.baseurl }}/{{tech_info.slug }}" class="title is-subtitle is-colored u-noUnderline">{{tech_info.header_title}}</a>
 			{% if tech_info.sub_navbar %}
 			<ul class="stickyBar-list">
 	            <!-- OVERVIEW TAB -->
@@ -63,52 +64,49 @@
           </div>
 	</div>
 
+  <ul class="stickyBar-list">
+    <li class="Dropdown js-Dropdown u-rspace--24">
+      <a href="{{site.baseurl}}/fundamentals/getting-started" class="title {% if page.url contains '/fundamentals/' %}is-bold{% else %}is-regular{% endif %} is-small js-Dropdown-target">
+        Fundamentals
+        {% include_absolute img/caret-dropdown.svg %}
+      </a>
+      <div class="Dropdown-inner js-Dropdown-inner">
+        <ul>
+          {% for item in site.data.fundamentals._data.sidebar %}
+            {% assign order = item.filename | split: "-" | first %}
+            {% assign item_slug = item.filename | remove: order | remove_first : "-"| remove: '.md' %}
+            {% assign item_name = item_slug | replace: '-', ' ' | capitalize %}
+            <li class="Dropdown-item">
+              <a class="Dropdown-link text is-small u-linkDocsGreen {% if page.url contains item.slug %}is-active{% endif %}" href="{{site.baseurl}}/fundamentals/{{ item_slug }}/">{{ item_name }}</a>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </li>
 
-	<div class=".stickyBar--padding">
-      <ul class="stickyBar-list">
-        <li class="Dropdown js-Dropdown u-rspace--24">
-          <a href="{{site.baseurl}}/fundamentals/getting-started" class="title {% if page.url contains '/fundamentals/' %}is-bold{% else %}is-regular{% endif %} is-small js-Dropdown-target">
-            Fundamentals
-            {% include_absolute img/caret-dropdown.svg %}
-          </a>
-          <div class="Dropdown-inner js-Dropdown-inner">
-            <ul>
-              {% for item in site.data.fundamentals._data.sidebar %}
-                {% assign order = item.filename | split: "-" | first %}
-                {% assign item_slug = item.filename | remove: order | remove_first : "-"| remove: '.md' %}
-                {% assign item_name = item_slug | replace: '-', ' ' | capitalize %}
-                <li class="Dropdown-item">
-                  <a class="Dropdown-link text is-small u-linkDocsGreen {% if page.url contains item.slug %}is-active{% endif %}" href="{{site.baseurl}}/fundamentals/{{ item_slug }}/">{{ item_name }}</a>
-                </li>
+    <li class="Dropdown js-Dropdown u-rspace--24">
+      <a href="{{site.baseurl}}/" class="title is-regular is-small is-txtBaseGrey js-Dropdown-target">
+        Docs
+        {% include_absolute img/caret-dropdown.svg %}
+      </a>
+      <div class="Dropdown-inner Dropdown--2columns js-Dropdown-inner">
+        <ul class="grid">
+          {% assign technologieGrouped = site.data._data.technologies | group_by: "section" | sort: "name", "first" | reverse%}
+          {% for section in technologieGrouped %}
+            {%unless section.name == "none"%}
+              <li class="Dropdown-divisor text is-small grid-cell--col12"><span>{{section.name}}</span></li>
+              {%assign items = section.items | sort: "priority", "last" %}
+              {% for element in items %}
+                <li class="Dropdown-item grid-cell--col6"><a href="{{ element.slug | append: '/' | prepend: '/' | prepend: site.baseurl}}" class="Dropdown-link text is-small u-linkDocsGreen {% if page.url contains element.slug %}is-active{% endif %}">{{ element.overview_name }}</a></li>
               {% endfor %}
-            </ul>
-          </div>
-        </li>
+            {%endunless%}
+          {% endfor %}
+        </ul>
+      </div>
+    </li>
 
-        <li class="Dropdown js-Dropdown u-rspace--24">
-          <a href="{{site.baseurl}}/" class="title is-regular is-small is-txtBaseGrey js-Dropdown-target">
-            Docs
-            {% include_absolute img/caret-dropdown.svg %}
-          </a>
-          <div class="Dropdown-inner Dropdown--2columns js-Dropdown-inner">
-            <ul class="grid">
-              {% assign technologieGrouped = site.data._data.technologies | group_by: "section" | sort: "name", "first" | reverse%}
-              {% for section in technologieGrouped %}
-                {%unless section.name == "none"%}
-                  <li class="Dropdown-divisor text is-small grid-cell--col12"><span>{{section.name}}</span></li>
-                  {%assign items = section.items | sort: "priority", "last" %}
-                  {% for element in items %}
-                    <li class="Dropdown-item grid-cell--col6"><a href="{{ element.slug | append: '/' | prepend: '/' | prepend: site.baseurl}}" class="Dropdown-link text is-small u-linkDocsGreen {% if page.url contains element.slug %}is-active{% endif %}">{{ element.overview_name }}</a></li>
-                  {% endfor %}
-                {%endunless%}
-              {% endfor %}
-            </ul>
-          </div>
-        </li>
-
-				<!-- TODO: remove hardcoded absolute path -->
-        <li><a class="title is-small is-regular" href="/developers/fundamentals/authorization/#managing-your-api-keys"><span>Request API Key</span></a></li>
-				<li><span class="is-txtWhite search-icon js-display-search">{% include icons/search-black.svg %}</span></li>
-      </ul>
-  </div>
+		<!-- TODO: remove hardcoded absolute path -->
+    <li><a class="title is-small is-regular" href="/developers/fundamentals/authorization/#managing-your-api-keys"><span>Request API Key</span></a></li>
+		<li><span class="is-txtWhite search-icon js-display-search">{% include icons/search-black.svg %}</span></li>
+  </ul>
 </nav>

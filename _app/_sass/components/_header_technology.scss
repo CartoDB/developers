@@ -26,11 +26,12 @@
 }
 
 .stickyBar {
-  padding: 11px 24px 0 16px;
+  padding: 12px 24px 12px 16px;
   justify-content: space-between;
   display: none;
   align-items: flex-start;
   min-height: 72px;
+  height: 72px;
   border-bottom: 1px solid #EEEEEE;
   align-items: center;
 
@@ -39,17 +40,19 @@
     .stickyBar-left--inner {
       margin-top: -4px;
     }
+    .stickyBar-list {
+      margin-top: -5px;
+      margin-bottom: -13px;
+    }
   }
   .stickyBar--padding {
     padding-top: 8px;
   }
   .stickyBar-list {
-    display: -webkit-box;
-    margin-top: -7px;
+    display: flex;
   }
   &.Navbar--fixed.is-active {
     display: flex;
-    box-shadow: 0px 1px 1px #fafafa;
   }
   &.fixed-zero {
     opacity: 0;
