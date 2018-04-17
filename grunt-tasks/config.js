@@ -83,11 +83,11 @@ module.exports = {
       branch: 'doc-refactor-tabs',
       tag: ''
     },
-    /* on-premise config */
-    'on-premise': {
+    /* on-premises config */
+    'on-premises': {
       repo: 'git://github.com/CartoDB/onpremises.git',
-      folder: 'on-premise',
-      path: '/on-premise',
+      folder: 'on-premises',
+      path: '/on-premises',
       data: '/_data',
       branch: 'master',
       tag: ''

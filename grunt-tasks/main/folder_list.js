@@ -146,8 +146,8 @@ module.exports = {
             cwd  : '_app/mobile-sdk/_includes/guides/imported_content/'
         },{
             src  : ['**/*.md'],
-            dest : '_app/on-premise/_data/sidebar_guides.yml',
-            cwd  : '_app/on-premise/_includes/guides/imported_content/'
+            dest : '_app/on-premises/_data/sidebar_guides.yml',
+            cwd  : '_app/on-premises/_includes/guides/imported_content/'
         }]
     }
 }
