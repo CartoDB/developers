@@ -134,8 +134,13 @@ $(document).ready(function () {
         $("body").removeClass("u-noscroll");
     }
 
+    function focusSearchForm(){
+        $(".search-modal input[autofocus]").focus()
+    }
+
     $('.js-display-search').on('click', function(){
         displaySearchModal();
+        focusSearchForm();
     });
 
     $(".js-hide-search").on('click', function(){
