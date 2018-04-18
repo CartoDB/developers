@@ -201,7 +201,7 @@ $(document).ready(function () {
 
 
 // All images with an "alt" attribute should have a caption
-document.querySelectorAll('.content-guide img').forEach(image => {
+document.querySelectorAll('.content-guide img').forEach(function(image) {
     if (image.alt) {
         var captionElement = document.createElement('figcaption');
         captionElement.innerText = 'Figure: ' + image.alt;
