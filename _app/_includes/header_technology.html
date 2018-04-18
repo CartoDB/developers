@@ -14,7 +14,9 @@
               {{tech_info.header_title}}
             </a>
           </h1>
+          {% unless include.tech == 'on-premises' %}
           <a class="u-flex u-lspace--12" target="_blank" href="{{tech_info.repository}}">{% include_absolute /img/icon-github.svg %}</a>
+          {% endunless %}
         </div>
         <p class="is-caption is-txtSoftGrey u-vspace--28">{{tech_info.header_subtitle}}</p>
       </div>
