@@ -180,39 +180,7 @@ $(document).ready(function () {
                 $(element).remove();
             }
         });
-    }
-
-    /* SEARCH */
-    //Search navbar
-    function displaySearchModal() {
-        $(".search-modal").addClass("show");
-        $("body").addClass("u-noscroll");
-    }
-
-    function hideSearchModal() {
-        $(".search-modal").removeClass("show");
-        $("body").removeClass("u-noscroll");
-    }
-
-    function focusSearchForm() {
-        $(".search-modal input[autofocus]").focus()
-    }
-
-    $('.js-display-search').on('click', function () {
-        displaySearchModal();
-        focusSearchForm();
-    });
-
-    $(".js-hide-search").on('click', function () {
-        hideSearchModal();
-    })
-
-    $(document).keyup(function (e) {
-        if (e.keyCode == 27) {
-            hideSearchModal();
-        }
-    });
-
+    } 
 
     /* OTHERS */
     //Init Hangar Alpha dropdowns
