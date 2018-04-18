@@ -51,7 +51,7 @@
             {% endif %}
             
             <!-- REFERENCE TAB -->
-            {% if site.data[include.tech]._data.sidebar_reference or include.tech == 'auth-api' or include.tech == 'carto-vl'%}
+            {% if tech_info.reference %}
             {% assign r_tag = include.tech | prepend: '/' | append: '/reference/' %}
             <li class="Navbar-item {% if page.url contains r_tag %}is-currentBlack{%endif%}">
               <a href="{{site.baseurl}}/{{include.tech}}/reference/" class="Navbar-link title is-caption is-regular is-colored">Reference</a>
