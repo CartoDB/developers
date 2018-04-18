@@ -4,8 +4,8 @@ further development stage */
 
 $(document).ready(function () {
 
-/* NAVBAR and SCROLL */
-    if (window.scrollY < 70 ) {
+    /* NAVBAR and SCROLL */
+    if (window.scrollY < 70) {
         $('.js-stickyBar').addClass('fixed-zero');
     } else if (window.scrollY > 320) {
         $('.js-stickyBar').removeClass('fixed-zero');
@@ -18,19 +18,19 @@ $(document).ready(function () {
     }
 
     /* Offset to Fixed Navbar */
-    window.addEventListener('scroll', function() {
-        window.scrollY > 250 ? $('.sidebar-nav').addClass('is-scrolled') :  $('.sidebar-nav').removeClass('is-scrolled')
-        if (window.scrollY < 250 ) {
+    window.addEventListener('scroll', function () {
+        window.scrollY > 250 ? $('.sidebar-nav').addClass('is-scrolled') : $('.sidebar-nav').removeClass('is-scrolled')
+        if (window.scrollY < 250) {
             $('.js-stickyBar').addClass('fixed-zero');
         } else if (window.scrollY > 320) {
             $('.js-stickyBar').removeClass('fixed-zero');
         }
     });
 
-    $('a[href^="#"]').on( "click", function( event ) {
+    $('a[href^="#"]').on("click", function (event) {
         event.preventDefault();
         var hash = this.hash;
-        if($(hash)){
+        if ($(hash)) {
             window.scrollTo({
                 top: $(hash).offset().top - 80,
             });
@@ -39,133 +39,133 @@ $(document).ready(function () {
         return false;
     });
 
-    $( window ).on( "load", function() {
-        if(window.location.hash) {
+    $(window).on("load", function () {
+        if (window.location.hash) {
             window.scrollTo(window.scrollX, window.scrollY - 80);
         }
     });
 
-/* EXAMPLES */
-if ($('.docs-examples').length) {
+    /* EXAMPLES */
+    if ($('.docs-examples').length) {
 
-    /* Use location hash to show example tab (first by default) and show note */
-    if (window.location.hash) {
-        if ($(location.hash).length > 0) {
-            $(location.hash).addClass('is-active');
-            ///Lazy load for maps
-            var dataSrc = $(location.hash + ' iframe').data('src');
-            $(location.hash + ' iframe').attr('src', dataSrc);
+        /* Use location hash to show example tab (first by default) and show note */
+        if (window.location.hash) {
+            if ($(location.hash).length > 0) {
+                $(location.hash).addClass('is-active');
+                ///Lazy load for maps
+                var dataSrc = $(location.hash + ' iframe').data('src');
+                $(location.hash + ' iframe').attr('src', dataSrc);
+            } else {
+                $('.example-missing-note').addClass('is-active');
+            }
+
         } else {
-            $('.example-missing-note').addClass('is-active');
+            $('.is-first').addClass('is-active');
+            //Lazy load for maps
+            var dataSrc = $('.is-first iframe').data('src');
+            $('.is-first iframe').attr('src', dataSrc);
         }
 
-    } else {
-        $('.is-first').addClass('is-active');
-        //Lazy load for maps
-        var dataSrc = $('.is-first iframe').data('src');
-        $('.is-first iframe').attr('src', dataSrc);
-    }
+        /* Click on example tabs */
+        $('.js-exampletab').on('click', function (e) {
+            e.preventDefault();
+            var selectedId = $(this).attr('href').split('#')[1];
+            $('.example').removeClass('is-active');
+            $('.js-examples').find('[id="' + selectedId + '"]').addClass('is-active')
+            $('.example-missing-note').removeClass('is-active');
+            window.location.hash = '#' + selectedId;
 
-    /* Click on example tabs */
-    $('.js-exampletab').on('click', function(e) {
-        e.preventDefault();
-        var selectedId = $(this).attr('href').split('#')[1];
-        $('.example').removeClass('is-active');
-        $('.js-examples').find('[id="' + selectedId + '"]').addClass('is-active')
-        $('.example-missing-note').removeClass('is-active');
-        window.location.hash = '#' + selectedId;
+            //Lazy load for maps
+            var dataSrc = $('.js-examples').find('[id="' + selectedId + '"] iframe').data('src');
+            $('.js-examples').find('[id="' + selectedId + '"] iframe').attr('src', dataSrc);
+            appendUIBox();
 
-        //Lazy load for maps
-        var dataSrc = $('.js-examples').find('[id="' + selectedId + '"] iframe').data('src');
-        $('.js-examples').find('[id="' + selectedId + '"] iframe').attr('src', dataSrc);
+        })
+        /* Click on map type  tabs */
+        $(".maptabs").tabs({
+            active: 0,
+            classes: {
+                "ui-tabs-active": "is-active"
+            },
+            beforeLoad: function (e, ui) {
+                e.preventDefault();
+                $(ui.panel).parent().append($(ui.tab.parent()))
+            },
+            activate: function (event, ui) {
+                //Lazy load for maps
+                appendUIBox();
+                var dataSrc = $('.js-examples').find('[id="' + ui.newPanel.selector.split('#')[1] + '"] iframe').data('src');
+                $('.js-examples').find('[id="' + ui.newPanel.selector.split('#')[1] + '"] iframe').attr('src', dataSrc);
+
+            }
+        });
+
+        //Inject info and buttons in examples legend 
+
+        function appendUIBox() {
+            if ($('.example.is-active .js-maptab.is-active a').length > 0) {
+                // If tabs
+                var activeId = $('.example.is-active .js-maptab.is-active a').attr('href').split('#')[1];
+            } else {
+                // If no tabs
+                var activeId = $('.example.is-active .js-examples').attr('id')
+            }
+            var activeiFrame = $('#' + activeId + '-iframe')
+
+            var refreshIntervalId = setInterval(function () {
+                if (activeiFrame.contents().find('.js-source-link').length == 1) {
+                    // Si tiene botón
+                    var boton = activeiFrame.contents().find('.js-source-link')
+                    var contenido = activeiFrame.next('.js-buttons-template')
+                    boton.wrap(contenido)
+                    // Su tiene tabs
+                    if ($('.example.is-active .maptabs').length > 0) {
+                        var tabs = $('.example.is-active .maptabs');
+                        var footer = activeiFrame.contents().find('.js-footer');
+                        footer.append(tabs);
+                    }
+
+                    clearInterval(refreshIntervalId);
+                }
+
+            }, 500)
+        }
+
         appendUIBox();
 
-    })
-    /* Click on map type  tabs */
-    $(".maptabs" ).tabs({
-        active: 0,
-        classes: {
-            "ui-tabs-active": "is-active"
-        },
-        beforeLoad: function (e, ui) {
-            e.preventDefault();
-            $(ui.panel).parent().append($(ui.tab.parent()))
-        },
-        activate: function(event, ui) {
-            //Lazy load for maps
-            appendUIBox();
-            var dataSrc = $('.js-examples').find('[id="' +  ui.newPanel.selector.split('#')[1] + '"] iframe').data('src');
-            $('.js-examples').find('[id="' +  ui.newPanel.selector.split('#')[1] + '"] iframe').attr('src', dataSrc);
-
-        }
-    });
-
-//Inject info and buttons in examples legend 
-
-function appendUIBox() {
-    if ($('.example.is-active .js-maptab.is-active a').length > 0 ){
-        // If tabs
-        var activeId = $('.example.is-active .js-maptab.is-active a').attr('href').split('#')[1];
-    } else {
-        // If no tabs
-        var activeId = $('.example.is-active .js-examples').attr('id')
     }
-    var activeiFrame =  $('#' + activeId + '-iframe')
 
-    var refreshIntervalId = setInterval(function(){
-        if (activeiFrame.contents().find('.js-source-link').length == 1) {
-            // Si tiene botón
-            var boton = activeiFrame.contents().find('.js-source-link')
-            var contenido = activeiFrame.next('.js-buttons-template')
-            boton.wrap(contenido)
-            // Su tiene tabs
-            if ($('.example.is-active .maptabs').length > 0) {
-                var tabs =  $('.example.is-active .maptabs');
-                var footer = activeiFrame.contents().find('.js-footer');
-                footer.append(tabs);
-            }
-            
-            clearInterval(refreshIntervalId);
-        }
-
-    }, 500)
-}
-
-appendUIBox();
-
-}
-
-    $(".js-tabs-mobilesdk" ).tabs({
+    $(".js-tabs-mobilesdk").tabs({
         active: 0,
         classes: {
             "ui-tabs-active": "is-active"
         }
     });
-    $(".js-tabs-overviewExamples" ).tabs({
+    $(".js-tabs-overviewExamples").tabs({
         active: 0,
         classes: {
             "ui-tabs-active": "is-active"
         }
     });
 
-/* REFERENCE PAGE */
+    /* REFERENCE PAGE */
     /* Clipboard: Init clipboard to copy elements */
     var clip = new Clipboard('.clip');
 
     /* Feedback modal */
-    $('.js-feedback').on('click', function(e) {
+    $('.js-feedback').on('click', function (e) {
         e.preventDefault();
         $('.Feedback-lightbox').toggleClass("is-active");
         $('body').toggleClass("u-overflow");
     })
 
-    $('.js-feedback-buttonClose').on('click', function(e) {
+    $('.js-feedback-buttonClose').on('click', function (e) {
         $('.Feedback-lightbox').removeClass("is-active");
         $('body').removeClass("u-overflow");
     });
 
     /* COLLAPSED BLOCKS IN REFERENCE */
-    $('.js-collapse').on('click', function() {
+    $('.js-collapse').on('click', function () {
         // $(this).closest('.reference-collapsed').toggleClass('is-active');
         $(this).closest('.wrap-block').toggleClass('is-active');
     });
@@ -173,8 +173,8 @@ appendUIBox();
     /* Move code blocks to console column */
     if ($('.docs-reference').length) {
         var strongTips = $('strong');
-        _.each(strongTips, function(element) {
-            if($(element).text() == 'Example:') {
+        _.each(strongTips, function (element) {
+            if ($(element).text() == 'Example:') {
                 var codeBlock = $(element).parent().next('.highlighter-rouge');
                 $(element).parent().parent().next('.js-imported-code').append(codeBlock)
                 $(element).remove();
@@ -182,43 +182,43 @@ appendUIBox();
         });
     }
 
-/* SEARCH */
+    /* SEARCH */
     //Search navbar
-    function displaySearchModal(){
+    function displaySearchModal() {
         $(".search-modal").addClass("show");
         $("body").addClass("u-noscroll");
     }
 
-    function hideSearchModal(){
+    function hideSearchModal() {
         $(".search-modal").removeClass("show");
         $("body").removeClass("u-noscroll");
     }
 
-    function focusSearchForm(){
+    function focusSearchForm() {
         $(".search-modal input[autofocus]").focus()
     }
 
-    $('.js-display-search').on('click', function(){
+    $('.js-display-search').on('click', function () {
         displaySearchModal();
         focusSearchForm();
     });
 
-    $(".js-hide-search").on('click', function(){
+    $(".js-hide-search").on('click', function () {
         hideSearchModal();
     })
 
-    $(document).keyup(function(e) {
+    $(document).keyup(function (e) {
         if (e.keyCode == 27) {
             hideSearchModal();
-       }
-   });
-    
+        }
+    });
 
-/* OTHERS */
+
+    /* OTHERS */
     //Init Hangar Alpha dropdowns
     _.each($('.js-Dropdown'), function (el) {
         new Hangar.Dropdown({
-        el: $(el)
+            el: $(el)
         });
     });
 
@@ -229,4 +229,15 @@ appendUIBox();
     })
 
 
+});
+
+
+// All images with an "alt" attribute should have a caption
+document.querySelectorAll('.content-guide img').forEach(image => {
+    if (image.alt) {
+        var captionElement = document.createElement('figcaption');
+        captionElement.innerText = 'Figure: ' + image.alt;
+        captionElement.style.textAlign = 'center';
+        image.parentElement.appendChild(captionElement);
+    }
 });
