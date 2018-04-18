@@ -9,7 +9,7 @@ module.exports = {
       repo: 'git://github.com/CartoDB/carto.js.git',
       path: '/carto-js',
       data: '/_data',
-      branch: 'v4',
+      branch: 'master',
       tag: 'v4.0.0-1'
     },
     /* auth-api config */
@@ -88,6 +88,14 @@ module.exports = {
       repo: 'git://github.com/CartoDB/onpremises.git',
       folder: 'on-premises',
       path: '/on-premises',
+      data: '/_data',
+      branch: 'master',
+      tag: ''
+    },
+    'on-premises-private': {
+      repo: 'git://github.com/CartoDB/onpremises.git',
+      folder: 'on-premises-private',
+      path: '/on-premises-private',
       data: '/_data',
       branch: 'master',
       tag: ''

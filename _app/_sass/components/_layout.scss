@@ -328,3 +328,10 @@ color:$docs-green;
 a#carto-vl {
   display: none;
 }
+
+.perfect-scrollbar,
+.exampleCode-overview {
+    position: relative;
+		margin: 0;
+		overflow: scroll;
+}

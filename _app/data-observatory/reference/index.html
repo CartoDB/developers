@@ -3,34 +3,28 @@ layout: reference
 permalink: '/data-observatory/reference/'
 title: "Data Observatory - Reference API"
 ---
-
 <div class="grid grid-wrapper">
   <!-- SIDEBAR -->
     {% assign tech = page.path | split: '/' | first %}
     {% assign sidebar_data = site.data['data-observatory']._data.sidebar_reference %}
-    {% assign section = "guides"%}
-    
+    {% assign section = "reference"%}
+
     {% include sidebar_reference.html sidebar_data=sidebar_data section=section tech=tech%}
 
   <!-- CONTENT -->
-  <div class="grid-cell grid-cell--col10 grid-cell--noPadding content grid-cell--col12--tablet u-tspace--32">
-
-
-
-{% for item in site.data['data-observatory']._data.sidebar_reference %}
-    <div class="wrap-block wrap-block--parent u-vspace--40">
-        <div class="content-reference content-reference-imported js-imported-content">
-      
-          {% capture item_section %}{% include_absolute data-observatory/_includes/reference/imported_content/{{item.filename}} %}{% endcapture %}
-          {{ item_section | liquify | markdownify }}
-      
+  <div class="grid-cell grid-cell--noPadding grid-cell--col8 content-guide grid-cell--col12--tablet">
+    <div class="container container--dc">
+      <div class="u-tspace--32 u-lspace--0--tablet u-lspace--32">
+        <div class="grid">
+          <div class="grid-cell grid-cell--noPadding grid-cell--col12 grid-cell--col12--tablet  u-vspace--32">
+            {% for item in site.data['data-observatory']._data.sidebar_reference %}
+                {% capture item_section %}{% include_absolute data-observatory/_includes/reference/imported_content/{{item.filename}} %}{% endcapture %}
+                {{ item_section | liquify | markdownify }}
+            {% endfor %}
+          </div>
         </div>
-    <div class="console-block u-tspace--24 {% if include.item.examples == empty %}desktop{% endif %} js-imported-code"></div>
-  </div>
-{% endfor %}
+      </div>
+    </div>
   </div>
 
-  <!-- CONSOLE -->
-  <div class="console desktop" id="console">
-  </div>
 </div>

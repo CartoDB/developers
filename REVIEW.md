@@ -1,10 +1,10 @@
 # Main points
 
-- [ ] Refactor CARTOFrames slug to `cartoframes`
+- [x] Refactor CARTOFrames slug to `cartoframes`
 
-- [ ] Update CARTOFrames branch to `documentation`
+- [x] Update CARTOFrames branch to `documentation`
 
-- Update versions in `technologies.yml`
+- [x] Update versions in `technologies.yml`
 
 - [x] Change 'documentation' references to 'developers'
 
@@ -12,15 +12,15 @@
 
 - [x] Change 'tools' reference to 'Styling'
 
-- [ ] Create footer
+- [x] Create footer
 
 - [x] Hide VL component
 
 - [ ] Create dropdown blocks for h3 in data observatory reference
 
-- [ ] Fix sticky header
+- [x] Fix sticky header
 
-- [ ] Fix root path to redirect to the first content 
+- [x] Fix root path to redirect to the first content 
 
 - [x] Talk to Cillas about Data Services API reference. It's a .md file like Torque.js reference.
  

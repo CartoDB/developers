@@ -8,7 +8,7 @@ module.exports = {
     options: {
         replacements: [{
             pattern: '![image](/_static/',
-            replacement: '![image](../../img/'
+            replacement: '![image](../../../img/'
         }]
     }
 }
