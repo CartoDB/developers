@@ -16,8 +16,8 @@ title: Search Result
     <div class="search-container container u-tspace--48 u-vspace--48">
         <ul class="Search-result">
             <% _.each(results, function(result) { %>
-                <li class="Search-result Row Row--bBottom Grid-inner Grid-inner--nopadding u-vspace--48">
-                    <div class="grid u-tspace--28 u-tspace--16--mobile">
+                <li class="Search-resultItem">
+                    <div class="grid">
                         <div class="grid-cell--col1 desktop">
                             <div class="u-tspace--12">
                                 <img class="desktop u-rspace--20 category-image" width="60%" src="{{site.baseurl}}/img/icons/<%= result.technology %>.svg"/>
@@ -27,10 +27,10 @@ title: Search Result
                             <p class="title is-small is-textGrey"><%= result.techName %></p>
                             <p class="title is-regular is-small is-txtBaseGrey u-tspace--8 desktop"><%= capitalize(result.type) %></p>
                         </div>
-                        <div class="grid-cell--col9 grid-cell--col12--mobile u-vspace--24 u-vspace--16--mobile">
+                        <div class="grid-cell--col8 grid-cell--col12--mobile">
                             <% description = result.description ? result.description : (result.content.substring(0, 200) + "...") %>
                             <h2><a href="<%= result.url %>" class="title is-subtitle u-linkDocsGreen"><%= highlight(capitalize(result.title), searchWords) %></a></h2>
-                            <p class="text is-regular is-caption is-txtSoftGrey"><%= highlight(description, searchWords) %></p>
+                            <p class="text is-caption is-txtSoftGrey"><%= highlight(description, searchWords) %></p>
                         </div>
                     </div>
                 </li>
