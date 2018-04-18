@@ -230,13 +230,13 @@ appendUIBox();
 
 /* DATA OBSERVATORY */
     function getElements(h3) {
-        var chumarros = [];
+        var elements = [];
         var element = h3.nextElementSibling;
         while (element && element.tagName !== 'H3') {
-            chumarros.push(element);
+            elements.push(element);
             element = element.nextElementSibling;
         }
-        return chumarros;
+        return elements;
     }
 
     function generateElement(text, elements) {
