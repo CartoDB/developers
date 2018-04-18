@@ -1,3 +1,23 @@
+# Responsive must-haves
+
+- [ ] Main menu
+
+- [ ] Hide:
+
+    - home menu
+    - breadcrumb menu
+    - sticky header
+
+- [ ] Footer
+
+- [ ]  Header layout
+
+    - Overview
+
+- [ ] Container layout
+
+- [ ] Sidebar positioning
+
 # Main points
 
 - [ ] Add alt images as caption images
