@@ -1,5 +1,7 @@
 # Main points
 
+- [ ] Add alt images as caption images
+
 - [x] Refactor CARTOFrames slug to `cartoframes`
 
 - [x] Update CARTOFrames branch to `documentation`
@@ -73,8 +75,6 @@
 - [x] Some kind of basic format for tables
 
 - [ ] A basic footer with the main links
-
-- [ ] Add alt images as caption images
 
 
 # CARTO.js ---
