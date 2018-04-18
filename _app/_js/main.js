@@ -33,7 +33,6 @@ $(document).ready(function () {
         if($(hash)){
             window.scrollTo({
                 top: $(hash).offset().top - 80,
-                behavior: "smooth"
             });
         }
         history.replaceState(null, null, hash);
