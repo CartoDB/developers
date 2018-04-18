@@ -420,7 +420,7 @@ module.exports = function (grunt) {
   'mapsapidoc',
   'mobilesdkdoc',
   'onpremisedoc',
-  // 'onpremiseprivatedoc',
+  'onpremiseprivatedoc',
   'pythonsdkdoc',
   'sqlapidoc',
   'torquejsdoc',
