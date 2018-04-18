@@ -13,6 +13,12 @@
   &:not(.fixed-top){
     max-width: unset;
   }
+  @media (max-width: $layout-mobile) {
+    li > ul {
+      display: none;
+    }
+    padding: 0 20px;
+  }
 }
 
 .fixed-top{

@@ -7,6 +7,12 @@
 }
 .headerTechnology .u-wideMargin {
   margin-left: calc(16.6667% + 32px);
+  @media (max-width: $layout-mobile) {
+    margin-right: 20px;
+    margin-left: 20px;
+    max-width: 100%;
+    padding: 12px 0;
+  }
 }
 
 .breadcrumbTechnology-item {
@@ -37,10 +43,17 @@
 
   .stickyBar-left {
     display: flex;
+    @media (max-width: $layout-mobile) {
+
+      img {
+        display: none;
+      }
+    }
     .stickyBar-left--inner {
       margin-top: -4px;
     }
     .stickyBar-list {
+      display: flex;
       margin-top: -5px;
       margin-bottom: -13px;
     }
@@ -50,6 +63,9 @@
   }
   .stickyBar-list {
     display: flex;
+    @media (max-width: $layout-mobile) {
+      display: none;
+    }
   }
   &.Navbar--fixed.is-active {
     display: flex;

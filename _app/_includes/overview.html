@@ -3,7 +3,7 @@
 
 <section class="Section">
    <div class="grid container u-wideMargin--big">
-      <div class="grid-cell grid-cell--col10 intro-tech">
+      <div class="grid-cell grid-cell--col10 grid-cell--col12--mobile intro-tech">
         <h2 class="title is-subheader u-vspace--8">What is {{ tech_info.overview_name }}?</h2>
         {% for paragraph in tech_info.overview_text %}
         {{ paragraph | liquify | markdownify }}
@@ -59,7 +59,7 @@
 {% if tech_info.reference %}
 <section class="Section is-BorderTop">
    <div class="grid container u-wideMargin--big">
-      <div class="grid-cell grid-cell--col5">
+      <div class="grid-cell grid-cell--col5 grid-cell--col12--mobile">
         {% if tech == 'data-observatory' %}
           <h2 class="title is-subheader u-vspace--8">Catalog</h2>
           <p class="text is-body is-txtBaseGrey u-vspace--32">Browse the Catalog documentation to search for specific {{ tech_info.overview_name }} methods, arguments, and sample code that can be used to build your applications.</p>
@@ -78,7 +78,7 @@
       </div>
       <div class="grid-cell grid-cell--col1">
       </div>
-      <div class="grid-cell grid-cell--col6 overview-rerferenceAsset">
+      <div class="grid-cell grid-cell--col6 grid-cell--col12--mobile  overview-rerferenceAsset">
         {% capture item_section %} {% include_absolute img/assets/{{tech_info.slug}}/reference.md %}{% endcapture %}
         {{ item_section | liquify | markdownify }}
       </div>
@@ -91,14 +91,14 @@
 {% if tech_info.examples %}
 <section class="Section is-BorderTop">
   <div class="grid container u-wideMargin--big">
-      <div class="grid-cell grid-cell--col9">
+      <div class="grid-cell grid-cell--col9  grid-cell--col12--mobile ">
         <h2 class="title is-subheader u-vspace--8">Examples</h2>
         <p class="text is-body is-txtBaseGrey u-vspace--32">Play with <a href="{{site.baseurl}}/{{tech}}/examples/">real examples</a> and learn by doing.</p>
       </div>
   </div>
   {% if tech == 'python-sdk' or tech == 'cartoframes' %}
     <div class="grid container u-wideMargin--big js-tabs-overviewExamples">
-      <div class="grid-cell grid-cell--col9">
+      <div class="grid-cell grid-cell--col9  grid-cell--col12--mobile">
           {% assign examples_list =  site.data.tech._data.examples.categories | first %}
 
           {% for example in examples_list.samples | limit: 3 %}
@@ -108,7 +108,7 @@
         </div>
         {% endfor %}
       </div>
-        <ul class="grid-cell grid-cell--col3">
+        <ul class="grid-cell grid-cell--col3  grid-cell--col12--mobile ">
           {% for example in examples_list.samples | limit: 3%}
           <li class="u-vspace--12 tab-overviewExamples"><a class="title is-caption is-regular" href="#tab-example-{{forloop.index}}">{{example.title}}</a></li>
           {% endfor %}

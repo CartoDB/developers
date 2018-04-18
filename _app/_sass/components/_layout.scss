@@ -306,6 +306,9 @@ color:$docs-green;
 .container--dc {
   margin: 0;
   padding: 0;
+  @media (max-width: $layout-mobile) {
+    padding: 0 20px;
+  }
 }
 
 .hide {

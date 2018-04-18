@@ -3,7 +3,7 @@
 {% assign tag = tags[3] %}
 {% assign parent_sidebar = include.sidebar_data | filter_sidebar: 2 %}
 
-<div class="grid-cell grid-cell--col2 sidebar desktopTablet is-bgSoftGrey js-sidebar">
+<div class="grid-cell grid-cell--col2 sidebar grid-cell--col12--mobile is-bgSoftGrey js-sidebar">
     <ul class="grid-cell--col2 sidebar scrollable-sidebar js-sidebar-inner">
         {% for ps in parent_sidebar %}
         <li class="title">{{ ps | upcase }}</li>
@@ -21,7 +21,7 @@
     </ul>
 </div>
 {% else %}
-<div class="grid-cell grid-cell--col2 sidebar desktopTablet is-bgSoftGrey js-sidebar">
+<div class="grid-cell grid-cell--col2 sidebar grid-cell--col12--mobile is-bgSoftGrey js-sidebar">
     <ul class="grid-cell--col2 scrollable-sidebar js-sidebar-inner">
         {% for item in include.sidebar_data %}
         {% assign item_slug = item.location | get_guide_slug %}
