@@ -11,6 +11,13 @@
 .Navbar-inner {
   justify-content: space-between;
 }
+
+.Navbar-collapse {
+  @media (max-width: $layout-mobile) {
+    display: flex;
+    margin-bottom: -13px;
+  }
+}
 /* End fixes mobile navbar*/
 
 
@@ -91,6 +98,12 @@
 
 .Navbar-DC.u-wideMargin {
   margin-left: calc(16.6667% + 32px);
+  @media (max-width: $layout-mobile) {
+    margin-right: 20px;
+    margin-left: 20px;
+    max-width: 100%;
+    padding: 12px 0;
+  }
 }
 
 

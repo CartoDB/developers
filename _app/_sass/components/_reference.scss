@@ -30,8 +30,8 @@
 
 .content-reference,
 .sidebar-nav {
-	@media (max-width: $layout-tablet) {
-		padding: 0 12px;
+	@media (max-width: $layout-mobile) {
+		padding: 0 20px;
 	}
 
 	@media (max-width: $layout-mobile) {

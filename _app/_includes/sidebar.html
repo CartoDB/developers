@@ -2,7 +2,7 @@
 {% assign tags = page.url | split: "/" %}
 {% assign tag = tags[3] %}
 
-<div class="grid-cell grid-cell--col2 sidebar desktopTablet is-bgSoftGrey js-sidebar">
+<div class="grid-cell grid-cell--col2 sidebar grid-cell--col12--mobile is-bgSoftGrey js-sidebar">
     <ul class="grid-cell--col2 sidebar scrollable-sidebar js-sidebar-inner">
         {% for item in include.sidebar_data %}
             {% if item.location contains tag %}
@@ -17,7 +17,7 @@
     </ul>
 </div>
 {% else %}
-<div class="grid-cell grid-cell--col2 sidebar desktopTablet is-bgSoftGrey js-sidebar">
+<div class="grid-cell grid-cell--col2 sidebar grid-cell--col12--mobile is-bgSoftGrey js-sidebar">
     <ul class="grid-cell--col2 scrollable-sidebar js-sidebar-inner">
         {% for item in include.sidebar_data %}
         {% assign item_slug = item.location | get_guide_slug %}
