@@ -204,8 +204,7 @@ $(document).ready(function () {
 document.querySelectorAll('.content-guide img').forEach(function(image) {
     if (image.alt) {
         var captionElement = document.createElement('figcaption');
-        captionElement.innerText = 'Figure: ' + image.alt;
-        captionElement.style.textAlign = 'center';
+        captionElement.innerText = image.alt;
         image.parentElement.appendChild(captionElement);
     }
 });
