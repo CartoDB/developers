@@ -218,6 +218,7 @@
 
 .content-reference {
 	overflow: hidden;
+	transition: height .2s;
 }
 .content-reference.wrapped {
 	height: 0;
