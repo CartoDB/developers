@@ -25,8 +25,7 @@
 	                  </li>
 	              {% endfor %}
 	            {% else %}
-
-	              {% if site.data[include.tech]._data.sidebar_guides %}
+	            {% if site.data[include.tech]._data.sidebar_guides %}
 	              {% assign first_guide_path = site.data[include.tech]._data.sidebar_guides.first.location | get_guide_slug | remove: '.md' %}
 	              {% assign g_tag = include.tech | prepend: '/' | append: '/guides/' %}
 	              <li class="u-rspace--24 {% if page.url contains g_tag %}is-currentBlack{% endif %}">
@@ -36,7 +35,7 @@
 	            {% endif %}
 
 	            <!-- REFERENCE TAB -->
-	            {% if site.data[include.tech]._data.sidebar_reference or include.tech == 'auth-api' or include.tech == 'carto-vl'%}
+	            {% if tech_info.reference %}
 	            {% assign r_tag = include.tech | prepend: '/' | append: '/reference/' %}
 	            <li class="u-rspace--24 {% if page.url contains r_tag %}is-currentBlack{%endif%}">
 	              <a href="{{site.baseurl}}/{{include.tech}}/reference/" class="title is-small is-regular is-colored">Reference</a>

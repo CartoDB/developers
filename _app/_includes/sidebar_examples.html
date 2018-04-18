@@ -1,4 +1,4 @@
-<ul class="grid-cell grid-cell--col2 sidebar desktopTablet is-bgSoftGrey" id="js-exampletabs">
+<ul class="grid-cell grid-cell--col2 sidebar grid-cell--col12--mobile is-bgSoftGrey" id="js-exampletabs">
     {% for category in categories %}
         {% assign examples =  include.examples | where: 'title' , category | first %}
         {% if examples.samples %}
