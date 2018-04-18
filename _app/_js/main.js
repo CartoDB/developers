@@ -227,31 +227,24 @@ $(document).ready(function () {
         el: $('.js-stickyBar')[0],
         $header: $('.js-Header')[0]
     })
-    function getChumarros(h3) {
-        var chumarros = [];
+
+/* DATA OBSERVATORY */
+    function getElements(h3) {
+        var elements = [];
         var element = h3.nextElementSibling;
         while (element && element.tagName !== 'H3') {
-            chumarros.push(element);
+            elements.push(element);
             element = element.nextElementSibling;
         }
-        return chumarros;
+        return elements;
     }
 
-    function generateCollapsableThing(text, chumarros) {
-        return `
-            <h4 id="${text}" class="reference-collapsed" style="padding:12px">${text}</h4>
-            <div class="content-reference" style="border: 1px solid red; width:100%">
-                ${chumarros.map(e => e.outerHTML).join('\n')}
-            </div>
-        `;
-    }
-
-    function generateElement(text, chumarros){
+    function generateElement(text, elements) {
         var wrapper = document.createElement('div');
         wrapper.style.background = '#F9F9F9';
-        wrapper.style.width = '100%';  
+        wrapper.style.width = '100%';
         wrapper.style.overflow = 'hidden';
-        wrapper.style.marginBottom= '12px';
+        wrapper.style.marginBottom = '12px';
 
         var title = document.createElement('h4');
         title.id = text;
@@ -261,34 +254,36 @@ $(document).ready(function () {
         title.style.cursor = 'pointer';
         title.innerText = text;
         title.style.fontSize = '15px';
-        
+
 
         var content = document.createElement('div');
         content.classList.add('content-reference');
         content.classList.add('wrapped');
         content.style.width = '100%';
-        content.style.height = '0';
-        
+
         content.style.borderTop = '1px solid #EEEEEE';
 
-        content.innerHTML = chumarros.map(e => e.outerHTML).join('\n');
+        content.innerHTML = elements.map(function (e) {
+            return e.outerHTML;
+        }).join('\n');
 
-        title.onclick = function(){
+        title.onclick = function () {
             $(content).toggleClass('wrapped');
         }
 
         wrapper.appendChild(title);
         wrapper.appendChild(content);
-        
+
         return wrapper;
     }
 
-    /* DATA OBSERVATORY */
     var h3Element = document.querySelectorAll('.js-data-observatory .content-guide h3')
-        .forEach(element => {
-            var chumarros = getChumarros(element);
-            chumarros.forEach(element => element.remove());
-            var newElement = generateElement(element.innerText, chumarros);
+        .forEach(function (element) {
+            var elements = getElements(element);
+            elements.forEach(function (element) {
+                element.remove();
+            });
+            var newElement = generateElement(element.innerText, elements);
             $(element).replaceWith(newElement);
         });
 

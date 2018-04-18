@@ -102,6 +102,7 @@ PLATFORMS
 DEPENDENCIES
   html-proofer
   jekyll
+  jekyll-avatar
   jekyll-gist
   jekyll-paginate
   jekyll-redirect-from
