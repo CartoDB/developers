@@ -18,9 +18,7 @@ title: "Data Observatory - Reference API"
         <div class="grid">
           <div class="grid-cell grid-cell--noPadding grid-cell--col12 grid-cell--col12--tablet  u-vspace--32">
             {% for item in site.data['data-observatory']._data.sidebar_reference %}
-                {% capture item_section %}
-                  {% include_absolute data-observatory/_includes/reference/imported_content/{{item.filename}} %}
-                {% endcapture %}
+                {% capture item_section %}{% include_absolute data-observatory/_includes/reference/imported_content/{{item.filename}} %}{% endcapture %}
                 {{ item_section | liquify | markdownify }}
             {% endfor %}
           </div>
