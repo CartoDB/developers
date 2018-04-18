@@ -14,6 +14,7 @@
 }
 
 .content-reference {
+	background: red;
 	padding: 0 32px;
 	width: 60%;
 	margin-bottom: 12px;
@@ -210,4 +211,14 @@
 .content-reference h5 {
 	margin-top: 24px;
 	margin-bottom: 12px;
+}
+
+
+// Custom styles for data observatory section
+
+.content-reference {
+	overflow: hidden;
+}
+.content-reference.wrapped {
+	height: 0;
 }
