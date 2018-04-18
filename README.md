@@ -1,4 +1,4 @@
-# Full Reference API
+# Developers
 
 ## Develop
 
@@ -76,4 +76,4 @@ grunt doc
 grunt serve
 ```
 
-A tab in your browser will open, go to [http://localhost:9000/full-reference-api/](http://localhost:9000/full-reference-api), it will track changes to rebuild and reload your browser so you can see your modifications.
+A tab in your browser will open, go to [http://localhost:9000/developers/](http://localhost:9000/developers), it will track changes to rebuild and reload your browser so you can see your modifications.
