@@ -14,7 +14,6 @@
 }
 
 .content-reference {
-	background: red;
 	padding: 0 32px;
 	width: 60%;
 	margin-bottom: 12px;
@@ -215,11 +214,24 @@
 
 
 // Custom styles for data observatory section
+.js-data-observatory{
+	.content-reference.wrapped {
+		height: 0;
+	}
 
-.content-reference {
-	overflow: hidden;
-	transition: height .2s;
+	.content-reference p, .sidebar-nav p {
+		width: 100%;
+		margin: 12px 0;
+		text-align: justify;
+	}
+
+	.content-reference table {
+		width: 100%;
+
+		td {
+			background: white;
+		}
+	}
+
 }
-.content-reference.wrapped {
-	height: 0;
-}
+
