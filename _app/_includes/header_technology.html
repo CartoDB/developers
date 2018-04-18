@@ -30,7 +30,7 @@
             
             <!-- GUIDES TAB -->
             {% if include.tech == 'on-premises' %}
-              {% assign guide_sidebars = site.data[include.tech]._data.sidebar_guides | filter_sidebar: 3 %}
+              {% assign guide_sidebars = site.data[include.tech]._data.sidebar_guides | filter_sidebar: 2 %}
               {% for guide_sidebar in guide_sidebars %}
                   {% assign first_guide = site.data[include.tech]._data.sidebar_guides | where_exp: "item", "item.location contains guide_sidebar" | first  %}
                   {% assign first_guide_path = first_guide['location'] | remove: '.md' %}
@@ -54,7 +54,7 @@
             {% if site.data[include.tech]._data.sidebar_reference or include.tech == 'auth-api' or include.tech == 'carto-vl'%}
             {% assign r_tag = include.tech | prepend: '/' | append: '/reference/' %}
             <li class="Navbar-item {% if page.url contains r_tag %}is-currentBlack{%endif%}">
-              <a href="{{site.baseurl}}/{{include.tech}}/reference/" class="Navbar-link title is-caption is-regular is-colored">{% if tech == 'data-observatory' %}Catalog{% else %}Reference{% endif %}</a>
+              <a href="{{site.baseurl}}/{{include.tech}}/reference/" class="Navbar-link title is-caption is-regular is-colored">Reference</a>
             </li>
             {% endif %}
 

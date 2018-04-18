@@ -39,7 +39,7 @@
 	            {% if site.data[include.tech]._data.sidebar_reference or include.tech == 'auth-api' or include.tech == 'carto-vl'%}
 	            {% assign r_tag = include.tech | prepend: '/' | append: '/reference/' %}
 	            <li class="u-rspace--24 {% if page.url contains r_tag %}is-currentBlack{%endif%}">
-	              <a href="{{site.baseurl}}/{{include.tech}}/reference/" class="title is-small is-regular is-colored">{% if tech == 'data-observatory' %}Catalog{% else %}Reference{% endif %}</a>
+	              <a href="{{site.baseurl}}/{{include.tech}}/reference/" class="title is-small is-regular is-colored">Reference</a>
 	            </li>
 	            {% endif %}
 

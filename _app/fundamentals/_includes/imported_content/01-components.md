@@ -8,7 +8,7 @@ All the SDKs, APIs and the basic services (map rendering and data management) CA
 
 ### Libraries
 
-Our SDKs provide some degree of abstraction around our APIs. Some are generic frameworks that make it easier to develop geospatial applications on a given language, such as our JavaScript SDK: [CARTO.js]({{site.baseurl}}/carto-js/). Others are specifically designed to get the most out of CARTO in a specific domain, such as [CARTOFrames]({{site.baseurl}}/cartoframes/), our data science kit for Python.
+Our SDKs provide some degree of abstraction around our APIs. Some are generic frameworks that make it easier to develop geospatial applications on a given language, such as our JavaScript SDK: [CARTO.js]({{site.baseurl}}/carto-js/). Others are specifically designed to get the most out of CARTO in a specific domain, such as [CARTOframes]({{site.baseurl}}/cartoframes/), our data science kit for Python.
 
 ### APIs
 

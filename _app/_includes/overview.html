@@ -3,7 +3,7 @@
 
 <section class="Section">
    <div class="grid container u-wideMargin--big">
-      <div class="grid-cell grid-cell--col10 grid-cell--col12--mobile intro-tech">
+      <div class="grid-cell grid-cell--col10 intro-tech">
         <h2 class="title is-subheader u-vspace--8">What is {{ tech_info.overview_name }}?</h2>
         {% for paragraph in tech_info.overview_text %}
         {{ paragraph | liquify | markdownify }}
@@ -16,7 +16,7 @@
 {% if tech_info.guide %}
 <section class="Section is-BorderTop">
    <div class="grid container u-wideMargin--big">
-      <div class="grid-cell grid-cell--col10">
+      <div class="grid-cell grid-cell--col10 grid-cell--col12--mobile">
         <h2 class="title is-subheader u-vspace--8">Guides</h2>
         <p class="text is-body is-txtBaseGrey u-vspace--32">Quick reference guides for learning how to use {{ tech_info.overview_name }} features.</p>
       </div>
@@ -60,25 +60,16 @@
 <section class="Section is-BorderTop">
    <div class="grid container u-wideMargin--big">
       <div class="grid-cell grid-cell--col5 grid-cell--col12--mobile">
-        {% if tech == 'data-observatory' %}
-          <h2 class="title is-subheader u-vspace--8">Catalog</h2>
-          <p class="text is-body is-txtBaseGrey u-vspace--32">Browse the Catalog documentation to search for specific {{ tech_info.overview_name }} methods, arguments, and sample code that can be used to build your applications.</p>
-          <a href="{{site.baseurl}}/{{tech}}/reference/" target="_blank" class="buttonLink is-Green u-tspace--24">
-            <svg width="8px" height="7px" viewBox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><path class="buttonLink-media" d="M1.52245273,3.04854764 L3.68776506,0.883235307 C3.88225492,0.688745449 3.88821988,0.353713791 3.68525771,0.15075162 C3.4882313,-0.0462747862 3.15435142,-0.053333131 2.95277402,0.148244267 L0.147793654,2.95322464 C0.0109867585,3.09003153 -0.0325396573,3.29637729 0.0243152648,3.47738142 C-0.0325396573,3.65838554 0.0109867585,3.8647313 0.147793654,4.00153819 L2.95277402,6.80651857 C3.15435142,7.00809596 3.4882313,7.00103762 3.68525771,6.80401121 C3.88821988,6.60104904 3.88225492,6.26601738 3.68776506,6.07152753 L1.70421948,4.08798194 L7.99996393,4.08798194 L7.99996393,3.04854764 L1.52245273,3.04854764 Z" id="Combined-Shape" fill="#80D100" transform="translate(3.999982, 3.477381) scale(-1, 1) translate(-3.999982, -3.477381) "></path></g></svg>
-            Check catalog
-          </a>
-        {% else %}
           <h2 class="title is-subheader u-vspace--8">Reference</h2>
           <p class="text is-body is-txtBaseGrey u-vspace--32">Browse the interactive API documentation to search for specific {{ tech_info.overview_name }} methods, arguments, and sample code that can be used to build your applications.</p>
           <a href="{{site.baseurl}}/{{tech}}/reference/" target="_blank" class="buttonLink is-Green u-tspace--24">
             <svg width="8px" height="7px" viewBox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><path class="buttonLink-media" d="M1.52245273,3.04854764 L3.68776506,0.883235307 C3.88225492,0.688745449 3.88821988,0.353713791 3.68525771,0.15075162 C3.4882313,-0.0462747862 3.15435142,-0.053333131 2.95277402,0.148244267 L0.147793654,2.95322464 C0.0109867585,3.09003153 -0.0325396573,3.29637729 0.0243152648,3.47738142 C-0.0325396573,3.65838554 0.0109867585,3.8647313 0.147793654,4.00153819 L2.95277402,6.80651857 C3.15435142,7.00809596 3.4882313,7.00103762 3.68525771,6.80401121 C3.88821988,6.60104904 3.88225492,6.26601738 3.68776506,6.07152753 L1.70421948,4.08798194 L7.99996393,4.08798194 L7.99996393,3.04854764 L1.52245273,3.04854764 Z" id="Combined-Shape" fill="#80D100" transform="translate(3.999982, 3.477381) scale(-1, 1) translate(-3.999982, -3.477381) "></path></g></svg>
             Check Full Reference API
           </a>
-        {% endif %}
       </div>
       <div class="grid-cell grid-cell--col1">
       </div>
-      <div class="grid-cell grid-cell--col6 grid-cell--col12--mobile  overview-rerferenceAsset">
+      <div class="grid-cell--col6 grid-cell--col12--mobile overview-rerferenceAsset perfect-scrollbar">
         {% capture item_section %} {% include_absolute img/assets/{{tech_info.slug}}/reference.md %}{% endcapture %}
         {{ item_section | liquify | markdownify }}
       </div>
@@ -91,24 +82,23 @@
 {% if tech_info.examples %}
 <section class="Section is-BorderTop">
   <div class="grid container u-wideMargin--big">
-      <div class="grid-cell grid-cell--col9  grid-cell--col12--mobile ">
+      <div class="grid-cell grid-cell--col9 grid-cell--col12--mobile">
         <h2 class="title is-subheader u-vspace--8">Examples</h2>
         <p class="text is-body is-txtBaseGrey u-vspace--32">Play with <a href="{{site.baseurl}}/{{tech}}/examples/">real examples</a> and learn by doing.</p>
       </div>
   </div>
   {% if tech == 'python-sdk' or tech == 'cartoframes' %}
     <div class="grid container u-wideMargin--big js-tabs-overviewExamples">
-      <div class="grid-cell grid-cell--col9  grid-cell--col12--mobile">
-          {% assign examples_list =  site.data.tech._data.examples.categories | first %}
-
+      <div class="grid-cell grid-cell--col9 grid-cell--col12--mobile only-code-example">
+          {% assign examples_list =  site.data[tech]._data.examples.categories | first %}
           {% for example in examples_list.samples | limit: 3 %}
-        <div class="exampleCode-examples" id="tab-example-{{forloop.index}}">
+        <div class="exampleCode-overview" id="tab-example-{{forloop.index}}">
           {% capture example_block %}{% include_absolute {{tech}}/_includes/examples/imported_content/{{example.file}} %}{% endcapture %}
           {{ example_block | liquify | markdownify }}
         </div>
         {% endfor %}
       </div>
-        <ul class="grid-cell grid-cell--col3  grid-cell--col12--mobile ">
+        <ul class="grid-cell grid-cell--col3 grid-cell--col12--mobile">
           {% for example in examples_list.samples | limit: 3%}
           <li class="u-vspace--12 tab-overviewExamples"><a class="title is-caption is-regular" href="#tab-example-{{forloop.index}}">{{example.title}}</a></li>
           {% endfor %}
@@ -125,7 +115,7 @@
       {% endif %}
       
         <iframe src="{{site.baseurl}}/{{tech}}/examples/maps/{{ example }}" width="100%" height="530" frameborder="0" clasS="exampleiFrame-overview"></iframe>
-        <div class="exampleCode-overview">
+        <div class="exampleCode-overview perfect-scrollbar">
 {% highlight html linenos %}
 {% include_absolute {{tech}}/_includes/examples/{{example}} %}
 {% endhighlight %}
@@ -160,7 +150,7 @@
         </a>
       </li>
       <li class="grid-cell grid-cell--col4 grid-cell--col12--mobile u-vspace--24">
-        <a href="{{site.baseurl}}/{{tech}}/support/contribution/" class="box-text box-textLink">
+        <a href="{{site.baseurl}}/{{tech}}/support/contribute/" class="box-text box-textLink">
           <div class="u-flex">
             <img src="{{site.baseurl}}/img/icon-contribution.svg" class="u-rspace--16">
             <div>

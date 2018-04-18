@@ -104,6 +104,9 @@ header .Navbar .Navbar-link {
 .menu-subhome li {
   padding-bottom: 12px;
   margin-right: 40px;
+  @media (max-width: $layout-mobile) {
+    margin-right: 24px;
+  }
 }
 
 .is-currentGreen {
@@ -330,4 +333,11 @@ color:$docs-green;
 
 a#carto-vl {
   display: none;
+}
+
+.perfect-scrollbar,
+.exampleCode-overview {
+    position: relative;
+		margin: 0;
+		overflow: scroll;
 }

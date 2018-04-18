@@ -5,7 +5,7 @@ permalink: '/cartojs/guides/quickstart/'
 
 ## Quickstart Guide
 
-Welcome to the CARTO.js internal release documentation. CARTO.js is a JavaScript library that enables you to create custom location intelligence applications that leverage the power of the **[CARTO Engine](https://carto.com/pricing/engine/)** ecosystem.
+Welcome to the CARTO.js internal release documentation. CARTO.js is a JavaScript library that enables you to create custom Location Intelligence applications that leverage the power of the **[CARTO Engine](https://carto.com/pricing/engine/)** ecosystem.
 
 ### About this Guide
 

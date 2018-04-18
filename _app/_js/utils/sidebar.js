@@ -214,7 +214,9 @@ if(isGuide() || isSupport() || isOverview()){
     addClassByText("Note:", "Content-note");
     addClassByText("Warning:", "Content-warning");
     addClassByText("Warning:", "Content-alert");
-    addSubelementsSideBar();
+    if(!isOverview()) {
+        addSubelementsSideBar();
+    }
 }
 
 //Examples selected item

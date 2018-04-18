@@ -8,13 +8,13 @@ Below, you’ll find tips to help you get up and running according to different 
 
 |If you need to...|Consider using these APIs directly|or via these SDKs|
 |---|---|---|
-|Prepare and upload your data to CARTO|[Import API]({{site.baseurl}}/import-api/guides/quickstart/), [SQL API]({{site.baseurl}}/sql-api/)|[CARTOFrames]({{site.baseurl}}/cartoframes/), [Python SDK]({{site.baseurl}}/python-sdk/guides/import_api/)|
-|Analyze your data|[SQL API]({{site.baseurl}}/sql-api/)|[CARTOFrames]({{site.baseurl}}/cartoframes/), [Python SDK]({{site.baseurl}}/python-sdk/)|
-|Visualize your data|[Maps API]({{site.baseurl}}/maps-api/)|[CARTO.js]({{site.baseurl}}/carto-js/), [CARTOFrames]({{site.baseurl}}/cartoframes/)|
+|Prepare and upload your data to CARTO|[Import API]({{site.baseurl}}/import-api/guides/quickstart/), [SQL API]({{site.baseurl}}/sql-api/)|[CARTOframes]({{site.baseurl}}/cartoframes/), [Python SDK]({{site.baseurl}}/python-sdk/guides/import_api/)|
+|Analyze your data|[SQL API]({{site.baseurl}}/sql-api/)|[CARTOframes]({{site.baseurl}}/cartoframes/), [Python SDK]({{site.baseurl}}/python-sdk/)|
+|Visualize your data|[Maps API]({{site.baseurl}}/maps-api/)|[CARTO.js]({{site.baseurl}}/carto-js/), [CARTOframes]({{site.baseurl}}/cartoframes/)|
 |Visualize your data with animations|[Maps API]({{site.baseurl}}/maps-api/)|[CARTO.js]({{site.baseurl}}/carto-js/), [Torque.js]({{site.baseurl}}/torque-js/)|
 |Build a mobile app|[Maps API]({{site.baseurl}}/maps-api/), [SQL API]({{site.baseurl}}/sql-api/)|[Mobile SDK]({{site.baseurl}}/mobile-sdk/)|
 |Manage your own infrastructure|[SQL API]({{site.baseurl}}/sql-api/), [Import API]({{site.baseurl}}/import-api/)|[On-Premises]({{site.baseurl}}/on-premises/)|
-|Enrich your data|[Data Observatory]({{site.baseurl}}/data-observatory/), [SQL API]({{site.baseurl}}/sql-api/), [Data Services API]({{site.baseurl}}/data-services-api/)|[CARTOFrames]({{site.baseurl}}/cartoframes/), [Python SDK]({{site.baseurl}}/python-sdk/)|
+|Enrich your data|[Data Observatory]({{site.baseurl}}/data-observatory/), [SQL API]({{site.baseurl}}/sql-api/), [Data Services API]({{site.baseurl}}/data-services-api/)|[CARTOframes]({{site.baseurl}}/cartoframes/), [Python SDK]({{site.baseurl}}/python-sdk/)|
 
 **Note:** The [Auth API]({{site.baseurl}}/auth-api/) is a fundamental component regardless of your needs. Learn the [basics about authorization]({{site.baseurl}}/fundamentals/authorization/) to understand how it works in the context of the CARTO platform.
 
@@ -27,7 +27,7 @@ The different components of the CARTO platform are built with the purpose of hel
 
 Our [Import API]({{site.baseurl}}/import-api/) is the easiest way to get data uploaded to CARTO's PostgreSQL database. Connecting [local]({{site.baseurl}}/import-api/guides/standard-tables/) or [remote]({{site.baseurl}}/import-api/guides/sync-tables/) files, as well as other data sources, is trivial with this API. For more complex scenarios, our [SQL API]({{site.baseurl}}/sql-api/), normally used for data transformation and analysis, can be used instead for extra flexibility.
 
-Other interesting, higher-level ways of uploading data to CARTO include using [CARTOFrames]({{site.baseurl}}/cartoframes/), our [Python SDK]({{site.baseurl}}/python-sdk/guides/import_api/) or our [database connectors]({{site.baseurl}}/import-api/guides/database-connectors/).
+Other interesting, higher-level ways of uploading data to CARTO include using [CARTOframes]({{site.baseurl}}/cartoframes/), our [Python SDK]({{site.baseurl}}/python-sdk/guides/import_api/) or our [database connectors]({{site.baseurl}}/import-api/guides/database-connectors/).
 
 #### Data analysis
 
