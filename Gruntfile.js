@@ -319,6 +319,7 @@ module.exports = function (grunt) {
         'shell:onpremise-remove',
         'copy:onpremise-copy',
         'string-replace:onpremise-img',
+        'string-replace:onpremise-img',
         'clean:onpremise-index',
         'clean:onpremise-postclone'
       ])
@@ -329,6 +330,7 @@ module.exports = function (grunt) {
         'shell:onpremise-convertformat',
         'shell:onpremise-remove',
         'copy:onpremise-copy',
+        'string-replace:onpremise-img',
         'string-replace:onpremise-img',
         'clean:onpremise-index',
         'clean:onpremise-postclone'
