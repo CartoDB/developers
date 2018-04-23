@@ -148,6 +148,10 @@ module.exports = {
             src  : ['**/*.md'],
             dest : '_app/on-premises/_data/sidebar_guides.yml',
             cwd  : '_app/on-premises/_includes/guides/imported_content/'
+        },{
+            src  : ['**/*.md'],
+            dest : '_app/on-premises/_data/sidebar_support.yml',
+            cwd  : '_app/on-premises/_includes/support/imported_content/'
         }]
     }
 }
