@@ -149,7 +149,7 @@
           </div>
         </a>
       </li>
-      {% unless tech_info.slug == 'on-premises' %}
+      {% unless tech_info.slug == 'on-premises' or tech_info.slug == 'on-premises-private' %}
       <li class="grid-cell grid-cell--col4 grid-cell--col12--mobile u-vspace--24">
         <a href="{{site.baseurl}}/{{tech}}/support/contribute/" class="box-text box-textLink">
           <div class="u-flex">
