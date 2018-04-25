@@ -25,8 +25,9 @@
             <!-- DESCRIPTION -->
             {% include reference/description.html desc = include.item.description.children %}
 
-                        <!--TYPE -->
-                        <h5>Type</h5><code>{{item.kind}}</code>
+            <!--TYPE -->
+            <h5>Type</h5>
+            <code>{{item.kind}}</code>
 
             <!-- PARAMS -->
             {% include reference/params.html params=include.item.params options=true %}

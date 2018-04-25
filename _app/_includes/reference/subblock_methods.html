@@ -11,7 +11,11 @@
 
     <div class="wrap-block">
         <div class="content-reference reference-block--title">
+            {% if include.item.kind == 'namespace' %}
+            <h3>Functions</h3>
+            {% else %}
             <h3>Methods</h3>
+            {% endif %}
         </div>
     </div>
 
