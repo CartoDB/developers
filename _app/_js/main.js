@@ -34,6 +34,9 @@ $(document).ready(function () {
             window.scrollTo({
                 top: $(hash).offset().top - 80,
             });
+            //If link has a collapsed block to be opened
+            $(".wrap-block").removeClass("is-active");
+            $(hash).closest('.wrap-block').addClass("is-active")
         }
         history.replaceState(null, null, hash);
         return false;
