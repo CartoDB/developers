@@ -50,7 +50,7 @@
   reference: true
   examples: true
   repository: https://github.com/CartoDB/carto-vl
-  section: Libraries
+  section: none
   priority: 99
 -
   slug: carto-js
