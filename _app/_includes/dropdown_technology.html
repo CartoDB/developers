@@ -12,7 +12,7 @@
         {%assign items = section.items | sort: "priority", "last" %}
         <ul class="grid u-vspace--10">
           {% for element in items %}
-            <li class="Dropdown-item text is-small grid-cell--col6"><a id="{{element.slug}}" href="{{ element.slug | append: '/' | prepend: '/' | prepend: site.baseurl}}" class="Dropdown-link text is-small u-linkDocsGreen {% if page.url contains element.slug %}is-active{% endif %}">{{ element.overview_name }}</a></li>
+            <li class="Dropdown-item text is-small grid-cell--col6"><a href="{{ element.slug | append: '/' | prepend: '/' | prepend: site.baseurl}}" class="Dropdown-link text is-small u-linkDocsGreen {% if page.url contains element.slug %}is-active{% endif %}">{{ element.overview_name }}</a></li>
           {% endfor %}
         </ul>
       {%endunless%}
