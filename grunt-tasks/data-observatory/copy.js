@@ -34,5 +34,5 @@ module.exports = {
 			cwd: 'dataobservatory-repo/docs/img',
 			src: '**/*.*',
 			dest: '<%= config.app %>/data-observatory/guides/img/'
-			}]
+		}]
 }
