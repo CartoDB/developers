@@ -31,7 +31,7 @@ module.exports = {
     },
     /* carto-vl config */
     'carto-vl': {
-      repo: 'git://github.com/CartoDB/renderer-prototype.git',
+      repo: 'git://github.com/CartoDB/carto-vl.git',
       folder: 'carto-vl',
       path: '/carto-vl',
       data: '/_data',

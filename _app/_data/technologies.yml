@@ -13,7 +13,7 @@
   support: true
   reference: true
   examples: false
-  repository: https://github.com/CartoDB/cartodb
+  repository: https://github.com/CartoDB/cartodb/tree/developer-center/docs/auth-api
   section: API
   priority: 1
 -
@@ -31,7 +31,7 @@
   support: true
   reference: true
   examples: true
-  repository: https://github.com/CartoDB/cartoframes 
+  repository: https://github.com/CartoDB/cartoframes/tree/documentation/docs
   section: Libraries
   priority: 3
 -
@@ -49,7 +49,7 @@
   support: true
   reference: true
   examples: true
-  repository: https://github.com/CartoDB/carto-vl
+  repository: https://github.com/CartoDB/carto-vl/tree/master/docs
   section: none
   priority: 99
 -
@@ -68,7 +68,7 @@
   support: true
   reference: true
   examples: true
-  repository: https://github.com/CartoDB/carto.js/tree/master
+  repository: https://github.com/CartoDB/carto.js/tree/master/docs
   section: Libraries
   priority: 1
 -
@@ -101,7 +101,7 @@
   support: true
   reference: true
   examples: false
-  repository: https://github.com/CartoDB/observatory-extension/tree/developer-center
+  repository: https://github.com/CartoDB/observatory-extension/tree/developer-center/docs
   priority: 1
 -
   slug: data-services-api
@@ -118,7 +118,7 @@
   support: true
   reference: true
   examples: false
-  repository: https://github.com/CartoDB/dataservices-api/tree/developer-center
+  repository: https://github.com/CartoDB/dataservices-api/tree/developer-center/docs
   section: API
   priority: 4
 -
@@ -154,7 +154,7 @@
   support: true
   reference: true
   examples: false
-  repository: https://github.com/CartoDB/Windshaft-cartodb/tree/developer-center
+  repository: https://github.com/CartoDB/Windshaft-cartodb/tree/developer-center/docs
   section: API
   priority: 5
 -
@@ -172,7 +172,7 @@
   support: true
   reference: true
   examples: false
-  repository: https://github.com/CartoDB/mobile-sdk
+  repository: https://github.com/CartoDB/mobile-sdk/tree/doc-refactor-tabs/docs
   section: Libraries
   priority: 5
 -
@@ -191,7 +191,7 @@
   support: true
   reference: false
   examples: false
-  repository: https://github.com/CartoDB/onpremises
+  repository: https://github.com/CartoDB/onpremises/tree/master/doc
   priority: 3
 -
   slug: python-sdk
@@ -208,7 +208,7 @@
   support: true
   reference: true
   examples: true
-  repository: https://github.com/CartoDB/carto-python/tree/developer-center
+  repository: https://github.com/CartoDB/carto-python/tree/dev-center-release/docs
   section: Libraries
   priority: 2
 -
@@ -226,7 +226,7 @@
   support: true
   reference: true
   examples: false
-  repository: https://github.com/CartoDB/CartoDB-SQL-API/developer-center
+  repository: https://github.com/CartoDB/CartoDB-SQL-API/tree/developer-center/docs
   section: API
   priority: 3
 -
@@ -258,6 +258,6 @@
   support: true
   reference: true
   examples: true
-  repository: https://github.com/CartoDB/torque/tree/developer-center
+  repository: https://github.com/CartoDB/torque/tree/developer-center/docs
   section: Libraries
   priority: 4
