@@ -6,7 +6,7 @@
   </div>
   <div class="example-map">
     <iframe id="example-{{ include.title | replace: ' ', '-' | replace: '/' , '-' | downcase }}-{{include.type}}-iframe" src="" width="100%" height="840" frameBorder="0" data-src="{{site.baseurl}}/{{tech}}/examples/maps/{{ include.file }}"></iframe>
-    <a class="js-buttons-template" target="_blank" href="{{ tech_info.repository }}/examples/{{include.file}}"></a>
+    <a class="js-buttons-template" target="_blank" href="{{ tech_info.repository_examples }}/{{tech_info.tag}}/examples/{{include.file}}"></a>
     </a>
   </div>
 

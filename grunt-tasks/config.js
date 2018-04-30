@@ -10,7 +10,7 @@ module.exports = {
       path: '/carto-js',
       data: '/_data',
       branch: 'master',
-      tag: 'v4.0.1'
+      tag: 'v4.0.2'
     },
     /* auth-api config */
     'auth-api': {
