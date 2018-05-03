@@ -9,8 +9,6 @@
   	<a class="title is-small is-bold u-ellipsis js-listElement" href="#{{id}}">{% if memberof_tag.description.size > 0 %}{{memberof_tag.description }}.{% endif %}{{include.item.name}}</a>
 </h5>
 
-
-
 {% assign item_events = "" %}
 {% assign item_events = include.item.tags | where: 'title', 'fires'%}
 {% assign events = items | where: 'kind', 'event' %}
@@ -40,7 +38,11 @@
     {% assign methods =  items | get_methods_cartovl: include.item %}
 {% endif %}
 {% if methods != empty %}
-    <h5 class="is-regular u-tspace--12 sidebar-category">Methods</h5>
+    {% if include.item.kind == 'namespace' %}
+        <h5 class="is-regular u-tspace--12 sidebar-category">Functions</h5>
+    {% else %}
+        <h5 class="is-regular u-tspace--12 sidebar-category">Methods</h5>
+    {% endif %}
     <ul class="sidebar-list u-ellipsis">
     {% for method in methods %}
         <!-- Format ID -->
