@@ -208,7 +208,7 @@
   overview: true
   guide: true
   support: true
-  reference: true
+  reference: false
   examples: true
   repository: https://github.com/CartoDB/carto-python/tree/dev-center-release/docs
   section: Libraries
