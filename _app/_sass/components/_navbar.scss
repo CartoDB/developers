@@ -85,8 +85,6 @@
 }
 .stickyBar-list {
   .search-form {
-    border: 1px solid #EEEEEE;
-    border-radius: 4px;
   }
   .search-icon {
     opacity: 1;
@@ -95,6 +93,10 @@
   .search-box{
     background: #fff;
     color: #2e3c43;
+    &:focus {
+      border: 1px solid #EEEEEE;
+      border-radius: 4px;
+    }
   }
 }
 
@@ -117,6 +119,7 @@
 
 .fucus-hide-with-animation{
   transform: scaleX(0);
+  opacity: 0;
   transition: all 300ms;
   pointer-events: none;
 }
