@@ -61,7 +61,7 @@
         <div class="console-block u-tspace--24 {% if method.examples == empty %}desktop{% endif %} reference-collapsed-example">
             {% if method.examples != empty %}
                 {% for example in method.examples %}
-                  {% include reference/example.html id=id example=example index=forloop.index %}
+                              {% if tech == 'carto-vl' %}                 {% include reference/example_tab.html id=id example=example index=forloop.index %}             {% else %}                 {% include reference/example.html id=id example=example index=forloop.index %}             {% endif %}
                 {% endfor %}
             {% endif %}
         </div>

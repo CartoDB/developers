@@ -45,7 +45,11 @@
 
             {% if include.item.examples != empty %}
             {% for example in include.item.examples %}
-                {% include reference/example.html id=id example=example index=forloop.index %}
+                {% if tech == 'carto-vl' %}
+                    {% include reference/example_tab.html id=id example=example index=forloop.index %}
+                {% else %}
+                    {% include reference/example.html id=id example=example index=forloop.index %}
+                {% endif %}
             {% endfor %}
             {% endif %}
 

@@ -1,0 +1,19 @@
+{% assign language = include.example.caption.children[0].children[0].value | get_example_language %}
+{% if language == 'string' %}
+<div class="js-tab-example js-tab-string tab-example">
+{% else %}
+<div class="js-tab-example js-tab-javascript tab-example is-active">
+{% endif %}
+<code class="example-title">Example</code>
+<code class="example-title">{{include.example.caption.children[0].children[0].value}}</code>
+
+<div id="{{include.id}}-{{forloop.index}}">
+	{% highlight javascript linenos %}
+	{{ include.example.description }}
+	{% endhighlight %}
+</div>
+
+<div class="example-clip clip" data-clipboard-target="#{{include.id}}-{{include.index}} code .code">
+	<span class="example-clipText title is-small is-txtWhite">CLICK TO COPY</span>
+</div>
+</div>

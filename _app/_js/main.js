@@ -7,14 +7,16 @@ $(document).ready(function () {
     /* NAVBAR and SCROLL */
     if (window.scrollY < 70) {
         $('.js-stickyBar').addClass('fixed-zero');
+        $('.js-tabs-lang').removeClass('is-fixed');
     } else if (window.scrollY > 320) {
         $('.js-stickyBar').removeClass('fixed-zero');
+        $('.js-tabs-lang').addClass('is-fixed');
     }
 
     if (window.location.hash && ($(window.location.hash).offset() != undefined)) {
         var offsetX = $(window.location.hash).offset().top
         var offsetY = $(window.location.hash).offset().left
-        window.scrollTo(offsetX, offsetY - 80)
+        window.scrollTo(offsetX, offsetY - 160)
     }
 
     /* Offset to Fixed Navbar */
@@ -22,9 +24,20 @@ $(document).ready(function () {
         window.scrollY > 250 ? $('.sidebar-nav').addClass('is-scrolled') : $('.sidebar-nav').removeClass('is-scrolled')
         if (window.scrollY < 250) {
             $('.js-stickyBar').addClass('fixed-zero');
+            $('.js-tabs-lang').removeClass('is-fixed')
         } else if (window.scrollY > 320) {
             $('.js-stickyBar').removeClass('fixed-zero');
+            $('.js-tabs-lang').addClass('is-fixed');
         }
+
+    });
+
+    $('.js-tabs-lang li').on('click', function(){
+        $('.js-tabs-lang li').removeClass('is-active');
+        $(this).addClass('is-active');
+        id = $(this).attr('id')
+        $('.js-tab-example').removeClass('is-active');
+        $('.js-tab-example.' + id).addClass('is-active');
     });
 
     $('a[href^="#"]').on("click", function (event) {
@@ -32,7 +45,7 @@ $(document).ready(function () {
         var hash = this.hash;
         if ($(hash)) {
             window.scrollTo({
-                top: $(hash).offset().top - 80,
+                top: $(hash).offset().top - 150,
             });
             //If link has a collapsed block to be opened
             $(".wrap-block").removeClass("is-active");
@@ -44,7 +57,7 @@ $(document).ready(function () {
 
     $(window).on("load", function () {
         if (window.location.hash) {
-            window.scrollTo(window.scrollX, window.scrollY - 80);
+            window.scrollTo(window.scrollX, window.scrollY - 150);
         }
     });
 
@@ -150,6 +163,8 @@ $(document).ready(function () {
             "ui-tabs-active": "is-active"
         }
     });
+
+
 
     /* REFERENCE PAGE */
     /* Clipboard: Init clipboard to copy elements */
