@@ -196,6 +196,25 @@
   repository: https://github.com/CartoDB/onpremises/tree/master/doc
   priority: 3
 -
+  slug: on-premises-private
+  overview_name: On-Premises Private
+  overview_text:
+    - CARTO can be installed on your own server, or set of servers. You can do this using either the Community or the Enterprise editions.
+    - CARTO's On-Premises Enterprise edition is created regularly by freezing specific versions of our Open Source [CARTO components]({{site.baseurl}}/fundamentals/components/), testing them thoroughly and wrapping them around an installer that simplifies the installation and upgrade processes for CentOS or Red Hat Enterprise Linux (RHEL). It also includes enterprise-level support from our engineers.
+    - To understand the fundamentals of CARTO On-Premises, [read the guides]({{site.baseurl}}/on-premises-private/guides/). Also, find the different [support options]({{site.baseurl}}/on-premises-private/support/) than can help you run CARTO On-Premises in your infrastructure.
+  icon_path: '/img/icons/on-premises.svg'
+  header_title: On-Premises Private
+  header_subtitle: CARTO can be installed on a local server, or set of servers, either directly or using our commercial installer. 
+  sub_navbar: true
+  overview: true
+  guide: true
+  support: true
+  reference: false
+  examples: false
+  repository: https://github.com/CartoDB/onpremises
+  section: none
+  priority: 
+-
   slug: python-sdk
   overview_name: Python SDK
   overview_text:

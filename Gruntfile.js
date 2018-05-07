@@ -53,13 +53,12 @@ module.exports = function (grunt) {
       'mobilesdk-preclone': require('./grunt-tasks/mobile-sdk/clean-preclone'),
       'mobilesdk-postclone': require('./grunt-tasks/mobile-sdk/clean-postclone'),
 
-      'onpremise-preclone': require('./grunt-tasks/on-premises/clean-preclone'),
-      'onpremise-postclone': require('./grunt-tasks/on-premises/clean-postclone'),
-      'onpremise-index': require('./grunt-tasks/on-premises/clean-index'),
+      'onpremises-preclone': require('./grunt-tasks/on-premises/clean-preclone'),
+      'onpremises-postclone': require('./grunt-tasks/on-premises/clean-postclone'),
+      'onpremises-index': require('./grunt-tasks/on-premises/clean-index'),
 
-      'onpremise-private-preclone': require('./grunt-tasks/on-premise-private/clean-preclone'),
-      'onpremise-private-postclone': require('./grunt-tasks/on-premise-private/clean-postclone'),
-      'onpremise-private-index': require('./grunt-tasks/on-premise-private/clean-index'),
+      'onpremises-private-preclone': require('./grunt-tasks/on-premises-private/clean-preclone'),
+      'onpremises-private-index': require('./grunt-tasks/on-premises-private/clean-index'),
 
       'pythonsdk-preclone': require('./grunt-tasks/python-sdk/clean-preclone'),
       'pythonsdk-postclone': require('./grunt-tasks/python-sdk/clean-postclone'),
@@ -116,8 +115,8 @@ module.exports = function (grunt) {
 
       'mobilesdk-copy': require('./grunt-tasks/mobile-sdk/copy'),
 
-      'onpremise-copy': require('./grunt-tasks/on-premises/copy'),     
-      'onpremise-private-copy': require('./grunt-tasks/on-premises-private/copy'),
+      'onpremises-copy': require('./grunt-tasks/on-premises/copy'),     
+      'onpremises-private-copy': require('./grunt-tasks/on-premises-private/copy'),
 
       'pythonsdk-copy': require('./grunt-tasks/python-sdk/copy'),
 
@@ -178,15 +177,13 @@ module.exports = function (grunt) {
 
       'mobilesdk-gitclone': require('./grunt-tasks/mobile-sdk/shell-gitclone'),
 
-      'onpremise-gitclone': require('./grunt-tasks/on-premises/shell-gitclone'),
-      'onpremise-gitclone-dev': require('./grunt-tasks/on-premises/shell-gitclone-dev'),
-      'onpremise-convertformat': require('./grunt-tasks/on-premises/shell-convertformat'),
-      'onpremise-remove': require('./grunt-tasks/on-premises/shell-remove'),
+      'onpremises-gitclone': require('./grunt-tasks/on-premises/shell-gitclone'),
+      'onpremises-gitclone-dev': require('./grunt-tasks/on-premises/shell-gitclone-dev'),
+      'onpremises-convertformat': require('./grunt-tasks/on-premises/shell-convertformat'),
+      'onpremises-remove': require('./grunt-tasks/on-premises/shell-remove'),
 
-      'onpremise-private-gitclone': require('./grunt-tasks/on-premise-private/shell-gitclone'),
-      'onpremise-private-gitclone-dev': require('./grunt-tasks/on-premise-private/shell-gitclone-dev'),
-      'onpremise-private-convertformat': require('./grunt-tasks/on-premise-private/shell-convertformat'),
-      'onpremise-private-remove': require('./grunt-tasks/on-premise-private/shell-remove'),
+      'onpremises-private-convertformat': require('./grunt-tasks/on-premises-private/shell-convertformat'),
+      'onpremises-private-remove': require('./grunt-tasks/on-premises-private/shell-remove'),
 
 
       'pythonsdk-gitclone': require('./grunt-tasks/python-sdk/shell-gitclone'),
@@ -205,8 +202,8 @@ module.exports = function (grunt) {
       'cartojs-dist': require('./grunt-tasks/carto-js/string-replace-dist'),
       'cartojs-examples': require('./grunt-tasks/carto-js/string-replace-examples'),
 
-      'onpremise-private-img': require('./grunt-tasks/on-premises-private/string-replace-img'),
-      'onpremise-img': require('./grunt-tasks/on-premises/string-replace-img'),
+      'onpremises-private-img': require('./grunt-tasks/on-premises-private/string-replace-img'),
+      'onpremises-img': require('./grunt-tasks/on-premises/string-replace-img'),
 
       'torquejs-examples': require('./grunt-tasks/torque-js/string-replace-examples'),
     },
@@ -309,66 +306,46 @@ module.exports = function (grunt) {
     'clean:mobilesdk-postclone'
   ])
 
-/* ONPREMISE TASK ROUTINE */
-  grunt.registerTask('onpremisedoc', function (target) {
+/* ONPREMISES TASK ROUTINE */
+  grunt.registerTask('onpremisesdoc', function (target) {
     if (env =='development') {
       grunt.task.run([
-        'clean:onpremise-preclone',
-        'shell:onpremise-gitclone-dev',
-        'shell:onpremise-convertformat',
-        'shell:onpremise-remove',
-        'copy:onpremise-copy',
-        'string-replace:onpremise-img',
-        'clean:onpremise-index',
-        'clean:onpremise-postclone'
+        'clean:onpremises-preclone',
+        'clean:onpremises-private-preclone',
+        'shell:onpremises-gitclone-dev',
+        'shell:onpremises-convertformat',
+        'shell:onpremises-remove',
+        'copy:onpremises-copy',
+        'string-replace:onpremises-img',
+        'copy:onpremises-private-copy',
+        'shell:onpremises-private-convertformat',
+        'shell:onpremises-private-remove',
+        'string-replace:onpremises-private-img',
+        'clean:onpremises-index',
+        'clean:onpremises-private-index',
+        'clean:onpremises-postclone'
       ])
     } else {
       grunt.task.run([
-        'clean:onpremise-preclone',
-        'shell:onpremise-gitclone',
-        'shell:onpremise-convertformat',
-        'shell:onpremise-remove',
-        'copy:onpremise-copy',
-        'string-replace:onpremise-img',
-        'clean:onpremise-index',
-        'clean:onpremise-postclone'
+        'clean:onpremises-preclone',
+        'clean:onpremises-private-preclone',
+        'shell:onpremises-gitclone',
+        'shell:onpremises-convertformat',
+        'shell:onpremises-remove',
+        'copy:onpremises-copy',
+        'string-replace:onpremises-img',
+        'copy:onpremises-private-copy',
+        'shell:onpremises-private-convertformat',
+        'shell:onpremises-private-remove',
+        'string-replace:onpremises-private-img',
+        'clean:onpremises-index',
+        'clean:onpremises-private-index',
+        'clean:onpremises-postclone'
       ])
     }
   })
 
-/* ONPREMISE PRIVATE TASK ROUTINE */
-  grunt.registerTask('onpremiseprivatedoc', function (target) {
-    if (env =='development') {
-      grunt.task.run([
-        'clean:onpremise-private-preclone',
-        'shell:onpremise-private-gitclone-dev',
-        'shell:onpremise-private-convertformat',
-        'shell:onpremise-private-remove',
-        'string-replace:onpremise-private-img',
-        'clean:onpremise-private-index',
-        'clean:onpremise-private-postclone'
-      ])
-    } else {
-      grunt.task.run([
-        'clean:onpremise-private-preclone',
-        'shell:onpremise-private-gitclone',
-        'shell:onpremise-private-convertformat',
-        'shell:onpremise-private-remove',
-        'string-replace:onpremise-private-img',
-        'clean:onpremise-private-index',
-        'clean:onpremise-private-postclone'
-      ])
-    }
-  })
 /* PYTHON SDK TASK ROUTINE */
-  // grunt.registerTask('pythonsdkdoc', [
-  //   'clean:pythonsdk-preclone',
-  //   'shell:pythonsdk-gitclone',
-  //   'shell:pythonsdk-convertformat',
-  //   // 'move',
-  //   'clean:pythonsdk-postclone'
-  // ])
-
   grunt.registerTask('pythonsdkdoc', [
     'clean:pythonsdk-preclone',
     'shell:pythonsdk-gitclone',
@@ -419,8 +396,7 @@ module.exports = function (grunt) {
   'importapidoc',
   'mapsapidoc',
   'mobilesdkdoc',
-  'onpremisedoc',
-  // 'onpremiseprivatedoc',
+  'onpremisesdoc',
   'pythonsdkdoc',
   'sqlapidoc',
   'torquejsdoc',
