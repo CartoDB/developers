@@ -21,6 +21,11 @@
     border: 1px solid #ffffff;
     margin-top: 8px;
   }
+  &:hover {
+    &:after {
+      display: none;
+    }
+  }
 }
 
 .code-tabText {

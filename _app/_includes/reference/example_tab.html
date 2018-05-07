@@ -1,11 +1,12 @@
-{% assign language = include.example.caption.children[0].children[0].value | get_example_language %}
+{% assign caption = include.example.caption.children[0].children[0].value %}
+{% assign language = caption | get_example_language %}
 {% if language == 'string' %}
 <div class="js-tab-example js-tab-string tab-example">
 {% else %}
 <div class="js-tab-example js-tab-javascript tab-example is-active">
 {% endif %}
 <code class="example-title">Example</code>
-<code class="example-title">{{include.example.caption.children[0].children[0].value}}</code>
+<code class="example-title">{{ caption }}</code>
 
 <div id="{{include.id}}-{{forloop.index}}">
 	{% highlight javascript linenos %}
