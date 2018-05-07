@@ -149,6 +149,7 @@
           </div>
         </a>
       </li>
+      {% unless tech_info.slug == 'on-premises' %}
       <li class="grid-cell grid-cell--col4 grid-cell--col12--mobile u-vspace--24">
         <a href="{{site.baseurl}}/{{tech}}/support/contribute/" class="box-text box-textLink">
           <div class="u-flex">
@@ -160,6 +161,7 @@
           </div>
         </a>
       </li>
+      {% endunless %}
       <li class="grid-cell grid-cell--col4 grid-cell--col12--mobile u-vspace--24">
         <a href="https://cartohq.typeform.com/to/mH6RRl" class="typeform-share box-text box-textLink" data-mode="popup" target="_blank">
           <div class="u-flex">
