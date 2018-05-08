@@ -1,4 +1,3 @@
-$(document).ready(function () {
     /* COLLAPSED BLOCKS IN REFERENCE */
 
     /* DATA OBSERVATORY */
@@ -59,4 +58,3 @@ $(document).ready(function () {
             var newElement = generateElement(element.innerText, elements);
             $(element).replaceWith(newElement);
         });
-});
