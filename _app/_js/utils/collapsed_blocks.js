@@ -1,12 +1,6 @@
 $(document).ready(function () {
     /* COLLAPSED BLOCKS IN REFERENCE */
 
-    /* CARTO JS */
-    $('.js-collapse').on('click', function () {
-        // $(this).closest('.reference-collapsed').toggleClass('is-active');
-        $(this).closest('.wrap-block').toggleClass('is-active');
-    });
-
     /* DATA OBSERVATORY */
     function getElements(h3) {
         var elements = [];

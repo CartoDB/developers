@@ -32,7 +32,10 @@ $(document).ready(function () {
 
     });
 
-
+    /* CARTO JS */
+    $('.js-collapse').on('click', function () {
+        $(this).closest('.wrap-block').toggleClass('is-active');
+    });
 
     $('a[href^="#"]').on("click", function (event) {
         event.preventDefault();
@@ -75,23 +78,11 @@ $(document).ready(function () {
             var dataSrc = $('.is-first iframe').data('src');
             $('.is-first iframe').attr('src', dataSrc);
         }
-
- 
-
-
-
     }
-
-
-
-
 
     /* REFERENCE PAGE */
     /* Clipboard: Init clipboard to copy elements */
     var clip = new Clipboard('.clip');
-
-
-
 
     /* Move code blocks to console column */
     if ($('.docs-reference').length) {
