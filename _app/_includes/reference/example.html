@@ -1,11 +1,13 @@
-<code class="example-title">Example</code>
+{% for example in include.examples %}
+	<code class="example-title">Example</code>
 
-<div id="{{include.id}}-{{forloop.index}}">
-	{% highlight javascript linenos %}
-	{{ include.example.description }}
-	{% endhighlight %}
-</div>
+	<div id="{{include.id}}-{{forloop.index}}">
+		{% highlight javascript linenos %}
+		{{ example.description }}
+		{% endhighlight %}
+	</div>
 
-<div class="example-clip clip" data-clipboard-target="#{{include.id}}-{{include.index}} code .code">
-	<span class="example-clipText title is-small is-txtWhite">CLICK TO COPY</span>
-</div>
+	<div class="example-clip clip" data-clipboard-target="#{{include.id}}-{{forloop.index}} code .code">
+		<span class="example-clipText title is-small is-txtWhite">CLICK TO COPY</span>
+	</div>
+{% endfor %}

@@ -35,7 +35,7 @@ module.exports = {
       folder: 'carto-vl',
       path: '/carto-vl',
       data: '/_data',
-      branch: 'inline-doc-examples',
+      branch: 'master',
       tag: ''
     },
      /* data-observatory config */

@@ -60,9 +60,11 @@
 
         <div class="console-block u-tspace--24 {% if method.examples == empty %}desktop{% endif %} reference-collapsed-example">
             {% if method.examples != empty %}
-                {% for example in method.examples %}
-                              {% if tech == 'carto-vl' %}                 {% include reference/example_tab.html id=id example=example index=forloop.index %}             {% else %}                 {% include reference/example.html id=id example=example index=forloop.index %}             {% endif %}
-                {% endfor %}
+                {% if tech == 'carto-vl' %}
+                    {% include reference/example_tab.html item=method id=id examples=method.examples %}
+                {% else %}
+                    {% include reference/example.html item=method id=id examples=method.examples %}
+                {% endif %}
             {% endif %}
         </div>
         <!-- End SINGLE METHOD -->
