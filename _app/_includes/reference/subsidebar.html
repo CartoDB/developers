@@ -37,21 +37,14 @@
 {% elsif tech == 'carto-vl' %}
     {% assign methods =  items | get_methods_cartovl: include.item %}
 {% endif %}
-{% if methods != empty %}
-    {% if include.item.kind == 'namespace' %}
-        <h5 class="is-regular u-tspace--12 sidebar-category">Functions</h5>
-    {% else %}
-        <h5 class="is-regular u-tspace--12 sidebar-category">Methods</h5>
-    {% endif %}
-    <ul class="sidebar-list u-ellipsis">
-    {% for method in methods %}
-        <!-- Format ID -->
-        {% capture id_dot %}{{ memberof_tag.description }}{{include.item.name}}{{method.name}}{% endcapture %}
-        {% capture id %}{{ id_dot | remove: '.' | downcase }}{% endcapture %}
-        <!-- End Format ID -->
 
-		<li class="u-lspace--12"><a class="text is-small is-txtBaseGrey is-regular js-listElement" href="#{{id}}">{{ method.name }}</a></li>
-    {% endfor %}
-	</ul>
+
+{% if include.item.kind == 'namespace' and tech == 'carto-vl'%}
+    {% assign m = methods | categorize_methods %}
+    {% assign members = m['members']%}
+    {% include reference/subsidebar_methods.html methods = members title = 'Members' item = include.item %}
+    {% assign functions = m['functions']%}
+    {% include reference/subsidebar_methods.html methods = functions title = 'Functions' item = include.item%}
+{% else %}
+    {% include reference/subsidebar_methods.html methods = methods title = 'Methods' item = include.item%}
 {% endif %}
-

@@ -1,0 +1,13 @@
+{% if include.methods != empty %}
+    <h5 class="is-regular u-tspace--12 sidebar-category">{{ include.title }}</h5>
+    <ul class="sidebar-list u-ellipsis">
+    {% for method in include.methods %}
+        <!-- Format ID -->
+        {% capture id_dot %}{{ memberof_tag.description }}{{include.item.name}}{{method.name}}{% endcapture %}
+        {% capture id %}{{ id_dot | remove: '.' | downcase }}{% endcapture %}
+        <!-- End Format ID -->
+
+		<li class="u-lspace--12"><a class="text is-small is-txtBaseGrey is-regular js-listElement" href="#{{id}}">{{ method.name }}</a></li>
+    {% endfor %}
+	</ul>
+{% endif %}

@@ -7,67 +7,17 @@
 {% endif %}
 {% assign memberof_tag = include.item.tags | where: 'title', 'memberof' | first %}
 <!-- METHODS -->
-{% if methods != empty %}
-
-    <div class="wrap-block">
-        <div class="content-reference reference-block--title">
-            {% if include.item.kind == 'namespace' %}
-            <h3>Functions</h3>
-            {% else %}
-            <h3>Methods</h3>
-            {% endif %}
-        </div>
-    </div>
-
-    {% for method in methods %}
-    <!-- SINGLE METHOD -->
-    <!-- Format ID -->
-    {% capture id_dot %}{% if memberof_tag.description.size > 0 %}{{memberof_tag.description }}{% endif %}{{include.item.name}}{{method.name}}{% endcapture %}
-    {% capture id %}{{ id_dot | remove: '.' | downcase }}{% endcapture %}
-    <!-- End Format ID -->
-    <div class="wrap-block wrap-block-collapsed">
-        <div class="content-reference">
-            <div class="reference-collapsed">
-                <div class="reference-collapsed-title">
-                    <div class="content-reference-title">
-                        <h4 id="{{id}}">{{ method.name }}{% include reference/params_inline.html item=method %}</h4>
-                        <a href="{{ id | prepend: '#' }}" class="u-lspace--12 u-flex">
-                            {% include tags/clip.svg %}
-                        </a>
-                    </div>
-                    <div class="collapse-arrow">
-                        <span class="js-collapse collapse-down">{% include tags/caret_reference_down.svg %}</span>
-                        <span class="js-collapse collapse-up">{% include tags/caret_reference_up.svg %}</span>
-                    </div>
-                </div>
-                <div class="reference-collapsed-info">
-
-                    {% include reference/description.html desc = method.description.children %}
-
-                    <!-- Params -->
-                    {% include reference/params.html params= method.params %}
-
-                    <!-- Returns and Type -->
-                    {% include reference/returns.html return = method %}
-
-                    <!-- Extends -->
-                    {% assign method_extends_tag = method.tags | where: 'title', 'extends' | first %}
-                    {% include reference/extend.html extends=method_extends_tag %}
-                </div>
-            </div>
-        </div>
 
 
-        <div class="console-block u-tspace--24 {% if method.examples == empty %}desktop{% endif %} reference-collapsed-example">
-            {% if method.examples != empty %}
-                {% if tech == 'carto-vl' %}
-                    {% include reference/example_tab.html item=method id=id examples=method.examples %}
-                {% else %}
-                    {% include reference/example.html item=method id=id examples=method.examples %}
-                {% endif %}
-            {% endif %}
-        </div>
-        <!-- End SINGLE METHOD -->
-    </div>
-    {% endfor %}
+{% if include.item.kind == 'namespace' and tech == 'carto-vl'%}
+    {% assign m = methods | categorize_methods %}
+    {% assign members = m['members']%}
+    {% include reference/subblock_methods_loop.html methods = members title = 'Members' item = include.item %}
+    {% assign functions = m['functions']%}
+    {% include reference/subblock_methods_loop.html methods = functions title = 'Functions' item = include.item  %}
+{% else %}
+    {% include reference/subblock_methods_loop.html methods = methods title = 'Methods' item = include.item %}
 {% endif %}
+
+
+ 
