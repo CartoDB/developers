@@ -1,4 +1,4 @@
-{% if include.tech == 'on-premises' %}
+{% if include.tech == 'on-premises' or include.tech == 'on-premises-private' %}
 {% assign tags = page.url | split: "/" %}
 {% assign tag = tags[3] %}
 

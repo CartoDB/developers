@@ -106,7 +106,7 @@ module.exports = {
       folder: 'python-sdk',
       path: '/python-sdk',
       data: '/_data',
-      branch: 'dev-center-release',
+      branch: 'master',
       tag: ''
     },
     /* sql-api config */
