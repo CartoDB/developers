@@ -11,6 +11,10 @@
 
 - Examples
 
+- Sidebar behaviour
+
+- Guides with categorization
+
 - Branches management
 
     - Policy
