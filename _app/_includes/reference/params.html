@@ -40,11 +40,15 @@
                         {% include reference/type.html t=include.params.last.type %}
                     {% endif %}
                     {% if include.params.last.description.children[0].children[0].value %}
-                        <p>{{ include.params.last.description.children[0].children[0].value }}</p>
+                        {% include reference/description.html desc=include.params.last.description.children %}
                     {% endif %}
                 {% else %}
                     {% include reference/type.html t=param.type%}
-                    <p>{{ param.description.children[0].children[0].value }}</p>
+                    {% if param.description.type == "root" %}
+                        {% include reference/description.html desc=param.description.children %}
+                     {% else %}
+                        {% include reference/description.html desc=param.description %}
+                    {% endif %}
                 {% endif %}
                 <!-- End of remove nulls in params hack -->
             {% endif %}
