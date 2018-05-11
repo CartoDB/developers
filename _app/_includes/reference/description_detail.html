@@ -1,5 +1,9 @@
 {% if include.d.type == 'text' %}
 	{{include.d.value}}
+{% elsif include.d.type == 'root' %}
+	{% include reference/description.html desc=include.d.children %}
+{% elsif include.d.type == 'linkReference' %}
+	[{% include reference/description.html desc=include.d.children %}]
 {% elsif include.d.type == 'strong' %}
 	<strong>{{include.d.children[0].value}}</strong>
 {% elsif include.d.type == 'link' %}
