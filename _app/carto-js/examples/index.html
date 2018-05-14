@@ -27,10 +27,10 @@ layout: default
                     <a href="#example-{{ sample.title | format_hash }}-gmaps">GOOGLE MAPS</a>
                   </li>
                 </ul>
-            {% include reference/map.html file=sample.file.leaflet type="leaflet" title=sample.title first=forloop.first %}
-            {% include reference/map.html file=sample.file.gmaps type="gmaps" title=sample.title first=forloop.first %}
+            {% include reference/interactive_map.html file=sample.file.leaflet type="leaflet" title=sample.title first=forloop.first %}
+            {% include reference/interactive_map.html file=sample.file.gmaps type="gmaps" title=sample.title first=forloop.first %}
           {% else %}
-            {% include reference/map.html file=sample.file type="na" title=sample.title first=forloop.first %}
+            {% include reference/interactive_map.html file=sample.file type="na" title=sample.title first=forloop.first %}
           {% endif %}
           </div>
       {% endfor %}

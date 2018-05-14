@@ -92,6 +92,7 @@ $(document).ready(function () {
             },
             beforeLoad: function (e, ui) {
                 e.preventDefault();
+                e.stopPropagation();
                 $(ui.panel).parent().append($(ui.tab.parent()))
             },
             activate: function (event, ui) {
@@ -127,6 +128,8 @@ $(document).ready(function () {
                         var footer = activeiFrame.contents().find('.js-footer');
                         footer.append(tabs);
                     }
+
+                    $('#control').remove();
 
                     clearInterval(refreshIntervalId);
                 }
