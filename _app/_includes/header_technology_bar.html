@@ -64,7 +64,7 @@
 	</div>
 
   <ul class="stickyBar-list">
-    <li class="Dropdown js-Dropdown u-rspace--24">
+    <li class="Dropdown js-Dropdown u-rspace--24 js-hide-on-focus">
       <a href="{{site.baseurl}}/fundamentals/getting-started" class="title {% if page.url contains '/fundamentals/' %}is-bold{% else %}is-regular{% endif %} is-small js-Dropdown-target">
         Fundamentals
         {% include_absolute img/caret-dropdown.svg %}
@@ -83,7 +83,7 @@
       </div>
     </li>
 
-    <li class="Dropdown js-Dropdown u-rspace--24">
+    <li class="Dropdown js-Dropdown u-rspace--24 js-hide-on-focus">
       <a href="{{site.baseurl}}/" class="title is-regular is-small is-txtBaseGrey js-Dropdown-target">
         Docs
         {% include_absolute img/caret-dropdown.svg %}
@@ -105,7 +105,7 @@
     </li>
 
 		<!-- TODO: remove hardcoded absolute path -->
-    <li><a class="title is-small is-regular" href="/developers/fundamentals/authorization/#managing-your-api-keys"><span>Request API Key</span></a></li>
+    <li class="js-hide-on-focus"><a class="title is-small is-regular" href="/developers/fundamentals/authorization/#managing-your-api-keys"><span>Request API Key</span></a></li>
     <li>
     <li>
      <form action="/developers/search" method="get" class="search-form">

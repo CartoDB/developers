@@ -63,25 +63,18 @@
   padding: 10px 10px 10px 10px;
   background-color: rgba(0, 0, 0, 0);
   color: #fff;
-  transition: width ease-out 300ms, background-color ease-out 300ms;
+  transition: all 500ms;
   border: 0;
   cursor: pointer;
   &:focus {
     background-color: rgba(0, 0, 0, 0.24);
-    width: 300px;
+    width: 500px;
     border: 0;
     cursor: unset;
-    @media (max-width: 1100px) {
-      width: 200px;
-    }
   }
   &:hover {
     border: 0;
   }
-  // @media (max-width: 1100px) {
-  //   padding-right: 24px;
-  //   width: 32px;
-  // }
 }
 .stickyBar-list {
   .search-form {
@@ -103,11 +96,11 @@
 
 .Navbar-DC.u-wideMargin {
   margin-left: calc(16.6667% + 32px);
-  @media (max-width: $layout-mobile) {
+  @media (max-width: $layout-tablet) {
     margin-right: 20px;
     margin-left: 20px;
     max-width: 100%;
-    padding: 12px 0;
+    padding: 16px 0;
   }
 }
 
@@ -116,10 +109,19 @@
 .menu-subhome .Navbar-item {
   border-bottom: 4px solid transparent;
 }
-
-.fucus-hide-with-animation{
-  transform: scaleX(0);
-  opacity: 0;
-  transition: all 300ms;
+.Navbar .Navbar-list {
+  padding-right: 40px;
+  > li {
+    transition: all 400ms;
+  }
+}
+.Navbar .Navbar-list > li:last-child {
+  position: absolute;
+  right: 0;
+  top: 3px;
+}
+.focus-hide-with-animation{
+  transform: scale(0, 0);
   pointer-events: none;
 }
+
