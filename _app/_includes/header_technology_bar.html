@@ -63,7 +63,7 @@
           </div>
 	</div>
 
-  <ul class="stickyBar-list">
+  <ul class="stickyBar-list User-element--hide js-User--hideConnected">
     <li class="Dropdown js-Dropdown u-rspace--24 js-hide-on-focus">
       <a href="{{site.baseurl}}/fundamentals/getting-started" class="title {% if page.url contains '/fundamentals/' %}is-bold{% else %}is-regular{% endif %} is-small js-Dropdown-target">
         Fundamentals
@@ -113,5 +113,84 @@
         <span class="is-txtWhite search-icon">{% include icons/search.svg %}</span>
       </form>
     </li>
-  </ul>
+	</ul>
+
+	<ul class="stickyBar-list User-element--hide js-User--showConnected">
+    <li class="Dropdown js-Dropdown u-rspace--24 js-hide-on-focus">
+      <a href="{{site.baseurl}}/fundamentals/getting-started" class="title {% if page.url contains '/fundamentals/' %}is-bold{% else %}is-regular{% endif %} is-small js-Dropdown-target">
+        Fundamentals
+        {% include_absolute img/caret-dropdown.svg %}
+      </a>
+      <div class="Dropdown-inner js-Dropdown-inner">
+        <ul>
+          {% for item in site.data.fundamentals._data.sidebar %}
+            {% assign order = item.filename | split: "-" | first %}
+            {% assign item_slug = item.filename | remove: order | remove_first : "-"| remove: '.md' %}
+            {% assign item_name = item_slug | replace: '-', ' ' | capitalize %}
+            <li class="Dropdown-item">
+              <a class="Dropdown-link text is-small u-linkDocsGreen {% if page.url contains item.slug %}is-active{% endif %}" href="{{site.baseurl}}/fundamentals/{{ item_slug }}/">{{ item_name }}</a>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </li>
+
+    <li class="Dropdown js-Dropdown u-rspace--24 js-hide-on-focus">
+      <a href="{{site.baseurl}}/" class="title is-regular is-small is-txtBaseGrey js-Dropdown-target">
+        Docs
+        {% include_absolute img/caret-dropdown.svg %}
+      </a>
+      <div class="Dropdown-inner Dropdown--2columns js-Dropdown-inner">
+        <ul class="grid">
+          {% assign technologieGrouped = site.data._data.technologies | group_by: "section" | sort: "name", "first" | reverse%}
+          {% for section in technologieGrouped %}
+            {%unless section.name == "none"%}
+              <li class="Dropdown-divisor text is-small grid-cell--col12"><span>{{section.name}}</span></li>
+              {%assign items = section.items | sort: "priority", "last" %}
+              {% for element in items %}
+                <li class="Dropdown-item grid-cell--col6"><a href="{{ element.slug | append: '/' | prepend: '/' | prepend: site.baseurl}}" class="Dropdown-link text is-small u-linkDocsGreen {% if page.url contains element.slug %}is-active{% endif %}">{{ element.overview_name }}</a></li>
+              {% endfor %}
+            {%endunless%}
+          {% endfor %}
+        </ul>
+      </div>
+    </li>
+
+		<!-- TODO: remove hardcoded absolute path -->
+		<li class="js-hide-on-focus u-rspace--24"><a class="title is-small is-regular js-user-information" data-addBaselink="your_apps"><span>Your API Key</span></a></li>
+		<li class="js-hide-on-focus u-rspace--24">
+      <a class="title is-small is-regular js-user-information" data-addBaselink="dashboard">
+        <span>Dashboard</span>
+      </a>
+		</li>
+		<li class="js-Dropdown js-Dropdown--onClick Dropdown js-hide-on-focus">
+      <div class="Navbar--userAvatar js-Dropdown-target u-pointer">
+        <img class="js-user-information" data-addUserImage="avatar_url" src=""/>
+      </div>
+      <div class="Dropdown-inner Dropdown-inner--userMenu js-Dropdown-inner">
+        <ul>
+          <li class="Dropdown--loggedUser Dropdown--userInformation">
+            <ul>
+              <li class="is-txtBaseGrey text is-small js-user-information" data-addUserText="username"></li>
+              <li class="is-txtTypo3 text is-small u-tspace--4 js-user-information" data-addUserText="email"></li>
+            </ul>
+          </li>
+          <li class="Dropdown--loggedUser Dropdown--userLinks">
+            <ul>
+              <li class="u-flex"><a class="text is-small Dropdown-link u-linkDocsGreen js-user-information" data-addBaselink="profile">Your Account</a></li>
+              <li class="u-tspace--4 u-flex"><a class="text is-small is-txtSolutionsRed js-user-information" data-addBaselink="logout">Close Session</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </li>
+    <li>
+     <form action="/developers/search" method="get" class="search-form">
+        <input type="text" name="query" class="input search-box" placeholder="Search in developers" >
+        <span class="is-txtWhite search-icon">{% include icons/search.svg %}</span>
+      </form>
+    </li>
+	</ul>
+	
+	
 </nav>

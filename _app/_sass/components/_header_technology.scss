@@ -83,6 +83,9 @@
     @media (max-width: $layout-tablet) {
       display: none;
     }
+    &.User-element--hide{
+      display: none;
+    }
   }
   &.Navbar--fixed.is-active {
     display: flex;
