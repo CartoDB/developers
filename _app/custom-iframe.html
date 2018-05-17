@@ -1,0 +1,195 @@
+---
+layout: default
+permalink: '/custom-iframe/'
+---
+<style>
+/* #ifrm {
+    position: absolute;
+    top: 200px;
+}
+#bua {
+    z-index: 200;
+    max-height: 840px;
+    overflow: scroll;
+    border-right: 4px solid white;
+    border-radius: 3px;
+    width: 50%;
+    padding: 10px;
+}
+#ifrm {
+    z-index: 100;
+    width: 50%;
+    height: 840px;
+} */
+
+
+
+/* horizontal panel*/
+
+.panel-container {
+  display: flex;
+  flex-direction: row;
+  /* border: 1px solid silver; */
+  overflow: hidden;
+  height: 840px;
+  
+  /* avoid browser level touch actions */
+  xtouch-action: none;
+}
+
+.panel-left {
+  flex: 0 0 auto;
+  /* only manually resize */
+  /* padding: 10px; */
+  width: 680px;
+  min-height: 840px;
+  min-width: 150px;
+  white-space: nowrap;
+  /* background: #838383; */
+  /* color: white; */
+  /* overflow: scroll; */
+}
+
+.panel-left .highlight {
+    margin: 0;
+    border-right: 8px solid white;
+    border-radius: 4px;
+    overflow: scroll;
+}
+
+.panel-left--inner {
+    overflow: scroll;
+    max-height: 840px;
+}
+
+/* .splitter {
+  flex: 0 0 auto;
+  /* background: url(https://raw.githubusercontent.com/RickStrahl/jquery-resizable/master/assets/vsizegrip.png) center center no-repeat #535353; */
+/*  min-height: 840px;
+  /* background: url(/developers/img/code-slider.svg) center center no-repeat transparent; */
+/*  cursor: col-resize;  
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 500;
+  width: 7px;
+}
+.splitter svg {
+    flex-shrink: 0;
+} */
+.panel-right {
+  flex: 1 1 auto;
+  /* resizable */
+  /* padding: 10px; */
+  width: 100%;
+  min-height: 840px;
+  min-width: 200px;
+  /* background: #eee; */
+}
+
+
+#ifrm {
+    width: 100%;
+    height: 100%;
+}
+
+.ui-resizable-e {
+    flex: 0 0 auto;
+    background: url(/developers/img/code-slider.svg) center center no-repeat transparent;
+    cursor: col-resize !important;
+    /* width: 30px !important; */
+    z-index: 200 !important;
+    right: -36px !important;
+    padding: 0 40px;
+    width: 10px !important;
+    z-index: 10000 !important;
+}
+
+.ui-resizable-handle {
+    width: 0 !important;
+    z-index: 10000 !important;
+    padding: 0 40px; 
+}
+
+</style>
+<section class="">
+    <div class="grid">
+        <ul class="grid-cell grid-cell--col2 sidebar grid-cell--col12--mobile is-bgSoftGrey" id="js-exampletabs">
+            <li class="u-vspace--16 u-lspace--16 u-tspace--32 title is-small">CATEGORY</li>
+            <li>
+                <ul class="u-lspace--28 circle-list js-exampletabs">
+                    <li class="u-vspace--12 line-height--0">
+                        <a class="text is-sidebar is-small is-regular js-exampletab is-txtBaseGrey" href="">Example title</a>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+
+
+
+
+<div class="panel-container grid-cell--col10 grid-cell--col12--tablet is-borderLeft highlight--dark">
+
+    <div class="panel-left" id="bua" contenteditable="true">
+        <div class="panel-left--inner">
+        {% highlight html %}
+            {% include_absolute carto-js/examples/maps/public/layers/single-layer-leaflet.html %}
+        {% endhighlight %}
+        </div>
+    </div>
+
+    <div class="panel-right">
+        <iframe src="" id="ifrm"></iframe>
+    </div>
+</div>
+</div>
+</section>
+
+<link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+<script src="https://code.jquery.com/jquery-1.12.4.js"></script>
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+<script>
+
+    var iframe = document.getElementById( 'ifrm' );
+        var content = document.getElementById("bua").innerText;
+
+        var refreshIntervalId = setInterval(function () {
+            if (iframe.contentWindow) {
+                var frameDoc = iframe.contentWindow.document;
+                console.log('irfm', iframe.contentWindow)
+
+                clearInterval(refreshIntervalId);
+                frameDoc.open('text/html');
+                frameDoc.write(content);
+                frameDoc.close();
+
+                document.body.onkeyup = function(){
+                   console.log('hey')
+
+                    newcontent = document.getElementById("bua").innerText;
+                    frameDoc.open();
+                    frameDoc.write("");
+                    frameDoc.close();
+                    iframe.contentWindow.location.reload(); 
+
+                    frameDoc.open('text/html');
+                    frameDoc.write(newcontent);
+                    frameDoc.close();
+                };
+            }
+        }, 500)
+    
+
+$(".panel-left").resizable({
+    handles: "e",
+ });
+        
+
+        
+        // if (iframe.contentWindow)
+        //     frameDoc = iframe.contentWindow.document;
+    
+        // frameDoc.open();
+        // frameDoc.writeln(content);
+        // frameDoc.close();
+    </script>
