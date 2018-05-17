@@ -7,7 +7,7 @@
 }
 .headerTechnology .u-wideMargin {
   margin-left: calc(16.6667% + 32px);
-  @media (max-width: $layout-mobile) {
+  @media (max-width: $layout-tablet) {
     margin-right: 20px;
     margin-left: 20px;
     max-width: 100%;
@@ -40,17 +40,24 @@
   height: 72px;
   border-bottom: 1px solid #EEEEEE;
   align-items: center;
-
+  @media (max-width: $layout-tablet) {
+    padding: 12px 24px;
+  }
+  @media (max-width: $layout-mobile) {
+    padding: 12px 20px;
+  }
   .stickyBar-left {
     display: flex;
     @media (max-width: $layout-mobile) {
-
       img {
         display: none;
       }
     }
     .stickyBar-left--inner {
       margin-top: -4px;
+      .stickyBar-list > li:last-child {
+        position: static;
+      }
     }
     .stickyBar-list {
       display: flex;
@@ -63,7 +70,20 @@
   }
   .stickyBar-list {
     display: flex;
-    @media (max-width: $layout-mobile) {
+    position: relative;
+    padding-right: 40px;
+    > li {
+      transition: all 400ms;
+    }
+    > li:last-child {
+      position: absolute;
+      right: 0;
+      top: 0;
+    }
+    @media (max-width: $layout-tablet) {
+      display: none;
+    }
+    &.User-element--hide{
       display: none;
     }
   }
@@ -72,5 +92,6 @@
   }
   &.fixed-zero {
     opacity: 0;
+    pointer-events: none;
   }
 }
