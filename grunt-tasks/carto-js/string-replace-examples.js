@@ -12,6 +12,9 @@ module.exports = {
         }, {
             pattern: '%VERSION%',
             replacement: '<%= config.tag %>'
+        },{
+            pattern: '<link href="../style.css" rel="stylesheet">',
+            replacement: '<link href="https://carto.com/developers/carto-js/examples/maps/public/style.css" rel="stylesheet">'
         }]
     }
 }

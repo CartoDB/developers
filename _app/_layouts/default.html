@@ -4,6 +4,7 @@
   {% include head.html %}
   {% assign tech = page.path | split: '/' | first %}
   <body class="{% unless page.url == '/' %}dc-{{tech}}{% endunless %}">
+
     {% include header.html %}
 
     {{ content }}

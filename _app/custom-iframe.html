@@ -112,6 +112,50 @@ permalink: '/custom-iframe/'
 }
 
 </style>
+{% assign tech_info = site.data._data.technologies | where_exp: "tech", "tech.slug == include.tech" | first %}
+{% include header_technology_bar.html %}
+
+<div class="headerTechnology is-bgSoftGrey">
+    <div class="grid u-wideMargin">
+      <div class="grid-cell grid-cell--col10 u-noPadding">
+        
+        <div class="u-flex u-alignCenter u-vspace--8">
+          <h1 class="title is-subheader is-colored">
+            <a href="{{site.baseurl}}/{{tech_info.slug}}/" class="u-noUnderline is-colored">
+              Test iframe
+            </a>
+          </h1>
+        </div>
+        <p class="is-caption is-txtSoftGrey u-vspace--28">Test iframe</p>
+      </div>
+      <div class="grid-cell grid-cell--col12 u-noPadding">
+        <div class="Navbar-collapse menu-subhome">
+          <ul class="Navbar-list grid-cell--col10">
+            <li class="Navbar-item">
+              <a href="{{site.baseurl}}/{{include.tech}}/" class="title is-caption is-regular is-txtBaseGrey">Overview</a>
+            </li>
+            <li class="Navbar-item">
+                <a href="{{site.baseurl}}/{{include.tech}}/guides/{{first_guide_path}}/" class="title is-caption is-regular is-txtBaseGrey">Guides</a>
+            </li>
+            <li class="Navbar-item">
+              <a href="{{site.baseurl}}/{{include.tech}}/reference/" class="title is-caption is-regular is-txtBaseGrey">Reference</a>
+            </li>
+            <li class="Navbar-item is-currentBlack">
+              <a href="{{site.baseurl}}/{{include.tech}}/examples/" class="title is-caption is-regular is-colored">Examples</a>
+            </li>
+            <li class="Navbar-item">
+              <a href="{{site.baseurl}}/{{include.tech}}/support/{{first_support_path}}/" class="title is-caption is-regular is-txtBaseGrey">Support</a>
+            </li>
+          </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
 <section class="">
     <div class="grid">
         <ul class="grid-cell grid-cell--col2 sidebar grid-cell--col12--mobile is-bgSoftGrey" id="js-exampletabs">
@@ -139,7 +183,7 @@ permalink: '/custom-iframe/'
     </div>
 
     <div class="panel-right">
-        <iframe src="" id="ifrm"></iframe>
+        <iframe src="{{site.baseurl}}/carto-js/examples/maps/public/layers/single-layer-leaflet.html" id="ifrm"></iframe>
     </div>
 </div>
 </div>
@@ -149,41 +193,42 @@ permalink: '/custom-iframe/'
 <script src="https://code.jquery.com/jquery-1.12.4.js"></script>
 <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
 <script>
+    $(".panel-left").resizable({
+        handles: "e",
+    });
+        
 
-    var iframe = document.getElementById( 'ifrm' );
-        var content = document.getElementById("bua").innerText;
+    // var iframe = document.getElementById( 'ifrm' );
+    //     var content = document.getElementById("bua").innerText;
 
-        var refreshIntervalId = setInterval(function () {
-            if (iframe.contentWindow) {
-                var frameDoc = iframe.contentWindow.document;
-                console.log('irfm', iframe.contentWindow)
+    //     // var refreshIntervalId = setInterval(function () {
+    //         if (iframe.contentWindow) {
+    //             var frameDoc = iframe.contentWindow.document;
+    //             console.log('irfm', iframe.contentWindow)
 
-                clearInterval(refreshIntervalId);
-                frameDoc.open('text/html');
-                frameDoc.write(content);
-                frameDoc.close();
+    //             // clearInterval(refreshIntervalId);
+    //             // frameDoc.open('text/html');
+    //             // frameDoc.write(content);
+    //             // frameDoc.close();
 
-                document.body.onkeyup = function(){
-                   console.log('hey')
+    //             document.body.onkeyup = function(){
+    //                console.log('hey')
 
-                    newcontent = document.getElementById("bua").innerText;
-                    frameDoc.open();
-                    frameDoc.write("");
-                    frameDoc.close();
-                    iframe.contentWindow.location.reload(); 
+    //                 newcontent = document.getElementById("bua").innerText;
+    //                 frameDoc.open();
+    //                 frameDoc.write("");
+    //                 frameDoc.close();
+    //                 iframe.contentWindow.location.reload(); 
 
-                    frameDoc.open('text/html');
-                    frameDoc.write(newcontent);
-                    frameDoc.close();
-                };
-            }
-        }, 500)
+    //                 frameDoc.open('text/html');
+    //                 frameDoc.write(newcontent);
+    //                 frameDoc.close();
+    //             };
+    //         }
+        // }, 500)
     
 
-$(".panel-left").resizable({
-    handles: "e",
- });
-        
+
 
         
         // if (iframe.contentWindow)

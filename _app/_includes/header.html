@@ -22,7 +22,9 @@
     </div>
   </div>
   {% else %}
+  {% unless page.url == "/custom-iframe/" %}
     {% assign tech = page.path | get_tech %}
       {% include header_technology.html tech = tech %}
+    {% endunless %}
   {% endif %}
 </header>
