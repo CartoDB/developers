@@ -10,7 +10,8 @@
         {% assign sidebar_data = site.data[tech]._data.sidebar_support %}
         {% include sidebar.html sidebar_data=sidebar_data section="support" tech=tech%}
 
-        <section class="grid-cell grid-cell--col8 content-guide grid-cell--col12--tablet u-vspace--32">
+        <section class="grid-cell grid-cell--col8 content-guide grid-cell--col10--tablet u-vspace--32">
+          
             <div class="u-tspace--32 u-lspace--0--tablet u-lspace--24">
               {{ page.imported_content | liquify | markdownify }}
             </div>
@@ -41,6 +42,7 @@
     <!-- build:js(.tmp) {{ site.baseurl }}/js/main-uiHandle.js -->
     <script src="{{ site.baseurl }}/js/main.js"></script>
     <script src="{{ site.baseurl }}/js/utils/sidebar.js"></script>
+    <script src="{{ site.baseurl }}/js/utils/eventHandler.js"></script>
     <script src="{{ site.baseurl }}/js/utils/scrollbars.js"></script>
     <script src="{{ site.baseurl }}/js/utils/scrollbars/support.js"></script>
     <!-- endbuild -->
