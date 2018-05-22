@@ -5,6 +5,10 @@
   display: flex;
   padding: 6px 24px;
   height: 48px;
+  &.is-fixed {
+    position: fixed;
+    top: 73px;
+  }
 }
 
 .code-tab.is-active {
@@ -17,18 +21,34 @@
     border: 1px solid #ffffff;
     margin-top: 8px;
   }
+  &:hover {
+    &:after {
+      display: none;
+    }
+  }
 }
 
 .code-tabText {
   text-transform: uppercase;
   letter-spacing: 1px;
+  &:hover {
+    cursor: pointer;
+    text-decoration: none;
+    color: #ffffff;
+    &:after {
+      content: "";
+      display: block;
+      border: 1px solid #ffffff;
+      margin-top: 8px;
+    }
+  }
 }
 
 .console--lang {
   position: absolute;
   top: 0;
   right: 0;
-  width: 41.6%;
+  width:  33.5%;;
   z-index: 200;
   @media (max-width: $layout-tablet) {
     width: 50%;
@@ -175,4 +195,11 @@ li.tab-overviewExamples:hover {
 
 li.tab-overviewExamples a:hover {
   text-decoration: none;
+}
+
+.tab-example {
+  display: none;
+  &.is-active {
+    display: block;
+  }
 }
