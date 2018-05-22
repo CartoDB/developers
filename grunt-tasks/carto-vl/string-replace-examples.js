@@ -17,10 +17,10 @@ module.exports = {
             replacement: '<link href="https://cartodb.github.io/carto-vl/vendor/mapbox-gl-dev.css" rel="stylesheet" />',
         },{
             pattern: '<link href="../style.css" rel="stylesheet">',
-            replacement: '<link href="https://carto.com/developers/carto-js/examples/maps/public/style.css" rel="stylesheet">'
+            replacement: '<link href="https://carto.com/developers/carto-vl/examples/maps/style.css" rel="stylesheet">'
         },{
             pattern: '<link rel="stylesheet" type="text/css" href="../style.css">',
-            replacement: '<link href="https://carto.com/developers/carto-js/examples/maps/public/style.css" rel="stylesheet">'
+            replacement: '<link href="https://carto.com/developers/carto-vl/examples/maps/style.css" rel="stylesheet">'
         }]
     }
 }
