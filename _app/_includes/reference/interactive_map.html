@@ -1,0 +1,26 @@
+{% assign tech = page.path | split: '/' | first %} 
+{% assign tech_info = site.data._data.technologies | where_exp: "t", "t.slug == tech" | first %}
+<div id="example-{{ include.title | format_hash }}-{{include.type}}" class="js-examples">
+  <div class="example-note Content-note u-vspace--24 u-tspace--24" style="display: none;">
+    This example can not be properly rendered in browsers not compatible with ES6.
+  </div>
+  <div class="example-map">
+    <iframe id="example-{{ include.title | format_hash }}-{{include.type}}-iframe" src="" width="100%" height="840" frameBorder="0" data-src="http://jsbin.com/qitozumivi/embed?html,output"></iframe>
+    <a class="js-buttons-template" target="_blank" href="{{ tech_info.repository_examples }}{{tech_info.tag}}/examples/{{include.file}}"></a>
+    </a>
+  </div>
+
+  <script>
+    (function() {
+      function checkES6() {
+        try { eval('var foo = (x)=>x+1'); }
+        catch (e) { return false; }
+        return true;
+      }
+      if(!checkES6()) {
+        document.getElementsByClassName('example-note')[0].style.display = 'block';
+        document.getElementsByClassName('example-map')[0].style.display = 'none';
+      }
+    })();
+  </script>
+</div>

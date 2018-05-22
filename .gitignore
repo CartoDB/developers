@@ -40,4 +40,3 @@ _app/cartoframes/img/*
 _app/on-premises/
 Pipfile
 .bundle
-vendor

@@ -4,6 +4,7 @@
   {% include head.html %}
   {% assign tech = page.path | split: '/' | first %}
   <body class="{% unless page.url == '/' %}dc-{{tech}}{% endunless %}">
+
     {% include header.html %}
 
     {{ content }}
@@ -32,6 +33,7 @@
     <script src="{{ site.baseurl }}/js/utils/eventHandler.js"></script>
     <script src="{{ site.baseurl }}/js/utils/scrollbars.js"></script>
     <script src="{{ site.baseurl }}/js/utils/scrollbars/default.js"></script>
+    <script src="{{ site.baseurl }}/js/examples.js"></script>
     <!-- endbuild -->
 
   </body>
