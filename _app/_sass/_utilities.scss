@@ -80,7 +80,7 @@
 }
 
 .u-horizontal-scroll {
-  overflow-x: scroll;
+  overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   &::-webkit-scrollbar { 
     display: none; 
