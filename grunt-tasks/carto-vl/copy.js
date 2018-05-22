@@ -30,9 +30,14 @@ module.exports = {
 		src: '**/*.*',
 		dest: '<%= config.app %>/carto-vl/img/'
     },{
-    	expand: true,
-        cwd: 'cartovl-repo/examples',
-        src: '*.json',
-        dest: '<%= config.app %>/carto-vl/_data'
-    }]
+    expand: true,
+		cwd: 'cartovl-repo/examples',
+		src: '*.json',
+		dest: '<%= config.app %>/carto-vl/_data'
+		},{
+		expand: true,
+		cwd: 'cartovl-repo/examples',
+		src: '*.css',
+		dest: '<%= config.app %>/carto-vl/_includes/examples/'
+		}]
 }

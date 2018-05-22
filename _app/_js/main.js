@@ -3,28 +3,33 @@ var Hangar = window.HangarAlpha.Components;
 further development stage */
 
 $(document).ready(function () {
+    
+    $(window).on("load", function () {
+        if (window.location.hash) {
+            window.scrollTo(window.scrollX, window.scrollY - 150);
+        }
+        setFixedElements();
+    });
 
-    /* NAVBAR and SCROLL */
-    if (window.scrollY < 70) {
-        $('.js-stickyBar').addClass('fixed-zero');
-    } else if (window.scrollY > 320) {
-        $('.js-stickyBar').removeClass('fixed-zero');
-    }
-
-    if (window.location.hash && ($(window.location.hash).offset() != undefined)) {
-        var offsetX = $(window.location.hash).offset().top
-        var offsetY = $(window.location.hash).offset().left
-        window.scrollTo(offsetX, offsetY - 80)
+    function setFixedElements() {
+        if (window.scrollY < 250) {
+            $('.js-stickyBar').addClass('fixed-zero');
+            $('.js-tabs-lang').removeClass('is-fixed')
+        } else if (window.scrollY > 320) {
+            $('.js-stickyBar').removeClass('fixed-zero');
+            $('.js-tabs-lang').addClass('is-fixed');
+        }
     }
 
     /* Offset to Fixed Navbar */
     window.addEventListener('scroll', function () {
         window.scrollY > 250 ? $('.sidebar-nav').addClass('is-scrolled') : $('.sidebar-nav').removeClass('is-scrolled')
-        if (window.scrollY < 250) {
-            $('.js-stickyBar').addClass('fixed-zero');
-        } else if (window.scrollY > 320) {
-            $('.js-stickyBar').removeClass('fixed-zero');
-        }
+        setFixedElements();
+    });
+
+    /* CARTO JS */
+    $('.js-collapse').on('click', function () {
+        $(this).closest('.wrap-block').toggleClass('is-active');
     });
 
     $('a[href^="#"]').on("click", function (event) {
@@ -32,7 +37,7 @@ $(document).ready(function () {
         var hash = this.hash;
         if ($(hash)) {
             window.scrollTo({
-                top: $(hash).offset().top - 80,
+                top: $(hash).offset().top - 150,
             });
             //If link has a collapsed block to be opened
             $(".wrap-block").removeClass("is-active");
@@ -42,11 +47,7 @@ $(document).ready(function () {
         return false;
     });
 
-    $(window).on("load", function () {
-        if (window.location.hash) {
-            window.scrollTo(window.scrollX, window.scrollY - 80);
-        }
-    });
+
 
     /* EXAMPLES */
     if ($('.docs-examples').length) {
@@ -68,110 +69,11 @@ $(document).ready(function () {
             var dataSrc = $('.is-first iframe').data('src');
             $('.is-first iframe').attr('src', dataSrc);
         }
-
-        /* Click on example tabs */
-        $('.js-exampletab').on('click', function (e) {
-            e.preventDefault();
-            var selectedId = $(this).attr('href').split('#')[1];
-            $('.example').removeClass('is-active');
-            $('.js-examples').find('[id="' + selectedId + '"]').addClass('is-active')
-            $('.example-missing-note').removeClass('is-active');
-            window.location.hash = '#' + selectedId;
-
-            //Lazy load for maps
-            var dataSrc = $('.js-examples').find('[id="' + selectedId + '"] iframe').data('src');
-            $('.js-examples').find('[id="' + selectedId + '"] iframe').attr('src', dataSrc);
-            appendUIBox();
-
-        })
-        /* Click on map type  tabs */
-        $(".maptabs").tabs({
-            active: 0,
-            classes: {
-                "ui-tabs-active": "is-active"
-            },
-            beforeLoad: function (e, ui) {
-                e.preventDefault();
-                $(ui.panel).parent().append($(ui.tab.parent()))
-            },
-            activate: function (event, ui) {
-                //Lazy load for maps
-                appendUIBox();
-                var dataSrc = $('.js-examples').find('[id="' + ui.newPanel.selector.split('#')[1] + '"] iframe').data('src');
-                $('.js-examples').find('[id="' + ui.newPanel.selector.split('#')[1] + '"] iframe').attr('src', dataSrc);
-
-            }
-        });
-
-        //Inject info and buttons in examples legend 
-
-        function appendUIBox() {
-            if ($('.example.is-active .js-maptab.is-active a').length > 0) {
-                // If tabs
-                var activeId = $('.example.is-active .js-maptab.is-active a').attr('href').split('#')[1];
-            } else {
-                // If no tabs
-                var activeId = $('.example.is-active .js-examples').attr('id')
-            }
-            var activeiFrame = $('#' + activeId + '-iframe')
-
-            var refreshIntervalId = setInterval(function () {
-                if (activeiFrame.contents().find('.js-source-link').length == 1) {
-                    // Si tiene botón
-                    var boton = activeiFrame.contents().find('.js-source-link')
-                    var contenido = activeiFrame.next('.js-buttons-template')
-                    boton.wrap(contenido)
-                    // Su tiene tabs
-                    if ($('.example.is-active .maptabs').length > 0) {
-                        var tabs = $('.example.is-active .maptabs');
-                        var footer = activeiFrame.contents().find('.js-footer');
-                        footer.append(tabs);
-                    }
-
-                    clearInterval(refreshIntervalId);
-                }
-
-            }, 500)
-        }
-
-        appendUIBox();
-
     }
-
-    $(".js-tabs-mobilesdk").tabs({
-        active: 0,
-        classes: {
-            "ui-tabs-active": "is-active"
-        }
-    });
-    $(".js-tabs-overviewExamples").tabs({
-        active: 0,
-        classes: {
-            "ui-tabs-active": "is-active"
-        }
-    });
 
     /* REFERENCE PAGE */
     /* Clipboard: Init clipboard to copy elements */
     var clip = new Clipboard('.clip');
-
-    /* Feedback modal */
-    $('.js-feedback').on('click', function (e) {
-        e.preventDefault();
-        $('.Feedback-lightbox').toggleClass("is-active");
-        $('body').toggleClass("u-overflow");
-    })
-
-    $('.js-feedback-buttonClose').on('click', function (e) {
-        $('.Feedback-lightbox').removeClass("is-active");
-        $('body').removeClass("u-overflow");
-    });
-
-    /* COLLAPSED BLOCKS IN REFERENCE */
-    $('.js-collapse').on('click', function () {
-        // $(this).closest('.reference-collapsed').toggleClass('is-active');
-        $(this).closest('.wrap-block').toggleClass('is-active');
-    });
 
     /* Move code blocks to console column */
     if ($('.docs-reference').length) {
@@ -202,73 +104,12 @@ $(document).ready(function () {
         $header: $('.js-Header')[0]
     })
 
-/* DATA OBSERVATORY */
-    function getElements(h3) {
-        var elements = [];
-        var element = h3.nextElementSibling;
-        while (element && element.tagName !== 'H3') {
-            elements.push(element);
-            element = element.nextElementSibling;
+    // All images with an "alt" attribute should have a caption
+    document.querySelectorAll('.content-guide img').forEach(function(image) {
+        if (image.alt) {
+            var captionElement = document.createElement('figcaption');
+            captionElement.innerText = image.alt;
+            image.parentElement.appendChild(captionElement);
         }
-        return elements;
-    }
-
-    function generateElement(text, elements) {
-        var wrapper = document.createElement('div');
-        wrapper.style.background = '#F9F9F9';
-        wrapper.style.width = '100%';
-        wrapper.style.overflow = 'hidden';
-        wrapper.style.marginBottom = '12px';
-
-        var title = document.createElement('h4');
-        title.id = text;
-        title.classList.add('reference-collapsed');
-        title.style.padding = '12px';
-        title.style.margin = '0';
-        title.style.cursor = 'pointer';
-        title.innerText = text;
-        title.style.fontSize = '15px';
-
-
-        var content = document.createElement('div');
-        content.classList.add('content-reference');
-        content.classList.add('wrapped');
-        content.style.width = '100%';
-
-        content.style.borderTop = '1px solid #EEEEEE';
-
-        content.innerHTML = elements.map(function (e) {
-            return e.outerHTML;
-        }).join('\n');
-
-        title.onclick = function () {
-            $(content).toggleClass('wrapped');
-        }
-
-        wrapper.appendChild(title);
-        wrapper.appendChild(content);
-
-        return wrapper;
-    }
-
-    var h3Element = document.querySelectorAll('.js-data-observatory .content-guide h3')
-        .forEach(function (element) {
-            var elements = getElements(element);
-            elements.forEach(function (element) {
-                element.remove();
-            });
-            var newElement = generateElement(element.innerText, elements);
-            $(element).replaceWith(newElement);
-        });
-
-});
-
-
-// All images with an "alt" attribute should have a caption
-document.querySelectorAll('.content-guide img').forEach(function(image) {
-    if (image.alt) {
-        var captionElement = document.createElement('figcaption');
-        captionElement.innerText = image.alt;
-        image.parentElement.appendChild(captionElement);
-    }
+    });
 });
