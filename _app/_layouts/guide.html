@@ -19,14 +19,10 @@
         {% endif %}
         {% include sidebar.html sidebar_data=sidebar_data section=section tech=tech%}
 
-        <div class="grid-cell grid-cell--noPadding grid-cell--col8 content-guide grid-cell--col12--tablet is-borderLeft">
+        <div class="grid-cell grid-cell--col8 content-guide grid-cell--col10--tablet is-borderLeft">
             <div class="container container--dc">
               <div class="u-tspace--32 u-lspace--0--tablet u-lspace--32">
-                <div class="grid">
-                  <div class="grid-cell grid-cell--noPadding grid-cell--col12 grid-cell--col12--tablet  u-vspace--32">
                     {{ page.imported_content | liquify| markdownify }}
-                  </div>
-                </div>
               </div>
             </div>
         </div>
@@ -52,6 +48,7 @@
     <!-- build:js(.tmp) {{ site.baseurl }}/js/main-uiHandle.js -->
     <script src="{{ site.baseurl }}/js/main.js"></script>
     <script src="{{ site.baseurl }}/js/utils/sidebar.js"></script>
+    <script src="{{ site.baseurl }}/js/utils/eventHandler.js"></script>
     <script src="{{ site.baseurl }}/js/utils/scrollbars.js"></script>
     <script src="{{ site.baseurl }}/js/utils/scrollbars/default.js"></script>
     <script src="{{ site.baseurl }}/js/utils/collapsedblocks.js"></script>

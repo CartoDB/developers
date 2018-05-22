@@ -95,6 +95,9 @@ $(document).ready(function () {
         });
     });
 
+    //Init Hangar user information
+    var hangarUser = new Hangar.User();
+
     //Init Hangar Alpha Fixed Navbar
     new Hangar.NavbarFixed({
         el: $('.js-stickyBar')[0],
