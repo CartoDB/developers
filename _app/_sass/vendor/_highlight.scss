@@ -189,9 +189,12 @@ pre {
   font-weight: bold;
 }
 
-.html-sample .highlight .cp, 
-.example-code .highlight .cp {
+.html-sample .highlight .cp {
   margin-left: -16px;
+}
+
+.example-code .highlight .cp {
+  margin-left: -52px;
 }
 
 .console-block {

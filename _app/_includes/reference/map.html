@@ -1,6 +1,6 @@
 {% assign tech = page.path | split: '/' | first %} 
 {% assign tech_info = site.data._data.technologies | where_exp: "t", "t.slug == tech" | first %}
-<div id="example-{{ include.title | format_hash }}-{{include.type}}" class="js-examples">
+<div id="example-{{ include.title | format_hash }}-{{include.type}}" class="js-examples grid-cell grid-cell--col8 grid-cell--col12--tablet u-tspace--32 u-lspace--0--tablet u-lspace--32">
   <div class="example-note Content-note u-vspace--24 u-tspace--24" style="display: none;">
     This example can not be properly rendered in browsers not compatible with ES6.
   </div>
@@ -23,4 +23,16 @@
       }
     })();
   </script>
+
+  <div class="example-code is-bgBaseGrey u-scrollX u-tspace--24">
+    <div id="example-{{ include.title | format_hash }}-{{include.type}}-codeblock">
+      {% highlight html linenos %}
+      {% include_absolute {{tech}}/examples/maps/{{ include.file }} %}
+      {% endhighlight %}
+    </div>
+    
+    <div class="example-clip clip u-rspace--24" data-clipboard-target="#example-{{ include.title | format_hash }}-{{include.type}}-codeblock code .code">
+      <span class="example-clipText title is-small is-txtWhite">CLICK TO COPY</span>
+    </div>
+  </div>
 </div>
