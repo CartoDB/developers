@@ -6,14 +6,6 @@
   border-top: 1px solid rgba(186,190,192,0.24);
   border-bottom: 1px solid rgba(186,190,192,0.24);
 }
-.is-txtGuidesGrey {
-  color: $guides-grey;
-}
-
-.Subnavbar-header {
-  background-color: $white;
-  position: relative;
-}
 
 .wrap-block {
   display: flex;
@@ -27,19 +19,28 @@
 
 .circle-list {
 	list-style: none;
-	list-style-position: inside;
+  list-style-position: inside;
 }
 
 .decimal-list {
 	list-style: decimal;
-	list-style-position: inside;
+  list-style-position: inside;
+}
+
+.circle-list, .decimal-list {
+  @include ellipsis();
+  li {
+    @include ellipsis();
+    padding-right: 5px;
+  }
 }
 
 
 .example-title {
 	color: $white;
-	font-size: 16px;
+	// font-size: 16px;
   display: block;
+  @include is-caption();
 }
 
 .example-subtitle {

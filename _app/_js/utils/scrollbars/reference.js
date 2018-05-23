@@ -1,7 +1,7 @@
 PerfectScrollbarSettings.selectors = [
   '.js-sidebar',
   '.js-sidebar-inner',
-  'console-block code',
+  '.console-block code',
   'figure .highlight'
 ];
 

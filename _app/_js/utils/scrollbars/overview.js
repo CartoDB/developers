@@ -1,2 +1,5 @@
-new PerfectScrollbar('.perfect-scrollbar');
-new PerfectScrollbar('.exampleCode-overview');
+PerfectScrollbarSettings.selectors = [
+    '.perfect-scrollbar',
+    '.exampleCode-overview'
+];
+PerfectScrollbarSettings.init();

@@ -14,7 +14,10 @@
 }
 
 .u-ellipsis {
-	@include ellipsis();
+  // @include ellipsis();
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .u-alignCenter {
