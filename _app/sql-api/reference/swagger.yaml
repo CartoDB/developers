@@ -166,6 +166,21 @@ paths:
           schema:
             $ref: '#/components/schemas/SQLStatementString'
           required: true
+          example: COPY upload_example (the_geom,name,age) FROM stdin WITH (FORMAT csv,HEADER true)
+        - in: header
+          name: Transfer-Encoding
+          schema:
+            type: string
+            enum:
+              - chunked
+          required: true
+        - in: header
+          name: Content-Encoding
+          schema:
+            type: string
+            enum:
+              - gzip
+          required: false
       requestBody:
         required: true
         content:
@@ -415,6 +430,9 @@ components:
           type: number
           format: integer
           description: number of rows copied into the database
+      example:
+        time: 2.3
+        total_rows: 142012
     StatementResult:
       type: object
       properties:
