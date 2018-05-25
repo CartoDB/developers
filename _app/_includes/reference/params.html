@@ -30,7 +30,6 @@
             {% else %}
                 <!-- Remove nulls in params hack -->
                 {% if include.params.last.name contains "null" %}
-                
                     {% if include.params.last.type.type == 'TypeApplication' %}
                         <p>
                             {{include.params.last.type.expression.name}}
