@@ -8,6 +8,7 @@
 	{% assign items_sorted = items | sort_items_cartovl %}
 {% endif %}
 
+{% assign var_types = items_sorted | get_types %}
 <!-- Iteration of items-->
 {% for item in items_sorted %}
     {% if item.kind == 'typedef' %}
