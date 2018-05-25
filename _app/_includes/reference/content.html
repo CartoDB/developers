@@ -12,6 +12,8 @@
 {% for item in items_sorted %}
     {% if item.kind == 'typedef' %}
         {% include reference/block_typedef.html item = item %}
+    {% elsif item.kind == 'type' %}
+        {% include reference/block_type.html item = item %}
     {% elsif item.kind == 'enum' %}
        {% include reference/block_enum.html item = item %}
     {% elsif item.kind == 'namespace' %}

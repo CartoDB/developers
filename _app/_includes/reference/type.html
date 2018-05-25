@@ -9,4 +9,8 @@
     {% else%}
 		<code>{{ include.t.name }}</code>
 	{% endif %}
+{% elsif include.t.type == "UnionType" %}
+	{% for element in include.t.elements %}
+		{% include reference/type.html t=element%}{% unless forloop.last %} | {% endunless %}
+	{% endfor%}
 {% endif %}
