@@ -33,7 +33,7 @@
   examples: true
   repository: https://github.com/CartoDB/cartoframes/tree/documentation/docs
   section: Libraries
-  priority: 3
+  priority: 4
 -
   slug: carto-vl
   overview_name: CARTO VL
@@ -50,8 +50,8 @@
   reference: true
   examples: true
   repository: https://github.com/CartoDB/carto-vl/tree/master/docs
-  section: none
-  priority: 99
+  section: Libraries
+  priority: 1
 -
   slug: carto-js
   overview_name: CARTO.js
@@ -72,7 +72,7 @@
   repository_examples: https://github.com/CartoDB/carto.js/blob/
   tag: 'v4.0.2'
   section: Libraries
-  priority: 1
+  priority: 2
 -
   slug: fundamentals
   overview_name: Fundamentals
@@ -176,7 +176,7 @@
   examples: false
   repository: https://github.com/CartoDB/mobile-sdk/tree/doc-refactor-tabs/docs
   section: Libraries
-  priority: 5
+  priority: 6
 -
   slug: on-premises
   overview_name: On-Premises
@@ -231,7 +231,7 @@
   examples: true
   repository: https://github.com/CartoDB/carto-python/tree/dev-center-release/docs
   section: Libraries
-  priority: 2
+  priority: 3
 -
   slug: sql-api
   overview_name: SQL API
@@ -281,4 +281,4 @@
   examples: true
   repository: https://github.com/CartoDB/torque/tree/developer-center/docs
   section: Libraries
-  priority: 4
+  priority: 5
