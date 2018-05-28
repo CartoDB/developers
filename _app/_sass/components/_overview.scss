@@ -28,8 +28,8 @@
 .example-overview {
 	margin: 0 10%;
 	@media (max-width: $layout-mobile) {
-		margin: 0 20px;
 		flex-direction: column;
+		margin: 0 20px;
 	}
 }
 

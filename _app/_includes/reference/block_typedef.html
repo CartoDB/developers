@@ -6,10 +6,9 @@
         {% capture id %}{{ typedef_tag.name | remove: '.' | downcase }}{% endcapture %}
         <div class="content-reference-title">
             <h2 id="{{ id }}">{{typedef_tag.name}}</h2>
-            <a href="{{ id | prepend: '#' }}"  class="u-lspace--12">
+            <span class="clip" data-clipboard-text="{{ id | prepend: '#' | prepend: page.url| prepend: site.baseurl | prepend: site.url }}">
                 {% include tags/clip.svg %}
-            </a>
-        
+            </span>
         </div>
 
         <!-- DESCRIPTION -->

@@ -19,7 +19,7 @@
         {% endif %}
         {% include sidebar.html sidebar_data=sidebar_data section=section tech=tech%}
 
-        <div class="grid-cell grid-cell--col8 content-guide grid-cell--col10--tablet is-borderLeft">
+        <div class="grid-cell grid-cell--col8 content-guide grid-cell--col10--tablet grid-cell--col12--mobile is-borderLeft">
             <div class="container container--dc">
               <div class="u-tspace--32 u-lspace--0--tablet u-lspace--32">
                     {{ page.imported_content | liquify| markdownify }}

@@ -6,14 +6,6 @@
   border-top: 1px solid rgba(186,190,192,0.24);
   border-bottom: 1px solid rgba(186,190,192,0.24);
 }
-.is-txtGuidesGrey {
-  color: $guides-grey;
-}
-
-.Subnavbar-header {
-  background-color: $white;
-  position: relative;
-}
 
 .wrap-block {
   display: flex;
@@ -27,19 +19,28 @@
 
 .circle-list {
 	list-style: none;
-	list-style-position: inside;
+  list-style-position: inside;
 }
 
 .decimal-list {
 	list-style: decimal;
-	list-style-position: inside;
+  list-style-position: inside;
+}
+
+.circle-list, .decimal-list {
+  @include ellipsis();
+  li {
+    @include ellipsis();
+    padding-right: 5px;
+  }
 }
 
 
 .example-title {
 	color: $white;
-	font-size: 16px;
+	// font-size: 16px;
   display: block;
+  @include is-caption();
 }
 
 .example-subtitle {
@@ -82,11 +83,6 @@
 }
 
 
-
-.footer-doc span {
-  display:block;
-}
-
 header .Navbar .Navbar-link {
   color: #fff;
 }
@@ -109,23 +105,6 @@ header .Navbar .Navbar-link {
   }
 }
 
-.is-currentGreen {
-  border-bottom: 2px solid #6cb043;
-  font-weight: bold;
-}
-
-.is-currentBlue {
-  border-bottom: 2px solid #1785FB;
-  font-weight: bold;
-}
-
-.is-currentGreen a {
-  color: #6cb043;
-}
-
-.is-currentBlue a {
-  color: #1785FB;
-}
 
 .submenu .is-current a {
   color: $docs-green;
@@ -143,17 +122,10 @@ header .Navbar .Navbar-link {
   text-decoration: none;
 }
 
-.is-Purple {
-  color: #5300CC;
-}
-
 .section-intro {
   padding: 48px 0 0 0;
 }
 
-.is-BaseRed {
-  background-color: #FF583E;
-}
 
 #errors-table .error,
 #errors-table .message, {
@@ -162,33 +134,6 @@ header .Navbar .Navbar-link {
 
 #errors-table .description, {
   width: 100%;
-}
-
-.NewButton > span {
-  color: #fff;
-  display: block;
-  font-size: 12px;
-  line-height: 20px;
-  text-align: center;
-  padding: 6px;
-  min-width: 120px;
-  border-radius: 3px;
-  font-weight: 700;
-  letter-spacing: .4px;
-  text-transform: uppercase;
-  border: 2px solid #fff;
-  transition: all .2s ease;
-  white-space: nowrap;
-}
-
-.NewButton:hover {
-  text-decoration: none;
-}
-
-.NewButton > span:hover {
-  background: #fff;
-  color: #333;
-  text-decoration: none;
 }
 
 /* Click to copy clip */
@@ -210,17 +155,7 @@ header .Navbar .Navbar-link {
 }
 /* End clip to copy clip */
 a {
-color:$docs-green;
-}
-
-.overview-example a:hover {
-  text-decoration:none;
-}
-
-.overview-example .html-sample {
-  height:500px;
-  overflow:hidden;
-  margin-left:8px;
+  color:$docs-green;
 }
 
 .border-top-lite {
@@ -235,10 +170,6 @@ color:$docs-green;
 
 
 /* last fixes */
-.overview-example {
-  max-width: 1110px;
-  margin: 0 auto;
-}
 
 .Navbar-tip {
   border-top: 1px solid rgba(255, 255, 255, 0.12);
@@ -279,6 +210,7 @@ color:$docs-green;
 
 .intro-tech p {
   margin-bottom: 24px;
+  @include is-body();
 }
 
 .button-feedback {
@@ -340,4 +272,9 @@ a#carto-vl {
     position: relative;
 		margin: 0;
 		overflow: scroll;
+}
+
+/* Only used in torque examples */
+.title-map {
+  padding: 16px;
 }

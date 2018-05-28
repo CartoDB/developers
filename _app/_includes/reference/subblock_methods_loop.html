@@ -17,9 +17,9 @@
                 <div class="reference-collapsed-title">
                     <div class="content-reference-title">
                         <h4 id="{{id}}">{{ method.name }}{% include reference/params_inline.html item=method %}</h4>
-                        <a href="{{ id | prepend: '#' }}" class="u-lspace--12 u-flex">
+                        <span class="clip" data-clipboard-text="{{ id | prepend: '#' | prepend: page.url| prepend: site.baseurl | prepend: site.url }}">
                             {% include tags/clip.svg %}
-                        </a>
+                        </span>
                     </div>
                     <div class="collapse-arrow">
                         <span class="js-collapse collapse-down">{% include tags/caret_reference_down.svg %}</span>

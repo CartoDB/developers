@@ -89,6 +89,7 @@
   }
 
   table:not(.rouge-table){
+    @include is-caption();
     th{
       background-color: $softgrey;
       border: 1px solid #DDD;
