@@ -1,4 +1,8 @@
-{% if include.t.type == 'TypeApplication' %}
+{% if var_types contains include.t.name %}
+<a href="#{{ include.t.name | remove: '.' | downcase }}">
+	<code>{{ include.t.name }}</code>
+</a>
+{% elsif include.t.type == 'TypeApplication' %}
 <code>{{include.t.expression.name}}</code>
 <a href="#{{ include.t.applications[0].name | remove: '.' | downcase }}" class="is-semibold">{{ include.t.applications[0].name }}</a>
 {% elsif include.t.type == 'NameExpression' %}
@@ -9,4 +13,8 @@
     {% else%}
 		<code>{{ include.t.name }}</code>
 	{% endif %}
+{% elsif include.t.type == "UnionType" %}
+	{% for element in include.t.elements %}
+		{% include reference/type.html t=element%}{% unless forloop.last %} | {% endunless %}
+	{% endfor%}
 {% endif %}
