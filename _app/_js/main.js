@@ -13,10 +13,10 @@ $(document).ready(function () {
 
     function setFixedElements() {
         if (window.scrollY < 250) {
-            $('.js-stickyBar').addClass('fixed-zero');
+            // $('.js-stickyBar').addClass('fixed-zero');
             $('.js-tabs-lang').removeClass('is-fixed')
         } else if (window.scrollY > 320) {
-            $('.js-stickyBar').removeClass('fixed-zero');
+            // $('.js-stickyBar').removeClass('fixed-zero');
             $('.js-tabs-lang').addClass('is-fixed');
         }
     }
@@ -101,7 +101,8 @@ $(document).ready(function () {
     //Init Hangar Alpha Fixed Navbar
     new Hangar.NavbarFixed({
         el: $('.js-stickyBar')[0],
-        $header: $('.js-Header')[0]
+        $header: $('.js-Header')[0],
+        after: true
     })
 
     // All images with an "alt" attribute should have a caption

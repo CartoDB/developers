@@ -29,7 +29,7 @@
         {% include dropdown_technology.html %}
       </li>
 
-      <li class="Navbar-item js-hide-on-focus"><a class="title is-small is-txtWhite is-regular js-user-information" data-addBaselink="your_apps"><span>Your API Key</span></a></li>
+      <li class="Navbar-item js-hide-on-focus"><a class="title is-small Navbar-link is-regular js-user-information" data-addBaselink="your_apps"><span>Your API Key</span></a></li>
 
       <li class="u-relative">
         {% include user-information.html %}
@@ -37,7 +37,7 @@
       <li>
         <form action="/developers/search" method="get" class="search-form">
           <input type="text" name="query" class="input search-box" placeholder="Search in developers" >
-          <span class="is-txtWhite search-icon">{% include icons/search.svg %}</span>
+          <span class="Navbar-link search-icon">{% include icons/search.svg %}</span>
         </form>
       </li>
   </ul>
@@ -71,11 +71,11 @@
       {% include dropdown_technology.html %}
     </li>
 
-    <li class="js-hide-on-focus"><a class="title is-small is-txtWhite is-regular" href="{{site.baseurl}}/fundamentals/authorization/#managing-your-api-keys"><span>Request API Key</span></a></li>
+    <li class="js-hide-on-focus"><a class="title is-small Navbar-link is-regular" href="{{site.baseurl}}/fundamentals/authorization/#managing-your-api-keys"><span>Request API Key</span></a></li>
     <li>
       <form action="/developers/search" method="get" class="search-form">
         <input type="text" name="query" class="input search-box" placeholder="Search in developers" >
-        <span class="is-txtWhite search-icon">{% include icons/search.svg %}</span>
+        <span class="Navbar-link search-icon">{% include icons/search.svg %}</span>
       </form>
     </li>
 </ul>

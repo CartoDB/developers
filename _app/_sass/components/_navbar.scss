@@ -30,15 +30,24 @@
 }
 
 .Navbar.Navbar--fixed.is-active {
-  background: #5300CC;
+  background: #fff;
+  max-width: 100vw;
+  margin: 0;
+  padding-left: 16px;
+  padding-right: 16px;
+  border-bottom: 1px solid #eee;
+  .Navbar-header{
+    display: none;
+  }
 }
 
-.Navbar.Navbar--fixed.is-active .Navbar-link {
-  color: #ffffff;
-}
+// .Navbar.Navbar--fixed.is-active .Navbar-link {
+//   color: #ffffff;
+// }
 
 .Navbar--fixed {
     border-bottom: 0;
+    transition: background-color 0.3s ease;
 }
 
 
@@ -63,7 +72,7 @@
   padding: 10px 10px 10px 10px;
   background-color: rgba(0, 0, 0, 0);
   color: #fff;
-  transition: all 500ms;
+  transition: width 500ms;
   border: 0;
   cursor: pointer;
   &:focus {
@@ -76,13 +85,7 @@
     border: 0;
   }
 }
-.stickyBar-list {
-  .search-form {
-  }
-  .search-icon {
-    opacity: 1;
-    color: #2e3c43;
-  }
+.Navbar.Navbar--fixed.is-active {
   .search-box{
     background: #fff;
     color: #2e3c43;
@@ -92,7 +95,6 @@
     }
   }
 }
-
 
 .Navbar-DC.u-wideMargin {
   margin-left: calc(16.6667% + 32px);
