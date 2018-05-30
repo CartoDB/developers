@@ -162,13 +162,17 @@ ul.tab-navigation {
   list-style: none;
   margin: 0;
   width: 100%;
-  .tab-navigationItem {
-     padding: 8px 16px;
-     margin-bottom: 0;
+  @media (max-width: $layout-tablet){
+    margin-bottom: -13px;
   }
-  .tab-navigationItem.is-active {
-    border-bottom: 4px solid $base-grey;
-    a {
+  &.is-colored .tab-navigationAction {
+    color: inherit;
+    &:hover {
+      text-decoration: none;
+      border-bottom: 4px solid;
+    }
+    &.is-active {
+      border-bottom: 4px solid $base-grey;
       color: $base-grey;
     }
   }

@@ -1,5 +1,12 @@
+{% assign navbarClasses = "u-wideMargin grid-cell grid-cell--col8 js-Navbar js-stickyBar"%}
+{%if page.url == '/' %}
+  {% assign navbarClasses = ""%}
+{% elsif page.url == '/search/' %}
+  {% assign navbarClasses = "u-wideMargin grid-cell grid-cell--col8"%}
+{% endif %}
+
 <div class="u-height--76">
-  <nav class="Navbar Navbar-DC {% if page.url != '/'' %} u-wideMargin grid-cell grid-cell--col8 js-Navbar js-stickyBar{%endif%}">
+  <nav class="Navbar Navbar-DC {{navbarClasses}}">
     <div class="{% if page.url == '/'' %}grid container{%endif%}">
       <div class="Navbar-inner {% if page.url == '/'' %}grid-cell grid-cell--col12{%endif%} u-relative Navbar-height--44">
         <div class="Navbar-header">
@@ -20,94 +27,10 @@
           <div class="stickyBar-left--inner">
             <a href="{{ site.baseurl }}/{{tech_info.slug }}" class="title is-subtitle is-colored u-noUnderline">{{tech_info.header_title}}</a>
             {% if tech_info.sub_navbar %}
-              <ul class="stickyBar-list">
-                <!-- OVERVIEW TAB -->
-                {% assign o_tag = include.tech | prepend: '/' | append: '/'%}
-                <li class="u-rspace--24 {% if page.url == o_tag %}is-currentBlack{% endif %}">
-                  <a href="{{site.baseurl}}/{{include.tech}}/" class="title is-small is-regular is-colored">Overview</a>
-                </li>
-                <!-- GUIDES TAB -->
-                {% if include.tech == 'on-premises' or include.tech == 'on-premises-private' %}
-                  {% assign guide_sidebars = site.data[include.tech]._data.sidebar_guides | filter_sidebar: 1 %}
-                  {% for guide_sidebar in guide_sidebars %}
-                      {% assign first_guide = site.data[include.tech]._data.sidebar_guides | where_exp: "item", "item.location contains guide_sidebar" | first  %}
-                      {% assign first_guide_path = first_guide['location'] | remove: '.md' %}
-                      {% assign g_tag = include.tech | prepend: '/' | append: '/'| append: 'guides/' | append: guide_sidebar | append: '/' %}
-                      <li class="u-rspace--24 {% if page.url contains g_tag %}is-currentBlack{% endif %}">
-                        <a href="{{site.baseurl}}/{{include.tech}}/guides/{{first_guide_path}}" class="title is-small is-regular is-colored">Guides {{ guide_sidebar | upcase }}</a>
-                      </li>
-                  {% endfor %}
-                {% else %}
-                {% if site.data[include.tech]._data.sidebar_guides %}
-                  {% assign first_guide_path = site.data[include.tech]._data.sidebar_guides.first.location | get_guide_slug | remove: '.md' %}
-                  {% assign g_tag = include.tech | prepend: '/' | append: '/guides/' %}
-                  <li class="u-rspace--24 {% if page.url contains g_tag %}is-currentBlack{% endif %}">
-                    <a href="{{site.baseurl}}/{{include.tech}}/guides/{{first_guide_path}}/" class="title is-small is-regular is-colored">Guides</a>
-                  </li>
-                  {% endif %}
-                {% endif %}
-  
-                <!-- REFERENCE TAB -->
-                {% if tech_info.reference %}
-                {% assign r_tag = include.tech | prepend: '/' | append: '/reference/' %}
-                <li class="u-rspace--24 {% if page.url contains r_tag %}is-currentBlack{%endif%}">
-                  <a href="{{site.baseurl}}/{{include.tech}}/reference/" class="title is-small is-regular is-colored">Reference</a>
-                </li>
-                {% endif %}
-  
-                <!-- EXAMPLES TAB -->
-                {% assign e_tag = include.tech | prepend: '/' | append: '/examples/' %}
-                {% if site.data[include.tech]._data.examples %}
-                <li class="u-rspace--24 {% if page.url contains e_tag %}is-currentBlack{%endif%}">
-                  <a href="{{site.baseurl}}/{{include.tech}}/examples/" class="title is-small is-regular is-colored">Examples</a>
-                </li>
-                {% endif %}
-  
-                <!-- SUPPORT TAB -->
-                {% if site.data[include.tech]._data.sidebar_support %}
-                {% assign first_support_path = site.data[include.tech]._data.sidebar_support.first.location | get_guide_slug | remove: '.md' %}
-                {% assign s_tag = include.tech | prepend: '/' | append: '/support/' %}
-                <li class="u-rspace--24 {% if page.url contains '/support/' %}is-currentBlack{% endif %}">
-                  <a href="{{site.baseurl}}/{{include.tech}}/support/{{first_support_path}}/" class="title is-small is-regular is-colored">Support</a>
-                </li>
-                {% endif %}
-              </ul>
+              {% include tab-navigation.html textSize="is-small" tech=include.tech%}
             {% endif %}
           </div>
         </div>
-
-        <!--Navbar mobile -->
-        <!-- <div class="NavbarMobile js-Navbar js-Navbar-mobile">
-          <ul class="NavbarMobile-collapse js-ScrollbarY">
-            <li class="Navbar-item">
-              <a href="{{site.baseurl}}/carto-js/" class="Navbar-link">
-                <span class="title u-negative">Overview</span>
-              </a>
-            </li>
-            <li class="Navbar-item">
-              <a href="{{site.baseurl}}/carto-js/guides/quickstart/" class="Navbar-link">
-                <span class="title u-negative">Guides</span>
-              </a>
-            </li>
-            <li class="Navbar-item">
-              <a href="{{{site.baseurl}}/carto-js/reference/" class="Navbar-link">
-                <span class="title u-negative">Reference</span>
-              </a>
-            </li>
-            <li class="Navbar-item">
-              <a href="{{site.baseurl}}/carto-js/examples/" class="Navbar-link">
-                <span class="title u-negative">Examples</span>
-              </a>
-            </li>
-            <li class="Navbar-item">
-              <a href="{{site.baseurl}}/carto-js/support/" class="Navbar-link">
-                <span class="title u-negative">Support</span>
-              </a>
-            </li>
-          </ul>
-        </div> -->
-
-        <!-- End Navbar mobile -->
         {% include navbar_rightSide.html %}
       </div>
     </div>
