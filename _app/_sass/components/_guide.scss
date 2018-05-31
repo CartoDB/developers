@@ -55,6 +55,9 @@
     @media (max-width: $layout-tablet) {
       width: unset;
     }
+    > img {
+      min-width: 125%;
+    }
   }
   ul {
     @include text();
