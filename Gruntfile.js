@@ -91,6 +91,8 @@ module.exports = function (grunt) {
 
       hangar: require('./grunt-tasks/main/copy-hangar'),
 
+      'cartocss-copy': require('./grunt-tasks/styling/cartocss/copy'),
+
       'cartovl-copy': require('./grunt-tasks/carto-vl/copy'),
       'cartovl-copy-examples': require('./grunt-tasks/carto-vl/copy-examples'),
 
@@ -365,6 +367,7 @@ module.exports = function (grunt) {
   grunt.registerTask('stylingdoc', [
     'clean:styling-clean',
     'concat:cartocss-concat',
+    'copy:cartocss-copy',
     'shell:cartocolors-gitclone',
     'concat:cartocolors-concat',
     'clean:cartocolors-postclone',    

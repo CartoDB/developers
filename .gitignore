@@ -42,3 +42,4 @@ _app/on-premises/
 Pipfile
 .bundle
 vendor
+_app/styling/img/*
