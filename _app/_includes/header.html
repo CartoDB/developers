@@ -1,6 +1,6 @@
 <header class="header js-Header is-bgBaseGrey">
-
-  {% include navbar.html %}
+  {% assign tech = page.path | get_tech %}
+  {% include navbar.html tech = tech%}
 
   {% if page.url == "/" %}
   <div class="header-inner u-tspace--48">

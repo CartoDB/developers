@@ -1,50 +1,38 @@
-<nav class="Navbar Navbar-DC js-Navbar {% if page.url != '/'' %}is-bgBaseGrey u-wideMargin grid-cell grid-cell--col8{%endif%}">
-  <div class="{% if page.url == '/'' %}grid container{%endif%}">
-    <div class="Navbar-inner {% if page.url == '/'' %}grid-cell grid-cell--col12{%endif%} u-relative Navbar-height--44">
-      <div class="Navbar-header">
-        <a class="Logo js-Navbar-logo u-rspace--40" href="{{site.baseurl}}/">
-          <div class="Logo--negative">
-            <img src="{{site.baseurl}}/img/logo-developer-center.svg" class="u-rspace--4">
-          </div>
-          <div class="Logo--positive">
-            {% include hangaralpha/logos/logo_carto_positive.svg %}
-          </div>
-        </a>
-      </div>
+{% assign navbarClasses = "u-wideMargin grid-cell grid-cell--col8 js-Navbar js-stickyBar"%}
+{%if page.url == '/' %}
+  {% assign navbarClasses = ""%}
+{% elsif page.url == '/search/' %}
+  {% assign navbarClasses = "u-wideMargin grid-cell grid-cell--col8"%}
+{% endif %}
 
-      <!--Navbar mobile -->
-      <div class="NavbarMobile js-Navbar js-Navbar-mobile">
-        <ul class="NavbarMobile-collapse js-ScrollbarY">
-          <li class="Navbar-item">
-            <a href="{{site.baseurl}}/carto-js/" class="Navbar-link">
-              <span class="title u-negative">Overview</span>
-            </a>
-          </li>
-          <li class="Navbar-item">
-            <a href="{{site.baseurl}}/carto-js/guides/quickstart/" class="Navbar-link">
-              <span class="title u-negative">Guides</span>
-            </a>
-          </li>
-          <li class="Navbar-item">
-            <a href="{{{site.baseurl}}/carto-js/reference/" class="Navbar-link">
-              <span class="title u-negative">Reference</span>
-            </a>
-          </li>
-          <li class="Navbar-item">
-            <a href="{{site.baseurl}}/carto-js/examples/" class="Navbar-link">
-              <span class="title u-negative">Examples</span>
-            </a>
-          </li>
-          <li class="Navbar-item">
-            <a href="{{site.baseurl}}/carto-js/support/" class="Navbar-link">
-              <span class="title u-negative">Support</span>
-            </a>
-          </li>
-        </ul>
-      </div>
+<div class="u-height--76">
+  <nav class="Navbar Navbar-DC {{navbarClasses}}">
+    <div class="{% if page.url == '/'' %}grid container{%endif%}">
+      <div class="Navbar-inner {% if page.url == '/'' %}grid-cell grid-cell--col12{%endif%} u-relative Navbar-height--44">
+        <div class="Navbar-header">
+          <a class="Logo js-Navbar-logo u-rspace--40" href="{{site.baseurl}}/">
+            <div class="Logo--negative">
+              <img src="{{site.baseurl}}/img/logo-developer-center.svg" class="u-rspace--4">
+            </div>
+            <div class="Logo--positive">
+              {% include hangaralpha/logos/logo_carto_positive.svg %}
+            </div>
+          </a>
+        </div>
 
-      <!-- End Navbar mobile -->
-      {% include navbar_rightSide.html %}
+        <div class="stickyBar-left ">
+          {% unless tech_info.icon_path == empty %}
+            <a href="{{ site.baseurl }}/{{tech_info.slug }}"><img src="{{tech_info.icon_path | prepend: site.baseurl}}" class="u-rspace--12"></a>
+          {% endunless %}
+          <div class="stickyBar-left--inner">
+            <a href="{{ site.baseurl }}/{{tech_info.slug }}" class="title is-subtitle is-colored u-noUnderline">{{tech_info.header_title}}</a>
+            {% if tech_info.sub_navbar %}
+              {% include tab-navigation.html textSize="is-small" tech=include.tech%}
+            {% endif %}
+          </div>
+        </div>
+        {% include navbar_rightSide.html %}
+      </div>
     </div>
-  </div>
-</nav>
+  </nav>
+</div>

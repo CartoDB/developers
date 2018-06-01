@@ -92,34 +92,9 @@ header .Navbar .Navbar-link {
   text-decoration: none !important;
 }
 
-.menu-subhome .Navbar-link:hover {
-  color: #555 !important;
-  text-decoration: none !important;
-}
-
-.menu-subhome li {
-  padding-bottom: 12px;
-  margin-right: 40px;
-  @media (max-width: $layout-mobile) {
-    margin-right: 24px;
-  }
-}
-
-
 .submenu .is-current a {
   color: $docs-green;
   font-weight: bold;
-}
-
-.is-currentBlack,
-.menu-subhome .Navbar-item.is-currentBlack {
-  border-bottom: 4px solid #333;
-  font-weight: bold;
-}
-
-.is-currentBlack a {
-  color: #333;
-  text-decoration: none;
 }
 
 .section-intro {

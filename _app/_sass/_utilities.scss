@@ -28,6 +28,10 @@
 	padding: 0;
 }
 
+.u-noPadding--bottom{
+  padding-bottom: 0;
+}
+
 .is-DocsGreen {
   color: #1FAC06;
   code {
@@ -106,4 +110,8 @@
 
 .u-uppercase{
   text-transform: uppercase;
+}
+
+.u-height--76{
+  height: 76px;
 }
