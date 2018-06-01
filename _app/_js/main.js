@@ -13,10 +13,8 @@ $(document).ready(function () {
 
     function setFixedElements() {
         if (window.scrollY < 250) {
-            // $('.js-stickyBar').addClass('fixed-zero');
             $('.js-tabs-lang').removeClass('is-fixed')
         } else if (window.scrollY > 320) {
-            // $('.js-stickyBar').removeClass('fixed-zero');
             $('.js-tabs-lang').addClass('is-fixed');
         }
     }
