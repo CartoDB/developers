@@ -8,7 +8,7 @@ module.exports = {
     options: {
         replacements: [{
             pattern: '<script src="../../../dist/public/carto.js"></script>',
-            replacement: '<script src="https://cartodb-libs.global.ssl.fastly.net/carto.js/<%= config["carto-js"].tag %>/carto.min.js"></script>'
+            replacement: '<script src="https://libs.cartocdn.com/carto.js/<%= config["carto-js"].tag %>/carto.min.js"></script>'
         }, {
             pattern: '%VERSION%',
             replacement: '<%= config.tag %>'
