@@ -3,7 +3,6 @@
 <div class="headerTechnology is-bgSoftGrey">
     <div class="grid u-wideMargin u-noPadding--bottom">
       <div class="grid-cell grid-cell--col10 u-noPadding">
-        {% include breadcrumb_technology.html tech_info = tech_info %}
         <div class="u-flex u-alignCenter u-vspace--8">
           {% unless tech_info.icon_path == empty %}
           <a href="{{site.baseurl}}/{{tech_info.slug}}/"><img src="{{tech_info.icon_path | prepend: site.baseurl}}" class="u-rspace--12"></a>
