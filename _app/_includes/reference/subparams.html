@@ -10,18 +10,27 @@
     {% for param in include.subparams %}
         <tr>
             <td class="tdParams"><span class="params">{{ param.name }}</span></td>
-            <td class="tdParams">
+            <td class="tdParams {% if param.properties %}tdParams--noPadding{% endif %}">
+
                 {% if param.type.name %}
                     {% include reference/type.html t=param.type%}
-                    <p class="text is-small u-tspace--4">{{ param.description.children[0].children[0].value }}</p>
+                    {% if param.description.type == "root" %}
+                        {% include reference/description.html desc=param.description.children %}
+                    {% else %}
+                        {% include reference/description.html desc=param.description %}
+                    {% endif %}
                 {% elsif param.type.type == 'OptionalType'%}
-                    <p class="text is-small u-tspace--4">{{ param.description.children[0].children[0].value }}</p>
+                    {% include reference/description.html desc=param.description %} 
                     {% include reference/type.html t=param.type.expression%}
                     <p class="text is-small">(Optional)</p>
                 {% endif %}
 
                 {% if param.default %}
-                 <p class="text is-small">Default: <code>{{param.default}}</code></p>
+                    <p class="text is-small">Default: <code>{{param.default}}</code></p>
+                {% endif %}
+
+                {% if param.properties %}
+                    {% include reference/subparams.html subparams=param.properties%}
                 {% endif %}
             </td>
         </tr>

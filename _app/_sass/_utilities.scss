@@ -14,7 +14,10 @@
 }
 
 .u-ellipsis {
-	@include ellipsis();
+  // @include ellipsis();
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .u-alignCenter {
@@ -23,6 +26,10 @@
 
 .u-noPadding {
 	padding: 0;
+}
+
+.u-noPadding--bottom{
+  padding-bottom: 0;
 }
 
 .is-DocsGreen {
@@ -36,6 +43,10 @@
 
 .u-overflow {
   overflow: hidden;
+}
+
+.u-scrollX {
+  overflow-x: scroll;
 }
 
 .u-auto {
@@ -76,7 +87,7 @@
 }
 
 .u-horizontal-scroll {
-  overflow-x: scroll;
+  overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   &::-webkit-scrollbar { 
     display: none; 
@@ -99,4 +110,8 @@
 
 .u-uppercase{
   text-transform: uppercase;
+}
+
+.u-height--76{
+  height: 76px;
 }

@@ -19,10 +19,6 @@ title: CARTO VL - Examples
           <div id="example-{{ sample.title | format_hash }}" class="example {% if forloop.first and first %}is-first{% endif %}">
             
             <div class="menu-map grid grid-cell u-noPadding">
-              <div class="title-map grid-cell--col12 is-bgBaseGrey">
-                <h2 class="title is-caption is-txtWhite">{{ sample.title }}</h2>
-                <p class="is-txtWhite">{{ sample.desc }}</p>
-              </div>
               <div class="grid-cell--col12">
                 {% include reference/map.html file=sample.file type="na" title=sample.title first=forloop.first %}
               </div>

@@ -29,8 +29,16 @@ table.paramsTable th {
 }
 .tdParams--noPadding {
  	padding: 0;
- 	border: 1px solid #DDDDDD;
- }
+  border: 1px solid #DDDDDD;   
+}
+
+table.subparamsTable .tdParams.tdParams--noPadding {
+  > p, > code {
+    margin-bottom: 12px;
+    margin-left: 12px;
+    margin-right: 12px;
+  }
+}
 
 table.subparamsTable {
   width: 100%;

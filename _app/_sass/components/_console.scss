@@ -9,7 +9,7 @@
   bottom: 0;
   padding: 40px 24px;
   @media (max-width: $layout-tablet) {
-    width: 50%;
+    width: 40%;
   }
   // @media (min-width: 2020px) {
   //   margin-left: 24px;
@@ -26,6 +26,9 @@
     width: 100%;
     background-color: #2E3C43;
     padding: 16px;
+    &:empty {
+      display: none;
+    }
   }
   h4, p {
     font-family: $font-family-code;
@@ -59,4 +62,13 @@
   color: #747D82;
   letter-spacing: 0;
   line-height: 16px;
+}
+
+.example {
+  .example-clip {
+    padding-bottom: 24px;
+  }
+  .highlight {
+    margin: 0;
+  }
 }

@@ -2,6 +2,9 @@
 pre {
   tab-size: 0
 }
+pre span {
+  @include is-caption();
+}
 .highlight table td { padding: 5px; }
 .highlight table pre { margin: 0; }
 .highlight {
@@ -30,7 +33,7 @@ pre {
 
 
 .highlight .gl {
-  color: #dee5e7;
+  color: $guides-grey;
   // background-color: #4e5d62;
   background-color: #2E3C43;
 }
@@ -189,9 +192,12 @@ pre {
   font-weight: bold;
 }
 
-.html-sample .highlight .cp, 
-.example-code .highlight .cp {
+.html-sample .highlight .cp {
   margin-left: -16px;
+}
+
+.example-code .highlight .cp {
+  margin-left: -52px;
 }
 
 .console-block {
@@ -237,6 +243,10 @@ pre {
 .highlight .s, .highlight .sb, .highlight .sd, .highlight .s2, .highlight .sh, .highlight .sx, .highlight .sr, .highlight .s1 {
   color: $h-jade;
   font-weight: bold;
+}
+
+.highlight .s2 {
+  color:  #B98BFF;
 }
 
 .highlight .c, .highlight .cd, .highlight .cm, .highlight .nx, .highlight .n {

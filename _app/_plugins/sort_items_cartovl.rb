@@ -13,10 +13,14 @@ module SortItemsCartoVLFilter
   def filter_kind_cartovl items
     items.select do |item|
         enum_tag = item['tags'].find{ |tag| tag['title'] == 'enum'}
+        typedef_tag = item['tags'].find{ |tag| tag['title'] == 'typedef'}
         if ((item['kind'] == 'class' or item['kind'] == 'typedef' or item['kind'] == 'constant' or item['kind'] == 'namespace'))
           item
         elsif !enum_tag.nil?
           item['kind'] = 'enum'
+          item
+        elsif !typedef_tag.nil?
+          item['kind'] = 'type'
           item
       end
     end
@@ -36,6 +40,9 @@ module SortItemsCartoVLFilter
         item['alias'] = alias_name
       elsif item['kind'] == 'typedef' or item['kind'] == 'namespace'
         item['alias'] = item['name']
+      elsif item['kind'] == 'type'
+        type_name = item['tags'].find{ |tag| tag['title'] == 'typedef'}
+        item['alias'] = type_name['name']
       end
     end.sort_by { |item| item['alias'].downcase }
   end

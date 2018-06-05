@@ -1,0 +1,28 @@
+<ul class="Navbar-list Navbar-list--hide Navbar-height--44 js-Navbar--showConnected">
+    <li class="Navbar-item js-hide-on-focus">
+      <a class="title is-small is-txtWhite is-regular js-user-information" data-addBaselink="dashboard">
+        <span>Dashboard</span>
+      </a>
+    </li>
+    <li class="Navbar-item js-Dropdown js-Dropdown--onClick Dropdown js-hide-on-focus">
+      <div class="Navbar--userAvatar js-Dropdown-target u-pointer">
+        <img class="js-user-information" data-addUserImage="avatar_url" src=""/>
+      </div>
+      <div class="Dropdown-inner Dropdown-inner--userMenu js-Dropdown-inner">
+        <ul>
+          <li class="Dropdown--loggedUser Dropdown--userInformation">
+            <ul>
+              <li class="is-txtBaseGrey text is-small js-user-information" data-addUserText="username"></li>
+              <li class="is-txtTypo3 text is-small u-tspace--4 js-user-information" data-addUserText="email"></li>
+            </ul>
+          </li>
+          <li class="Dropdown--loggedUser Dropdown--userLinks">
+            <ul>
+              <li class="u-flex"><a class="text is-small Dropdown-link u-linkDocsGreen js-user-information" data-addBaselink="profile">Your Account</a></li>
+              <li class="u-tspace--4 u-flex"><a class="text is-small is-txtSolutionsRed js-user-information" data-addBaselink="logout">Close Session</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </li>
+</ul>

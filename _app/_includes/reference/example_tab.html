@@ -1,0 +1,30 @@
+{% assign examples_tag = include.item.tags | where: 'title', 'example'%}
+{% for example in examples_tag %}
+
+	{% assign caption = example.caption %}
+	{% assign language = caption | get_example_language %}
+	{% if language == 'string' %}
+		<div class="js-tab-example js-tab-string tab-example">
+	{% else %}
+		{% assign paired = examples_tag | check_paired_example: caption %}
+		<div class="js-tab-example js-tab-javascript tab-example is-active">
+	{% endif %}
+			<code class="example-title">Example</code>
+			<code class="example-title">{{ caption | remove: '(String)'}}</code>
+
+			<div id="{{include.id}}-{{forloop.index}}">
+				{% highlight javascript linenos %}
+				{{ example.description }}
+				{% endhighlight %}
+			</div>
+
+			<div class="example-clip clip" data-clipboard-target="#{{include.id}}-{{forloop.index}} code .code">
+				<span class="example-clipText title is-small is-txtWhite">CLICK TO COPY</span>
+			</div>
+		</div>
+	{% if language == 'javascript' and paired %}
+	<div class="js-tab-example js-tab-string tab-example">
+		<code class="example-title">No String example available</code>
+	</div>
+	{% endif %}
+{% endfor %}

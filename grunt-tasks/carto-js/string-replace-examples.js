@@ -8,10 +8,16 @@ module.exports = {
     options: {
         replacements: [{
             pattern: '<script src="../../../dist/public/carto.js"></script>',
-            replacement: '<script src="https://cartodb-libs.global.ssl.fastly.net/carto.js/<%= config["carto-js"].tag %>/carto.min.js"></script>'
+            replacement: '<script src="https://libs.cartocdn.com/carto.js/<%= config["carto-js"].tag %>/carto.min.js"></script>'
         }, {
             pattern: '%VERSION%',
             replacement: '<%= config.tag %>'
+        },{
+            pattern: '<link href="../style.css" rel="stylesheet">',
+            replacement: '<link href="https://carto.com/developers/carto-js/examples/maps/public/style.css" rel="stylesheet">'
+        },{
+            pattern: '<link rel="stylesheet" type="text/css" href="../style.css">',
+            replacement: '<link href="https://carto.com/developers/carto-js/examples/maps/public/style.css" rel="stylesheet">'
         }]
     }
 }

@@ -22,6 +22,9 @@
 	&:last-child {
 		margin-bottom: 0;
 	}
+	@media (max-width: $layout-tablet) {
+		padding:0 24px;
+	}
 }
 
 .docs-reference.content-reference:first-of-type {
@@ -138,11 +141,12 @@
 .wrap-block-collapsed {
 	.reference-collapsed-info {
 		border-top: 1px solid #EEEEEE;
-		// display: none;
-		visibility: hidden;
-		opacity: 0;
-		transition: visibility 0s, opacity 0.5s linear;
-		height: 0;
+		position:absolute;
+		left:-10000px;
+		top:auto;
+		width:1px;
+		height:1px;
+		overflow:hidden;
 	}
 	.reference-collapsed-title {
 		display: flex;
@@ -168,6 +172,10 @@
 			opacity: 1;
 			height: auto;
 			transition: visibility 1s, opacity 0.5s linear;
+			position: relative;
+			width: auto;
+			left: unset;
+		
 		}
 		.collapse-down {
 			display: none;

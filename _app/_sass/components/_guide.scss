@@ -55,6 +55,9 @@
     @media (max-width: $layout-tablet) {
       width: unset;
     }
+    > img {
+      min-width: 125%;
+    }
   }
   ul {
     @include text();
@@ -89,6 +92,7 @@
   }
 
   table:not(.rouge-table){
+    @include is-caption();
     th{
       background-color: $softgrey;
       border: 1px solid #DDD;
@@ -99,7 +103,7 @@
       padding: 8px;
       max-width: 300px;
       overflow-x: unset;
-      overflow-y: scroll;
+      overflow-y: auto;
     }
     code{
       white-space: nowrap;
