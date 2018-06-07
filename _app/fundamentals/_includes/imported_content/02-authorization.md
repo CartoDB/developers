@@ -2,8 +2,6 @@
 
 Every call to CARTO's APIs must be authorized, the only exception to that rule being some API calls that retrieve public user data. Once an API call has proven to be legitimate, by confirming the API key is valid, it still needs to be authorized to actually perform the requested operations on the selected resources.
 
-Authorization is achieved by using API keys attached to the requests to be authorized.
-
 **Tip:** The Authorization system works in a uniform way for any library, API, service, or tool of the CARTO platform in any of its versions.
 
 ### API keys
