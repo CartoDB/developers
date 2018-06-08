@@ -74,6 +74,24 @@
   section: Libraries
   priority: 2
 -
+  slug: carto-js/v3
+  overview_name: CARTO.js v3
+  overview_text:
+    - CARTO.js v3
+  header_title: CARTO.js v3
+  header_subtitle: Integrate interactive maps and location data into your web applications and websites.
+  sub_navbar: true
+  overview: true
+  guide: true
+  support: true
+  reference: true
+  examples: false
+  repository: https://github.com/CartoDB/carto.js/tree/develop/docs
+  repository_examples: https://github.com/CartoDB/carto.js/blob/
+  tag: 'v4.0.2'
+  section: none
+  priority: ""
+-
   slug: fundamentals
   overview_name: Fundamentals
   icon_path: ''
