@@ -37,7 +37,6 @@ module.exports = function (grunt) {
 
       'cartojsv3-doc': require('./grunt-tasks/carto-js/v3/clean-doc'),
       'cartojsv3-postclone': require('./grunt-tasks/carto-js/v3/clean-postclone'),
-      'cartojsv3-examples': require('./grunt-tasks/carto-js/v3/clean-examples'),
 
       'cartodb-postclone': require('./grunt-tasks/main/clean-cartodb-postclone'),
 
@@ -85,7 +84,7 @@ module.exports = function (grunt) {
 
       'turbocarto-concat': require('./grunt-tasks/styling/turbocarto/concat'),
 
-      'cartovl-concat-wiki': require('./grunt-tasks/carto-vl/concat-wiki'),
+      // 'cartovl-concat-wiki': require('./grunt-tasks/carto-vl/concat-wiki'),
     },
 
     concurrent: require('./grunt-tasks/main/concurrent'),
@@ -108,7 +107,6 @@ module.exports = function (grunt) {
       'cartojs-support': require('./grunt-tasks/carto-js/copy-support'),
 
       'cartojsv3-examples': require('./grunt-tasks/carto-js/v3/copy-examples'),
-      'cartojsv3-maps': require('./grunt-tasks/carto-js/v3/copy-maps'),
       'cartojsv3-images': require('./grunt-tasks/carto-js/v3/copy-images'),
       'cartojsv3-reference': require('./grunt-tasks/carto-js/v3/copy-reference'),
       'cartojsv3-guides': require('./grunt-tasks/carto-js/v3/copy-guides'),
@@ -171,7 +169,7 @@ module.exports = function (grunt) {
       //'cartoframes-convertformat': require('./grunt-tasks/cartoframes/shell-convertformat'),
 
       'cartovl-gitclone': require('./grunt-tasks/carto-vl/shell-gitclone'),
-      'cartovl-gitclone-wiki': require('./grunt-tasks/carto-vl/shell-gitclone-wiki'),
+      // 'cartovl-gitclone-wiki': require('./grunt-tasks/carto-vl/shell-gitclone-wiki'),
       'cartovl-doc': require('./grunt-tasks/carto-vl/shell-doc'),
 
       'cartojs-gitclone': require('./grunt-tasks/carto-js/shell-gitclone'),
@@ -281,19 +279,12 @@ module.exports = function (grunt) {
   ])
 
   /* CARTOJS V3 TASK ROUTINE */
-  grunt.registerTask('cartojsv3examples', [
-    'clean:cartojsv3-examples',
-    'copy:cartojsv3-examples',
-    'string-replace:cartojsv3-examples',
-    'copy:cartojsv3-maps',
-  ])
 
   grunt.registerTask('cartojsv3doc', [
     'clean:cartojsv3-doc',
     'shell:cartojsv3-gitclone',
-    // 'shell:cartojsv3-gitcheckout',
     'shell:cartojsv3-doc',
-    'cartojsv3examples',
+    'copy:cartojsv3-examples',
     'copy:cartojsv3-reference',
     'copy:cartojsv3-guides',
     'copy:cartojsv3-support',
