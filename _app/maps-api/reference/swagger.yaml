@@ -48,7 +48,6 @@ paths:
     post:
       summary: Create map
       description: |
-        Bla Bla
       tags:
         - Anonymous Maps
       operationId: instantiateAnonymousMap
@@ -136,7 +135,6 @@ paths:
         - $ref: '#/components/parameters/y'
       summary: Get tile - Layer filter
       description: |
-        Bla Bla
       tags:
         - Anonymous Maps
       operationId: getTileWithLayerFilter

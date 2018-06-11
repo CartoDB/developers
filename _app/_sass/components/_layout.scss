@@ -253,3 +253,12 @@ a#carto-vl {
 .title-map {
   padding: 16px;
 }
+
+
+/* Fix Hangar navbar to make dropdown show before console lang tabs*/
+.Navbar {
+  position: relative;
+  &.Navbar--fixed.is-active {
+    position: fixed;
+  }
+}
