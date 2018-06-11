@@ -78,6 +78,7 @@
   overview_name: CARTO.js v3
   overview_text:
     - CARTO.js v3
+  icon_path: '/img/icons/carto-js.svg'
   header_title: CARTO.js v3
   header_subtitle: Integrate interactive maps and location data into your web applications and websites.
   sub_navbar: true
@@ -88,7 +89,7 @@
   examples: false
   repository: https://github.com/CartoDB/carto.js/tree/develop/docs
   repository_examples: https://github.com/CartoDB/carto.js/blob/
-  tag: 'v4.0.2'
+  tag: ''
   section: none
   priority: ""
 -

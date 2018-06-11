@@ -1,5 +1,5 @@
 <ul class="sidebar-nav scrollable-sidebar scrollable-sidebar--reference js-sidebar-inner">
-	{% assign tech = page.path | split: '/' | first %}
+	{% assign tech = site.data | get_tech: page.path %}
 	{% assign items = site.data[{{tech}}]._data.autodoc | filter_apitag %}
     <!-- Sorting items depending on technology -->
 	{% if tech == 'carto-js' %}

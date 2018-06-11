@@ -46,8 +46,8 @@ module Jekyll
       tech_data = generate_versions site, tech_name
 
       tech_data['_data'][sidebar].each do |guide|
+
         order = guide['filename'].split('-').first
-        
         guide_file = get_guide_file order, guide['location']
         guide_name = guide_file.sub('.md', '')
         guides_default = (tech_name == 'fundamentals' or tech_name == 'styling') ? '' : 'guides'
@@ -56,7 +56,14 @@ module Jekyll
         file_namename = File.join('_app', tech_name, '_includes/'+ guides_default +'/imported_content', guide['location'])
         file_content = File.read(file_namename);
 
-        site.pages << GuidePage.new(site, site.source, File.join(tech_name, guides_default , guide_name), tech_name , guide['filename'] , guide == tech_data['_data'][sidebar].first, file_content, tech_info, guide_title)
+        site.pages << GuidePage.new(site, 
+          site.source, 
+          File.join(tech_name, guides_default , guide_name), 
+          tech_name, 
+          guide['filename'], 
+          guide == tech_data['_data'][sidebar].first, file_content, 
+          tech_info,
+          guide_title)
       end if tech_data['_data'][sidebar]
     end 
 
