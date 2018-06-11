@@ -35,6 +35,9 @@ module.exports = function (grunt) {
       'cartojs-postclone': require('./grunt-tasks/carto-js/clean-postclone'),
       'cartojs-examples': require('./grunt-tasks/carto-js/clean-examples'),
 
+      'cartojsv3-doc': require('./grunt-tasks/carto-js/v3/clean-doc'),
+      'cartojsv3-postclone': require('./grunt-tasks/carto-js/v3/clean-postclone'),
+
       'cartodb-postclone': require('./grunt-tasks/main/clean-cartodb-postclone'),
 
       'authapi-preclone': require('./grunt-tasks/auth-api/clean-preclone'),
@@ -81,7 +84,7 @@ module.exports = function (grunt) {
 
       'turbocarto-concat': require('./grunt-tasks/styling/turbocarto/concat'),
 
-      'cartovl-concat-wiki': require('./grunt-tasks/carto-vl/concat-wiki'),
+      // 'cartovl-concat-wiki': require('./grunt-tasks/carto-vl/concat-wiki'),
     },
 
     concurrent: require('./grunt-tasks/main/concurrent'),
@@ -102,6 +105,12 @@ module.exports = function (grunt) {
       'cartojs-reference': require('./grunt-tasks/carto-js/copy-reference'),
       'cartojs-guides': require('./grunt-tasks/carto-js/copy-guides'),
       'cartojs-support': require('./grunt-tasks/carto-js/copy-support'),
+
+      'cartojsv3-examples': require('./grunt-tasks/carto-js/v3/copy-examples'),
+      'cartojsv3-images': require('./grunt-tasks/carto-js/v3/copy-images'),
+      'cartojsv3-reference': require('./grunt-tasks/carto-js/v3/copy-reference'),
+      'cartojsv3-guides': require('./grunt-tasks/carto-js/v3/copy-guides'),
+      'cartojsv3-support': require('./grunt-tasks/carto-js/v3/copy-support'),
 
       'cartoframes-copy': require('./grunt-tasks/cartoframes/copy'),
 
@@ -160,14 +169,16 @@ module.exports = function (grunt) {
       //'cartoframes-convertformat': require('./grunt-tasks/cartoframes/shell-convertformat'),
 
       'cartovl-gitclone': require('./grunt-tasks/carto-vl/shell-gitclone'),
-      'cartovl-gitclone-wiki': require('./grunt-tasks/carto-vl/shell-gitclone-wiki'),
+      // 'cartovl-gitclone-wiki': require('./grunt-tasks/carto-vl/shell-gitclone-wiki'),
       'cartovl-doc': require('./grunt-tasks/carto-vl/shell-doc'),
 
       'cartojs-gitclone': require('./grunt-tasks/carto-js/shell-gitclone'),
-
       'cartojs-gitcheckout': require('./grunt-tasks/carto-js/shell-gitcheckout'),
-
       'cartojs-doc': require('./grunt-tasks/carto-js/shell-doc'),
+
+      'cartojsv3-gitclone': require('./grunt-tasks/carto-js/v3/shell-gitclone'),
+      'cartojsv3-gitcheckout': require('./grunt-tasks/carto-js/v3/shell-gitcheckout'),
+      'cartojsv3-doc': require('./grunt-tasks/carto-js/v3/shell-doc'),
 
       'cartodb-gitclone': require('./grunt-tasks/main/shell-cartodb-gitclone'),
 
@@ -203,6 +214,9 @@ module.exports = function (grunt) {
 
       'cartojs-dist': require('./grunt-tasks/carto-js/string-replace-dist'),
       'cartojs-examples': require('./grunt-tasks/carto-js/string-replace-examples'),
+
+      'cartojsv3-dist': require('./grunt-tasks/carto-js/v3/string-replace-dist'),
+      'cartojsv3-examples': require('./grunt-tasks/carto-js/v3/string-replace-examples'),
 
       'onpremises-private-img': require('./grunt-tasks/on-premises-private/string-replace-img'),
       'onpremises-img': require('./grunt-tasks/on-premises/string-replace-img'),
@@ -264,6 +278,26 @@ module.exports = function (grunt) {
     'clean:cartojs-postclone'
   ])
 
+  /* CARTOJS V3 TASK ROUTINE */
+
+  grunt.registerTask('cartojsv3doc', [
+    'clean:cartojsv3-doc',
+    'shell:cartojsv3-gitclone',
+    'shell:cartojsv3-doc',
+    'copy:cartojsv3-examples',
+    'copy:cartojsv3-reference',
+    'copy:cartojsv3-guides',
+    'copy:cartojsv3-support',
+    'copy:cartojsv3-images',
+    'clean:cartojsv3-postclone'
+  ])
+
+/* CARTOJS ALL VERSIONS */
+grunt.registerTask('cartojsallldoc', [
+  'cartojsv3doc',
+  'cartojsdoc',
+]);
+
 /* AUTHAPI TASK ROUTINE */
   grunt.registerTask('authapidoc', [
     'clean:authapi-preclone',
@@ -293,7 +327,7 @@ module.exports = function (grunt) {
   ])
 
 /* MAPS API TASK ROUTINE */
-  grunt.registerTask('mapsapidoc', [
+  grunt.registerTask('mapsapidoc', [   
     'clean:mapsapi-preclone',
     'shell:mapsapi-gitclone',
     'copy:mapsapi-copy',
@@ -391,7 +425,7 @@ module.exports = function (grunt) {
  grunt.registerTask('doc', [
   'cartovldoc',
   'cartoframesdoc',
-  'cartojsdoc',
+  'cartojsallldoc',
   'shell:cartodb-gitclone',
   'authapidoc',
   'dataservicesapidoc',

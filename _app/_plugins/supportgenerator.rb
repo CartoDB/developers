@@ -44,10 +44,12 @@ module Jekyll
     end
 
     def pageGenerator site, tech_name
+      technology = site.data['_data']['technologies'].select{|item| tech_name == item["slug"]}
+      tech_info = technology.first
+      tech_data = generate_versions site, tech_name
 
-      site.data[tech_name]['_data']['sidebar_support'].each do |guide|
-        technology = site.data['_data']['technologies'].select{|item| tech_name == item["slug"]}
-        tech_info = technology[0]
+      tech_data['_data']['sidebar_support'].each do |guide|
+
         order = guide['filename'].split('-').first
         guide_file = get_guide_file order, guide['location']
         guide_name = guide_file.sub('.md', '')
@@ -61,11 +63,11 @@ module Jekyll
           File.join( tech_name, 'support', guide_name), 
           tech_name , 
           guide['filename'], 
-          guide == site.data[tech_name]['_data']['sidebar_support'].first, 
+          guide == tech_data['_data']['sidebar_support'].first, 
           file_content,
           tech_info,
           guide_title)
-      end if site.data[tech_name]['_data']['sidebar_support']
+      end if tech_data['_data']['sidebar_support']
     end
 
     def check_order order
@@ -79,8 +81,15 @@ module Jekyll
         guide_location.gsub('.md', '')
       end
     end
-    
 
+    def generate_versions site, tech_name
+      if tech_name.include?('/')
+        site.data[tech_name.split('/')[0]][tech_name.split('/')[1]]
+      else 
+        site.data[tech_name]
+      end
+    end
+    
   end
 
 

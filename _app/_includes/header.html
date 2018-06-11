@@ -1,5 +1,5 @@
 <header class="header js-Header is-bgBaseGrey">
-  {% assign tech = page.path | get_tech %}
+  {% assign tech = site.data | get_tech: page.path %}
   {% include navbar.html tech = tech%}
 
   {% if page.url == "/" %}
@@ -22,7 +22,7 @@
     </div>
   </div>
   {% else %}
-    {% assign tech = page.path | get_tech %}
+      {% assign tech = site.data | get_tech: page.path %}
       {% include header_technology.html tech = tech %}
   {% endif %}
 </header>
