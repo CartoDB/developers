@@ -48,7 +48,6 @@ paths:
     post:
       summary: Create map
       description: |
-        Bla Bla
       tags:
         - Anonymous Maps
       operationId: instantiateAnonymousMap
