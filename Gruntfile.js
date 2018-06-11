@@ -301,6 +301,12 @@ module.exports = function (grunt) {
     'clean:cartojsv3-postclone'
   ])
 
+/* CARTOJS ALL VERSIONS */
+grunt.registerTask('cartojsallldoc', [
+  'cartojsv3doc',
+  'cartojsdoc',
+]);
+
 /* AUTHAPI TASK ROUTINE */
   grunt.registerTask('authapidoc', [
     'clean:authapi-preclone',
@@ -428,7 +434,7 @@ module.exports = function (grunt) {
  grunt.registerTask('doc', [
   'cartovldoc',
   'cartoframesdoc',
-  'cartojsdoc',
+  'cartojsallldoc',
   'shell:cartodb-gitclone',
   'authapidoc',
   'dataservicesapidoc',
