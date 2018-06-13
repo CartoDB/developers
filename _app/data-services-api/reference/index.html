@@ -4,27 +4,125 @@ permalink: '/data-services-api/reference/'
 title: "Data Services - Reference API"
 ---
 <div class="grid grid-wrapper">
-  <!-- SIDEBAR -->
-    {% assign tech = page.path | split: '/' | first %}
-    {% assign sidebar_data = site.data['data-services-api']._data.sidebar_reference %}
-    {% assign section = "reference"%}
-
-    {% include sidebar_reference.html sidebar_data=sidebar_data section=section tech=tech%}
-
-  <!-- CONTENT -->
-  <div class="grid-cell grid-cell--noPadding grid-cell--col8 content-guide grid-cell--col12--tablet">
-    <div class="container container--dc">
-      <div class="u-tspace--32 u-lspace--0--tablet u-lspace--32">
-        <div class="grid">
-          <div class="grid-cell grid-cell--noPadding grid-cell--col12 grid-cell--col12--tablet  u-vspace--32">
-            {% for item in site.data['data-services-api']._data.sidebar_reference %}
-                {% capture item_section %}{% include_absolute data-services-api/_includes/reference/imported_content/{{item.filename}} %}{% endcapture %}
-                {{ item_section | liquify | markdownify }}
-            {% endfor %}
-          </div>
-        </div>
-      </div>
+    <!-- SIDEBAR -->
+    <div class="grid-cell grid-cell--col2 grid-cell--noPadding is-bgSoftGrey desktopTablet js-sidebar">
+        {% for item in site.data['data-services-api']._data.interface %}
+        <h5 class="{% if forloop.first%}u-tspace--48{% else %}u-tspace--16{% endif %} u-lspace--16">
+            <a class="title is-small is-bold u-ellipsis" href="#{{item.name}}">{{ item.name }}</a>
+        </h5>
+        {% endfor %}
     </div>
-  </div>
 
+    <!-- CONTENT -->
+    <div class="grid-cell grid-cell--col10 grid-cell--noPadding content grid-cell--col12--tablet u-tspace--32 u-vspace--24">
+
+        {% for item in site.data['data-services-api']._data.interface %}
+        <div class="wrap-block wrap-block--parent u-vspace--40 {% if forloop.first %}u-tspace--32{% endif %}">
+            <div class="content-reference console-block--parent">
+
+                <div class="content-reference-title">
+                    <h2 id="{{item.name}}">{{item.name}}</h2> 
+                    <h2 class="u-lspace--4">
+                        ({% for param in item.params %}
+                        <span class="params">{{ param.name }}</span>
+                        {% unless forloop.last %},{% endunless %}
+                        {% endfor %})</h2>
+                    <span class="clip" data-clipboard-text="{{ item.name | prepend: '#' | prepend: page.url| prepend: site.baseurl | prepend: site.url }}">{% include tags/clip.svg %}</span>
+                </div>
+
+
+
+                <h5>Parameters</h5>
+                <div class="paramsTable-wrapper">
+                    <table class="paramsTable">
+                        <thead>
+                            <tr>
+                                <th>
+                                    <span class="title is-caption is-regular">Name</span>
+                                </th>
+                                <th>
+                                    <span class="title is-caption is-regular">Description</span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for param in item.params %}
+                            <tr>
+                                <td class="tdParams">
+                                    <span class="params">{{ param.name }}</span>
+                                </td>
+                                <td class="tdParams">
+                                    <code>{{ param.type }}</code>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <h5>Returns</h5>
+                {% if item.return_type contains 'TABLE' %}
+                <code>TABLE</code>
+                <div class="paramsTable-wrapper">
+                        <table class="paramsTable">
+                            <thead>
+                                <tr>
+                                    <th>
+                                        <span class="title is-caption is-regular">Name</span>
+                                    </th>
+                                    <th>
+                                        <span class="title is-caption is-regular">Description</span>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for param in item.table_fields %}
+                                <tr>
+                                    <td class="tdParams">
+                                        <span class="params">{{ param.name }}</span>
+                                    </td>
+                                    <td class="tdParams">
+                                        <code>{{ param.type }}</code>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                <code>{{item.return_type}}</code>
+                {% endif %}
+
+                {% if item.multi_row == true %}
+                <h5>Multi Row</h5>
+                <code>True</code>
+                {% endif %}
+
+                {% if item.multi_field == true %}
+                <h5>Multi Field</h5>
+                <code>True</code>
+                {% endif %}
+
+
+
+            </div>
+            <div class="console-block u-tspace--24 {% if include.item.examples == empty %}desktop{% endif %}">
+                    <code class="example-title">Example</code>
+
+                    <div id="{{include.id}}-{{forloop.index}}">
+                        {% highlight javascript linenos %} //test {% endhighlight %}
+                    </div>
+            
+                    <div class="example-clip clip" data-clipboard-target="#{{include.id}}-{{forloop.index}} code .code">
+                        <span class="example-clipText title is-small is-txtWhite">CLICK TO COPY</span>
+                    </div>
+            </div>
+
+    </div>
+
+    <!-- CONSOLE -->
+    <div class="console desktop" id="console">
+
+    </div>
+    {% endfor %}
 </div>
