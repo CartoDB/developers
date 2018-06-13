@@ -3,7 +3,7 @@
 
 <section class="Section">
    <div class="grid container u-wideMargin--big">
-      <div class="grid-cell grid-cell--col10 grid-cell--col12--mobile intro-tech">
+      <div class="grid-cell grid-cell--col12 grid-cell--col12--mobile intro-tech">
         <h2 class="title is-subheader u-vspace--8">What is {{ tech_info.overview_name }}?</h2>
         {% for paragraph in tech_info.overview_text %}
         {{ paragraph | liquify | markdownify }}
