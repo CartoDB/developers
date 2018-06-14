@@ -1,5 +1,5 @@
 ---
-layout: reference
+layout: default
 permalink: '/data-services-api/reference/'
 title: "Data Services - Reference API"
 ---
@@ -29,8 +29,6 @@ title: "Data Services - Reference API"
                         {% endfor %})</h2>
                     <span class="clip" data-clipboard-text="{{ item.name | prepend: '#' | prepend: page.url| prepend: site.baseurl | prepend: site.url }}">{% include tags/clip.svg %}</span>
                 </div>
-
-
 
                 <h5>Parameters</h5>
                 <div class="paramsTable-wrapper">
@@ -63,7 +61,7 @@ title: "Data Services - Reference API"
                 <h5>Returns</h5>
                 {% if item.return_type contains 'TABLE' %}
                 <code>TABLE</code>
-                <div class="paramsTable-wrapper">
+                <div class="paramsTable-wrapper u-tspace--24">
                         <table class="paramsTable">
                             <thead>
                                 <tr>
@@ -76,13 +74,13 @@ title: "Data Services - Reference API"
                                 </tr>
                             </thead>
                             <tbody>
-                                {% for param in item.table_fields %}
+                                {% for table_param in item.table_fields %}
                                 <tr>
                                     <td class="tdParams">
-                                        <span class="params">{{ param.name }}</span>
+                                        <span class="params">{{ table_param.name }}</span>
                                     </td>
                                     <td class="tdParams">
-                                        <code>{{ param.type }}</code>
+                                        <code>{{ table_param.type }}</code>
                                     </td>
                                 </tr>
                                 {% endfor %}
