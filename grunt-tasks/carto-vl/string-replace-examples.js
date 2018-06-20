@@ -8,13 +8,7 @@ module.exports = {
     options: {
         replacements: [{
             pattern: '<script src="../../dist/carto-vl.js"></script>',
-            replacement: '<script src="https://cartodb.github.io/carto-vl/dist/carto-vl.js"></script>'
-        }, {
-            pattern: '<script src="../../vendor/mapbox-gl-dev.js"></script>',
-            replacement: '<script src="https://cartodb.github.io/carto-vl/vendor/mapbox-gl-dev.js"></script>'
-        },{
-            pattern: '<link href="../../vendor/mapbox-gl-dev.css" rel="stylesheet" />',
-            replacement: '<link href="https://cartodb.github.io/carto-vl/vendor/mapbox-gl-dev.css" rel="stylesheet" />',
+            replacement: '<script src="https://libs.cartocdn.com/carto-vl/<%= config["carto-vl"].tag %>/carto-vl.min.js"></script>'
         },{
             pattern: '<link href="../style.css" rel="stylesheet">',
             replacement: '<link href="https://carto.com/developers/carto-vl/examples/maps/style.css" rel="stylesheet">'
@@ -24,4 +18,3 @@ module.exports = {
         }]
     }
 }
-
