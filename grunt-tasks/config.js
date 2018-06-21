@@ -9,7 +9,7 @@ module.exports = {
       repo: 'git://github.com/CartoDB/carto.js.git',
       path: '/carto-js',
       data: '/_data',
-      branch: 'master',
+      branch: '',
       tag: 'v4.0.8'
     },
     /* auth-api config */
@@ -35,7 +35,7 @@ module.exports = {
       folder: 'carto-vl',
       path: '/carto-vl',
       data: '/_data',
-      branch: 'master',
+      branch: '',
       tag: 'v0.5.0-beta.2'
     },
      /* data-observatory config */

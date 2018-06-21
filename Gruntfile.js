@@ -8,12 +8,12 @@ module.exports = function (grunt) {
   })
 
   var env = grunt.option('target') || 'development';
-  
+
   grunt.initConfig({
 
     /* General config */
     config: require('./grunt-tasks/config'),
-    
+
     /* Tasks - Alphabetical order */
     babel: require('./grunt-tasks/main/babel'),
 
@@ -117,7 +117,7 @@ module.exports = function (grunt) {
 
       'mobilesdk-copy': require('./grunt-tasks/mobile-sdk/copy'),
 
-      'onpremises-copy': require('./grunt-tasks/on-premises/copy'),     
+      'onpremises-copy': require('./grunt-tasks/on-premises/copy'),
       'onpremises-private-copy': require('./grunt-tasks/on-premises-private/copy'),
 
       'pythonsdk-copy': require('./grunt-tasks/python-sdk/copy'),
@@ -144,7 +144,7 @@ module.exports = function (grunt) {
 
       npm: {
         command: 'npm install'
-      }, 
+      },
 
       development: {
         command: 'bundle exec jekyll build --incremental --limit 30'
@@ -199,6 +199,7 @@ module.exports = function (grunt) {
     },
 
     'string-replace': {
+      'cartovl-guides': require('./grunt-tasks/carto-vl/string-replace-guides'),
       'cartovl-examples': require('./grunt-tasks/carto-vl/string-replace-examples'),
 
       'cartojs-dist': require('./grunt-tasks/carto-js/string-replace-dist'),
@@ -236,6 +237,7 @@ module.exports = function (grunt) {
     'shell:cartovl-gitclone',
     // 'shell:cartovl-gitclone-wiki',
     'copy:cartovl-copy',
+    'string-replace:cartovl-guides',
     // 'concat:cartovl-concat-wiki',
     'shell:cartovl-doc',
     'string-replace:cartovl-examples',
@@ -370,7 +372,7 @@ module.exports = function (grunt) {
     'copy:cartocss-copy',
     'shell:cartocolors-gitclone',
     'concat:cartocolors-concat',
-    'clean:cartocolors-postclone',    
+    'clean:cartocolors-postclone',
     'shell:turbocarto-gitclone',
     'concat:turbocarto-concat',
     'clean:turbocarto-postclone',
