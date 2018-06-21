@@ -237,9 +237,9 @@ module.exports = function (grunt) {
     'shell:cartovl-gitclone',
     // 'shell:cartovl-gitclone-wiki',
     'copy:cartovl-copy',
+    'string-replace:cartovl-guides',
     // 'concat:cartovl-concat-wiki',
     'shell:cartovl-doc',
-    'string-replace:cartovl-guides',
     'string-replace:cartovl-examples',
     'copy:cartovl-copy-examples',
     'clean:cartovl-postclone'

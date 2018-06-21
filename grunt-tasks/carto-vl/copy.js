@@ -1,15 +1,15 @@
 module.exports = {
     files: [{
-		expand: true,
-		cwd: 'cartovl-repo/docs/guides',
-		src: '**/*.md',
-		dest: '<%= config.app %>/carto-vl/_includes/guides/imported_content/'
-	},{
-		expand: true,
-		cwd: 'cartovl-repo/docs/guides',
-		src: '**/*.html',
-		dest: '<%= config.app %>/carto-vl/guides/'
-    },{
+	// 	expand: true,
+	// 	cwd: 'cartovl-repo/docs/guides',
+	// 	src: '**/*.md',
+	// 	dest: '<%= config.app %>/carto-vl/_includes/guides/imported_content/'
+	// },{
+	// 	expand: true,
+	// 	cwd: 'cartovl-repo/docs/guides',
+	// 	src: '**/*.html',
+	// 	dest: '<%= config.app %>/carto-vl/guides/'
+  //   },{
 		expand: true,
 		cwd: 'cartovl-repo/docs/reference',
 		src: '**/*.md',
