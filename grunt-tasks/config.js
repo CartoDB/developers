@@ -36,7 +36,7 @@ module.exports = {
       path: '/carto-vl',
       data: '/_data',
       branch: '',
-      tag: 'v0.5.0-beta.2'
+      tag: 'test-guides'
     },
      /* data-observatory config */
     'data-observatory': {
