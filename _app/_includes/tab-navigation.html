@@ -18,7 +18,7 @@
             {% assign first_guide_path = first_guide['location'] | remove: '.md' %}
             {% assign g_tag = include.tech | prepend: '/' | append: '/'| append: 'guides/' | append: guide_sidebar | append: '/' %}
             <li class="tab-navigationItem">
-            <a href="{{site.baseurl}}/{{include.tech}}/guides/{{first_guide_path}}" class="tab-navigationAction title  {{textSize}} is-regular {% if page.url contains g_tag %}is-active{% endif %}">Guides {{ guide_sidebar | upcase }}</a>
+            <a href="{{site.baseurl}}/{{include.tech}}/guides/{{first_guide_path}}" class="tab-navigationAction title {{textSize}} is-regular u-ellipsis {% if page.url contains g_tag %}is-active{% endif %}">Guides {{ guide_sidebar | upcase }}</a>
             </li>
         {% endfor %}
     {% else %}
