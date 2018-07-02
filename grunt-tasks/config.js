@@ -44,7 +44,7 @@ module.exports = {
       folder: 'data-observatory',
       path: '/data-observatory',
       data: '/_data',
-      branch: 'developer-center',
+      branch: 'master',
       tag: ''
     },
     /* data-services-api config */
