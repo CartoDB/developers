@@ -23,6 +23,13 @@
                     {% include reference/description.html desc=param.description %} 
                     {% include reference/type.html t=param.type.expression%}
                     <p class="text is-small">(Optional)</p>
+                {% elsif param.type.type == 'UnionType' %}
+                    <code>{{ param.type.elements | map: "name" | join: '|' }}</code>
+                    {% if param.description.type == "root" %}
+                        {% include reference/description.html desc=param.description.children %}
+                     {% else %}
+                        {% include reference/description.html desc=param.description %}
+                    {% endif %}
                 {% endif %}
 
                 {% if param.default %}
