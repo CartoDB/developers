@@ -2,6 +2,7 @@
 {% if include.textSize %}
     {% assign textSize = include.textSize%}
 {%endif%}
+{% assign site_data =  site.data | get_site_data: include.tech %}
 
 <ul class="tab-navigation is-colored grid-cell--col10">
     <!-- OVERVIEW TAB -->
@@ -12,9 +13,9 @@
 
     <!-- GUIDES TAB -->
     {% if include.tech == 'on-premises' or include.tech == 'on-premises-private' %}
-        {% assign guide_sidebars = site.data[include.tech]._data.sidebar_guides | filter_sidebar: 1 %}
+        {% assign guide_sidebars = site_data._data.sidebar_guides | filter_sidebar: 1 %}
         {% for guide_sidebar in guide_sidebars %}
-            {% assign first_guide = site.data[include.tech]._data.sidebar_guides | where_exp: "item", "item.location contains guide_sidebar" | first  %}
+            {% assign first_guide = site_data._data.sidebar_guides | where_exp: "item", "item.location contains guide_sidebar" | first  %}
             {% assign first_guide_path = first_guide['location'] | remove: '.md' %}
             {% assign g_tag = include.tech | prepend: '/' | append: '/'| append: 'guides/' | append: guide_sidebar | append: '/' %}
             <li class="tab-navigationItem">
@@ -23,8 +24,8 @@
         {% endfor %}
     {% else %}
 
-        {% if site.data[include.tech]._data.sidebar_guides %}
-        {% assign first_guide_path = site.data[include.tech]._data.sidebar_guides.first.location | get_guide_slug | remove: '.md' %}
+        {% if site_data._data.sidebar_guides %}
+        {% assign first_guide_path = site_data._data.sidebar_guides.first.location | get_guide_slug | remove: '.md' %}
         {% assign g_tag = include.tech | prepend: '/' | append: '/guides/' %}
         <li class="tab-navigationItem">
         <a href="{{site.baseurl}}/{{include.tech}}/guides/{{first_guide_path}}/" class="tab-navigationAction title {{textSize}} is-regular {% if page.url contains g_tag %}is-active{% endif %}">Guides</a>
@@ -42,15 +43,15 @@
 
     <!-- EXAMPLES TAB -->
     {% assign e_tag = include.tech | prepend: '/' | append: '/examples/' %}
-    {% if site.data[include.tech]._data.examples %}
+    {% if site_data._data.examples %}
     <li class="tab-navigationItem">
         <a href="{{site.baseurl}}/{{include.tech}}/examples/" class="tab-navigationAction title {{textSize}} is-regular {% if page.url contains e_tag %}is-active{%endif%}">Examples</a>
     </li>
     {% endif %}
 
     <!-- SUPPORT TAB -->
-    {% if site.data[include.tech]._data.sidebar_support %}
-    {% assign first_support_path = site.data[include.tech]._data.sidebar_support.first.location | get_guide_slug | remove: '.md' %}
+    {% if site_data._data.sidebar_support %}
+    {% assign first_support_path = site_data._data.sidebar_support.first.location | get_guide_slug | remove: '.md' %}
     {% assign s_tag = include.tech | prepend: '/' | append: '/support/' %}
     <li class="tab-navigationItem">
         <a href="{{site.baseurl}}/{{include.tech}}/support/{{first_support_path}}/" class="tab-navigationAction title {{textSize}} is-regular {% if page.url contains s_tag %}is-active{% endif %}">Support</a>

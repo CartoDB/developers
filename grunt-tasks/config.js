@@ -9,9 +9,18 @@ module.exports = {
       repo: 'git://github.com/CartoDB/carto.js.git',
       path: '/carto-js',
       data: '/_data',
-      branch: '',
+      branch: 'master',
       tag: 'v4.0.8'
     },
+    /* carto-js v3 config */
+    'carto-js-v3': {
+       repo: 'git://github.com/CartoDB/carto.js.git',
+       path: '/carto-js/v3',
+       data: '/_data',
+       branch: '95-v3-devcenter',
+       tag: '',
+       version: 'v3'
+     },	 
     /* auth-api config */
     'auth-api': {
       repo: 'git://github.com/CartoDB/cartodb.git',
@@ -19,7 +28,8 @@ module.exports = {
       path: '/auth-api',
       data: '/_data',
       branch: 'developer-center',
-      tag: ''
+      tag: '',
+      version: '' // empty if current
     },
     /* cartoframes config */
     'cartoframes': {
@@ -27,7 +37,8 @@ module.exports = {
       path: '/cartoframes',
       data: '/_data',
       branch: 'documentation',
-      tag: ''
+      tag: '',
+      version: '' // empty if current
     },
     /* carto-vl config */
     'carto-vl': {
@@ -54,7 +65,8 @@ module.exports = {
       path: '/data-services-api',
       data: '/_data',
       branch: 'developer-center',
-      tag: ''
+      tag: '',
+      version: '' // empty if current
     },
     /* import-api config */
     'import-api': {
@@ -63,7 +75,8 @@ module.exports = {
       path: '/import-api',
       data: '/_data',
       branch: 'developer-center',
-      tag: ''
+      tag: '',
+      version: '' // empty if current
     },
     /* maps-api config */
     'maps-api': {
@@ -72,7 +85,8 @@ module.exports = {
       path: '/maps-api',
       data: '/_data',
       branch: 'developer-center',
-      tag: ''
+      tag: '',
+      version: '' // empty if current
     },
     /* mobile-sdk config */
     'mobile-sdk': {
@@ -81,7 +95,8 @@ module.exports = {
       path: '/mobile-sdk',
       data: '/_data',
       branch: 'doc-refactor-tabs',
-      tag: ''
+      tag: '',
+      version: '' // empty if current
     },
     /* on-premises config */
     'on-premises': {
@@ -90,7 +105,8 @@ module.exports = {
       path: '/on-premises',
       data: '/_data',
       branch: 'master',
-      tag: ''
+      tag: '',
+      version: '' // empty if current
     },
     'on-premises-private': {
       repo: 'git://github.com/CartoDB/onpremises.git',
@@ -98,7 +114,8 @@ module.exports = {
       path: '/on-premises-private',
       data: '/_data',
       branch: 'master',
-      tag: ''
+      tag: '',
+      version: '' // empty if current
     },
     /* python-sdk config */
     'python-sdk': {
@@ -107,7 +124,8 @@ module.exports = {
       path: '/python-sdk',
       data: '/_data',
       branch: 'master',
-      tag: ''
+      tag: '',
+      version: '' // empty if current
     },
     /* sql-api config */
     'sql-api': {
@@ -116,7 +134,8 @@ module.exports = {
       path: '/sql-api',
       data: '/_data',
       branch: 'developer-center',
-      tag: ''
+      tag: '',
+      version: '' // empty if current
     },
     /* torque-js config */
     'torque-js': {
@@ -125,7 +144,8 @@ module.exports = {
       path: '/torque-js',
       data: '/_data',
       branch: 'developer-center',
-      tag: ''
+      tag: '',
+      version: '' // empty if current
     },
     /* STYLING */
     'cartocss': {
@@ -134,6 +154,7 @@ module.exports = {
       path: '/styling',
       data: '/_data',
       branch: 'developer-center',
+      version: '' // empty if current
     },
     'turbocarto': {
       repo: 'git@github.com:CartoDB/turbo-carto.git',
@@ -141,6 +162,7 @@ module.exports = {
       path: '/styling',
       data: '/_data',
       branch: 'developer-center',
+      version: '' // empty if current
     },
     'cartocolors': {
       repo: 'https://github.com/CartoDB/CartoColor.wiki.git',
@@ -148,6 +170,6 @@ module.exports = {
       path: '/styling',
       data: '/_data',
       branch: '',
+      version: '' // empty if current
     }
-
   }

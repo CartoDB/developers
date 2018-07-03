@@ -103,6 +103,17 @@ $(document).ready(function () {
         after: true
     })
 
+    /* VERSION selector in header */
+    $(function(){
+        $('#version_selector').on('change', function () {
+            var url = $(this).val(); // get selected value
+            if (url) { // require a URL
+                window.location = url; // redirect
+            }
+            return false;
+        });
+    });
+
     // All images with an "alt" attribute should have a caption
     document.querySelectorAll('.content-guide img').forEach(function(image) {
         if (image.alt) {

@@ -1,4 +1,5 @@
-{% assign tech = page.path | split: '/' | first %}
+{% assign tech = site.data | get_tech: page.path %}
+{% assign site_data =  site.data | get_site_data: tech %}
 {% assign tech_info = site.data._data.technologies | where_exp: "t", "t.slug == tech" | first %}
 
 <section class="Section">
@@ -22,8 +23,8 @@
       </div>
     </div>
     <ul class="grid container u-wideMargin--big">
-      {% if site.data[tech]._data.sidebar_guides %}
-      {% for item in site.data[tech]._data.sidebar_guides limit:2 %}
+      {% if site_data._data.sidebar_guides %}
+      {% for item in site_data._data.sidebar_guides limit:2 %}
       <li class="grid-cell grid-cell--col6 grid-cell--col12--mobile u-vspace--24">
         {% if tech == 'on-premises' or tech == 'on-premises-private'%}
             {% assign item_slug_filename = item.location | remove: '.md' %}
@@ -90,7 +91,7 @@
   {% if tech == 'python-sdk' or tech == 'cartoframes' %}
     <div class="grid container u-wideMargin--big js-tabs-overviewExamples">
       <div class="grid-cell grid-cell--col9 grid-cell--col12--mobile only-code-example">
-          {% assign examples_list =  site.data[tech]._data.examples.categories | first %}
+          {% assign examples_list =  site_data._data.examples.categories | first %}
           {% for example in examples_list.samples | limit: 3 %}
         <div class="exampleCode-overview" id="tab-example-{{forloop.index}}">
           {% capture example_block %}{% include_absolute {{tech}}/_includes/examples/imported_content/{{example.file}} %}{% endcapture %}
@@ -107,11 +108,11 @@
   {% else %}
   <div class="example-overview u-flex">
 
-      {% if site.data[tech]._data.examples.main %}
-      {% if site.data[tech]._data.examples.main.file.gmaps %}
-        {% assign example = site.data[tech]._data.examples.main.file.gmaps %}
+      {% if site_data._data.examples.main %}
+      {% if site_data._data.examples.main.file.gmaps %}
+        {% assign example = site_data._data.examples.main.file.gmaps %}
       {% else %}
-        {% assign example = site.data[tech]._data.examples.main.file %}
+        {% assign example = site_data._data.examples.main.file %}
       {% endif %}
       
         <iframe src="{{site.baseurl}}/{{tech}}/examples/maps/{{ example }}" width="100%" height="530" frameborder="0" clasS="exampleiFrame-overview"></iframe>

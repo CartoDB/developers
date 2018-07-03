@@ -1,5 +1,4 @@
 module Jekyll
-
   class GuidePage < Page
     def initialize(site, base, dir, tech, guide, first, content, tech_info, guide_name)
 
@@ -33,7 +32,6 @@ module Jekyll
     safe true
     
     def generate(site)
-
       # Guides generator according to technology
       site.data['_data']['technologies'].select { |tech|  tech['guide'] }.each do |tech|
          pageGenerator site, tech['slug']
@@ -42,9 +40,12 @@ module Jekyll
 
     def pageGenerator site, tech_name
       sidebar = (tech_name == 'fundamentals' or tech_name == 'styling') ? 'sidebar' : 'sidebar_guides'
+
       technology = site.data['_data']['technologies'].select{|item| tech_name == item["slug"]}
-      tech_info = technology[0]
-      site.data[tech_name]['_data'][sidebar].each do |guide|
+      tech_info = technology.first
+      tech_data = generate_versions site, tech_name
+
+      tech_data['_data'][sidebar].each do |guide|
 
         order = guide['filename'].split('-').first
         guide_file = get_guide_file order, guide['location']
@@ -55,8 +56,15 @@ module Jekyll
         file_namename = File.join('_app', tech_name, '_includes/'+ guides_default +'/imported_content', guide['location'])
         file_content = File.read(file_namename);
 
-        site.pages << GuidePage.new(site, site.source, File.join(tech_name, guides_default , guide_name), tech_name , guide['filename'] , guide == site.data[tech_name]['_data'][sidebar].first, file_content, tech_info, guide_title)
-      end if site.data[tech_name]['_data'][sidebar]
+        site.pages << GuidePage.new(site, 
+          site.source, 
+          File.join(tech_name, guides_default , guide_name), 
+          tech_name, 
+          guide['filename'], 
+          guide == tech_data['_data'][sidebar].first, file_content, 
+          tech_info,
+          guide_title)
+      end if tech_data['_data'][sidebar]
     end 
 
     def check_order order
@@ -68,6 +76,14 @@ module Jekyll
         order == guide_location.gsub('.md','') ? guide_location : guide_location.gsub(guide_location.split('-').first + '-', '').gsub('.md','')
       elsif !order.nil?
         guide_location.gsub('.md', '')
+      end
+    end
+
+    def generate_versions site, tech_name
+      if tech_name.include?('/')
+        site.data[tech_name.split('/')[0]][tech_name.split('/')[1]]
+      else 
+        site.data[tech_name]
       end
     end
   end

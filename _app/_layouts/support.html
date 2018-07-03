@@ -2,12 +2,14 @@
 <html>
 
   {% include head.html %}
-  {% assign tech = page.path | split: '/' | first %}
-  <body class="dc-{{tech}} docs-support">
+  {% assign tech = site.data | get_tech: page.path %}
+  {% assign tech_class =  page.path | split: '/' | first %}
+  {% assign site_data =  site.data | get_site_data: tech %}
+  <body class="dc-{{tech_class}} docs-support">
    {% include header.html %}
 
    <div class="grid">
-        {% assign sidebar_data = site.data[tech]._data.sidebar_support %}
+        {% assign sidebar_data = site_data._data.sidebar_support %}
         {% include sidebar.html sidebar_data=sidebar_data section="support" tech=tech%}
 
         <section class="grid-cell grid-cell--col8 content-guide grid-cell--col10--tablet grid-cell--col12--mobile u-vspace--32">

@@ -7,14 +7,32 @@
           {% unless tech_info.icon_path == empty %}
           <a href="{{site.baseurl}}/{{tech_info.slug}}/"><img src="{{tech_info.icon_path | prepend: site.baseurl}}" class="u-rspace--12"></a>
           {% endunless %}
+
           <h1 class="title is-subheader is-colored">
             <a href="{{site.baseurl}}/{{tech_info.slug}}/" class="u-noUnderline is-colored">
               {{tech_info.header_title}}
             </a>
           </h1>
-          {% unless include.tech == 'on-premises' or include.tech == 'on-premises-private' or include.tech == 'fundamentals' or include.tech == 'styling' %}
-          <a class="u-flex u-lspace--12" href="{{tech_info.repository}}">{% include_absolute /img/icon-github.svg %}</a>
-          {% endunless %}
+
+          {% if tech_info.versions == true %}
+          {% assign versions = site.data._data.technologies | where: "parent_slug", tech_info.parent_slug %}
+
+          <select id="version_selector" class="select versionSelector u-auto u-lspace--12">
+          {% for version in versions %}
+          {% if tech_info.slug == version.slug %}
+            <option selected value="/developers/{{version.slug}}">
+              {{version.version}}
+            </option>
+          {% else %}
+            <option value="/developers/{{version.slug}}">
+              {{version.version}}
+            </option></a>
+          {% endif %}
+          {% endfor %}
+          </select>
+
+          {% endif %}
+
         </div>
         <p class="is-caption is-txtSoftGrey u-vspace--28">{{tech_info.header_subtitle}}</p>
       </div>

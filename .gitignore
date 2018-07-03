@@ -43,3 +43,6 @@ Pipfile
 .bundle
 vendor
 _app/styling/img/*
+_app/*/*/_data/*
+_app/*/*/_includes/*
+_app/*/*/examples/maps/

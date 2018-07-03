@@ -5,7 +5,7 @@ title: "Data Observatory - Reference API"
 ---
 <div class="grid grid-wrapper js-data-observatory">
   <!-- SIDEBAR -->
-    {% assign tech = page.path | split: '/' | first %}
+    {% assign tech = site.data | get_tech: page.path %}
     {% assign sidebar_data = site.data['data-observatory']._data.sidebar_reference %}
     {% assign section = "reference"%}
 

@@ -30,16 +30,6 @@ module OnlyKeepValue
             end
         }
         return docText
-        # if item.is_a?(Hash)
-        #     if item.keys.include?("description")
-        #         check_item(item["description"])
-        #     elsif item.keys.include?("children")
-        #         only_keep_value(item["children"])
-        #     else
-        #         item['value']
-        #         item['name']
-        #     end
-        # end
     end
   end
   
