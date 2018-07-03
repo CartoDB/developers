@@ -1,0 +1,13 @@
+-
+  title: CartoCSS
+  description: A syntax language that enables you to customize the style of your map data.
+  permalink: '/developers/styling/cartocss/'
+-
+  title: TurboCARTO
+  description: An extension of the CartoCSS language to reduce repetition and improve dynamic styling.
+  permalink: '/developers/styling/turbocarto/'
+-
+  title: CARTO Colors
+  description: A set of custom color palettes built on top of well-known standards for use on maps.
+  permalink: '/developers/styling/cartocolors/'
+
