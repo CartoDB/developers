@@ -101,11 +101,7 @@ module.exports = function (grunt) {
       'cartojs-maps': require('./grunt-tasks/carto-js/copy-maps'),
       'cartojs-copy': require('./grunt-tasks/carto-js/copy'),
 
-      'cartojsv3-examples': require('./grunt-tasks/carto-js/v3/copy-examples'),
-      'cartojsv3-images': require('./grunt-tasks/carto-js/v3/copy-images'),
-      'cartojsv3-reference': require('./grunt-tasks/carto-js/v3/copy-reference'),
-      'cartojsv3-guides': require('./grunt-tasks/carto-js/v3/copy-guides'),
-      'cartojsv3-support': require('./grunt-tasks/carto-js/v3/copy-support'),
+      'cartojsv3-copy': require('./grunt-tasks/carto-js/v3/copy'),
 
       'cartoframes-copy': require('./grunt-tasks/cartoframes/copy'),
 
@@ -264,24 +260,18 @@ module.exports = function (grunt) {
   ])
 
   /* CARTOJS V3 TASK ROUTINE */
-
   grunt.registerTask('cartojsv3doc', [
     'clean:cartojsv3-doc',
     'shell:cartojsv3-gitclone',
     'shell:cartojsv3-doc',
-    'copy:cartojsv3-examples',
-    'copy:cartojsv3-reference',
-    'copy:cartojsv3-guides',
-    'copy:cartojsv3-support',
-    'copy:cartojsv3-images',
     'clean:cartojsv3-postclone'
   ])
 
-/* CARTOJS ALL VERSIONS */
-grunt.registerTask('cartojsallldoc', [
-  'cartojsv3doc',
-  'cartojsdoc',
-]);
+  /* CARTOJS ALL VERSIONS */
+  grunt.registerTask('cartojsallldoc', [
+    'cartojsv3doc',
+    'cartojsdoc',
+  ]);
 
 /* AUTHAPI TASK ROUTINE */
   grunt.registerTask('authapidoc', [
@@ -435,7 +425,6 @@ grunt.registerTask('cartojsallldoc', [
     'copy:hangar',
     'copy:dist',
     'shell:production',
-    // 'string-replace:cartojs-dist',
     'useminPrepare',
     'concurrent:dist',
     'postcss',
@@ -457,7 +446,6 @@ grunt.registerTask('cartojsallldoc', [
       'copy:dist',
       'folder_list',
       'shell:development',
-      // 'string-replace:cartojs-dist',
       'concurrent:server',
       'postcss'
     ])
