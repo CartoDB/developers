@@ -33,7 +33,6 @@ module.exports = function (grunt) {
 
       'cartojs-doc': require('./grunt-tasks/carto-js/clean-doc'),
       'cartojs-postclone': require('./grunt-tasks/carto-js/clean-postclone'),
-      'cartojs-examples': require('./grunt-tasks/carto-js/clean-examples'),
 
       'cartojsv3-doc': require('./grunt-tasks/carto-js/v3/clean-doc'),
       'cartojsv3-postclone': require('./grunt-tasks/carto-js/v3/clean-postclone'),
@@ -99,12 +98,8 @@ module.exports = function (grunt) {
       'cartovl-copy': require('./grunt-tasks/carto-vl/copy'),
       'cartovl-copy-examples': require('./grunt-tasks/carto-vl/copy-examples'),
 
-      'cartojs-examples': require('./grunt-tasks/carto-js/copy-examples'),
       'cartojs-maps': require('./grunt-tasks/carto-js/copy-maps'),
-      'cartojs-images': require('./grunt-tasks/carto-js/copy-images'),
-      'cartojs-reference': require('./grunt-tasks/carto-js/copy-reference'),
-      'cartojs-guides': require('./grunt-tasks/carto-js/copy-guides'),
-      'cartojs-support': require('./grunt-tasks/carto-js/copy-support'),
+      'cartojs-copy': require('./grunt-tasks/carto-js/copy'),
 
       'cartojsv3-examples': require('./grunt-tasks/carto-js/v3/copy-examples'),
       'cartojsv3-images': require('./grunt-tasks/carto-js/v3/copy-images'),
@@ -213,7 +208,7 @@ module.exports = function (grunt) {
       'cartovl-guides': require('./grunt-tasks/carto-vl/string-replace-guides'),
       'cartovl-examples': require('./grunt-tasks/carto-vl/string-replace-examples'),
 
-      'cartojs-dist': require('./grunt-tasks/carto-js/string-replace-dist'),
+      'cartojs-guides': require('./grunt-tasks/carto-js/string-replace-guides'),
       'cartojs-examples': require('./grunt-tasks/carto-js/string-replace-examples'),
 
       'cartojsv3-dist': require('./grunt-tasks/carto-js/v3/string-replace-dist'),
@@ -242,17 +237,14 @@ module.exports = function (grunt) {
     'copy:cartoframes-copy',
     // 'move',
     'clean:cartoframes-postclone'
-    // 'shell:cartojs-gitcheckout',
   ])
 
   /* CARTOGL TASK ROUTINE */
   grunt.registerTask('cartovldoc', [
     'clean:cartovl-preclone',
     'shell:cartovl-gitclone',
-    // 'shell:cartovl-gitclone-wiki',
     'copy:cartovl-copy',
     'string-replace:cartovl-guides',
-    // 'concat:cartovl-concat-wiki',
     'shell:cartovl-doc',
     'string-replace:cartovl-examples',
     'copy:cartovl-copy-examples',
@@ -260,23 +252,14 @@ module.exports = function (grunt) {
   ])
 
 /* CARTOJS TASK ROUTINE */
-  grunt.registerTask('cartojsexamples', [
-    'clean:cartojs-examples',
-    'copy:cartojs-examples',
-    'string-replace:cartojs-examples',
-    'copy:cartojs-maps',
-  ])
-
   grunt.registerTask('cartojsdoc', [
     'clean:cartojs-doc',
     'shell:cartojs-gitclone',
-    // 'shell:cartojs-gitcheckout',
     'shell:cartojs-doc',
-    'cartojsexamples',
-    'copy:cartojs-reference',
-    'copy:cartojs-guides',
-    'copy:cartojs-support',
-    'copy:cartojs-images',
+    'copy:cartojs-copy',
+    'string-replace:cartojs-guides',
+    'string-replace:cartojs-examples',
+    'copy:cartojs-maps',
     'clean:cartojs-postclone'
   ])
 
@@ -452,7 +435,7 @@ grunt.registerTask('cartojsallldoc', [
     'copy:hangar',
     'copy:dist',
     'shell:production',
-    'string-replace:cartojs-dist',
+    // 'string-replace:cartojs-dist',
     'useminPrepare',
     'concurrent:dist',
     'postcss',
@@ -474,7 +457,7 @@ grunt.registerTask('cartojsallldoc', [
       'copy:dist',
       'folder_list',
       'shell:development',
-      'string-replace:cartojs-dist',
+      // 'string-replace:cartojs-dist',
       'concurrent:server',
       'postcss'
     ])
