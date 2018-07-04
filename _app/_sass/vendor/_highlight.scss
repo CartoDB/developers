@@ -8,9 +8,6 @@ pre span {
 .highlight table td { padding: 5px; }
 .highlight table pre { margin: 0; }
 .highlight {
-  // color: #faf6e4;
-  // background-color: #122b3b;
-  color: white;
   background-color: #2E3C43;
   margin: 24px 0;
   padding: 16px;
@@ -204,6 +201,7 @@ pre span {
   .highlight {
     padding: 0;
     @media (max-width: $layout-mobile) {
+      margin-top: 16px;
       &:last-child {
         margin-bottom: 0;
       }
