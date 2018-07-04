@@ -203,6 +203,11 @@ pre span {
 .console-block {
   .highlight {
     padding: 0;
+    @media (max-width: $layout-mobile) {
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
   }
 }
 
