@@ -2,26 +2,31 @@
 .content-guide {
   h2 {
     @include title();
-    @include is-subheader();
+    @include is-title();
     margin-bottom: 8px;
   }
 
   h3 {
     @include title();
-    font-size:28px;
+    @include is-subheader--mobile();
     margin-bottom: 12px;
     margin-top: 48px;
   }
 
   h4 {
     @include title();
-    @include is-body();
+    @include is-body--mobile();
+    margin: 40px 0 12px;
+  }
+  h4 {
+    @include title();
+    @include is-subtitle--mobile();
     margin: 40px 0 12px;
   }
 
   h6 {
     @include text();
-    @include is-body();
+    @include is-caption--mobile();
     margin-bottom: 34px;
     color: $base-grey;
   }
@@ -29,8 +34,6 @@
   img {
     border: 1px solid #f3f3f3;
     box-shadow: 0 1px 5px 0 rgba(220, 220, 220, 0.14);
-     -moz-background-clip: padding;
-    -webkit-background-clip: padding-box;
     background-clip: padding-box;
     max-width: 100%;
     height: auto!important;
@@ -38,8 +41,8 @@
   }
 
   figcaption {
-    font-size: 14px;
-    line-height: 1.4;
+    @include text();
+    @include is-caption--mobile();
     color: rgba(0, 0, 0, 0.36);
     letter-spacing: 0;
     margin-bottom: 30px;
@@ -48,7 +51,7 @@
 
   p {
     @include text();
-    @include is-caption();
+    @include is-caption--mobile();
     color: $base-grey;
     margin-bottom: 24px;
     width:80%;
@@ -61,26 +64,24 @@
   }
   ul {
     @include text();
-    @include is-body();
+    @include is-body--mobile();
     color: $base-grey;
     list-style: disc;
-    line-height: 32px;
     margin: 0 0 24px 24px;
     width:80%;
   }
 
   ol {
     @include text();
-    @include is-body();
+    @include is-body--mobile();
     color: $base-grey;
     list-style: decimal;
-    line-height: 32px;
     margin: 0 0 24px 24px;
   }
 
   li {
     @include text();
-    @include is-caption();
+    @include is-caption--mobile();
     margin-bottom: 24px;
     color: $base-grey;
   }

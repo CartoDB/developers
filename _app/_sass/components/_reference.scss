@@ -44,12 +44,11 @@
 	h2 {
 		@include title();
 		@include is-subheader();
-		/*margin-top:36px;*/
 	}
 
 	h3 {
 		@include title();
-    	@include is-subtitle();
+    	@include is-subtitle--mobile();
     	color: $guides-grey;
     	margin-top: 40px;
     	margin-bottom: 12px;
@@ -57,7 +56,7 @@
 
 	h4 {
 		@include title();
-		@include is-caption();
+		@include is-caption--mobile();
 
 	}
 
@@ -70,14 +69,13 @@
 
 	p {
 		@include text();
-    	@include is-caption();
+    	@include is-caption--mobile();
     	color: $base-grey;
     	margin-top: 16px;
 	}
 
 	code {
-		@include is-caption();
-		font-size: 14px;
+		@include is-caption--mobile();
 		@include is-regular();
 	}
 
@@ -102,27 +100,25 @@
 
   	ul {
 	    @include text();
-	    @include is-body();
+	    @include is-body--mobile();
 	    color: $base-grey;
 	    list-style: disc;
-	    line-height: 32px;
 	    list-style-position: inside;
 	    margin: 24px 16px;
 	}
 
 	ol {
 	    @include text();
-	    @include is-body();
+	    @include is-body--mobile();
 	    color: $base-grey;
 	    list-style: decimal;
-	    line-height: 32px;
 	    list-style-position: inside;
 	    margin: 24px 16px;
 	 }
 
 	li {
 	    @include text();
-	    @include is-caption();
+	    @include is-caption--mobile();
 	    color: $base-grey;
 	    margin-bottom: 8px;
 	    p {
@@ -185,6 +181,9 @@
 		}
 		.console-block {
 			display: block;
+	    &:empty {
+	      display: none;
+	    }
 		}
 	}
 }
@@ -230,7 +229,6 @@
 	.content-reference p, .sidebar-nav p {
 		width: 100%;
 		margin: 12px 0;
-		text-align: justify;
 	}
 
 	.content-reference table {

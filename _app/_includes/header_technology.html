@@ -7,7 +7,7 @@
           {% unless tech_info.icon_path == empty %}
           <a href="{{site.baseurl}}/{{tech_info.slug}}/"><img src="{{tech_info.icon_path | prepend: site.baseurl}}" class="u-rspace--12"></a>
           {% endunless %}
-          <h1 class="title is-subheader is-colored">
+          <h1 class="title is-subheader is-subheader--mobile is-colored">
             <a href="{{site.baseurl}}/{{tech_info.slug}}/" class="u-noUnderline is-colored">
               {{tech_info.header_title}}
             </a>
@@ -16,7 +16,7 @@
           <a class="u-flex u-lspace--12" href="{{tech_info.repository}}">{% include_absolute /img/icon-github.svg %}</a>
           {% endunless %}
         </div>
-        <p class="is-caption is-txtSoftGrey u-vspace--28">{{tech_info.header_subtitle}}</p>
+        <p class="is-caption is-caption--mobile is-txtSoftGrey u-vspace--28 u-vspace--48">{{tech_info.header_subtitle}}</p>
       </div>
       {% if tech_info.sub_navbar %}
       <div class="grid-cell grid-cell--col12 u-noPadding">

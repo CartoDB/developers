@@ -1,9 +1,9 @@
-{% assign textSize = "is-caption"%}
+{% assign textSize = "is-caption is-caption--mobile"%}
 {% if include.textSize %}
     {% assign textSize = include.textSize%}
 {%endif%}
 
-<ul class="tab-navigation is-colored grid-cell--col10">
+<ul class="tab-navigation is-colored">
     <!-- OVERVIEW TAB -->
     {% assign o_tag = include.tech | prepend: '/' | append: '/'%}
     <li class="tab-navigationItem">
