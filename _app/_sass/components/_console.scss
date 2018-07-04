@@ -23,7 +23,8 @@
   padding-left: 24px;
   margin: 0;
   @media (max-width: $layout-mobile) {
-    width: 100%;
+    width: calc(100% - 40px);
+    margin-left: 20px;
     background-color: #2E3C43;
     padding: 16px;
     &:empty {
