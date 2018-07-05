@@ -15,6 +15,20 @@ $(document).ready(function () {
             $('.js-examples').find('[id="' + selectedId + '"] iframe').attr('src', dataSrc);
             appendUIBox();
         })
+        $('option.js-selectExampleTab').on('change', function (e) {
+            e.preventDefault();
+            var selectedId = $(this).attr('value').split('#')[1];
+            $('.example').removeClass('is-active');
+            $('.js-examples').find('[id="' + selectedId + '"]').addClass('is-active')
+            $('.example-missing-note').removeClass('is-active');
+            window.location.hash = '#' + selectedId;
+
+            //Lazy load for maps
+            var dataSrc = $('.js-examples').find('[id="' + selectedId + '"] iframe').data('src');
+            $('.js-examples').find('[id="' + selectedId + '"] iframe').attr('src', dataSrc);
+            appendUIBox();
+        })
+
         /* Click on map type  tabs */
         $(".maptabs").tabs({
             active: 0,

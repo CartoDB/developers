@@ -1,4 +1,4 @@
-<ul class="grid-cell grid-cell--col2 sidebar grid-cell--col12--tablet is-bgSoftGrey" id="js-exampletabs">
+<ul class="grid-cell grid-cell--col2 sidebar grid-cell--col12--tablet is-bgSoftGrey desktop" id="js-exampletabs">
     {% for category in categories %}
         {% assign examples =  include.examples | where: 'title' , category | first %}
         {% if examples.samples %}
@@ -15,3 +15,19 @@
         {% endif %}
     {% endfor %}
 </ul>
+<div class="mobile">
+    <div style="padding: 0 20px; margin: 32px 0 0 0;">
+        <select onchange="location = this.value;"  class="js-selectExampleTab">
+            {% for category in categories %}
+                {% assign examples =  include.examples | where: 'title' , category | first %}
+                {% if examples.samples %}
+                <optgroup label="{{ category }}">
+                    {% for example in examples.samples %}
+                    <option  value="/developers/carto-js/examples/#example-{{ example.title | format_hash }}">{{example.title}}</option>
+                    {% endfor %}
+                </optgroup>
+                {% endif %}
+            {% endfor %}
+        </select>
+    </div>
+</div>
