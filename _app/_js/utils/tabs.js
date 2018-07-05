@@ -15,9 +15,9 @@ $(document).ready(function () {
             $('.js-examples').find('[id="' + selectedId + '"] iframe').attr('src', dataSrc);
             appendUIBox();
         })
-        $('option.js-selectExampleTab').on('change', function (e) {
+        $('.js-selectExampleTab').on('change', function (e) {
             e.preventDefault();
-            var selectedId = $(this).attr('value').split('#')[1];
+            var selectedId = this.value.split('#')[1];
             $('.example').removeClass('is-active');
             $('.js-examples').find('[id="' + selectedId + '"]').addClass('is-active')
             $('.example-missing-note').removeClass('is-active');
