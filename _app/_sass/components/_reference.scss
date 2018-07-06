@@ -140,13 +140,21 @@
 
 .wrap-block-collapsed {
 	.reference-collapsed-info {
-		border-top: 1px solid #EEEEEE;
-		position:absolute;
-		left:-10000px;
-		top:auto;
-		width:1px;
-		height:1px;
-		overflow:hidden;
+		// border-top: 1px solid #EEEEEE;
+		// position:absolute;
+		// left:-10000px;
+		// top:auto;
+		// width:1px;
+		// height:1px;
+		// overflow:hidden;
+		margin-top: 12px;
+		visibility: visible;
+		opacity: 1;
+		height: auto;
+		transition: visibility 1s, opacity 0.5s linear;
+		position: relative;
+		width: auto;
+		left: unset;
 	}
 	.reference-collapsed-title {
 		display: flex;
@@ -160,33 +168,36 @@
 	.collapse-up {
 		display: none;
 	}
+	// .console-block {
+	// 	display: none;
+	// }
 	.console-block {
-		display: none;
+			display: block;
 	}
 
-	&.is-active {
-		.reference-collapsed-info {
-			margin-top: 12px;
-			// display: block;
-			visibility: visible;
-			opacity: 1;
-			height: auto;
-			transition: visibility 1s, opacity 0.5s linear;
-			position: relative;
-			width: auto;
-			left: unset;
+	// &.is-active {
+	// 	.reference-collapsed-info {
+	// 		margin-top: 12px;
+	// 		// display: block;
+	// 		visibility: visible;
+	// 		opacity: 1;
+	// 		height: auto;
+	// 		transition: visibility 1s, opacity 0.5s linear;
+	// 		position: relative;
+	// 		width: auto;
+	// 		left: unset;
 		
-		}
-		.collapse-down {
-			display: none;
-		}
-		.collapse-up {
-			display: block;
-		}
-		.console-block {
-			display: block;
-		}
-	}
+	// 	}
+	// 	.collapse-down {
+	// 		display: none;
+	// 	}
+	// 	.collapse-up {
+	// 		display: block;
+	// 	}
+	// 	.console-block {
+	// 		display: block;
+	// 	}
+	// }
 }
 
 .collapse-arrow {
