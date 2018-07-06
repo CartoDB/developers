@@ -1,3 +1,4 @@
+{% capture map_fiddle_code %}{% raw %}{% include_absolute {{tech}}/examples/maps/{{ include.file }} %}{% endraw %}{% endcapture %}
 <form method="post" action="http://jsfiddle.net/api/post/library/pure/" target="top">
     <input class="title is-small is-txtWhite example-btnFiddle" type="submit" value="Open in Fiddle"/>
     <input type="hidden" name="wrap" value="b"/>
@@ -5,7 +6,7 @@
     <input type="hidden" name="panel_html" value="0"/>
     <input type="hidden" name="panel_css" value="0" />
     <input type="hidden" name="resources" value=""/>
-    <textarea style="display:none;" name="html">{% raw %}{% include_absolute {{tech}}/examples/maps/{{ include.file }} %}{% endraw %}</textarea>
+    <textarea style="display:none;" name="html">{{ map_fiddle_code }}</textarea>
     <textarea style="display:none;" name="css"></textarea>
     <textarea style="display:none;" name="js"></textarea>
 </form>
