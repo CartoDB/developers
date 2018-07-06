@@ -12,11 +12,6 @@ module.exports = {
     },{
 		expand: true,
 		cwd: 'sqlapi-repo/docs/reference',
-		src: '**/*.md',
-		dest: '<%= config.app %>/sql-api/_includes/reference/imported_content/'
-	},{
-		expand: true,
-		cwd: 'sqlapi-repo/docs/reference',
 		src: '**/*.yaml',
 		dest: '<%= config.app %>/sql-api/reference/'
     },{
