@@ -9,6 +9,9 @@
     position: fixed;
     top: 73px;
   }
+  @media(max-width: $layout-mobile) {
+    display: none;
+  }
 }
 
 .code-tab.is-active {
