@@ -5,7 +5,7 @@
     <input type="hidden" name="panel_html" value="0"/>
     <input type="hidden" name="panel_css" value="0" />
     <input type="hidden" name="resources" value=""/>
-    <textarea style="display:none;" name="html">{% include_absolute {{tech}}/examples/maps/{{ include.file }} %}</textarea>
+    <textarea style="display:none;" name="html">{% raw %}{% include_absolute {{tech}}/examples/maps/{{ include.file }} %}{% endraw %}</textarea>
     <textarea style="display:none;" name="css"></textarea>
     <textarea style="display:none;" name="js"></textarea>
 </form>
