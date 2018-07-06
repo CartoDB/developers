@@ -264,6 +264,9 @@ module.exports = function (grunt) {
     'clean:cartojsv3-doc',
     'shell:cartojsv3-gitclone',
     'shell:cartojsv3-doc',
+    'copy:cartojsv3-copy',
+    'string-replace:cartojsv3-dist',
+    'string-replace:cartojsv3-examples',
     'clean:cartojsv3-postclone'
   ])
 
