@@ -10,6 +10,7 @@
 
 .Navbar-inner {
   justify-content: space-between;
+  align-items: center;
 }
 
 .Navbar-collapse {
@@ -119,4 +120,61 @@
   transform: scale(0, 0);
   pointer-events: none;
 }
+
+
+/* Mobile menu */
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: rgba(46, 60, 67, 0.96);
+  z-index: 10;
+  animation: fade-and-scale-in 200ms ease-out;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  z-index: 11;
+
+  .Navbar-link:hover {
+    color: $white;
+    text-decoration: underline;
+  }
+}
+  .mobile-menu.is-active {
+    display: flex;
+  }
+  .mobile-menu .NavbarMobile--tabletList {
+    padding: 0 5%;
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .mobile-menu .NavbarMobile--tabletList .Navbar-subitem {
+    text-align: right;
+    flex: 50%;
+    max-width: 50%;
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+  .mobile-menu .NavbarMobile--tabletList .Navbar-subitem:nth-child(even) {
+    text-align: left;
+  }
+  .mobile-menu .Navbar-item {
+    font-size: 16px;
+    line-height: 24px;
+    padding: 0 0 16px 0;
+    margin: 0;
+  }
+  .mobile-menu .NavbarMobile--tabletListOption {
+    margin-bottom: 24px;
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+  .mobile-menu .Navbar--scroll--vertical {
+    height: 100%;
+    padding-top: 100px;
+  }
 

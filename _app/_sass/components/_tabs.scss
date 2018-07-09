@@ -166,13 +166,8 @@
 
   @media (max-width: $layout-tablet){
     margin-bottom: -13px;
-    overflow-y: hidden;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    &::-webkit-scrollbar { 
-      display: none; 
-    }
   }
+
   &.is-colored .tab-navigationAction {
     color: inherit;
     &:hover {
@@ -185,6 +180,35 @@
     }
   }
 }
+
+.tab-navigationContainer {
+  position: relative;
+  @media (max-width: $layout-tablet){
+    overflow-y: hidden;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+    &::-webkit-scrollbar { 
+      display: none; 
+    }
+  }
+}
+
+.tab-navigationContainer{
+  @media (max-width: $layout-mobile){
+    &:after{
+      content: '';
+      display: block;
+      width: 24px;
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 6px;
+      background: linear-gradient(to right, rgba(249,249,249,0) 0%,rgba(249,249,249,1) 100%);
+    }
+  }
+}
+
 
 .tab-overviewExamples {
   padding: 6px 12px;
@@ -212,4 +236,8 @@
   &.is-active {
     display: block;
   }
+}
+
+.tab-navigationItem:last-child {
+  margin-right: 24px;
 }
