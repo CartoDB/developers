@@ -31,8 +31,10 @@ $(document).ready(function () {
     });
 
     /* Mobile menu */
-    $('.js-mobileAction').on('click', function () {
+    $('.js-Navbar-button').on('click', function () {
         $('.mobile-menu').toggleClass('is-active');
+        $('body').toggleClass('u-overflow');
+        $(this).toggleClass('open');
     });
 
     $('a[href^="#"]').on("click", function (event) {

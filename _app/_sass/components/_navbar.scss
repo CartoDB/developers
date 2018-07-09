@@ -174,7 +174,8 @@
     }
   }
   .mobile-menu .Navbar--scroll--vertical {
-    height: 100%;
-    padding-top: 100px;
+    height: calc(100% - 80px);
+    margin-top: 80px;
+    padding-bottom: 48px;
   }
 
