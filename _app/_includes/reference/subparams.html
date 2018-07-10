@@ -11,19 +11,26 @@
         <tr>
             <td class="tdParams"><span class="params">{{ param.name }}</span></td>
             <td class="tdParams {% if param.properties %}tdParams--noPadding{% endif %}">
-
-                {% if param.type.name %}
+                {% if param.type.type == 'OptionalType'%}
+                    {% include reference/description.html desc=param.description.children %}
+                    {% include reference/type.html t=param.type.expression%}
+                    <p class="text is-small">(Optional)</p>
+                {% elsif param.type.type == 'UnionType' %}
+                    <code>{{ param.type.elements | map: "name" | join: '|' }}</code>
+                    {% if param.description.type == "root" %}
+                        {% include reference/description.html desc=param.description.children %}
+                     {% else %}
+                        {% include reference/description.html desc=param.description %}
+                    {% endif %}
+                {% else %}
                     {% include reference/type.html t=param.type%}
                     {% if param.description.type == "root" %}
                         {% include reference/description.html desc=param.description.children %}
                     {% else %}
                         {% include reference/description.html desc=param.description %}
                     {% endif %}
-                {% elsif param.type.type == 'OptionalType'%}
-                    {% include reference/description.html desc=param.description %} 
-                    {% include reference/type.html t=param.type.expression%}
-                    <p class="text is-small">(Optional)</p>
                 {% endif %}
+
 
                 {% if param.default %}
                     <p class="text is-small">Default: <code>{{param.default}}</code></p>

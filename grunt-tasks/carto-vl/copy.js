@@ -39,5 +39,15 @@ module.exports = {
 		cwd: 'cartovl-repo/examples',
 		src: '*.css',
 		dest: '<%= config.app %>/carto-vl/_includes/examples/'
+		},{
+			expand: true,
+			cwd: 'cartovl-repo/examples',
+			src: '**/*.svg',
+			dest: '<%= config.app %>/carto-vl/_includes/examples/'
+		},{
+			expand: true,
+			cwd: 'cartovl-repo/examples',
+			src: '**/*.svg',
+			dest: '<%= config.app %>/carto-vl/_includes/examples/'
 		}]
 }
