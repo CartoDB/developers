@@ -46,3 +46,19 @@
     margin-bottom: 0;
   }
 }
+
+/* mobile view */
+.menu-mobile {
+  margin: 32px 20px 0 20px;
+  width: 100%;
+}
+  .menu-mobileSelect {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    padding: 12px 18px;
+    border-radius: 4px;
+    border: 1px solid #DDDDDD;
+    background: #fff url("/developers/img/icon-select.svg") no-repeat 95% center;
+  }
+

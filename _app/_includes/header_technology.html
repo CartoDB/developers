@@ -2,12 +2,12 @@
 
 <div class="headerTechnology is-bgSoftGrey">
     <div class="grid u-wideMargin u-noPadding--bottom">
-      <div class="grid-cell grid-cell--col10 u-noPadding">
+      <div class="grid-cell grid-cell--col10 grid-cell--col12--mobile u-noPadding">
         <div class="u-flex u-alignCenter u-vspace--8">
           {% unless tech_info.icon_path == empty %}
-          <a href="{{site.baseurl}}/{{tech_info.slug}}/"><img src="{{tech_info.icon_path | prepend: site.baseurl}}" class="u-rspace--12"></a>
+          <a href="{{site.baseurl}}/{{tech_info.slug}}/" class="desktop"><img src="{{tech_info.icon_path | prepend: site.baseurl}}" class="u-rspace--12"></a>
           {% endunless %}
-          <h1 class="title is-subheader is-colored">
+          <h1 class="title is-subheader is-subheader--mobile is-colored">
             <a href="{{site.baseurl}}/{{tech_info.slug}}/" class="u-noUnderline is-colored">
               {{tech_info.header_title}}
             </a>
@@ -16,10 +16,10 @@
             {% endif %}
           </h1>
           {% unless include.tech == 'on-premises' or include.tech == 'on-premises-private' or include.tech == 'fundamentals' or include.tech == 'styling' %}
-          <a class="u-flex u-lspace--12" href="{{tech_info.repository}}">{% include_absolute /img/icon-github.svg %}</a>
+          <a class="u-lspace--12 desktop" href="{{tech_info.repository}}">{% include_absolute /img/icon-github.svg %}</a>
           {% endunless %}
         </div>
-        <p class="is-caption is-txtSoftGrey u-vspace--28">{{tech_info.header_subtitle}}</p>
+        <p class="is-caption is-caption--mobile is-txtSoftGrey u-vspace--28 u-vspace--48">{{tech_info.header_subtitle}}</p>
       </div>
       {% if tech_info.sub_navbar %}
       <div class="grid-cell grid-cell--col12 u-noPadding">

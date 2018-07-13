@@ -11,20 +11,21 @@
   border-left: solid 1px #bfbfbf;
   font-size: 15px;
   line-height: 24px;
-  color: #647083;
+  color: #2E3C43;
 
   p, li {
     font-size: 15px;
     line-height: 24px;
-    color: #647083;
+    color: #2E3C43;
   }
 
   &:before{
     content: 'NOTE';
     display: block;
     margin-bottom: 8px;
-    font: 700 12px 'Montserrat';
+    font: 600 12px 'Montserrat';
     letter-spacing: 2px;
+    color: #2E3C43;
   }
 
   &:after{

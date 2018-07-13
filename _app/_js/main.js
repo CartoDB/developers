@@ -30,6 +30,13 @@ $(document).ready(function () {
         $(this).closest('.wrap-block').toggleClass('is-active');
     });
 
+    /* Mobile menu */
+    $('.js-Navbar-button').on('click', function () {
+        $('.mobile-menu').toggleClass('is-active');
+        $('body').toggleClass('u-overflow');
+        $(this).toggleClass('open');
+    });
+
     $('a[href^="#"]').on("click", function (event) {
         event.preventDefault();
         var hash = this.hash;

@@ -44,7 +44,6 @@
         </div>
 
         <div class="console-block console-block--parent u-tspace--24 {% if include.item.examples == empty %}desktop{% endif %} {% if forloop.first %}console-block--first{% endif %}">
-
             {% if include.item.examples != empty %}
                 {% if tech == 'carto-vl' %}
                     {% include reference/example_tab.html item=include.item id=id examples=include.item.examples %}
@@ -52,7 +51,6 @@
                     {% include reference/example.html item=include.item id=id examples=include.item.examples %}
                 {% endif %}
             {% endif %}
-
         </div>
     </div> 
 

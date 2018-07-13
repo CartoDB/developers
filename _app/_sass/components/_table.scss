@@ -1,8 +1,7 @@
 // Tables in reference
 table.paramsTable {
-  width: calc(100%);;
+  width: 100%;
   text-align: left;
-  border-collapse: collapse;
   p {
     margin-bottom: 0;
     margin-top: 0;
@@ -14,7 +13,7 @@ table.paramsTable th {
   padding: 12px;
   h5 {
     @include title();
-    @include is-caption();
+    @include is-caption--mobile();
     margin: 0;
   }
 }
@@ -75,8 +74,8 @@ table.subparamsTable {
 .params {
   background: #F6F2FC;
   border-radius: 4px;
+  @include is-caption--mobile();
   font-family: $font-family-code;
-  @include is-caption();
   color: $docs-purple;
   letter-spacing: 0;
 }
@@ -97,13 +96,12 @@ table.subparamsTable {
 // Mixin to be used in different layouts
 @mixin standard-table() {
   table {
-    width: calc(100%);;
+    width: 100%;
     text-align: left;
-    border-collapse: collapse;
     border: 1px solid #DDDDDD;
     thead {
       @include title();
-      @include is-caption();
+      @include is-caption--mobile();
       @include is-regular();
     }
     p {
@@ -123,7 +121,7 @@ table.subparamsTable {
     padding: 12px;
     h5 {
       @include title();
-      @include is-caption();
+      @include is-caption--mobile();
       margin: 0;
     }
   }
@@ -147,11 +145,11 @@ table.subparamsTable {
     tr {
       td {
         &:first-child {
-        border-left: none;
-      }
+          border-left: none;
+        }
        &:last-child {
         border-right: none;
-      }
+        }
       }
       &:last-child {
         td {
