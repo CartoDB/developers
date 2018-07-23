@@ -10,7 +10,7 @@ module.exports = {
       path: '/carto-js',
       data: '/_data',
       branch: '',
-      tag: 'v4.1.0'
+      tag: 'v4.1.1'
     },
     /* auth-api config */
     'auth-api': {
@@ -35,8 +35,8 @@ module.exports = {
       folder: 'carto-vl',
       path: '/carto-vl',
       data: '/_data',
-      branch: 'master',
-      tag: 'v0.5.1'
+      branch: '',
+      tag: 'v0.5.3'
     },
      /* data-observatory config */
     'data-observatory': {
