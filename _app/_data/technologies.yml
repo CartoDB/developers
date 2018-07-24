@@ -92,7 +92,7 @@
   guide: true
   support: true
   reference: true
-  examples: false
+  examples: true
   repository: https://github.com/CartoDB/carto.js/tree/3.15.10
   repository_examples: https://github.com/CartoDB/carto.js/tree/3.15.10
   tag: ''
