@@ -265,12 +265,16 @@ a#carto-vl {
 
 /* Example clip to open jsfiddle */
 .example-btnFiddle {
-  background: none;
+  background: url('../img/icons/jsfiddle-icon.svg');
+  background-repeat: no-repeat;
   border: none;
   text-transform: uppercase;
   letter-spacing: 1px;
   color: #747D82;
   padding: 0;
+  width: 16px;
+  display: inline-block;
+  margin-left: 12px;
 }
 .example-clip {
   flex-direction: column;

@@ -31,8 +31,8 @@
       {% endhighlight %}
     </div>
     
-    <div class="example-clip clip u-rspace--24" data-clipboard-target="#example-{{ include.title | format_hash }}-{{include.type}}-codeblock code .code">
-      <span class="example-clipText title is-small is-txtWhite">CLICK TO COPY</span>
+    <div class="example-actions clip" data-clipboard-target="#example-{{ include.title | format_hash }}-{{include.type}}-codeblock code .code">
+      <span class="example-clipText title is-small is-txtWhite">{% include_absolute /img/icons/copy-icon.svg %}</span>
       {% include interactivity.html %}
     </div>
   </div>
