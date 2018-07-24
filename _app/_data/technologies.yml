@@ -56,7 +56,7 @@
   parent_slug: carto-js
   slug: carto-js
   versions: true
-  version: 'v4'
+  version: 'v4.1.1'
   overview_name: CARTO.js
   overview_text:
     - CARTO.js is a JavaScript library that interacts with different CARTO APIs. It is part of the [CARTO Engine](https://carto.com/pricing/engine/) ecosystem.
@@ -72,14 +72,14 @@
   examples: true
   repository: https://github.com/CartoDB/carto.js/tree/master/docs
   repository_examples: https://github.com/CartoDB/carto.js/blob/
-  tag: 'v4.0.2'
+  tag: 'v4.1.1'
   section: Libraries
   priority: 2
 -
   parent_slug: carto-js
   slug: carto-js/v3
   versions: true
-  version: 'v3'
+  version: 'v3.15.10'
   overview_name: CARTO.js
   overview_text:
     - CARTO.js is a JavaScript library that interacts with different CARTO APIs. It is part of the [CARTO Engine](https://carto.com/pricing/engine/) ecosystem.
