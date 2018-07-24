@@ -2,8 +2,9 @@
 <html>
 
   {% include head.html %}
-  {% assign tech = page.path | split: '/' | first %}
-  <body class="{% unless page.url == '/' %}dc-{{tech}}{% endunless %}">
+  {% assign tech = site.data | get_tech: page.path %}
+  {% assign tech_class =  page.path | split: '/' | first %}
+  <body class="{% unless page.url == '/' %}dc-{{tech_class}}{% endunless %}">
     {% include header.html %}
 
     {{ content }}

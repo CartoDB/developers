@@ -1,14 +1,14 @@
 module.exports = {
     files: [{
             expand: true,
-            cwd: '_site/developers/carto-js/examples/',
+            cwd: '_site/developers<%= config["carto-js-v3"].path %>/examples/',
             src: '**/*.html',
-            dest: '_site/developers/carto-js/examples/'
+            dest: '_site/developers<%= config["carto-js-v3"].path %>/examples/'
         }, {
             expand: true,
-            cwd: '_site/developers/carto-js/guides/',
+            cwd: '_site/developers<%= config["carto-js-v3"].path %>/guides/',
             src: '**/*.html',
-            dest: '_site/developers/carto-js/guides/'
+            dest: '_site/developers<%= config["carto-js-v3"].path %>/guides/'
         }
     ],
     options: {

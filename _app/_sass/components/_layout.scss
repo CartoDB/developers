@@ -262,3 +262,22 @@ a#carto-vl {
     position: fixed;
   }
 }
+
+/* Example clip to open jsfiddle */
+.example-btnFiddle {
+  background: url('../img/icons/jsfiddle-icon.svg');
+  background-repeat: no-repeat;
+  border: none;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #747D82;
+  padding: 0;
+  width: 16px;
+  display: inline-block;
+  margin-left: 12px;
+  cursor: pointer;
+}
+.example-clip {
+  flex-direction: column;
+  align-items: flex-end;
+}

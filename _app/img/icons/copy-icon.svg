@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="16px" height="20px" viewBox="0 0 16 20" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 48.2 (47327) - http://www.bohemiancoding.com/sketch -->
+    <title>Group</title>
+    <desc>Created with Sketch.</desc>
+    <defs></defs>
+    <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Group" fill="#FFFFFF" fill-rule="nonzero">
+            <g id="copy-2">
+                <path d="M15.961,5.308 C15.936,5.247 15.899,5.192 15.853,5.146 L10.854,0.147 C10.808,0.101 10.753,0.064 10.692,0.039 C10.632,0.014 10.567,0 10.5,0 L2.5,0 C2.224,0 2,0.224 2,0.5 L2,2 L0.5,2 C0.224,2 0,2.224 0,2.5 L0,19.5 C0,19.776 0.224,20 0.5,20 L13.5,20 C13.776,20 14,19.776 14,19.5 L14,18 L15.5,18 C15.776,18 16,17.776 16,17.5 L16,5.5 C16,5.433 15.986,5.368 15.961,5.308 Z M11,1.707 L14.293,5 L11,5 L11,1.707 Z M13,19 L1,19 L1,3 L2,3 L2,17.5 C2,17.776 2.224,18 2.5,18 L13,18 L13,19 Z M3,17 L3,1 L10,1 L10,5.5 C10,5.776 10.224,6 10.5,6 L15,6 L15,17 L3,17 Z" id="Shape"></path>
+            </g>
+        </g>
+    </g>
+</svg>
