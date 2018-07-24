@@ -19,7 +19,7 @@
           {% if tech_info.versions == true %}
           {% assign versions = site.data._data.technologies | where: "parent_slug", tech_info.parent_slug %}
 
-          <select id="version_selector" class="select versionSelector u-auto u-lspace--12">
+          <select id="version_selector" class="select u-auto u-lspace--12">
           {% for version in versions %}
           {% if tech_info.slug == version.slug %}
             <option selected value="/developers/{{version.slug}}">
@@ -36,7 +36,7 @@
           {% endif %}
 
           {% unless include.tech == 'on-premises' or include.tech == 'on-premises-private' or include.tech == 'fundamentals' or include.tech == 'styling' %}
-          <a class="u-lspace--12 desktop" href="{{tech_info.repository}}">{% include_absolute /img/icon-github.svg %}</a>
+          <a class="u-lspace--12 desktop u-tspace--4" href="{{tech_info.repository}}">{% include_absolute /img/icon-github.svg %}</a>
           {% endunless %}
 
         </div>
