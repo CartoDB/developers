@@ -3,8 +3,13 @@
 	<code>{{ include.t.name }}</code>
 </a>
 {% elsif include.t.type == 'TypeApplication' %}
-<code>{{include.t.expression.name}}</code>
-<a href="#{{ include.t.applications[0].name | remove: '.' | downcase }}" class="is-semibold">{{ include.t.applications[0].name }}</a>
+	{% if include.t.applications[0].name contains 'carto.'%}
+	<code><a href="#{{ include.t.applications[0].name | remove: '.' | downcase }}" class="is-semibold">{{ include.t.applications[0].name }}</a>
+	{{include.t.expression.name}}</code>
+{% else %}
+	<code>{{ include.t.applications[0].name }} {{include.t.expression.name}}</code>
+{% endif %}
+
 {% elsif include.t.type == 'NameExpression' %}
 	{% if include.t.name contains 'carto.'%}
         <a href="#{{ include.t.name | remove: '.' | downcase }}">

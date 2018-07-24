@@ -1,0 +1,25 @@
+-
+  image: '/developers/img/icons/auth-api.svg'
+  title: Auth API
+  description: Create and manage credentials that grant specific permissions to data and access to APIs for different projects and apps.
+  permalink: '/developers/auth-api/'
+-
+  image: '/developers/img/icons/sql-api.svg'
+  title: SQL API
+  description: Interact with your tables and data inside CARTO, as if you were running SQL statements on your own database.
+  permalink: '/developers/sql-api/'
+-
+  image: '/developers/img/icons/maps-api.svg'
+  title: Maps API
+  description: Generate maps based on data hosted in your account and customize the SQL, CartoCSS, and other parameters.
+  permalink: '/developers/maps-api/'
+-
+  image: '/developers/img/icons/import-api.svg'
+  title: Import API
+  description: Import files with different formats and manipulate them by using a set of HTTP commands.
+  permalink: '/developers/import-api/'
+-
+  image: '/developers/img/icons/data-services-api.svg'
+  title: Data Services API
+  description: Geocode your data and perform other Location Intelligence analysis operations.
+  permalink: '/developers/data-services-api/'

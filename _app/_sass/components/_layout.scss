@@ -117,11 +117,11 @@ header .Navbar .Navbar-link {
   cursor: pointer;
   margin-left: 12px;
   display: flex;
-}
-
-.example-clip {
   display: flex;
   justify-content: flex-end;
+  @media (max-width: $layout-mobile) {
+    display: none;
+  }
 }
 
 .example-clipText {
@@ -201,7 +201,7 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 100;
+  z-index: 10;
 }
 
 
@@ -217,7 +217,7 @@ a {
   margin: 0;
   padding: 0;
   @media (max-width: $layout-mobile) {
-    padding: 0 20px;
+    padding: 0 10px;
   }
 }
 

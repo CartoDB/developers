@@ -9,8 +9,8 @@ module.exports = {
       repo: 'git://github.com/CartoDB/carto.js.git',
       path: '/carto-js',
       data: '/_data',
-      branch: 'master',
-      tag: 'v4.0.8'
+      branch: '',
+      tag: 'v4.1.1'
     },
     /* carto-js v3 config */
     'carto-js-v3': {
@@ -46,8 +46,8 @@ module.exports = {
       folder: 'carto-vl',
       path: '/carto-vl',
       data: '/_data',
-      branch: 'master',
-      tag: 'v0.5.1'
+      branch: '',
+      tag: 'v0.5.3'
     },
      /* data-observatory config */
     'data-observatory': {

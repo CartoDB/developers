@@ -30,14 +30,7 @@
             {% else %}
                 <!-- Remove nulls in params hack -->
                 {% if include.params.last.name contains "null" %}
-                    {% if include.params.last.type.type == 'TypeApplication' %}
-                        <p>
-                            {{include.params.last.type.expression.name}}
-                            <span class="params--light">{{ include.params.last.type.applications[0].name }}</span>
-                        </p>
-                    {% else %}
-                        {% include reference/type.html t=include.params.last.type %}
-                    {% endif %}
+                    {% include reference/type.html t=include.params.last.type %}
                     {% if include.params.last.description.children[0].children[0].value %}
                         {% include reference/description.html desc=include.params.last.description.children %}
                     {% endif %}
