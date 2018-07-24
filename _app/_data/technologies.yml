@@ -82,7 +82,8 @@
   version: 'v3'
   overview_name: CARTO.js
   overview_text:
-    - CARTO.js v3
+    - CARTO.js is a JavaScript library that interacts with different CARTO APIs. It is part of the [CARTO Engine](https://carto.com/pricing/engine/) ecosystem.
+    - To understand the fundamentals of CARTO.js, read the [guides]({{site.baseurl}}/carto-js/v3/guides/quickstart/). You can also browse through the [examples]({{site.baseurl}}/carto-js/v3/examples/), read the [full reference API]({{site.baseurl}}/carto-js/v3/reference/), or learn about the different [support options]({{site.baseurl}}/carto-js/v3/support/).
   icon_path: '/img/icons/carto-js.svg'
   header_title: CARTO.js
   header_subtitle: Integrate interactive maps and location data into your web applications and websites.
@@ -92,8 +93,8 @@
   support: true
   reference: true
   examples: false
-  repository: https://github.com/CartoDB/carto.js/tree/develop/docs
-  repository_examples: https://github.com/CartoDB/carto.js/blob/
+  repository: https://github.com/CartoDB/carto.js/tree/3.15.10
+  repository_examples: https://github.com/CartoDB/carto.js/tree/3.15.10
   tag: ''
   section: none
   priority: ""
