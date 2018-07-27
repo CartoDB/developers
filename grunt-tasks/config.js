@@ -20,7 +20,7 @@ module.exports = {
        branch: '95-v3-devcenter',
        tag: '',
        version: 'v3'
-     },	 
+     },
     /* auth-api config */
     'auth-api': {
       repo: 'git://github.com/CartoDB/cartodb.git',
@@ -47,7 +47,7 @@ module.exports = {
       path: '/carto-vl',
       data: '/_data',
       branch: '',
-      tag: 'v0.5.3'
+      tag: 'v0.6.0'
     },
      /* data-observatory config */
     'data-observatory': {
