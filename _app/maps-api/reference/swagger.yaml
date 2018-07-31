@@ -16,7 +16,7 @@ info:
     auth_ or _query string param_ with the API key token). Depending on the
     permissions granted to the provided API key, the request will be authorized
     or not.
-  version: 0.0.1
+  version: '1'
   contact:
     name: Have you found an error? Github issues
     url: 'https://github.com/CartoDB/Windshaft-cartodb/issues'
@@ -34,15 +34,15 @@ tags:
   - name: Anonymous Maps
     description: Anonymous Maps allow you to instantiate a map given SQL and CartoCSS
     externalDocs:
-      url: 'http://doc.carto.com/pet-operations.htm'
+      url: 'https://carto.com/developers/maps-api/guides/anonymous-maps/'
   - name: Named Maps
     description: Run a single SQL statement
     externalDocs:
-      url: 'http://doc.carto.com/pet-operations.htm'
+      url: 'https://carto.com/developers/maps-api/guides/named-maps/'
   - name: Static Maps
-    description: Run a single SQL statement
+    description: Create static images of parts of maps
     externalDocs:
-      url: 'http://doc.carto.com/pet-operations.htm'
+      url: 'https://carto.com/developers/maps-api/guides/static-maps-API/'
 paths:
   /map:
     post:
@@ -98,7 +98,7 @@ paths:
         - $ref: '#/components/parameters/y'
       summary: Get tile
       description: |
-        Bla Bla
+        Get a tile
       tags:
         - Anonymous Maps
       operationId: getTile
@@ -197,6 +197,124 @@ paths:
             curl -X GET \
 
             https://username.carto.com/api/v1/map/c01a54877c62831bb51720263f91fb33:0/2/3/4.png
+
+  '/map/static/center/{layergroupid}/{z}/{lat}/{lng}/{width}/{height}.{format}':
+    get:
+      parameters:
+        - $ref: '#/components/parameters/layergroupId'
+        - $ref: '#/components/parameters/z'
+        - $ref: '#/components/parameters/lat'
+        - $ref: '#/components/parameters/lng'
+        - $ref: '#/components/parameters/width'
+        - $ref: '#/components/parameters/height'
+        - $ref: '#/components/parameters/format'
+      summary: Zoom + center
+      description: |
+        Zoom + center
+      tags:
+        - Static Maps
+      operationId: getStaticZoomCenter
+      responses:
+        '200':
+          description: Ok
+          content:
+            image/png:
+              schema:
+                type: string
+                format: binary
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+      security:
+        - ApiKeyHTTPBasicAuth: []
+        - ApiKeyQueryParam: []
+      x-code-samples:
+        - lang: Curl
+          source: >
+            curl -X GET \
+
+            https://username.carto.com/api/v1/map/static/center/c01a54877c62831bb51720263f91fb33/4/20/40/500/500.png
+            
+  '/map/static/bbox/{layergroupid}/{west},{south},{east},{north}/{width}/{height}.{format}':
+    get:
+      parameters:
+        - $ref: '#/components/parameters/layergroupId'
+        - $ref: '#/components/parameters/west'
+        - $ref: '#/components/parameters/south'
+        - $ref: '#/components/parameters/east'
+        - $ref: '#/components/parameters/north'
+        - $ref: '#/components/parameters/width'
+        - $ref: '#/components/parameters/height'
+        - $ref: '#/components/parameters/format'
+      summary: Bounding Box
+      description: |
+        Bounding Box in WGS 84 (EPSG:4326), comma separated values
+      tags:
+        - Static Maps
+      operationId: getStaticBoundingBox
+      responses:
+        '200':
+          description: Ok
+          content:
+            image/png:
+              schema:
+                type: string
+                format: binary
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+      security:
+        - ApiKeyHTTPBasicAuth: []
+        - ApiKeyQueryParam: []
+      x-code-samples:
+        - lang: Curl
+          source: >
+            curl -X GET \
+
+            https://username.carto.com/api/map/static/bbox/c01a54877c62831bb51720263f91fb33/0/0/30/30/500/500.png
+  '/map/static/named/{name}/{width}/{height}.{format}':
+    get:
+      parameters:
+        - $ref: '#/components/parameters/name'
+        - $ref: '#/components/parameters/width'
+        - $ref: '#/components/parameters/height'
+        - $ref: '#/components/parameters/format'
+      summary: Named map
+      description: |
+        Named map
+      tags:
+        - Static Maps
+      operationId: getStaticNamedMap
+      responses:
+        '200':
+          description: Ok
+          content:
+            image/png:
+              schema:
+                type: string
+                format: binary
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+      security:
+        - ApiKeyHTTPBasicAuth: []
+        - ApiKeyQueryParam: []
+      x-code-samples:
+        - lang: Curl
+          source: >
+            curl -X GET \
+
+            https://username.carto.com/api/map/static/named/mynamedmap/500/500.png  
+
 components:
   schemas:
     MapConfig:
@@ -636,7 +754,6 @@ components:
       required: true
       schema:
         type: integer
-        minimum: 0
       description: X coordinate.
     'y':
       in: path
@@ -644,8 +761,87 @@ components:
       required: true
       schema:
         type: integer
-        minimum: 0
       description: Y coordinate.
+    lng:
+      in: path
+      name: lng
+      required: true
+      schema:
+        type: number
+        format: float
+      description: The longitude for the center of the map.
+    lat:
+      in: path
+      name: lat
+      required: true
+      schema:
+        type: number
+        format: float
+      description: The latitude for the center of the map.
+    width:
+      in: path
+      name: width
+      required: true
+      schema:
+        type: integer
+      description: Width in pixels for the output image.
+    height:
+      in: path
+      name: height
+      required: true
+      schema:
+        type: integer
+      description: Height in pixels for the output image.
+    format:
+      in: path
+      name: format
+      required: true
+      schema:
+        type: string
+        enum:
+        - png
+        - jpg
+      description: Output image format
+    west:
+      in: path
+      name: west
+      required: true
+      schema:
+        type: number
+        format: float
+      description: LowerCorner longitude, in decimal degrees (aka most western) in WGS 84 (EPSG:4326)
+    south:
+      in: path
+      name: south
+      required: true
+      schema:
+        type: number
+        format: float
+      description: LowerCorner latitude, in decimal degrees (aka most southern) in WGS 84 (EPSG:4326)  
+    east:
+      in: path
+      name: east
+      required: true
+      schema:
+        type: number
+        format: float
+      description: UpperCorner longitude, in decimal degrees (aka most eastern) in WGS 84 (EPSG:4326)  
+    north:
+      in: path
+      name: north
+      required: true
+      schema:
+        type: number
+        format: float
+      description: UpperCorner latitude, in decimal degrees (aka most northern) in WGS 84 (EPSG:4326) 
+    name:
+      in: path
+      name: name
+      required: true
+      schema:
+        type: string
+      description: The named map name
+
     layersFilter:
       in: path
       name: layers_filter
