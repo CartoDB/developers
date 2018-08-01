@@ -206,6 +206,7 @@ module.exports = function (grunt) {
 
       'cartojs-guides': require('./grunt-tasks/carto-js/string-replace-guides'),
       'cartojs-examples': require('./grunt-tasks/carto-js/string-replace-examples'),
+      'cartojs-reference': require('./grunt-tasks/carto-js/string-replace-reference'),
 
       'cartojsv3-dist': require('./grunt-tasks/carto-js/v3/string-replace-dist'),
       'cartojsv3-examples': require('./grunt-tasks/carto-js/v3/string-replace-examples'),
@@ -305,7 +306,7 @@ module.exports = function (grunt) {
   ])
 
 /* MAPS API TASK ROUTINE */
-  grunt.registerTask('mapsapidoc', [   
+  grunt.registerTask('mapsapidoc', [
     'clean:mapsapi-preclone',
     'shell:mapsapi-gitclone',
     'copy:mapsapi-copy',
