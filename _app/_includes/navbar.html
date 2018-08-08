@@ -46,7 +46,7 @@
 <div class="mobile-menu">
   <ul class="NavbarMobile-collapse Navbar--scroll--vertical">
       <li class="Navbar-item">
-        <h3 class="Navbar-link u-vspace--12 title u-negative">Fundamentals</h3>
+        <h4 class="Navbar-link u-vspace--12 title u-negative">Fundamentals</h4>
         <div class="Navbar-item NavbarMobile-list">
           <ul class="NavbarMobile--tabletList">
             {% for item in site.data.fundamentals._data.sidebar %}
@@ -63,7 +63,7 @@
         </div>
       </li>
       <li class="Navbar-item">
-        <h3 class="Navbar-link u-vspace--24 title u-negative">Docs</h3>
+        <h4 class="Navbar-link u-vspace--24 title u-negative">Docs</h4>
           {% assign technologieGrouped = site.data._data.technologies | group_by: "section" | sort: "name", "first" | reverse%}
           {% for section in technologieGrouped %}
             {%unless section.name == "none" %}
