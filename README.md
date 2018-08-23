@@ -1,15 +1,98 @@
-# Developers
+# Developer Center
 
-## Develop
+This repository contains the new Developer Center of CARTO carto.com/developers. The developer center is built on top of Jekyll, a simple content management system for static sites.
 
-### How to install
+This repository is an orchestration repository. It does not host the totality of the content; the content specific to each component must be in the component's history.
 
-Clone repository
+## Contribute :nerd_face:
 
-```
-git clone git@github.com:CartoDB/full-api-reference.git
-cd full-api-reference
-```
+### TL;DR :boom:
+
+Hi! **Thanks** or considering contributing to the Developer Center! Please choose one of the templates for new issues and let us know what we can do to improve our documentation. Feel free to browse [current issues](https://github.com/CartoDB/developers/issues) and join the discussion.
+
+<div>
+    <div>
+        <span>
+            <a href="https://github.com/CartoDB/developers/issues/new?template=content-fix.md&labels=content">
+                <img src=".github/ISSUE_TEMPLATE/hc_content-fix.png" title="Content Fix"/>
+            </a>
+        </span>
+        <span>
+            <a href="https://github.com/CartoDB/developers/issues/new?template=content-discussion.md&labels=content">
+                <img src=".github/ISSUE_TEMPLATE/hc_content_discussion.png" title="New content"/>
+            </a>
+        </span>
+    </div>
+    <div>
+        <span>
+            <a href="https://github.com/CartoDB/developers/issues/new?template=general-issue.md&labels=bug">
+                <img src=".github/ISSUE_TEMPLATE/hc_website_bug.png" title="Website Bug"/>
+            </a>
+        </span>
+        <span>
+            <a href="https://github.com/CartoDB/developers/issues/new?template=feature-request.md&labels=enhancement">
+                <img src=".github/ISSUE_TEMPLATE/hc_feature_request.png" title="Website feature request"/>
+            </a>
+        </span>
+    </div>
+</div>
+
+### About :page_facing_up:
+
+This section outlines the procedure to contribute to the [CARTO Developer Center](https://carto.com/developers), the main hub of documentation for CARTO Engine developers. The Developer Center is the complement to the [Developer Center](https://carto.com/developers), that focuses in helping CARTO user products.
+
+The contributing use cases covered by this document include
+
+* new content to the Developer Center
+* small fixes to existing content
+* ideas for new and improving existing content
+* substantial changes or removal of existing content
+
+That is, any CARTO employee can contribute to the Developer Center with suggestions and feedback but also with actual content. We want everyone to feel comfortable discussing and contributing Developer Center content to keep it relevant and updated, this has to be a whole company effort.
+
+### Ownership :muscle:
+
+The **Product Management Team** at CARTO is the owner of the Developer Center content. The Product Management Team has always acted as an excellent bridge between final users, developers, and partners and the Product/Engineering teams. This undeniable fact positions the team in a perfect spot to identify common issues and needs for documentation, and will benefit it directly. Having a Developer Center will allow to make tangible Engine as a product. The final objective is that any individual interested in CARTO should solve their doubts directly from the Developer Center.
+
+As mentioned before, the Product Management Team will act as **coordinators** of the content on the Developer Center, but that does not mean they will be the only contributors and **they shouldn't!**
+
+### Tooling :hammer:
+
+The Developer Center is developed as a static website using [Jekyll](https://jekyllrb.com/) and hosted in this Github repository in very much the same way CARTO maintains other web applications like our main website, several blogs, and the Developer Center. This common practice help to maintain the same workflows and behaviors CARTO team is well versed and used to.
+
+The content of the Developer Center is hosted on the [`CartoDB/Developers` repository](https://github.com/CartoDB/developers), and thanks to the awesome work of CARTO Product team the website is deployed with a number of features that help and boosts collaboration.
+
+* Any merge to the `master`  branch of the git repository triggers the full deployment of the website without any human intervention.
+* Any Pull Request triggers the deployment of a staging version of the website. Given for example a branch named `fix-typo`, when a contributor starts a PR, a new website at `https://fix-typo.developers.carto-staging.com/developers`(REVIEW) is automatically generated in order to help the contributor and reviewers to inspect.
+
+### How to contribute :ledger:
+
+Given the technological context and common practices, the procedure to contribute to the Developer Center follows the same guidelines to other content repositories, that is, using Github issues and the [Pull Request process](https://help.github.com/articles/about-pull-requests/).
+
+Any user with feedback about the Developer Center is encouraged to follow these steps, differentiating three main scenarios:
+
+1. If you want to contribute to something related to the Developer Center website (layout, new feature, etc.), start the discussion here, in this repository.
+
+2. If you want to contribute to the `fundamentals` section, contents thar are transversal to any Engine component, start the discussion here, in this repository.
+
+3. If you want to contribute to any other content, start the discussion in the component's repository. You will always find the link to each component's repository in the component's microsite of the Developer Center.
+
+* Search on the repository issue tracker for similar concerns and discussions and add him/herself to them to provide additional feedback or support to the fix.
+* Create a new issue if there are no related conversations, using the appropriate template for:
+  * [Small fix](https://github.com/CartoDB/developers/issues/new?template=content-fix.md&labels=content): typos, screenshots that need to be updated, broken links and so on. If the contributor is tech savvy, she can skip the issue creation and directly produce a Pull Request most of the times directly from Github interface.
+  * [Content discussion](https://github.com/CartoDB/developers/issues/new?template=content-discussion.md&labels=content): significant changes to existing content or the creation of new content that needs the interaction of several stakeholders: a new feature that needs to be added, a guide that needs to be reviewed because of a significant change in some component, etc.
+* The contributor or a member of the Product Management will look for the appropriate repository to start the standard workflow in there, or if the content is related to the `fundamentals` sections, create a new branch from `master` to implement the changes.
+  * Only Product Management members are allowed to push changes to `master` branch directly or merging approved Pull Requests.
+  * If the PR comes from an issue, its identifier will be used as a prefix, otherwise the `fix-` prefix will be used.
+  * Please read the [How to add a new item to the Developer Center](https://github.com/CartoDB/developers/wiki/How-to-add-a-new-item-to-the-Developer-Center) and the [How to add components](https://github.com/CartoDB/developers/wiki/How-to-add-components) guides.
+* The contributor will produce the modifications until a discussion point where a new Pull Request will be created. At that moment a staging version of the Developer Center will be deployed for everyone to review.
+* With the PR a new discussion will start. The contributor can at that moment decide who are the most appropriate colleagues to summon for discussion or review. The `review` feature of Github is encouraged in order to make explicit the decisions and request for changes.
+* Once the content is agreed or immediately if this is just a simple fix, the contributor will tag the Github handle for the Developer Center managers [`@CartoDB/dc-managers`](https://github.com/orgs/CartoDB/teams/dc-managers). A member of the group will add herself as a reviewer and perform the final approval or rejection of the Pull Request.
+* If the PR is approved, the member of the Developer Center managers group will execute the merge and branch removal.
+
+## Develop :computer:
+
+### Requirements
 
 Full API Reference of CARTO uses [Grunt](http://gruntjs.com/) tasks for development. You'll need Ruby and a Node.js version `>= 0.10.0` installed, as well as [Bundler](http://bundler.io/).
 
@@ -17,6 +100,15 @@ Full API Reference of CARTO uses [Grunt](http://gruntjs.com/) tasks for developm
 * [Ruby](https://www.ruby-lang.org/)
 * [Node.js](https://nodejs.org)
 * [Grunt](http://gruntjs.com/)
+
+### How to install
+
+Clone repository
+
+```
+git clone git@github.com:CartoDB/developers.git
+cd developers
+```
 
 
 1. Install [XCode Command Line Tools](https://developer.apple.com/xcode/downloads/)  
@@ -60,7 +152,6 @@ Full API Reference of CARTO uses [Grunt](http://gruntjs.com/) tasks for developm
 11. Install [npm](https://www.npmjs.org) dependencies
 
 	`npm install`
-
 
 ## Retrieve code documentation
 
