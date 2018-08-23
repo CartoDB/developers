@@ -14,24 +14,24 @@ Hi! **Thanks** or considering contributing to the Developer Center! Please choos
     <div>
         <span>
             <a href="https://github.com/CartoDB/developers/issues/new?template=content-fix.md&labels=content">
-                <img src=".github/ISSUE_TEMPLATE/hc_content-fix.png" title="Content Fix"/>
+                <img src="https://github.com/CartoDB/help/raw/master/.github/ISSUE_TEMPLATE/hc_content-fix.png" title="Content Fix"/>
             </a>
         </span>
         <span>
             <a href="https://github.com/CartoDB/developers/issues/new?template=content-discussion.md&labels=content">
-                <img src=".github/ISSUE_TEMPLATE/hc_content_discussion.png" title="New content"/>
+                <img src="https://github.com/CartoDB/help/raw/master/.github/ISSUE_TEMPLATE/hc_content_discussion.png" title="New content"/>
             </a>
         </span>
     </div>
     <div>
         <span>
             <a href="https://github.com/CartoDB/developers/issues/new?template=general-issue.md&labels=bug">
-                <img src=".github/ISSUE_TEMPLATE/hc_website_bug.png" title="Website Bug"/>
+                <img src="https://github.com/CartoDB/help/raw/master/.github/ISSUE_TEMPLATE/hc_website_bug.png" title="Website Bug"/>
             </a>
         </span>
         <span>
             <a href="https://github.com/CartoDB/developers/issues/new?template=feature-request.md&labels=enhancement">
-                <img src=".github/ISSUE_TEMPLATE/hc_feature_request.png" title="Website feature request"/>
+                <img src="https://github.com/CartoDB/help/raw/master/.github/ISSUE_TEMPLATE/hc_feature_request.png" title="Website feature request"/>
             </a>
         </span>
     </div>
