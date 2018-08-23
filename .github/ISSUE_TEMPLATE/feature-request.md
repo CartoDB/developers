@@ -1,6 +1,6 @@
 ---
 name: 'Feature request'
-about: Help Center functionality requests 
+about: Developer Center functionality requests 
 ---
 
 **Is your feature request related to a problem? Please describe.**

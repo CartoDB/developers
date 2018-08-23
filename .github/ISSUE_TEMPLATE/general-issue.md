@@ -1,6 +1,6 @@
 ---
 name: 'Bug report'
-about: Help Center functionality issues 
+about: Developer Center functionality issues 
 ---
 
 **Describe the bug**
@@ -41,4 +41,4 @@ If applicable, add screenshots to help explain your problem.
 
 Add any other context about the problem here.
 
-@CartoDB/hc-managers
+@CartoDB/dc-managers

@@ -1,6 +1,6 @@
 ---
 name: 'Content: discussion'
-about: Help Center content discussion 
+about: Developer Center content discussion 
 ---
 
 ## Background
@@ -12,4 +12,4 @@ about: Help Center content discussion
 *Describe how the new content should look look like, and if possible, propose the best candidates to implement the change and remember to add the label `#content` to the issue.*
 
 
-@CartoDB/hc-managers
+@CartoDB/dc-managers
