@@ -1,0 +1,43 @@
+<nav class="Navbar Navbar--secondary">
+    <div class="Navbar-inner container">
+        <ul class="Navbar-list">
+            <li class="Navbar-item Dropdown js-Dropdown js-hide-on-focus">
+                <a href="/developers/fundamentals/getting-started/" class="Navbar-link text is-semibold is-small js-Dropdown-target">
+                  Fundamentals
+                  <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"> <polygon id="Chevron" fill="#FFFFFF" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon> </svg>
+                </a>
+                <div class="Dropdown-inner js-Dropdown-inner" style="display: none;">
+                  <ul>
+                    {% for item in site.data.fundamentals._data.sidebar %}
+                        {% assign order = item.filename | split: "-" | first %}
+                        {% assign item_slug = item.filename | remove: order | remove_first : "-"| remove: '.md' %}
+                        {% assign item_name = item_slug | replace: '-', ' ' | capitalize %}
+                        <li class="Dropdown-item">
+                          <a class="Dropdown-link text is-small u-linkDocsGreen {% if page.url contains item.slug %}is-active{% endif %}" href="{{site.baseurl}}/fundamentals/{{ item_slug }}/">{{ item_name }}</a>
+                        </li>
+                    {% endfor %}                    
+                  </ul>
+                </div>
+            </li>
+            <li class="Navbar-item Dropdown js-Dropdown js-hide-on-focus">
+                <a href="{{site.baseurl}}/" class="Navbar-link text is-semibold is-small js-Dropdown-target">
+                    Docs
+                    <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+                    <polygon id="Chevron" fill="#FFFFFF" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon>
+                    </svg>
+                </a>
+                {% include dropdown_technology.html %}
+            </li>
+        </ul>
+        <div class="">
+            <form action="/developers/search" method="get" class="search-form" _lpchecked="1">
+                <input type="text" name="query" class="input secondary-navbar-search-box" placeholder="Find anything (like import data…">
+                    <span class="is-txtTypo3 search-icon">
+                        <svg width="14" height="14" viewBox="0 0 14 14" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M13.138 12.195L9.543 8.6a5.285 5.285 0 0 0 1.124-3.267 5.296 5.296 0 0 0-1.563-3.77A5.294 5.294 0 0 0 5.334 0a5.294 5.294 0 0 0-3.771 1.563A5.296 5.296 0 0 0 0 5.333c0 1.425.555 2.764 1.563 3.771a5.294 5.294 0 0 0 3.77 1.563c1.2 0 2.336-.398 3.267-1.124l3.595 3.594.943-.942zM5.333 9.333a3.973 3.973 0 0 1-2.828-1.171 3.972 3.972 0 0 1-1.172-2.829c0-1.068.416-2.072 1.172-2.828a3.97 3.97 0 0 1 2.828-1.172 3.97 3.97 0 0 1 2.828 1.172 3.972 3.972 0 0 1 1.172 2.828 3.972 3.972 0 0 1-1.172 2.829 3.973 3.973 0 0 1-2.828 1.171z" fill="currentColor" fill-rule="nonzero"/>
+                        </svg>
+                    </span>
+            </form>
+        </div>
+    </div>
+</nav>

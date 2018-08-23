@@ -3,7 +3,7 @@ module.exports = {
           expand: true,
           cwd: 'node_modules/hangar-alpha/dist/data',
           src: '**/*.yml',
-          dest: '<%= config.app %>/_data/hangaralpha'
+          dest: '<%= config.app %>/hangaralpha'
         },{
           expand: true,
           cwd: 'node_modules/hangar-alpha/dist/img',
