@@ -84,7 +84,7 @@ module.exports = {
       folder: 'maps-api',
       path: '/maps-api',
       data: '/_data',
-      branch: 'developer-center',
+      branch: '975-document-named-and-static-maps',
       tag: '',
       version: '' // empty if current
     },
