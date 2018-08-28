@@ -17,7 +17,7 @@ module.exports = {
        repo: 'git://github.com/CartoDB/carto.js.git',
        path: '/carto-js/v3',
        data: '/_data',
-       branch: '95-v3-devcenter',
+       branch: '391-change-examples-to-https',
        tag: '',
        version: 'v3'
      },
