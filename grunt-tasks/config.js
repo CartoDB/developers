@@ -9,8 +9,8 @@ module.exports = {
       repo: 'git://github.com/CartoDB/carto.js.git',
       path: '/carto-js',
       data: '/_data',
-      branch: '',
-      tag: 'v4.1.2'
+      branch: '2186-filters-changes',
+      tag: ''
     },
     /* carto-js v3 config */
     'carto-js-v3': {
