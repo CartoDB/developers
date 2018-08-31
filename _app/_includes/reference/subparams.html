@@ -16,7 +16,9 @@
                     {% include reference/type.html t=param.type.expression%}
                     <p class="text is-small">(Optional)</p>
                 {% elsif param.type.type == 'UnionType' %}
-                    <code>{{ param.type.elements | map: "name" | join: '|' }}</code>
+                    {% for element in param.type.elements %}
+                        {% include reference/type.html t=element%}{% unless forloop.last %} | {% endunless %}
+                    {% endfor%}
                     {% if param.description.type == "root" %}
                         {% include reference/description.html desc=param.description.children %}
                      {% else %}
