@@ -20,7 +20,9 @@
                     {% if prop.type.type == 'TypeApplication' %}
                         {% include reference/type.html t=prop.type %}
                     {% elsif prop.type.type == 'UnionType'%}
-                        <code>{{ prop.type.elements | map: "name" | join: '|' }}<code>
+                        {% for element in prop.type.elements %}
+                            {% include reference/type.html t=element%}{% unless forloop.last %} | {% endunless %}
+                        {% endfor %}
                     {% else %}
                         {% include reference/type.html t=prop.type %}
                     {% endif %}
