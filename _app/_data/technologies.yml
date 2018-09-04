@@ -33,7 +33,7 @@
   examples: true
   repository: https://github.com/CartoDB/cartoframes/tree/documentation/docs
   section: Libraries
-  priority: 4
+  priority: 5
 -
   slug: carto-vl
   overview_name: CARTO VL
@@ -98,6 +98,24 @@
   tag: ''
   section: none
   priority: ""
+-
+  slug: airship
+  overview_name: Airship
+  overview_text: 
+    - Build responsive, mobile-first location intelligence apps on the web with our front-end component library.
+    - Airship is an open source toolkit for developing with HTML, CSS, and JS. Quickly prototype your ideas or build your entire location intelligence app with our responsive grid system, extensive prebuilt components, and high quality icons set..
+  icon_path: '/img/icons/carto-vl.svg'
+  header_title: Airship
+  header_subtitle: Build responsive, mobile-first location intelligence apps on the web with our front-end component library.
+  sub_navbar: true
+  overview: true
+  guide: true
+  support: true
+  reference: true
+  examples: true
+  repository: https://github.com/CartoDB/airship/tree/master/doc
+  section: Libraries
+  priority: 3
 -
   slug: fundamentals
   overview_name: Fundamentals
@@ -201,7 +219,7 @@
   examples: false
   repository: https://github.com/CartoDB/mobile-sdk/tree/doc-refactor-tabs/docs
   section: Libraries
-  priority: 6
+  priority: 7
 -
   slug: on-premises
   overview_name: On-Premises
@@ -256,7 +274,7 @@
   examples: true
   repository: https://github.com/CartoDB/carto-python/tree/dev-center-release/docs
   section: Libraries
-  priority: 3
+  priority: 4
 -
   slug: sql-api
   overview_name: SQL API
@@ -306,4 +324,4 @@
   examples: true
   repository: https://github.com/CartoDB/torque/tree/developer-center/docs
   section: Libraries
-  priority: 5
+  priority: 6
