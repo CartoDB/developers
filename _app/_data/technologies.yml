@@ -1,7 +1,7 @@
 -
   slug: auth-api
   overview_name: Auth API
-  overview_text: 
+  overview_text:
     - Auth API is the piece of the CARTO platform that enables a consistent, uniform way of accessing data, datasets, and APIs.
     - You are able to handle authorization either trough the UI, using your CARTO dashboard, or through the Auth API in a more programatic way. To understand the fundamentals of Auth API, [read the guides]({{site.baseurl}}/auth-api/guides/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/cartodb) in Github and [contribute]({{site.baseurl}}/auth-api/support/contribute/). Otherwise, read the [full reference API]({{site.baseurl}}/auth-api/reference/), or find different [support options]({{site.baseurl}}/auth-api/support/).
   icon_path: '/img/icons/auth-api.svg'
@@ -19,8 +19,8 @@
 -
   slug: cartoframes
   overview_name: CARTOframes
-  overview_text: 
-    - CARTOframes is a Python package for integrating CARTO maps, analysis, and data services into data science workflows. 
+  overview_text:
+    - CARTOframes is a Python package for integrating CARTO maps, analysis, and data services into data science workflows.
     - Python data analysis workflows often rely on the de facto standards pandas and Jupyter notebooks. Integrating CARTO into this workflow saves data scientists time and energy by not having to export datasets as files or retain multiple copies of the data. To understand the fundamentals of CARTOframes, [read the guides]({{site.baseurl}}/cartoframes/guides/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/cartoframes) in Github and [contribute]({{site.baseurl}}/cartoframes/support/contribute/). Otherwise, read the [full reference API]({{site.baseurl}}/cartoframes/reference/), or find different [support options]({{site.baseurl}}/cartoframes/support/).
   icon_path: '/img/icons/cartoframes.svg'
   header_title: CARTOframes v0.6.0
@@ -37,7 +37,7 @@
 -
   slug: carto-vl
   overview_name: CARTO VL
-  overview_text: 
+  overview_text:
     - CARTO VL is a JavaScript library that interacts with different CARTO APIs to build custom apps leveraging vector rendering.
     - To understand the fundamentals of CARTO VL, [read the guides]({{site.baseurl}}/carto-vl/guides/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/carto-vl) in Github and contribute. Otherwise, view [examples]({{site.baseurl}}/carto-vl/examples/), read the [full reference API]({{site.baseurl}}/carto-vl/reference/), or find different [support options]({{site.baseurl}}/carto-vl/support/).
   icon_path: '/img/icons/carto-vl.svg'
@@ -56,7 +56,7 @@
   parent_slug: carto-js
   slug: carto-js
   versions: true
-  version: 'v4.1.1'
+  version: 'v4.1.5'
   overview_name: CARTO.js
   overview_text:
     - CARTO.js is a JavaScript library that interacts with different CARTO APIs. It is part of the [CARTO Engine](https://carto.com/pricing/engine/) ecosystem.
@@ -134,7 +134,7 @@
   slug: data-services-api
   overview_name: Data Services API
   overview_text:
-    - The CARTO Data Services API offers a set of location based services that can be used to programatically customize subsets of data for your visualizations. 
+    - The CARTO Data Services API offers a set of location based services that can be used to programatically customize subsets of data for your visualizations.
     - To understand the fundamentals of Data Services API, [read the guides]({{site.baseurl}}/data-services-api/guides/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/dataservices-api) in Github and [contribute]({{site.baseurl}}/dataservices-api/support/contribute/). Otherwise, read the [full reference API]({{site.baseurl}}/dataservices-api/reference/), or find different [support options]({{site.baseurl}}/dataservices-api/support/).
   icon_path: '/img/icons/data-services-api.svg'
   header_title: Data Services API v0.0.2
@@ -152,7 +152,7 @@
   slug: import-api
   overview_name: Import API
   overview_text:
-    - The CARTO Import API allows you to upload files to a CARTO account, check on their current upload status, as well as delete and list importing processes on a given account. 
+    - The CARTO Import API allows you to upload files to a CARTO account, check on their current upload status, as well as delete and list importing processes on a given account.
     - This API consists of several HTTP requests targeted at a set of CARTO endpoints that deal with the conversion and import of the sent files. To understand the fundamentals of Import API, [read the guides]({{site.baseurl}}/import-api/guides/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/cartodb) in Github and [contribute]({{site.baseurl}}/import-api/support/contribute/). Otherwise, read the [full reference API]({{site.baseurl}}/import-api/reference/), or find different [support options]({{site.baseurl}}/import-api/support/).
   icon_path: '/img/icons/import-api.svg'
   header_title: Import API v1
@@ -170,7 +170,7 @@
   slug: maps-api
   overview_name: Maps API
   overview_text:
-    - The CARTO Maps API allows you to generate maps based on data hosted in [your CARTO account](https://carto.com/login) and apply [custom SQL]({{site.baseurl}}/sql-api/) and [CartoCSS]({{site.baseurl}}/styling/cartocss/) to the data. 
+    - The CARTO Maps API allows you to generate maps based on data hosted in [your CARTO account](https://carto.com/login) and apply [custom SQL]({{site.baseurl}}/sql-api/) and [CartoCSS]({{site.baseurl}}/styling/cartocss/) to the data.
     - The API generates a XYZ-based URL to fetch Web Mercator projected tiles using web clients such as Leaflet, Google Maps, or OpenLayers. To understand the fundamentals of Maps API, [read the guides]({{site.baseurl}}/maps-api/guides/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/Windshaft-cartodb) in Github and [contribute]({{site.baseurl}}/maps-api/support/contribute/). Otherwise, read the [full reference API]({{site.baseurl}}/maps-api/reference/), or find different [support options]({{site.baseurl}}/maps-api/support/).
   icon_path: '/img/icons/maps-api.svg'
   header_title: Maps API v1
@@ -188,7 +188,7 @@
   slug: mobile-sdk
   overview_name: Mobile SDK
   overview_text:
-    - Create custom maps for mobile applications by using CARTO API’s with our cross-platform SDK. 
+    - Create custom maps for mobile applications by using CARTO API’s with our cross-platform SDK.
     - This Mobile SDK supports all major mobile development platforms and programming languages; including Java for Android, Objective-C and Swift for iOS, and C# (.Net) for Windows, Android (Xamarin), and iOS (Xamarin). To understand the fundamentals of Mobile SDK, [read the guides]({{site.baseurl}}/mobile-sdk/guides/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/mobile-sdk) in Github and [contribute]({{site.baseurl}}/mobile-sdk/support/contribute/). Otherwise, read the [full reference API]({{site.baseurl}}/mobile-sdk/reference/), or find different [support options]({{site.baseurl}}/mobile-sdk/support/).
   icon_path: '/img/icons/mobile-sdk.svg'
   header_title: Mobile SDK v4.1.3
@@ -211,7 +211,7 @@
     - To understand the fundamentals of CARTO On-Premises, [read the guides]({{site.baseurl}}/on-premises/guides/). Also, find the different [support options]({{site.baseurl}}/on-premises/support/) than can help you run CARTO On-Premises in your infrastructure.
   icon_path: '/img/icons/on-premises.svg'
   header_title: On-Premises
-  header_subtitle: CARTO can be installed on a local server, or set of servers, either directly or using our commercial installer. 
+  header_subtitle: CARTO can be installed on a local server, or set of servers, either directly or using our commercial installer.
   sub_navbar: true
   overview: true
   guide: true
@@ -229,7 +229,7 @@
     - To understand the fundamentals of CARTO On-Premises, [read the guides]({{site.baseurl}}/on-premises-private/guides/). Also, find the different [support options]({{site.baseurl}}/on-premises-private/support/) than can help you run CARTO On-Premises in your infrastructure.
   icon_path: '/img/icons/on-premises.svg'
   header_title: On-Premises Private
-  header_subtitle: CARTO can be installed on a local server, or set of servers, either directly or using our commercial installer. 
+  header_subtitle: CARTO can be installed on a local server, or set of servers, either directly or using our commercial installer.
   sub_navbar: true
   overview: true
   guide: true
@@ -238,12 +238,12 @@
   examples: false
   repository: https://github.com/CartoDB/onpremises
   section: none
-  priority: 
+  priority:
 -
   slug: python-sdk
   overview_name: Python SDK
   overview_text:
-    - Python SDK is a full, backwards incompatible rewrite of the deprecated cartodb-python SDK. 
+    - Python SDK is a full, backwards incompatible rewrite of the deprecated cartodb-python SDK.
     - Since the initial rewrite, Python SDK has been loaded with a lot of new features, not present in old cartodb-python. To understand the fundamentals of Python SDK, [read the guides]({{site.baseurl}}/python-sdk/guides/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/carto-python) in Github and [contribute]({{site.baseurl}}/python-sdk/support/contribute/). Otherwise, view [examples]({{site.baseurl}}/python-sdk/examples/), read the [full reference API]({{site.baseurl}}/python-sdk/reference/), or find different [support options]({{site.baseurl}}/python-sdk/support/).
   icon_path: '/img/icons/python-sdk.svg'
   header_title: Python SDK v1.2.2
@@ -261,7 +261,7 @@
   slug: sql-api
   overview_name: SQL API
   overview_text:
-    - CARTO’s SQL API allows you to interact with your tables and data inside CARTO, as if you were running SQL statements against a normal database. 
+    - CARTO’s SQL API allows you to interact with your tables and data inside CARTO, as if you were running SQL statements against a normal database.
     - You can use the SQL API to insert, update or delete data, or to select data from public tables in order to use it on your website or application. To understand the fundamentals of SQL API, [read the guides]({{site.baseurl}}/sql-api/guides/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/cartoDB-SQL-API) in Github and [contribute]({{site.baseurl}}/sql-api/support/contribute/). Otherwise, read the [full reference API]({{site.baseurl}}/sql-api/reference/), or find different [support options]({{site.baseurl}}/sql-api/support/).
   icon_path: '/img/icons/sql-api.svg'
   header_title: SQL API v2
@@ -293,7 +293,7 @@
   slug: torque-js
   overview_name: Torque.js
   overview_text:
-    - Torque.js is an efficient and stylish rendering method to animate your data. 
+    - Torque.js is an efficient and stylish rendering method to animate your data.
     - Torque.js uses TileCubes, which are JSON representations of multidimensional data with geospatial coordinates, to render data on the client. To understand the fundamentals of Torque.js, [read the guides]({{site.baseurl}}/torque-js/guides/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/torque) in Github and [contribute]({{site.baseurl}}/torque-js/support/contribute/). Otherwise, view [examples]({{site.baseurl}}/torque-js/examples/), read the [full reference API]({{site.baseurl}}/torque-js/reference/), or find different [support options]({{site.baseurl}}/torque-js/support/).
   icon_path: '/img/icons/torque-js.svg'
   header_title: Torque.js v2
