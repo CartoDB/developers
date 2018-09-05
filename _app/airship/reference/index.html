@@ -1,14 +1,29 @@
 ---
 layout: reference
-title: "Maps API - Reference API"
+permalink: '/airship/reference/'
+title: "Airship - Reference API"
 ---
+<div class="grid grid-wrapper js-airship">
+  <!-- SIDEBAR -->
+    {% assign tech = site.data | get_tech: page.path %}
+    {% assign sidebar_data = site.data['airship']._data.sidebar_reference %}
+    {% assign section = "reference"%}
 
-<section>
-    <style type="text/css" scoped>
-      .redoc-wrap .menu-content {
-        top: 75px !important;
-      }
-    </style>
-    <redoc spec-url='./swagger.yaml' path-in-middle-panel=true no-auto-auth=true></redoc>
-    <script src="https://rawgit.com/CartoDB/ReDoc/react-rewrite/bundles/redoc.standalone.js"> </script>
-</section>
+    {% include sidebar_reference.html sidebar_data=sidebar_data section=section tech=tech%}
+
+  <!-- CONTENT -->
+  <div class="grid-cell grid-cell--noPadding grid-cell--col8 content-guide grid-cell--col12--tablet">
+    <div class="container container--dc">
+      <div class="u-tspace--32 u-lspace--0--tablet u-lspace--32">
+        <div class="grid">
+          <div class="grid-cell grid-cell--noPadding grid-cell--col12 grid-cell--col12--tablet  u-vspace--32">
+            {% for item in site.data['airship']._data.sidebar_reference %}
+                {% capture item_section %}{% include_absolute airship/_includes/reference/imported_content/{{item.filename}} %}{% endcapture %}
+                {{ item_section | liquify | markdownify }}
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

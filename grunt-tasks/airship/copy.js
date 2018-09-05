@@ -12,9 +12,9 @@ module.exports = {
 	},{
 		expand: true,
 		cwd: 'airship-repo/docs/reference',
-		src: '**/*.yaml',
-		dest: '<%= config.app %>/airship/reference/'
-  },{
+		src: '**/*.md',
+		dest: '<%= config.app %>/airship/_includes/reference/imported_content/'
+	},{
 		expand: true,
 		cwd: 'airship-repo/docs/support',
 		src: '**/*.md',
