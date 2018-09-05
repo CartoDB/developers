@@ -113,7 +113,7 @@
   support: true
   reference: true
   examples: true
-  repository: https://github.com/CartoDB/airship/tree/master/doc
+  repository: https://github.com/CartoDB/airship/tree/master/docs
   section: Libraries
   priority: 3
 -
