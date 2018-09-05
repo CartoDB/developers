@@ -1,0 +1,35 @@
+<div class="wrap-block wrap-block--parent">
+    <div class="content-reference reference-block--parent {% if forloop.first %}reference-block--first{% endif %}">
+        <h2>Icons</h2>
+        <div class="paramsTable">
+            <table class="tdParams">
+                <tbody>
+                <!-- Get icons and set num of columns -->
+                {% assign columns_num_float = 6.0 %}
+                {% assign columns_num_int = columns_num_float | round %}
+                {% assign column_loops = columns_num_int | minus: 1 %}
+                {% assign row_loops = icons.size | divided_by: columns_num_float | round | minus: 1 %}
+                {% assign icons = site.data["carto-vl"]._data.icons %}
+                <!-- END Get icons and set num of columns -->
+
+                {% for row_loop in (0..row_loops) %}
+                    {% assign column_index = forloop.index0 | times: columns_num_int %}
+                    <tr>
+                    {% for column_loop in (0..column_loops) %}
+                        {% assign icon_index = forloop.index0 | plus: column_index %}
+                        {% assign icon_filename = icons[icon_index].filename %}
+                        {% assign icon_name = icon_filename | remove: '.svg' %}
+                        <th class="tdParams" style="max-width: 100px; max-height: 100px;">
+                        {% if icon_index < icons.size %}
+                            {% include_absolute carto-vl/img/icons/{{ icon_filename }} %}
+                            <span class="">{{icon_name}}</span>
+                        {% endif %}
+                        </th>
+                    {% endfor %}
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
