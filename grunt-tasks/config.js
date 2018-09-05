@@ -49,13 +49,13 @@ module.exports = {
       branch: '',
       tag: 'v0.7.0'
     },
-    /* carto-vl config */
+    /* airship config */
     'airship': {
       repo: 'git://github.com/CartoDB/airship.git',
       folder: 'airship',
       path: '/airship',
       data: '/_data',
-      branch: '',
+      branch: 'master',
       tag: ''
     },
      /* data-observatory config */
