@@ -221,6 +221,8 @@ module.exports = function (grunt) {
       'onpremises-img': require('./grunt-tasks/on-premises/string-replace-img'),
 
       'torquejs-examples': require('./grunt-tasks/torque-js/string-replace-examples'),
+
+      'airship-reference': require('./grunt-tasks/airship/string-replace-reference'),
     },
 
     useminPrepare: require('./grunt-tasks/main/useminPrepare'),
@@ -324,6 +326,7 @@ grunt.registerTask('airshipdoc', [
   'clean:airship-preclone',
   'shell:airship-gitclone',
   'copy:airship-copy',
+  'string-replace:airship-reference',
   'clean:airship-postclone'
 ])
 

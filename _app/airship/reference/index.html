@@ -1,29 +1,40 @@
 ---
-layout: reference
+layout: reference-airship
 permalink: '/airship/reference/'
 title: "Airship - Reference API"
 ---
-<div class="grid grid-wrapper js-airship">
-  <!-- SIDEBAR -->
-    {% assign tech = site.data | get_tech: page.path %}
-    {% assign sidebar_data = site.data['airship']._data.sidebar_reference %}
-    {% assign section = "reference"%}
+<iframe id="catalog" src="{{site.baseurl}}/airship/reference/imported_content/catalog/" width="100%" height="100%" frameborder="0"></iframe>
 
-    {% include sidebar_reference.html sidebar_data=sidebar_data section=section tech=tech%}
+<script>
+  var catalogBaseUrl = '{{site.baseurl}}/airship/reference/imported_content/catalog/';
 
-  <!-- CONTENT -->
-  <div class="grid-cell grid-cell--noPadding grid-cell--col8 content-guide grid-cell--col12--tablet">
-    <div class="container container--dc">
-      <div class="u-tspace--32 u-lspace--0--tablet u-lspace--32">
-        <div class="grid">
-          <div class="grid-cell grid-cell--noPadding grid-cell--col12 grid-cell--col12--tablet  u-vspace--32">
-            {% for item in site.data['airship']._data.sidebar_reference %}
-                {% capture item_section %}{% include_absolute airship/_includes/reference/imported_content/{{item.filename}} %}{% endcapture %}
-                {{ item_section | liquify | markdownify }}
-            {% endfor %}
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+  function getRelativeUrlFromCatalog (url) {
+    var catalogIdx = url.indexOf('#');
+    if (catalogIdx > -1) {
+      var relativeUrl = url.slice(catalogIdx);
+      if (relativeUrl !== '#/') {
+        window.history.pushState({}, null, relativeUrl);
+      }
+    }
+  }
+
+  // For listening to messages from the iFrame
+  window.addEventListener('message', (event) => {
+    getRelativeUrlFromCatalog(event.data);
+  });
+
+  function setIFrameURL (url) {
+    var iframeEl = document.getElementById('catalog');
+    iframeEl.setAttribute('src', url);
+  }
+
+  window.onload = function () {
+    var currentUrl = window.location.href;
+    var hashIdx = currentUrl.indexOf('#');
+    if (hashIdx > -1) {
+       var catalogUrl = currentUrl.slice(hashIdx);
+       setIFrameURL(catalogBaseUrl + catalogUrl);
+    }
+  };
+
+</script>

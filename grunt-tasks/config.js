@@ -55,8 +55,9 @@ module.exports = {
       folder: 'airship',
       path: '/airship',
       data: '/_data',
-      branch: 'master',
-      tag: ''
+      branch: '275-reference',
+      tag: '',
+      libVersion: 'v1.0.0-alpha.42'
     },
      /* data-observatory config */
     'data-observatory': {
