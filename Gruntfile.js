@@ -328,7 +328,7 @@ grunt.registerTask('airshipdoc', [
   'shell:airship-gitclone',
   'copy:airship-copy',
   'string-replace:airship-reference',
-  'string-replae:airship-guides',
+  'string-replace:airship-guides',
   'clean:airship-postclone'
 ])
 
