@@ -21,4 +21,14 @@
     }
   ]
 }
+
+{
+  "type": "dataservices",
+  "services": [
+    "geocoding",
+    "routing",
+    "isolines",
+    "observatory"
+  ]
+}
 ```
