@@ -17,6 +17,9 @@ module.exports = {
   }],
   options: {
     replacements: [{
+      pattern: '<base href="/catalog/">',
+      replacement: ''
+    },{
       pattern: /(\.\.\/)*packages\/components\/dist\/airship.js/g,
       replacement: 'https://libs.cartocdn.com/airship-components/<%= config["airship"].libVersion %>/airship.js'
     },{
