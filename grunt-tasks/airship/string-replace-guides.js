@@ -12,8 +12,14 @@ module.exports = {
   }],
   options: {
     replacements: [{
-      pattern: '%VERSION%',
+      pattern: /%AS-VERSION%/g,
       replacement: '<%= config["airship"].libVersion %>'
+    },{
+      pattern: /%JS-VERSION%/g,
+      replacement: '<%= config["carto-js"].tag %>'
+    },{
+      pattern: /%VL-VERSION%/g,
+      replacement: '<%= config["carto-vl"].tag %>'
     }]
   }
 }
