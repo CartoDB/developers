@@ -44,7 +44,7 @@
     {% assign members = m['members']%}
     {% include reference/subsidebar_methods.html methods = members title = 'Members' item = include.item %}
     {% assign functions = m['functions']%}
-    {% include reference/subsidebar_methods.html methods = functions title = 'Functions' item = include.item%}
+    {% include reference/subsidebar_methods.html methods = functions title = 'Functions' item = include.item %}
 {% else %}
     {% include reference/subsidebar_methods.html methods = methods title = 'Methods' item = include.item%}
 {% endif %}
