@@ -13,8 +13,8 @@
     {% assign m = methods | categorize_methods %}
     {% assign members = m['members']%}
     {% assign functions = m['functions']%}
-    {% include reference/subblock_methods_loop.html methods = members title = 'Members' item = include.item %}
-    {% include reference/subblock_methods_loop.html methods = functions title = 'Functions' item = include.item  %}
+    {% include reference/subblock_methods_loop.html methods = members item = include.item %}
+    {% include reference/subblock_methods_loop.html methods = functions item = include.item  %}
 {% else %}
     {% include reference/subblock_methods_loop.html methods = methods title = 'Methods' item = include.item %}
 {% endif %}

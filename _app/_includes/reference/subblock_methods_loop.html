@@ -1,9 +1,11 @@
 {% if include.methods != empty %}
-    <div class="wrap-block">
-        <div class="content-reference reference-block--title">
-            <h3>{{include.title}}</h3>
+    {% if include.title != empty %}
+        <div class="wrap-block">
+            <div class="content-reference reference-block--title">
+                <h3>{{include.title}}</h3>
+            </div>
         </div>
-    </div>
+    {% endif %}
 
     {% for method in include.methods %}
     <!-- SINGLE METHOD -->
@@ -56,4 +58,4 @@
         <!-- End SINGLE METHOD -->
     </div>
     {% endfor %}
-{% endif %}
+{% endif %} 
