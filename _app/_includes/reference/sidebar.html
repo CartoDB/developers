@@ -24,16 +24,13 @@
 		<!-- CARTO VL Sidebar List -->
 		{% for item in items_sorted %}
 		<li>
-			{% if item.kind == 'type' %}
-				<!-- <h5 class="u-tspace--32">
-					<a class="title is-small is-bold u-ellipsis js-listElement" href="#{{ item.alias | remove: '.'| downcase }}">{{item.alias}}</a>
-				</h5> -->
-			{% else %}
+			{% if item.kind != 'type' %}
 				{% include reference/subsidebar.html item = item %}
 			{% endif %}
 		</li>
 
 		{% endfor %}
+
 		<li>
 			<h5 class="u-tspace--32">
 					<a class="title is-small is-bold u-ellipsis js-listElement" href="#iconsshowcase">Icons Showcase</a>
