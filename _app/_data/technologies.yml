@@ -79,7 +79,7 @@
   parent_slug: carto-js
   slug: carto-js/v3
   versions: true
-  version: 'v3.15.10'
+  version: 'v3.15.18'
   overview_name: CARTO.js
   overview_text:
     - CARTO.js is a JavaScript library that interacts with different CARTO APIs. It is part of the [CARTO Engine](https://carto.com/pricing/engine/) ecosystem.
