@@ -46,7 +46,7 @@ module.exports = {
     folder: 'carto-vl',
     path: '/carto-vl',
     data: '/_data',
-    branch: 'master',
+    branch: '950-guides-relative-links',
     tag: ''
   },
   /* data-observatory config */
