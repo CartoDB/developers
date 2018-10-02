@@ -45,6 +45,7 @@ module.exports = {
       repo: 'git://github.com/CartoDB/carto-vl.git',
       folder: 'carto-vl',
       path: '/carto-vl',
+      repos: '/cartovl-repos',
       data: '/_data',
       branch: '',
       tag: 'v0.8.0'
