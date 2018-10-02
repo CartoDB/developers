@@ -46,7 +46,7 @@ module.exports = {
     folder: 'carto-vl',
     path: '/carto-vl',
     data: '/_data',
-    branch: 'master',
+    branch: '950-guides-fix-examples',
     tag: '',
     version: 'v0.8.0'
   },
