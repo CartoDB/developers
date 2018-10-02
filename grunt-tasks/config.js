@@ -29,7 +29,7 @@ module.exports = {
     data: '/_data',
     branch: 'developer-center',
     tag: '',
-    version: '' // empty if current
+    version: 'v.0.8.0' // empty if current
   },
   /* cartoframes config */
   'cartoframes': {
