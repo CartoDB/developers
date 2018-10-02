@@ -128,7 +128,7 @@
   support: true
   reference: true
   examples: false
-  repository: https://github.com/CartoDB/observatory-extension/tree/developer-center/docs
+  repository: https://github.com/CartoDB/observatory-extension/tree/master/docs
   priority: 1
 -
   slug: data-services-api
