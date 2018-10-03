@@ -23,67 +23,83 @@ module.exports = function (grunt) {
 
       dist: require('./grunt-tasks/main/clean-dist'),
 
+      /* CartoColors */
       'cartocolors-postclone': require('./grunt-tasks/styling/cartocolors/clean-postclone'),
 
+      /* CartoFrames */
       'cartoframes-preclone': require('./grunt-tasks/cartoframes/clean-preclone'),
       'cartoframes-postclone': require('./grunt-tasks/cartoframes/clean-postclone'),
 
-      'cartovl-preclone': require('./grunt-tasks/carto-vl/clean-preclone'),
-      'cartovl-postclone': require('./grunt-tasks/carto-vl/clean-postclone'),
+      /* CARTO VL */
+      'cartovl-preclone': require('./grunt-tasks/carto-vl-all/clean-preclone'),
+      'cartovl-postclone': require('./grunt-tasks/carto-vl-all/clean-postclone'),
 
+      /* Carto.js */
       'cartojs-doc': require('./grunt-tasks/carto-js/clean-doc'),
       'cartojs-postclone': require('./grunt-tasks/carto-js/clean-postclone'),
-
       'cartojsv3-doc': require('./grunt-tasks/carto-js/v3/clean-doc'),
       'cartojsv3-postclone': require('./grunt-tasks/carto-js/v3/clean-postclone'),
 
+      /* CartoDB */
       'cartodb-postclone': require('./grunt-tasks/main/clean-cartodb-postclone'),
 
+      /* Auth API */
       'authapi-preclone': require('./grunt-tasks/auth-api/clean-preclone'),
 
+      /* Data Services */
       'dataservicesapi-preclone': require('./grunt-tasks/data-services-api/clean-preclone'),
       'dataservicesapi-postclone': require('./grunt-tasks/data-services-api/clean-postclone'),
 
+      /* Data Observatory */
       'dataobservatory-preclone': require('./grunt-tasks/data-observatory/clean-preclone'),
       'dataobservatory-postclone': require('./grunt-tasks/data-observatory/clean-postclone'),
 
+      /* Import API */
       'importapi-preclone': require('./grunt-tasks/import-api/clean-preclone'),
 
+      /* Maps API */
       'mapsapi-preclone': require('./grunt-tasks/maps-api/clean-preclone'),
       'mapsapi-postclone': require('./grunt-tasks/maps-api/clean-postclone'),
 
+      /* Mobile SDK */
       'mobilesdk-preclone': require('./grunt-tasks/mobile-sdk/clean-preclone'),
       'mobilesdk-postclone': require('./grunt-tasks/mobile-sdk/clean-postclone'),
 
+      /* Onpremises */
       'onpremises-preclone': require('./grunt-tasks/on-premises/clean-preclone'),
       'onpremises-postclone': require('./grunt-tasks/on-premises/clean-postclone'),
       'onpremises-index': require('./grunt-tasks/on-premises/clean-index'),
-
       'onpremises-private-preclone': require('./grunt-tasks/on-premises-private/clean-preclone'),
       'onpremises-private-index': require('./grunt-tasks/on-premises-private/clean-index'),
 
+      /* Python SDK */
       'pythonsdk-preclone': require('./grunt-tasks/python-sdk/clean-preclone'),
       'pythonsdk-postclone': require('./grunt-tasks/python-sdk/clean-postclone'),
 
+      /* SQL API */
       'sqlapi-preclone': require('./grunt-tasks/sql-api/clean-preclone'),
       'sqlapi-postclone': require('./grunt-tasks/sql-api/clean-postclone'),
 
+      /* Styling */
       'styling-clean': require('./grunt-tasks/styling/clean'),
 
+      /* Torque.js */
       'torquejs-preclone': require('./grunt-tasks/torque-js/clean-preclone'),
       'torquejs-postclone': require('./grunt-tasks/torque-js/clean-postclone'),
 
+      /* Turbocarto */
       'turbocarto-postclone': require('./grunt-tasks/styling/turbocarto/clean-postclone')
     },
 
     concat: {
+      /* CartoColors */
       'cartocolors-concat': require('./grunt-tasks/styling/cartocolors/concat'),
 
+      /* CartoCSS */
       'cartocss-concat': require('./grunt-tasks/styling/cartocss/concat'),
 
-      'turbocarto-concat': require('./grunt-tasks/styling/turbocarto/concat'),
-
-      // 'cartovl-concat-wiki': require('./grunt-tasks/carto-vl/concat-wiki'),
+      /* Turbocarto */
+      'turbocarto-concat': require('./grunt-tasks/styling/turbocarto/concat')
     },
 
     concurrent: require('./grunt-tasks/main/concurrent'),
@@ -93,37 +109,50 @@ module.exports = function (grunt) {
 
       hangar: require('./grunt-tasks/main/copy-hangar'),
 
+      /* CartoCSS */
       'cartocss-copy': require('./grunt-tasks/styling/cartocss/copy'),
 
-      'cartovl-copy': require('./grunt-tasks/carto-vl/copy'),
-      'cartovl-copy-examples': require('./grunt-tasks/carto-vl/copy-examples'),
+      /* CARTO VL */
+      'cartovl-copy': require('./grunt-tasks/carto-vl-all/copy'),
+      'cartovl-copy-examples': require('./grunt-tasks/carto-vl-all/copy-examples'),
 
+      /* Carto.js */
       'cartojs-maps': require('./grunt-tasks/carto-js/copy-maps'),
       'cartojs-copy': require('./grunt-tasks/carto-js/copy'),
-
       'cartojsv3-copy': require('./grunt-tasks/carto-js/v3/copy'),
 
+      /* CartoFrames */
       'cartoframes-copy': require('./grunt-tasks/cartoframes/copy'),
 
+      /* Auth API */
       'authapi-copy': require('./grunt-tasks/auth-api/copy'),
 
+      /* Data Observatory */
       'dataobservatory-copy': require('./grunt-tasks/data-observatory/copy'),
 
+      /* Data Services */
       'dataservicesapi-copy': require('./grunt-tasks/data-services-api/copy'),
 
+      /* Import API */
       'importapi-copy': require('./grunt-tasks/import-api/copy'),
 
+      /* Maps API */
       'mapsapi-copy': require('./grunt-tasks/maps-api/copy'),
 
+      /* Mobile SDK */
       'mobilesdk-copy': require('./grunt-tasks/mobile-sdk/copy'),
 
+      /* Onpremises */
       'onpremises-copy': require('./grunt-tasks/on-premises/copy'),
       'onpremises-private-copy': require('./grunt-tasks/on-premises-private/copy'),
 
+      /* Python SDK */
       'pythonsdk-copy': require('./grunt-tasks/python-sdk/copy'),
 
+      /* SQL API */
       'sqlapi-copy': require('./grunt-tasks/sql-api/copy'),
 
+      /* Torque.js */
       'torquejs-copy': require('./grunt-tasks/torque-js/copy'),
       'torquejs-copy-examples': require('./grunt-tasks/torque-js/copy-examples'),
     },
@@ -133,8 +162,6 @@ module.exports = function (grunt) {
     'gh-pages': require('./grunt-tasks/main/gh-pages'),
 
     htmlmin: require('./grunt-tasks/main/htmlmin'),
-
-//    move: require('./grunt-tasks/python-sdk/move'),
 
     postcss: require('./grunt-tasks/main/postcss'),
 
@@ -154,65 +181,76 @@ module.exports = function (grunt) {
         command: 'bundle exec jekyll build --config _config.yml,_config-prod.yml'
       },
 
+      /* CartoColors */
       'cartocolors-gitclone': require('./grunt-tasks/styling/cartocolors/shell-gitclone'),
-
+      
+      /* CartoFrames */
       'cartoframes-gitclone': require('./grunt-tasks/cartoframes/shell-gitclone'),
-      //'cartoframes-convertformat': require('./grunt-tasks/cartoframes/shell-convertformat'),
+      
+      /* CARTO VL */
+      'cartovl-gitclone': require('./grunt-tasks/carto-vl-all/shell-gitclone'),
+      'cartovl-doc': require('./grunt-tasks/carto-vl-all/shell-doc'),
 
-      'cartovl-gitclone': require('./grunt-tasks/carto-vl/shell-gitclone'),
-      // 'cartovl-gitclone-wiki': require('./grunt-tasks/carto-vl/shell-gitclone-wiki'),
-      'cartovl-doc': require('./grunt-tasks/carto-vl/shell-doc'),
-
+      /* Carto.js */
       'cartojs-gitclone': require('./grunt-tasks/carto-js/shell-gitclone'),
       'cartojs-gitcheckout': require('./grunt-tasks/carto-js/shell-gitcheckout'),
       'cartojs-doc': require('./grunt-tasks/carto-js/shell-doc'),
-
       'cartojsv3-gitclone': require('./grunt-tasks/carto-js/v3/shell-gitclone'),
       'cartojsv3-gitcheckout': require('./grunt-tasks/carto-js/v3/shell-gitcheckout'),
       'cartojsv3-doc': require('./grunt-tasks/carto-js/v3/shell-doc'),
 
+      /* CartoDB */
       'cartodb-gitclone': require('./grunt-tasks/main/shell-cartodb-gitclone'),
 
+      /* Data Observatory */
       'dataobservatory-gitclone': require('./grunt-tasks/data-observatory/shell-gitclone'),
 
+      /* Data Services */
       'dataservicesapi-gitclone': require('./grunt-tasks/data-services-api/shell-gitclone'),
 
+      /* Maps API */
       'mapsapi-gitclone': require('./grunt-tasks/maps-api/shell-gitclone'),
 
+      /* Mobile SDK */
       'mobilesdk-gitclone': require('./grunt-tasks/mobile-sdk/shell-gitclone'),
 
+      /* Onpremises */
       'onpremises-gitclone': require('./grunt-tasks/on-premises/shell-gitclone'),
       'onpremises-gitclone-dev': require('./grunt-tasks/on-premises/shell-gitclone-dev'),
       'onpremises-convertformat': require('./grunt-tasks/on-premises/shell-convertformat'),
       'onpremises-remove': require('./grunt-tasks/on-premises/shell-remove'),
-
       'onpremises-private-convertformat': require('./grunt-tasks/on-premises-private/shell-convertformat'),
       'onpremises-private-remove': require('./grunt-tasks/on-premises-private/shell-remove'),
 
-
+      /* Python SDK */
       'pythonsdk-gitclone': require('./grunt-tasks/python-sdk/shell-gitclone'),
- //     'pythonsdk-convertformat': require('./grunt-tasks/python-sdk/shell-convertformat'),
 
+      /* SQL API */
       'sqlapi-gitclone': require('./grunt-tasks/sql-api/shell-gitclone'),
 
+      /* Torque.js */
       'torquejs-gitclone': require('./grunt-tasks/torque-js/shell-gitclone'),
 
+      /* Turbocarto */
       'turbocarto-gitclone': require('./grunt-tasks/styling/turbocarto/shell-gitclone'),
     },
 
     'string-replace': {
-      'cartovl-guides': require('./grunt-tasks/carto-vl/string-replace-guides'),
-      'cartovl-examples': require('./grunt-tasks/carto-vl/string-replace-examples'),
+      /* CARTO VL */
+      'cartovl-guides': require('./grunt-tasks/carto-vl-all/string-replace-guides'),
+      'cartovl-examples': require('./grunt-tasks/carto-vl-all/string-replace-examples'),
 
+      /* Carto.js */
       'cartojs-guides': require('./grunt-tasks/carto-js/string-replace-guides'),
       'cartojs-examples': require('./grunt-tasks/carto-js/string-replace-examples'),
-
       'cartojsv3-dist': require('./grunt-tasks/carto-js/v3/string-replace-dist'),
       'cartojsv3-examples': require('./grunt-tasks/carto-js/v3/string-replace-examples'),
 
+      /* Onpremises */
       'onpremises-private-img': require('./grunt-tasks/on-premises-private/string-replace-img'),
       'onpremises-img': require('./grunt-tasks/on-premises/string-replace-img'),
 
+      /* Torque.js */
       'torquejs-examples': require('./grunt-tasks/torque-js/string-replace-examples'),
     },
 
@@ -229,9 +267,7 @@ module.exports = function (grunt) {
   grunt.registerTask('cartoframesdoc', [
     'clean:cartoframes-preclone',
     'shell:cartoframes-gitclone',
-    //'shell:cartoframes-convertformat',
     'copy:cartoframes-copy',
-    // 'move',
     'clean:cartoframes-postclone'
   ])
 

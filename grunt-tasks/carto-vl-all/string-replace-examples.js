@@ -1,10 +1,10 @@
 module.exports = {
 	files: [{
-            expand: true,
-            cwd: 'cartovl-repos/examples',
-            src: '**/*.html',
-            dest: '_app/carto-vl/_includes/examples/'
-        }],
+        expand: true,
+        cwd: 'cartovl-repos/**/examples',
+        src: '**/*.html',
+        dest: '_app/carto-vl/v**/_includes/examples/'
+    }],
     options: {
         replacements: [{
             pattern: '<script src="../../dist/carto-vl.js"></script>',

@@ -3,7 +3,7 @@ module.exports = {
         expand: true,
 		cwd: 'cartovl-repos/**/docs/guides',
 		src: '**/*.md',
-		dest: '<%= config.app %>/carto-vl/**/_includes/guides/imported_content/'
+		dest: '<%= config.app %>/carto-vl/v**/_includes/guides/imported_content/'
     }],
     options: {
         replacements: [{
