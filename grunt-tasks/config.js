@@ -46,7 +46,7 @@ module.exports = {
     folder: 'carto-vl',
     path: '/carto-vl',
     data: '/_data',
-    branch: 'master',
+    branch: '975-guides-viz-interactions',
     tag: 'v0.8.0',
     version: ''
   },
