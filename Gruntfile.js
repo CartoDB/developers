@@ -113,8 +113,8 @@ module.exports = function (grunt) {
       'cartocss-copy': require('./grunt-tasks/styling/cartocss/copy'),
 
       /* CARTO VL */
-      'cartovl-copy': require('./grunt-tasks/carto-vl-all/copy'),
       'cartovl-copy-examples': require('./grunt-tasks/carto-vl-all/copy-examples'),
+      'cartovl-copy': require('./grunt-tasks/carto-vl-all/copy'),
 
       /* Carto.js */
       'cartojs-maps': require('./grunt-tasks/carto-js/copy-maps'),
@@ -188,6 +188,7 @@ module.exports = function (grunt) {
       'cartoframes-gitclone': require('./grunt-tasks/cartoframes/shell-gitclone'),
       
       /* CARTO VL */
+      // 'cartovl-copy': require('./grunt-tasks/carto-vl-all/shell-copy'),
       'cartovl-gitclone': require('./grunt-tasks/carto-vl-all/shell-gitclone'),
       'cartovl-doc': require('./grunt-tasks/carto-vl-all/shell-doc'),
 
@@ -275,6 +276,7 @@ module.exports = function (grunt) {
   grunt.registerTask('cartovldoc', [
     'clean:cartovl-preclone',
     'shell:cartovl-gitclone',
+    // 'shell:cartovl-copy',
     'copy:cartovl-copy',
     'string-replace:cartovl-guides',
     'shell:cartovl-doc',

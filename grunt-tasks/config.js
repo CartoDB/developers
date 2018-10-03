@@ -50,6 +50,16 @@ module.exports = {
       branch: '',
       tag: 'v0.8.0'
     },
+    'carto-vl-v0.8.0': {
+      repo: 'git://github.com/CartoDB/carto-vl.git',
+      folder: 'carto-vl',
+      path: '/carto-vl',
+      repos: '/cartovl-repos',
+      data: '/_data',
+      branch: '',
+      tag: 'v0.8.0',
+      version: 'v0.8.0'
+    },
      /* data-observatory config */
     'data-observatory': {
       repo: 'git://github.com/CartoDB/observatory-extension.git',
