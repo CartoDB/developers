@@ -17,6 +17,7 @@ module.exports = {
 }
 
 
+// FIXME add options
 // options: {
 //     replacements: [{
 //         pattern: '<script src="../../dist/carto-vl.js"></script>',

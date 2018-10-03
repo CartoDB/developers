@@ -31,8 +31,10 @@ module.exports = function (grunt) {
       'cartoframes-postclone': require('./grunt-tasks/cartoframes/clean-postclone'),
 
       /* CARTO VL */
-      'cartovl-preclone': require('./grunt-tasks/carto-vl-all/clean-preclone'),
-      'cartovl-postclone': require('./grunt-tasks/carto-vl-all/clean-postclone'),
+      'cartovl-preclone': require('./grunt-tasks/carto-vl/clean-preclone'),
+      'cartovl-all-preclone': require('./grunt-tasks/carto-vl-all/clean-preclone'),
+      'cartovl-postclone': require('./grunt-tasks/carto-vl/clean-postclone'),
+      'cartovl-all-postclone': require('./grunt-tasks/carto-vl-all/clean-postclone'),
 
       /* Carto.js */
       'cartojs-doc': require('./grunt-tasks/carto-js/clean-doc'),
@@ -113,8 +115,10 @@ module.exports = function (grunt) {
       'cartocss-copy': require('./grunt-tasks/styling/cartocss/copy'),
 
       /* CARTO VL */
-      'cartovl-copy-examples': require('./grunt-tasks/carto-vl-all/copy-examples'),
-      'cartovl-copy': require('./grunt-tasks/carto-vl-all/copy'),
+      'cartovl-copy-examples': require('./grunt-tasks/carto-vl/copy-examples'),
+      'cartovl-all-copy-examples': require('./grunt-tasks/carto-vl-all/copy-examples'),
+      'cartovl-copy': require('./grunt-tasks/carto-vl/copy'),
+      'cartovl-all-copy': require('./grunt-tasks/carto-vl-all/copy'),
 
       /* Carto.js */
       'cartojs-maps': require('./grunt-tasks/carto-js/copy-maps'),
@@ -188,9 +192,10 @@ module.exports = function (grunt) {
       'cartoframes-gitclone': require('./grunt-tasks/cartoframes/shell-gitclone'),
       
       /* CARTO VL */
-      // 'cartovl-copy': require('./grunt-tasks/carto-vl-all/shell-copy'),
-      'cartovl-gitclone': require('./grunt-tasks/carto-vl-all/shell-gitclone'),
+      'cartovl-gitclone': require('./grunt-tasks/carto-vl/shell-gitclone'),
+      'cartovl-all-gitclone': require('./grunt-tasks/carto-vl-all/shell-gitclone'),
       'cartovl-doc': require('./grunt-tasks/carto-vl-all/shell-doc'),
+      'cartovl-all-doc': require('./grunt-tasks/carto-vl/shell-doc'),
 
       /* Carto.js */
       'cartojs-gitclone': require('./grunt-tasks/carto-js/shell-gitclone'),
@@ -238,8 +243,10 @@ module.exports = function (grunt) {
 
     'string-replace': {
       /* CARTO VL */
-      'cartovl-guides': require('./grunt-tasks/carto-vl-all/string-replace-guides'),
-      'cartovl-examples': require('./grunt-tasks/carto-vl-all/string-replace-examples'),
+      'cartovl-guides': require('./grunt-tasks/carto-vl/string-replace-guides'),
+      'cartovl-all-guides': require('./grunt-tasks/carto-vl-all/string-replace-guides'),
+      'cartovl-examples': require('./grunt-tasks/carto-vl/string-replace-examples'),
+      'cartovl-all-examples': require('./grunt-tasks/carto-vl-all/string-replace-examples'),
 
       /* Carto.js */
       'cartojs-guides': require('./grunt-tasks/carto-js/string-replace-guides'),
@@ -272,17 +279,27 @@ module.exports = function (grunt) {
     'clean:cartoframes-postclone'
   ])
 
-  /* CARTOGL TASK ROUTINE */
+  /* CARTOVL TASK ROUTINE */
   grunt.registerTask('cartovldoc', [
     'clean:cartovl-preclone',
     'shell:cartovl-gitclone',
-    // 'shell:cartovl-copy',
     'copy:cartovl-copy',
     'string-replace:cartovl-guides',
     'shell:cartovl-doc',
     'string-replace:cartovl-examples',
     'copy:cartovl-copy-examples',
     'clean:cartovl-postclone'
+  ])
+
+  grunt.registerTask('cartovlalldoc', [
+    'clean:cartovl-all-preclone',
+    'shell:cartovl-all-gitclone',
+    'copy:cartovl-all-copy',
+    'string-replace:cartovl-all-guides',
+    'shell:cartovl-all-doc',
+    'string-replace:cartovl-all-examples',
+    'copy:cartovl-all-copy-examples',
+    'clean:cartovl-all-postclone'
   ])
 
 /* CARTOJS TASK ROUTINE */
@@ -440,6 +457,7 @@ module.exports = function (grunt) {
 /* DOCUMENTATION IMPORT TASK ROUTINE */
  grunt.registerTask('doc', [
   'cartovldoc',
+  'cartovlalldoc',
   'cartoframesdoc',
   'cartojsallldoc',
   'shell:cartodb-gitclone',
@@ -456,7 +474,7 @@ module.exports = function (grunt) {
   'stylingdoc',
   'clean:cartodb-postclone',
   'folder_list',
-  ])
+])
 
 
 /* DOCUMENTATION MAIN ROUTINE */

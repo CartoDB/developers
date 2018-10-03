@@ -35,10 +35,7 @@
   section: Libraries
   priority: 4
 -
-  parent_slug: carto-vl
-  slug: carto-vl/v0.8.0
-  versions: true
-  version: 'v0.8.0'
+  slug: carto-vl
   overview_name: CARTO VL
   overview_text:
     - CARTO VL is a JavaScript library that interacts with different CARTO APIs to build custom apps leveraging vector rendering.
