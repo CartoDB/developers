@@ -21,6 +21,12 @@ module.exports = {
       cwd: 'airship-repo/examples/',
       src: '**',
       dest: '<%= config.app %>/airship/_includes/examples'
+    },
+    {
+      expand: true,
+      cwd: 'airship-repo/examples/',
+      src: '**',
+      dest: '<%= config.app %>/airship/examples/maps'
     }
   ]
 };
