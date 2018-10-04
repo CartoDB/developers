@@ -10,7 +10,7 @@ module.exports = {
       path: '/carto-js',
       data: '/_data',
       branch: '',
-      tag: 'v4.1.4'
+      tag: 'v4.1.5'
     },
     /* carto-js v3 config */
     'carto-js-v3': {

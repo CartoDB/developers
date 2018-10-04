@@ -172,14 +172,18 @@ module.exports = {
             src  : ['**/*.md'],
             dest : '_app/carto-js/v3/_data/sidebar_guides.yml',
             cwd  : '_app/carto-js/v3/_includes/guides/imported_content/',
-            },{
-              src  : ['**/*.md'],
-              dest : '_app/carto-js/v3/_data/sidebar_support.yml',
-              cwd  : '_app/carto-js/v3/_includes/support/imported_content/'
-          },{
-              src  : ['**/*.md'],
-              dest : '_app/carto-js/v3/_data/sidebar_reference.yml',
-              cwd  : '_app/carto-js/v3/_includes/reference/imported_content/'
-          },]
+        },{
+            src  : ['**/*.md'],
+            dest : '_app/carto-js/v3/_data/sidebar_support.yml',
+            cwd  : '_app/carto-js/v3/_includes/support/imported_content/'
+        },{
+            src  : ['**/*.md'],
+            dest : '_app/carto-js/v3/_data/sidebar_reference.yml',
+            cwd  : '_app/carto-js/v3/_includes/reference/imported_content/'
+        },{
+            src  : ['**/*.svg'],
+            dest : '_app/carto-vl/_data/icons.yml',
+            cwd  : '_app/carto-vl/img/icons/'
+        }]
     }
 }
