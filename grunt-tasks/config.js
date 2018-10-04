@@ -55,7 +55,7 @@ module.exports = {
       folder: 'airship',
       path: '/airship',
       data: '/_data',
-      branch: 'docs-review',
+      branch: 'master',
       tag: '',
       libVersion: 'v1.0.0-alpha.45'
     },
