@@ -29,13 +29,15 @@
 			{% endif %}
 		</li>
 
-		{% endfor %}
+			{% if item.alias == 'Icons' %}
+				<li>
+					<h4 class="u-tspace--32">
+							<a class="title is-small is-bold u-ellipsis js-listElement" href="#iconsshowcase">Icons Showcase</a>
+					</h4>
+				</li>
+			{% endif %}
 
-		<li>
-			<h5 class="u-tspace--32">
-					<a class="title is-small is-bold u-ellipsis js-listElement" href="#iconsshowcase">Icons Showcase</a>
-			</h5>
-		</li>
+		{% endfor %}
 
 	{% else %}
 		<!-- Sidebar List -->
