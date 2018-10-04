@@ -110,12 +110,12 @@ module.exports = {
             cwd  : '_app/import-api/_includes/guides/imported_content/'
         },{
             src  : ['**/*.md'],
-            dest : '_app/carto-vl/_data/sidebar_support.yml',
-            cwd  : '_app/carto-vl/_includes/support/imported_content/'
+            dest : '_app/carto-vl/v0.8.0/_data/sidebar_support.yml',
+            cwd  : '_app/carto-vl/v0.8.0/_includes/support/imported_content/'
         },{
             src  : ['**/*.md'],
-            dest : '_app/carto-vl/_data/sidebar_guides.yml',
-            cwd  : '_app/carto-vl/_includes/guides/imported_content/'
+            dest : '_app/carto-vl/v0.8.0/_data/sidebar_guides.yml',
+            cwd  : '_app/carto-vl/v0.8.0/_includes/guides/imported_content/'
         },{
             src  : ['**/*.md'],
             dest : '_app/cartoframes/_data/sidebar_support.yml',
@@ -170,8 +170,8 @@ module.exports = {
             cwd  : '_app/carto-js/v3/_includes/reference/imported_content/'
         },{
             src  : ['**/*.svg'],
-            dest : '_app/carto-vl/_data/icons.yml',
-            cwd  : '_app/carto-vl/img/icons/'
+            dest : '_app/carto-vl/v0.8.0/_data/icons.yml',
+            cwd  : '_app/carto-vl/v0.8.0/img/icons/'
         }]
     }
 }
