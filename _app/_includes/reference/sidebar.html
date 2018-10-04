@@ -43,11 +43,11 @@
 			<li>
 			{% if item.kind == 'typedef' %}
 					<h5 class="u-tspace--32">
-						<a class="title is-small is-bold u-ellipsis js-listElement" href="#{{ item.name | remove: '.'| downcase }}">{{item.name}}</a>
+						<a class="title is-small is-bold u-wordbreak js-listElement" href="#{{ item.name | remove: '.'| downcase }}">{{item.name}}</a>
 				</h5>
 			{% elsif item.kind == 'type' %}
 				<h5 class="u-tspace--32">
-					<a class="title is-small is-bold u-ellipsis js-listElement" href="#{{ item.alias | remove: '.'| downcase }}">{{item.alias}}</a>
+					<a class="title is-small is-bold u-wordbreak js-listElement" href="#{{ item.alias | remove: '.'| downcase }}">{{item.alias}}</a>
 				</h5>
 				{% else %}
 					{% include reference/subsidebar.html item = item %}
