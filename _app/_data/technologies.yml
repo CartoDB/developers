@@ -101,10 +101,9 @@
 -
   slug: airship
   overview_name: Airship
-  overview_text: 
-    - Build responsive, mobile-first location intelligence apps on the web with our front-end component library.
-    - Airship is an open source toolkit for developing with HTML, CSS, and JS. Quickly prototype your ideas or build your entire location intelligence app with our responsive grid system, extensive prebuilt components, and high quality icons set..
-  icon_path: '/img/icons/carto-vl.svg'
+  overview_text:
+    Airship is a set of tools designed to facilitate the development of location intelligence apps by offering layouts, basic patterns, templates, CSS classes, components, widgets and much more.
+  icon_path: '/img/icons/airship.svg'
   header_title: Airship
   header_subtitle: Build responsive, mobile-first location intelligence apps on the web with our front-end component library.
   sub_navbar: true

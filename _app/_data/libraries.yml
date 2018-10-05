@@ -9,7 +9,7 @@
   description: Integrate raster tile maps and location data into your web applications and websites.
   permalink: '/developers/carto-js/'
 -
-  image: '/developers/img/icons/carto-js.svg'
+  image: '/developers/img/icons/airship.svg'
   title: Airship
   description: Build responsive, mobile-first location intelligence apps with our front-end library.
   permalink: '/developers/airship/'
