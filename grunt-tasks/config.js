@@ -46,8 +46,8 @@ module.exports = {
       folder: 'carto-vl',
       path: '/carto-vl',
       data: '/_data',
-      branch: 'ramp-guide',//redeploy2
-      tag: ''
+      branch: 'ramp-guide',
+      tag: 'v0.8.0'
     },
      /* data-observatory config */
     'data-observatory': {
