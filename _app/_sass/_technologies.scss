@@ -13,7 +13,8 @@ $dataservicesapi-c: #A05DA6;
 $onpremise-c: #DB8611;
 $onpremiseprivate-c: #DB8611;
 $dataobservatory-c: #5300CC;
-$fundamentals-c:  #1FAC06;
+$airship-c: #2D51E7;
+$fundamentals-c: #1FAC06;
 $styling-c: #1FAC06;
 $docs-grey: #747D82;
 
@@ -33,6 +34,7 @@ $dc-colors: (
 "on-premises": $onpremise-c,
 "on-premises-private": $onpremiseprivate-c,
 "data-observatory": $dataobservatory-c,
+"airship": $airship-c,
 "fundamentals":  $fundamentals-c,
 "styling": $styling-c,
 "DocsGrey": $docs-grey
