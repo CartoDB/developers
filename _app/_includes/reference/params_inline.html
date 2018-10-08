@@ -5,9 +5,10 @@
 {% assign checked_params = include.item.params %}
 {% endif %}
 <!-- End of remove nulls in params hack -->
+{% if checked_params != empty %}
 {% unless include.item.kind == 'event' %}
 (
-{% endunless%}
+{% endunless %}
 {% for param in checked_params %}
   <span class="params">{{ param.name }}</span>
   {% unless forloop.last %}
@@ -16,4 +17,5 @@
 {% endfor %}
 {% unless include.item.kind == 'event' %}
 )
-{% endunless%}
+{% endunless %}
+{% endif %}

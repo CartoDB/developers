@@ -58,7 +58,16 @@ module.exports = {
       branch: '',
       tag: 'v0.8.0'
     },
-    
+    /* airship config */
+    'airship': {
+      repo: 'git://github.com/CartoDB/airship.git',
+      folder: 'airship',
+      path: '/airship',
+      data: '/_data',
+      branch: 'master',
+      tag: '',
+      libVersion: 'v1.0.0-beta.0'
+    },
      /* data-observatory config */
     'data-observatory': {
       repo: 'git://github.com/CartoDB/observatory-extension.git',

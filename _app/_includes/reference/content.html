@@ -22,8 +22,9 @@
     {% else %}
         {% include reference/block_class.html item = item %}
     {% endif %}
+    {% if tech == 'carto-vl' %}
+        {% if item.name == 'Icons' %}
+            {% include reference/block_icons.html %}
+        {% endif %}
+    {% endif %}
 {% endfor %}
-
-{% if tech == 'carto-vl' %}
-    {% include reference/block_icons.html %}
-{% endif %}
