@@ -50,11 +50,6 @@ var versions = ['v0.8.0', 'v0.7.0']; // FIXME
 versions.forEach(function (version) {
 	files.push({
 		expand: true,
-		cwd: 'cartovl-repos/' + version + '/docs/guides',
-		src: '**/*.md',
-		dest: '<%= config.app %>/carto-vl/_includes/guides/imported_content/'
-	}, {
-		expand: true,
 		cwd: 'cartovl-repos/' + version + '/docs/reference',
 		src: '**/*.md',
 		dest: '<%= config.app %>/carto-vl/' + version + '/_includes/reference/imported_content/'

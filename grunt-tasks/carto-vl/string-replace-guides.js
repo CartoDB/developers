@@ -11,7 +11,7 @@ versions.forEach(function (version) {
     files.push({
         expand: true,
         cwd: 'cartovl-repos/' + version + '/docs/guides',
-        src: '**/*.html',
+        src: '**/*.md',
         dest: '<%= config.app %>/<%= config["carto-vl"].path %>/' + version + '/_includes/guides/imported_content/'
     })
 });

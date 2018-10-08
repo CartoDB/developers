@@ -18,7 +18,7 @@ var versions = ['v0.8.0', 'v0.7.0']; // FIXME
 
 module.exports = {
 	files: files,
-    options: {// FIXME
+    options: {
         replacements: [{
             pattern: '<script src="../../dist/carto-vl.js"></script>',
             replacement: '<script src="https://libs.cartocdn.com/carto-vl/<%= config["carto-vl"].branch || config["carto-vl"].tag %>/carto-vl.min.js"></script>'
