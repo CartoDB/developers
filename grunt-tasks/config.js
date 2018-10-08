@@ -40,6 +40,7 @@ module.exports = {
       tag: '',
       version: '' // empty if current
     },
+
     /* carto-vl config */
     'carto-vl': {
       repo: 'git://github.com/CartoDB/carto-vl.git',
@@ -50,13 +51,14 @@ module.exports = {
       tag: 'v0.8.0',
       releases: ['v.0.8.0', 'v.0.7.0']
     },
-    'carto-vl-v0.8.0': {
+
+    'carto-vl-v0.7.0': {
       repo: 'git://github.com/CartoDB/carto-vl.git',
-      folder: 'carto-vl',
-      path: '/carto-vl',
+      path: '/carto-vl/v0.7.0',
       data: '/_data',
       branch: '',
-      tag: 'v0.8.0'
+      tag: 'v0.7.0',
+      version: 'v0.7.0'
     },
     /* airship config */
     'airship': {
