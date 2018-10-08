@@ -5,7 +5,7 @@ module CategorizeMethods
     def categorize_methods methods
         functions = methods.select{ |method| method['kind'] == 'function'}
         {
-            'functions' =>  methods.select{ |method| method['kind'] == 'function'},
+            'functions' => functions,
             'members' => methods - functions
         }
     end

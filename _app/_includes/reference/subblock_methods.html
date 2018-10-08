@@ -6,15 +6,15 @@
     {% assign methods =  items | get_methods_cartovl: item %}
 {% endif %}
 {% assign memberof_tag = include.item.tags | where: 'title', 'memberof' | first %}
-<!-- METHODS -->
 
+<!-- METHODS -->
 
 {% if include.item.kind == 'namespace' and tech == 'carto-vl'%}
     {% assign m = methods | categorize_methods %}
     {% assign members = m['members']%}
-    {% include reference/subblock_methods_loop.html methods = members title = 'Members' item = include.item %}
     {% assign functions = m['functions']%}
-    {% include reference/subblock_methods_loop.html methods = functions title = 'Functions' item = include.item  %}
+    {% include reference/subblock_methods_loop.html methods = members item = include.item %}
+    {% include reference/subblock_methods_loop.html methods = functions item = include.item  %}
 {% else %}
     {% include reference/subblock_methods_loop.html methods = methods title = 'Methods' item = include.item %}
 {% endif %}

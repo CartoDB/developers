@@ -6,7 +6,7 @@
 <!-- End Format ID -->
 
 <h5 class="u-tspace--32">
-  	<a class="title is-small is-bold u-ellipsis js-listElement" href="#{{id}}">{% if memberof_tag.description.size > 0 %}{{memberof_tag.description }}.{% endif %}{{include.item.name}}</a>
+  	<a class="title is-small is-bold u-wordbreak js-listElement" href="#{{id}}">{% if memberof_tag.description.size > 0 %}{{memberof_tag.description }}.{% endif %}{{include.item.name}}</a>
 </h5>
 
 {% assign item_events = "" %}
@@ -15,7 +15,7 @@
 {% if tech == 'carto-js' %}
 {% if item_events != empty %}
     <h5 class="is-regular u-tspace--12 sidebar-category">Events</h5>
-    <ul class="sidebar-list u-ellipsis">
+    <ul class="sidebar-list u-wordbreak">
     {% for item_event in item_events %}
         <!-- Format ID -->
         {% assign event = events | where: 'name', item_event.description | first %}
@@ -44,7 +44,7 @@
     {% assign members = m['members']%}
     {% include reference/subsidebar_methods.html methods = members title = 'Members' item = include.item %}
     {% assign functions = m['functions']%}
-    {% include reference/subsidebar_methods.html methods = functions title = 'Functions' item = include.item%}
+    {% include reference/subsidebar_methods.html methods = functions title = 'Functions' item = include.item %}
 {% else %}
     {% include reference/subsidebar_methods.html methods = methods title = 'Methods' item = include.item%}
 {% endif %}
