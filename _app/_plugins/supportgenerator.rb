@@ -84,7 +84,9 @@ module Jekyll
 
     def generate_versions site, tech_name
       if tech_name.include?('/')
-        site.data[tech_name.split('/')[0]][tech_name.split('/')[1]]
+          name = tech_name.split('/')[0];
+          version = tech_name.split('/')[1].gsub('.', '')
+          site.data[name][version]
       else 
         site.data[tech_name]
       end

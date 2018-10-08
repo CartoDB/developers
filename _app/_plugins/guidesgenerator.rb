@@ -40,7 +40,7 @@ module Jekyll
 
     def pageGenerator site, tech_name
       sidebar = (tech_name == 'fundamentals' or tech_name == 'styling') ? 'sidebar' : 'sidebar_guides'
-
+      
       technology = site.data['_data']['technologies'].select{|item| tech_name == item["slug"]}
       tech_info = technology.first
       tech_data = generate_versions site, tech_name
@@ -65,7 +65,14 @@ module Jekyll
           tech_info,
           guide_title)
       end if tech_data['_data'][sidebar]
-    end 
+    end
+
+    def get_keys h
+      h.each_with_object([]) do |(k,v),keys|      
+        keys << k
+        # keys.concat(get_keys(v)) if v.is_a? Hash
+      end
+    end
 
     def check_order order
       order == "00" ? true : order.reverse.to_i.to_s == order.reverse or order.to_i.to_s == order
@@ -81,7 +88,9 @@ module Jekyll
 
     def generate_versions site, tech_name
       if tech_name.include?('/')
-        site.data[tech_name.split('/')[0]][tech_name.split('/')[1]]
+          name = tech_name.split('/')[0];
+          version = tech_name.split('/')[1].gsub('.', '')
+          site.data[name][version]
       else 
         site.data[tech_name]
       end
