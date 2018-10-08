@@ -46,7 +46,7 @@ module.exports = {
       folder: 'carto-vl',
       path: '/carto-vl',
       data: '/_data',
-      branch: '',
+      branch: 'ramp-guide',
       tag: 'v0.8.0'
     },
     /* airship config */
