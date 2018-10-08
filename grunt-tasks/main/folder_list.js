@@ -110,6 +110,18 @@ module.exports = {
             cwd  : '_app/import-api/_includes/guides/imported_content/'
         },{
             src  : ['**/*.md'],
+            dest : '_app/airship/_data/sidebar_reference.yml',
+            cwd  : '_app/airship/_includes/reference/imported_content/'
+        },{
+            src  : ['**/*.md'],
+            dest : '_app/airship/_data/sidebar_support.yml',
+            cwd  : '_app/airship/_includes/support/imported_content/'
+        },{
+            src  : ['**/*.md'],
+            dest : '_app/airship/_data/sidebar_guides.yml',
+            cwd  : '_app/airship/_includes/guides/imported_content/'
+        },{
+            src  : ['**/*.md'],
             dest : '_app/carto-vl/_data/sidebar_support.yml',
             cwd  : '_app/carto-vl/_includes/support/imported_content/'
         },{

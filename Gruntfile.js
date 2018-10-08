@@ -52,6 +52,9 @@ module.exports = function (grunt) {
       'mapsapi-preclone': require('./grunt-tasks/maps-api/clean-preclone'),
       'mapsapi-postclone': require('./grunt-tasks/maps-api/clean-postclone'),
 
+      'airship-preclone': require('./grunt-tasks/airship/clean-preclone'),
+      'airship-postclone': require('./grunt-tasks/airship/clean-postclone'),
+
       'mobilesdk-preclone': require('./grunt-tasks/mobile-sdk/clean-preclone'),
       'mobilesdk-postclone': require('./grunt-tasks/mobile-sdk/clean-postclone'),
 
@@ -113,7 +116,9 @@ module.exports = function (grunt) {
 
       'importapi-copy': require('./grunt-tasks/import-api/copy'),
 
-      'mapsapi-copy': require('./grunt-tasks/maps-api/copy'),
+      'mapsapi-copy': require('./grunt-tasks/airship/copy'),
+
+      'airship-copy': require('./grunt-tasks/airship/copy'),
 
       'mobilesdk-copy': require('./grunt-tasks/mobile-sdk/copy'),
 
@@ -179,6 +184,8 @@ module.exports = function (grunt) {
 
       'mapsapi-gitclone': require('./grunt-tasks/maps-api/shell-gitclone'),
 
+      'airship-gitclone': require('./grunt-tasks/airship/shell-gitclone'),
+
       'mobilesdk-gitclone': require('./grunt-tasks/mobile-sdk/shell-gitclone'),
 
       'onpremises-gitclone': require('./grunt-tasks/on-premises/shell-gitclone'),
@@ -214,6 +221,10 @@ module.exports = function (grunt) {
       'onpremises-img': require('./grunt-tasks/on-premises/string-replace-img'),
 
       'torquejs-examples': require('./grunt-tasks/torque-js/string-replace-examples'),
+
+      'airship-reference': require('./grunt-tasks/airship/string-replace-reference'),
+      'airship-guides': require('./grunt-tasks/airship/string-replace-guides'),
+      'airship-examples': require('./grunt-tasks/airship/string-replace-examples')
     },
 
     useminPrepare: require('./grunt-tasks/main/useminPrepare'),
@@ -311,6 +322,17 @@ module.exports = function (grunt) {
     'copy:mapsapi-copy',
     'clean:mapsapi-postclone'
   ])
+
+/* AIRSHIP TASK ROUTINE */
+grunt.registerTask('airshipdoc', [   
+  'clean:airship-preclone',
+  'shell:airship-gitclone',
+  'copy:airship-copy',
+  'string-replace:airship-reference',
+  'string-replace:airship-guides',
+  'string-replace:airship-examples',
+  'clean:airship-postclone'
+])
 
 /* MOBILE SDK TASK ROUTINE */
   grunt.registerTask('mobilesdkdoc', [
@@ -410,6 +432,7 @@ module.exports = function (grunt) {
   'dataobservatorydoc',
   'importapidoc',
   'mapsapidoc',
+  'airshipdoc',
   'mobilesdkdoc',
   'onpremisesdoc',
   'pythonsdkdoc',

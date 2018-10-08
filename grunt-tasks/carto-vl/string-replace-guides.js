@@ -1,9 +1,9 @@
 module.exports = {
     files: [{
         expand: true,
-		cwd: 'cartovl-repo/docs/guides',
-		src: '**/*.md',
-		dest: '<%= config.app %>/carto-vl/_includes/guides/imported_content/'
+        cwd: 'cartovl-repo/docs/guides',
+        src: '**/*.md',
+        dest: '<%= config.app %>/carto-vl/_includes/guides/imported_content/'
     }],
     options: {
         replacements: [{
