@@ -46,7 +46,7 @@ module.exports = {
       folder: 'carto-vl',
       path: '/carto-vl',
       data: '/_data',
-      branch: '',
+      branch: '974-animate-your-visualizations-guide',
       tag: 'v0.8.0'
     },
     /* airship config */
