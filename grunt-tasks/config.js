@@ -4,6 +4,7 @@ module.exports = {
     tmp: '.tmp',
     dist: '_site',
     baseurl: '/developers',
+
     /* carto-js config */
     'carto-js': {
       repo: 'git://github.com/CartoDB/carto.js.git',
@@ -48,6 +49,8 @@ module.exports = {
       path: '/carto-vl',
       data: '/_data',
       branch: '',
+      version: 'v0.8.0',
+      cdn: '', // 'branches/my-branch-name' | 'v1.2.3' | leave empty
       tag: 'v0.8.0',
       releases: ['v.0.8.0', 'v.0.7.0']
     },
@@ -57,8 +60,9 @@ module.exports = {
       path: '/carto-vl/v0.7.0',
       data: '/_data',
       branch: '',
-      tag: 'v0.7.0',
-      version: 'v0.7.0'
+      version: 'v0.7.0',
+      cdn: '', // 'branches/my-branch-name' | 'v1.2.3' | leave empty
+      tag: 'v0.9.0'
     },
     /* airship config */
     'airship': {
