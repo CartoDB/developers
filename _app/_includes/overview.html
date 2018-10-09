@@ -38,6 +38,8 @@
           <div class="box-textMediaa">
             {% if tech == 'torque-js' %}
               <img src="{{site.baseurl}}/img/assets/{{tech_info.slug}}/guide-{{forloop.index}}.gif" alt="{{item_name}}">
+            {% elsif tech_info.versions %}
+              <img src="{{site.baseurl}}/img/assets/{{tech_info.parent_slug}}/guide-{{forloop.index}}.png" alt="{{item_name}}">
             {% else %}
               <img src="{{site.baseurl}}/img/assets/{{tech_info.slug}}/guide-{{forloop.index}}.png" alt="{{item_name}}">
             {% endif %}
@@ -57,7 +59,7 @@
 
 
 <!-- REFERENCE SECTION -->
-{% if tech_info.reference-tab or tech_info.reference %}
+{% if tech_info.reference_tab or tech_info.reference %}
 <section class="Section is-BorderTop">
    <div class="grid container u-wideMargin--big">
       <div class="grid-cell grid-cell--col5 grid-cell--col12--mobile">
@@ -84,7 +86,7 @@
 
 
 <!-- EXAMPLES SECTION -->
-{% if tech_info.examples %}
+{% if tech_info.examples_tab %}
 <section class="Section is-BorderTop">
   <div class="grid container u-wideMargin--big">
       <div class="grid-cell grid-cell--col9 grid-cell--col12--mobile">

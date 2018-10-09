@@ -34,7 +34,7 @@
 
 
         <!-- REFERENCE TAB -->
-        {% if tech_info.reference-tab or tech_info.reference %}
+        {% if tech_info.reference_tab or tech_info.reference %}
             {% assign r_tag = include.tech | prepend: '/' | append: '/reference/' %}
             <li class="tab-navigationItem">
                 <a href="{{site.baseurl}}/{{include.tech}}/reference/" class="tab-navigationAction title {{textSize}} is-regular {% if page.url contains r_tag %}is-active{%endif%}">Reference</a>
