@@ -70,7 +70,7 @@
   sub_navbar: true
   overview: true
   guide: true
-  support: false
+  support: true
   reference: false
   examples: true
   repository: https://github.com/CartoDB/carto-vl/tree/master/docs

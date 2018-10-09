@@ -4,7 +4,7 @@ module GetSiteData
   
   def get_site_data data, tech
     if tech.include?('/')
-      data[tech.split('/')[0]][tech.split('/')[1]]
+      data[tech.split('/')[0]][tech.split('/')[1].gsub('.','')]
     else 
       data[tech]
     end
