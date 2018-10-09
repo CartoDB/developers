@@ -13,9 +13,9 @@
         </li>
         <!-- GUIDES TAB -->
         {% if include.tech == 'on-premises' or include.tech == 'on-premises-private' %}
-            {% assign guide_sidebars = site.data[include.tech]._data.sidebar_guides | filter_sidebar: 1 %}
+            {% assign guide_sidebars = site_data._data.sidebar_guides | filter_sidebar: 1 %}
             {% for guide_sidebar in guide_sidebars %}
-                {% assign first_guide = site.data[include.tech]._data.sidebar_guides | where_exp: "item", "item.location contains guide_sidebar" | first  %}
+                {% assign first_guide = site_data._data.sidebar_guides | where_exp: "item", "item.location contains guide_sidebar" | first  %}
                 {% assign first_guide_path = first_guide['location'] | remove: '.md' %}
                 {% assign g_tag = include.tech | prepend: '/' | append: '/'| append: 'guides/' | append: guide_sidebar | append: '/' %}
                 <li class="tab-navigationItem">
@@ -34,7 +34,7 @@
 
 
         <!-- REFERENCE TAB -->
-        {% if tech_info.reference %}
+        {% if tech_info.reference-tab or tech_info.reference %}
             {% assign r_tag = include.tech | prepend: '/' | append: '/reference/' %}
             <li class="tab-navigationItem">
                 <a href="{{site.baseurl}}/{{include.tech}}/reference/" class="tab-navigationAction title {{textSize}} is-regular {% if page.url contains r_tag %}is-active{%endif%}">Reference</a>

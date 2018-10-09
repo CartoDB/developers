@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+
+  {% include head.html %}
+
+  {% assign tech = site.data | get_tech: page.path %}
+  {% assign tech_class =  page.path | split: '/' | first %}
+  <body class="dc-{{tech_class}} docs-reference">
+   {% include header.html %}
+
+   <div class="grid grid-wrapper">
+    <!-- SIDEBAR -->
+    <div class="grid-cell grid-cell--col2 grid-cell--noPadding is-bgSoftGrey desktopTablet js-sidebar">
+      {% include reference/sidebar.html %}
+    </div>
+  
+    <!-- CONTENT -->
+    <div class="grid-cell grid-cell--col10 grid-cell--noPadding content grid-cell--col12--tablet u-tspace--32 u-vspace--24">
+        {% include reference/content.html %}
+    </div>
+  
+    {% include reference/language_tabs.html %}
+    <!-- CONSOLE -->
+    <div class="console desktop" id="console">
+    </div>
+   </div>
+
+   {% include feedback.html %}
+
+   {% include footer.html %}
+
+    <!-- build:js(.tmp) {{ site.baseurl }}/js/vendor.js -->
+    <script src="{{site.baseurl}}/js/vendor/jquery-min.js"></script>
+    <script src="{{site.baseurl}}/js/vendor/jquery-ui-min.js"></script>
+    <script src="{{site.baseurl}}/js/vendor/underscore-min.js"></script>
+    <script src="{{site.baseurl}}/js/vendor/backbone-min.js"></script>
+    <script src="{{site.baseurl}}/js/vendor/clipboard-min.js"></script>
+    <script src="{{site.baseurl}}/js/vendor/perfect-scrollbar-min.js"></script>
+    <!-- endbuild -->
+
+    <!-- build:js(.tmp) {{ site.baseurl }}/js/hangaralpha.js -->
+    <script src="{{ site.baseurl }}/js/hangaralpha/hangaralpha.min.js"></script>
+    <!-- endbuild -->
+
+    <!-- build:js(.tmp) {{ site.baseurl }}/js/main-uiHandle.js -->
+    <script src="{{ site.baseurl }}/js/main.js"></script>
+    <script src="{{ site.baseurl }}/js/utils/sidebar.js"></script>
+    <script src="{{ site.baseurl }}/js/utils/eventHandler.js"></script>
+    <script src="{{ site.baseurl }}/js/utils/scrollbars.js"></script>
+    <script src="{{ site.baseurl }}/js/utils/scrollbars/default.js"></script>
+    <script src="{{ site.baseurl }}/js/utils/scrollbars/reference.js"></script>
+    <script src="{{ site.baseurl }}/js/utils/collapsedblocks.js"></script>
+    <script src="{{ site.baseurl }}/js/utils/modals.js"></script>
+    <script src="{{ site.baseurl }}/js/utils/tabs.js"></script>
+    <!-- endbuild -->
+
+  </body>
+
+</html>
