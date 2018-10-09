@@ -4,6 +4,7 @@ module.exports = {
     tmp: '.tmp',
     dist: '_site',
     baseurl: '/developers',
+
     /* carto-js config */
     'carto-js': {
       repo: 'git://github.com/CartoDB/carto.js.git',
@@ -47,6 +48,7 @@ module.exports = {
       path: '/carto-vl',
       data: '/_data',
       branch: '974-animate-your-visualizations-guide',
+      cdn: 'branches/974-animate-your-visualizations-guide', // 'branches/my-branch-name' | 'v1.2.3' | leave empty
       tag: 'v0.8.0'
     },
     /* airship config */
