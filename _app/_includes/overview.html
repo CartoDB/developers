@@ -57,7 +57,7 @@
 
 
 <!-- REFERENCE SECTION -->
-{% if tech_info.reference %}
+{% if tech_info.reference-tab or tech_info.reference %}
 <section class="Section is-BorderTop">
    <div class="grid container u-wideMargin--big">
       <div class="grid-cell grid-cell--col5 grid-cell--col12--mobile">
@@ -71,7 +71,11 @@
       <div class="grid-cell grid-cell--col1">
       </div>
       <div class="grid-cell--col6 grid-cell--col12--mobile overview-rerferenceAsset perfect-scrollbar">
-        {% capture item_section %} {% include_absolute img/assets/{{tech_info.slug}}/reference.md %}{% endcapture %}
+        {% if tech_info.versions %}
+          {% capture item_section %} {% include_absolute img/assets/{{tech_info.parent_slug}}/reference.md %}{% endcapture %}
+        {% else %}
+          {% capture item_section %} {% include_absolute img/assets/{{tech_info.slug}}/reference.md %}{% endcapture %}
+        {% endif %}
         {{ item_section | liquify | markdownify }}
       </div>
     </div>

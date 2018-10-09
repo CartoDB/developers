@@ -11,7 +11,7 @@
   overview: true
   guide: true
   support: true
-  reference: true
+  reference-tab: true
   examples: false
   repository: https://github.com/CartoDB/cartodb/tree/developer-center/docs/auth-api
   section: API
@@ -29,7 +29,7 @@
   overview: true
   guide: true
   support: true
-  reference: true
+  reference-tab: true
   examples: true
   repository: https://github.com/CartoDB/cartoframes/tree/documentation/docs
   section: Libraries
@@ -50,7 +50,8 @@
   overview: true
   guide: true
   support: false
-  reference: false
+  reference: true
+  reference-tab: true
   examples: true
   repository: https://github.com/CartoDB/carto-vl/tree/master/docs
   section: Libraries
@@ -71,7 +72,8 @@
   overview: true
   guide: true
   support: true
-  reference: false
+  reference-tab: false
+  reference: true
   examples: true
   repository: https://github.com/CartoDB/carto-vl/tree/master/docs
   tag: ''
@@ -93,7 +95,7 @@
   overview: true
   guide: true
   support: true
-  reference: true
+  reference-tab: true
   examples: true
   repository: https://github.com/CartoDB/carto.js/tree/master/docs
   repository_examples: https://github.com/CartoDB/carto.js/blob/
@@ -116,7 +118,7 @@
   overview: true
   guide: true
   support: true
-  reference: true
+  reference-tab: true
   examples: true
   repository: https://github.com/CartoDB/carto.js/tree/3.15.10
   repository_examples: https://github.com/CartoDB/carto.js/tree/3.15.10
@@ -135,7 +137,7 @@
   overview: true
   guide: true
   support: true
-  reference: true
+  reference-tab: true
   examples: true
   repository: https://github.com/CartoDB/airship/tree/master/docs
   section: Libraries
@@ -168,7 +170,7 @@
   overview: true
   guide: true
   support: true
-  reference: true
+  reference-tab: true
   examples: false
   repository: https://github.com/CartoDB/observatory-extension/tree/master/docs
   priority: 1
@@ -185,7 +187,7 @@
   overview: true
   guide: true
   support: true
-  reference: true
+  reference-tab: true
   examples: false
   repository: https://github.com/CartoDB/dataservices-api/tree/developer-center/docs
   section: API
@@ -203,7 +205,7 @@
   overview: true
   guide: true
   support: true
-  reference: true
+  reference-tab: true
   examples: false
   repository: https://github.com/CartoDB/cartodb/tree/developer-center/docs/import-api
   section: API
@@ -221,7 +223,7 @@
   overview: true
   guide: true
   support: true
-  reference: true
+  reference-tab: true
   examples: false
   repository: https://github.com/CartoDB/Windshaft-cartodb/tree/developer-center/docs
   section: API
@@ -239,7 +241,7 @@
   overview: true
   guide: true
   support: true
-  reference: true
+  reference-tab: true
   examples: false
   repository: https://github.com/CartoDB/mobile-sdk/tree/doc-refactor-tabs/docs
   section: Libraries
@@ -312,7 +314,7 @@
   overview: true
   guide: true
   support: true
-  reference: true
+  reference-tab: true
   examples: false
   repository: https://github.com/CartoDB/CartoDB-SQL-API/tree/developer-center/docs
   section: API
@@ -344,7 +346,7 @@
   overview: true
   guide: true
   support: true
-  reference: true
+  reference-tab: true
   examples: true
   repository: https://github.com/CartoDB/torque/tree/developer-center/docs
   section: Libraries
