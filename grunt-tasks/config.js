@@ -49,7 +49,6 @@ module.exports = {
       path: '/carto-vl',
       data: '/_data',
       branch: '',
-      version: 'v0.8.0',
       cdn: '', // 'branches/my-branch-name' | 'v1.2.3' | leave empty
       tag: 'v0.9.0',
       releases: ['v.0.9.0', 'v.0.8.0']
@@ -60,7 +59,6 @@ module.exports = {
       path: '/carto-vl/v0.8.0',
       data: '/_data',
       branch: '',
-      version: 'v0.8.0',
       cdn: '', // 'branches/my-branch-name' | 'v1.2.3' | leave empty
       tag: 'v0.8.0'
     },
