@@ -47,9 +47,9 @@ module.exports = {
       folder: 'carto-vl',
       path: '/carto-vl',
       data: '/_data',
-      branch: 'fix-master',
-      cdn: 'branches/fix-master', // 'branches/my-branch-name' | 'v1.2.3' | leave empty
-      tag: 'v0.8.0'
+      branch: '',
+      cdn: '', // 'branches/my-branch-name' | 'v1.2.3' | leave empty
+      tag: 'v0.9.0'
     },
     /* airship config */
     'airship': {
