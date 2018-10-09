@@ -180,7 +180,7 @@ var files = [{
       cwd  : '_app/carto-vl/img/icons/'
   }]
 
-var versions = ['v0.8.0', 'v0.7.0']; // FIXME
+var versions = ['v0.9.0', 'v0.8.0']; // FIXME
 
 versions.forEach(function (version) {
     files.push({
