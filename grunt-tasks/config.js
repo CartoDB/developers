@@ -49,7 +49,7 @@ module.exports = {
       data: '/_data',
       branch: '974-animate-your-visualizations-guide',
       cdn: 'branches/974-animate-your-visualizations-guide', // 'branches/my-branch-name' | 'v1.2.3' | leave empty
-      tag: 'v0.8.0'
+      tag: 'v0.9.0'
     },
     /* airship config */
     'airship': {
