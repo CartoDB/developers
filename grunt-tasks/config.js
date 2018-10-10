@@ -49,13 +49,8 @@ module.exports = {
       data: '/_data',
       branch: '',
       cdn: '', // 'branches/my-branch-name' | 'v1.2.3' | leave empty
-<<<<<<< HEAD
-      tag: 'v0.9.1'
-=======
-      tag: 'v0.9.1',
-      lastTag: 'v0.7.0',
+      tag: 'v0.9.0',
       releases: ['v0.9.0', 'v0.8.0']
->>>>>>> 30d4fadf5de6ce99c14bfdd528b672cf936a5990
     },
     /* airship config */
     'airship': {
