@@ -89,5 +89,10 @@ module.exports = {
 		cwd: 'cartovl-repos/**/src/renderer/viz/svgs',
 		src: '**/*.svg',
 		dest: '<%= config.app %>/carto-vl/**/img/icons/'
+	},{
+		expand: true,
+		cwd: 'cartovl-repos/**/docs/guides',
+		src: ['**/*.md', '!deprecated/*.md'],
+		dest: '<%= config.app %>/<%= config["carto-vl"].path %>/**/_includes/guides/imported_content/'
 	}]
 }

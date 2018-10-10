@@ -53,7 +53,10 @@ module.exports = {
       tag: 'v0.9.1',
       firstTag: 'v0.8.0'
     },
+<<<<<<< Updated upstream
 
+=======
+>>>>>>> Stashed changes
     /* airship config */
     'airship': {
       repo: 'git://github.com/CartoDB/airship.git',
