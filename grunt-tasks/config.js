@@ -41,7 +41,6 @@ module.exports = {
       tag: '',
       version: '' // empty if current
     },
-
     /* carto-vl config */
     'carto-vl': {
       repo: 'git://github.com/CartoDB/carto-vl.git',
@@ -51,12 +50,9 @@ module.exports = {
       branch: '',
       cdn: '', // 'branches/my-branch-name' | 'v1.2.3' | leave empty
       tag: 'v0.9.1',
-      firstTag: 'v0.8.0'
+      lastTag: 'v0.7.0',
+      releases: ['v0.9.0', 'v0.8.0']
     },
-<<<<<<< Updated upstream
-
-=======
->>>>>>> Stashed changes
     /* airship config */
     'airship': {
       repo: 'git://github.com/CartoDB/airship.git',

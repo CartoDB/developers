@@ -1,15 +1,23 @@
+var config = require('../config');
+
+var files = [{
+    expand: true,
+    cwd: 'cartovl-repo/examples',
+    src: '**/*.html',
+    dest: '_app/carto-vl/_includes/examples/'
+}];
+
+config['carto-vl'].releases.forEach(function (version) {
+	files.push({
+        expand: true,
+        cwd: 'cartovl-repos/' + version + '/examples',
+        src: '**/*.html',
+        dest: '<%= config.app %>/<%= config["carto-vl"].path %>/' + version + '/_includes/examples/'
+    })
+});
+
 module.exports = {
-	files: [{
-        expand: true,
-        cwd: 'cartovl-repo/examples',
-        src: '**/*.html',
-        dest: '_app/carto-vl/_includes/examples/'
-    },{
-        expand: true,
-        cwd: 'cartovl-repos/**/examples',
-        src: '**/*.html',
-        dest: '<%= config.app %>/<%= config["carto-vl"].path %>/**/_includes/examples/'
-    }],
+	files: files,
     options: {
         replacements: [{
             pattern: '<script src="../../dist/carto-vl.js"></script>',
