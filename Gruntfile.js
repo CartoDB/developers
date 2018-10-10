@@ -114,7 +114,7 @@ module.exports = function (grunt) {
 
       'importapi-copy': require('./grunt-tasks/import-api/copy'),
 
-      'mapsapi-copy': require('./grunt-tasks/airship/copy'),
+      'mapsapi-copy': require('./grunt-tasks/maps-api/copy'),
 
       'airship-copy': require('./grunt-tasks/airship/copy'),
 

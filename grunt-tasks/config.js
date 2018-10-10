@@ -50,17 +50,7 @@ module.exports = {
       data: '/_data',
       branch: '',
       cdn: '', // 'branches/my-branch-name' | 'v1.2.3' | leave empty
-      tag: 'v0.9.0',
-      firstTag: 'v0.7.0'
-    },
-
-    'carto-vl-v0.8.0': {
-      repo: 'git://github.com/CartoDB/carto-vl.git',
-      path: '/carto-vl/v0.8.0',
-      data: '/_data',
-      branch: '',
-      cdn: '', // 'branches/my-branch-name' | 'v1.2.3' | leave empty
-      tag: 'v0.8.0'
+      tag: 'v0.9.1'
     },
     /* airship config */
     'airship': {

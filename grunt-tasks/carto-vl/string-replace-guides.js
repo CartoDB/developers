@@ -2,7 +2,7 @@ module.exports = {
     files: [{
         expand: true,
         cwd: 'cartovl-repo/docs/guides',
-        src: '**/*.md',
+        src: ['**/*.md', '!deprecated/*.md'],
         dest: '<%= config.app %>/carto-vl/_includes/guides/imported_content/'
     }, {
         expand: true,
