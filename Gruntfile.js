@@ -251,10 +251,10 @@ module.exports = function (grunt) {
     'shell:cartovl-gitclone',
     'shell:cartovl-gitclone-releases',
     'copy:cartovl-copy',
-    'string-replace:cartovl-guides',
     'shell:cartovl-doc',
     'shell:cartovl-doc-releases',
     'string-replace:cartovl-examples',
+    'string-replace:cartovl-guides',
     'copy:cartovl-copy-examples',
     'clean:cartovl-postclone'
   ])

@@ -18,7 +18,7 @@ module.exports = {
 	command: commands.CREATE_DIR +
 		'for tagName in ' + commands.GET_TAGS + ';' +
 				'do '+
-					'if [ "$(printf \'%s\n\' "$tagName" "<%= config["carto-vl"].firstTag %>" | sort -V | head -n1)" != "$tagName" ]; then ' +
+					'if [ "$(printf \'%s\n\' "$tagName" "<%= config["carto-vl"].lastTag %>" | sort -V | head -n1)" != "$tagName" ]; then ' +
 						'$(' + commands.GET_ZIP_REPO + ' && ' + commands.EXTRACT_REPO + '"); ' +
 					'fi;' +
 		'done;'
