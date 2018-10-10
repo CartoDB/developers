@@ -21,13 +21,13 @@ module.exports = {
     options: {
         replacements: [{
             pattern: '<script src="../../dist/carto-vl.js"></script>',
-            replacement: '<script src="https://libs.cartocdn.com/carto-vl/<%= config["carto-vl"].cdn || config["carto-vl"].tag %>/carto-vl.min.js"></script>'
+            replacement: _replaceVersion
         }, {
             pattern: '<script src="../../../dist/carto-vl.js"></script>',
-            replacement: '<script src="https://libs.cartocdn.com/carto-vl/<%= config["carto-vl"].cdn || config["carto-vl"].tag %>/carto-vl.min.js"></script>'
+            replacement: _replaceVersion
         }, {
             pattern: '<script src="../../../../dist/carto-vl.js"></script>',
-            replacement: '<script src="https://libs.cartocdn.com/carto-vl/<%= config["carto-vl"].cdn || config["carto-vl"].tag %>/carto-vl.min.js"></script>'
+            replacement: _replaceVersion
         }, {
             pattern: '<link href="../style.css" rel="stylesheet">',
             replacement: '<link href="https://carto.com/developers/carto-vl/examples/maps/style.css" rel="stylesheet">'
@@ -45,4 +45,19 @@ module.exports = {
             replacement: '<link href="https://carto.com/developers/carto-vl/examples/maps/style.css" rel="stylesheet">'
         }]
     }
+}
+
+function _replaceVersion () {
+    var cdnVersion = '';
+    if (config['carto-vl'].cdn) {
+        cdnVersion = config['carto-vl'].cdn;
+    } else {
+        var VERSION_REGEX = /\bv?(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-[\da-z-]+(?:\.[\da-z-]+)*)?(?:\+[\da-z-]+(?:\.[\da-z-]+)*)?\b/ig;
+        var fileName = arguments[3];
+        var versions = VERSION_REGEX.exec(fileName);
+    
+        cdnVersion = versions ? versions[0] : config['carto-vl'].tag;
+    }
+
+    return '<script src="' + config['carto-vl'].cdnURL.replace('%CDN%', cdnVersion) + '"></script>';
 }
