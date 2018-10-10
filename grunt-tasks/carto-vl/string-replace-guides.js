@@ -1,4 +1,3 @@
-var VERSION_REGEX = /\bv?(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-[\da-z-]+(?:\.[\da-z-]+)*)?(?:\+[\da-z-]+(?:\.[\da-z-]+)*)?\b/ig;
 var config = require('../config');
 
 var files = [{
@@ -24,6 +23,7 @@ module.exports = {
             pattern: '%VERSION%',
 
             replacement: function () {
+                var VERSION_REGEX = /\bv?(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-[\da-z-]+(?:\.[\da-z-]+)*)?(?:\+[\da-z-]+(?:\.[\da-z-]+)*)?\b/ig;
                 var fileName = arguments[3];
                 var versions = VERSION_REGEX.exec(fileName);
                 return versions ? versions[0] : config['carto-vl'].tag;
