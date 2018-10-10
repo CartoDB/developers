@@ -1,27 +1,19 @@
-var files = [{
-    expand: true,
-    cwd: 'cartovl-repo/docs/guides',
-    src: '**/*.md',
-    dest: '<%= config.app %>/carto-vl/_includes/guides/imported_content/'
-}];
-
-var versions = ['v0.9.0', 'v0.8.0']; // FIXME
- 
-versions.forEach(function (version) {
-    files.push({
-        expand: true,
-        cwd: 'cartovl-repos/' + version + '/docs/guides',
-        src: '**/*.md',
-        dest: '<%= config.app %>/<%= config["carto-vl"].path %>/' + version + '/_includes/guides/imported_content/'
-    })
-});
-
 module.exports = {
-    files: files,
+    files: [{
+        expand: true,
+        cwd: 'cartovl-repo/docs/guides',
+        src: '**/*.md',
+        dest: '<%= config.app %>/carto-vl/_includes/guides/imported_content/'
+    }, {
+        expand: true,
+        cwd: 'cartovl-repos/**/docs/guides',
+        src: '**/*.md',
+        dest: '<%= config.app %>/<%= config["carto-vl"].path %>/**/_includes/guides/imported_content/'
+    }],
     options: {
         replacements: [{
-              pattern: '%VERSION%',
-              replacement: '<%= config["carto-vl"].tag %>'
-          }]
+            pattern: '%VERSION%',
+            replacement: '<%= config["carto-vl"].tag %>'
+        }]
     }
 }

@@ -51,7 +51,7 @@ module.exports = {
       branch: '',
       cdn: '', // 'branches/my-branch-name' | 'v1.2.3' | leave empty
       tag: 'v0.9.0',
-      releases: ['v.0.9.0', 'v.0.8.0']
+      firstTag: 'v0.7.0'
     },
 
     'carto-vl-v0.8.0': {

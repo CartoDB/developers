@@ -1,5 +1,5 @@
 module.exports = {
-	files: [{
+    files: [{
         dot: true,
         src: [
             'cartovl-repo*',
