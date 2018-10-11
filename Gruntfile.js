@@ -316,7 +316,7 @@ module.exports = function (grunt) {
   ])
 
 /* MAPS API TASK ROUTINE */
-  grunt.registerTask('mapsapidoc', [   
+  grunt.registerTask('mapsapidoc', [
     'clean:mapsapi-preclone',
     'shell:mapsapi-gitclone',
     'copy:mapsapi-copy',
@@ -324,7 +324,7 @@ module.exports = function (grunt) {
   ])
 
 /* AIRSHIP TASK ROUTINE */
-grunt.registerTask('airshipdoc', [   
+grunt.registerTask('airshipdoc', [
   'clean:airship-preclone',
   'shell:airship-gitclone',
   'copy:airship-copy',
