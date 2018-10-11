@@ -48,8 +48,10 @@ module.exports = {
       path: '/carto-vl',
       data: '/_data',
       branch: '',
+      cdnURL: 'https://libs.cartocdn.com/carto-vl/%CDN%/carto-vl.min.js',
       cdn: '', // 'branches/my-branch-name' | 'v1.2.3' | leave empty
-      tag: 'v0.9.1'
+      tag: 'v0.9.1',
+      releases: ['v0.9.1', 'v0.8.0']
     },
     /* airship config */
     'airship': {

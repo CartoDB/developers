@@ -84,9 +84,7 @@ module.exports = function (grunt) {
 
       'cartocss-concat': require('./grunt-tasks/styling/cartocss/concat'),
 
-      'turbocarto-concat': require('./grunt-tasks/styling/turbocarto/concat'),
-
-      // 'cartovl-concat-wiki': require('./grunt-tasks/carto-vl/concat-wiki'),
+      'turbocarto-concat': require('./grunt-tasks/styling/turbocarto/concat')
     },
 
     concurrent: require('./grunt-tasks/main/concurrent'),
@@ -165,8 +163,9 @@ module.exports = function (grunt) {
       //'cartoframes-convertformat': require('./grunt-tasks/cartoframes/shell-convertformat'),
 
       'cartovl-gitclone': require('./grunt-tasks/carto-vl/shell-gitclone'),
-      // 'cartovl-gitclone-wiki': require('./grunt-tasks/carto-vl/shell-gitclone-wiki'),
+      'cartovl-gitclone-releases': require('./grunt-tasks/carto-vl/shell-gitclone-releases'),
       'cartovl-doc': require('./grunt-tasks/carto-vl/shell-doc'),
+      'cartovl-doc-releases': require('./grunt-tasks/carto-vl/shell-doc-releases'),
 
       'cartojs-gitclone': require('./grunt-tasks/carto-js/shell-gitclone'),
       'cartojs-gitcheckout': require('./grunt-tasks/carto-js/shell-gitcheckout'),
@@ -250,10 +249,12 @@ module.exports = function (grunt) {
   grunt.registerTask('cartovldoc', [
     'clean:cartovl-preclone',
     'shell:cartovl-gitclone',
+    'shell:cartovl-gitclone-releases',
     'copy:cartovl-copy',
-    'string-replace:cartovl-guides',
     'shell:cartovl-doc',
+    'shell:cartovl-doc-releases',
     'string-replace:cartovl-examples',
+    'string-replace:cartovl-guides',
     'copy:cartovl-copy-examples',
     'clean:cartovl-postclone'
   ])
