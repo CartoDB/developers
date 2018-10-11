@@ -22,7 +22,9 @@ title: "Airship - Reference API"
 
   // For listening to messages from the iFrame
   window.addEventListener('message', (event) => {
-    getUrlFromCatalog(event.data);
+    if (event && event.data) {
+      getUrlFromCatalog(event.data);
+    }
   });
 
   function setIFrameURL (url) {
