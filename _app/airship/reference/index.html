@@ -8,19 +8,23 @@ title: "Airship - Reference API"
 <script>
   var catalogBaseUrl = '{{site.baseurl}}/airship/reference/imported_content/catalog/';
 
-  function getRelativeUrlFromCatalog (url) {
+  function getUrlFromCatalog (url) {
     var catalogIdx = url.indexOf('#');
     if (catalogIdx > -1) {
       var relativeUrl = url.slice(catalogIdx);
       if (relativeUrl !== '#/') {
         window.history.pushState({}, null, relativeUrl);
       }
+    } else {
+      window.location.href = url;
     }
   }
 
   // For listening to messages from the iFrame
   window.addEventListener('message', (event) => {
-    getRelativeUrlFromCatalog(event.data);
+    if (event && event.data) {
+      getUrlFromCatalog(event.data);
+    }
   });
 
   function setIFrameURL (url) {
