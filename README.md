@@ -52,9 +52,9 @@ That is, any CARTO employee can contribute to the Developer Center with suggesti
 
 ### Ownership :muscle:
 
-The **Product Management Team** at CARTO is the owner of the Developer Center content. The Product Management Team has always acted as an excellent bridge between final users, developers, and partners and the Product/Engineering teams. This undeniable fact positions the team in a perfect spot to identify common issues and needs for documentation, and will benefit it directly. Having a Developer Center will allow to make tangible Engine as a product. The final objective is that any individual interested in CARTO should solve their doubts directly from the Developer Center.
+The **Product Team** at CARTO is the owner of the Developer Center content.
 
-As mentioned before, the Product Management Team will act as **coordinators** of the content on the Developer Center, but that does not mean they will be the only contributors and **they shouldn't!**
+As mentioned before, the Product Team will act as **coordinators** of the content on the Developer Center, but that does not mean they will be the only contributors and **they shouldn't!**
 
 ### Tooling :hammer:
 
@@ -81,8 +81,8 @@ Any user with feedback about the Developer Center is encouraged to follow these 
 * Create a new issue if there are no related conversations, using the appropriate template for:
   * [Small fix](https://github.com/CartoDB/developers/issues/new?template=content-fix.md&labels=content): typos, screenshots that need to be updated, broken links and so on. If the contributor is tech savvy, she can skip the issue creation and directly produce a Pull Request most of the times directly from Github interface.
   * [Content discussion](https://github.com/CartoDB/developers/issues/new?template=content-discussion.md&labels=content): significant changes to existing content or the creation of new content that needs the interaction of several stakeholders: a new feature that needs to be added, a guide that needs to be reviewed because of a significant change in some component, etc.
-* The contributor or a member of the Product Management will look for the appropriate repository to start the standard workflow in there, or if the content is related to the `fundamentals` sections, create a new branch from `master` to implement the changes.
-  * Only Product Management members are allowed to push changes to `master` branch directly or merging approved Pull Requests.
+* The contributor or a member of the Product will look for the appropriate repository to start the standard workflow in there, or if the content is related to the `fundamentals` sections, create a new branch from `master` to implement the changes.
+  * Only Product members are allowed to push changes to `master` branch directly or merging approved Pull Requests.
   * If the PR comes from an issue, its identifier will be used as a prefix, otherwise the `fix-` prefix will be used.
 * The contributor will produce the modifications until a discussion point where a new Pull Request will be created. At that moment a staging version of the Developer Center will be deployed for everyone to review.
 * With the PR a new discussion will start. The contributor can at that moment decide who are the most appropriate colleagues to summon for discussion or review. The `review` feature of Github is encouraged in order to make explicit the decisions and request for changes.
