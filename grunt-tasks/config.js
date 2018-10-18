@@ -47,7 +47,7 @@ module.exports = {
       folder: 'carto-vl',
       path: '/carto-vl',
       data: '/_data',
-      branch: '974-animate-your-visualizations-guide', // 3
+      branch: '974-animate-your-visualizations-guide', // 4
       cdnURL: 'https://libs.cartocdn.com/carto-vl/%CDN%/carto-vl.min.js',
       cdn: 'branches/974-animate-your-visualizations-guide', // 'branches/my-branch-name' | 'v1.2.3' | leave empty
       tag: 'v0.9.1',
