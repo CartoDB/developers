@@ -3,12 +3,15 @@ layout: default
 title: Airship - Examples
 ---
 
+{% assign tech = site.data | get_tech: page.path %}
+{% assign site_data =  site.data | get_site_data: tech %}
+{% assign categories =  site_data._data.examples.categories | map: "title" %}
 {% assign categories = site.data.airship._data.examples.categories | map: "title" %}
 <section class="docs-examples">
   <div class="grid">
     <!-- SIDEBAR -->
     {% assign examples = site.data.airship._data.examples.categories %}
-    {% include sidebar_examples.html examples=examples %}
+    {% include sidebar_examples.html examples=examples tech=tech %}
     <!-- End SIDEBAR -->
     <!-- CONTENT -->
     {% assign examples_list = site.data.airship._data.examples.categories | map: "samples" %}
