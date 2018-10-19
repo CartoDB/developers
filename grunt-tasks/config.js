@@ -47,7 +47,7 @@ module.exports = {
       folder: 'carto-vl',
       path: '/carto-vl',
       data: '/_data',
-      branch: '975-zoom-based-style-guide', // 2
+      branch: '975-zoom-based-style-guide', // 3
       cdnURL: 'https://libs.cartocdn.com/carto-vl/%CDN%/carto-vl.min.js',
       cdn: 'branches/975-zoom-based-style-guide', // 'branches/my-branch-name' | 'v1.2.3' | leave empty
       tag: 'v0.9.1',
