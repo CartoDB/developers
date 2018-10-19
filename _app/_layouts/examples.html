@@ -13,7 +13,7 @@
     <div class="grid">
         <!-- SIDEBAR -->
         {% assign examples = site_data._data.examples.categories %}
-        {% include sidebar_examples.html examples=examples%}
+        {% include sidebar_examples.html examples=examples tech=tech%}
         <!-- End SIDEBAR -->
         <!-- CONTENT -->
         {% assign examples_list =  site_data._data.examples.categories | map: "samples" %}
