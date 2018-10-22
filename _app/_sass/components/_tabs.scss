@@ -192,8 +192,8 @@
     margin: 0 -20px;
     padding: 0 20px;
     height: 39px;
-    &::-webkit-scrollbar { 
-      display: none; 
+    &::-webkit-scrollbar {
+      display: none;
       height: 0;
       width: 0;
       background-color: transparent;
@@ -233,11 +233,11 @@
 
 .tab-overviewExamples {
   padding: 6px 12px;
-  text-align: center;
+  text-align: left;
   &.is-active {
     background-color: #F9F9F9;
     border-radius: 4px;
-    text-align: center;
+    text-align: left;
     a {
       color: $base-grey;
       text-decoration: none;
