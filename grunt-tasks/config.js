@@ -47,7 +47,7 @@ module.exports = {
       folder: 'carto-vl',
       path: '/carto-vl',
       data: '/_data',
-      branch: '971-guides-aggregation', // 4
+      branch: 'master', // 5
       cdnURL: 'https://libs.cartocdn.com/carto-vl/%CDN%/carto-vl.min.js',
       cdn: 'branches/971-guides-aggregation', // 'branches/my-branch-name' | 'v1.2.3' | leave empty
       tag: 'v0.9.1',
