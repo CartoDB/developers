@@ -61,7 +61,7 @@ module.exports = {
       data: '/_data',
       branch: 'master',
       tag: '',
-      libVersion: 'v1.0.0-beta.2'
+      libVersion: 'v1.0.0-beta.4'
     },
      /* data-observatory config */
     'data-observatory': {
