@@ -20,28 +20,13 @@ module.exports = {
 	files: files,
     options: {
         replacements: [{
-            pattern: '<script src="../../dist/carto-vl.js"></script>',
+            pattern: /<script src=("|')[\.\.\/]*dist\/carto-vl[\.min]*\.js("|')><\/script>/g,
             replacement: _replaceVersion
         }, {
-            pattern: '<script src="../../../dist/carto-vl.js"></script>',
-            replacement: _replaceVersion
-        }, {
-            pattern: '<script src="../../../../dist/carto-vl.js"></script>',
-            replacement: _replaceVersion
-        }, {
-            pattern: '<link href="../style.css" rel="stylesheet">',
+            pattern: /<link\shref=("|')[\.\.\/]*style\.css("|')\srel=("|')stylesheet("|')>/g,
             replacement: '<link href="https://carto.com/developers/carto-vl/examples/maps/style.css" rel="stylesheet">'
         }, {
-            pattern: '<link rel="stylesheet" type="text/css" href="../style.css">',
-            replacement: '<link href="https://carto.com/developers/carto-vl/examples/maps/style.css" rel="stylesheet">'
-        }, {
-            pattern: '<link rel="stylesheet" type="text/css" href="../../style.css">',
-            replacement: '<link href="https://carto.com/developers/carto-vl/examples/maps/style.css" rel="stylesheet">'
-        }, {
-            pattern: '<link rel="stylesheet" type="text/css" href="../../../style.css">',
-            replacement: '<link href="https://carto.com/developers/carto-vl/examples/maps/style.css" rel="stylesheet">'
-        }, {
-            pattern: '<link rel="stylesheet" type="text/css" href="../../../../style.css">',
+            pattern: /<link\srel=("|')stylesheet("|')\stype=("|')text\/css("|')\shref=("|')[\.\.\/]*style\.css("|')>/g,
             replacement: '<link href="https://carto.com/developers/carto-vl/examples/maps/style.css" rel="stylesheet">'
         }]
     }
