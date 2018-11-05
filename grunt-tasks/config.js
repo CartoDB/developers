@@ -47,7 +47,7 @@ module.exports = {
       folder: 'carto-vl',
       path: '/carto-vl',
       data: '/_data',
-      branch: 'guides-public-copy-edits', // 41
+      branch: 'guides-public-copy-edits', // 42
       cdnURL: 'https://libs.cartocdn.com/carto-vl/%CDN%/carto-vl.min.js',
       cdn: 'branches/guides-public-copy-edits', // 'branches/my-branch-name' | 'v1.2.3' | leave empty
       tag: 'v0.9.1',
