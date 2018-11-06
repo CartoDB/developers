@@ -50,7 +50,7 @@ airship_docs: '/developers/airship'
 mapsapi_docs: '/developers/maps-api'
 mobilesdk_docs: '/developers/mobile-sdk'
 pythonsdk_docs: '/developers/mobile-sdk'
-sqlapi_docs: /developers/sql-api'
+sqlapi_docs: /developers/sql-api
 torque_docs: '/developers/torque-js'
 cartovl_docs: '/developers/carto-vl'
 styling_cartocss: '/developers/styling/cartocss'
