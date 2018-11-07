@@ -78,7 +78,7 @@
   examples: true
   examples_tab: true
   repository: https://github.com/CartoDB/carto-vl/tree/master/docs
-  section: Libraries
+  section: none
   priority: 1
 -
   parent_slug: carto-vl
