@@ -8,12 +8,12 @@ layer.addTo(myMap);
 // Dataset
 new carto.source.Dataset('european_cities', {
   apiKey: 'YOUR_API_KEY_HERE',
-  user: 'YOUR_USERNAME_HERE'
+  username: 'YOUR_USERNAME_HERE'
 });
 
  // Source SQL
 new carto.source.SQL('SELECT * FROM european_cities', {
   apiKey: 'YOUR_API_KEY_HERE',
-  user: 'YOUR_USERNAME_HERE'
+  username: 'YOUR_USERNAME_HERE'
 });
 ```
