@@ -59,7 +59,7 @@ module.exports = {
       folder: 'airship',
       path: '/airship',
       data: '/_data',
-      branch: 'hotfix-responsive-content-no-footer',
+      branch: 'master',
       tag: '',
       libVersion: 'v1.0.2-rc.0'
     },
