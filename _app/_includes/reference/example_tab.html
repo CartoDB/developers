@@ -3,10 +3,10 @@
 {% assign caption = example.caption %}
 {% assign language = caption | get_example_language %}
 {% if language == 'string' %}
-<div class="js-tab-example js-tab-string tab-example">
+<div class="js-tab-example js-tab-string tab-example is-active">
 {% else %}
 {% assign paired = examples_tag | check_paired_example: caption %}
-<div class="js-tab-example js-tab-javascript tab-example is-active">
+<div class="js-tab-example js-tab-javascript tab-example">
 {% endif %}
 <code class="example-title">Example</code>
 <code class="example-title">{{ caption | remove: '(String)'}}</code>
