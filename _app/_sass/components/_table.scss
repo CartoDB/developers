@@ -1,5 +1,6 @@
 // Tables in reference
-table.paramsTable {
+table.paramsTable,
+table.iconsTable {
   width: 100%;
   text-align: left;
   p {
@@ -11,6 +12,7 @@ table.paramsTable {
 table.paramsTable th {
   border: 1px solid #DDDDDD;
   padding: 12px;
+  background-color: $softgrey;
   h5 {
     @include title();
     @include is-caption--mobile();
@@ -18,14 +20,31 @@ table.paramsTable th {
   }
 }
 
- table.paramsTable th {
- 	background-color: $softgrey;
- }
-
-.tdParams {
+.tdParams,
+.tdIcons {
   border: 1px solid #DDDDDD;
   padding: 12px;
 }
+
+.tdIcons {
+  max-height: 100px;
+  min-height: 96px;
+  max-width: 150px;
+  min-width: 150px;
+  fill: #2e3c43;
+  text-align: center;
+
+  svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .tdIcons--name {
+    font-size: 12px;
+    line-height: 16px;
+  }
+}
+
 .tdParams--noPadding {
  	padding: 0;
   border: 1px solid #DDDDDD;   
@@ -67,7 +86,8 @@ table.subparamsTable {
   }
 }
 
-.paramsTable-wrapper {
+.paramsTable-wrapper,
+.iconsTable-wrapper {
   overflow: auto;
 }
 

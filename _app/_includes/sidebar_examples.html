@@ -22,7 +22,7 @@
             {% if examples.samples %}
             <optgroup label="{{ category }}">
                 {% for example in examples.samples %}
-                <option value="/developers/carto-js/examples/#example-{{ example.title | format_hash }}">{{example.title}}</option>
+                <option value="/developers/{{tech}}/examples/#example-{{ example.title | format_hash }}">{{example.title}}</option>
                 {% endfor %}
             </optgroup>
             {% endif %}

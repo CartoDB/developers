@@ -52,6 +52,9 @@ module.exports = function (grunt) {
       'mapsapi-preclone': require('./grunt-tasks/maps-api/clean-preclone'),
       'mapsapi-postclone': require('./grunt-tasks/maps-api/clean-postclone'),
 
+      'airship-preclone': require('./grunt-tasks/airship/clean-preclone'),
+      'airship-postclone': require('./grunt-tasks/airship/clean-postclone'),
+
       'mobilesdk-preclone': require('./grunt-tasks/mobile-sdk/clean-preclone'),
       'mobilesdk-postclone': require('./grunt-tasks/mobile-sdk/clean-postclone'),
 
@@ -81,9 +84,7 @@ module.exports = function (grunt) {
 
       'cartocss-concat': require('./grunt-tasks/styling/cartocss/concat'),
 
-      'turbocarto-concat': require('./grunt-tasks/styling/turbocarto/concat'),
-
-      // 'cartovl-concat-wiki': require('./grunt-tasks/carto-vl/concat-wiki'),
+      'turbocarto-concat': require('./grunt-tasks/styling/turbocarto/concat')
     },
 
     concurrent: require('./grunt-tasks/main/concurrent'),
@@ -114,6 +115,8 @@ module.exports = function (grunt) {
       'importapi-copy': require('./grunt-tasks/import-api/copy'),
 
       'mapsapi-copy': require('./grunt-tasks/maps-api/copy'),
+
+      'airship-copy': require('./grunt-tasks/airship/copy'),
 
       'mobilesdk-copy': require('./grunt-tasks/mobile-sdk/copy'),
 
@@ -160,8 +163,9 @@ module.exports = function (grunt) {
       //'cartoframes-convertformat': require('./grunt-tasks/cartoframes/shell-convertformat'),
 
       'cartovl-gitclone': require('./grunt-tasks/carto-vl/shell-gitclone'),
-      // 'cartovl-gitclone-wiki': require('./grunt-tasks/carto-vl/shell-gitclone-wiki'),
+      'cartovl-gitclone-releases': require('./grunt-tasks/carto-vl/shell-gitclone-releases'),
       'cartovl-doc': require('./grunt-tasks/carto-vl/shell-doc'),
+      'cartovl-doc-releases': require('./grunt-tasks/carto-vl/shell-doc-releases'),
 
       'cartojs-gitclone': require('./grunt-tasks/carto-js/shell-gitclone'),
       'cartojs-gitcheckout': require('./grunt-tasks/carto-js/shell-gitcheckout'),
@@ -178,6 +182,8 @@ module.exports = function (grunt) {
       'dataservicesapi-gitclone': require('./grunt-tasks/data-services-api/shell-gitclone'),
 
       'mapsapi-gitclone': require('./grunt-tasks/maps-api/shell-gitclone'),
+
+      'airship-gitclone': require('./grunt-tasks/airship/shell-gitclone'),
 
       'mobilesdk-gitclone': require('./grunt-tasks/mobile-sdk/shell-gitclone'),
 
@@ -214,6 +220,10 @@ module.exports = function (grunt) {
       'onpremises-img': require('./grunt-tasks/on-premises/string-replace-img'),
 
       'torquejs-examples': require('./grunt-tasks/torque-js/string-replace-examples'),
+
+      'airship-reference': require('./grunt-tasks/airship/string-replace-reference'),
+      'airship-guides': require('./grunt-tasks/airship/string-replace-guides'),
+      'airship-examples': require('./grunt-tasks/airship/string-replace-examples')
     },
 
     useminPrepare: require('./grunt-tasks/main/useminPrepare'),
@@ -239,10 +249,12 @@ module.exports = function (grunt) {
   grunt.registerTask('cartovldoc', [
     'clean:cartovl-preclone',
     'shell:cartovl-gitclone',
+    'shell:cartovl-gitclone-releases',
     'copy:cartovl-copy',
-    'string-replace:cartovl-guides',
     'shell:cartovl-doc',
+    'shell:cartovl-doc-releases',
     'string-replace:cartovl-examples',
+    'string-replace:cartovl-guides',
     'copy:cartovl-copy-examples',
     'clean:cartovl-postclone'
   ])
@@ -305,12 +317,23 @@ module.exports = function (grunt) {
   ])
 
 /* MAPS API TASK ROUTINE */
-  grunt.registerTask('mapsapidoc', [   
+  grunt.registerTask('mapsapidoc', [
     'clean:mapsapi-preclone',
     'shell:mapsapi-gitclone',
     'copy:mapsapi-copy',
     'clean:mapsapi-postclone'
   ])
+
+/* AIRSHIP TASK ROUTINE */
+grunt.registerTask('airshipdoc', [
+  'clean:airship-preclone',
+  'shell:airship-gitclone',
+  'copy:airship-copy',
+  'string-replace:airship-reference',
+  'string-replace:airship-guides',
+  'string-replace:airship-examples',
+  'clean:airship-postclone'
+])
 
 /* MOBILE SDK TASK ROUTINE */
   grunt.registerTask('mobilesdkdoc', [
@@ -410,6 +433,7 @@ module.exports = function (grunt) {
   'dataobservatorydoc',
   'importapidoc',
   'mapsapidoc',
+  'airshipdoc',
   'mobilesdkdoc',
   'onpremisesdoc',
   'pythonsdkdoc',

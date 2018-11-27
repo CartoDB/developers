@@ -1,0 +1,44 @@
+---
+layout: reference-airship
+permalink: '/airship/reference/'
+title: "Airship - Reference API"
+---
+<iframe id="catalog" src="{{site.baseurl}}/airship/reference/imported_content/catalog/" width="100%" height="100%" frameborder="0"></iframe>
+
+<script>
+  var catalogBaseUrl = '{{site.baseurl}}/airship/reference/imported_content/catalog/';
+
+  function getUrlFromCatalog (url) {
+    var catalogIdx = url.indexOf('#');
+    if (catalogIdx > -1) {
+      var relativeUrl = url.slice(catalogIdx);
+      if (relativeUrl !== '#/') {
+        window.history.pushState({}, null, relativeUrl);
+      }
+    } else {
+      window.location.href = url;
+    }
+  }
+
+  // For listening to messages from the iFrame
+  window.addEventListener('message', (event) => {
+    if (event && event.data && event.data.url && event.data.key === 'airship-docs') {
+      getUrlFromCatalog(event.data.url);
+    }
+  });
+
+  function setIFrameURL (url) {
+    var iframeEl = document.getElementById('catalog');
+    iframeEl.setAttribute('src', url);
+  }
+
+  window.onload = function () {
+    var currentUrl = window.location.href;
+    var hashIdx = currentUrl.indexOf('#');
+    if (hashIdx > -1) {
+       var catalogUrl = currentUrl.slice(hashIdx);
+       setIFrameURL(catalogBaseUrl + catalogUrl);
+    }
+  };
+
+</script>

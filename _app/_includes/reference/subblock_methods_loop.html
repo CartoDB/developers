@@ -1,9 +1,11 @@
 {% if include.methods != empty %}
-    <div class="wrap-block">
-        <div class="content-reference reference-block--title">
-            <h3>{{include.title}}</h3>
+    {% if include.title != empty %}
+        <div class="wrap-block">
+            <div class="content-reference reference-block--title">
+                <h3>{{include.title}}</h3>
+            </div>
         </div>
-    </div>
+    {% endif %}
 
     {% for method in include.methods %}
     <!-- SINGLE METHOD -->
@@ -46,7 +48,7 @@
 
         <div class="console-block u-tspace--24 {% if method.examples == empty %}desktop{% endif %} reference-collapsed-example">
             {% if method.examples != empty %}
-                {% if tech == 'carto-vl' %}
+                {% if tech contains 'carto-vl' %}
                     {% include reference/example_tab.html item=method id=id examples=method.examples %}
                 {% else %}
                     {% include reference/example.html item=method id=id examples=method.examples %}
@@ -56,4 +58,4 @@
         <!-- End SINGLE METHOD -->
     </div>
     {% endfor %}
-{% endif %}
+{% endif %} 

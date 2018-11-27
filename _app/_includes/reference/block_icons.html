@@ -1,0 +1,41 @@
+<div class="wrap-block wrap-block--parent">
+    <div class="content-reference reference-block--parent {% if forloop.first %}reference-block--first{% endif %}">
+                    <!-- NAME -->
+        <div class="content-reference-title">
+            <h2 id="iconsshowcase">Icons</h2>
+            <span class="clip" data-clipboard-text="{{ 'icons' | prepend: '#' | prepend: page.url| prepend: site.baseurl | prepend: site.url }}">
+                {% include tags/clip.svg %}
+            </span>
+        </div>
+        <div class="iconsTable-wrapper u-tspace--16">
+            <table class="iconsTable u-ellipsis">
+                <tbody>
+                <!-- Get icons and set num of columns -->
+                {% assign icons = site.data["carto-vl"]._data.icons %}
+                {% assign columns_num_float = 3.0 %}
+                {% assign columns_num_int = columns_num_float | round %}
+                {% assign column_loops = columns_num_int | minus: 1 %}
+                {% assign row_loops = icons.size | divided_by: columns_num_float | round | minus: 1 %}
+                <!-- END Get icons and set num of columns -->
+
+                {% for row_loop in (0..row_loops) %}
+                    {% assign column_index = forloop.index0 | times: columns_num_int %}
+                    <tr>
+                    {% for column_loop in (0..column_loops) %}
+                        {% assign icon_index = forloop.index0 | plus: column_index %}
+                        {% assign icon_filename = icons[icon_index].filename %}
+                        {% assign icon_name = icon_filename | remove: '.svg' %}
+                        <th class="tdIcons">
+                        {% if icon_index < icons.size %}
+                            {% include_absolute carto-vl/img/icons/{{ icon_filename }} %}
+                            <div class="tdIcons--name"><p>{{icon_name}}</p></div>
+                        {% endif %}
+                        </th>
+                    {% endfor %}
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

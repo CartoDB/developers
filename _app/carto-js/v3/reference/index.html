@@ -7,7 +7,8 @@ title: "Carto.js - Reference API"
 <div class="grid grid-wrapper">
   <!-- SIDEBAR -->
     {% assign tech = site.data | get_tech: page.path %}
-    {% assign sidebar_data = site.data['carto-js']['v3']._data.sidebar_reference %}
+    {% assign site_data =  site.data | get_site_data: tech %}
+    {% assign sidebar_data = site_data._data.sidebar_reference %}
     {% assign section = "reference"%}
 
     {% include sidebar_reference.html sidebar_data=sidebar_data section=section tech=tech%}
@@ -27,5 +28,4 @@ title: "Carto.js - Reference API"
       </div>
     </div>
   </div>
-
 </div>

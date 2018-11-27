@@ -1,15 +1,15 @@
 -
-  title: CARTO in QGIS using OGR
-  description: A syntax language that enables you to customize the style of your map data.
-  permalink: 'https://carto.com/blog/inside/qgis-ogr/'
-  written: Written by Paul Ramsey on May 17, 2018
+  title: An update on MVT encoders
+  description: It has rained a lot since we last wrote about MVT encoders performance.
+  permalink: 'https://carto.com/blog/inside/An-update-on-MVT-encoders/'
+  written: Written by Raúl Marín on Nov 17, 2018
 -
-  title: A SQL approach to graph coloring applied to maps
-  description: CARTO is open source, and is built on core open source components, but historically most of the code we have written has been in the “CARTO” parts…
-  permalink: 'https://carto.com/blog/inside/sql-graph-coloring/'
-  written: Written by Albert Romeu on May 14, 2018
+  title: COPY'ing with the Python SDK
+  description: Are you a python developer? Have you ever implemented some python code to produce, load or process some data...
+  permalink: 'https://carto.com/blog/inside/copy-python-sdk/'
+  written: Written by Rafa de la Torre on Aug 23, 2018
 -
-  title: Patching Plain PostgreSQL for Parallel PostGIS Plans
-  description: CARTO users want to see maps drawn quickly, and drawing maps quickly means rendering every geometry in a table to an output format…
-  permalink: 'https://carto.com/blog/inside/postgres-parallel/'
-  written: Written by Paul Ramsey on Mar 7, 2018
+  title: Visualizing the spread of current fires with CARTO VL
+  description: Using synced data streams and CARTO VL, this map shows active fire perimeters and their growth since...
+  permalink: 'https://carto.com/blog/inside/visualizing-fires-with-vl/'
+  written: Written by Mamata Akella on Aug 16, 2018

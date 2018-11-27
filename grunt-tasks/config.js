@@ -4,20 +4,21 @@ module.exports = {
     tmp: '.tmp',
     dist: '_site',
     baseurl: '/developers',
+
     /* carto-js config */
     'carto-js': {
       repo: 'git://github.com/CartoDB/carto.js.git',
       path: '/carto-js',
       data: '/_data',
       branch: '',
-      tag: 'v4.1.2'
+      tag: 'v4.1.5'
     },
     /* carto-js v3 config */
     'carto-js-v3': {
        repo: 'git://github.com/CartoDB/carto.js.git',
        path: '/carto-js/v3',
        data: '/_data',
-       branch: '95-v3-devcenter',
+       branch: 'develop',
        tag: '',
        version: 'v3'
      },
@@ -47,7 +48,20 @@ module.exports = {
       path: '/carto-vl',
       data: '/_data',
       branch: '',
-      tag: 'v0.6.2'
+      cdnURL: 'https://libs.cartocdn.com/carto-vl/%CDN%/carto-vl.min.js',
+      cdn: '', // 'branches/my-branch-name' | 'v1.2.3' | leave empty
+      tag: 'v1.0.0', // v0.10.0
+      releases: ['v1.0.0', 'v0.10.0', 'v0.9.1', 'v0.8.0']
+    },
+    /* airship config */
+    'airship': {
+      repo: 'git://github.com/CartoDB/airship.git',
+      folder: 'airship',
+      path: '/airship',
+      data: '/_data',
+      branch: 'master',
+      tag: '',
+      libVersion: 'v1.0.2'
     },
      /* data-observatory config */
     'data-observatory': {

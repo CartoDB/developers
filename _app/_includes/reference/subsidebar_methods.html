@@ -1,6 +1,6 @@
 {% if include.methods != empty %}
     <h5 class="is-regular u-tspace--12 sidebar-category">{{ include.title }}</h5>
-    <ul class="sidebar-list u-ellipsis">
+    <ul class="sidebar-list u-wordbreak">
     {% for method in include.methods %}
         <!-- Format ID -->
         {% capture id_dot %}{{ memberof_tag.description }}{{include.item.name}}{{method.name}}{% endcapture %}

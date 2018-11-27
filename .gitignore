@@ -29,6 +29,8 @@ _app/hangaralpha/
 _app/auth-api/reference/*.yaml
 _app/import-api/reference/*.yaml
 _app/carto-vl/img/*
+_app/carto-vl/v**/
+_app/carto-vl/_data
 _app/carto-js/img/*
 _app/mobile-sdk/img/*
 _app/data-observatory/guides/img/*
@@ -49,3 +51,4 @@ _app/*/*/_includes/*
 _app/*/*/examples/maps/
 _app/sql-api/reference/swagger.yaml
 _app/on-premises-private/guides/img/*
+_app/airship/reference/imported_content/*

@@ -148,15 +148,15 @@ if (isGuide() || isSupport() || isReference()){
         }
 
         if(sidebar) {
-            var paddingTop = parseFloat(window.getComputedStyle(sidebar).getPropertyValue('padding-top'))
-            if(sidebar.getBoundingClientRect().top < -paddingTop) {
-                sidebar.firstElementChild.classList.add("fixed-top");
-                // sidebar.firstElementChild.style.top = "0px";
-                if(sidebar.getBoundingClientRect().bottom < window.innerHeight)
-                    sidebar.firstElementChild.style.top = (sidebar.getBoundingClientRect().bottom - window.innerHeight) + "px";
+            if(sidebar.getBoundingClientRect().top < 0) {
+                sidebar.firstElementChild.classList.add('fixed-top');
+                sidebar.firstElementChild.style.top = (sidebar.getBoundingClientRect().bottom < window.innerHeight + 64)
+                  ? (sidebar.getBoundingClientRect().bottom - window.innerHeight) + 'px'
+                  : '';
             }
-            else
-                sidebar.firstElementChild.classList.remove("fixed-top");
+            else {
+                sidebar.firstElementChild.classList.remove('fixed-top');
+            }
         }
     });
 }
