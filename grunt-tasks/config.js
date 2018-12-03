@@ -157,7 +157,7 @@ module.exports = {
       folder: 'torque-js',
       path: '/torque-js',
       data: '/_data',
-      branch: 'developer-center',
+      branch: 'update-examples',
       tag: '',
       version: '' // empty if current
     },
