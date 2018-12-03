@@ -28,6 +28,9 @@ module.exports = {
                 var versions = VERSION_REGEX.exec(fileName);
                 return versions ? versions[0] : config['carto-vl'].tag;
             }
+        },{
+            pattern: '<link rel="stylesheet" type="text/css" href="../../style.css">',
+            replacement: '<link href="https://carto.com/developers/carto-vl/examples/maps/style.css" rel="stylesheet">'
         }]
     }
 }
