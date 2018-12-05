@@ -12,7 +12,7 @@ module.exports = {
     }],
     options: {
         replacements: [{
-            pattern: '%VERSION%',
+            pattern: '%CURRENT_VERSION%',
             replacement: '<%= config["carto-js"].tag %>'
         }]
     }
