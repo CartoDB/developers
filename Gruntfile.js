@@ -255,6 +255,7 @@ module.exports = function (grunt) {
     'shell:cartojs-doc',
     'copy:cartojs-copy',
     'string-replace:cartojs-guides',
+    'string-replace:cartojs-reference',
     'string-replace:cartojs-examples',
     'copy:cartojs-maps',
     'clean:cartojs-postclone'
