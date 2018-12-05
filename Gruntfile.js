@@ -210,7 +210,7 @@ module.exports = function (grunt) {
       'cartovl-guides': require('./grunt-tasks/carto-vl/string-replace-guides'),
       'cartovl-examples': require('./grunt-tasks/carto-vl/string-replace-examples'),
 
-      'cartojs-guides': require('./grunt-tasks/carto-js/string-replace-guides'),
+      'cartojs': require('./grunt-tasks/carto-js/string-replace'),
       'cartojs-examples': require('./grunt-tasks/carto-js/string-replace-examples'),
 
       'cartojsv3-dist': require('./grunt-tasks/carto-js/v3/string-replace-dist'),
@@ -265,7 +265,7 @@ module.exports = function (grunt) {
     'shell:cartojs-gitclone',
     'shell:cartojs-doc',
     'copy:cartojs-copy',
-    'string-replace:cartojs-guides',
+    'string-replace:cartojs',
     'string-replace:cartojs-examples',
     'copy:cartojs-maps',
     'clean:cartojs-postclone'
