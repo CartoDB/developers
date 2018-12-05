@@ -9,6 +9,11 @@ module.exports = {
 		cwd: 'cartodb.js/docs/guides',
 		src: '**/*.html',
 		dest: '<%= config.app %>/carto-js/_includes/guides/imported_content/'
+    },{
+        expand: true,
+		cwd: 'cartodb.js/docs/reference',
+		src: '**/*.md',
+		dest: '<%= config.app %>/carto-js/_includes/reference/imported_content/'
     }],
     options: {
         replacements: [{
