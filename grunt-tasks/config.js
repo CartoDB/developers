@@ -10,7 +10,7 @@ module.exports = {
       repo: 'git://github.com/CartoDB/carto.js.git',
       path: '/carto-js',
       data: '/_data',
-      branch: '2182-update-guides',
+      branch: '',
       tag: 'v4.1.8'
     },
     /* carto-js v3 config */
