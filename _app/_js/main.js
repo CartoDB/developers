@@ -105,7 +105,7 @@ $(document).ready(function () {
 
     //Init Hangar Alpha Fixed Navbar
     new Hangar.NavbarFixed({
-        el: $('.js-stickyBar')[0],
+        el: $('.js-subNavbar--fixed')[0],
         $header: $('.js-Header')[0],
         after: true
     })

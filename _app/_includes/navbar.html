@@ -6,24 +6,4 @@
 {% endif %}
 
 {%include hangaralpha/navbar.html%}
-{%include secondary_navbar.html%}
-
-
-<nav class="Navbar Navbar-DC Navbar--onlyFixed {{navbarClasses}}">
-  <div class="{% if page.url == '/'' %}grid container{%endif%}">
-    <div class="Navbar-inner {% if page.url == '/'' %}grid-cell grid-cell--col12{%endif%} u-relative Navbar-height--44">
-      <div class="stickyBar-left">
-          {% unless tech_info.icon_path == empty %}
-            <a href="{{ site.baseurl }}/{{tech_info.slug }}"><img src="{{tech_info.icon_path | prepend: site.baseurl}}" class="u-rspace--12"></a>
-          {% endunless %}
-          <div class="stickyBar-left--inner">
-            <a href="{{ site.baseurl }}/{{tech_info.slug }}" class="title is-subtitle is-colored u-noUnderline">{{tech_info.header_title}}</a>
-            {% if tech_info.sub_navbar %}
-              {% include tab-navigation.html textSize="is-small" tech=include.tech%}
-            {% endif %}
-          </div>
-      </div>
-      {% include navbar_rightSide.html %}
-    </div>
-  </div>
-</nav>
+{%include hangaralpha/secondary-navbar.html subnavbarElement=site.data._data.subnavbar searchUrl="/developers/search/" searchText="Find anything (like import data…"%}
