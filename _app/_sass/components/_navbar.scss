@@ -18,10 +18,89 @@
   z-index: 1;
 }
 
-.Navbar--onlyFixed{
-  display: none;
+.Navbar-DC{
+  // display: none;
   &.Navbar--fixed{
     display: block;
+  }
+
+  &.Navbar--secondary {
+    border-top: 1px solid #979797;
+    padding-top: 4px;
+    padding-bottom: 4px;
+    z-index: 1;
+  }
+
+  &.is-active .Logo--positive {	
+    display: none;	
+  }	
+  &.Navbar.Navbar--fixed.is-active .Logo--negative {	
+    display: block;  	
+  }	
+  &.Navbar.Navbar--fixed.is-active {	
+    background: #fff;	
+    max-width: 100vw;	
+    margin: 0;	
+    padding-left: 16px;	
+    padding-right: 16px;	
+    border-bottom: 1px solid #eee;	
+    .Navbar-header{	
+      display: none;	
+    }	
+  }
+  &.Navbar--fixed {	
+    border-bottom: 0;	
+    transition: background-color 0.3s ease;	
+  }
+  .search-box{	
+    width: 0px;	
+    padding: 10px 10px 10px 10px;	
+    background-color: rgba(0, 0, 0, 0);	
+    color: #fff;	
+    transition: width 500ms;	
+    border: 0;	
+    cursor: pointer;	
+    &:focus {	
+      background-color: rgba(0, 0, 0, 0.24);	
+      width: 500px;	
+      border: 0;	
+      cursor: unset;	
+    }	
+    &:hover {	
+      border: 0;	
+    }	
+  }	
+  .secondary-navbar-search-box{	
+    width: 220px;	
+    padding: 8px 27px 8px 12px;	
+    &::placeholder {	
+      color: $typo3;	
+      opacity: 1;	
+    }	
+  }	
+  &.Navbar.Navbar--fixed.is-active {	
+    .search-box{	
+      background: #fff;	
+      color: #2e3c43;	
+      &:focus {	
+        border: 1px solid #EEEEEE;	
+        border-radius: 4px;	
+      }	
+    }	
+  }
+  .focus-hide-with-animation{	
+    transform: scale(0, 0);	
+    pointer-events: none;	
+  }
+
+  /* to fix in hangar */
+  .Navbar-list {
+    padding-right: 40px;
+
+    &> li:last-child {	
+      position: absolute;	
+      right: 0;	
+    }
   }
 }
 
@@ -59,7 +138,7 @@
 .Navbar .Navbar-list {
   > li {
     transition: all 400ms;
-    line-height: 22px;
+    line-height: 16px;
   }
 }
 

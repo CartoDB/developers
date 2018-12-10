@@ -13,6 +13,17 @@
     <script src="{{site.baseurl}}/js/vendor/perfect-scrollbar-min.js"></script>
     <!-- endbuild -->
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lunr.js/2.1.6/lunr.min.js"></script>
+    <script src="{{ site.baseurl }}/search/search-index.js"></script>
+    <script src="{{ site.baseurl }}/search/search.js"></script>
+
+    <header class="header js-Header is-bgBaseGrey">
+      {% include navbar.html %}
+    </header>
+
+    {{ content }}
+
+    {% include footer.html %}
 
     <!-- build:js(.tmp) {{ site.baseurl }}/js/hangaralpha.js -->
     <script src="{{ site.baseurl }}/js/hangaralpha/hangaralpha.min.js"></script>
@@ -28,19 +39,6 @@
     <script src="{{ site.baseurl }}/js/utils/modals.js"></script>
     <script src="{{ site.baseurl }}/js/utils/tabs.js"></script>
     <!-- endbuild -->
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/lunr.js/2.1.6/lunr.min.js"></script>
-    <script src="{{ site.baseurl }}/search/search-index.js"></script>
-    <script src="{{ site.baseurl }}/search/search.js"></script>
-
-    <header class="header js-Header is-bgBaseGrey">
-      {% include navbar.html %}
-    </header>
-
-    {{ content }}
-
-    {% include footer.html %}
-
   </body>
 
 </html>

@@ -1,9 +1,115 @@
-{% assign navbarClasses = "u-wideMargin grid-cell grid-cell--col8 js-Navbar js-stickyBar"%}
+{% assign navbarClasses = "u-wideMargin grid-cell grid-cell--col8 js-Navbar js-subNavbar--fixed js-stickyBar"%}
 {%if page.url == '/' %}
   {% assign navbarClasses = ""%}
 {% elsif page.url == '/search/' %}
-  {% assign navbarClasses = "u-wideMargin grid-cell grid-cell--col8"%}
+  {% assign navbarClasses = "u-wideMargin grid-cell grid-cell--col8 js-Navbar"%}
 {% endif %}
 
-{%include hangaralpha/navbar.html%}
-{%include hangaralpha/secondary-navbar.html subnavbarElement=site.data._data.subnavbar searchUrl="/developers/search/" searchText="Find anything (like import data…"%}
+{%if page.url == '/' %}
+  {%include hangaralpha/navbar.html%}
+  <div class="desktopTablet">
+    {%include hangaralpha/secondary-navbar.html subnavbarElement=site.data._data.subnavbar searchUrl="/developers/search/" searchText="Find anything (like import data…"%}
+  </div>
+{% else %}
+  <div class="u-height--72">
+    <nav class="Navbar Navbar-DC {{navbarClasses}}">
+      <div class="{% if page.url == '/'' %}grid container{%endif%}">	
+        <div class="Navbar-inner {% if page.url == '/'' %}grid-cell grid-cell--col12{%endif%} u-relative Navbar-height--44">
+          <div class="Navbar-header">
+            <a class="Logo js-Navbar-logo u-rspace--40" href="/">
+              <div class="Logo--negative">
+                <img src="{{site.baseurl}}/img/logo-carto.svg" class="u-rspace--4">
+              </div>
+              <div class="Logo--positive">
+                {% include hangaralpha/logos/logo_carto_positive.svg %}
+              </div>
+            </a>
+          </div>
+          <div class="stickyBar-left">
+              {% unless tech_info.icon_path == empty %}
+                <a href="{{ site.baseurl }}/{{tech_info.slug }}"><img src="{{tech_info.icon_path | prepend: site.baseurl}}" class="u-rspace--12"></a>
+              {% endunless %}
+              <div class="stickyBar-left--inner">
+                <a href="{{ site.baseurl }}/{{tech_info.slug }}" class="title is-subtitle is-colored u-noUnderline">{{tech_info.header_title}}</a>
+                {% if tech_info.sub_navbar %}
+                  {% include tab-navigation.html textSize="is-small" tech=include.tech%}
+                {% endif %}
+              </div>
+          </div>
+          <div class="mobile js-Navbar-button Navbar-buttonMenu">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          {% include navbar_rightSide.html %}
+        </div>
+      </div>
+    </nav>
+  </div>
+{%endif%}
+<div class="mobile-menu">
+  <ul class="NavbarMobile-collapse Navbar--scroll--vertical">	
+      <li class="Navbar-item">	
+        <h4 class="Navbar-link u-vspace--12 title u-negative">Fundamentals</h4>	
+        <div class="Navbar-item NavbarMobile-list">	
+          <ul class="NavbarMobile--tabletList">	
+            {% for item in site.data.fundamentals._data.sidebar %}	
+              {% assign order = item.filename | split: "-" | first %}	
+              {% assign item_slug = item.filename | remove: order | remove_first : "-"| remove: '.md' %}	
+              {% assign item_name = item_slug | replace: '-', ' ' | capitalize %}	
+              <li class="Navbar-subitem">	
+                <a class="Navbar-link {% if page.url contains item.slug %}is-active{% endif %}" href="{{site.baseurl}}/fundamentals/{{ item_slug }}/">	
+                  <span class="text is-small">{{ item_name }}</span>	
+                </a>	
+              </li>	
+            {% endfor %}	
+          </ul>	
+        </div>	
+      </li>	
+      <li class="Navbar-item">	
+        <h4 class="Navbar-link u-vspace--24 title u-negative">Docs</h4>	
+          {% assign technologieGrouped = site.data._data.technologies | group_by: "section" | sort: "name", "first" | reverse%}	
+          {% for section in technologieGrouped %}	
+            {%unless section.name == "none" %}	
+                {% if section.name != '' %}	
+                  <h5 class="title is-small is-txtTypo2 u-vspace--8">	
+                    <span>{{section.name}}</span>	
+                  </h5>	
+                {% endif %}	
+              {%assign items = section.items | sort: "priority", "last" %}	
+              <ul class="NavbarMobile--tabletList NavbarMobile--tabletListOption">	
+                {% for element in items %}	
+                  <li class="Navbar-subitem">	
+                    <a href="{{ element.slug | append: '/' | prepend: '/' | prepend: site.baseurl}}" class="Navbar-link {% if page.url contains element.slug %}is-active{% endif %}">	
+                      <span class="text is-small">{{ element.overview_name }}</span>	
+                    </a>	
+                  </li>	
+                {% endfor %}	
+              </ul>	
+            {%endunless%}	
+          {% endfor %}	
+      </li>
+  </ul>	
+</div>
+
+{% comment %}
+<!-- <nav class="Navbar Navbar-DC Navbar--onlyFixed {{navbarClasses}}">
+  <div class="{% if page.url == '/'' %}grid container{%endif%}">
+    <div class="Navbar-inner {% if page.url == '/'' %}grid-cell grid-cell--col12{%endif%} u-relative Navbar-height--44">
+      <div class="stickyBar-left">
+          {% unless tech_info.icon_path == empty %}
+            <a href="{{ site.baseurl }}/{{tech_info.slug }}"><img src="{{tech_info.icon_path | prepend: site.baseurl}}" class="u-rspace--12"></a>
+          {% endunless %}
+          <div class="stickyBar-left--inner">
+            <a href="{{ site.baseurl }}/{{tech_info.slug }}" class="title is-subtitle is-colored u-noUnderline">{{tech_info.header_title}}</a>
+            {% if tech_info.sub_navbar %}
+              {% include tab-navigation.html textSize="is-small" tech=include.tech%}
+            {% endif %}
+          </div>
+      </div>
+      {% include navbar_rightSide.html %}
+    </div>
+  </div>
+</nav> -->
+{% endcomment %}
