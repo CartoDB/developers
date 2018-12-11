@@ -1,5 +1,6 @@
 <div class="Navbar-buttonMenu desktopTablet--flex">
     <ul class="Navbar-list Navbar--show-animation User-element--hide js-User--showConnected">
+      <li class="Navbar-item js-hide-on-focus hide-fixed"><a class="title is-small Navbar-link is-regular" href="{{site.baseurl}}/"><span>Developers</span></a></li>
       <li class="Navbar-item Dropdown js-Dropdown js-hide-on-focus">
         <a href="{{site.baseurl}}/fundamentals/getting-started/" class="Navbar-link title {% if page.url contains '/fundamentals/' %}is-bold{% else %}is-regular{% endif %} is-small js-Dropdown-target">
           Fundamentals
@@ -19,17 +20,31 @@
         </div>
       </li>
 
-      <li class="Navbar-item Dropdown js-Dropdown js-hide-on-focus">
-        <a href="{{site.baseurl}}/" class="Navbar-link title is-regular is-small js-Dropdown-target">
-          Docs
-          <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-            <polygon id="Chevron" fill="#FFFFFF" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon>
-          </svg>
-        </a>
-        {% include dropdown_technology.html %}
-      </li>
-
-      <li class="Navbar-item js-hide-on-focus"><a class="title is-small Navbar-link is-regular js-user-information" data-addBaselink="your_apps"><span>Your API Key</span></a></li>
+      {% assign technologyGrouped = site.data._data.technologies | group_by: "section" | sort: "name", "first" | reverse%}
+      {% for section in technologyGrouped %}
+        {% unless section.name == "none" %}
+          <li class="Navbar-item Dropdown js-Dropdown js-hide-on-focus">
+            <a href="{{site.baseurl}}/fundamentals/getting-started/" class="Navbar-link title {% if page.url contains '/fundamentals/' %}is-bold{% else %}is-regular{% endif %} is-small js-Dropdown-target">
+              {% if section.name == "" %}
+                Other
+              {% else %}
+                {{section.name}}
+              {% endif %}
+              <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"> <polygon id="Chevron" fill="#FFFFFF" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon> </svg>
+            </a>
+            <div class="Dropdown-inner js-Dropdown-inner">
+              {%assign items = section.items | sort: "priority", "last" %}
+              <ul>
+                {% for element in items %}
+                  <li class="Dropdown-item">
+                    <a class="Dropdown-link text is-small u-linkDocsGreen {% if page.url contains element.slug %}is-active{% endif %}" href="{{ element.slug | append: '/' | prepend: '/' | prepend: site.baseurl}}">{{ element.overview_name }}</a>
+                  </li>
+                {% endfor %}
+              </ul>
+            </div>
+          </li>
+        {% endunless %}
+      {% endfor %}
 
       <li class="u-relative">
         {% include user-information.html %}
@@ -42,6 +57,7 @@
       </li>
   </ul>
   <ul class="Navbar-list Navbar--show-animation User-element--hide js-User--hideConnected">
+    <li class="Navbar-item js-hide-on-focus hide-fixed"><a class="title is-small Navbar-link is-regular" href="{{site.baseurl}}/"><span>Developers</span></a></li>
     <li class="Navbar-item Dropdown js-Dropdown js-hide-on-focus">
       <a href="{{site.baseurl}}/fundamentals/getting-started/" class="Navbar-link title {% if page.url contains '/fundamentals/' %}is-bold{% else %}is-regular{% endif %} is-small js-Dropdown-target">
         Fundamentals
@@ -61,15 +77,31 @@
       </div>
     </li>
 
-    <li class="Navbar-item Dropdown js-Dropdown js-hide-on-focus">
-      <a href="{{site.baseurl}}/" class="Navbar-link title is-regular is-small js-Dropdown-target">
-        Docs
-        <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-          <polygon id="Chevron" fill="#FFFFFF" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon>
-        </svg>
-      </a>
-      {% include dropdown_technology.html %}
-    </li>
+    {% assign technologyGrouped = site.data._data.technologies | group_by: "section" | sort: "name", "first" | reverse%}
+    {% for section in technologyGrouped %}
+      {% unless section.name == "none" %}
+        <li class="Navbar-item Dropdown js-Dropdown js-hide-on-focus">
+          <a href="{{site.baseurl}}/fundamentals/getting-started/" class="Navbar-link title {% if page.url contains '/fundamentals/' %}is-bold{% else %}is-regular{% endif %} is-small js-Dropdown-target">
+            {% if section.name == "" %}
+              Other
+            {% else %}
+              {{section.name}}
+            {% endif %}
+            <svg class="Navbar-icon js-navbarCaret" width="7px" height="5px" viewBox="0 0 7 5" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"> <polygon id="Chevron" fill="#FFFFFF" fill-rule="nonzero" points="1.07650484 0.292893219 0.292893219 1.12132035 3.29289323 4.29289322 6.29289322 1.12132034 5.50928159 0.292893219 3.29289323 2.63603897"></polygon> </svg>
+          </a>
+          <div class="Dropdown-inner js-Dropdown-inner">
+            {%assign items = section.items | sort: "priority", "last" %}
+            <ul>
+              {% for element in items %}
+                <li class="Dropdown-item">
+                  <a class="Dropdown-link text is-small u-linkDocsGreen {% if page.url contains element.slug %}is-active{% endif %}" href="{{ element.slug | append: '/' | prepend: '/' | prepend: site.baseurl}}">{{ element.overview_name }}</a>
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+        </li>
+      {% endunless %}
+    {% endfor %}
 
     <!-- <li class="js-hide-on-focus"><a class="title is-small Navbar-link is-regular" href="{{site.baseurl}}/fundamentals/authorization/#managing-your-api-keys"><span>Request API Key</span></a></li> -->
     <li>

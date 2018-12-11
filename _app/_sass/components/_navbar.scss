@@ -62,7 +62,7 @@
     cursor: pointer;	
     &:focus {	
       background-color: rgba(0, 0, 0, 0.24);	
-      width: 500px;	
+      width: 300px;	
       border: 0;	
       cursor: unset;	
     }	
@@ -101,6 +101,17 @@
       position: absolute;	
       right: 0;	
     }
+  }
+}
+
+.Dropdown--right {
+  right: 0;
+  transform: translateX(30px);
+  &:before {
+    transform: translateX(143px);
+  }
+  &:after {
+    transform: translateX(145px);
   }
 }
 
