@@ -26,7 +26,9 @@
           <li class="Navbar-item Dropdown js-Dropdown js-hide-on-focus">
             <a href="{{site.baseurl}}/fundamentals/getting-started/" class="Navbar-link title {% if page.url contains '/fundamentals/' %}is-bold{% else %}is-regular{% endif %} is-small js-Dropdown-target">
               {% if section.name == "" %}
-                Other
+                Others
+              {% elsif section.name == "API" %}
+                APIs
               {% else %}
                 {{section.name}}
               {% endif %}
@@ -83,7 +85,9 @@
         <li class="Navbar-item Dropdown js-Dropdown js-hide-on-focus">
           <a href="{{site.baseurl}}/fundamentals/getting-started/" class="Navbar-link title {% if page.url contains '/fundamentals/' %}is-bold{% else %}is-regular{% endif %} is-small js-Dropdown-target">
             {% if section.name == "" %}
-              Other
+              Others
+            {% elsif section.name == "API" %}
+              APIs
             {% else %}
               {{section.name}}
             {% endif %}
