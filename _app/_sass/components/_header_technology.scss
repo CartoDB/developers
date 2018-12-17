@@ -15,22 +15,6 @@
   }
 }
 
-.breadcrumbTechnology-item {
-  display: flex;
-  align-items: center;
-  padding-bottom: 8px;
-  &:after {
-    content: '/';
-    display: block;
-    margin: 0 8px;
-  }
-  &:last-child {
-    &:after {
-      display: none;
-    }
-  }
-}
-
 .stickyBar-left{
   display: none;
   .Navbar--fixed &{
@@ -41,6 +25,12 @@
     .stickyBar-list > li:last-child {
       position: static;
     }
+  }
+}
+
+.hide-fixed {
+  .Navbar--fixed &{
+    display: none;
   }
 }
 

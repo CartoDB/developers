@@ -40,6 +40,11 @@ plugins:
 
 data_dir: /
 
+exclude:
+  - node_modules
+  - _app/hangaralpha
+  - hangaralpha
+
 authapi_docs: '/developers/auth-api'
 cartojs_docs: '/developers/carto-js'
 dataobservatory_docs: '/developers/data-observatory'

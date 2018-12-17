@@ -24,6 +24,7 @@ _app/*/_data/sidebar_support.yml
 _app/*/_data/sidebar_reference.yml
 _app/*/_includes/*/imported_content/*
 _app/*/_includes/imported_content/*
+_app/hangaralpha/
 !_app/fundamentals/_includes/imported_content/*
 _app/auth-api/reference/*.yaml
 _app/import-api/reference/*.yaml

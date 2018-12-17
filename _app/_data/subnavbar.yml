@@ -1,0 +1,51 @@
+- name: "Developers"
+  isLink: true
+  url: /developers/
+- name: Fundamentals
+  dropdownElements:
+    - name: "Getting started"
+      url: /developers/getting-started/
+    - name: "Components"
+      url: /developers/components/
+    - name: "Authorization"
+      url: /developers/authorization/
+    - name: "Flavors"
+      url: /developers/flavors/
+    - name: "Limits"
+      url: /developers/limits/
+- name: Libraries
+  dropdownElements:
+    - name: "CARTO.js"
+      url: /developers/carto-js/
+    - name: "CARTO VL"
+      url: /developers/carto-vl/
+    - name: "Airship"
+      url: /developers/airship/
+    - name: "Python SDK"
+      url: /developers/python-sdk/
+    - name: "CARTOframes"
+      url: /developers/cartoframes/
+    - name: "Torque.js"
+      url: /developers/torque-js/
+    - name: "Mobile SDK"
+      url: /developers/mobile-sdk/
+- name: APIs
+  dropdownElements:
+    - name: "Auth API"
+      url: /developers/auth-api/
+    - name: "Import API"
+      url: /developers/import-api/
+    - name: "SQL API"
+      url: /developers/sql-api/
+    - name: "Data Services API"
+      url: /developers/data-services-api/
+    - name: "Maps API"
+      url: /developers/maps-api/
+- name: Others
+  dropdownElements:
+    - name: "Data Observatory"
+      url: /developers/data-observatory/
+    - name: "Styling"
+      url: /developers/styling/
+    - name: "On-Premises"
+      url: /developers/on-premises/
