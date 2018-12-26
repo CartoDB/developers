@@ -5,8 +5,8 @@
     This example can not be properly rendered in browsers not compatible with ES6.
   </div>
   <div class="example-map">
-    <iframe id="example-{{ include.title | format_hash }}-{{include.type}}-iframe" class="custom-lazy-loading" src=""
-      width="100%" height="600" frameBorder="0" data-src="{{site.baseurl}}/{{tech}}/examples/maps/{{ include.file }}"></iframe>
+    <iframe id="example-{{ include.title | format_hash }}-{{include.type}}-iframe" class="no-lazy-loader" src="" width="100%"
+      height="600" frameBorder="0" data-src="{{site.baseurl}}/{{tech}}/examples/maps/{{ include.file }}"></iframe>
     <a class="js-buttons-template" target="_blank" href="{{ tech_info.repository_examples }}{{tech_info.tag}}/examples/{{include.file}}"></a>
     </a>
   </div>
