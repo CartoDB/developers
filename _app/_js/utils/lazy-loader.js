@@ -18,7 +18,7 @@ function getIframes() {
     var iframes = Array.from(document.getElementsByTagName("iframe"));
     // Exclude iframes which have their own 'lazy-loading' logic (eg. in 'examples' pages)
     iframes = iframes.filter(function (iframe) {
-        var dontApplyLazyLoad = iframe.classList.contains('custom-lazy-loading');
+        var dontApplyLazyLoad = iframe.classList.contains('no-lazy-loader');
         return !dontApplyLazyLoad;
     });
     return iframes;
