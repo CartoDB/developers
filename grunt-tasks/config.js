@@ -47,7 +47,7 @@ module.exports = {
       folder: 'carto-vl',
       path: '/carto-vl',
       data: '/_data',
-      branch: 'add-legend-widget-examples', //11
+      branch: 'add-legend-widget-examples', //12
       cdnURL: 'https://libs.cartocdn.com/carto-vl/%CDN%/carto-vl.min.js',
       cdn: 'branches/add-legend-widget-examples', // 'branches/my-branch-name' | 'v1.2.3' | leave empty
       tag: 'v1.0.0', // v0.10.0
