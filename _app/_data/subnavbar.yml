@@ -4,15 +4,15 @@
 - name: Fundamentals
   dropdownElements:
     - name: "Getting started"
-      url: /developers/getting-started/
+      url: /developers/fundamentals/getting-started/
     - name: "Components"
-      url: /developers/components/
+      url: /developers/fundamentals/components/
     - name: "Authorization"
-      url: /developers/authorization/
+      url: /developers/fundamentals/authorization/
     - name: "Flavors"
-      url: /developers/flavors/
+      url: /developers/fundamentals/flavors/
     - name: "Limits"
-      url: /developers/limits/
+      url: /developers/fundamentals/limits/
 - name: Libraries
   dropdownElements:
     - name: "CARTO.js"
