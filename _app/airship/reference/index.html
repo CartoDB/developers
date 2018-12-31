@@ -3,12 +3,13 @@ layout: reference-airship
 permalink: '/airship/reference/'
 title: "Airship - Reference API"
 ---
-<iframe id="catalog" src="{{site.baseurl}}/airship/reference/imported_content/catalog/" width="100%" height="100%" frameborder="0"></iframe>
+<iframe id="catalog" class="no-lazy-loader" src="{{site.baseurl}}/airship/reference/imported_content/catalog/" width="100%"
+  height="100%" frameborder="0"></iframe>
 
 <script>
   var catalogBaseUrl = '{{site.baseurl}}/airship/reference/imported_content/catalog/';
 
-  function getUrlFromCatalog (url) {
+  function getUrlFromCatalog(url) {
     var catalogIdx = url.indexOf('#');
     if (catalogIdx > -1) {
       var relativeUrl = url.slice(catalogIdx);
@@ -27,7 +28,7 @@ title: "Airship - Reference API"
     }
   });
 
-  function setIFrameURL (url) {
+  function setIFrameURL(url) {
     var iframeEl = document.getElementById('catalog');
     iframeEl.setAttribute('src', url);
   }
@@ -36,8 +37,8 @@ title: "Airship - Reference API"
     var currentUrl = window.location.href;
     var hashIdx = currentUrl.indexOf('#');
     if (hashIdx > -1) {
-       var catalogUrl = currentUrl.slice(hashIdx);
-       setIFrameURL(catalogBaseUrl + catalogUrl);
+      var catalogUrl = currentUrl.slice(hashIdx);
+      setIFrameURL(catalogBaseUrl + catalogUrl);
     }
   };
 

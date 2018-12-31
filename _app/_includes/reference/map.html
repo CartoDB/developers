@@ -1,23 +1,24 @@
-{% assign tech = site.data | get_tech: page.path %} 
+{% assign tech = site.data | get_tech: page.path %}
 {% assign tech_info = site.data._data.technologies | where_exp: "t", "t.slug == tech" | first %}
 <div id="example-{{ include.title | format_hash }}-{{include.type}}" class="js-examples grid-cell grid-cell--col12 u-tspace--32 u-lspace--0--tablet u-lspace--32 u-rspace--0--tablet u-rspace--32 u-vspace--0--tablet u-vspace--32">
   <div class="example-note Content-note u-vspace--24 u-tspace--24" style="display: none;">
     This example can not be properly rendered in browsers not compatible with ES6.
   </div>
   <div class="example-map">
-    <iframe id="example-{{ include.title | format_hash }}-{{include.type}}-iframe" src="" width="100%" height="600" frameBorder="0" data-src="{{site.baseurl}}/{{tech}}/examples/maps/{{ include.file }}"></iframe>
+    <iframe id="example-{{ include.title | format_hash }}-{{include.type}}-iframe" class="no-lazy-loader" src="" width="100%"
+      height="600" frameBorder="0" data-src="{{site.baseurl}}/{{tech}}/examples/maps/{{ include.file }}"></iframe>
     <a class="js-buttons-template" target="_blank" href="{{ tech_info.repository_examples }}{{tech_info.tag}}/examples/{{include.file}}"></a>
     </a>
   </div>
 
   <script>
-    (function() {
+    (function () {
       function checkES6() {
         try { eval('var foo = (x)=>x+1'); }
         catch (e) { return false; }
         return true;
       }
-      if(!checkES6()) {
+      if (!checkES6()) {
         document.getElementsByClassName('example-note')[0].style.display = 'block';
         document.getElementsByClassName('example-map')[0].style.display = 'none';
       }
@@ -30,7 +31,7 @@
       {% include_absolute {{tech}}/examples/maps/{{ include.file }} %}
       {% endhighlight %}
     </div>
-    
+
     <div class="example-actions clip" data-clipboard-target="#example-{{ include.title | format_hash }}-{{include.type}}-codeblock code .code">
       <span class="example-clipText title is-small is-txtWhite">{% include_absolute /img/icons/copy-icon.svg %}</span>
       {% include interactivity.html %}
