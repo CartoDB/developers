@@ -47,7 +47,7 @@ module.exports = {
       folder: 'carto-vl',
       path: '/carto-vl',
       data: '/_data',
-      branch: 'advanced-examples',//3
+      branch: 'advanced-examples',//4
       cdnURL: 'https://libs.cartocdn.com/carto-vl/%CDN%/carto-vl.min.js',
       cdn: 'branches/advanced-examples', // 'branches/my-branch-name' | 'v1.2.3' | leave empty
       tag: 'v1.0.0', // v0.10.0
