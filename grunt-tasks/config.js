@@ -41,13 +41,13 @@ module.exports = {
       tag: '',
       version: '' // empty if current
     },
-    /* carto-vl config */
+     /* carto-vl config */
     'carto-vl': {
       repo: 'git://github.com/CartoDB/carto-vl.git',
       folder: 'carto-vl',
       path: '/carto-vl',
       data: '/_data',
-      branch: 'advanced-examples',//4
+      branch: 'advanced-examples',//3
       cdnURL: 'https://libs.cartocdn.com/carto-vl/%CDN%/carto-vl.min.js',
       cdn: '', // 'branches/my-branch-name' | 'v1.2.3' | leave empty
       tag: 'v1.0.0', // v0.10.0
