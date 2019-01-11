@@ -54,7 +54,7 @@
   reference_tab: true
   examples: true
   examples_tab: true
-  repository: https://github.com/CartoDB/carto-vl/tree/v1.0.0/docs
+  repository: https://github.com/CartoDB/carto-vl/tree/v1.0.0
   section: Libraries
   priority: 3
 -
@@ -77,7 +77,7 @@
   reference_tab: true
   examples: true
   examples_tab: true
-  repository: https://github.com/CartoDB/carto-vl/tree/v0.10.0/docs
+  repository: https://github.com/CartoDB/carto-vl/tree/v0.10.0
   section: none
   priority: 2
   beta: true
@@ -101,7 +101,7 @@
   reference_tab: true
   examples: true
   examples_tab: true
-  repository: https://github.com/CartoDB/carto-vl/tree/v0.9.1/docs
+  repository: https://github.com/CartoDB/carto-vl/tree/v0.9.1
   section: none
   priority: 1
   beta: true
@@ -125,7 +125,7 @@
   reference: true
   examples_tab: true
   examples: true
-  repository: https://github.com/CartoDB/carto-vl/tree/v0.8.0/docs
+  repository: https://github.com/CartoDB/carto-vl/tree/v0.8.0
   tag: ''
   section: none
   priority: 0
