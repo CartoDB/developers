@@ -105,6 +105,7 @@
   section: none
   priority: 1
   beta: true
+  deprecated: false
 -
   parent_slug: carto-vl
   slug: carto-vl/v0.8.0
@@ -130,6 +131,7 @@
   section: none
   priority: 0
   beta: true
+  deprecated: true
 -
   parent_slug: carto-js
   slug: carto-js
