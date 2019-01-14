@@ -21,15 +21,23 @@
 
           <select id="version_selector" class="select u-auto u-lspace--12">
           {% for version in versions %}
-          {% if tech_info.slug == version.slug %}
-            <option selected value="/developers/{{version.slug}}">
-              {{version.version}}
-            </option>
-          {% else %}
-            <option value="/developers/{{version.slug}}">
-              {{version.version}}
-            </option></a>
-          {% endif %}
+            {% if version.deprecated %}
+              {% if tech_info.slug == version.slug %}
+              <option selected value="/developers/{{version.slug}}">
+                {{version.version}}
+              </option>
+              {% endif %}
+            {% else %}
+              {% if tech_info.slug == version.slug %}
+              <option selected value="/developers/{{version.slug}}">
+                {{version.version}}
+              </option>
+              {% else %}
+              <option value="/developers/{{version.slug}}">
+                {{version.version}}
+              </option></a>
+              {% endif %}
+            {% endif %}
           {% endfor %}
           </select>
 
@@ -40,6 +48,11 @@
           {% endunless %}
 
         </div>
+        {% if tech_info.deprecated %}
+        <p class="is-caption is-caption--mobile u-tspace--16 u-vspace--16">
+          <strong>This is an old and <span class="is-txtCartoRed">deprecated version</span> of {{tech_info.overview_name}}</strong>. You can <a href="/developers/{{tech_info.slug}}/support/versions/">find more information about the support and the availability of the different {{tech_info.overview_name}} versions</a>.
+        </p>
+        {% endif %}
         <p class="is-caption is-caption--mobile is-txtSoftGrey u-vspace--28 u-vspace--48">{{tech_info.header_subtitle}}</p>
       </div>
       {% if tech_info.sub_navbar %}
