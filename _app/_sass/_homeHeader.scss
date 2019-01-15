@@ -1,0 +1,69 @@
+.header-image-container {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    width: 100%;
+    .header-image {
+        position: absolute;
+        transition: all .5s cubic-bezier(0.4, 0.01, 0.165, 0.99);
+        top: 100%;
+    }
+    &.is-active {
+        .header-image {
+            transition: all 1s cubic-bezier(0.4, 0.01, 0.165, 0.99);
+            transition-delay: 0.3s;
+        }
+    }
+
+}
+.position--1 {
+    opacity: 1;
+}
+
+.position--2 {
+    opacity: 0.5;
+}
+
+.position--3 {
+    opacity: 0.25;
+}
+
+.header-carto-js--1 {
+    .is-active & {
+        top: 120px;
+    }
+}
+
+.header-carto-js--2 {
+    left: 182px;
+    .is-active & {
+        top: 0px;
+    }
+}
+
+.header-sql--1 {
+    left: 146px;
+    .is-active & {
+        top: 188px;
+    }
+}
+
+.header-sql--2 {
+    left: 223px;
+    .is-active & {
+        top: -10px;
+    }
+}
+
+.header-sql--3 {
+    left: 74px;
+    .is-active & {
+        top: 133px;
+    }
+}
+
+.header-sql--4 {
+    .is-active & {
+        top: 118px;
+    }
+}
