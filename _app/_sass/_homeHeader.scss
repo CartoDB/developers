@@ -139,9 +139,9 @@
 
 .header-sql--4 {
     .is-active & {
-        top: 118px;
+        top: 250px;
         @media (max-width: $layout-tablet) {
-            top: 20px;
+            top: 100px;
         }
     }
 }
