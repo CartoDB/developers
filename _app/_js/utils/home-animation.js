@@ -19,21 +19,29 @@ function resumeAnimation () {
     isPaused = false;
 }
 
+function getButtonIcon (element) {
+    var iconElement = element.querySelector("template");
+    var icon = null
+    if (iconElement.innerHTML)
+        icon = iconElement.innerHTML;
+    return icon;
+}
+
 function changeButton (nextElement) {
     var button = document.querySelector(".js-animation-button");
     changeButtonColor(nextElement.dataset.color, button);
     var innerTag = button.querySelector("span");
     innerTag.classList.add("hide-text");
     setTimeout(function () {
-        changeButtonText(nextElement.dataset.name, button);
+        changeButtonText(nextElement.dataset.name, getButtonIcon(nextElement), button);
         changeButtonUrl(nextElement.dataset.url, button);
         innerTag.classList.remove("hide-text");
     }, 700);
 }
 
-function changeButtonText (newText, button) {
+function changeButtonText (newText, newIcon, button) {
     var innerTag = button.querySelector("span");
-    innerTag.innerHTML = newText;
+    innerTag.innerHTML = newIcon + newText;
 }
 
 function changeButtonUrl (newUrl, button) {

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="20px" height="14px" viewBox="0 0 20 14" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 52.6 (67491) - http://www.bohemiancoding.com/sketch -->
+    <title>airship</title>
+    <desc>Created with Sketch.</desc>
+    <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="airship" transform="translate(-6.000000, -8.000000)">
+            <rect id="Rectangle" x="0" y="0" width="32" height="32" rx="4"></rect>
+            <g id="Group" transform="translate(6.666667, 9.333333)" stroke="#FFFFFF">
+                <rect id="Rectangle" fill="#2D51E7" x="3.65217391" y="6.73913047" width="7.85507247" height="5.1884058" rx="2.5942029"></rect>
+                <rect id="Rectangle" fill="#FFFFFF" x="7.63768113" y="9.04166667" width="1" height="2.5"></rect>
+                <path d="M17.4214585,9.5 C17.4214585,9.5 17.4214585,6.33333333 17.4214585,0 C15.5277387,0.527777778 13.7692846,1.45138889 12.1460962,2.77083333 C9.7113136,4.75 13.3634875,8.70833333 17.4214585,9.5 Z" id="Path" fill="#2D51E7"></path>
+                <path d="M8.115942,8.70833333 C11.2535597,8.70833333 14.7704679,7.38888887 18.6666667,4.75 C14.7704679,1.84722222 11.2535597,0.395833333 8.115942,0.395833333 C3.40951547,0.395833333 0,2.12664744 0,4.75 C0,7.37335253 3.40951547,8.70833333 8.115942,8.70833333 Z" id="Path" fill="#2D51E7"></path>
+            </g>
+        </g>
+    </g>
+</svg>
