@@ -1,3 +1,9 @@
+.animation-container {
+    @media (max-width: $layout-tablet) {
+        height: 170px;
+    }
+}
+
 .header-image-container {
     position: absolute;
     top: 0;
@@ -15,7 +21,6 @@
             transition-delay: 0.3s;
         }
     }
-
 }
 .position--1 {
     opacity: 1;
@@ -32,6 +37,9 @@
 .header-carto-js--1 {
     .is-active & {
         top: 120px;
+        @media (max-width: $layout-tablet) {
+            top: 60px;
+        }
     }
 }
 
@@ -40,6 +48,9 @@
     .is-active & {
         top: 0px;
     }
+    @media (max-width: $layout-tablet) {
+        left: 130px;
+    }
 }
 
 .header-carto-vl--1 {
@@ -47,11 +58,17 @@
     .is-active & {
         top: 0px;
     }
+    @media (max-width: $layout-tablet) {
+        left: 130px;
+    }
 }
 
 .header-carto-vl--2 {
     .is-active & {
         top: 120px;
+        @media (max-width: $layout-tablet) {
+            top: 60px;
+        }
     }
 }
 
@@ -66,6 +83,9 @@
     left: 290px;
     .is-active & {
         top: 92px;
+    }
+    @media (max-width: $layout-tablet) {
+        left: 160px;
     }
 }
 
@@ -88,6 +108,9 @@
     .is-active & {
         top: 56px;
     }
+    @media (max-width: $layout-tablet) {
+        top: 170px;
+    }
 }
 
 .header-sql--1 {
@@ -101,6 +124,9 @@
     left: 223px;
     .is-active & {
         top: -10px;
+        @media (max-width: $layout-tablet) {
+            top: 85px;
+        }
     }
 }
 
@@ -114,6 +140,9 @@
 .header-sql--4 {
     .is-active & {
         top: 118px;
+        @media (max-width: $layout-tablet) {
+            top: 20px;
+        }
     }
 }
 
