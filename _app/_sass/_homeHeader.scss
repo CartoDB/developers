@@ -125,7 +125,7 @@
     .is-active & {
         top: -10px;
         @media (max-width: $layout-tablet) {
-            top: 85px;
+            top: 0px;
         }
     }
 }
@@ -150,7 +150,7 @@
     position: absolute;
     width: 220px;
     right: 100%;
-    bottom: 80px;
+    bottom: 64px;
     text-align: left;
     transition: all 1.5s cubic-bezier(0.4, 0.01, 0.165, 0.99);
     span {
