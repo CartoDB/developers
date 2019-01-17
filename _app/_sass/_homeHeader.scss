@@ -3,6 +3,7 @@
     top: 0;
     height: 100%;
     width: 100%;
+    pointer-events: none;
     .header-image {
         position: absolute;
         transition: all .5s cubic-bezier(0.4, 0.01, 0.165, 0.99);
@@ -10,7 +11,7 @@
     }
     &.is-active {
         .header-image {
-            transition: all 1s cubic-bezier(0.4, 0.01, 0.165, 0.99);
+            transition: all 0.7s cubic-bezier(0.4, 0.01, 0.165, 0.99);
             transition-delay: 0.3s;
         }
     }
@@ -41,6 +42,54 @@
     }
 }
 
+.header-carto-vl--1 {
+    left: 187px;
+    .is-active & {
+        top: 0px;
+    }
+}
+
+.header-carto-vl--2 {
+    .is-active & {
+        top: 120px;
+    }
+}
+
+.header-airship--1 {
+    left: 64px;
+    .is-active & {
+        top: 40px;
+    }
+}
+
+.header-airship--2 {
+    left: 290px;
+    .is-active & {
+        top: 92px;
+    }
+}
+
+.header-airship--3 {
+    left: 0px;
+    .is-active & {
+        top: 0px;
+    }
+}
+
+.header-airship--4 {
+    left: 83px;
+    .is-active & {
+        top: 327px;
+    }
+}
+
+.header-airship--5 {
+    left: 315px;
+    .is-active & {
+        top: 56px;
+    }
+}
+
 .header-sql--1 {
     left: 146px;
     .is-active & {
@@ -65,5 +114,23 @@
 .header-sql--4 {
     .is-active & {
         top: 118px;
+    }
+}
+
+.animation-button {
+    position: absolute;
+    width: 220px;
+    right: 100%;
+    bottom: 80px;
+    text-align: left;
+    transition: all 1.5s cubic-bezier(0.4, 0.01, 0.165, 0.99);
+    span {
+        position: relative;
+        opacity: 1;
+        transition: all 0.5s linear;
+        &.hide-text {
+            opacity: 0.05;
+            // transition: all 0.5s linear;
+        }
     }
 }

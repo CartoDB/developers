@@ -1,12 +1,47 @@
 var animationContainer = document.querySelector(".js-animation-container");
 var animationTimer = null;
+var isPaused = false;
 
-console.log("Here");
+var button = document.querySelector(".js-animation-button");
+
+button.addEventListener("mouseenter", pauseAnimation);
+button.addEventListener("mouseleave", resumeAnimation);
 
 if (animationContainer) {
-    console.log("Starts timer");
     startAnimation();
-    // var animationElements = animationContainer.querySelectorAll(".js-animation-element");
+}
+
+function pauseAnimation () {
+    isPaused = true;
+}
+
+function resumeAnimation () {
+    isPaused = false;
+}
+
+function changeButton (nextElement) {
+    var button = document.querySelector(".js-animation-button");
+    changeButtonColor(nextElement.dataset.color, button);
+    var innerTag = button.querySelector("span");
+    innerTag.classList.add("hide-text");
+    setTimeout(function () {
+        changeButtonText(nextElement.dataset.name, button);
+        changeButtonUrl(nextElement.dataset.url, button);
+        innerTag.classList.remove("hide-text");
+    }, 700);
+}
+
+function changeButtonText (newText, button) {
+    var innerTag = button.querySelector("span");
+    innerTag.innerHTML = newText;
+}
+
+function changeButtonUrl (newUrl, button) {
+    button.href = newUrl;
+}
+
+function changeButtonColor (newColor, button) {
+    button.style.backgroundColor = newColor;
 }
 
 function startAnimation () {
@@ -14,12 +49,16 @@ function startAnimation () {
 }
 
 function nextPresentation () {
-    console.log("Next!");
-    var activeElement = animationContainer.querySelector(".js-animation-element.is-active");
-    var nextElement = activeElement.nextElementSibling;
-    if (!nextElement) {
-        nextElement = animationContainer.firstElementChild;
+    console.log(isPaused);
+    if (!isPaused) {
+        var activeElement = animationContainer.querySelector(".js-animation-element.is-active");
+        var nextElement = activeElement.nextElementSibling;
+        if (!nextElement) {
+            nextElement = animationContainer.firstElementChild;
+        }
+        activeElement.classList.remove("is-active");
+        nextElement.classList.add("is-active");
+
+        changeButton(nextElement)
     }
-    activeElement.classList.remove("is-active");
-    nextElement.classList.add("is-active");
 }
