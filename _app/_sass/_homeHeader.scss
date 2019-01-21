@@ -1,0 +1,170 @@
+.animation-container {
+    @media (max-width: $layout-tablet) {
+        height: 170px;
+    }
+}
+
+.header-image-container {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    width: 100%;
+    pointer-events: none;
+    .header-image {
+        position: absolute;
+        transition: all .5s cubic-bezier(0.4, 0.01, 0.165, 0.99);
+        top: 100%;
+    }
+    &.is-active {
+        .header-image {
+            transition: all 0.7s cubic-bezier(0.4, 0.01, 0.165, 0.99);
+            transition-delay: 0.3s;
+        }
+    }
+}
+.position--1 {
+    opacity: 1;
+}
+
+.position--2 {
+    opacity: 0.5;
+}
+
+.position--3 {
+    opacity: 0.25;
+}
+
+.header-carto-js--1 {
+    .is-active & {
+        top: 120px;
+        @media (max-width: $layout-tablet) {
+            top: 60px;
+        }
+    }
+}
+
+.header-carto-js--2 {
+    left: 182px;
+    .is-active & {
+        top: 0px;
+    }
+    @media (max-width: $layout-tablet) {
+        left: 130px;
+    }
+}
+
+.header-carto-vl--1 {
+    left: 187px;
+    .is-active & {
+        top: 0px;
+    }
+    @media (max-width: $layout-tablet) {
+        left: 130px;
+    }
+}
+
+.header-carto-vl--2 {
+    .is-active & {
+        top: 120px;
+        @media (max-width: $layout-tablet) {
+            top: 60px;
+        }
+    }
+}
+
+.header-airship--1 {
+    left: 64px;
+    .is-active & {
+        top: 40px;
+    }
+}
+
+.header-airship--2 {
+    left: 290px;
+    .is-active & {
+        top: 92px;
+    }
+    @media (max-width: $layout-tablet) {
+        left: 160px;
+    }
+}
+
+.header-airship--3 {
+    left: 0px;
+    .is-active & {
+        top: 0px;
+    }
+}
+
+.header-airship--4 {
+    left: 83px;
+    .is-active & {
+        top: 327px;
+    }
+}
+
+.header-airship--5 {
+    left: 315px;
+    .is-active & {
+        top: 56px;
+    }
+    @media (max-width: $layout-tablet) {
+        top: 170px;
+    }
+}
+
+.header-sql--1 {
+    left: 146px;
+    .is-active & {
+        top: 188px;
+    }
+}
+
+.header-sql--2 {
+    left: 223px;
+    .is-active & {
+        top: -10px;
+        @media (max-width: $layout-tablet) {
+            top: 0px;
+        }
+    }
+}
+
+.header-sql--3 {
+    left: 74px;
+    .is-active & {
+        top: 133px;
+    }
+}
+
+.header-sql--4 {
+    .is-active & {
+        top: 250px;
+        @media (max-width: $layout-tablet) {
+            top: 100px;
+        }
+    }
+}
+
+.animation-button {
+    position: absolute;
+    width: 220px;
+    right: 100%;
+    bottom: 64px;
+    text-align: left;
+    transition: all 1.5s cubic-bezier(0.4, 0.01, 0.165, 0.99);
+    span {
+        display: flex;
+        position: relative;
+        align-items: center;
+        opacity: 1;
+        transition: all 0.5s linear;
+        svg {
+            margin-right: 8px;
+        }
+        &.hide-text {
+            opacity: 0.05;
+            // transition: all 0.5s linear;
+        }
+    }
+}

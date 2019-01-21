@@ -1,4 +1,7 @@
 module.exports = {
+	options: {
+        interval: 1000
+	},
 	babel: {
 		files: ['<%= config.app %>/_js/**/*.js'],
 		tasks: ['copy:dist','babel:dist']
@@ -20,7 +23,7 @@ module.exports = {
 		tasks: ['shell:development', 'concurrent:server', 'postcss']
 	},
 	sass: {
-		files: ['<%= config.app %>/_scss/{,*/}*.scss'],
+		files: ['<%= config.app %>/_sass/{,*/}*.scss'],
 		tasks: ['copy:dist', 'sass']
 	}
 }
