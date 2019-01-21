@@ -54,7 +54,7 @@ importapi_docs: '/developers/import-api'
 airship_docs: '/developers/airship'
 mapsapi_docs: '/developers/maps-api'
 mobilesdk_docs: '/developers/mobile-sdk'
-pythonsdk_docs: '/developers/mobile-sdk'
+pythonsdk_docs: '/developers/python-sdk'
 sqlapi_docs: /developers/sql-api
 torque_docs: '/developers/torque-js'
 cartovl_docs: '/developers/carto-vl'
