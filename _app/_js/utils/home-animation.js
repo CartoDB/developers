@@ -4,8 +4,10 @@ var isPaused = false;
 
 var button = document.querySelector(".js-animation-button");
 
-button.addEventListener("mouseenter", pauseAnimation);
-button.addEventListener("mouseleave", resumeAnimation);
+if (button) {
+    button.addEventListener("mouseenter", pauseAnimation);
+    button.addEventListener("mouseleave", resumeAnimation);
+}
 
 if (animationContainer) {
     startAnimation();
@@ -57,7 +59,6 @@ function startAnimation () {
 }
 
 function nextPresentation () {
-    console.log(isPaused);
     if (!isPaused) {
         var activeElement = animationContainer.querySelector(".js-animation-element.is-active");
         var nextElement = activeElement.nextElementSibling;
