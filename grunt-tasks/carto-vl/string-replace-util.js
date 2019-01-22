@@ -15,7 +15,7 @@ function replaceExamplesCSS() {
   var version = versionFromPath(fileName) || config['carto-vl'].tag;
   var versionPrefix = version ? version + '/' : '';
 
-  return "<link href='https://carto.com/developers/carto-vl/" + versionPrefix + "examples/maps/style.css' rel='stylesheet'>";
+  return '<link href="https://carto.com/developers/carto-vl/' + versionPrefix + 'examples/maps/style.css" rel="stylesheet">';
 }
 
 

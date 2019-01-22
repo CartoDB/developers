@@ -41,9 +41,7 @@ function _replaceJsVersion() {
     } else {
         var fileName = arguments[5]; // <<
         cdnVersion = utilString.versionFromPath(fileName) || config['carto-vl'].tag;
-        console.log('fileName: ', fileName, ' & cdnVersion: ', cdnVersion);
-
     }
 
-    return "<script src='" + config['carto-vl'].cdnURL.replace('%CDN%', cdnVersion) + "'></script>";
+    return '<script src="' + config['carto-vl'].cdnURL.replace('%CDN%', cdnVersion) + '"></script>';
 }
