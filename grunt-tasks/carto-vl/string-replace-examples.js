@@ -1,4 +1,5 @@
 var config = require('../config');
+var utilString = require('./string-replace-util');
 
 var files = [{
     expand: true,
@@ -8,7 +9,7 @@ var files = [{
 }];
 
 config['carto-vl'].releases.forEach(function (version) {
-	files.push({
+    files.push({
         expand: true,
         cwd: 'cartovl-repos/' + version + '/examples',
         src: '**/*.html',
@@ -17,31 +18,29 @@ config['carto-vl'].releases.forEach(function (version) {
 });
 
 module.exports = {
-	files: files,
+    files: files,
     options: {
         replacements: [{
             pattern: /<script src=("|')[\.\.\/]*dist\/carto-vl[\.min]*\.js("|')><\/script>/g,
-            replacement: _replaceVersion
+            replacement: _replaceJsVersion
         }, {
             pattern: /<link\shref=("|')[\.\.\/]*style\.css("|')\srel=("|')stylesheet("|')>/g,
-            replacement: '<link href="https://carto.com/developers/carto-vl/examples/maps/style.css" rel="stylesheet">'
+            replacement: utilString.replaceExamplesCSS
         }, {
             pattern: /<link\srel=("|')stylesheet("|')\stype=("|')text\/css("|')\shref=("|')[\.\.\/]*style\.css("|')>/g,
-            replacement: '<link href="https://carto.com/developers/carto-vl/examples/maps/style.css" rel="stylesheet">'
+            replacement: utilString.replaceExamplesCSS
         }]
     }
 }
 
-function _replaceVersion () {
+function _replaceJsVersion() {
     var cdnVersion = '';
+
     if (config['carto-vl'].cdn) {
         cdnVersion = config['carto-vl'].cdn;
     } else {
-        var VERSION_REGEX = /\bv?(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-[\da-z-]+(?:\.[\da-z-]+)*)?(?:\+[\da-z-]+(?:\.[\da-z-]+)*)?\b/ig;
-        var fileName = arguments[3];
-        var versions = VERSION_REGEX.exec(fileName);
-    
-        cdnVersion = versions ? versions[0] : config['carto-vl'].tag;
+        var fileName = arguments[5]; // <<
+        cdnVersion = utilString.versionFromPath(fileName) || config['carto-vl'].tag;
     }
 
     return '<script src="' + config['carto-vl'].cdnURL.replace('%CDN%', cdnVersion) + '"></script>';
