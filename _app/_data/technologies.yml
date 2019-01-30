@@ -355,9 +355,8 @@
   slug: on-premises
   overview_name: On-Premises
   overview_text:
-    - CARTO can be installed on your own server, or set of servers. You can do this using either the Community or the Enterprise editions.
-    - CARTO's On-Premises Enterprise edition is created regularly by freezing specific versions of our Open Source [CARTO components]({{site.baseurl}}/fundamentals/components/), testing them thoroughly and wrapping them around an installer that simplifies the installation and upgrade processes for CentOS or Red Hat Enterprise Linux (RHEL). It also includes enterprise-level support from our engineers.
-    - To understand the fundamentals of CARTO On-Premises, [read the guides]({{site.baseurl}}/on-premises/guides/). Also, find the different [support options]({{site.baseurl}}/on-premises/support/) than can help you run CARTO On-Premises in your infrastructure.
+    - CARTO On-Premises allows you to run CARTO on your own infrastructure, including behind a firewall. This means that you can run the CARTO APIs and Builder on a specific server or virtual private cloud.
+    - CARTO On-Premises supports the latest CARTO vector map technology, including CARTO VL, for fast rendering and high customizability. CARTO's On-Premises Enterprise includes enterprise-level support from our engineers.  
   icon_path: '/img/icons/on-premises.svg'
   header_title: On-Premises
   header_subtitle: CARTO can be installed on a local server, or set of servers, either directly or using our commercial installer.
