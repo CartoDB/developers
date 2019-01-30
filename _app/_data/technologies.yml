@@ -359,7 +359,7 @@
     - CARTO On-Premises supports the latest CARTO vector map technology, including CARTO VL, for fast rendering and high customizability. CARTO's On-Premises Enterprise includes enterprise-level support from our engineers.  
   icon_path: '/img/icons/on-premises.svg'
   header_title: On-Premises
-  header_subtitle: CARTO can be installed on a local server, or set of servers, either directly or using our commercial installer.
+  header_subtitle: CARTO On-Premises allows you to run CARTO on your own infrastructure, including behind a firewall.
   sub_navbar: true
   overview: true
   guide: true
