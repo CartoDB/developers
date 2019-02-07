@@ -7,7 +7,7 @@ module.exports = {
   }],
   options: {
     replacements: [{
-      pattern: /%BRANCH%/g,
+      pattern: /%REDOC_BRANCH%/g,
       replacement: '<%= config["redoc"].branch %>'
     }]
   }
