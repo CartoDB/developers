@@ -185,5 +185,8 @@ module.exports = {
     data: '/_data',
     branch: '',
     version: '' // empty if current
+  },
+  'redoc': {
+    branch: 'custom-carto'
   }
 }

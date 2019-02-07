@@ -224,7 +224,12 @@ module.exports = function (grunt) {
 
       'airship-reference': require('./grunt-tasks/airship/string-replace-reference'),
       'airship-guides': require('./grunt-tasks/airship/string-replace-guides'),
-      'airship-examples': require('./grunt-tasks/airship/string-replace-examples')
+      'airship-examples': require('./grunt-tasks/airship/string-replace-examples'),
+
+      'auth-api-reference': require('./grunt-tasks/auth-api/string-replace-reference'),
+      'import-api-reference': require('./grunt-tasks/import-api/string-replace-reference'),
+      'maps-api-reference': require('./grunt-tasks/maps-api/string-replace-reference'),
+      'sql-api-reference': require('./grunt-tasks/sql-api/string-replace-reference')
     },
 
     useminPrepare: require('./grunt-tasks/main/useminPrepare'),
@@ -293,6 +298,7 @@ module.exports = function (grunt) {
 /* AUTHAPI TASK ROUTINE */
   grunt.registerTask('authapidoc', [
     'clean:authapi-preclone',
+    'string-replace:auth-api-reference',
     'copy:authapi-copy'
   ])
 
@@ -315,6 +321,7 @@ module.exports = function (grunt) {
 /* IMPORT API TASK ROUTINE */
   grunt.registerTask('importapidoc', [
     'clean:importapi-preclone',
+    'string-replace:import-api-reference',
     'copy:importapi-copy'
   ])
 
@@ -322,6 +329,7 @@ module.exports = function (grunt) {
   grunt.registerTask('mapsapidoc', [
     'clean:mapsapi-preclone',
     'shell:mapsapi-gitclone',
+    'string-replace:maps-api-reference',
     'copy:mapsapi-copy',
     'clean:mapsapi-postclone'
   ])
@@ -396,6 +404,7 @@ grunt.registerTask('airshipdoc', [
   grunt.registerTask('sqlapidoc', [
     'clean:sqlapi-preclone',
     'shell:sqlapi-gitclone',
+    'string-replace:sql-api-reference',
     'copy:sqlapi-copy',
     'clean:sqlapi-postclone'
   ])
