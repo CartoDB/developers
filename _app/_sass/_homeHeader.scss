@@ -1,3 +1,7 @@
+.header-inner {
+    overflow: hidden;
+}
+
 .animation-container {
     @media (max-width: $layout-tablet) {
         height: 170px;
