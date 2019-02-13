@@ -10,7 +10,7 @@ module.exports = {
     repo: 'git://github.com/CartoDB/carto.js.git',
     path: '/carto-js',
     data: '/_data',
-    branch: '',
+    branch: 'inigomedina-patch-api-key',
     tag: 'v4.1.10'
   },
   /* carto-js v3 config */
