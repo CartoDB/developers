@@ -10,8 +10,8 @@ module.exports = {
     repo: 'git://github.com/CartoDB/carto.js.git',
     path: '/carto-js',
     data: '/_data',
-    branch: '',
-    tag: 'v4.1.11'
+    branch: 'piechart-example',
+    // tag: 'v4.1.11'
   },
   /* carto-js v3 config */
   'carto-js-v3': {
