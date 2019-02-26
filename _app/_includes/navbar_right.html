@@ -29,7 +29,7 @@
             {% assign elements = section.items | sort: 'priority', 'last' %}
             {% assign element_names = section.items | map: 'slug' %}
 
-            <a href="" class="Navbar-link title is-regular is-small js-Dropdown-target">
+            <a class="Navbar-link title is-regular is-small js-Dropdown-target u-cursor--default">
               {% if section.name == "" %}
                 Others
               {% elsif section.name == "API" %}
@@ -92,7 +92,7 @@
           {% assign elements = section.items | sort: 'priority', 'last' %}
           {% assign element_names = section.items | map: 'slug' %}
 
-          <a href="" class="Navbar-link title {% if element_names contains current_slug %}is-bold{% else %}is-regular{% endif %} is-small js-Dropdown-target">
+          <a class="Navbar-link title {% if element_names contains current_slug %}is-bold{% else %}is-regular{% endif %} is-small js-Dropdown-target u-cursor--default">
             {% if section.name == "" %}
               Others
             {% elsif section.name == "API" %}
