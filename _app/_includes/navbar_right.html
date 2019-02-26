@@ -24,7 +24,7 @@
       {% for section in technologyGrouped %}
         {% unless section.name == "none" %}
           <li class="Navbar-item Dropdown js-Dropdown js-hide-on-focus">
-            <a href="{{site.baseurl}}/fundamentals/getting-started/" class="Navbar-link title {% if page.url contains '/fundamentals/' %}is-bold{% else %}is-regular{% endif %} is-small js-Dropdown-target">
+            <a href="" class="Navbar-link title is-regular is-small js-Dropdown-target">
               {% if section.name == "" %}
                 Others
               {% elsif section.name == "API" %}
@@ -37,11 +37,13 @@
             <div class="Dropdown-inner js-Dropdown-inner">
               {% assign items = section.items | sort: "priority", "last" %}
               <ul>
-                {% for element in items %}
+              {% for element in items %}
+                {% assign current_page = site.baseurl | append: page.url %}
+                {% assign full_slug = '/developers/' | append: element.slug %}
                   <li class="Dropdown-item">
-                    <a class="Dropdown-link text is-small u-linkDocsGreen {% if page.url contains element.slug %}is-active{% endif %}" href="{{ element.slug | append: '/' | prepend: '/' | prepend: site.baseurl}}">{{ element.overview_name }}</a>
+                    <a class="Dropdown-link text is-small u-linkDocsGreen {% if current_page contains full_slug %}is-active{% endif %}" href="{{ element.slug | append: '/' | prepend: '/' | prepend: site.baseurl}}">{{ element.overview_name }}</a>
                   </li>
-                {% endfor %}
+              {% endfor %}
               </ul>
             </div>
           </li>
@@ -83,7 +85,7 @@
     {% for section in technologyGrouped %}
       {% unless section.name == "none" %}
         <li class="Navbar-item Dropdown js-Dropdown js-hide-on-focus">
-          <a href="{{site.baseurl}}/fundamentals/getting-started/" class="Navbar-link title {% if page.url contains '/fundamentals/' %}is-bold{% else %}is-regular{% endif %} is-small js-Dropdown-target">
+          <a href="" class="Navbar-link title is-regular is-small js-Dropdown-target">
             {% if section.name == "" %}
               Others
             {% elsif section.name == "API" %}
@@ -109,7 +111,6 @@
       {% endunless %}
     {% endfor %}
 
-    <!-- <li class="js-hide-on-focus"><a class="title is-small Navbar-link is-regular" href="{{site.baseurl}}/fundamentals/authorization/#managing-your-api-keys"><span>Request API Key</span></a></li> -->
     <li>
       <form action="/developers/search" method="get" class="search-form">
         <input type="text" name="query" class="input search-box" placeholder="Search in developers" >
