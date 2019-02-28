@@ -28,7 +28,7 @@ module.exports = {
     folder: 'cartodb',
     path: '/auth-api',
     data: '/_data',
-    branch: 'developer-center',
+    branch: '537developers-update-default-branch',
     tag: '',
     version: '' // empty if current
   },
@@ -88,7 +88,7 @@ module.exports = {
     folder: 'import-api',
     path: '/import-api',
     data: '/_data',
-    branch: 'developer-center',
+    branch: '537developers-update-default-branch',
     tag: '',
     version: '' // empty if current
   },
@@ -167,7 +167,7 @@ module.exports = {
     folder: 'styling',
     path: '/styling',
     data: '/_data',
-    branch: 'developer-center',
+    branch: '537developers-update-default-branch',
     version: '' // empty if current
   },
   'turbocarto': {
