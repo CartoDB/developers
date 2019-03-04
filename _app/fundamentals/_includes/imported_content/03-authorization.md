@@ -26,7 +26,7 @@ If you are already a CARTO Engine user, you can manage your API keys through the
 
 API keys are managed from your user profile.
 
-![How to get your API keys dashboard]({{site.baseurl}}/img/api-keys.gif)
+![How to get your API keys dashboard]({{site.baseurl}}/img/api-keys.png)
 
 This is an example of how the authorization dashboard looks like in Builder.
 
