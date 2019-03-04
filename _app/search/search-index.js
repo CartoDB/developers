@@ -40,8 +40,8 @@ layout: null
             {%- assign sectionUrlName = file.location | get_guide_slug_filename -%}
             {%- assign title = sectionUrlName | split: "/" | last | replace: '-', ' ' -%}
             {
-                "content":{{file_content | liquify | markdownify | strip_html | strip_newlines | jsonify}},
-                "description": {{file_content | liquify | first_paragraph_content | markdownify | strip_html | strip_newlines | jsonify }},
+                "content":{{file_content | markdownify | strip_html | strip_newlines | jsonify}},
+                "description": {{file_content | first_paragraph_content | markdownify | strip_html | strip_newlines | jsonify }},
                 "technology":"{{slug}}",
                 "techName":"{{techName}}",
                 "title":"{{title}}",
