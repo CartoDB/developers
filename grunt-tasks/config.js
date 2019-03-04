@@ -15,13 +15,13 @@ module.exports = {
   },
   /* carto-js v3 config */
   'carto-js-v3': {
-     repo: 'git://github.com/CartoDB/carto.js.git',
-     path: '/carto-js/v3',
-     data: '/_data',
-     branch: 'v3',
-     tag: '',
-     version: 'v3'
-   },
+    repo: 'git://github.com/CartoDB/carto.js.git',
+    path: '/carto-js/v3',
+    data: '/_data',
+    branch: 'v3',
+    tag: '',
+    version: 'v3'
+  },
   /* auth-api config */
   'auth-api': {
     repo: 'git://github.com/CartoDB/cartodb.git',
@@ -63,7 +63,7 @@ module.exports = {
     tag: 'v1.0.3',
     libVersion: 'v1.0.3'
   },
-   /* data-observatory config */
+  /* data-observatory config */
   'data-observatory': {
     repo: 'git://github.com/CartoDB/observatory-extension.git',
     folder: 'data-observatory',
