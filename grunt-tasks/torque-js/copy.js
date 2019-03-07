@@ -31,7 +31,7 @@ module.exports = {
 		dest: '<%= config.app %>/data-services-api/img/'
     },{
 		expand: true,
-		cwd: 'torquejs-repo/examples',
+		cwd: 'torquejs-repo/docs/examples',
 		src: '**/*.json',
 		dest: '<%= config.app %>/torque-js/_data/'
     }]
