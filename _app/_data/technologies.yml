@@ -13,7 +13,7 @@
   support: true
   reference_tab: true
   examples: false
-  repository: https://github.com/CartoDB/cartodb/tree/developer-center/docs/auth-api
+  repository: https://github.com/CartoDB/cartodb/tree/master/doc/developer-center/auth-api
   section: API
   priority: 1
 -
@@ -312,7 +312,7 @@
   support: true
   reference_tab: true
   examples: false
-  repository: https://github.com/CartoDB/cartodb/tree/developer-center/docs/import-api
+  repository: https://github.com/CartoDB/cartodb/tree/master/doc/developer-center/import-api
   section: API
   priority: 2
 -
