@@ -294,7 +294,7 @@
   support: true
   reference_tab: true
   examples: false
-  repository: https://github.com/CartoDB/dataservices-api/tree/developer-center/docs
+  repository: https://github.com/CartoDB/dataservices-api/tree/development/docs/developer-center
   section: API
   priority: 4
 -
@@ -330,7 +330,7 @@
   support: true
   reference_tab: true
   examples: false
-  repository: https://github.com/CartoDB/Windshaft-cartodb/tree/developer-center/docs
+  repository: https://github.com/CartoDB/Windshaft-cartodb/tree/master/docs
   section: API
   priority: 5
 -
@@ -420,7 +420,7 @@
   support: true
   reference_tab: true
   examples: false
-  repository: https://github.com/CartoDB/CartoDB-SQL-API/tree/developer-center/docs
+  repository: https://github.com/CartoDB/CartoDB-SQL-API/tree/master/docs
   section: API
   priority: 3
 -

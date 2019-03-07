@@ -78,7 +78,7 @@ module.exports = {
     folder: 'data-services-api',
     path: '/data-services-api',
     data: '/_data',
-    branch: 'developer-center',
+    branch: 'development',
     tag: '',
     version: '' // empty if current
   },
@@ -98,7 +98,7 @@ module.exports = {
     folder: 'maps-api',
     path: '/maps-api',
     data: '/_data',
-    branch: 'developer-center',
+    branch: 'master',
     tag: '',
     version: '' // empty if current
   },
@@ -147,7 +147,7 @@ module.exports = {
     folder: 'sql-api',
     path: '/sql-api',
     data: '/_data',
-    branch: 'developer-center',
+    branch: 'master',
     tag: '',
     version: '' // empty if current
   },
@@ -175,7 +175,7 @@ module.exports = {
     folder: 'styling',
     path: '/styling',
     data: '/_data',
-    branch: 'developer-center',
+    branch: 'master',
     version: '' // empty if current
   },
   'cartocolors': {
