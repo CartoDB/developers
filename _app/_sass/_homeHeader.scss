@@ -156,13 +156,13 @@
     right: 100%;
     bottom: 64px;
     text-align: left;
-    transition: all 1.5s cubic-bezier(0.4, 0.01, 0.165, 0.99);
+    transition: background-color 1.5s cubic-bezier(0.4, 0.01, 0.165, 0.99);
     span {
         display: flex;
         position: relative;
         align-items: center;
         opacity: 1;
-        transition: all 0.5s linear;
+        transition: opacity 0.5s linear;
         svg {
             margin-right: 8px;
         }
