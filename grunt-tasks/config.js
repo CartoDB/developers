@@ -108,7 +108,7 @@ module.exports = {
     folder: 'mobile-sdk',
     path: '/mobile-sdk',
     data: '/_data',
-    branch: '537developers-update-default-branch',
+    branch: 'master',
     tag: '',
     version: '' // empty if current
   },
