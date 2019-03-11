@@ -10,7 +10,6 @@
 
 .Navbar-inner {
   justify-content: space-between;
-  align-items: center;
 }
 
 
@@ -19,7 +18,7 @@
 }
 
 .Navbar-DC{
-  // display: none;
+
   &.Navbar--fixed{
     display: block;
   }

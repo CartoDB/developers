@@ -1,9 +1,9 @@
 module.exports = {
-	files: [{
-        dot: true,
-        src: [
-            'onpremise-repo',
-            'test-onpremise.tar.gz',
-        ]
-    }]
+  files: [{
+    dot: true,
+    src: [
+      'onpremise-repo',
+      'test-onpremise.tar.gz',
+    ]
+  }]
 }

@@ -15,20 +15,20 @@ module.exports = {
   },
   /* carto-js v3 config */
   'carto-js-v3': {
-     repo: 'git://github.com/CartoDB/carto.js.git',
-     path: '/carto-js/v3',
-     data: '/_data',
-     branch: 'v3',
-     tag: '',
-     version: 'v3'
-   },
+    repo: 'git://github.com/CartoDB/carto.js.git',
+    path: '/carto-js/v3',
+    data: '/_data',
+    branch: 'v3',
+    tag: '',
+    version: 'v3'
+  },
   /* auth-api config */
   'auth-api': {
     repo: 'git://github.com/CartoDB/cartodb.git',
     folder: 'cartodb',
     path: '/auth-api',
     data: '/_data',
-    branch: 'developer-center',
+    branch: 'master',
     tag: '',
     version: '' // empty if current
   },
@@ -37,7 +37,7 @@ module.exports = {
     repo: 'git://github.com/CartoDB/cartoframes.git',
     path: '/cartoframes',
     data: '/_data',
-    branch: 'documentation',
+    branch: 'master',
     tag: '',
     version: '' // empty if current
   },
@@ -63,7 +63,7 @@ module.exports = {
     tag: 'v1.0.3',
     libVersion: 'v1.0.3'
   },
-   /* data-observatory config */
+  /* data-observatory config */
   'data-observatory': {
     repo: 'git://github.com/CartoDB/observatory-extension.git',
     folder: 'data-observatory',
@@ -78,7 +78,7 @@ module.exports = {
     folder: 'data-services-api',
     path: '/data-services-api',
     data: '/_data',
-    branch: 'developer-center',
+    branch: 'development',
     tag: '',
     version: '' // empty if current
   },
@@ -88,7 +88,7 @@ module.exports = {
     folder: 'import-api',
     path: '/import-api',
     data: '/_data',
-    branch: 'developer-center',
+    branch: 'master',
     tag: '',
     version: '' // empty if current
   },
@@ -98,7 +98,7 @@ module.exports = {
     folder: 'maps-api',
     path: '/maps-api',
     data: '/_data',
-    branch: 'developer-center',
+    branch: 'master',
     tag: '',
     version: '' // empty if current
   },
@@ -108,7 +108,7 @@ module.exports = {
     folder: 'mobile-sdk',
     path: '/mobile-sdk',
     data: '/_data',
-    branch: 'doc-refactor-tabs',
+    branch: '537developers-update-default-branch',
     tag: '',
     version: '' // empty if current
   },
@@ -147,7 +147,7 @@ module.exports = {
     folder: 'sql-api',
     path: '/sql-api',
     data: '/_data',
-    branch: 'developer-center',
+    branch: 'master',
     tag: '',
     version: '' // empty if current
   },
@@ -157,7 +157,7 @@ module.exports = {
     folder: 'torque-js',
     path: '/torque-js',
     data: '/_data',
-    branch: 'developer-center',
+    branch: 'master',
     tag: '',
     version: '' // empty if current
   },
@@ -167,7 +167,7 @@ module.exports = {
     folder: 'styling',
     path: '/styling',
     data: '/_data',
-    branch: 'developer-center',
+    branch: 'master',
     version: '' // empty if current
   },
   'turbocarto': {
@@ -175,7 +175,7 @@ module.exports = {
     folder: 'styling',
     path: '/styling',
     data: '/_data',
-    branch: 'developer-center',
+    branch: 'master',
     version: '' // empty if current
   },
   'cartocolors': {

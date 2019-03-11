@@ -6,12 +6,7 @@ title: "CARTOframes - Reference API"
 
 <div class="grid grid-wrapper">
   <!-- SIDEBAR -->
-    {% assign tech = site.data | get_tech: page.path %}
-    {% assign sidebar_data = site.data['cartoframes']._data.sidebar_reference %}
-    {% assign section = "reference"%}
-
-    {% include sidebar_reference.html sidebar_data=sidebar_data section=section tech=tech%}
-
+  <div class="grid-cell grid-cell--col2 sidebar desktopTablet is-bgSoftGrey js-sidebar"></div>
   <!-- CONTENT -->
   <div class="grid-cell grid-cell--noPadding grid-cell--col8 content-guide grid-cell--col12--tablet">
     <div class="container container--dc">
