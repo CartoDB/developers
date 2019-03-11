@@ -452,6 +452,6 @@
   support: true
   reference_tab: true
   examples_tab: true
-  repository: https://github.com/CartoDB/torque/tree/developer-center/docs
+  repository: https://github.com/CartoDB/torque/tree/master/docs
   section: Libraries
   priority: 6
