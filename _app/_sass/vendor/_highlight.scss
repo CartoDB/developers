@@ -1,25 +1,27 @@
 /* ROUGIFY --------------------------------------*/
-pre {
-  tab-size: 0
+pre.highlight {
+  padding: 0;
 }
-pre span {
-  @include is-caption();
+
+figure.highlight > pre {
+  padding: 0;
 }
-.highlight table td { padding: 5px; }
-.highlight table pre { margin: 0; }
+
 .highlight {
   background-color: #2E3C43;
   margin: 24px 0;
-  padding: 16px;
   border-radius: 2px;
   color: $white;
-  pre {
-    margin: 0;
-    border: none;
-    padding: 0;
-    tab-size: 0;
-  }
 }
+
+.highlighter-rouge {
+  margin: 24px 0;
+}
+
+.rouge-code pre{
+  padding-left: 0
+}
+
 .content-guide{
   .highlighter-rouge {
     @media (max-width: $layout-tablet) {
@@ -28,10 +30,15 @@ pre span {
   }
 }
 
+.highlight .code pre,
+.highlight .rouge-code pre {
+  white-space: pre;
+  padding-left: 0;
+}
+
 
 .highlight .gl {
   color: $guides-grey;
-  // background-color: #4e5d62;
   background-color: #2E3C43;
 }
 .highlight .c, .highlight .cd, .highlight .cm, .highlight .c1, .highlight .cs {
@@ -45,7 +52,6 @@ pre span {
 }
 .highlight .err {
   color: #fefeec;
-  // background-color: #cc0000;
 }
 .highlight .gr {
   color: #fefeec;
@@ -257,6 +263,6 @@ pre span {
   font-weight: bold;
 }
 
-.highlight .c, .highlight .c1, .highlight .cs,  {
+.highlight .c, .highlight .c1, .highlight .cs {
   color: $h-grey;
 }
