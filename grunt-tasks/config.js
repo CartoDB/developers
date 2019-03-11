@@ -28,7 +28,7 @@ module.exports = {
     folder: 'cartodb',
     path: '/auth-api',
     data: '/_data',
-    branch: '537developers-update-default-branch',
+    branch: 'master',
     tag: '',
     version: '' // empty if current
   },
@@ -88,7 +88,7 @@ module.exports = {
     folder: 'import-api',
     path: '/import-api',
     data: '/_data',
-    branch: '537developers-update-default-branch',
+    branch: 'master',
     tag: '',
     version: '' // empty if current
   },
@@ -108,7 +108,7 @@ module.exports = {
     folder: 'mobile-sdk',
     path: '/mobile-sdk',
     data: '/_data',
-    branch: 'doc-refactor-tabs',
+    branch: '537developers-update-default-branch',
     tag: '',
     version: '' // empty if current
   },
@@ -118,7 +118,7 @@ module.exports = {
     folder: 'on-premises',
     path: '/on-premises',
     data: '/_data',
-    branch: '537developers-update-default-branch',
+    branch: 'master',
     tag: '',
     version: '' // empty if current
   },
@@ -167,7 +167,7 @@ module.exports = {
     folder: 'styling',
     path: '/styling',
     data: '/_data',
-    branch: '537developers-update-default-branch',
+    branch: 'master',
     version: '' // empty if current
   },
   'turbocarto': {
