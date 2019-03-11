@@ -118,7 +118,7 @@ module.exports = {
     folder: 'on-premises',
     path: '/on-premises',
     data: '/_data',
-    branch: 'master',
+    branch: '537developers-update-default-branch',
     tag: '',
     version: '' // empty if current
   },
