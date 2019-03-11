@@ -348,7 +348,7 @@
   support: true
   reference_tab: true
   examples: false
-  repository: https://github.com/CartoDB/mobile-sdk/tree/doc-refactor-tabs/docs
+  repository: https://github.com/CartoDB/mobile-sdk/tree/master/docs
   section: Libraries
   priority: 7
 -
