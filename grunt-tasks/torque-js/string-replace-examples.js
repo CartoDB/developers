@@ -1,7 +1,7 @@
 module.exports = {
     files: [{
             expand: true,
-            cwd: 'torquejs-repo/examples',
+            cwd: 'torquejs-repo/docs/examples',
             src: '**/*.html',
             dest: '_app/torque-js/_includes/examples/'
         }],

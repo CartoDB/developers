@@ -1,8 +1,8 @@
 module.exports = {
-	files: [{
-        dot: true,
-        src: [
-            'CartoColor.wiki'
-        ]
-    }]
+  files: [{
+    dot: true,
+    src: [
+      'CartoColor.wiki'
+    ]
+  }]
 }

@@ -1,15 +1,15 @@
 -
-  title: An update on MVT encoders
-  description: It has rained a lot since we last wrote about MVT encoders performance.
-  permalink: 'https://carto.com/blog/inside/An-update-on-MVT-encoders/'
-  written: Written by Raúl Marín on Nov 17, 2018
+  title: State of the Art Styling in CARTO VL
+  description: We have unleashed the full potential behind WebGL by developing a fully GPU accelerated library for map making: CARTO VL.
+  permalink: 'https://carto.com/blog/state-of-the-art-styling-in-carto-vl/'
+  written: Written by David Manzanares on Feb 6, 2019
+-
+  title: Happy Birthday CARTOframes, CARTO's Python Interface
+  description: A fireside chat about CARTOframes, CARTO's Python interface, on its first birthday.
+  permalink: 'https://carto.com/blog/cartoframes-python-interface-fireside-chat/'
+  written: Written by Steve Isaac on Nov 29, 2018
 -
   title: COPY'ing with the Python SDK
   description: Are you a python developer? Have you ever implemented some python code to produce, load or process some data...
   permalink: 'https://carto.com/blog/inside/copy-python-sdk/'
   written: Written by Rafa de la Torre on Aug 23, 2018
--
-  title: Visualizing the spread of current fires with CARTO VL
-  description: Using synced data streams and CARTO VL, this map shows active fire perimeters and their growth since...
-  permalink: 'https://carto.com/blog/inside/visualizing-fires-with-vl/'
-  written: Written by Mamata Akella on Aug 16, 2018
