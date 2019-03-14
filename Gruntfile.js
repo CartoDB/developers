@@ -137,7 +137,7 @@ module.exports = function (grunt) {
 
     htmlmin: require('./grunt-tasks/main/htmlmin'),
 
-//    move: require('./grunt-tasks/python-sdk/move'),
+    //    move: require('./grunt-tasks/python-sdk/move'),
 
     postcss: require('./grunt-tasks/main/postcss'),
 
@@ -197,7 +197,7 @@ module.exports = function (grunt) {
 
 
       'pythonsdk-gitclone': require('./grunt-tasks/python-sdk/shell-gitclone'),
- //     'pythonsdk-convertformat': require('./grunt-tasks/python-sdk/shell-convertformat'),
+      //     'pythonsdk-convertformat': require('./grunt-tasks/python-sdk/shell-convertformat'),
 
       'sqlapi-gitclone': require('./grunt-tasks/sql-api/shell-gitclone'),
 
@@ -238,9 +238,9 @@ module.exports = function (grunt) {
 
     watch: require('./grunt-tasks/main/watch'),
 
-    folder_list : require('./grunt-tasks/main/folder_list')
+    folder_list: require('./grunt-tasks/main/folder_list')
 
-});
+  });
   /* CARTOFRAMES TASK ROUTINE */
   grunt.registerTask('cartoframesdoc', [
     'clean:cartoframes-preclone',
@@ -265,7 +265,7 @@ module.exports = function (grunt) {
     'clean:cartovl-postclone'
   ])
 
-/* CARTOJS TASK ROUTINE */
+  /* CARTOJS TASK ROUTINE */
   grunt.registerTask('cartojsdoc', [
     'clean:cartojs-doc',
     'shell:cartojs-gitclone',
@@ -295,14 +295,14 @@ module.exports = function (grunt) {
     'cartojsdoc',
   ]);
 
-/* AUTHAPI TASK ROUTINE */
+  /* AUTHAPI TASK ROUTINE */
   grunt.registerTask('authapidoc', [
     'clean:authapi-preclone',
     'string-replace:auth-api-reference',
     'copy:authapi-copy'
   ])
 
-/* DATA SERVICES API TASK ROUTINE */
+  /* DATA SERVICES API TASK ROUTINE */
   grunt.registerTask('dataservicesapidoc', [
     'clean:dataservicesapi-preclone',
     'shell:dataservicesapi-gitclone',
@@ -310,7 +310,7 @@ module.exports = function (grunt) {
     'clean:dataservicesapi-postclone'
   ])
 
-/* DATA OBSERVATORY TASK ROUTINE */
+  /* DATA OBSERVATORY TASK ROUTINE */
   grunt.registerTask('dataobservatorydoc', [
     'clean:dataobservatory-preclone',
     'shell:dataobservatory-gitclone',
@@ -318,14 +318,14 @@ module.exports = function (grunt) {
     'clean:dataobservatory-postclone'
   ])
 
-/* IMPORT API TASK ROUTINE */
+  /* IMPORT API TASK ROUTINE */
   grunt.registerTask('importapidoc', [
     'clean:importapi-preclone',
     'string-replace:import-api-reference',
     'copy:importapi-copy'
   ])
 
-/* MAPS API TASK ROUTINE */
+  /* MAPS API TASK ROUTINE */
   grunt.registerTask('mapsapidoc', [
     'clean:mapsapi-preclone',
     'shell:mapsapi-gitclone',
@@ -334,18 +334,18 @@ module.exports = function (grunt) {
     'clean:mapsapi-postclone'
   ])
 
-/* AIRSHIP TASK ROUTINE */
-grunt.registerTask('airshipdoc', [
-  'clean:airship-preclone',
-  'shell:airship-gitclone',
-  'copy:airship-copy',
-  'string-replace:airship-reference',
-  'string-replace:airship-guides',
-  'string-replace:airship-examples',
-  'clean:airship-postclone'
-])
+  /* AIRSHIP TASK ROUTINE */
+  grunt.registerTask('airshipdoc', [
+    'clean:airship-preclone',
+    'shell:airship-gitclone',
+    'copy:airship-copy',
+    'string-replace:airship-reference',
+    'string-replace:airship-guides',
+    'string-replace:airship-examples',
+    'clean:airship-postclone'
+  ])
 
-/* MOBILE SDK TASK ROUTINE */
+  /* MOBILE SDK TASK ROUTINE */
   grunt.registerTask('mobilesdkdoc', [
     'clean:mobilesdk-preclone',
     'shell:mobilesdk-gitclone',
@@ -353,9 +353,9 @@ grunt.registerTask('airshipdoc', [
     'clean:mobilesdk-postclone'
   ])
 
-/* ONPREMISES TASK ROUTINE */
+  /* ONPREMISES TASK ROUTINE */
   grunt.registerTask('onpremisesdoc', function (target) {
-    if (env =='development') {
+    if (env == 'development') {
       grunt.task.run([
         'clean:onpremises-preclone',
         'clean:onpremises-private-preclone',
@@ -392,7 +392,7 @@ grunt.registerTask('airshipdoc', [
     }
   })
 
-/* PYTHON SDK TASK ROUTINE */
+  /* PYTHON SDK TASK ROUTINE */
   grunt.registerTask('pythonsdkdoc', [
     'clean:pythonsdk-preclone',
     'shell:pythonsdk-gitclone',
@@ -400,7 +400,7 @@ grunt.registerTask('airshipdoc', [
     'clean:pythonsdk-postclone'
   ])
 
-/* SQL API TASK ROUTINE */
+  /* SQL API TASK ROUTINE */
   grunt.registerTask('sqlapidoc', [
     'clean:sqlapi-preclone',
     'shell:sqlapi-gitclone',
@@ -409,7 +409,7 @@ grunt.registerTask('airshipdoc', [
     'clean:sqlapi-postclone'
   ])
 
-/* STYLING TASK ROUTINE */
+  /* STYLING TASK ROUTINE */
   grunt.registerTask('stylingdoc', [
     'clean:styling-clean',
     'concat:cartocss-concat',
@@ -422,7 +422,7 @@ grunt.registerTask('airshipdoc', [
     'clean:turbocarto-postclone',
   ])
 
-/* TORQUEJS TASK ROUTINE */
+  /* TORQUEJS TASK ROUTINE */
   grunt.registerTask('torquejsdoc', [
     'clean:torquejs-preclone',
     'shell:torquejs-gitclone',
@@ -433,30 +433,30 @@ grunt.registerTask('airshipdoc', [
   ])
 
 
-/* DOCUMENTATION IMPORT TASK ROUTINE */
- grunt.registerTask('doc', [
-  'cartovldoc',
-  'cartoframesdoc',
-  'cartojsallldoc',
-  'shell:cartodb-gitclone',
-  'authapidoc',
-  'dataservicesapidoc',
-  'dataobservatorydoc',
-  'importapidoc',
-  'mapsapidoc',
-  'airshipdoc',
-  'mobilesdkdoc',
-  'onpremisesdoc',
-  'pythonsdkdoc',
-  'sqlapidoc',
-  'torquejsdoc',
-  'stylingdoc',
-  'clean:cartodb-postclone',
-  'folder_list',
+  /* DOCUMENTATION IMPORT TASK ROUTINE */
+  grunt.registerTask('doc', [
+    'cartovldoc',
+    'cartoframesdoc',
+    'cartojsallldoc',
+    'shell:cartodb-gitclone',
+    'authapidoc',
+    'dataservicesapidoc',
+    'dataobservatorydoc',
+    'importapidoc',
+    'mapsapidoc',
+    'airshipdoc',
+    'mobilesdkdoc',
+    'onpremisesdoc',
+    'pythonsdkdoc',
+    'sqlapidoc',
+    'torquejsdoc',
+    'stylingdoc',
+    'clean:cartodb-postclone',
+    'folder_list',
   ])
 
 
-/* DOCUMENTATION MAIN ROUTINE */
+  /* DOCUMENTATION MAIN ROUTINE */
   grunt.registerTask('build', [
     'doc',
     'clean:dist',
@@ -510,7 +510,7 @@ grunt.registerTask('airshipdoc', [
     'shell:npm',
     'build',
     'gh-pages'
-    ])
+  ])
 
   grunt.loadNpmTasks('grunt-move');
 }

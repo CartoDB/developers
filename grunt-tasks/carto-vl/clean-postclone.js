@@ -1,9 +1,9 @@
 module.exports = {
-    files: [{
-        dot: true,
-        src: [
-            'cartovl-repo*',
-            'test-cartovl*'
-        ]
-    }]
+  files: [{
+    dot: true,
+    src: [
+      'cartovl-repo*',
+      'test-cartovl*'
+    ]
+  }]
 }

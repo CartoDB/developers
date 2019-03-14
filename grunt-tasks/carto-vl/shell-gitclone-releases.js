@@ -9,14 +9,14 @@ var ZIP_NAME = 'test-cartovl-$tag.tar.gz';
 var FULL_DIR = MAIN_DIR + '/' + REPO_DIR_NAME;
 var TAGS = config['carto-vl'].releases.join(' ');
 var commands = {
-	CREATE_DIR: 'mkdir "' + MAIN_DIR + '";',
-	GET_ZIP_REPO: 'curl -L "' + TAG_API_URL + '" > "' + ZIP_NAME + '"',
-	EXTRACT_REPO: 'mkdir "' + FULL_DIR + '" && tar -xf "' + ZIP_NAME + '" --strip-components=1 -C "' + FULL_DIR
+  CREATE_DIR: 'mkdir "' + MAIN_DIR + '";',
+  GET_ZIP_REPO: 'curl -L "' + TAG_API_URL + '" > "' + ZIP_NAME + '"',
+  EXTRACT_REPO: 'mkdir "' + FULL_DIR + '" && tar -xf "' + ZIP_NAME + '" --strip-components=1 -C "' + FULL_DIR
 };
 
 module.exports = {
-	command: commands.CREATE_DIR +
-		'for tag in ' + TAGS + ';' +
-				'do $(' + commands.GET_ZIP_REPO + ' && ' + commands.EXTRACT_REPO + '"); ' +
-		'done;'
+  command: commands.CREATE_DIR +
+    'for tag in ' + TAGS + ';' +
+    'do $(' + commands.GET_ZIP_REPO + ' && ' + commands.EXTRACT_REPO + '"); ' +
+    'done;'
 }

@@ -1,8 +1,8 @@
 module.exports = {
-	files: [{
-	    dot: true,
-	    src: [
-	        'cartodb.js/'
-	    ]
-	}]
+  files: [{
+    dot: true,
+    src: [
+      'cartodb.js/'
+    ]
+  }]
 }
