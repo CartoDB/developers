@@ -470,6 +470,7 @@ module.exports = function (grunt) {
     'cssmin',
     'uglify',
     'filerev',
+    'htmlmin',
     'usemin'
   ])
 
