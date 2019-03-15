@@ -1,31 +1,31 @@
-<svg width="48" height="48" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
   <defs>
-    <path id="a" d="M0 0h5.91v3.27H0z"/>
-    <path id="c" d="M.22 0H3v12H.22z"/>
-    <path id="d" d="M.08 1.2L10.19.05v5.84L.08 4.7z"/>
-    <path id="f" d="M.02 1.5L13.29.24v11.32L.02 10.3z"/>
+    <path id="a" d="M0 0h5.911v3.268H0z"/>
+    <path id="c" d="M.225 0H3v12H.225z"/>
+    <path id="d" d="M.079 1.209L10.194.042v5.836L.079 4.71z"/>
+    <path id="f" d="M.019 1.5L13.295.243v11.313L.019 10.299z"/>
   </defs>
   <g fill="none" fill-rule="evenodd">
     <rect fill="#5300CC" width="48" height="48" rx="8"/>
-    <path fill="#FFF" fill-rule="nonzero" d="M22 35h1v3h-1zM19.57 33.15l.86.45-3 4.63-.86-.45zM24.57 33.6l.86-.45 3 4.63-.86.45zM22 25h2v6h-2z"/>
+    <path fill="#FFF" fill-rule="nonzero" d="M22 35h1v3h-1zM19.567 33.152l.866.446-3 4.63-.866-.445zM24.567 33.598l.866-.446 3 4.631-.866.446zM22 25h2v6h-2z"/>
     <g transform="translate(20 32)">
       <mask id="b" fill="#fff">
         <use xlink:href="#a"/>
       </mask>
-      <path fill="#FFF" mask="url(#b)" d="M0 0h5.91v2.27H0z"/>
+      <path fill="#FFF" mask="url(#b)" d="M0 0h5.911v2.268H0z"/>
     </g>
-    <use fill="#FFF" xlink:href="#c" transform="rotate(-25 41.3 -53.4)"/>
-    <g transform="rotate(-25 60.12 -8.55)">
+    <use fill="#FFF" xlink:href="#c" transform="rotate(-25 41.309 -53.405)"/>
+    <g transform="rotate(-25 60.118 -8.554)">
       <mask id="e" fill="#fff">
         <use xlink:href="#d"/>
       </mask>
-      <path stroke="#5300CC" stroke-width="2" fill="#FFF" mask="url(#e)" d="M.5.3L9.42-.86v5.83L.5 3.8z"/>
+      <path stroke="#5300CC" stroke-width="2" fill="#FFF" mask="url(#e)" d="M.501.303L9.423-.865v5.836L.5 3.804z"/>
     </g>
-    <g transform="rotate(-25 47.57 -27.6)">
+    <g transform="rotate(-25 47.575 -27.596)">
       <mask id="g" fill="#fff">
         <use xlink:href="#f"/>
       </mask>
-      <path stroke="#5300CC" stroke-width="2" fill="#FFF" mask="url(#g)" d="M.02 1.5L11 .24v11.32L.02 10.3z"/>
+      <path stroke="#5300CC" stroke-width="2" fill="#FFF" mask="url(#g)" d="M.019 1.5L11 .243v11.313L.019 10.299z"/>
     </g>
   </g>
 </svg>
