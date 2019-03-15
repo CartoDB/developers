@@ -1,17 +1,18 @@
 module.exports = {
   dist: {
     options: {
-      collapseBooleanAttributes: true,
+      removeComments: true,
       collapseWhitespace: true,
-      conservativeCollapse: true,
-      removeAttributeQuotes: true,
-      removeCommentsFromCDATA: true,
-      removeEmptyAttributes: true,
-      removeRedundantAttributes: false,
-      removeOptionalTags: true,
-      useShortDoctype: true,
-      minifyJS: true,
-      minifyCSS: true
+      // collapseBooleanAttributes: true,
+      // conservativeCollapse: true,
+      // removeAttributeQuotes: true,
+      // removeCommentsFromCDATA: true,
+      // removeEmptyAttributes: true,
+      // removeRedundantAttributes: false,
+      // removeOptionalTags: false,
+      // useShortDoctype: false,
+      // minifyJS: false,
+      // minifyCSS: false
     },
     files: [{
       expand: true,

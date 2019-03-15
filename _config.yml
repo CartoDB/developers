@@ -4,8 +4,7 @@
 source: '_app'
 destination: '_site/developers'
 title: 'Documentation — CARTO'
-description: >
-  Documentation - CARTO
+description: "Documentation - CARTO"
 baseurl: "/developers"
 url: "https://carto.com"
 ghpages: "https://cartodb.github.io/developers"
