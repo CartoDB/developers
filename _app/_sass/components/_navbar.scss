@@ -2,6 +2,9 @@
 .Navbar-header, 
 .Navbar-buttonMenu {
   z-index: 400;
+  .Logo {
+    transition: unset;
+  }
 }
 
 .NavbarMobile {
