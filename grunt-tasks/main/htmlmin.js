@@ -3,6 +3,9 @@ module.exports = {
     options: {
       removeComments: true,
       collapseWhitespace: true,
+      // ignoreCustomFragments: [
+      //   /<code(>| )?((.|\r|\n)+?)<\/code>/g,
+      // ]
       // collapseBooleanAttributes: true,
       // conservativeCollapse: true,
       // removeAttributeQuotes: true,
