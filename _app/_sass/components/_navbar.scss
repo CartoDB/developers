@@ -114,6 +114,10 @@
   }
 }
 
+.Dropdown--new {
+  transition: opacity 0.2s ease-in-out;
+}
+
 /* search */
 .search-form {
   margin-left: 12px;
