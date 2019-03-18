@@ -31,7 +31,7 @@
   support: true
   reference_tab: true
   examples_tab: true
-  repository: https://github.com/CartoDB/cartoframes/tree/master/docs/developer-center
+  repository: https://github.com/CartoDB/cartoframes/tree/dev-center-examples/docs/developer-center
   section: Libraries
   priority: 5
 -
