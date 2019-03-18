@@ -28,7 +28,7 @@ module.exports = {
     expand: true,
     cwd: 'cartoframes-repo/docs/developer-center/examples',
     src: '**/*.png',
-    dest: '<%= config.app %>/cartoframes/_data/'
+    dest: '<%= config.app %>/cartoframes/_includes/examples/imported_content/'
   }, {
     expand: true,
     cwd: 'cartoframes-repo/docs/developer-center/examples',
