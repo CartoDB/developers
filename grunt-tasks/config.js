@@ -49,7 +49,7 @@ module.exports = {
     data: '/_data',
     branch: '1036-reduce-number-of-examples',
     cdnURL: 'https://libs.cartocdn.com/carto-vl/%CDN%/carto-vl.min.js',
-    cdn: 'branches/1036-reduce-number-of-examples', //4 'branches/my-branch-name' | 'v1.2.3' | leave empty
+    cdn: 'branches/1036-reduce-number-of-examples', //5 'branches/my-branch-name' | 'v1.2.3' | leave empty
     tag: 'v1.1.1', // v1.1.0
     releases: ['v1.1.1', 'v1.1.0', 'v1.0.0', 'v0.10.0', 'v0.9.1', 'v0.8.0']
   },
