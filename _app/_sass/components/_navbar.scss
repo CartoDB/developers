@@ -2,6 +2,9 @@
 .Navbar-header, 
 .Navbar-buttonMenu {
   z-index: 400;
+  .Logo {
+    transition: unset;
+  }
 }
 
 .NavbarMobile {
@@ -112,6 +115,11 @@
   &:after {
     transform: translateX(145px);
   }
+}
+
+.Dropdown--new {
+  opacity: 0;
+  transition: none;
 }
 
 /* search */
