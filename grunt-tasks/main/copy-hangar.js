@@ -11,7 +11,7 @@ module.exports = {
     dest: '<%= config.app %>/_includes/hangaralpha'
   }, {
     expand: true,
-    cwd: 'node_modules/hangar-alpha/dist/scss',
+    cwd: 'node_modules/hangar-alpha/src/scss',
     src: '**/*.scss',
     dest: '<%= config.tmp %><%= config.baseurl %>/sass/hangaralpha'
   }, {
