@@ -38,6 +38,29 @@
   parent_slug: carto-vl
   slug: carto-vl
   versions: true
+  version: 'v1.2.1'
+  overview_name: CARTO VL
+  overview_text:
+    - CARTO VL is a JavaScript library that interacts with different CARTO APIs to build custom apps leveraging vector rendering.
+    - To understand the fundamentals of CARTO VL, [read the guides]({{site.baseurl}}/carto-vl/guides/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/carto-vl) in Github and contribute. Otherwise, view [examples]({{site.baseurl}}/carto-vl/examples/), read the [full reference API]({{site.baseurl}}/carto-vl/reference/), or find different [support options]({{site.baseurl}}/carto-vl/support/).
+  icon_path: '/img/icons/carto-vl.svg'
+  header_title: CARTO VL
+  header_subtitle: CARTO VL is a JavaScript library to create custom Location Intelligence applications over vector rendering.
+  sub_navbar: true
+  overview: true
+  guide: true
+  support: true
+  reference: true
+  reference_tab: true
+  examples: true
+  examples_tab: true
+  repository: https://github.com/CartoDB/carto-vl/tree/v1.2.1
+  section: Libraries
+  priority: 6
+-
+  parent_slug: carto-vl
+  slug: carto-vl/v1.2.0
+  versions: true
   version: 'v1.2.0'
   overview_name: CARTO VL
   overview_text:
@@ -56,7 +79,7 @@
   examples_tab: true
   repository: https://github.com/CartoDB/carto-vl/tree/v1.2.0
   section: Libraries
-  priority: 4
+  priority: 5
 -
   parent_slug: carto-vl
   slug: carto-vl/v1.1.1
@@ -79,7 +102,7 @@
   examples_tab: true
   repository: https://github.com/CartoDB/carto-vl/tree/v1.1.1
   section: Libraries
-  priority: 3
+  priority: 4
 -
   parent_slug: carto-vl
   slug: carto-vl/v1.1.0
@@ -102,7 +125,7 @@
   examples_tab: true
   repository: https://github.com/CartoDB/carto-vl/tree/v1.1.0
   section: none
-  priority: 2
+  priority: 3
   beta: false
   deprecated: true
 -
