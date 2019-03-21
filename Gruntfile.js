@@ -470,7 +470,8 @@ module.exports = function (grunt) {
     'cssmin',
     'uglify',
     'filerev',
-    'usemin'
+    'usemin',
+    'htmlmin'
   ])
 
   grunt.registerTask('serve', 'start the server and preview your app', function (target) {

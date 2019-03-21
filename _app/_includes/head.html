@@ -11,25 +11,23 @@
 
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <title>{% if page.title %}{{ page.title | escape }}{% else %}{{ site.title | escape }}{% endif %}</title>
   {% assign technology = site.data | get_tech: page.path %}
   {% assign tech_info = site.data._data.technologies | where_exp: "tech", "tech.slug == technology" | first %}
 
-  <meta name="description" content="{% if page.description %}{{ page.description | markdownify | strip_html | strip_newlines }}{% elsif page.excerpt %}{{ page.excerpt | strip_html | truncate: 155 }}{% elsif tech_info.header_subtitle %}{{tech_info.header_subtitle}}{% else %}{{ site.description }}{% endif %}">
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700|Montserrat:400,600,700|Overpass+Mono:300,400,600,700" rel="stylesheet" type="text/css">
+
   <!-- build:css(.tmp) {{ site.baseurl }}/css/main.css -->
   <link rel="stylesheet" href="{{ site.baseurl }}/css/main.css">
   <!-- endbuild -->
+
+  <meta name="description" content="{% if page.description %}{{ page.description | markdownify | strip_html | strip_newlines }}{% elsif page.excerpt %}{{ page.excerpt | strip_html | truncate: 155 }}{% elsif tech_info.header_subtitle %}{{tech_info.header_subtitle}}{% else %}{{ site.description }}{% endif %}">
   <link rel="canonical" href="{{ page.url | replace:'index.html','' | prepend: site.baseurl | prepend: site.url }}">
-  <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ "/feed.xml" | prepend: site.baseurl | prepend: site.url }}">
 
   <meta property="og:title" content="{% if page.title %}{{ page.title | escape }} — {% endif %}{{ site.title | escape }}"/>
   <meta property="og:description" content="{% if page.description %}{{ page.description | markdownify | strip_html | strip_newlines }}{% elsif page.excerpt %}{{ page.excerpt | strip_html | truncate: 155 }}{% elsif tech_info.header_subtitle %}{{tech_info.header_subtitle}}{% else %}{{ site.description }}{% endif %}">
   <meta property="og:type" content="website"/>
   <meta property="og:url" content="{{site.url}}{{site.baseurl}}{{ page.url }}"/>
-<!--   <meta property="og:image" content="{% if page.image %}{{ site.baseurl }}{{page.image}}{% else %}{{ site.baseurl }}/img/carto-icon.png{% endif %}"/> -->
-  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700" rel="stylesheet" type="text/css">
-  <link href="https://fonts.googleapis.com/css?family=Montserrat:400,500,600,700" rel="stylesheet" type="text/css">
-  <link href="https://fonts.googleapis.com/css?family=Overpass+Mono:300,400,600,700" rel="stylesheet" type="text/css">
   
 </head>

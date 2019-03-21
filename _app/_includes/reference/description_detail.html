@@ -1,22 +1,22 @@
 {% assign next_index = forloop.index0 | plus: 1 %}
 {% assign prev_index = forloop.index0 | minus: 1 %}
 {% if include.d.type == 'text' %}
-	{{include.d.value}}
+	{{include.d.value | escape}}
 {% elsif include.d.type == 'root' %}
 	{% include reference/description.html desc=include.d.children %}
 {% elsif include.d.type == 'linkReference' %}
 	{% if include.p[next_index].type == 'link' %}
-		<a href="{{include.p[forloop.index].url}}" target= "_blank">{% include reference/description.html desc=include.d.children %}</a>
+		<a href="{{include.p[forloop.index].url }}" target= "_blank">{% include reference/description.html desc=include.d.children %}</a>
 	{% else %}
 		[{% include reference/description.html desc=include.d.children %}]
 	{% endif %}
 {% elsif include.d.type == 'strong' %}
-	<strong>{{include.d.children[0].value}}</strong>
+	<strong>{{include.d.children[0].value | escape}}</strong>
 {% elsif include.d.type == 'link' and include.p[prev_index].type != 'linkReference' %}
 	{% if include.d.url contains 'http' %}
-		<a href="{{ include.d.url}}" target= "_blank" class="is-semibold is-DocsGreen">{{ include.d.children[0].value }}</a>
+		<a href="{{ include.d.url }}" target= "_blank" class="is-semibold is-DocsGreen">{{ include.d.children[0].value | escape }}</a>
 	{% else %}
-		<a href="{{ include.d.url | prepend: '#' | remove: '.' | downcase}}" class="is-semibold is-DocsGreen">{{ include.d.children[0].value }}</a>
+		<a href="{{ include.d.url | prepend: '#' | remove: '.' | downcase }}" class="is-semibold is-DocsGreen">{{ include.d.children[0].value | escape }}</a>
 	{% endif %}
 {% elsif include.d.type == 'inlineCode' %}
 	<code>{{ include.d.value }}</code>
@@ -31,7 +31,7 @@
 		{% endhighlight %}
 	{% endif %}
 {% elsif include.d.type == 'html' %}
-	{{ include.d.value }}
+	{{ include.d.value  }}
 {% elsif include.d.type == 'paragraph' %}
 	{% for item in include.d %}
 		{% include reference/description.html desc = item %}

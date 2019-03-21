@@ -1,66 +1,31 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-    <!-- Generator: Sketch 49.2 (51160) - http://www.bohemiancoding.com/sketch -->
-    <title>data-obs</title>
-    <desc>Created with Sketch.</desc>
-    <defs>
-        <rect id="path-1" x="0" y="0" width="5.91133005" height="3.26808511"></rect>
-        <rect id="path-3" x="0.224679945" y="5.20472554e-13" width="2.77532006" height="12"></rect>
-        <polygon id="path-5" points="0.0785846037 1.20885251 10.1935271 0.0416792608 10.1935271 5.87754552 0.0785846037 4.71037227"></polygon>
-        <polygon id="path-7" points="0.019032125 1.50011938 13.2948942 0.243163569 13.2948942 11.5557659 0.019032125 10.2988101"></polygon>
-    </defs>
-    <g id="Docs" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-        <g id="Documentation-III" transform="translate(-250.000000, -3723.000000)">
-            <g id="Mod---Location-intelligence" transform="translate(0.000000, 3593.000000)">
-                <g id="Mod---Population" transform="translate(250.000000, 122.000000)">
-                    <g id="Text">
-                        <g id="data-obs" transform="translate(0.000000, 8.000000)">
-                            <rect id="Img" fill="#5300CC" x="0" y="0" width="48" height="48" rx="8"></rect>
-                            <g id="dataobservatory.6b9db5ec" transform="translate(9.000000, 11.000000)">
-                                <rect id="Rectangle-2" fill="#FFFFFF" fill-rule="nonzero" x="13" y="24" width="1" height="3"></rect>
-                                <polygon id="Rectangle-2" fill="#FFFFFF" fill-rule="nonzero" points="10.5669873 22.1519238 11.4330127 22.5975579 8.4330127 27.228723 7.5669873 26.783089"></polygon>
-                                <polygon id="Rectangle-2" fill="#FFFFFF" fill-rule="nonzero" points="15.5669873 22.5975579 16.4330127 22.1519238 19.4330127 26.783089 18.5669873 27.228723"></polygon>
-                                <rect id="Rectangle-2" fill="#FFFFFF" fill-rule="nonzero" x="13" y="14" width="2" height="6"></rect>
-                                <g id="Rectangle-3" transform="translate(11.000000, 21.000000)">
-                                    <g id="path-1-Clipped">
-                                        <mask id="mask-2" fill="white">
-                                            <use xlink:href="#path-1"></use>
-                                        </mask>
-                                        <g id="path-1"></g>
-                                        <rect id="path-1" fill="#FFFFFF" mask="url(#mask-2)" x="0" y="0" width="5.91133005" height="2.26808511"></rect>
-                                    </g>
-                                </g>
-                                <g id="Rectangle-6" transform="translate(21.335537, 6.258155) rotate(-25.000000) translate(-21.335537, -6.258155) translate(19.835537, 0.258155)">
-                                    <g id="path-3-Clipped" transform="translate(0.000000, 0.000000)">
-                                        <mask id="mask-4" fill="white">
-                                            <use xlink:href="#path-3"></use>
-                                        </mask>
-                                        <use id="path-3" fill="#FFFFFF" xlink:href="#path-3"></use>
-                                    </g>
-                                </g>
-                                <g id="Rectangle-6" transform="translate(6.500000, 14.000000) rotate(-25.000000) translate(-6.500000, -14.000000) translate(1.000000, 11.000000)">
-                                    <g id="path-5-Clipped">
-                                        <mask id="mask-6" fill="white">
-                                            <use xlink:href="#path-5"></use>
-                                        </mask>
-                                        <g id="path-5"></g>
-                                        <polygon id="path-5" stroke="#5300CC" stroke-width="2" fill="#FFFFFF" mask="url(#mask-6)" points="0.501202865 0.302544726 9.42261826 -0.864628526 9.42261826 4.97123774 0.501202865 3.80406448"></polygon>
-                                    </g>
-                                </g>
-                                <g id="Rectangle-6" transform="translate(16.000000, 9.000000) rotate(-25.000000) translate(-16.000000, -9.000000) translate(9.000000, 3.000000)">
-                                    <g id="path-7-Clipped">
-                                        <mask id="mask-8" fill="white">
-                                            <use xlink:href="#path-7"></use>
-                                        </mask>
-                                        <g id="path-7"></g>
-                                        <polygon id="path-7" stroke="#5300CC" stroke-width="2" fill="#FFFFFF" mask="url(#mask-8)" points="0.019032125 1.50011938 11 0.243163569 11 11.5557659 0.019032125 10.2988101"></polygon>
-                                    </g>
-                                </g>
-                            </g>
-                        </g>
-                    </g>
-                </g>
-            </g>
-        </g>
+<svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <path id="a" d="M0 0h5.911v3.268H0z"/>
+    <path id="c" d="M.225 0H3v12H.225z"/>
+    <path id="d" d="M.079 1.209L10.194.042v5.836L.079 4.71z"/>
+    <path id="f" d="M.019 1.5L13.295.243v11.313L.019 10.299z"/>
+  </defs>
+  <g fill="none" fill-rule="evenodd">
+    <rect fill="#5300CC" width="48" height="48" rx="8"/>
+    <path fill="#FFF" fill-rule="nonzero" d="M22 35h1v3h-1zM19.567 33.152l.866.446-3 4.63-.866-.445zM24.567 33.598l.866-.446 3 4.631-.866.446zM22 25h2v6h-2z"/>
+    <g transform="translate(20 32)">
+      <mask id="b" fill="#fff">
+        <use xlink:href="#a"/>
+      </mask>
+      <path fill="#FFF" mask="url(#b)" d="M0 0h5.911v2.268H0z"/>
     </g>
+    <use fill="#FFF" xlink:href="#c" transform="rotate(-25 41.309 -53.405)"/>
+    <g transform="rotate(-25 60.118 -8.554)">
+      <mask id="e" fill="#fff">
+        <use xlink:href="#d"/>
+      </mask>
+      <path stroke="#5300CC" stroke-width="2" fill="#FFF" mask="url(#e)" d="M.501.303L9.423-.865v5.836L.5 3.804z"/>
+    </g>
+    <g transform="rotate(-25 47.575 -27.596)">
+      <mask id="g" fill="#fff">
+        <use xlink:href="#f"/>
+      </mask>
+      <path stroke="#5300CC" stroke-width="2" fill="#FFF" mask="url(#g)" d="M.019 1.5L11 .243v11.313L.019 10.299z"/>
+    </g>
+  </g>
 </svg>
