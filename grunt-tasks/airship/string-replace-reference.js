@@ -29,6 +29,9 @@ module.exports = {
       pattern: /(\.\.\/)*packages\/icons\/dist\/icons.css/g,
       replacement: 'https://libs.cartocdn.com/airship-icons/<%= config["airship"].libVersion %>/icons.css'
     }, {
+      pattern: /(\.\.\/)*packages\/bridge\/dist\/asbridge.js/g,
+      replacement: 'https://libs.cartocdn.com/airship-bridge/<%= config["airship"].libVersion %>/asbridge.js'
+    }, {
       pattern: /src="\/examples/g,
       replacement: 'src="/developers/airship/reference/imported_content/examples'
     }]
