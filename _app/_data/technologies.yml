@@ -154,7 +154,7 @@
   section: none
   priority: 1
   beta: true
-  deprecated: false
+  deprecated: true
 -
   parent_slug: carto-vl
   slug: carto-vl/v0.9.1
