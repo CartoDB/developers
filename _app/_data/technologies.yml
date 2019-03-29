@@ -31,7 +31,7 @@
   support: true
   reference_tab: true
   examples_tab: true
-  repository: https://github.com/CartoDB/cartoframes/tree/master/docs/developer-center
+  repository: https://github.com/CartoDB/cartoframes/tree/fix-iframes/docs/developer-center
   section: Libraries
   priority: 5
 -
@@ -356,7 +356,7 @@
   overview_name: On-Premises
   overview_text:
     - CARTO On-Premises allows you to run CARTO on your own infrastructure, including behind a firewall. This means that you can run the CARTO APIs and Builder on a specific server or virtual private cloud.
-    - CARTO On-Premises supports the latest CARTO vector map technology, including CARTO VL, for fast rendering and high customizability. CARTO's On-Premises Enterprise includes enterprise-level support from our engineers.  
+    - CARTO On-Premises supports the latest CARTO vector map technology, including CARTO VL, for fast rendering and high customizability. CARTO's On-Premises Enterprise includes enterprise-level support from our engineers.
   icon_path: '/img/icons/on-premises.svg'
   header_title: On-Premises
   header_subtitle: CARTO On-Premises allows you to run CARTO on your own infrastructure, including behind a firewall.
