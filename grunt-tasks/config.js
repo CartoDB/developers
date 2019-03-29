@@ -37,7 +37,7 @@ module.exports = {
     repo: 'git://github.com/CartoDB/cartoframes.git',
     path: '/cartoframes',
     data: '/_data',
-    branch: 'master',
+    branch: 'fix-iframes',
     tag: '',
     version: '' // empty if current
   },
