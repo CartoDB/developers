@@ -31,7 +31,7 @@ module.exports = {
     dest: '<%= config.app %>/cartoframes/_data/'
   }, {
     expand: true,
-    cwd: 'cartoframes-repo/docs/img',
+    cwd: 'cartoframes-repo/docs/developer-center/img',
     src: '**/*.*',
     dest: '<%= config.app %>/cartoframes/img/'
   }]
