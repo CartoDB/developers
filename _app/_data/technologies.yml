@@ -56,7 +56,7 @@
   examples_tab: true
   repository: https://github.com/CartoDB/carto-vl/tree/v1.2.4
   section: Libraries
-  priority: 4
+  priority: 3
 -
   parent_slug: carto-vl
   slug: carto-vl/v1.1.1
@@ -104,7 +104,7 @@
   examples_tab: true
   repository: https://github.com/CartoDB/carto-vl/tree/v1.1.0
   section: none
-  priority: 3
+  priority: 0
   beta: false
   deprecated: true
 -
