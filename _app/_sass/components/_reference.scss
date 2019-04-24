@@ -76,9 +76,8 @@
 	code {
 		@include is-caption--mobile();
 		@include is-regular();
+		tab-size: 0;
 	}
-
-
 }
 
 .content-reference {
