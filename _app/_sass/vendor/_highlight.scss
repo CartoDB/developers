@@ -215,6 +215,7 @@ figure.highlight > pre {
   }
 }
 
+// Overwrite highlight colors to match onboarding style (#548)
 
 .highlight .cp,
 .highlight .gi,
@@ -224,7 +225,7 @@ figure.highlight > pre {
 .highlight .nn,
 .highlight .bp,
 .highlight .ne {
-  color: $h-salmon;
+  color: $h-yellow;
 }
 
 .highlight .nl,
@@ -235,34 +236,73 @@ figure.highlight > pre {
 .highlight .gh,
 .highlight .gu,
 .highlight .nl {
-  color: $h-violet;
+  color: $h-pink;
+  font-weight: bold;
+}
+
+.highlight .k,
+.highlight .kd,
+.highlight .kv {
+  color: $h-purple;
+  font-weight: bold;
 }
 
 .highlight .nf,
 .highlight .py,
 .highlight .na,
+.highlight .nb,
 .highlight .nv,
 .highlight .vc,
 .highlight .vg,
 .highlight .vi {
-  color: $h-yellow;
+  color: $h-green;
   font-weight: bold;
 }
 
-.highlight .s, .highlight .sb, .highlight .sd, .highlight .s2, .highlight .sh, .highlight .sx, .highlight .sr, .highlight .s1 {
-  color: $h-jade;
+.highlight .s,
+.highlight .sb,
+.highlight .sd,
+.highlight .s2,
+.highlight .sh,
+.highlight .sx,
+.highlight .sr,
+.highlight .s1 {
+  color: $h-lime;
   font-weight: bold;
 }
 
-.highlight .s2 {
-  color:  #B98BFF;
-}
-
-.highlight .c, .highlight .cd, .highlight .cm, .highlight .nx, .highlight .n {
-  color: $white;
+.highlight .m,
+.highlight .mf,
+.highlight .mh,
+.highlight .mi,
+.highlight .il,
+.highlight .mo,
+.highlight .mb,
+.highlight .mx,
+.highlight .kc {
+  color: $h-orange;
   font-weight: bold;
 }
 
-.highlight .c, .highlight .c1, .highlight .cs {
+.highlight .c,
+.highlight .cd,
+.highlight .cm,
+.highlight .nx,
+.highlight .n {
+  color: $h-blue;
+  font-weight: bold;
+}
+
+.highlight .o,
+.highlight .ow,
+.highlight .p,
+.highlight .pi {
+  color: $h-white;
+  font-weight: bold;
+}
+
+.highlight .c,
+.highlight .c1,
+.highlight .cs {
   color: $h-grey;
 }
