@@ -18,7 +18,7 @@ figure.highlight > pre {
   margin: 24px 0;
 }
 
-.rouge-code pre{
+.rouge-code pre {
   padding-left: 0
 }
 
@@ -47,7 +47,6 @@ figure.highlight > pre {
 }
 .highlight .cp {
   color: #b2fd6d;
-  font-weight: bold;
   font-style: italic;
 }
 .highlight .err {
@@ -59,7 +58,6 @@ figure.highlight > pre {
 }
 .highlight .k, .highlight .kd, .highlight .kv {
   color: #f6dd62;
-  font-weight: bold;
 }
 .highlight .o, .highlight .ow {
   color: #4df4ff;
@@ -76,107 +74,78 @@ figure.highlight > pre {
 .highlight .ge {
   font-style: italic;
 }
-.highlight .gs {
-  font-weight: bold;
-}
 .highlight .gt {
   color: #dee5e7;
   background-color: #4e5d62;
 }
 .highlight .kc {
   color: #f696db;
-  font-weight: bold;
 }
 .highlight .kn {
   color: #ffb000;
-  font-weight: bold;
 }
 .highlight .kp {
   color: #ffb000;
-  font-weight: bold;
 }
 .highlight .kr {
   color: #ffb000;
-  font-weight: bold;
 }
 .highlight .gh {
   color: #ffb000;
-  font-weight: bold;
 }
 .highlight .gu {
   color: #ffb000;
-  font-weight: bold;
 }
 .highlight .kt {
   color: #b2fd6d;
-  font-weight: bold;
 }
 .highlight .no {
   color: #b2fd6d;
-  font-weight: bold;
 }
 .highlight .nc {
   color: #b2fd6d;
-  font-weight: bold;
 }
 .highlight .nd {
   color: #b2fd6d;
-  font-weight: bold;
 }
 .highlight .nn {
   color: #b2fd6d;
-  font-weight: bold;
 }
 .highlight .bp {
   color: #b2fd6d;
-  font-weight: bold;
 }
 .highlight .ne {
   color: #b2fd6d;
-  font-weight: bold;
 }
 .highlight .nl {
   color: #ffb000;
-  font-weight: bold;
 }
 .highlight .nt {
   color: #ffb000;
-  font-weight: bold;
 }
 .highlight .m, .highlight .mf, .highlight .mh, .highlight .mi, .highlight .il, .highlight .mo, .highlight .mb, .highlight .mx {
   color: #f696db;
-  font-weight: bold;
 }
 .highlight .ld {
   color: #f696db;
-  font-weight: bold;
 }
 .highlight .ss {
   color: #f696db;
-  font-weight: bold;
 }
 .highlight .s, .highlight .sb, .highlight .sd, .highlight .s2, .highlight .sh, .highlight .sx, .highlight .sr, .highlight .s1 {
   color: #fff0a6;
-  font-weight: bold;
 }
 .highlight .se {
   color: #4df4ff;
-  font-weight: bold;
 }
 .highlight .sc {
   color: #4df4ff;
-  font-weight: bold;
 }
 .highlight .si {
   color: #4df4ff;
-  font-weight: bold;
-}
-.highlight .nb {
-  font-weight: bold;
 }
 .highlight .ni {
   color: #999999;
-  font-weight: bold;
 }
 .highlight .w {
   color: #BBBBBB;
@@ -192,7 +161,6 @@ figure.highlight > pre {
 }
 .highlight .nv, .highlight .vc, .highlight .vg, .highlight .vi {
   color: #a8e1fe;
-  font-weight: bold;
 }
 
 .html-sample .highlight .cp {
@@ -237,14 +205,12 @@ figure.highlight > pre {
 .highlight .gu,
 .highlight .nl {
   color: $h-pink;
-  font-weight: bold;
 }
 
 .highlight .k,
 .highlight .kd,
 .highlight .kv {
   color: $h-purple;
-  font-weight: bold;
 }
 
 .highlight .nf,
@@ -256,7 +222,6 @@ figure.highlight > pre {
 .highlight .vg,
 .highlight .vi {
   color: $h-green;
-  font-weight: bold;
 }
 
 .highlight .s,
@@ -268,7 +233,6 @@ figure.highlight > pre {
 .highlight .sr,
 .highlight .s1 {
   color: $h-lime;
-  font-weight: bold;
 }
 
 .highlight .m,
@@ -281,7 +245,6 @@ figure.highlight > pre {
 .highlight .mx,
 .highlight .kc {
   color: $h-orange;
-  font-weight: bold;
 }
 
 .highlight .c,
@@ -290,7 +253,6 @@ figure.highlight > pre {
 .highlight .nx,
 .highlight .n {
   color: $h-blue;
-  font-weight: bold;
 }
 
 .highlight .o,
@@ -298,7 +260,6 @@ figure.highlight > pre {
 .highlight .p,
 .highlight .pi {
   color: $h-white;
-  font-weight: bold;
 }
 
 .highlight .c,
