@@ -9,11 +9,11 @@ module.exports = {
     cwd: 'cartoframes-repo/docs/developer-center/reference',
     src: '**/*.md',
     dest: '<%= config.app %>/cartoframes/_includes/reference/imported_content/'
-  }, {
-    expand: true,
-    cwd: 'cartoframes-repo/docs/developer-center/reference',
-    src: '**/*.yaml',
-    dest: '<%= config.app %>/cartoframes/reference/'
+  }, {	
+    expand: true,	
+    cwd: 'cartoframes-repo/docs/developer-center/reference',	
+    src: '**/*.yaml',	
+    dest: '<%= config.app %>/cartoframes/reference/'	
   }, {
     expand: true,
     cwd: 'cartoframes-repo/docs/developer-center/support',

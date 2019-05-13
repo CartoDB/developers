@@ -94,6 +94,10 @@ var files = [{
   cwd: '_app/python-sdk/_includes/support/imported_content/'
 }, {
   src: ['**/*.md'],
+  dest: '_app/python-sdk/_data/sidebar_reference.yml',
+  cwd: '_app/python-sdk/_includes/reference/imported_content/'
+}, {
+  src: ['**/*.md'],
   dest: '_app/import-api/_data/sidebar_reference.yml',
   cwd: '_app/import-api/_includes/reference/imported_content/'
 }, {

@@ -16,6 +16,11 @@ module.exports = {
     dest: '<%= config.app %>/python-sdk/_includes/reference/imported_content/'
   }, {
     expand: true,
+    cwd: 'pythonsdk-repo/docs/reference',
+    src: '**/*.html',
+    dest: '<%= config.app %>/python-sdk/reference/'
+  }, {
+    expand: true,
     cwd: 'pythonsdk-repo/docs/support',
     src: '**/*.md',
     dest: '<%= config.app %>/python-sdk/_includes/support/imported_content/'
