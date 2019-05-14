@@ -137,7 +137,7 @@ module.exports = {
     folder: 'python-sdk',
     path: '/python-sdk',
     data: '/_data',
-    branch: 'master',
+    branch: '',
     tag: '',
     version: '' // empty if current
   },

@@ -1,0 +1,26 @@
+---
+layout: reference
+permalink: '/python-sdk/reference/'
+title: "Python SDK - Reference API"
+---
+
+<div class="grid grid-wrapper">
+  <!-- SIDEBAR -->
+  <div class="grid-cell grid-cell--col2 sidebar desktopTablet is-bgSoftGrey js-sidebar"></div>
+  <!-- CONTENT -->
+  <div class="grid-cell grid-cell--noPadding grid-cell--col8 content-guide grid-cell--col12--tablet">
+    <div class="container container--dc">
+      <div class="u-tspace--32 u-lspace--0--tablet u-lspace--32">
+        <div class="grid">
+          <div class="grid-cell grid-cell--noPadding grid-cell--col12 grid-cell--col12--tablet  u-vspace--32">
+            {% for item in site.data['python-sdk']._data.sidebar_reference %}
+                {% capture item_section %}{% include_absolute python-sdk/_includes/reference/imported_content/{{item.filename}} %}{% endcapture %}
+                {{ item_section | liquify | markdownify }}
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
