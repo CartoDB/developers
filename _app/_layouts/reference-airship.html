@@ -6,6 +6,10 @@
   {% assign tech = site.data | get_tech: page.path %}
   {% assign tech_class =  page.path | split: '/' | first %}
   <body class="dc-{{tech_class}} docs-reference">
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WGSN6JK"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
    {% include header.html %}
 
     {{content}}
