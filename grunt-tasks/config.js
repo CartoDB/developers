@@ -47,11 +47,11 @@ module.exports = {
     folder: 'carto-vl',
     path: '/carto-vl',
     data: '/_data',
-    branch: 'fullscreen-control',
+    branch: '',
     cdnURL: 'https://libs.cartocdn.com/carto-vl/%CDN%/carto-vl.min.js',
     cdn: '', // 'branches/my-branch-name' | 'v1.2.3' | leave empty
-    tag: 'v1.2.5', // 'vM.m.p'
-    releases: ['v1.2.5', 'v1.1.1', 'v1.1.0', 'v1.0.0', 'v0.10.0', 'v0.9.1', 'v0.8.0']
+    tag: 'v1.2.6', // 'vM.m.p'
+    releases: ['v1.2.6', 'v1.1.1', 'v1.1.0', 'v1.0.0', 'v0.10.0', 'v0.9.1', 'v0.8.0']
   },
   /* airship config */
   'airship': {
