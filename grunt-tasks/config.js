@@ -47,7 +47,7 @@ module.exports = {
     folder: 'carto-vl',
     path: '/carto-vl',
     data: '/_data',
-    branch: '',
+    branch: 'fullscreen-control',
     cdnURL: 'https://libs.cartocdn.com/carto-vl/%CDN%/carto-vl.min.js',
     cdn: '', // 'branches/my-branch-name' | 'v1.2.3' | leave empty
     tag: 'v1.2.5', // 'vM.m.p'
