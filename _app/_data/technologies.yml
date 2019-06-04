@@ -56,10 +56,10 @@
   examples_tab: true
   repository: https://github.com/CartoDB/carto-vl/tree/v1.3.0
   section: Libraries
-  priority: 3
+  priority: 0
 -
   parent_slug: carto-vl
-  slug: carto-vl
+  slug: carto-vl/v1.2.6
   versions: true
   version: 'v1.2.6'
   overview_name: CARTO VL
@@ -78,7 +78,7 @@
   examples: true
   examples_tab: true
   repository: https://github.com/CartoDB/carto-vl/tree/v1.2.6
-  section: Libraries
+  section: none
   priority: 0
 -
   parent_slug: carto-vl
