@@ -65,6 +65,7 @@
   figcaption {
     @include text();
     @include is-caption--mobile();
+    font-size: 12px;
     color: rgba(0, 0, 0, 0.36);
     letter-spacing: 0;
     margin-bottom: 12px;

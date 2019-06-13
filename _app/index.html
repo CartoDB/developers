@@ -198,23 +198,3 @@ layout: default
     {% endfor %}
   </ul>
 </section>
-
-<section class="Section is-BorderTop">
-  <div class="grid container u-vspace--48">
-    <div class="grid-cell grid-cell--col10 grid-cell--col12--mobile">
-      <h2 class="title is-title u-vspace--16">Stay in the know</h2>
-      <p class="text is-body is-body--mobile is-txtBaseGrey">Keep up to date with the latest updates of the CARTO platform.</p>
-    </div>
-  </div>
-  <ul class="grid container">
-    {% for stay in site.data._data.stay %}
-      <li class="grid-cell grid-cell--col10 grid-cell--col12--mobile is-BorderBottom ">
-        <div class="u-tspace--16 u-vspace--16">
-          <h2 class="title is-regular is-subtitle is-subitle--mobile u-vspace--4"><a class="is-Green" href="{{ stay.permalink }}">{{ stay.title }}</a></h2>
-          <p class="text is-small is-small--mobile is-txtSoftGrey u-vspace--8">{{ stay.written }}</p>
-          <p class="text is-caption is-caption--mobile is-txtSoftGrey">{{ stay.description }}</p>
-        </div>
-      </li>
-    {% endfor %}
-  </ul>
-</section>
