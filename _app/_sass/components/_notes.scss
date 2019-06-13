@@ -6,21 +6,21 @@
 .note{
   position: relative;
   padding: 24px;
-  background-color: #fbfbfb;
+  background-color: #f7fafc;
   margin-bottom: 32px;
-  border-left: solid 1px #bfbfbf;
+  border-color: #d6ecff;
   font-size: 15px;
   line-height: 24px;
-  color: #2E3C43;
+  color: #4e566d;
 
   p, li {
     font-size: 15px;
     line-height: 24px;
-    color: #2E3C43;
+    color: #4e566d;
   }
 
   &:before{
-    content: 'NOTE';
+    content: none;
     display: block;
     margin-bottom: 8px;
     font: 600 12px 'Montserrat';
@@ -29,7 +29,7 @@
   }
 
   &:after{
-    content: '';
+    content: none;
     position: absolute;
     top: 0;
     right: 0;
@@ -91,7 +91,7 @@
 
 .Content-tip:before,
 .note{
-  content: 'TIP';
+  content: none;
 }
 
 .Content-warning,
@@ -99,21 +99,21 @@
 .warning{
   position: relative;
   padding: 24px;
-  background-color: #FFFFEB;
+  background-color: #fcf9e9;
   margin-bottom: 32px;
-  border-left: solid 1px #FFDD08;
+  border-color: #fee3c0;
   font-size: 15px;
   line-height: 24px;
-  color: #647083;
+  color: #4e566d;
 
   p, li {
     font-size: 15px;
     line-height: 24px;
-    color: #647083;
+    color: #4e566d;
   }
 
   &:before{
-    content: 'ALERT';
+    content: none;
     display: block;
     margin-bottom: 8px;
     font: 700 12px 'Montserrat';
@@ -121,7 +121,7 @@
   }
 
   &:after{
-    content: '';
+    content: none;
     position: absolute;
     top: 0;
     right: 0;
