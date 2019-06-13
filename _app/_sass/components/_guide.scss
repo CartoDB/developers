@@ -101,7 +101,6 @@
     @include is-body--mobile();
     font-weight: 400;
     color: #4e566d;
-    font-size: 15px;
     list-style: decimal;
     margin: 0 0 24px 24px;
   }
@@ -111,6 +110,7 @@
     @include is-caption--mobile();
     margin-bottom: 12px;
     color: #4e566d;
+    font-size: 15px;
   }
 
   .scrollable-sidebar {
