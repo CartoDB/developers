@@ -2,7 +2,7 @@
     {% for category in categories %}
         {% assign examples =  include.examples | where: 'title' , category | first %}
         {% if examples.samples %}
-        <li class="u-vspace--16 u-lspace--16 u-tspace--32 title is-small">{{ category }}</li>
+        <li class="u-vspace--8 u-lspace--16 u-tspace--32 title is-small">{{ category }}</li>
         <li>
             <ul class="u-lspace--28 circle-list js-exampletabs">
                 {% for example in examples.samples %}

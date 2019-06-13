@@ -52,9 +52,12 @@
   p {
     @include text();
     @include is-caption--mobile();
-    color: $base-grey;
+    font-weight: 400;
+    line-height: 26px;
+    color: #4e566d;
+    font-size: 15px;
     margin-bottom: 24px;
-    width:80%;
+    width:90%;
     @media (max-width: $layout-tablet) {
       width: unset;
     }
@@ -68,13 +71,15 @@
     color: $base-grey;
     list-style: disc;
     margin: 0 0 24px 24px;
-    width:80%;
+    width:90%;
   }
 
   ol {
     @include text();
     @include is-body--mobile();
-    color: $base-grey;
+    font-weight: 400;
+    color: #4e566d;
+    font-size: 15px;
     list-style: decimal;
     margin: 0 0 24px 24px;
   }
@@ -82,7 +87,7 @@
   li {
     @include text();
     @include is-caption--mobile();
-    margin-bottom: 24px;
+    margin-bottom: 12px;
     color: $base-grey;
   }
 
