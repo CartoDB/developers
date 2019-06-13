@@ -31,6 +31,28 @@
     color: $base-grey;
   }
 
+  h2 {
+    font-size: 28px;
+  }
+
+  h3 {
+    font-size: 24px;
+  }
+
+  h4 {
+    font-size: 20px;
+  }
+
+  h5,h6 {
+    font-size: 16px;
+  }
+
+  h2, h3, h4, h5 {
+    font-weight: bold !important;
+    font-weight: 400 !important;
+    color: #3b415e !important;
+  }
+
   img {
     border: 1px solid #f3f3f3;
     box-shadow: 0 1px 5px 0 rgba(220, 220, 220, 0.14);
