@@ -202,6 +202,22 @@ config['carto-vl'].releases.forEach(function (version) {
   });
 });
 
+config['cartoframes'].releases.forEach(function (version) {
+  files.push({
+    src: ['**/*.md'],
+    dest: '_app/cartoframes/' + version + '/_data/sidebar_support.yml',
+    cwd: '_app/cartoframes/' + version + '/_includes/support/imported_content/',
+  }, {
+    src: ['**/*.md'],
+    dest: '_app/cartoframes/' + version + '/_data/sidebar_guides.yml',
+    cwd: '_app/cartoframes/' + version + '/_includes/guides/imported_content/'
+  }, {
+    src: ['**/*.md'],
+    dest: '_app/cartoframes/' + version + '/_data/sidebar_reference.yml',
+    cwd: '_app/cartoframes/' + version + '/_includes/reference/imported_content/'
+  })
+});
+
 module.exports = {
   default_options: {
     options: {

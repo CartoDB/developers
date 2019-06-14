@@ -18,7 +18,8 @@
     @include is-body--mobile();
     margin: 40px 0 12px;
   }
-  h4 {
+
+  h5 {
     @include title();
     @include is-subtitle--mobile();
     margin: 40px 0 12px;
