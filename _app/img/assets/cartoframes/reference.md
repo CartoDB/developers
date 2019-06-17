@@ -24,7 +24,7 @@ from cartoframes.viz.helpers import color_category_layer
 
 nyc_map = Map(
     color_category_layer(incident_reports_data, 'incident_day_of_week', 'Day of Week', top=7)
-))
+)
 
 # Publish your visualization
 nyc_map.publish('nyc_incident_reports')
