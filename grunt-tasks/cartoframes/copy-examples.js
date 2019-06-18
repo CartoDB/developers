@@ -9,7 +9,7 @@ var files = [{
   expand: true,
   cwd: '<%= config.app %>/cartoframes/_includes/examples',
   src: '**/*.md',
-  dest: '<%= config.app %>/cartoframes/examples/included_content'
+  dest: '<%= config.app %>/cartoframes/examples/imported_content'
 }];
 
 config['cartoframes'].releases.forEach(function (version) {
@@ -22,7 +22,7 @@ config['cartoframes'].releases.forEach(function (version) {
     expand: true,
     cwd: '<%= config.app %>/cartoframes/' + version + '/_includes/examples',
     src: '**/*.md',
-    dest: '<%= config.app %>/cartoframes/' + version + '/examples/included_content'
+    dest: '<%= config.app %>/cartoframes/' + version + '/examples/imported_content'
   })
 });
 

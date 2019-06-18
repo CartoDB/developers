@@ -20,7 +20,7 @@
   parent_slug: cartoframes
   slug: cartoframes
   versions: true
-  version: 'v1.0.0b'
+  version: 'v1.0b1'
   beta: true
   overview_name: CARTOframes
   overview_text:
