@@ -38,7 +38,7 @@ module.exports = {
     folder: 'cartoframes',
     data: '/_data',
     path: '/cartoframes',
-    branch: 'feature/add-documentation-1.0.0b',
+    branch: 'develop',
     tag: 'v1.0b1', // 'vM.m.p'
     releases: ['v1.0b1', 'v0.10.1'],
     version: '' // empty if current
