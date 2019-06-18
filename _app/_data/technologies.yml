@@ -17,6 +17,7 @@
   section: API
   priority: 1
 -
+  parent_root: true
   parent_slug: cartoframes
   slug: cartoframes
   versions: true
