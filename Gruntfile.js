@@ -105,6 +105,8 @@ module.exports = function (grunt) {
       'cartojsv3-copy': require('./grunt-tasks/carto-js/v3/copy'),
 
       'cartoframes-copy': require('./grunt-tasks/cartoframes/copy'),
+      'cartoframes-copy-examples': require('./grunt-tasks/cartoframes/copy-examples'),
+      'cartoframes-copy-reference': require('./grunt-tasks/cartoframes/copy-reference'),
 
       'authapi-copy': require('./grunt-tasks/auth-api/copy'),
 
@@ -150,17 +152,17 @@ module.exports = function (grunt) {
       },
 
       development: {
-        command: 'bundle exec jekyll build --incremental --limit 30'
+        command: 'bundle exec jekyll build --incremental --limit 30 --trace'
       },
 
       production: {
-        command: 'bundle exec jekyll build --config _config.yml,_config-prod.yml'
+        command: 'bundle exec jekyll build --config _config.yml, _config-prod.yml'
       },
 
       'cartocolors-gitclone': require('./grunt-tasks/styling/cartocolors/shell-gitclone'),
 
       'cartoframes-gitclone': require('./grunt-tasks/cartoframes/shell-gitclone'),
-      //'cartoframes-convertformat': require('./grunt-tasks/cartoframes/shell-convertformat'),
+      'cartoframes-gitclone-releases': require('./grunt-tasks/cartoframes/shell-gitclone-releases'),
 
       'cartovl-gitclone': require('./grunt-tasks/carto-vl/shell-gitclone'),
       'cartovl-gitclone-releases': require('./grunt-tasks/carto-vl/shell-gitclone-releases'),
@@ -246,9 +248,10 @@ module.exports = function (grunt) {
   grunt.registerTask('cartoframesdoc', [
     'clean:cartoframes-preclone',
     'shell:cartoframes-gitclone',
-    //'shell:cartoframes-convertformat',
+    'shell:cartoframes-gitclone-releases',
     'copy:cartoframes-copy',
-    // 'move',
+    'copy:cartoframes-copy-examples',
+    'copy:cartoframes-copy-reference',
     'clean:cartoframes-postclone'
   ])
 

@@ -35,10 +35,12 @@ module.exports = {
   /* cartoframes config */
   'cartoframes': {
     repo: 'git://github.com/CartoDB/cartoframes.git',
-    path: '/cartoframes',
+    folder: 'cartoframes',
     data: '/_data',
-    branch: 'master',
-    tag: '',
+    path: '/cartoframes',
+    branch: '',
+    tag: 'v1.0b1',
+    releases: ['v1.0b1', 'v0.10.1'],
     version: '' // empty if current
   },
   /* carto-vl config */
