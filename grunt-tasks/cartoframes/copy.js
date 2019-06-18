@@ -57,7 +57,7 @@ config['cartoframes'].releases.forEach(function (version) {
     expand: true,
     cwd: 'cartoframes-repos/' + version + '/docs/developer-center/reference',	
     src: '**/*.yaml',	
-    dest: '<%= config.app %>/cartoframes/' + version + '/reference/'	
+    dest: '<%= config.app %>/cartoframes/' + version + '/_includes/reference/'	
   }, {
     expand: true,
     cwd: 'cartoframes-repos/' + version + '/docs/developer-center/support',
