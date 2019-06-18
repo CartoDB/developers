@@ -38,8 +38,8 @@ module.exports = {
     folder: 'cartoframes',
     data: '/_data',
     path: '/cartoframes',
-    branch: 'release/v1.0b1',
-    tag: 'v1.0b1', // 'vM.m.p'
+    branch: '',
+    tag: 'v1.0b1',
     releases: ['v1.0b1', 'v0.10.1'],
     version: '' // empty if current
   },
