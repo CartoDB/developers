@@ -3,24 +3,23 @@ layout: default
 title: "CARTOframes - Example Workflows"
 ---
 
-{% assign categories =  site.data.cartoframes._data.examples.categories | map: "title" %}
+{% assign tech = site.data | get_tech: page.path %}
+{% assign site_data =  site.data | get_site_data: tech %}
+{% assign tech_info = site.data._data.technologies | where_exp: "t", "t.slug == tech" | first %}
+{% assign categories = site_data._data.examples.categories | map: "title" %}
+
 <section class="docs-examples">
   <div class="grid">
     <!-- SIDEBAR -->
-    {% if tech_info.parent_root %}
-      {% assign examples = site.data.cartoframes[tech_info.version]._data.examples.categories %}
-      {% assign examples_list =  site.data.cartoframes[tech_info.version]._data.examples.categories | map: "samples" %}
-    {% else %}
-      {% assign examples = site.data.cartoframes._data.examples.categories %}
-      {% assign examples_list =  site.data.cartoframes._data.examples.categories | map: "samples" %}
-    {% endif %}
-
-    {% include sidebar_examples.html examples=examples tech=tech %}
+    {% assign examples = site_data._data.examples.categories %}
+    {% include sidebar_examples.html examples=examples tech=tech categories=categories %}
     <!-- End SIDEBAR -->
 
     <!-- CONTENT -->
     <div class="grid-cell grid-cell--col8 content-guide grid-cell--col12--tablet js-examples">
       <div class="u-tspace--32 u-lspace--0--tablet u-lspace--24">
+        {% assign examples_list =  site_data._data.examples.categories | map: "samples" %}
+        
         {% for examples in examples_list %}
           {% if forloop.first %}{% assign first = true %}{% else %}{% assign first = false %}{% endif %}
 
@@ -29,9 +28,9 @@ title: "CARTOframes - Example Workflows"
                   id="example-{{ sample.title | replace: ' ', '-' | downcase }}"
                   class="example {% if forloop.first and first %}is-first{% endif %} {% if sample.file.leaflet != empty %}maptabs{% endif %}">
                 {% if tech_info.parent_root %}
-                  {% capture item_section %}{% include_absolute cartoframes/{{tech_info.version}}/_includes/examples/imported_content/{{sample.file}} %}{% endcapture %}
-                {% else %}
                   {% capture item_section %}{% include_absolute cartoframes/_includes/examples/imported_content/{{sample.file}} %}{% endcapture %}
+                {% else %}
+                  {% capture item_section %}{% include_absolute cartoframes/{{tech_info.version}}/_includes/examples/imported_content/{{sample.file}} %}{% endcapture %}
                 {% endif %}
                 {{ item_section | liquify | markdownify }}
               </div>
