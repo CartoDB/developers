@@ -118,3 +118,24 @@ $dc-colors: (
     }
   }
 }
+
+.dc-cartoframes {
+  .docs-examples {
+    min-height: 50vh;
+  
+    .grid,
+    .docs-examples--container,
+    .example-notebook, 
+    .example {
+      min-height: 50vh;
+    }
+  
+    .docs-examples--container {
+      width: 100%;
+    }
+  
+    .example-notebook-embeded {
+      height: calc(50vh - 1px);
+    }
+  }
+}

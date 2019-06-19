@@ -213,6 +213,8 @@ module.exports = function (grunt) {
       'cartovl-examples': require('./grunt-tasks/carto-vl/string-replace-examples'),
       'cartovl-reference': require('./grunt-tasks/carto-vl/string-replace-reference'),
 
+      'cartoframes-reference': require('./grunt-tasks/cartoframes/string-replace-reference'),
+
       'cartojs-guides': require('./grunt-tasks/carto-js/string-replace-guides'),
       'cartojs-examples': require('./grunt-tasks/carto-js/string-replace-examples'),
       'cartojs-reference': require('./grunt-tasks/carto-js/string-replace-reference'),
@@ -249,6 +251,7 @@ module.exports = function (grunt) {
     'clean:cartoframes-preclone',
     'shell:cartoframes-gitclone',
     'shell:cartoframes-gitclone-releases',
+    'string-replace:cartoframes-reference',
     'copy:cartoframes-copy',
     'copy:cartoframes-copy-examples',
     'copy:cartoframes-copy-reference',

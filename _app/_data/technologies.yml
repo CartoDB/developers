@@ -17,9 +17,9 @@
   section: API
   priority: 1
 -
-  parent_root: true
   parent_slug: cartoframes
   slug: cartoframes
+  parent_root: true
   versions: true
   version: 'v1.0b1'
   beta: true
@@ -36,6 +36,7 @@
   support: true
   reference_tab: true
   examples_tab: true
+  examples_embed: true
   repository: https://github.com/CartoDB/cartoframes/tree/master/docs/developer-center
   section: Libraries
   priority: 5
@@ -63,6 +64,7 @@
 -
   parent_slug: carto-vl
   slug: carto-vl
+  parent_root: true
   versions: true
   version: 'v1.3.1'
   overview_name: CARTO VL
