@@ -59,7 +59,7 @@
   reference_tab: true
   examples_tab: true
   repository: https://github.com/CartoDB/cartoframes/tree/v0.10.1/docs/developer-center
-  section: Libraries
+  section: none
   priority: 5
 -
   parent_slug: carto-vl
