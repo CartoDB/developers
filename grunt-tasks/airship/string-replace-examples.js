@@ -7,8 +7,11 @@ module.exports = {
   }],
   options: {
     replacements: [{
-      pattern: /(\.\.\/)*packages\/components\/dist\/airship.js/g,
-      replacement: 'https://libs.cartocdn.com/airship-components/<%= config["airship"].libVersion %>/airship.js'
+      pattern: /(\.\.\/)*packages\/components\/dist\/airship\/airship.esm.js/g,
+      replacement: 'https://libs.cartocdn.com/airship-components/<%= config["airship"].libVersion %>/airship/airship.esm.js'
+    }, {
+      pattern: /(\.\.\/)*packages\/components\/dist\/airship\/airship.js/g,
+      replacement: 'https://libs.cartocdn.com/airship-components/<%= config["airship"].libVersion %>/airship/airship.js'
     }, {
       pattern: /(\.\.\/)*packages\/styles\/dist\/airship.css/g,
       replacement: 'https://libs.cartocdn.com/airship-style/<%= config["airship"].libVersion %>/airship.css'
