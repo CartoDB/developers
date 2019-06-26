@@ -62,7 +62,7 @@ module.exports = {
     path: '/airship',
     data: '/_data',
     branch: 'feature/626-upgrade-stencil',
-    libVersion: 'v2.1.0'
+    libVersion: 'v2.2.0-rc.0'
   },
   /* data-observatory config */
   'data-observatory': {
