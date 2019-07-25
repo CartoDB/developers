@@ -19,7 +19,7 @@ module.exports = {
       replacement: '<script src="https://libs.cartocdn.com/carto.js/<%= config["carto-js"].tag %>/carto.min.js"></script>'
     }, {
       pattern: /%LEAFLET_VERSION%/g,
-      replacement: '<%= config["carto-js"].leafletVersion %'
+      replacement: '<%= config["carto-js"].leafletVersion %>'
     }]
   }
 }
