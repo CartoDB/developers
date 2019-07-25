@@ -19,7 +19,7 @@ module.exports = {
       replacement: '<script src="https://libs.cartocdn.com/carto.js/<%= config["carto-js"].tag %>/carto.min.js"></script>'
     }, {
       pattern: 'https://unpkg.com/leaflet/dist',
-      replacement: 'https://unpkg.com/leaflet@1.5.1/dist'
+      replacement: 'https://unpkg.com/leaflet@<%= config["carto-js"].leafletVersion.trim() %>/dist'
     }]
   }
 }
