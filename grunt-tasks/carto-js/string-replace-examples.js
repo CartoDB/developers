@@ -10,8 +10,8 @@ module.exports = {
       pattern: '<script src="../../../dist/public/carto.js"></script>',
       replacement: '<script src="https://libs.cartocdn.com/carto.js/<%= config["carto-js"].tag %>/carto.min.js"></script>'
     }, {
-      pattern: '%VERSION%',
-      replacement: '<%= config.tag %>'
+      pattern: /https:\/\/unpkg\.com\/leaflet\/dist/g,
+      replacement: 'https://unpkg.com/leaflet@<%= config["carto-js"].leafletVersion.trim() %>/dist'
     }, {
       pattern: '<link href="../style.css" rel="stylesheet">',
       replacement: '<link href="https://carto.com/developers/carto-js/examples/maps/public/style.css" rel="stylesheet">'
