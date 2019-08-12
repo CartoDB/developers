@@ -2,7 +2,7 @@
 
 CARTO allows you to register external applications on your CARTO account, no matter if you have an individual (Professional) or organizational (Enterprise) plan. 
 
-The users of your application will be able to authenticate against your CARTO account by using the [OAuth 2.0 protocol](https://oauth.net/2). There is no need for them to be CARTO users, and you will not have to develop a custom authentication/authorization system.
+The users of your application will be able to authenticate against your CARTO account by using the [OAuth 2.0 protocol](https://oauth.net/2). There is no need for them to be CARTO users and you will not have to develop a custom authentication/authorization system.
 
 Also, you can grant specific permissions for each application to access your account, in order to keep your data safe.
 
@@ -10,17 +10,53 @@ Below you will find information about how to create an application and allow you
 
 ### Application management
 
-`TODO`
+If you are already a CARTO Engine user, you can manage your OAuth apps through the user interface after [logging in to your CARTO account](https://carto.com/login). If you are not, you can either [sign up for a 14-day Professional plan trial](https://carto.com/signup/) or [contact our sales team](https://carto.com/contact/) to get full access to our development platform.
+
+OAuth apps are managed from developer settings, under your profile settings, as well as your API Keys and Mobile apps.
+
+![OAuth apps tab in Developer settings]({{site.baseurl}}/img/developer-settings.png)
+
+#### Create an app
+
+You can create a new OAuth app by clicking on the `NEW OAUTH APP` button. You will have to provide a name, website URL and at least one callback URL. Optionally, you can also add a description and a logo, which will be shown to your users when requesting access.
+
+![App creation form]({{site.baseurl}}/img/create-app.png)
+
+#### Edit an app
+
+By clicking on the `EDIT` button from any of the listed apps, you will be able to edit the information provided at creation.
+
+Also, you could check the client ID and client secret of the application, required to request authorization and token. The client ID is not editable, but you can reset your client secret, which will inmediately revoke the access for all the related api keys, and generate a new one.
+
+![App edition]({{site.baseurl}}/img/edit-app.png)
+
+#### Remove an app
+
+At the bottom of the edition view, there is a button to `Delete my app`. This operation cannot be undone and will revoke the access from all the users, showing them a notification on their CARTO accounts. The datasets created by the app will not be deleted.
+
+#### Manage connected apps
+
+You can manage apps you have granted permission at any time from the `Connected apps` section in your profile settings.
+
+![Connected apps]({{site.baseurl}}/img/connected-apps.png)
+
+It will show a list, including name, description and icon, and access the website of each one by clicking on the name.
+
+Also, you will be able to revoke the access of any of them to your account by clicking on the `Revoke access` button. That way, the existing API keys will stop working inmediately, but the datasets created by the app will remain on your account.
 
 ### OAuth flow
 
 #### 1. Redirect your users to the OAuth Flow
 
 If your app is open to every CARTO user, redirect your users to:
+```
 https://carto.com/oauth2/authorize?client_id=...
+```
 
 On the contrary, if your app is only available to members of a specific organization, redirect your users to:
+```
 https://{YOUR_ORGANIZATION_NAME}.carto.com/oauth2/authorize?client_id=...
+```
 
 Here's the list of parameters that you should / can provide to that GET endpoint:
 
@@ -128,9 +164,6 @@ To do it, you just have to include an `api_key` parameter to the available endpo
 
 ***Tip:*** The response from the token endpoint includes the full URL for the `me` endpoint, so you do not have to hard-code the URLs. This makes it easier to support custom CARTO installations or on-premises, since you only have to hardcode one piece of data, the authorize/token endpoint URL.
 
-**Available endpoints**
-
-`TODO`
 
 #### 4. Refresh the token
 
@@ -150,4 +183,4 @@ Notice that the response now includes a `refresh_token` that can be used to requ
 curl -d "refresh_token=886k3JZOcZENljK6fGeJ&client_id=3wmcayz5Dgmy&grant_type=refresh_token&client_secret=GM7IwH-srhPvM3KtUv9eztMo" -X POST http://carto.com/oauth2/token
 ```
 
-***Tip:*** The Implicit Grant doesn’t support the offline scope, hence refresh tokens are also unsupported. Redirect your users to the authorization flow again to get a new access token in this case.
+**Warning:** The Implicit Grant doesn’t support the offline scope, hence refresh tokens are also unsupported. Redirect your users to the authorization flow again to get a new access token in this case.
