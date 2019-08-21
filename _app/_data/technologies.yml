@@ -62,7 +62,7 @@
   examples_tab: true
   examples_embed: true
   repository: https://github.com/CartoDB/cartoframes/tree/v1.0b1/docs/developer-center
-  section: Libraries
+  section: none
   priority: 5
 -
   parent_slug: cartoframes
@@ -131,7 +131,7 @@
   examples: true
   examples_tab: true
   repository: https://github.com/CartoDB/carto-vl/tree/v1.3.1
-  section: Libraries
+  section: none
   priority: 0
 -
   parent_slug: carto-vl
