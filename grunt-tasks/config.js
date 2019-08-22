@@ -101,7 +101,7 @@ module.exports = {
     folder: 'maps-api',
     path: '/maps-api',
     data: '/_data',
-    branch: 'master',
+    branch: 'fix-curl-docs-windows',
     tag: '',
     version: '' // empty if current
   },
@@ -150,7 +150,7 @@ module.exports = {
     folder: 'sql-api',
     path: '/sql-api',
     data: '/_data',
-    branch: 'master',
+    branch: 'fix-api-docs-curl-windows-users',
     tag: '',
     version: '' // empty if current
   },
