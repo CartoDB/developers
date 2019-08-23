@@ -48,14 +48,9 @@ Also, you will be able to revoke the access of any of them to your account by cl
 
 #### 1. Redirect your users to the OAuth Flow
 
-If your app is open to every CARTO user, redirect your users to:
+Redirect your users to this URL:
 ```
 https://carto.com/oauth2/authorize?client_id=...
-```
-
-On the contrary, if your app is only available to members of a specific organization, redirect your users to:
-```
-https://{YOUR_ORGANIZATION_NAME}.carto.com/oauth2/authorize?client_id=...
 ```
 
 Here's the list of parameters that you should / can provide to that GET endpoint:
