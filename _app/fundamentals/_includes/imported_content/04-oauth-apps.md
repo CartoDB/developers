@@ -23,6 +23,8 @@ OAuth apps are managed from developer settings, under your profile settings, as 
 
 You can create a new OAuth app by clicking on the `NEW OAUTH APP` button. You will have to provide a name, website URL and at least one callback URL. Optionally, you can also add a description and a logo, which will be shown to your users when requesting access.
 
+After that, you will see the client ID and client secret of your application, required for the authorization flow.
+
 ![App creation form]({{site.baseurl}}/img/create-app.png)
 
 #### Edit an app
