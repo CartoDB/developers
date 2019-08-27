@@ -39,8 +39,7 @@ module.exports = {
     folder: 'cartoframes',
     data: '/_data',
     path: '/cartoframes',
-    branch: 'develop',
-    tag: '',
+    tag: 'v1.0b2',
     releases: ['v1.0b2', 'v1.0b1', 'v0.10.1'],
     version: '' // empty if current
   },
