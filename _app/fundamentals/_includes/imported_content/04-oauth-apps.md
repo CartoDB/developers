@@ -2,7 +2,7 @@
 
 CARTO allows you to register external applications on your CARTO account, no matter if you have an individual or organizational plan.
 
-The users of your application will be able to authenticate against their CARTO accounts by using the [OAuth 2.0 protocol](https://oauth.net/2). You can find more information about the OAuth flow [here](({{site.baseurl}}/fundamentals/oauth-flow)).
+The users of your application will be able to authenticate against their CARTO accounts by using the [OAuth 2.0 protocol](https://oauth.net/2). You can find more information about the OAuth flow [here]({{site.baseurl}}/fundamentals/oauth-flow).
 
 Below you will find information about how to manage your own and connected applications.
 
