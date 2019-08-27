@@ -1,10 +1,13 @@
 ## OAuth applications
 
-CARTO allows you to register external applications on your CARTO account, no matter if you have an individual (Professional) or organizational (Enterprise) plan. 
+CARTO allows you to register external applications on your CARTO account, no matter if you have an individual or organizational plan.
 
-The users of your application will be able to authenticate against your CARTO account by using the [OAuth 2.0 protocol](https://oauth.net/2). There is no need for them to be CARTO users and you will not have to develop a custom authentication/authorization system.
+The users of your application will be able to authenticate against their CARTO accounts by using the [OAuth 2.0 protocol](https://oauth.net/2). You will not need to develop a custom authentication/authorization system unless you want to have more advanced features in your flow such as roles.
 
-Also, you can grant specific permissions for each application to access your account, in order to keep your data safe.
+You will be able to ask for specific permissions to access your users data such as:
+- Basic information (name, email)
+- Datasets
+- CRUD operations to tables
 
 Below you will find information about how to create an application and allow your users to sign up and use it.
 
