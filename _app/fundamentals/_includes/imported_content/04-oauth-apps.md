@@ -13,7 +13,7 @@ Below you will find information about how to create an application and allow you
 
 ### Application management
 
-If you are already a CARTO Engine user, you can manage your OAuth apps through the user interface after [logging in to your CARTO account](https://carto.com/login). If you are not, you can either [sign up for a 14-day Professional plan trial](https://carto.com/signup/) or [contact our sales team](https://carto.com/contact/) to get full access to our development platform.
+If you are already a CARTO user, you can manage your OAuth apps through the user interface after [logging in to your CARTO account](https://carto.com/login). If you are not, you can either [sign up for a 14-day Professional plan trial](https://carto.com/signup/) or [contact our sales team](https://carto.com/contact/) to get full access to our development platform.
 
 OAuth apps are managed from developer settings, under your profile settings, as well as your API Keys and Mobile apps.
 
