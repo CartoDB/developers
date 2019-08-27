@@ -9,8 +9,10 @@
       url: /developers/fundamentals/components/
     - name: "Authorization"
       url: /developers/fundamentals/authorization/
-    - name: "OAuth applications"
-      url: /developers/fundamentals/oauth-apps/      
+    - name: "OAuth apps"
+      url: /developers/fundamentals/oauth-apps/
+    - name: "OAuth flow"
+      url: /developers/fundamentals/oauth-flow/
     - name: "Flavors"
       url: /developers/fundamentals/flavors/
     - name: "Limits"
