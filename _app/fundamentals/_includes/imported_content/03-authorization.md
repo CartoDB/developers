@@ -22,7 +22,7 @@ API keys are sensitive. Please make sure you always transmit API keys over encry
 
 ### Managing your API keys
 
-If you are already a CARTO Engine user, you can manage your API keys through the user interface after [logging in to your CARTO account](https://carto.com/login). If you are not, you can either [sign up for a 14-day Professional plan trial](https://carto.com/signup/) or [contact our sales team](https://carto.com/contact/) to get full access to our development platform.
+If you are already a CARTO user, you can manage your API keys through the user interface after [logging in to your CARTO account](https://carto.com/login). If you are not, you can either [sign up for a 14-day Professional plan trial](https://carto.com/signup/) or [contact our sales team](https://carto.com/contact/) to get full access to our development platform.
 
 API keys are managed from your user profile.
 
