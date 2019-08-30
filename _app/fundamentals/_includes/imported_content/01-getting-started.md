@@ -8,7 +8,7 @@ Below, you’ll find tips to help you get up and running according to different 
 
 |If you need to...|Consider using these APIs directly|or via these SDKs|
 |---|---|---|
-|Prepare and upload your data to CARTO|[Import API]({{site.baseurl}}/import-api/guides/quickstart/), [SQL API]({{site.baseurl}}/sql-api/)|[CARTOframes]({{site.baseurl}}/cartoframes/), [Python SDK]({{site.baseurl}}/python-sdk/guides/import_api/)|
+|Prepare and upload your data to CARTO|[Import API]({{site.baseurl}}/import-api/guides/quickstart/), [SQL API]({{site.baseurl}}/sql-api/)|[CARTOframes]({{site.baseurl}}/cartoframes/), [Python SDK]({{site.baseurl}}/python-sdk)|
 |Analyze your data|[SQL API]({{site.baseurl}}/sql-api/)|[CARTOframes]({{site.baseurl}}/cartoframes/), [Python SDK]({{site.baseurl}}/python-sdk/)|
 |Visualize your data|[Maps API]({{site.baseurl}}/maps-api/)|[CARTO.js]({{site.baseurl}}/carto-js/), [CARTOframes]({{site.baseurl}}/cartoframes/)|
 |Visualize your data with animations|[Maps API]({{site.baseurl}}/maps-api/)|[CARTO.js]({{site.baseurl}}/carto-js/), [Torque.js]({{site.baseurl}}/torque-js/)|
