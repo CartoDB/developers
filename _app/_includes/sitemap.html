@@ -1,0 +1,25 @@
+{%assign file_extension = page.url | split: "." | last %}
+{%assign no_index = false %}
+{%if page.sitemap == false%}
+  {%assign no_index = true %}
+{%elsif file_extension == "json" %}
+  {%assign no_index = true %}
+{%elsif file_extension == "css" %}
+  {%assign no_index = true %}
+{%endif%}
+
+{% unless no_index %}
+<url>
+  <loc>{{ site.url }}{{site.baseurl}}{{ page.url | remove: "index.html" }}</loc>
+  {% if page.sitemap.changefreq %}
+    <changefreq>{{ page.sitemap.changefreq }}</changefreq>
+  {% else %}
+    <changefreq>monthly</changefreq>
+  {% endif %}
+  {% if page.sitemap.priority %}
+    <priority>{{ page.sitemap.priority }}</priority>
+  {% else %}
+    <priority>0.8</priority>
+  {% endif %}
+</url>
+{% endunless %}
