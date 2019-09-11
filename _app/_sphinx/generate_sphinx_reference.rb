@@ -11,7 +11,7 @@ def convert_fjson(relative_path)
   source_absolute_path = "#{SOURCES_PATH}/#{relative_path}"
   jekyll_absolute_path = "#{JEKYLL_PROJECT_BASE_PATH}/#{relative_path}"
 
-  if File.directory?(source_absolute_path)
+  if File.directory?(source_absolute_path) and not File.basename(relative_path).start_with?('_')
     Dir.entries(source_absolute_path).each do |e|
       if not ['.', '..'].include?(e)
         jekyll_absolute_path.squeeze!('/')
