@@ -248,8 +248,8 @@ module.exports = function (grunt) {
   /* CARTOFRAMES TASK ROUTINE */
   grunt.registerTask('cartoframesdoc', [
     'clean:cartoframes-preclone',
-    // 'shell:cartoframes-gitclone',
-    // 'shell:cartoframes-gitclone-releases',
+    'shell:cartoframes-gitclone',
+    'shell:cartoframes-gitclone-releases',
     'shell:cartoframes-generate-doc',
     'shell:cartoframes-convertformat',
     'copy:cartoframes-copy',
@@ -441,7 +441,7 @@ module.exports = function (grunt) {
 
   /* DOCUMENTATION IMPORT TASK ROUTINE */
   grunt.registerTask('doc', [
-    // 'cartovldoc',
+    'cartovldoc',
     'cartoframesdoc',
     'cartojsallldoc',
     'shell:cartodb-gitclone',
