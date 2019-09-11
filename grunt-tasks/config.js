@@ -39,8 +39,9 @@ module.exports = {
     folder: 'cartoframes',
     data: '/_data',
     path: '/cartoframes',
-    tag: 'v1.0b2',
-    releases: ['v1.0b2', 'v1.0b1', 'v0.10.1'],
+    // tag: 'v1.0b2',
+    branch: 'docs/test-html-sphinx-build-doc',
+    releases: [],
     version: '' // empty if current
   },
   /* carto-vl config */

@@ -106,7 +106,6 @@ module.exports = function (grunt) {
 
       'cartoframes-copy': require('./grunt-tasks/cartoframes/copy'),
       'cartoframes-copy-examples': require('./grunt-tasks/cartoframes/copy-examples'),
-      'cartoframes-copy-reference': require('./grunt-tasks/cartoframes/copy-reference'),
 
       'authapi-copy': require('./grunt-tasks/auth-api/copy'),
 
@@ -163,6 +162,7 @@ module.exports = function (grunt) {
 
       'cartoframes-gitclone': require('./grunt-tasks/cartoframes/shell-gitclone'),
       'cartoframes-gitclone-releases': require('./grunt-tasks/cartoframes/shell-gitclone-releases'),
+      'cartoframes-convertformat': require('./grunt-tasks/cartoframes/shell-convertformat'),
 
       'cartovl-gitclone': require('./grunt-tasks/carto-vl/shell-gitclone'),
       'cartovl-gitclone-releases': require('./grunt-tasks/carto-vl/shell-gitclone-releases'),
@@ -213,8 +213,6 @@ module.exports = function (grunt) {
       'cartovl-examples': require('./grunt-tasks/carto-vl/string-replace-examples'),
       'cartovl-reference': require('./grunt-tasks/carto-vl/string-replace-reference'),
 
-      'cartoframes-reference': require('./grunt-tasks/cartoframes/string-replace-reference'),
-
       'cartojs-guides': require('./grunt-tasks/carto-js/string-replace-guides'),
       'cartojs-examples': require('./grunt-tasks/carto-js/string-replace-examples'),
       'cartojs-reference': require('./grunt-tasks/carto-js/string-replace-reference'),
@@ -244,18 +242,16 @@ module.exports = function (grunt) {
     watch: require('./grunt-tasks/main/watch'),
 
     folder_list: require('./grunt-tasks/main/folder_list')
-
   });
+
   /* CARTOFRAMES TASK ROUTINE */
   grunt.registerTask('cartoframesdoc', [
     'clean:cartoframes-preclone',
     'shell:cartoframes-gitclone',
     'shell:cartoframes-gitclone-releases',
-    'string-replace:cartoframes-reference',
+    'shell:cartoframes-convertformat',
     'copy:cartoframes-copy',
-    'copy:cartoframes-copy-examples',
-    'copy:cartoframes-copy-reference',
-    'clean:cartoframes-postclone'
+    'copy:cartoframes-copy-examples'
   ])
 
   /* CARTOGL TASK ROUTINE */
@@ -443,7 +439,7 @@ module.exports = function (grunt) {
 
   /* DOCUMENTATION IMPORT TASK ROUTINE */
   grunt.registerTask('doc', [
-    'cartovldoc',
+    // 'cartovldoc',
     'cartoframesdoc',
     'cartojsallldoc',
     'shell:cartodb-gitclone',

@@ -1,3 +1,3 @@
 module.exports = {
-	command: "bundle exec ruby _app/_sphinx/generate_md_from_sphinx_doc.rb cartoframes cartoframes-repo/ guides"
+	command: "bundle exec ruby _app/_sphinx/generate_sphinx_reference.rb cartoframes cartoframes-repo/docs/build/json reference"
 }
