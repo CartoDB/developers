@@ -162,6 +162,7 @@ module.exports = function (grunt) {
 
       'cartoframes-gitclone': require('./grunt-tasks/cartoframes/shell-gitclone'),
       'cartoframes-gitclone-releases': require('./grunt-tasks/cartoframes/shell-gitclone-releases'),
+      'cartoframes-generate-doc': require('./grunt-tasks/cartoframes/shell-generate-doc'),
       'cartoframes-convertformat': require('./grunt-tasks/cartoframes/shell-convertformat'),
 
       'cartovl-gitclone': require('./grunt-tasks/carto-vl/shell-gitclone'),
@@ -247,8 +248,9 @@ module.exports = function (grunt) {
   /* CARTOFRAMES TASK ROUTINE */
   grunt.registerTask('cartoframesdoc', [
     'clean:cartoframes-preclone',
-    'shell:cartoframes-gitclone',
-    'shell:cartoframes-gitclone-releases',
+    // 'shell:cartoframes-gitclone',
+    // 'shell:cartoframes-gitclone-releases',
+    'shell:cartoframes-generate-doc',
     'shell:cartoframes-convertformat',
     'copy:cartoframes-copy',
     'copy:cartoframes-copy-examples'
