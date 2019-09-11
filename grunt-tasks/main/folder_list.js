@@ -137,7 +137,7 @@ var files = [{
   dest: '_app/cartoframes/_data/sidebar_guides.yml',
   cwd: '_app/cartoframes/_includes/guides/imported_content/'
 }, {
-  src: ['**/*.md'],
+  src: ['**/*.html'],
   dest: '_app/cartoframes/_data/sidebar_reference.yml',
   cwd: '_app/cartoframes/_includes/reference/imported_content/'
 }, {
