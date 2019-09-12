@@ -1,3 +1,3 @@
 module.exports = {
-	command: "./cartoframes-repo/docs/build-doc.sh"
+	command: "cd cartoframes-repo && pip install . && cd docs && make json && cd ../.."
 }
