@@ -39,8 +39,8 @@ module.exports = {
     folder: 'cartoframes',
     data: '/_data',
     path: '/cartoframes',
-    // tag: 'v1.0b2',
-    branch: 'docs/test-html-sphinx-build-doc',
+    tag: '',
+    branch: 'docs/reference',
     releases: [],
     version: '' // empty if current
   },

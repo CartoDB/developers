@@ -1,3 +1,3 @@
 module.exports = {
-	command: "cd cartoframes-repo && pip install . && cd docs && make json && cd ../.."
+	command: "cd cartoframes-repo && pip install . && sphinx-apidoc -o docs . && cd docs && make json && cd ../.."
 }
