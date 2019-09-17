@@ -11,8 +11,9 @@ title: "CARTOframes - Reference API"
 <div class="grid grid-wrapper">
   <!-- SIDEBAR -->
   {% assign sidebar_data = site._data.sidebar_reference %}
-  {% assign section = "reference" %}
-  {% include sidebar_reference.html sidebar_data=sidebar_data section=section tech=tech %}
+  {% assign section = "reference"%}
+  
+  {% include sidebar_reference.html sidebar_data=sidebar_data section=section tech=tech%}
   
   <!-- CONTENT -->
   <div class="grid-cell grid-cell--noPadding grid-cell--col8 content-guide grid-cell--col12--tablet">
@@ -21,12 +22,12 @@ title: "CARTOframes - Reference API"
         <div class="grid">
           <div class="grid-cell grid-cell--noPadding grid-cell--col12 grid-cell--col12--tablet  u-vspace--32">
             {% if tech_info.parent_root %}
-              {% for item in site._data.sidebar_reference %}
+              {% for item in site_data._data.sidebar_reference %}
                   {% capture item_section %}{% include_absolute cartoframes/_includes/reference/imported_content/{{item.location}} %}{% endcapture %}
                   {{ item_section | liquify | markdownify }}
               {% endfor %}
             {% else %}
-              {% for item in site._data.sidebar_reference %}
+              {% for item in site_data._data.sidebar_reference %}
                   {% capture item_section %}{% include_absolute cartoframes/{{tech_info.version}}/_includes/reference/imported_content/{{item.location}} %}{% endcapture %}
                   {{ item_section | liquify | markdownify }}
               {% endfor %}
