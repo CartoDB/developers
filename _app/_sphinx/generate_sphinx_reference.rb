@@ -15,20 +15,23 @@ def convert_fjson(relative_path)
     Dir.entries(source_absolute_path).each do |e|
       if not ['.', '..'].include?(e)
         jekyll_absolute_path.squeeze!('/')
+        puts "Creating dir #{jekyll_absolute_path}"
+        FileUtils.mkdir_p(jekyll_absolute_path) unless Dir.exists?(jekyll_absolute_path)
         convert_fjson("#{relative_path}/#{e}")
       end
     end
   else
-    if (File.extname("#{relative_path}") == ".fjson")
+    if (File.extname("#{relative_path}") == ".fjson") and File.basename(relative_path).start_with?('cartoframes')
       filename = File.basename("#{relative_path}", ".fjson")
       puts "Creating file #{filename}"
       file_fjson = File.read("#{source_absolute_path}")
       data_hash = JSON.parse(file_fjson)
       html = data_hash['body']
-      title = data_hash['title'].split('.')
+      title = data_hash['current_page_name'].split('.')
       dir = title.first(title.length - 1).join('/')
+      name = title.pop()
       FileUtils.mkdir_p("#{JEKYLL_PROJECT_BASE_PATH}/#{dir}") unless Dir.exists?("#{JEKYLL_PROJECT_BASE_PATH}/#{dir}")
-      file_html = File.open("#{JEKYLL_PROJECT_BASE_PATH_NAME}/imported_content/#{dir}/#{filename}.html", "w")
+      file_html = File.open("#{JEKYLL_PROJECT_BASE_PATH_NAME}/imported_content/#{dir}/#{name}.html", "w")
       file_html.puts(html)
       file_html.close
     end
