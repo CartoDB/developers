@@ -138,4 +138,10 @@ $dc-colors: (
       height: calc(50vh - 1px);
     }
   }
+
+  &.docs-reference {
+    #subpackages {
+      display: none;
+    }
+  }
 }
