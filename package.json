@@ -31,7 +31,8 @@
     "hangar-alpha": "0.1.38-49",
     "jit-grunt": "^0.9.1",
     "load-grunt-tasks": "^0.6.0",
-    "time-grunt": "~1.1.0"
+    "time-grunt": "~1.1.0",
+    "xslt-processor": "^0.11.5"
   },
   "devDependencies": {
     "grunt-file-append": "0.0.7",

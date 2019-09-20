@@ -245,6 +245,9 @@ module.exports = function (grunt) {
     folder_list: require('./grunt-tasks/main/folder_list')
   });
 
+  grunt.registerTask('xslt-transform', require('./grunt-tasks/cartoframes/xslt-transform'));
+  grunt.registerTask('copy-html', require('./grunt-tasks/cartoframes/copy-html'));
+
   /* CARTOFRAMES TASK ROUTINE */
   grunt.registerTask('cartoframesdoc', [
     'clean:cartoframes-preclone',
