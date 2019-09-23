@@ -21,8 +21,7 @@ def convert_fjson(relative_path)
       end
     end
   else
-    if (File.extname("#{relative_path}") == ".fjson") and
-       File.basename(relative_path).start_with?('cartoframes')
+    if (File.extname("#{relative_path}") == ".fjson")
       filename = File.basename("#{relative_path}", ".fjson")
       puts "Creating file #{filename}"
       file_fjson = File.read("#{source_absolute_path}")
