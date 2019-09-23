@@ -246,6 +246,7 @@ module.exports = function (grunt) {
   });
 
   grunt.registerTask('xslt-transform', require('./grunt-tasks/cartoframes/xslt-transform'));
+  grunt.registerTask('xslt-pretransform', require('./grunt-tasks/cartoframes/xslt-pretransform'));
   grunt.registerTask('copy-html', require('./grunt-tasks/cartoframes/copy-html'));
 
   /* CARTOFRAMES TASK ROUTINE */
