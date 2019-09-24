@@ -1,14 +1,11 @@
 <?xml version="1.0"?>
 <xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" version="1.0">
   <xsl:template match="/">
-        <H1>
-            <xsl:value-of select="//title"/>
-        </H1>
-        <xsl:apply-templates select="@*|node()" />
+    <xsl:apply-templates select="@*|node()" />
   </xsl:template>
 
   <xsl:template match="//document">
-      <xsl:apply-templates select="@*|node()/*" />
+    <xsl:apply-templates select="@*|node()/*" />
   </xsl:template>
 
  <xsl:template match="section">
@@ -40,13 +37,14 @@
   </xsl:template>
 
   <xsl:template match="field_name">
-    <th><xsl:value-of select="." /></th>
+    <th><xsl:value-of select="node()" /></th>
     <xsl:apply-templates select="@*|node()" />
   </xsl:template>
 
   <xsl:template match="field_body">
-    <td><xsl:copy-of select="node()"/></td>
-    <xsl:apply-templates select="@*|node()" />
+    <td>
+      <xsl:apply-templates select="@*|node()" />
+    </td>
   </xsl:template>
 
   <xsl:template match="rubric">
@@ -65,7 +63,7 @@
     <xsl:apply-templates select="@*|node()" />
   </xsl:template>
 
-  <!--<xsl:template match="bullet_list">
+  <xsl:template match="bullet_list">
     <ul>
       <xsl:apply-templates select="@*|node()" />
     </ul>
@@ -75,16 +73,17 @@
     <li>
       <xsl:apply-templates select="@*|node()" />
     </li>
-  </xsl:template>-->
+  </xsl:template>
 
   <xsl:template match="desc">
     <dl>
-      <dt></dt>
+      <dt>
+        <xsl:value-of select="./desc_signature/desc_name" />
+      </dt>
       <dd>
         <xsl:apply-templates select="desc_content/*" />
       </dd>
     </dl>
-    <xsl:apply-templates select="@*|node()" />
   </xsl:template>
 
 

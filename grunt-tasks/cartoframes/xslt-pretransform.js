@@ -10,8 +10,7 @@ const fileName = "cartoframes.auth.xml";
     console.log(fileName)
     let xmlString = fs.readFileSync(process.cwd() + '/cartoframes-repo/docs/build/xml/' + fileName, 'utf-8');
     let outXmlString = xsltProcess(xmlParse(xmlString),xmlParse(xsltString));
-    let htmlFileName = fileName.replace('.xml', '.xml2')
-    fs.writeFileSync(process.cwd() + '/cartoframes-repo/docs/build/xml/' + htmlFileName, outXmlString);
+    fs.writeFileSync(process.cwd() + '/cartoframes-repo/docs/build/xml/' + fileName, outXmlString);
 //  });
 }
 
