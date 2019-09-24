@@ -151,5 +151,45 @@ $dc-colors: (
     th.field-name {
       text-align: right;
     }
+
+    a.headerlink {
+      display: none;
+    }
+
+    .function,
+    .class {
+      dt {
+        line-height: 24px;
+        padding: 8px 0;
+      }
+
+      dd {
+        margin: 12px 0;
+      }
+
+      em {
+        font-style: normal;
+      }
+
+      em.property {
+        font-style: italic;
+        padding-right: 4px;
+      }
+
+      p {
+        line-height: 24px;
+      }
+
+      p.rubric {
+        font-size: 20px;
+        font-weight: bold;
+      }
+    }
+
+    code.descclassname,
+    code.descname {
+      padding: 0;
+      font-weight: bold;
+    }
   }
 }
