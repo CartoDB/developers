@@ -29,11 +29,15 @@
   <xsl:template match="field_list">
     <table>
     <tbody>
-      <tr>
-        <xsl:apply-templates select="@*|node()/*" />
-      </tr>
+        <xsl:apply-templates select="@*|node()" />
     </tbody>
     </table>
+  </xsl:template>
+
+  <xsl:template match="field">
+    <tr>
+      <xsl:apply-templates select="@*|node()" />
+    </tr>
   </xsl:template>
 
   <xsl:template match="field_name">
