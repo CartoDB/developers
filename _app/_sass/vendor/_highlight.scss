@@ -3,6 +3,13 @@ pre.highlight {
   padding: 0;
 }
 
+pre.lineno {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
 figure.highlight > pre {
   padding: 0;
 }
