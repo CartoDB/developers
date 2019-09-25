@@ -255,7 +255,9 @@ module.exports = function (grunt) {
     'shell:cartoframes-gitclone',
     'shell:cartoframes-gitclone-releases',
     'shell:cartoframes-generate-doc',
-    'shell:cartoframes-convertformat',
+    // 'shell:cartoframes-convertformat',
+    'xslt-pretransform',
+    'xslt-transform',
     'copy:cartoframes-copy',
     'copy:cartoframes-copy-examples'
   ])
