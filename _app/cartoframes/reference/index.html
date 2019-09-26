@@ -10,11 +10,10 @@ title: "CARTOframes - Reference API"
 
 <div class="grid grid-wrapper">
   <!-- SIDEBAR -->
-  {% assign sidebar_data = site._data.sidebar_reference %}
+  {% assign sidebar_data = site_data._data.sidebar_reference %}
   {% assign section = "reference"%}
-
   {% include sidebar_reference.html sidebar_data=sidebar_data section=section tech=tech%}
-
+  
   <!-- CONTENT -->
   <div class="grid-cell grid-cell--noPadding grid-cell--col8 content-guide grid-cell--col12--tablet">
     <div class="container container--dc">

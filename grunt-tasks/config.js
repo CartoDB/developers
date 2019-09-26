@@ -40,7 +40,7 @@ module.exports = {
     data: '/_data',
     path: '/cartoframes',
     tag: '',
-    branch: 'docs/reference',
+    branch: 'docs/reference-review-docstrings',
     releases: [],
     version: '' // empty if current
   },
