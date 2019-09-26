@@ -120,23 +120,15 @@ $dc-colors: (
 }
 
 .dc-cartoframes {
-  .docs-examples {
-    min-height: 50vh;
-  
-    .grid,
-    .docs-examples--container,
-    .example-notebook, 
-    .example {
-      min-height: 50vh;
-    }
-  
-    .docs-examples--container {
-      width: 100%;
-    }
-  
-    .example-notebook-embeded {
-      height: calc(50vh - 1px);
-    }
+  iframe {
+    display: block;
+    border: none;
+    height: 100vh;
+    width: 100vw;
+  }
+
+  .example-notebook {
+    margin-top: 32px;
   }
 
   &.docs-reference {

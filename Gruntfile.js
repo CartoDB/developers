@@ -163,6 +163,7 @@ module.exports = function (grunt) {
       'cartoframes-gitclone': require('./grunt-tasks/cartoframes/shell-gitclone'),
       'cartoframes-gitclone-releases': require('./grunt-tasks/cartoframes/shell-gitclone-releases'),
       'cartoframes-generate-doc': require('./grunt-tasks/cartoframes/shell-generate-doc'),
+      'cartoframes-generate-examples': require('./grunt-tasks/cartoframes/shell-generate-examples'),
       'cartoframes-convertformat': require('./grunt-tasks/cartoframes/shell-convertformat'),
 
       'cartovl-gitclone': require('./grunt-tasks/carto-vl/shell-gitclone'),
@@ -252,6 +253,7 @@ module.exports = function (grunt) {
     'shell:cartoframes-gitclone-releases',
     'shell:cartoframes-generate-doc',
     'shell:cartoframes-convertformat',
+    'shell:cartoframes-generate-examples',
     'copy:cartoframes-copy',
     'copy:cartoframes-copy-examples'
   ])
