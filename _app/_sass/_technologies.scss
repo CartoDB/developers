@@ -127,6 +127,13 @@ $dc-colors: (
     width: 100vw;
   }
 
+  .exampleCode-overview {
+    .example-notebook {
+      border: 1px solid silver;
+      padding: 18px;
+    }
+  }
+
   &.docs-reference {
     #subpackages {
       display: none;
