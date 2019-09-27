@@ -3,9 +3,7 @@
 
 <div id="example-{{ include.title | format_hash }}-{{include.type}}" class="js-examples">
   <div class="example-notebook">
-    <iframe id="example-{{ include.title | format_hash }}-{{include.type}}-iframe" class="no-lazy-loader" src="{{site.baseurl}}/{{tech}}/examples/notebooks/{{ include.file }}" width="100%"
-      height="600" frameBorder="0" data-src="{{site.baseurl}}/{{tech}}/examples/notebooks/{{ include.file }}"></iframe>
-    <a class="js-buttons-template" target="_blank" href="{{ tech_info.repository_examples }}{{tech_info.tag}}/examples/{{include.file}}"></a>
-    </a>
+    <iframe id="example-{{ include.title | format_hash }}-{{include.type}}-iframe" class="no-lazy-loader" src="{{site.baseurl}}/{{tech}}/examples/notebooks/{{ include.file }}.html" width="100%"
+      height="600" frameBorder="0" data-src="{{site.baseurl}}/{{tech}}/examples/notebooks/{{ include.file }}.html"></iframe>
   </div>
 </div>

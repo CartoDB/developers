@@ -117,7 +117,7 @@
         {% assign examples_list =  site_data._data.examples.categories | first %}
         {% for example in examples_list.samples | limit: 1 %}
           <div class="exampleCode-overview" id="tab-example-{{forloop.index}}">
-            {% include reference/jupyter_notebook.html file=example.file type="na" title=example.title first=forloop.first %}
+            {% include reference/jupyter_notebook.html file=example.file path=example.path type="na" title=example.title first=forloop.first %}
           </div>
         {% endfor %}
       </div>
