@@ -144,6 +144,17 @@ $dc-colors: (
       display: none;
     }
 
+    .js-sidebar {
+      padding: 36px 18px;
+    }
+
+    .toc-list {
+      margin: 0;
+      padding: 10px;
+      font-size: 14px;
+      font-family: 'Montserrat';
+    }
+
     table.field-list {
       width: 100%;
     }

@@ -19,6 +19,8 @@
   <meta name="description" content="{% if page.description %}{{ page.description | markdownify | strip_html | strip_newlines }}{% elsif page.excerpt %}{{ page.excerpt | strip_html | truncate: 155 }}{% elsif tech_info.header_subtitle %}{{tech_info.header_subtitle}}{% else %}{{ site.description }}{% endif %}">
   <!-- build:css(.tmp) {{ site.baseurl }}/css/main.css -->
   <link rel="stylesheet" href="{{ site.baseurl }}/css/main.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tocbot/4.4.2/tocbot.css">
+  
   <!-- endbuild -->
   <link rel="canonical" href="{{ page.url | replace:'index.html','' | prepend: site.baseurl | prepend: site.url }}">
   <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ "/feed.xml" | prepend: site.baseurl | prepend: site.url }}">
