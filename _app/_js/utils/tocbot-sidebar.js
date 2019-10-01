@@ -1,4 +1,4 @@
-$('h2').each(function (index) {
+$('h2, h3').each(function (index) {
   var $el = $(this);
   var text = $el.text().replace(' ', '-');
 
@@ -13,7 +13,7 @@ $('.class, .function, .exception, .attribute').each(function (index) {
 
 $('.class > dt, .function > dt, .exception > dt, .attribute > dt').each(function (index) {
   var $el = $(this);
-  var $collapsedButton = $('<button class="close-btn js-collapse">Open</button>');
+  var $collapsedButton = $('<button class="close-btn js-collapse"></button>');
 
   $el.addClass('reference-collapsed-title');
   $el.append($collapsedButton);

@@ -176,16 +176,42 @@ $dc-colors: (
       padding: 16px;
       margin: 16px 0;
       flex-direction: column;
+      position: relative;
 
       dt {
         display: block;
-        position: relative;
         line-height: 24px;
         padding: 8px 0;
+        width: 90%;
 
         .close-btn {
           position: absolute;
           right: 0;
+          width: 10%;
+          margin: 0 auto;
+          top: 16px;
+          background-color: transparent;
+          padding: 16px;
+        }
+
+        .close-btn::before {
+          background: url('../img/icons/collapse-arrow-down.svg');
+          position: absolute;
+          width: 100%;
+          color: transparent;
+          background-repeat: no-repeat;
+          content: "down"
+        }
+      }
+
+      &.is-active {
+        .close-btn::before {
+          background: url('../img/icons/collapse-arrow-up.svg');
+          position: absolute;
+          width: 100%;
+          color: transparent;
+          background-repeat: no-repeat;
+          content: "up"
         }
       }
 
@@ -207,6 +233,7 @@ $dc-colors: (
 
       p {
         line-height: 24px;
+        margin: 24px 0;
       }
 
       p.rubric {
