@@ -221,10 +221,11 @@ $dc-colors: (
 
       em {
         font-style: normal;
-        line-break: anywhere;
-        font-size: 16px;
+        font-size: 14px;
         color: #5300cc;
         background: #F6F2FC;
+        line-height: 14px;
+        font-family: "Overpass Mono", "Helvetica Neue", Helvetica, Arial, sans-serif;
       }
 
       em.property {
