@@ -99,6 +99,7 @@ Full API Reference of CARTO uses [Grunt](http://gruntjs.com/) tasks for developm
 * [Ruby](https://www.ruby-lang.org/)
 * [Node.js](https://nodejs.org)
 * [Grunt](http://gruntjs.com/)
+* [Python](https://www.python.org/)
 
 ### How to install
 
@@ -139,16 +140,28 @@ cd developers
 8. Install [RubyGems](https://rubygems.org/) dependencies which include [Jekyll](http://jekyllrb.com/)
 
 	`bundle install`
+
+9. Install Python
+
+    `brew install python`
+
+10. Install Python dependencies to generate the doc
+
+    ```sh
+    pip install sphinx
+    pip install sphinxcontrib-napoleon
+    pip install geopandas
+    ```
 		
-9. Install the [Grunt CLI](http://gruntjs.com/)
+11. Install the [Grunt CLI](http://gruntjs.com/)
 
 	`npm install -g grunt-cli`
 		
-10. Install the [Documentation Generator](https://github.com/documentationjs/documentation/blob/master/docs/GETTING_STARTED.md)
+12. Install the [Documentation Generator](https://github.com/documentationjs/documentation/blob/master/docs/GETTING_STARTED.md)
 
 	`npm install -g documentation`
 
-11. Install [npm](https://www.npmjs.org) dependencies
+13. Install [npm](https://www.npmjs.org) dependencies
 
 	`npm install`
 

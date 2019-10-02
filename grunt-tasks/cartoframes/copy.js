@@ -7,16 +7,6 @@ var files = [{
     dest: '<%= config.app %>/cartoframes/_includes/guides/imported_content/'
   }, {
     expand: true,
-    cwd: 'cartoframes-repo/docs/developer-center/reference',
-    src: '**/*.md',
-    dest: '<%= config.app %>/cartoframes/_includes/reference/imported_content/'
-  }, {
-    expand: true,	
-    cwd: 'cartoframes-repo/docs/developer-center/reference',	
-    src: '**/*.yaml',	
-    dest: '<%= config.app %>/cartoframes/reference/'	
-  }, {
-    expand: true,
     cwd: 'cartoframes-repo/docs/developer-center/support',
     src: '**/*.md',
     dest: '<%= config.app %>/cartoframes/_includes/support/imported_content/'
@@ -48,16 +38,6 @@ config['cartoframes'].releases.forEach(function (version) {
     cwd: 'cartoframes-repos/' + version + '/docs/developer-center/guides',
     src: '**/*.md',
     dest: '<%= config.app %>/cartoframes/' + version + '/_includes/guides/imported_content/'
-  }, {
-    expand: true,
-    cwd: 'cartoframes-repos/' + version + '/docs/developer-center/reference',
-    src: '**/*.md',
-    dest: '<%= config.app %>/cartoframes/' + version + '/_includes/reference/imported_content/'
-  }, {
-    expand: true,
-    cwd: 'cartoframes-repos/' + version + '/docs/developer-center/reference',	
-    src: '**/*.yaml',	
-    dest: '<%= config.app %>/cartoframes/' + version + '/_includes/reference/'	
   }, {
     expand: true,
     cwd: 'cartoframes-repos/' + version + '/docs/developer-center/support',
