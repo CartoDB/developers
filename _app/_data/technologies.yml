@@ -21,7 +21,7 @@
   slug: cartoframes
   parent_root: true
   versions: true
-  version: 'v1.0b2'
+  version: 'v1.0b3'
   beta: true
   overview_name: CARTOframes
   overview_text:
@@ -37,7 +37,7 @@
   reference_tab: true
   examples_tab: true
   examples_embed: true
-  repository: https://github.com/CartoDB/cartoframes/tree/v1.0b2/docs/developer-center
+  repository: https://github.com/CartoDB/cartoframes/tree/v1.0b3/docs/developer-center
   section: Libraries
   priority: 5
 # -
