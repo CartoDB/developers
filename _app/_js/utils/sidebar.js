@@ -125,7 +125,11 @@ function getArrayFromSelector(selector) {
 function syncronizeSidebarScroll(element) {
     if (element) {
       var topPos = element.offsetTop - 200 ;
-      getSidebarInner().scrollTop = topPos;
+      var sidebarInner$ = getSidebarInner();
+      
+      if (sidebarInner$) {
+        sidebarInner$.scrollTop = topPos;
+      }
     }
 }
 

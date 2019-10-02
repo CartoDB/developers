@@ -138,4 +138,120 @@ $dc-colors: (
       height: calc(50vh - 1px);
     }
   }
+
+  &.docs-reference {
+    #subpackages {
+      display: none;
+    }
+
+    .js-sidebar {
+      padding: 36px 18px;
+      position: relative;
+    }
+
+    .toc-list {
+      margin: 0;
+      padding: 10px;
+      font-size: 14px;
+      font-family: 'Montserrat';
+    }
+
+    .toc-list.fixed-top {
+      overflow-y: hidden;
+    }
+
+    table.field-list {
+      width: 100%;
+    }
+
+    th.field-name {
+      text-align: right;
+    }
+
+    a.headerlink {
+      display: none;
+    }
+
+    .function,
+    .exception,
+    .attribute,
+    .class {
+      background-color: #F9F9F9;
+      font-size: 16px;
+      padding: 16px;
+      margin: 16px 0;
+      flex-direction: column;
+      position: relative;
+
+      dt {
+        display: block;
+        line-height: 24px;
+        padding: 8px 0;
+        width: 90%;
+
+        .close-btn {
+          position: absolute;
+          right: 0;
+          width: 10%;
+          margin: 0 auto;
+          top: 16px;
+          background-color: transparent;
+          padding: 16px;
+        }
+
+        .close-btn::before {
+          background: url('../img/icons/collapse-arrow-down.svg');
+          position: absolute;
+          width: 100%;
+          color: transparent;
+          background-repeat: no-repeat;
+          content: "down"
+        }
+      }
+
+      &.is-active {
+        .close-btn::before {
+          background: url('../img/icons/collapse-arrow-up.svg');
+          position: absolute;
+          width: 100%;
+          color: transparent;
+          background-repeat: no-repeat;
+          content: "up"
+        }
+      }
+
+      dd {
+        margin: 12px 0;
+      }
+
+      em {
+        font-style: normal;
+        font-size: 14px;
+        color: #5300cc;
+        background: #F6F2FC;
+        line-height: 14px;
+        font-family: "Overpass Mono", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      }
+
+      em.property {
+        display: none;
+      }
+
+      p {
+        line-height: 24px;
+        margin: 24px 0;
+      }
+
+      p.rubric {
+        font-size: 20px;
+        font-weight: bold;
+      }
+    }
+
+    code.descclassname,
+    code.descname {
+      padding: 0;
+      font-weight: bold;
+    }
+  }
 }
