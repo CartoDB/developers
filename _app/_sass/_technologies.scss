@@ -146,6 +146,7 @@ $dc-colors: (
 
     .js-sidebar {
       padding: 36px 18px;
+      position: relative;
     }
 
     .toc-list {
@@ -153,6 +154,10 @@ $dc-colors: (
       padding: 10px;
       font-size: 14px;
       font-family: 'Montserrat';
+    }
+
+    .toc-list.fixed-top {
+      overflow-y: hidden;
     }
 
     table.field-list {
