@@ -478,7 +478,7 @@ module.exports = function (grunt) {
     'concat:generated',
     'cssmin',
     'uglify',
-    // 'filerev',
+    'filerev',
     'usemin'
   ])
 
