@@ -106,7 +106,6 @@ module.exports = function (grunt) {
 
       'cartoframes-copy': require('./grunt-tasks/cartoframes/copy'),
       'cartoframes-copy-examples': require('./grunt-tasks/cartoframes/copy-examples'),
-      'cartoframes-copy-reference': require('./grunt-tasks/cartoframes/copy-reference'),
 
       'authapi-copy': require('./grunt-tasks/auth-api/copy'),
 
