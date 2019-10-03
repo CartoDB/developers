@@ -7,10 +7,16 @@ $('h2, h3').each(function (index) {
 
 $('.class, .function, .exception, .attribute').each(function (index) {
   var $el = $(this);
-  var id = $el.attr('id');
+  var $list = $el.children(0);
+  var id = $list.attr('id');
 
   if (id) {
-    $el.attr('id', id.replace(/\./g, '-'));
+    var $title = $list.children(0);
+    var list = id.split('.');
+    var text = list[list.length - 1];
+    var $heading = $('<h5>' + text + '</h5>');
+    $heading.attr('id',  id.replace(/\./g, '-'));
+    $el.prepend($heading);
   }
 
   $el.addClass('wrap-block wrap-block-collapsed reference-collapsed');

@@ -127,6 +127,11 @@ $dc-colors: (
     font-family: 'Montserrat', Helvetica, Arial, sans-serif;
   }
 
+  h5 {
+    font-size: 16px;
+    margin: 0;
+  }
+
   .docs-examples {
     min-height: 50vh;
   
@@ -188,7 +193,7 @@ $dc-colors: (
     .attribute,
     .class {
       background-color: #F9F9F9;
-      font-size: 16px;
+      font-size: 14px;
       padding: 16px;
       margin: 16px 0;
       flex-direction: column;
