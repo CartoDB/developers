@@ -40,6 +40,7 @@ $(document).ready(function () {
     $('a[href^="#"]').on("click", function (event) {
         event.preventDefault();
         var hash = this.hash;
+
         if ($(hash)) {
             window.scrollTo({
                 top: $(hash).offset().top - 150,
@@ -48,6 +49,7 @@ $(document).ready(function () {
             $(".wrap-block").removeClass("is-active");
             $(hash).closest('.wrap-block').addClass("is-active")
         }
+
         history.replaceState(null, null, hash);
         return false;
     });
