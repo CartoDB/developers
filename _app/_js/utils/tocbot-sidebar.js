@@ -6,13 +6,12 @@ if ($('.dc-cartoframes.docs-reference').length) {
     $el.attr('id', 'heading-' + text);
   });
 
-  $('.class, .function, .exception, .attribute').each(function (index) {
+  $('.class, .function, .exception').each(function (index) {
     var $el = $(this);
     var $list = $el.children(0);
     var id = $list.attr('id');
 
     if (id) {
-      var $title = $list.children(0);
       var list = id.split('.');
       var text = list[list.length - 1];
       var $heading = $('<h5>' + text + '</h5>');
@@ -23,14 +22,23 @@ if ($('.dc-cartoframes.docs-reference').length) {
     $el.addClass('wrap-block wrap-block-collapsed reference-collapsed');
   });
 
-  $('.class > dt, .function > dt, .exception > dt, .attribute > dt').each(function (index) {
+  $('.attribute, .method').each(function (index) {
     var $el = $(this);
-    var $collapsedButton = $('<button class="close-btn js-collapse"></button>');
-    var id = $el.attr('id');
+    var $list = $el.children(0);
+    var id = $list.attr('id');
 
     if (id) {
-      $el.attr('id', id.replace(/\./g, '-'));
+      var list = id.split('.');
+      var text = list[list.length - 1];
+      var $heading = $('<h5>' + text + '</h5>');
+      $heading.attr('id',  id.replace(/\./g, '-'));
+      $el.prepend($heading);
     }
+  });
+
+  $('.class > dt, .function > dt, .exception > dt').each(function (index) {
+    var $el = $(this);
+    var $collapsedButton = $('<button class="close-btn js-collapse"></button>');
 
     $el.addClass('reference-collapsed-title');
     $el.append($collapsedButton);
