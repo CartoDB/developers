@@ -3,9 +3,9 @@ module GetGuideSlug
   # Usage: {{ path | get_guide_slug }}
   def get_guide_slug filename
   	if is_integer? filename.split('-').first
-  		filename.split('-').first == filename.gsub(".md",'') ? filename : filename.gsub(filename.split('-').first + '-', '').gsub(".md",'')
+  		filename.split('-').first == filename.gsub('.md','') ? filename : filename.gsub(filename.split('-').first + '-', '').gsub('.md','')
   	else
-  		filename.gsub(".md",'')
+  		filename.gsub('.md','')
   	end
   end
 
