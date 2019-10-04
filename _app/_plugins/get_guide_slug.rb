@@ -1,11 +1,11 @@
 module GetGuideSlug
   # Filters path name from filename in imported .md files
   # Usage: {{ path | get_guide_slug }}
-  def get_guide_slug filename, filetype = 'md'
+  def get_guide_slug filename
   	if is_integer? filename.split('-').first
-  		filename.split('-').first == filename.gsub(".#{filetype}",'') ? filename : filename.gsub(filename.split('-').first + '-', '').gsub(".#{filetype}",'')
+  		filename.split('-').first == filename.gsub(".md",'') ? filename : filename.gsub(filename.split('-').first + '-', '').gsub(".md",'')
   	else
-  		filename.gsub(".#{filetype}",'')
+  		filename.gsub(".md",'')
   	end
   end
 
