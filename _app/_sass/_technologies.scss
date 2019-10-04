@@ -270,4 +270,24 @@ $dc-colors: (
       font-weight: bold;
     }
   }
+
+  &.docs-guides {
+    .content-guide p {
+      width: 100%;
+    }
+
+    blockquote {
+      background-color: #daffd5;
+      padding: 12px;
+      margin: 12px 0;
+
+      p {
+        margin: 0;
+      }
+    }
+
+    code.highlight-rouge {
+      background-color: #daffd5;
+    }
+  }
 }
