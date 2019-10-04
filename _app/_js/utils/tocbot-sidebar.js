@@ -22,7 +22,7 @@ if ($('.dc-cartoframes.docs-reference').length) {
     $el.addClass('wrap-block wrap-block-collapsed reference-collapsed');
   });
 
-  $('.attribute, .method').each(function (index) {
+  $('.attribute, .method, .classmethod').each(function (index) {
     var $el = $(this);
     var $list = $el.children(0);
     var id = $list.attr('id');

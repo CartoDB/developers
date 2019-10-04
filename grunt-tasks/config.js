@@ -40,7 +40,7 @@ module.exports = {
     data: '/_data',
     path: '/cartoframes',
     tag: '',
-    branch: 'develop',
+    branch: 'docs/guides-login',
     releases: [],
     version: '' // empty if current
   },
