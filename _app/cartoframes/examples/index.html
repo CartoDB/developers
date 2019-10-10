@@ -16,27 +16,23 @@ title: "CARTOframes - Example Workflows"
     <!-- End SIDEBAR -->
 
     <!-- CONTENT -->
-    <div class="grid-cell grid-cell--col8 content-guide grid-cell--col12--tablet js-examples">
-      <div class="docs-examples--container u-tspace--32 u-lspace--0--tablet u-lspace--24">
-        {% assign examples_list =  site_data._data.examples.categories | map: "samples" %}
+    {% assign examples_list =  site_data._data.examples.categories | map: "samples" %}
         
-        {% for examples in examples_list %}
-          {% if forloop.first %}{% assign first = true %}{% else %}{% assign first = false %}{% endif %}
-
-            {% for sample in examples %}
-              <div
-                  id="example-{{ sample.title | replace: ' ', '-' | downcase }}"
-                  class="example {% if forloop.first and first %}is-first{% endif %} {% if sample.file.leaflet != empty %}maptabs{% endif %}">
-                {% if tech_info.parent_root %}
-                  {% capture item_section %}{% include_absolute cartoframes/_includes/examples/imported_content/{{sample.file}} %}{% endcapture %}
-                {% else %}
-                  {% capture item_section %}{% include_absolute cartoframes/{{tech_info.version}}/_includes/examples/imported_content/{{sample.file}} %}{% endcapture %}
-                {% endif %}
-                {{ item_section | liquify | markdownify }}
+    <div class="grid-cell--col10 grid-cell--col12--tablet js-examples">  
+      {% for examples in examples_list %}
+        {% if forloop.first %}{% assign first = true %}{% else %}{% assign first = false %}{% endif %}
+        {% for sample in examples %}
+          <div id="example-{{ sample.title | format_hash }}" class="example {% if forloop.first and first %}is-first{% endif %}">
+            
+            <div class="menu-map grid grid-cell u-noPadding">
+              <div class="grid-cell--col12">
+                {% include reference/jupyter_notebook.html file=sample.file path=example.path type="na" title=sample.title first=forloop.first %}
               </div>
-            {% endfor %}
+            </div>
+          </div>
         {% endfor %}
-      </div>
-      <!-- End CONTENT -->
+      {% endfor %}
+    </div>
+    <!-- End CONTENT -->
     </div>
 </section>

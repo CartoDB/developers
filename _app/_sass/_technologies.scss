@@ -145,12 +145,22 @@ $dc-colors: (
     .docs-examples--container {
       width: 100%;
     }
-  
-    .example-notebook-embeded {
-      height: calc(50vh - 1px);
+
+    iframe {
+      display: block;
+      border: none;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    .exampleCode-overview {
+      .example-notebook {
+        border: 1px solid silver;
+        padding: 18px;
+      }
     }
   }
-
+  
   &.docs-reference {
     #subpackages {
       display: none;
