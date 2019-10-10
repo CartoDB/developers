@@ -20,15 +20,14 @@ module.exports = {
   files: files,
   options: {
     replacements: [{
-      pattern: '<iframe',
+      pattern: /\<iframe/g,
       replacement: '<iframe class="no-lazy-loader"'
     }, {
-      pattern: 'srcDoc',
+      pattern: /srcDoc/g,
       replacement: 'data-srcDoc'
     }, {
-      pattern: 'srcdoc',
+      pattern: /srcdoc/g,
       replacement: 'data-srcdoc'
     }]
   }
 };
-

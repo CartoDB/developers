@@ -65,14 +65,11 @@ $(document).ready(function () {
                 $(location.hash).addClass('is-active');
                 
                 ///Lazy load for maps
-                var $iframe = $(location.hash + ' iframe');
-                var dataSrc = $iframe.data('src');
-                if (!dataSrc) {
-                    var dataSrcDoc = $iframe.data('srcdoc');
-                    $iframe.attr('srcdoc', dataSrcDoc);
-                } else {
-                    $iframe.attr('src', dataSrc);
-                }
+                var $iframes = $(location.hash + ' iframe');
+                $iframes.each(function (iframe) {
+                    var $iframe = $(this);
+                    lazyLoadExample($iframe);
+                });
             } else {
                 $('.example-missing-note').addClass('is-active');
             }
@@ -80,15 +77,11 @@ $(document).ready(function () {
             $('.is-first').addClass('is-active');
             
             //Lazy load for maps
-            var $iframe = $('.is-first iframe');
-            var dataSrc = $iframe.data('src');
-            
-            if (!dataSrc) {
-                var dataSrcDoc = $iframe.data('srcdoc');
-                $iframe.attr('srcdoc', dataSrcDoc);
-            } else {
-                $iframe.attr('src', dataSrc);
-            }
+            var $iframes = $('.is-first iframe');
+            $iframes.each(function (iframe) {
+                var $iframe = $(this);
+                lazyLoadExample($iframe);
+            });
         }
     }
 
@@ -146,3 +139,14 @@ $(document).ready(function () {
         }
     });
 });
+
+function lazyLoadExample($iframe) {
+    var dataSrc = $iframe.data('src');
+
+    if (!dataSrc) {
+        var dataSrcDoc = $iframe.data('srcdoc');
+        $iframe.attr('srcdoc', dataSrcDoc);
+    } else {
+        $iframe.attr('src', dataSrc);
+    }
+}

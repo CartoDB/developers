@@ -106,7 +106,15 @@ $(document).ready(function () {
 
 
 function lazyLoadExamples(selectedId) {
-    var $iframe = $('.js-examples').find('[id="' + selectedId + '"] iframe');
+    var $iframes = $('.js-examples').find('[id="' + selectedId + '"] iframe');
+
+    $iframes.each(function () {
+        var $iframe = $(this);
+        lazyLoadExample($iframe);
+    });
+}
+
+function lazyLoadExample($iframe) {
     var dataSrc = $iframe.data('src');
 
     if (!dataSrc) {
