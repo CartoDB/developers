@@ -163,6 +163,20 @@ $dc-colors: (
         font-size: 24px;
       }
 
+      p {
+        margin: 8px 0;
+      }
+
+      ul {
+        list-style: circle;
+        margin: 8px 0;
+      }
+
+      li {
+        margin-left: 24px;
+        padding: 4px;
+      }
+
       .input {
         border: none;
         padding: 0;

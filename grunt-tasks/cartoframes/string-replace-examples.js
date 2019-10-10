@@ -20,8 +20,8 @@ module.exports = {
   files: files,
   options: {
     replacements: [{
-      pattern: '<link rel="stylesheet" href="custom.css">',
-      replacement: '<link href="https://libs.cartocdn.com/developers/notebook.css" rel="stylesheet">'
+      pattern: '<iframe',
+      replacement: '<iframe class="no-lazy-loader"'
     }]
   }
 };
