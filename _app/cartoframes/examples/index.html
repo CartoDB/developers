@@ -26,7 +26,8 @@ title: "CARTOframes - Example Workflows"
             
             <div class="menu-map grid grid-cell u-noPadding">
               <div class="grid-cell--col12">
-                {% include reference/jupyter_notebook.html file=sample.file path=example.path type="na" title=sample.title first=forloop.first %}
+                {% capture item_section %}{% include_absolute cartoframes/_includes/examples/imported_content/{{sample.file}}.html %}{% endcapture %}
+                {{ item_section | liquify | markdownify }}
               </div>
             </div>
           </div>
