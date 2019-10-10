@@ -19,19 +19,29 @@ title: "CARTOframes - Reference API"
     <div class="container container--dc">
       <div class="u-tspace--32 u-lspace--0--tablet u-lspace--32">
         <div class="grid">
-          <div class="grid-cell grid-cell--noPadding grid-cell--col12 grid-cell--col12--tablet u-vspace--32 js-reference-toc-content">
-            {% if tech_info.parent_root %}
-              {% for item in site_data._data.sidebar_reference %}
-                  {% capture item_section %}{% include_absolute cartoframes/_includes/reference/imported_content/{{item.location}} %}{% endcapture %}
-                  {{ item_section | liquify | markdownify }}
-              {% endfor %}
-            {% else %}
-              {% for item in site_data._data.sidebar_reference %}
-                  {% capture item_section %}{% include_absolute cartoframes/{{tech_info.version}}/_includes/reference/imported_content/{{item.location}} %}{% endcapture %}
-                  {{ item_section | liquify | markdownify }}
-              {% endfor %}
-            {% endif %}
-          </div>
+          {% if tech_info.reference_embed %}
+            <!-- EMBED REFERENCE -->
+            <div class="grid-cell grid-cell--noPadding grid-cell--col12 grid-cell--col12--tablet u-vspace--32 js-reference-toc-content">
+              {% if tech_info.parent_root %}
+                {% for item in site_data._data.sidebar_reference %}
+                    {% capture item_section %}{% include_absolute cartoframes/_includes/reference/imported_content/{{item.location}} %}{% endcapture %}
+                    {{ item_section | liquify | markdownify }}
+                {% endfor %}
+              {% else %}
+                {% for item in site_data._data.sidebar_reference %}
+                    {% capture item_section %}{% include_absolute cartoframes/{{tech_info.version}}/_includes/reference/imported_content/{{item.location}} %}{% endcapture %}
+                    {{ item_section | liquify | markdownify }}
+                {% endfor %}
+              {% endif %}
+            </div>
+            <!-- / EMBED REFERENCE -->
+        {% else %}
+          <!-- REFERENCE LINK -->
+            <div class="grid-cell grid-cell--noPadding grid-cell--col12 grid-cell--col12--tablet u-vspace--32">
+              <a href="https://cartoframes.readthedocs.io/en/{{ tech_info.version }}/" target="_blank">External Reference</a>
+            </div>
+          <!-- / REFERENCE LINK -->
+        {% endif %}
         </div>
       </div>
     </div>

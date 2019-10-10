@@ -41,7 +41,8 @@ module.exports = {
     path: '/cartoframes',
     tag: '',
     branch: 'docs/examples',
-    releases: [],
+    releases: ['v1.0b1', 'v1.0b2', 'v1.0b3'],
+    autodoc_releases: [],
     version: '' // empty if current
   },
   /* carto-vl config */

@@ -212,7 +212,7 @@ config['cartoframes'].releases.forEach(function (version) {
     dest: '_app/cartoframes/' + version + '/_data/sidebar_guides.yml',
     cwd: '_app/cartoframes/' + version + '/_includes/guides/imported_content/'
   }, {
-    src: ['**/*.md'],
+    src: ['**/*.html'],
     dest: '_app/cartoframes/' + version + '/_data/sidebar_reference.yml',
     cwd: '_app/cartoframes/' + version + '/_includes/reference/imported_content/'
   })
