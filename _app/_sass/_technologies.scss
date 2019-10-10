@@ -175,9 +175,12 @@ $dc-colors: (
       }
 
       table.dataframe {
+        display: block;
         overflow-x: scroll;
         border: 1px solid #cfcfcf;
         width: 100%;
+        font-family: $font-family-code;
+        font-size: 12px;
 
         th, td {
           border: 1px solid #cfcfcf;
