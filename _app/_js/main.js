@@ -63,18 +63,32 @@ $(document).ready(function () {
         if (window.location.hash) {
             if ($(location.hash).length > 0) {
                 $(location.hash).addClass('is-active');
+                
                 ///Lazy load for maps
-                var dataSrc = $(location.hash + ' iframe').data('src');
-                $(location.hash + ' iframe').attr('src', dataSrc);
+                var $iframe = $(location.hash + ' iframe');
+                var dataSrc = $iframe.data('src');
+                if (!dataSrc) {
+                    var dataSrcDoc = $iframe.data('srcdoc');
+                    $iframe.attr('srcdoc', dataSrcDoc);
+                } else {
+                    $iframe.attr('src', dataSrc);
+                }
             } else {
                 $('.example-missing-note').addClass('is-active');
             }
-
         } else {
             $('.is-first').addClass('is-active');
+            
             //Lazy load for maps
-            var dataSrc = $('.is-first iframe').data('src');
-            $('.is-first iframe').attr('src', dataSrc);
+            var $iframe = $('.is-first iframe');
+            var dataSrc = $iframe.data('src');
+            
+            if (!dataSrc) {
+                var dataSrcDoc = $iframe.data('srcdoc');
+                $iframe.attr('srcdoc', dataSrcDoc);
+            } else {
+                $iframe.attr('src', dataSrc);
+            }
         }
     }
 

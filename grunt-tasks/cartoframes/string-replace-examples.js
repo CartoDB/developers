@@ -18,6 +18,17 @@ config['cartoframes'].releases.forEach(function (version) {
 
 module.exports = {
   files: files,
-  options: {}
+  options: {
+    replacements: [{
+      pattern: '<iframe',
+      replacement: '<iframe class="no-lazy-loader"'
+    }, {
+      pattern: 'srcDoc',
+      replacement: 'data-srcDoc'
+    }, {
+      pattern: 'srcdoc',
+      replacement: 'data-srcdoc'
+    }]
+  }
 };
 
