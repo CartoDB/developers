@@ -176,6 +176,14 @@ $dc-colors: (
 
       table.dataframe {
         overflow-x: scroll;
+        border: 1px solid #cfcfcf;
+        width: 100%;
+
+        th, td {
+          border: 1px solid #cfcfcf;
+          text-align: left;
+          padding: 8px;
+        }
       }
 
       .output_subarea.output_stderr {
