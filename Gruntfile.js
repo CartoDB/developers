@@ -259,6 +259,7 @@ module.exports = function (grunt) {
     'shell:cartoframes-generate-doc',
     'shell:cartoframes-convertformat',
     'shell:cartoframes-generate-examples',
+    'string-replace:cartoframes-examples',
     'copy:cartoframes-copy',
     'copy:cartoframes-copy-examples'
   ])
