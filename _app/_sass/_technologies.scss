@@ -137,7 +137,6 @@ $dc-colors: (
   
     .grid,
     .docs-examples--container,
-    .example-notebook, 
     .example {
       min-height: 50vh;
     }
@@ -153,10 +152,34 @@ $dc-colors: (
       width: 100vw;
     }
 
-    .exampleCode-overview {
-      .example-notebook {
-        border: 1px solid silver;
-        padding: 18px;
+    .example {
+      font-family: 'Montserrat', Arial, Helvetica, sans-serif;
+      margin: 0;
+      font-size: 14px;
+      line-height: 22px;
+      padding: 50px 42px;
+
+      h1 {
+        font-size: 24px;
+      }
+
+      .input {
+        border: none;
+        padding: 0;
+        margin: 18px 0;
+      }
+
+      div.output_prompt,
+      div.input_prompt {
+        display: none;
+      }
+
+      table.dataframe {
+        overflow-x: scroll;
+      }
+
+      .output_subarea.output_stderr {
+        display: none;
       }
     }
   }
