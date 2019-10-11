@@ -43,7 +43,7 @@
 
         <!-- EXAMPLES TAB -->
         {% assign e_tag = include.tech | prepend: '/' | append: '/examples/' %}
-        {% if site_data._data.examples %}
+        {% if tech_info.examples_tab and site_data._data.examples %}
         <li class="tab-navigationItem">
             <a href="{{site.baseurl}}/{{include.tech}}/examples/" class="tab-navigationAction title {{textSize}} is-regular {% if page.url contains e_tag %}is-active{%endif%}">Examples</a>
         </li>

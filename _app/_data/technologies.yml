@@ -13,6 +13,7 @@
   support: true
   reference_tab: true
   examples: false
+  examples_tab: false
   repository: https://github.com/CartoDB/cartodb/tree/master/doc/developer-center/auth-api
   section: API
   priority: 1
@@ -390,6 +391,7 @@
   support: false
   reference: false
   examples: false
+  examples_tab: false
   repository: ""
   section: none
   priority: 1
@@ -408,6 +410,7 @@
   support: true
   reference_tab: true
   examples: false
+  examples_tab: false
   repository: https://github.com/CartoDB/observatory-extension/tree/master/docs
   priority: 1
 -
@@ -425,6 +428,7 @@
   support: true
   reference_tab: true
   examples: false
+  examples_tab: false
   repository: https://github.com/CartoDB/dataservices-api/tree/development/docs/developer-center
   section: API
   priority: 4
@@ -443,6 +447,7 @@
   support: true
   reference_tab: true
   examples: false
+  examples_tab: false
   repository: https://github.com/CartoDB/cartodb/tree/master/doc/developer-center/import-api
   section: API
   priority: 2
@@ -461,6 +466,7 @@
   support: true
   reference_tab: true
   examples: false
+  examples_tab: false
   repository: https://github.com/CartoDB/Windshaft-cartodb/tree/master/docs
   section: API
   priority: 5
@@ -479,6 +485,7 @@
   support: true
   reference_tab: true
   examples: false
+  examples_tab: false
   repository: https://github.com/CartoDB/mobile-sdk/tree/master/docs
   section: Libraries
   priority: 7
@@ -497,6 +504,7 @@
   support: true
   reference: false
   examples: false
+  examples_tab: false
   repository: https://github.com/CartoDB/onpremises/tree/master/doc
   priority: 3
 -
@@ -515,6 +523,7 @@
   support: true
   reference: false
   examples: false
+  examples_tab: false
   repository: https://github.com/CartoDB/onpremises
   section: none
   priority:
@@ -551,6 +560,7 @@
   support: true
   reference_tab: true
   examples: false
+  examples_tab: false
   repository: https://github.com/CartoDB/CartoDB-SQL-API/tree/master/docs
   section: API
   priority: 3
@@ -566,6 +576,7 @@
   support: false
   reference: false
   examples: false
+  examples_tab: false
   repository: ""
   priority: 2
 -
