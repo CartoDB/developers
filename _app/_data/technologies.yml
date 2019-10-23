@@ -341,11 +341,11 @@
   slug: data-observatory
   overview_name: Data Observatory
   overview_text:
-    - The Data Observatory, available for Enterprise accounts, provides access to a catalogue of curated datasets, and enables you to apply the results to your own datasets.
+    - The Data Observatory, available for Enterprise accounts, provides access to a catalog of curated datasets, and enables you to apply the results to your own datasets.
     - Beyond making beautiful maps, understanding sophisticated location data enables you substantiate your message based on actual metrics. To understand the fundamentals of Data Observatory, [read the guides]({{site.baseurl}}/data-observatory/guides/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/observatory-extension) in GitHub and [contribute]({{site.baseurl}}/data-observatory/support/contribute/). Otherwise, browse the [reference]({{site.baseurl}}/data-observatory/reference/), or find different [support options]({{site.baseurl}}/data-observatory/support/).
   icon_path: '/img/icons/data-observatory.svg'
   header_title: Data Observatory v1
-  header_subtitle: Gain access to a catalogue of curated datasets, and apply the results to your own datasets.
+  header_subtitle: Gain access to a catalog of curated datasets, and apply the results to your own datasets.
   sub_navbar: true
   overview: true
   guide: true
