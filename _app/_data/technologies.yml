@@ -60,10 +60,10 @@
   overview: true
   guide: true
   support: true
-  reference_tab: true
-  reference_embed: true
-  examples_tab: true
-  examples_embed: true
+  reference_tab: false
+  reference_embed: false
+  examples_tab: false
+  examples_embed: false
   repository: https://github.com/CartoDB/cartoframes/tree/v1.0b3/docs/developer-center
   section: none
   priority: 5
