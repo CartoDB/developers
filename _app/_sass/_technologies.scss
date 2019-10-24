@@ -120,16 +120,18 @@ $dc-colors: (
 }
 
 .dc-cartoframes {
-  h1 {
-    font-size: 32px;
-    margin-bottom: 28px;
-    font-weight: bold;
-    font-family: 'Montserrat', Helvetica, Arial, sans-serif;
-  }
+  .container {
+    h1 {
+      font-size: 32px;
+      margin-bottom: 28px;
+      font-weight: bold;
+      font-family: 'Montserrat', Helvetica, Arial, sans-serif;
+    }
 
-  h5 {
-    font-size: 16px;
-    margin: 0;
+    h5 {
+      font-size: 16px;
+      margin: 0;
+    }
   }
 
   .docs-examples {
