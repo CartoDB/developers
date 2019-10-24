@@ -42,7 +42,6 @@ module.exports = {
     tag: 'v1.0b4',
     branch: '',
     releases: ['v0.10.1', 'v1.0b1', 'v1.0b2', 'v1.0b3', 'v1.0b4'],
-    autodoc_releases: [],
     version: '' // empty if current
   },
   /* carto-vl config */
