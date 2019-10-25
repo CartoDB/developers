@@ -40,10 +40,13 @@ _app/auth-api/img/*
 _app/auth-api/guides/img/*
 _app/auth-api/_includes/guides/img/*
 _app/cartoframes/img/*
+_app/cartoframes/examples/notebooks/
 _app/on-premises/
 Pipfile
 .bundle
 vendor
+!_app/_js/vendor/
+!_app/_sass/vendor/
 _app/styling/img/*
 _app/*/*/_data/*
 _app/*/*/_includes/*

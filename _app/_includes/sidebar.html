@@ -3,7 +3,7 @@
 {% assign tag = tags[3] %}
 
     <div class="grid-cell grid-cell--col2 sidebar grid-cell--col12--mobile is-bgSoftGrey js-sidebar desktop">
-        <ul class="grid-cell--col2 sidebar scrollable-sidebar js-sidebar-inner">
+        <ul class="grid-cell--col2 sidebar scrollable-sidebar sidebar-list js-sidebar-inner">
             {% for item in include.sidebar_data %}
                 {% if item.location contains tag %}
                 {% assign item_slug = item.location | remove: '.md' %}
@@ -18,10 +18,10 @@
     </div>
     {% else %}
     <div class="grid-cell grid-cell--col2 sidebar grid-cell--col12--mobile is-bgSoftGrey js-sidebar desktop">
-        <ul class="grid-cell--col2 scrollable-sidebar js-sidebar-inner">
+        <ul class="grid-cell--col2 scrollable-sidebar sidebar-list js-sidebar-inner">
             {% for item in include.sidebar_data %}
             {% assign item_slug = item.location | get_guide_slug %}
-            {% assign item_slug_filename = item.filename | get_guide_slug_filename %}
+            {% assign item_slug_filename = item.filename | get_guide_slug_filename %}            
             {% assign item_name = item_slug_filename | format_item_name %}
                 <li class="u-vspace--8 u-tspace--8">
                     {% if include.tech == 'fundamentals' or include.tech == 'styling'"%}
@@ -40,7 +40,7 @@
         <select onchange="location = this.value;" class="menu-mobileSelect title is-body is-regular">
             {% for item in include.sidebar_data %}
             {% assign item_slug = item.location | get_guide_slug %}
-            {% assign item_slug_filename = item.filename | get_guide_slug_filename %}
+            {% assign item_slug_filename = item.filename | get_guide_slug_filename %}       
             {% assign item_name = item_slug_filename | format_item_name %}
                 {% if include.tech == 'fundamentals' or include.tech == 'styling'"%}
                     {% capture url_target %}{{site.baseurl}}/{{include.section}}/{{ item_slug }}/{% endcapture %}

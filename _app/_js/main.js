@@ -39,7 +39,8 @@ $(document).ready(function () {
 
     $('a[href^="#"]').on("click", function (event) {
         event.preventDefault();
-        var hash = this.hash;
+        var hash = this.hash.replace(/\./g, '-');
+
         if ($(hash)) {
             window.scrollTo({
                 top: $(hash).offset().top - 150,
@@ -48,6 +49,7 @@ $(document).ready(function () {
             $(".wrap-block").removeClass("is-active");
             $(hash).closest('.wrap-block').addClass("is-active")
         }
+
         history.replaceState(null, null, hash);
         return false;
     });
@@ -61,18 +63,25 @@ $(document).ready(function () {
         if (window.location.hash) {
             if ($(location.hash).length > 0) {
                 $(location.hash).addClass('is-active');
+                
                 ///Lazy load for maps
-                var dataSrc = $(location.hash + ' iframe').data('src');
-                $(location.hash + ' iframe').attr('src', dataSrc);
+                var $iframes = $(location.hash + ' iframe');
+                $iframes.each(function (iframe) {
+                    var $iframe = $(this);
+                    lazyLoadExample($iframe);
+                });
             } else {
                 $('.example-missing-note').addClass('is-active');
             }
-
         } else {
             $('.is-first').addClass('is-active');
+            
             //Lazy load for maps
-            var dataSrc = $('.is-first iframe').data('src');
-            $('.is-first iframe').attr('src', dataSrc);
+            var $iframes = $('.is-first iframe');
+            $iframes.each(function (iframe) {
+                var $iframe = $(this);
+                lazyLoadExample($iframe);
+            });
         }
     }
 
@@ -130,3 +139,14 @@ $(document).ready(function () {
         }
     });
 });
+
+function lazyLoadExample($iframe) {
+    var dataSrc = $iframe.data('src');
+
+    if (!dataSrc) {
+        var dataSrcDoc = $iframe.data('srcdoc');
+        $iframe.attr('srcdoc', dataSrcDoc);
+    } else {
+        $iframe.attr('src', dataSrc);
+    }
+}
