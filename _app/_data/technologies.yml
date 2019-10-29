@@ -165,7 +165,7 @@
   reference_tab: true
   examples: true
   examples_tab: true
-  repository: https://github.com/CartoDB/carto-vl/tree/v1.4.2
+  repository: https://github.com/CartoDB/carto-vl/tree/master
   section: Libraries
   priority: 0
 -
