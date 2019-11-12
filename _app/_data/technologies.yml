@@ -40,7 +40,7 @@
   examples_tab: true
   examples_embed: true
   repository: https://github.com/CartoDB/cartoframes/tree/v1.0b4/docs/developer-center
-  section: none
+  section: Libraries
   priority: 5
 -
   parent_slug: cartoframes
