@@ -208,6 +208,10 @@ $dc-colors: (
       .output_subarea.output_stderr {
         display: none;
       }
+
+      .output_execute_result > pre {
+        max-height: 300px;
+      }
     }
   }
   
