@@ -193,8 +193,7 @@ $dc-colors: (
       table.dataframe {
         display: block;
         overflow-x: auto;
-        border-right: 1px solid #cfcfcf;
-        border-bottom: 1px solid #cfcfcf;
+        border: 1px solid #cfcfcf;
         width: 100%;
         font-family: $font-family-code;
         font-size: 12px;
@@ -384,11 +383,10 @@ $dc-colors: (
     table.dataframe {
       display: block;
       overflow-x: auto;
+      border: 1px solid #cfcfcf;
       width: 100%;
       font-family: $font-family-code;
       font-size: 12px;
-      border-right: 1px solid #cfcfcf;
-      border-bottom: 1px solid #cfcfcf;
 
       th, td {
         border: 1px solid #cfcfcf;
