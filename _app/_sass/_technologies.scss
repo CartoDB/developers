@@ -366,6 +366,7 @@ $dc-colors: (
       border: 1px solid #dbdbdb;
       border-radius: 4px;
       margin-right: 16px;
+      max-width: calc(50% - 16px);
       padding: 8px 16px 16px 16px;
       flex-grow: 1;
       flex-basis: 0;
