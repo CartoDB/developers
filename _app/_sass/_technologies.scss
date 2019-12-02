@@ -142,6 +142,10 @@ $dc-colors: (
     .example {
       min-height: 50vh;
     }
+
+    a.anchor-link {
+      display: none;
+    }
   
     .docs-examples--container {
       width: 100%;
@@ -159,10 +163,12 @@ $dc-colors: (
       margin: 0;
       font-size: 14px;
       line-height: 22px;
-      padding: 50px 42px;
+      padding: 42px;
 
       h1 {
+        margin: 0 0 22px 0;
         font-size: 24px;
+        line-height: 1.2;
       }
 
       p {
@@ -211,6 +217,10 @@ $dc-colors: (
 
       .output_execute_result > pre {
         max-height: 300px;
+      }
+
+      .output_html {
+        margin: 16px 0;
       }
     }
   }
