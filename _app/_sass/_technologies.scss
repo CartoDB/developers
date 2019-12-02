@@ -142,6 +142,10 @@ $dc-colors: (
     .example {
       min-height: 50vh;
     }
+
+    a.anchor-link {
+      display: none;
+    }
   
     .docs-examples--container {
       width: 100%;
@@ -164,6 +168,7 @@ $dc-colors: (
       h1 {
         margin: 0 0 22px 0;
         font-size: 24px;
+        line-height: 1.2;
       }
 
       p {
@@ -204,10 +209,6 @@ $dc-colors: (
           text-align: left;
           padding: 8px;
         }
-      }
-
-      a.anchor-link {
-        display: none;
       }
 
       .output_subarea.output_stderr {
