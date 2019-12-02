@@ -45,7 +45,6 @@
 -
   parent_slug: cartoframes
   slug: cartoframes/v1.0b5
-  parent_root: true
   versions: true
   version: 'v1.0b5'
   beta: true
@@ -70,7 +69,6 @@
 -
   parent_slug: cartoframes
   slug: cartoframes/v1.0b4
-  parent_root: true
   versions: true
   version: 'v1.0b4'
   beta: true
@@ -95,7 +93,6 @@
 -
   parent_slug: cartoframes
   slug: cartoframes/v1.0b3
-  parent_root: true
   versions: true
   version: 'v1.0b3'
   beta: true
@@ -120,7 +117,6 @@
 -
   parent_slug: cartoframes
   slug: cartoframes/v1.0b2
-  parent_root: true
   versions: true
   version: 'v1.0b2'
   beta: true
@@ -145,7 +141,6 @@
 -
   parent_slug: cartoframes
   slug: cartoframes/v1.0b1
-  parent_root: true
   versions: true
   version: 'v1.0b1'
   beta: true
