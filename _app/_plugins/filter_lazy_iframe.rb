@@ -2,8 +2,7 @@ module FilterLazyIFrame
   # Usage: {{ content | filter_lazy_iframe }}
 
   def filter_lazy_iframe content
-      regex = /data-srcdoc/;
-      return content.gsub(regex, "srcdoc")
+      return content.gsub("data-srcdoc", "srcdoc")
   end
 end
 
