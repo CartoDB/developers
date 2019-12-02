@@ -100,10 +100,14 @@
 		border-radius:0;
 	}
 
-  h1 {
-    font-size: 22px;
-		line-height: 1.2;
-  }
+	.dc-cartoframes {
+		.container {
+			h1 {
+				font-size: 22px;
+				line-height: 1.2;
+			}
+		}
+	}
 
   p {
     margin: 8px 0;
