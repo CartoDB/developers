@@ -38,14 +38,17 @@
 	overflow-y: scroll;
 	flex-basis: 0;
 	flex-grow: 1;
+	
 	.highlight {
 		margin: 0;
 		border-radius:0;
 	}
+
 	@media (max-width: $layout-mobile) {
 		flex: 1;
 	}
 }
+
 .only-code-example .exampleCode-overview {
 	max-height: 320px;
 }
@@ -77,4 +80,73 @@
 	.highlight {
 		margin: 0;
 	}
+}
+
+.exampleNotebook-overview {
+	max-height: 530px;
+	overflow-y: scroll;
+	flex-basis: 0;
+	flex-grow: 1;
+	font-family: 'Montserrat', Arial, Helvetica, sans-serif;
+  margin: 0;
+  font-size: 14px;
+  line-height: 22px;
+	padding: 50px 42px;
+	
+	.highlight {
+		margin: 0;
+		border-radius:0;
+	}
+
+  h1 {
+    font-size: 22px;
+  }
+
+  p {
+    margin: 8px 0;
+  }
+
+  ul {
+    list-style: circle;
+    margin: 8px 0;
+  }
+
+  li {
+    margin-left: 24px;
+    padding: 4px;
+  }
+
+  .input {
+    border: none;
+    padding: 0;
+    margin: 18px 0;
+  }
+
+  div.output_prompt,
+  div.input_prompt {
+    display: none;
+  }
+
+  table.dataframe {
+    display: block;
+    overflow-x: auto;
+    border: 1px solid #cfcfcf;
+    width: 100%;
+    font-family: $font-family-code;
+    font-size: 12px;
+
+    th, td {
+      border: 1px solid #cfcfcf;
+      text-align: left;
+      padding: 8px;
+    }
+  }
+
+  .output_subarea.output_stderr {
+    display: none;
+  }
+
+  .output_execute_result > pre {
+    max-height: 300px;
+  }
 }

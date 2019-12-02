@@ -115,8 +115,8 @@
     <div class="grid container u-wideMargin--big js-tabs-overviewExamples">
       <div class="grid-cell grid-cell--col9 grid-cell--col12--mobile only-code-example">
         {% assign examples_list =  site_data._data.examples.categories | first %}
-        {% for example in examples_list.samples | limit: 1 %}
-          <div class="exampleCode-overview" id="tab-example-{{forloop.index}}">
+        {% for example in examples_list.samples | limit: 3 %}
+          <div class="exampleNotebook-overview" id="tab-example-{{forloop.index}}">
             {% capture example_block %}{% include_absolute {{tech}}/_includes/examples/imported_content/{{example.file}}.html %}{% endcapture %}
             {{ example_block | liquify | markdownify }}
           </div>

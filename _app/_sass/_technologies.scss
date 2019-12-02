@@ -159,9 +159,10 @@ $dc-colors: (
       margin: 0;
       font-size: 14px;
       line-height: 22px;
-      padding: 50px 42px;
+      padding: 42px;
 
       h1 {
+        margin: 0 0 22px 0;
         font-size: 24px;
       }
 
@@ -205,12 +206,20 @@ $dc-colors: (
         }
       }
 
+      a.anchor-link {
+        display: none;
+      }
+
       .output_subarea.output_stderr {
         display: none;
       }
 
       .output_execute_result > pre {
         max-height: 300px;
+      }
+
+      .output_html {
+        margin: 16px 0;
       }
     }
   }
