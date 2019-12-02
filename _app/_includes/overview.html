@@ -118,7 +118,7 @@
         {% for example in examples_list.samples | limit: 3 %}
           <div class="exampleNotebook-overview" id="tab-example-{{forloop.index}}">
             {% capture example_block %}{% include_absolute {{tech}}/_includes/examples/imported_content/{{example.file}}.html %}{% endcapture %}
-            {{ example_block | filter_lazy_iframe | liquify | markdownify }}
+            {{ example_block | liquify | filter_lazy_iframe | markdownify }}
           </div>
         {% endfor %}
       </div>
