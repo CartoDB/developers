@@ -64,8 +64,8 @@
   support: true
   reference_tab: true
   reference_embed: true
-  examples_tab: false
-  examples_embed: false
+  examples_tab: true
+  examples_embed: true
   repository: https://github.com/CartoDB/cartoframes/tree/v1.0b5/docs/developer-center
   section: none
   priority: 5
@@ -89,8 +89,8 @@
   support: true
   reference_tab: true
   reference_embed: true
-  examples_tab: false
-  examples_embed: false
+  examples_tab: true
+  examples_embed: true
   repository: https://github.com/CartoDB/cartoframes/tree/v1.0b4/docs/developer-center
   section: none
   priority: 5
