@@ -46,12 +46,12 @@ config['cartoframes'].releases.forEach(function (version) {
   }, {
     expand: true,
     cwd: 'cartoframes-repos/' + version + '/docs/developer-center/examples',
-    src: '**/*.md',
+    src: ['**/*.md', '**/*.html'],
     dest: '<%= config.app %>/cartoframes/' + version + '/_includes/examples/'
   }, {
     expand: true,
     cwd: 'cartoframes-repos/' + version + '/docs/developer-center/examples',
-    src: '**/*.md',
+    src: ['**/*.md', '**/*.html'],
     dest: '<%= config.app %>/cartoframes/' + version + '/_includes/examples/imported_content'
   }, {
     expand: true,
@@ -63,11 +63,6 @@ config['cartoframes'].releases.forEach(function (version) {
     cwd: 'cartoframes-repos/' + version + '/docs/developer-center/img',
     src: '**/*.*',
     dest: '<%= config.app %>/cartoframes/' + version + '/img/'
-  }, {
-    expand: true,
-    cwd: 'cartoframes-repos/' + version + '/docs/reference',
-    src: '**/*.md',
-    dest: '<%= config.app %>/cartoframes/' + version + '/_includes/reference/imported_content/'
   })
 });
 
