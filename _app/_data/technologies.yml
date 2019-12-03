@@ -63,7 +63,7 @@
   guide: true
   support: true
   reference_tab: true
-  reference_embed: false
+  reference_embed: true
   examples_tab: false
   examples_embed: false
   repository: https://github.com/CartoDB/cartoframes/tree/v1.0b5/docs/developer-center
@@ -88,7 +88,7 @@
   guide: true
   support: true
   reference_tab: true
-  reference_embed: false
+  reference_embed: true
   examples_tab: false
   examples_embed: false
   repository: https://github.com/CartoDB/cartoframes/tree/v1.0b4/docs/developer-center
@@ -137,7 +137,7 @@
   overview_guides: ['01-Quickstart.md', '03-Basemaps-And-Viewport.md']
   guide: true
   support: true
-  reference_tab: true
+  reference_tab: false
   reference_embed: false
   examples_tab: false
   examples_embed: false
