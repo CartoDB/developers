@@ -13,6 +13,7 @@
     </div>
   </div>
 </section>
+
 <!-- GUIDES SECTION -->
 {% if tech_info.guide %}
 <section class="Section is-BorderTop">
@@ -23,35 +24,55 @@
       </div>
     </div>
     <ul class="grid container u-wideMargin--big">
-      {% if site_data._data.sidebar_guides %}
-      {% for item in site_data._data.sidebar_guides limit:2 %}
-      <li class="grid-cell grid-cell--col6 grid-cell--col12--mobile u-vspace--24">
-        {% if tech == 'on-premises' or tech == 'on-premises-private'%}
-            {% assign item_slug_filename = item.location | remove: '.md' %}
-            {% assign item_name = item.location | split: '/' | last | remove: '.md' | replace: '-' , ' ' | capitalize %}
-        {% else %}
-        {% assign item_slug = item.location | get_guide_slug %}
-        {% assign item_slug_filename = item.filename | get_guide_slug_filename %}
-        {% assign item_name = item_slug_filename | replace: '-', ' ' | capitalize %}
-        {% endif %}
-        <a href="{{site.baseurl}}/{{tech}}/guides/{{item_slug_filename}}/" class="box-text is-full box-textLink">
-          <div class="box-textMediaa">
-            {% if tech == 'torque-js' %}
-              <img src="{{site.baseurl}}/img/assets/{{tech_info.slug}}/guide-{{forloop.index}}.gif" alt="{{item_name}}">
-            {% elsif tech_info.versions %}
-              <img src="{{site.baseurl}}/img/assets/{{tech_info.parent_slug}}/guide-{{forloop.index}}.png" alt="{{item_name}}">
-            {% else %}
+    {% if tech_info.overview_guides %}
+      {% assign tech_guides = tech_info.overview_guides %}
+      {% for item in tech_guides %}
+        <li class="grid-cell grid-cell--col6 grid-cell--col12--mobile u-vspace--24">
+          {% assign item_slug = item | get_guide_slug %}
+          {% assign item_slug_filename = item | get_guide_slug_filename %}
+          {% assign item_name = item_slug_filename | replace: '-', ' ' | capitalize %}
+          <a href="{{site.baseurl}}/{{tech}}/guides/{{item_slug_filename}}/" class="box-text is-full box-textLink">
+            <div class="box-textMediaa">
               <img src="{{site.baseurl}}/img/assets/{{tech_info.slug}}/guide-{{forloop.index}}.png" alt="{{item_name}}">
-            {% endif %}
-          </div>
-          <div class="box-textContent">
-            <h3 class="title is-caption is-caption--mobile is-colored">{{item_name}}</h3>
-            <p class="text is-small is-txtDocsGrey hide u-tspace--4">{{ item.description }}</p>
-          </div>
-        </a>
-      </li>
+            </div>
+            <div class="box-textContent">
+              <h3 class="title is-caption is-caption--mobile is-colored">{{item_name}}</h3>
+              <p class="text is-small is-txtDocsGrey hide u-tspace--4">{{ item.description }}</p>
+            </div>
+          </a>
+        </li>
       {% endfor %}
+    {% else %}
+      {% if site_data._data.sidebar_guides %}
+        {% for item in site_data._data.sidebar_guides limit:2 %}
+        <li class="grid-cell grid-cell--col6 grid-cell--col12--mobile u-vspace--24">
+          {% if tech == 'on-premises' or tech == 'on-premises-private'%}
+              {% assign item_slug_filename = item.location | remove: '.md' %}
+              {% assign item_name = item.location | split: '/' | last | remove: '.md' | replace: '-' , ' ' | capitalize %}
+          {% else %}
+          {% assign item_slug = item.location | get_guide_slug %}
+          {% assign item_slug_filename = item.filename | get_guide_slug_filename %}
+          {% assign item_name = item_slug_filename | replace: '-', ' ' | capitalize %}
+          {% endif %}
+          <a href="{{site.baseurl}}/{{tech}}/guides/{{item_slug_filename}}/" class="box-text is-full box-textLink">
+            <div class="box-textMediaa">
+              {% if tech == 'torque-js' %}
+                <img src="{{site.baseurl}}/img/assets/{{tech_info.slug}}/guide-{{forloop.index}}.gif" alt="{{item_name}}">
+              {% elsif tech_info.versions %}
+                <img src="{{site.baseurl}}/img/assets/{{tech_info.parent_slug}}/guide-{{forloop.index}}.png" alt="{{item_name}}">
+              {% else %}
+                <img src="{{site.baseurl}}/img/assets/{{tech_info.slug}}/guide-{{forloop.index}}.png" alt="{{item_name}}">
+              {% endif %}
+            </div>
+            <div class="box-textContent">
+              <h3 class="title is-caption is-caption--mobile is-colored">{{item_name}}</h3>
+              <p class="text is-small is-txtDocsGrey hide u-tspace--4">{{ item.description }}</p>
+            </div>
+          </a>
+        </li>
+        {% endfor %}
       {% endif %}
+    {% endif %}
     </ul>
   </div>
 </section>
