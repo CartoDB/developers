@@ -32,8 +32,12 @@
           {% assign item_slug_filename = item | get_guide_slug_filename %}
           {% assign item_name = item_slug_filename | replace: '-', ' ' | capitalize %}
           <a href="{{site.baseurl}}/{{tech}}/guides/{{item_slug_filename}}/" class="box-text is-full box-textLink">
-            <div class="box-textMediaa">
-              <img src="{{site.baseurl}}/img/assets/{{tech_info.slug}}/guide-{{forloop.index}}.png" alt="{{item_name}}">
+            <div class="box-textMedia">
+              {% elsif tech_info.versions %}
+                <img src="{{site.baseurl}}/img/assets/{{tech_info.parent_slug}}/guide-{{forloop.index}}.png" alt="{{item_name}}">
+              {% else %}
+                <img src="{{site.baseurl}}/img/assets/{{tech_info.slug}}/guide-{{forloop.index}}.png" alt="{{item_name}}">
+              {% endif %}
             </div>
             <div class="box-textContent">
               <h3 class="title is-caption is-caption--mobile is-colored">{{item_name}}</h3>
@@ -55,7 +59,7 @@
           {% assign item_name = item_slug_filename | replace: '-', ' ' | capitalize %}
           {% endif %}
           <a href="{{site.baseurl}}/{{tech}}/guides/{{item_slug_filename}}/" class="box-text is-full box-textLink">
-            <div class="box-textMediaa">
+            <div class="box-textMedia">
               {% if tech == 'torque-js' %}
                 <img src="{{site.baseurl}}/img/assets/{{tech_info.slug}}/guide-{{forloop.index}}.gif" alt="{{item_name}}">
               {% elsif tech_info.versions %}
