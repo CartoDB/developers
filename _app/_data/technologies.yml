@@ -59,9 +59,10 @@
   header_subtitle: A Python package for integrating CARTO maps, analysis, and data services into data science workflows.
   sub_navbar: true
   overview: true
+  overview_guides: ['02-Install-CARTOframes-in-your-Notebooks', '04-Quickstart-Part-1']
   guide: true
   support: true
-  reference_tab: false
+  reference_tab: true
   reference_embed: false
   examples_tab: false
   examples_embed: false
@@ -83,9 +84,10 @@
   header_subtitle: A Python package for integrating CARTO maps, analysis, and data services into data science workflows.
   sub_navbar: true
   overview: true
+  overview_guides: ['02-Install-CARTOframes-in-your-Notebooks', '04-Quickstart-Part-1']
   guide: true
   support: true
-  reference_tab: false
+  reference_tab: true
   reference_embed: false
   examples_tab: false
   examples_embed: false
@@ -107,6 +109,7 @@
   header_subtitle: A Python package for integrating CARTO maps, analysis, and data services into data science workflows.
   sub_navbar: true
   overview: true
+  overview_guides: ['01-Quickstart.md', '03-Basemaps-And-Viewport.md']
   guide: true
   support: true
   reference_tab: false
@@ -131,9 +134,10 @@
   header_subtitle: A Python package for integrating CARTO maps, analysis, and data services into data science workflows.
   sub_navbar: true
   overview: true
+  overview_guides: ['01-Quickstart.md', '03-Basemaps-And-Viewport.md']
   guide: true
   support: true
-  reference_tab: false
+  reference_tab: true
   reference_embed: false
   examples_tab: false
   examples_embed: false
@@ -155,6 +159,7 @@
   header_subtitle: A Python package for integrating CARTO maps, analysis, and data services into data science workflows.
   sub_navbar: true
   overview: true
+  overview_guides: ['01-Quickstart.md', '03-Basemaps-And-Viewport.md']
   guide: true
   support: true
   reference_tab: false
