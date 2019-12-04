@@ -30,11 +30,6 @@ var files = [{
 config['cartoframes'].releases.forEach(function (version) {
   files.push({
     expand: true,
-    cwd: 'cartoframes-repos/' + version + '/docs/developer-center/guides',
-    src: '**/*.md',
-    dest: '<%= config.app %>/cartoframes/' + version + '/_includes/guides/imported_content/'
-  }, {
-    expand: true,
     cwd: 'cartoframes-repos/' + version + '/docs/developer-center/support',
     src: '**/*.md',
     dest: '<%= config.app %>/cartoframes/' + version + '/_includes/support/imported_content/'

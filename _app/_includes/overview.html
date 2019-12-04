@@ -136,14 +136,19 @@
           {% endfor %}
         </ul>
     </div>
-  {% elsif tech == 'cartoframes' %}
+  {% elsif tech_info.parent_slug and tech_info.parent_slug == 'cartoframes' %}
     <div class="grid container u-wideMargin--big js-tabs-overviewExamples">
       <div class="grid-cell grid-cell--col9 grid-cell--col12--mobile only-code-example">
         {% assign examples_list =  site_data._data.examples.categories | first %}
         {% for example in examples_list.samples | limit: 3 %}
           <div class="exampleNotebook-overview" id="tab-example-{{forloop.index}}">
-            {% capture example_block %}{% include_absolute {{tech}}/_includes/examples/imported_content/{{example.file}}.html %}{% endcapture %}
-            {{ example_block | filter_lazy_iframe | liquify | markdownify }}
+              {% if tech_info.parent_root %}
+                {% capture example_block %}{% include_absolute {{tech}}/_includes/examples/imported_content/{{example.file}}.html %}{% endcapture %}
+                {{ example_block | filter_lazy_iframe | liquify | markdownify }}
+            {% else %}
+                {% capture example_block %}{% include_absolute {{tech_info.slug}}/_includes/examples/imported_content/{{example.file}}.html %}{% endcapture %}
+                {{ example_block | filter_lazy_iframe | liquify | markdownify }}
+            {% endif %}
           </div>
         {% endfor %}
       </div>

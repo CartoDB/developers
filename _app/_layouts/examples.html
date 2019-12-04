@@ -6,7 +6,7 @@
   {% assign tech_class =  page.path | split: '/' | first %}
   {% assign site_data =  site.data | get_site_data: tech %}
   {% assign tech_info = site.data._data.technologies | where_exp: "t", "t.slug == tech" | first %}
-  
+
   <body class="{% unless page.url == '/' %}dc-{{tech_class}}{% endunless %}">
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WGSN6JK"
@@ -29,7 +29,6 @@
 
             {% for sample in examples %}
             <div id="example-{{ sample.title | format_hash }}" class="example {% if forloop.first and first %}is-first{% endif %}">
-                
                 <div class="menu-map grid grid-cell u-noPadding">
                 <div class="grid-cell--col12">
                     {% include reference/map.html file=sample.file type="na" title=sample.title first=forloop.first %}
