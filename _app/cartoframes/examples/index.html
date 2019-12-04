@@ -25,11 +25,15 @@ title: "CARTOframes - Example Workflows"
           {% if forloop.first %}{% assign first = true %}{% else %}{% assign first = false %}{% endif %}
           {% for sample in examples %}
             <div id="example-{{ sample.title | format_hash }}" class="example {% if forloop.first and first %}is-first{% endif %}">
-              
               <div class="menu-map grid grid-cell u-noPadding">
                 <div class="grid-cell--col12">
-                  {% capture item_section %}{% include_absolute cartoframes/_includes/examples/imported_content/{{sample.file}}.html %}{% endcapture %}
-                  {{ item_section | liquify | markdownify }}
+                  {% if tech_info.parent_root %}
+                    {% capture item_section %}{% include_absolute cartoframes/_includes/examples/imported_content/{{sample.file}}.html %}{% endcapture %}
+                    {{ item_section | liquify | markdownify }}
+                  {% else %}
+                    {% capture item_section %}{% include_absolute cartoframes/{{tech_info.version}}/_includes/examples/imported_content/{{sample.file}}.html %}{% endcapture %}
+                    {{ item_section | liquify | markdownify }}
+                  {% endif %}
                 </div>
               </div>
             </div>

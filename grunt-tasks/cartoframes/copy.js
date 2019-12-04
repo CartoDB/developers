@@ -14,11 +14,6 @@ var files = [{
     expand: true,
     cwd: 'cartoframes-repo/docs/developer-center/examples',
     src: '**/*.md',
-    dest: '<%= config.app %>/cartoframes/_includes/examples/'
-  }, {
-    expand: true,
-    cwd: 'cartoframes-repo/docs/developer-center/examples',
-    src: '**/*.md',
     dest: '<%= config.app %>/cartoframes/_includes/examples/imported_content'
   }, {
     expand: true,
