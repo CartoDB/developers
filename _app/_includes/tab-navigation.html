@@ -3,6 +3,7 @@
     {% assign textSize = include.textSize%}
 {% endif %}
 {% assign site_data =  site.data | get_site_data: include.tech %}
+{% assign tech_info = site.data._data.technologies | where_exp: "tech", "tech.slug == technology" | first %}
 
 <div class="tab-navigationContainer">
     <ul class="tab-navigation is-colored">
@@ -27,7 +28,7 @@
                 {% assign first_guide_path = site_data._data.sidebar_guides.first.location | get_guide_slug | remove: '.md' %}
                 {% assign g_tag = include.tech | prepend: '/' | append: '/guides/' %}
                 <li class="tab-navigationItem">
-                    <a href="{{site.baseurl}}/{{include.tech}}/guides/{{first_guide_path}}" class="tab-navigationAction title {{textSize}} is-regular u-ellipsis {% if page.url contains g_tag %}is-active{% endif %}">Guides {{ guide_sidebar | upcase }}</a>
+                    <a href="{{site.baseurl}}/{{tech_info.slug}}/guides/{{first_guide_path}}" class="tab-navigationAction title {{textSize}} is-regular u-ellipsis {% if page.url contains g_tag %}is-active{% endif %}">Guides {{ guide_sidebar | upcase }}</a>
                 </li>
             {% endif %}
         {% endif %}
@@ -37,7 +38,7 @@
         {% if tech_info.reference_tab or tech_info.reference %}
             {% assign r_tag = include.tech | prepend: '/' | append: '/reference/' %}
             <li class="tab-navigationItem">
-                <a href="{{site.baseurl}}/{{include.tech}}/reference/" class="tab-navigationAction title {{textSize}} is-regular {% if page.url contains r_tag %}is-active{%endif%}">Reference</a>
+                <a href="{{site.baseurl}}/{{tech_info.slug}}/reference/" class="tab-navigationAction title {{textSize}} is-regular {% if page.url contains r_tag %}is-active{%endif%}">Reference</a>
             </li>
         {% endif %}
 
@@ -45,7 +46,7 @@
         {% assign e_tag = include.tech | prepend: '/' | append: '/examples/' %}
         {% if tech_info.examples_tab and site_data._data.examples %}
         <li class="tab-navigationItem">
-            <a href="{{site.baseurl}}/{{include.tech}}/examples/" class="tab-navigationAction title {{textSize}} is-regular {% if page.url contains e_tag %}is-active{%endif%}">Examples</a>
+            <a href="{{site.baseurl}}/{{tech_info.slug}}/examples/" class="tab-navigationAction title {{textSize}} is-regular {% if page.url contains e_tag %}is-active{%endif%}">Examples</a>
         </li>
         {% endif %}
 
@@ -54,7 +55,7 @@
         {% assign first_support_path = site_data._data.sidebar_support.first.location | get_guide_slug | remove: '.md' %}
         {% assign s_tag = include.tech | prepend: '/' | append: '/support/' %}
         <li class="tab-navigationItem">
-            <a href="{{site.baseurl}}/{{include.tech}}/support/{{first_support_path}}/" class="tab-navigationAction title {{textSize}} is-regular {% if page.url contains s_tag %}is-active{% endif %}">Support</a>
+            <a href="{{site.baseurl}}/{{tech_info.slug}}/support/{{first_support_path}}/" class="tab-navigationAction title {{textSize}} is-regular {% if page.url contains s_tag %}is-active{% endif %}">Support</a>
         </li>
         {% endif %}
     </ul>
