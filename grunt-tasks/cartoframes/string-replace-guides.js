@@ -15,8 +15,8 @@ module.exports = {
   files: files,
   options: {
     replacements: [{
-      pattern: /\/developers\/cartoframes\/guides\//g,
-      replacement: '../'
+      pattern: /href\=\"\/developers\/cartoframes\/guides\//g,
+      replacement: 'href="../'
     }]
   }
 };
