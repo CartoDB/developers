@@ -1,18 +1,17 @@
 var config = require('../config');
-
-var files = [{
-  expand: true,
-  cwd: '<%= config.app %>/cartoframes/_includes/examples/imported_content',
-  src: '*.html',
-  dest: '<%= config.app %>/cartoframes/examples/notebooks',
-}];
+var files = []
 
 config['cartoframes'].releases.forEach(function (version) {
   files.push({
     expand: true,
-    cwd: '<%= config.app %>/cartoframes/' + version + '/_includes/examples/imported_content',
-    src: '*.html',
-    dest: '<%= config.app %>/cartoframes/' + version + '/examples/notebooks'
+    cwd: '<%= config.app %>/cartoframes/examples/',
+    src: 'index.html',
+    dest: '<%= config.app %>/cartoframes/' + version + '/examples/'
+  }, {
+    expand: true,
+    cwd: '<%= config.app %>/cartoframes/reference/',
+    src: 'index.html',
+    dest: '<%= config.app %>/cartoframes/' + version + '/reference/'    
   })
 });
 

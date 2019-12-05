@@ -1,31 +1,12 @@
 ```python
-from cartoframes.auth import Context
-from cartoframes.viz import Map, Layer, Legend, Source
-from cartoframes.data import Dataset
-import pandas
+from cartoframes.auth import Credentials, set_default_credentials
+from cartoframes.data.observatory import Enrichment
 
-context = Context(base_url='https://your_user_name.carto.com', api_key='your_api_key')
+set_default_credentials('creds.json')
+enrichment = Enrichment()
 
-# Get the data
-incident_reports_df = pandas.read_csv('https://data.sfgov.org/resource/wg3w-h783.csv')
-incident_reports_df.head()
-
-# Create a dataset
-incident_reports_data = Dataset.from_dataframe(incident_reports_df)
-
-# Visualize the data
-Map(Layer(incident_reports_data))
-
-# Upload it to your account
-incident_reports_data.upload('nyc_incident_reports', context=context)
-
-# Use built-in helper methods
-from cartoframes.viz.helpers import color_category_layer
-
-nyc_map = Map(
-    color_category_layer(incident_reports_data, 'incident_day_of_week', 'Day of Week', top=7)
+enriched_dataset_cdf = enrichment.enrich_points(
+    bikeshare_df,
+    variables=['no_cars_d19dfd10']
 )
-
-# Publish your visualization
-nyc_map.publish('nyc_incident_reports')
 ```

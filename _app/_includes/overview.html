@@ -13,45 +13,70 @@
     </div>
   </div>
 </section>
+
 <!-- GUIDES SECTION -->
 {% if tech_info.guide %}
 <section class="Section is-BorderTop">
    <div class="grid container u-wideMargin--big">
       <div class="grid-cell grid-cell--col10 grid-cell--col12--mobile">
         <h2 class="title is-subheader u-vspace--8">Guides</h2>
-        <p class="text is-body is-txtBaseGrey u-vspace--32 u-vspace--24--mobile">Quick reference guides for learning how to use {{ tech_info.overview_name }} features.</p>
+        <p class="text is-body is-txtBaseGrey u-vspace--32 u-vspace--24--mobile">Quick reference <a href="{{site.baseurl}}/{{tech}}/guides/">guides</a> for learning how to use {{ tech_info.overview_name }} features.</p>
       </div>
     </div>
     <ul class="grid container u-wideMargin--big">
-      {% if site_data._data.sidebar_guides %}
-      {% for item in site_data._data.sidebar_guides limit:2 %}
-      <li class="grid-cell grid-cell--col6 grid-cell--col12--mobile u-vspace--24">
-        {% if tech == 'on-premises' or tech == 'on-premises-private'%}
-            {% assign item_slug_filename = item.location | remove: '.md' %}
-            {% assign item_name = item.location | split: '/' | last | remove: '.md' | replace: '-' , ' ' | capitalize %}
-        {% else %}
-        {% assign item_slug = item.location | get_guide_slug %}
-        {% assign item_slug_filename = item.filename | get_guide_slug_filename %}
-        {% assign item_name = item_slug_filename | replace: '-', ' ' | capitalize %}
-        {% endif %}
-        <a href="{{site.baseurl}}/{{tech}}/guides/{{item_slug_filename}}/" class="box-text is-full box-textLink">
-          <div class="box-textMediaa">
-            {% if tech == 'torque-js' %}
-              <img src="{{site.baseurl}}/img/assets/{{tech_info.slug}}/guide-{{forloop.index}}.gif" alt="{{item_name}}">
-            {% elsif tech_info.versions %}
-              <img src="{{site.baseurl}}/img/assets/{{tech_info.parent_slug}}/guide-{{forloop.index}}.png" alt="{{item_name}}">
-            {% else %}
-              <img src="{{site.baseurl}}/img/assets/{{tech_info.slug}}/guide-{{forloop.index}}.png" alt="{{item_name}}">
-            {% endif %}
-          </div>
-          <div class="box-textContent">
-            <h3 class="title is-caption is-caption--mobile is-colored">{{item_name}}</h3>
-            <p class="text is-small is-txtDocsGrey hide u-tspace--4">{{ item.description }}</p>
-          </div>
-        </a>
-      </li>
+    {% if tech_info.overview_guides %}
+      {% assign tech_guides = tech_info.overview_guides %}
+      {% for item in tech_guides %}
+        <li class="grid-cell grid-cell--col6 grid-cell--col12--mobile u-vspace--24">
+          {% assign item_slug = item | get_guide_slug %}
+          {% assign item_slug_filename = item | get_guide_slug_filename %}
+          {% assign item_name = item_slug_filename | replace: '-', ' ' | capitalize %}
+          <a href="{{site.baseurl}}/{{tech}}/guides/{{item_slug_filename}}/" class="box-text is-full box-textLink">
+            <div class="box-textMedia">
+              {% if tech_info.versions %}
+                <img src="{{site.baseurl}}/img/assets/{{tech_info.parent_slug}}/guide-{{forloop.index}}.png" alt="{{item_name}}">
+              {% else %}
+                <img src="{{site.baseurl}}/img/assets/{{tech_info.slug}}/guide-{{forloop.index}}.png" alt="{{item_name}}">
+              {% endif %}
+            </div>
+            <div class="box-textContent">
+              <h3 class="title is-caption is-caption--mobile is-colored">{{item_name}}</h3>
+              <p class="text is-small is-txtDocsGrey hide u-tspace--4">{{ item.description }}</p>
+            </div>
+          </a>
+        </li>
       {% endfor %}
+    {% else %}
+      {% if site_data._data.sidebar_guides %}
+        {% for item in site_data._data.sidebar_guides limit:2 %}
+        <li class="grid-cell grid-cell--col6 grid-cell--col12--mobile u-vspace--24">
+          {% if tech == 'on-premises' or tech == 'on-premises-private'%}
+              {% assign item_slug_filename = item.location | remove: '.md' %}
+              {% assign item_name = item.location | split: '/' | last | remove: '.md' | replace: '-' , ' ' | capitalize %}
+          {% else %}
+          {% assign item_slug = item.location | get_guide_slug %}
+          {% assign item_slug_filename = item.filename | get_guide_slug_filename %}
+          {% assign item_name = item_slug_filename | replace: '-', ' ' | capitalize %}
+          {% endif %}
+          <a href="{{site.baseurl}}/{{tech}}/guides/{{item_slug_filename}}/" class="box-text is-full box-textLink">
+            <div class="box-textMedia">
+              {% if tech == 'torque-js' %}
+                <img src="{{site.baseurl}}/img/assets/{{tech_info.slug}}/guide-{{forloop.index}}.gif" alt="{{item_name}}">
+              {% elsif tech_info.versions %}
+                <img src="{{site.baseurl}}/img/assets/{{tech_info.parent_slug}}/guide-{{forloop.index}}.png" alt="{{item_name}}">
+              {% else %}
+                <img src="{{site.baseurl}}/img/assets/{{tech_info.slug}}/guide-{{forloop.index}}.png" alt="{{item_name}}">
+              {% endif %}
+            </div>
+            <div class="box-textContent">
+              <h3 class="title is-caption is-caption--mobile is-colored">{{item_name}}</h3>
+              <p class="text is-small is-txtDocsGrey hide u-tspace--4">{{ item.description }}</p>
+            </div>
+          </a>
+        </li>
+        {% endfor %}
       {% endif %}
+    {% endif %}
     </ul>
   </div>
 </section>
@@ -111,19 +136,24 @@
           {% endfor %}
         </ul>
     </div>
-  {% elsif tech == 'cartoframes' %}
+  {% elsif tech_info.parent_slug and tech_info.parent_slug == 'cartoframes' %}
     <div class="grid container u-wideMargin--big js-tabs-overviewExamples">
       <div class="grid-cell grid-cell--col9 grid-cell--col12--mobile only-code-example">
         {% assign examples_list =  site_data._data.examples.categories | first %}
-        {% for example in examples_list.samples | limit: 1 %}
-          <div class="exampleCode-overview" id="tab-example-{{forloop.index}}">
-            {% capture example_block %}{% include_absolute {{tech}}/_includes/examples/imported_content/{{example.file}}.html %}{% endcapture %}
-            {{ example_block | liquify | markdownify }}
+        {% for example in examples_list.samples | limit: 3 %}
+          <div class="exampleNotebook-overview" id="tab-example-{{forloop.index}}">
+              {% if tech_info.parent_root %}
+                {% capture example_block %}{% include_absolute {{tech}}/_includes/examples/imported_content/{{example.file}}.html %}{% endcapture %}
+                {{ example_block | filter_lazy_iframe | liquify | markdownify }}
+            {% else %}
+                {% capture example_block %}{% include_absolute {{tech_info.slug}}/_includes/examples/imported_content/{{example.file}}.html %}{% endcapture %}
+                {{ example_block | filter_lazy_iframe | liquify | markdownify }}
+            {% endif %}
           </div>
         {% endfor %}
       </div>
         <ul class="grid-cell grid-cell--col3 grid-cell--col12--mobile">
-          {% for example in examples_list.samples | limit: 1 %}
+          {% for example in examples_list.samples | limit: 3 %}
             <li class="u-vspace--12 tab-overviewExamples"><a class="title is-caption is-regular" href="#tab-example-{{forloop.index}}">{{example.title}}</a></li>
           {% endfor %}
         </ul>

@@ -96,7 +96,8 @@
 
 .Content-warning,
 .Content-alert,
-.warning{
+.warning {
+  display: block;
   position: relative;
   padding: 24px;
   background-color: #fcf9e9;
@@ -184,6 +185,15 @@
 .Content-warning:before,
 .warning{
   content: 'WARNING';
+}
+
+.Content-warning.warning-subtitle,
+.Content-alert.warning-subtitle,
+.warning.warning-subtitle {
+  &:before {
+    content: '';
+    display: none;
+  }
 }
 
 .admonition-title {

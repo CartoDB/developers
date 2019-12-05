@@ -14,11 +14,6 @@ var files = [{
     expand: true,
     cwd: 'cartoframes-repo/docs/developer-center/examples',
     src: '**/*.md',
-    dest: '<%= config.app %>/cartoframes/_includes/examples/'
-  }, {
-    expand: true,
-    cwd: 'cartoframes-repo/docs/developer-center/examples',
-    src: '**/*.md',
     dest: '<%= config.app %>/cartoframes/_includes/examples/imported_content'
   }, {
     expand: true,
@@ -35,23 +30,18 @@ var files = [{
 config['cartoframes'].releases.forEach(function (version) {
   files.push({
     expand: true,
-    cwd: 'cartoframes-repos/' + version + '/docs/developer-center/guides',
-    src: '**/*.md',
-    dest: '<%= config.app %>/cartoframes/' + version + '/_includes/guides/imported_content/'
-  }, {
-    expand: true,
     cwd: 'cartoframes-repos/' + version + '/docs/developer-center/support',
     src: '**/*.md',
     dest: '<%= config.app %>/cartoframes/' + version + '/_includes/support/imported_content/'
   }, {
     expand: true,
     cwd: 'cartoframes-repos/' + version + '/docs/developer-center/examples',
-    src: '**/*.md',
+    src: ['**/*.md', '**/*.html'],
     dest: '<%= config.app %>/cartoframes/' + version + '/_includes/examples/'
   }, {
     expand: true,
     cwd: 'cartoframes-repos/' + version + '/docs/developer-center/examples',
-    src: '**/*.md',
+    src: ['**/*.md', '**/*.html'],
     dest: '<%= config.app %>/cartoframes/' + version + '/_includes/examples/imported_content'
   }, {
     expand: true,
@@ -63,11 +53,6 @@ config['cartoframes'].releases.forEach(function (version) {
     cwd: 'cartoframes-repos/' + version + '/docs/developer-center/img',
     src: '**/*.*',
     dest: '<%= config.app %>/cartoframes/' + version + '/img/'
-  }, {
-    expand: true,
-    cwd: 'cartoframes-repos/' + version + '/docs/reference',
-    src: '**/*.md',
-    dest: '<%= config.app %>/cartoframes/' + version + '/_includes/reference/imported_content/'
   })
 });
 
