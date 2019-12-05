@@ -36,11 +36,15 @@ module.exports = {
   /* cartoframes config */
   'cartoframes': {
     repo: 'git://github.com/CartoDB/cartoframes.git',
+    repo_versions: 'https://api.github.com/repos/CartoDB/cartoframes/tarball',
+    docs_repo: 'git://github.com/elenatorro/cartoframes-docs-test.git',
+    docs_path: '/cartoframes-docs',
     folder: 'cartoframes',
     data: '/_data',
     path: '/cartoframes',
     tag: 'v1.0b6',
     branch: '',
+    docs_branch: '',
     autodoc_releases: ['v1.0b5', 'v1.0b4'],
     releases: ['v1.0b6', 'v1.0b5', 'v1.0b4', 'v1.0b3', 'v1.0b2', 'v1.0b1', 'v0.10.1'],
     version: '' // empty if current

@@ -1,13 +1,14 @@
 var config = require('../config');
 
 var installVersions = config['cartoframes']
-  .autodoc_releases
+  .releases
   .map(function (version) {
-    return 'cd cartoframes-repos/' + version + ' && jupyter nbconvert --output-dir="examples/html" --to html --template basic examples/**/*.ipynb && cd ../..';
+    var folder = 'cartoframes-docs-repos/' + version;
+    return 'jupyter nbconvert --output-dir="' + folder + '/examples/html" --to html --template basic ' + folder + '/examples/**/*.ipynb';
   })
-  .join(';');
+  .join(' && ');
 
 
 module.exports = {
-  command: 'cd cartoframes-repo && jupyter nbconvert --output-dir="examples/html" --to html --template basic examples/**/*.ipynb && cd ..;' + installVersions
+  command: 'jupyter nbconvert --output-dir="cartoframes-docs-repo/examples/html" --to html --template basic cartoframes-docs-repo/examples/**/*.ipynb && ' + installVersions
 }
