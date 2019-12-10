@@ -18,18 +18,18 @@ var files = [{
   }, {
     expand: true,
     cwd: 'cartoframes-repo/docs/developer-center/examples',
-    src: '**/*.md',
-    dest: '<%= config.app %>/cartoframes/_includes/examples/imported_content'
+    src: '*.json',
+    dest: '<%= config.app %>/cartoframes/_data/'
   }, {
     expand: true,
-    cwd: 'cartoframes-repo/docs/developer-center/examples/html',
-    src: ['**/*.md', '**/*.html'],
+    cwd: 'cartoframes-repo/examples/html',
+    src: '**/*.html',
     dest: '<%= config.app %>/cartoframes/_includes/examples/imported_content'
   }, {
     expand: true,
     cwd: 'cartoframes-repo/docs/developer-center/examples',
-    src: '*.json',
-    dest: '<%= config.app %>/cartoframes/_data/'
+    src: '**/*.md',
+    dest: '<%= config.app %>/cartoframes/_includes/examples/imported_content'
   }, {
     expand: true,
     cwd: 'cartoframes-repo/docs/developer-center/img',
@@ -60,14 +60,14 @@ config['cartoframes'].releases.forEach(function (version) {
     dest: '<%= config.app %>/cartoframes/' + version + '/_includes/examples/imported_content'
   }, {
     expand: true,
-    cwd: 'cartoframes-docs-repos/' + version + '/docs/developer-center/examples/html',
-    src: '**/*.html',
-    dest: '<%= config.app %>/cartoframes/' + version + '/_includes/examples/imported_content'
-  }, {
-    expand: true,
     cwd: 'cartoframes-docs-repos/' + version + '/docs/developer-center/examples',
     src: '*.json',
     dest: '<%= config.app %>/cartoframes/' + version + '/_data/'
+  }, {
+    expand: true,
+    cwd: 'cartoframes-docs-repos/' + version + '/examples/html',
+    src: '**/*.html',
+    dest: '<%= config.app %>/cartoframes/' + version + '/_includes/examples/imported_content'
   }, {
     expand: true,
     cwd: 'cartoframes-docs-repos/' + version + '/docs/developer-center/img',

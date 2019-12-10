@@ -10,5 +10,5 @@ var installVersions = config['cartoframes']
 
 
 module.exports = {
-  command: 'jupyter nbconvert --output-dir="cartoframes-docs-repo/examples/html" --to html --template basic cartoframes-docs-repo/examples/**/*.ipynb && ' + installVersions
+  command: 'jupyter nbconvert --output-dir="cartoframes-repo/examples/html" --to html --template basic cartoframes-repo/examples/**/*.ipynb && ' + installVersions
 }
