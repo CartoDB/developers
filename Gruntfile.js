@@ -161,7 +161,6 @@ module.exports = function (grunt) {
       'cartocolors-gitclone': require('./grunt-tasks/styling/cartocolors/shell-gitclone'),
 
       'cartoframes-gitclone': require('./grunt-tasks/cartoframes/shell-gitclone'),
-      'cartoframes-gitclone-docs': require('./grunt-tasks/cartoframes/shell-gitclone-docs'),
       'cartoframes-gitclone-releases': require('./grunt-tasks/cartoframes/shell-gitclone-releases'),
       'cartoframes-gitclone-docs-releases': require('./grunt-tasks/cartoframes/shell-gitclone-docs-releases'),
       'cartoframes-generate-doc': require('./grunt-tasks/cartoframes/shell-generate-doc'),
