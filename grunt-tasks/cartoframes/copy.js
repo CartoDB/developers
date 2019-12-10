@@ -40,37 +40,37 @@ var files = [{
 config['cartoframes'].releases.forEach(function (version) {
   files.push({
     expand: true,
-    cwd: 'cartoframes-docs-repos/' + version + 'guides',
+    cwd: 'cartoframes-docs-repo/' + version + 'guides',
     src: '**/*.md',
     dest: '<%= config.app %>/cartoframes/' + version + '/_includes/guides/imported_content/'
   }, {
     expand: true,
-    cwd: 'cartoframes-docs-repos/' + version + '/support',
+    cwd: 'cartoframes-docs-repo/' + version + '/support',
     src: '**/*.md',
     dest: '<%= config.app %>/cartoframes/' + version + '/_includes/support/imported_content/'
   }, {
     expand: true,
-    cwd: 'cartoframes-docs-repos/' + version + '/examples',
+    cwd: 'cartoframes-docs-repo/' + version + '/examples',
     src: '**/*.md',
     dest: '<%= config.app %>/cartoframes/' + version + '/_includes/examples/'
   }, {
     expand: true,
-    cwd: 'cartoframes-docs-repos/' + version + '/examples',
+    cwd: 'cartoframes-docs-repo/' + version + '/examples',
     src: '**/*.md',
     dest: '<%= config.app %>/cartoframes/' + version + '/_includes/examples/imported_content'
   }, {
     expand: true,
-    cwd: 'cartoframes-docs-repos/' + version + '/examples/html',
+    cwd: 'cartoframes-docs-repo/' + version + '/examples/html',
     src: '**/*.html',
     dest: '<%= config.app %>/cartoframes/' + version + '/_includes/examples/imported_content'
   }, {
     expand: true,
-    cwd: 'cartoframes-docs-repos/' + version + '/examples',
+    cwd: 'cartoframes-docs-repo/' + version + '/examples',
     src: '*.json',
     dest: '<%= config.app %>/cartoframes/' + version + '/_data/'
   }, {
     expand: true,
-    cwd: 'cartoframes-docs-repos/' + version + '/img',
+    cwd: 'cartoframes-docs-repo/' + version + '/img',
     src: '**/*.*',
     dest: '<%= config.app %>/cartoframes/' + version + '/img/'
   })

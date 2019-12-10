@@ -37,7 +37,7 @@ module.exports = {
   'cartoframes': {
     repo: 'git://github.com/CartoDB/cartoframes.git',
     repo_versions: 'https://api.github.com/repos/CartoDB/cartoframes/tarball',
-    docs_repo: 'git://github.com/elenatorro/cartoframes-docs-test.git',
+    docs_repo: 'git://github.com/elenatorro/cartoframes-docs-single-repo.git',
     docs_path: '/cartoframes-docs',
     folder: 'cartoframes',
     data: '/_data',
