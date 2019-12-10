@@ -1,9 +1,9 @@
 var config = require('../config');
 var docs = [];
-var repo = config['cartoframes'].docs_repo;
+var repo = config['cartoframes'].repo;
 
 config['cartoframes'].releases.forEach(function (version) {
-  docs.push('git clone ' + repo + ' ' + version + ' -b ' + version);
+  docs.push('git clone ' + repo + ' ' + version + ' -b ' + 'docs/' + version);
 });
 
 module.exports = {
