@@ -554,7 +554,7 @@
     - Create custom maps for mobile applications by using CARTO API’s with our cross-platform SDK.
     - This Mobile SDK supports all major mobile development platforms and programming languages; including Java for Android, Objective-C and Swift for iOS, and C# (.Net) for Windows, Android (Xamarin), and iOS (Xamarin). To understand the fundamentals of Mobile SDK, [read the guides]({{site.baseurl}}/mobile-sdk/guides/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/mobile-sdk) in GitHub and [contribute]({{site.baseurl}}/mobile-sdk/support/contribute/). Otherwise, read the [full reference API]({{site.baseurl}}/mobile-sdk/reference/), or find different [support options]({{site.baseurl}}/mobile-sdk/support/).
   icon_path: '/img/icons/mobile-sdk.svg'
-  header_title: Mobile SDK v4.1.3
+  header_title: Mobile SDK v4.2.2
   header_subtitle: Mobile SDK allows you to create mobile apps over the CARTO platform.
   sub_navbar: true
   overview: true
