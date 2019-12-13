@@ -10,7 +10,7 @@ var files = [{
 config['cartoframes'].autodoc_releases.forEach(function (version) {
   files.push({
     expand: true,
-    cwd: 'cartoframes-repos/' + version +'/examples/html',
+    cwd: 'cartoframes-docs-repos/' + version +'/examples/html',
     src: '*.html',
     dest: '<%= config.app %>/cartoframes/' + version + '/_includes/examples/imported_content'
   });

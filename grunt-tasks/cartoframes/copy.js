@@ -22,11 +22,6 @@ var files = [{
     dest: '<%= config.app %>/cartoframes/_data/'
   }, {
     expand: true,
-    cwd: 'cartoframes-repo/examples/html',
-    src: '**/*.html',
-    dest: '<%= config.app %>/cartoframes/_includes/examples/imported_content'
-  }, {
-    expand: true,
     cwd: 'cartoframes-repo/docs/developer-center/examples',
     src: '**/*.md',
     dest: '<%= config.app %>/cartoframes/_includes/examples/imported_content'
@@ -63,11 +58,6 @@ config['cartoframes'].releases.forEach(function (version) {
     cwd: 'cartoframes-docs-repos/' + version + '/docs/developer-center/examples',
     src: '*.json',
     dest: '<%= config.app %>/cartoframes/' + version + '/_data/'
-  }, {
-    expand: true,
-    cwd: 'cartoframes-docs-repos/' + version + '/examples/html',
-    src: '**/*.html',
-    dest: '<%= config.app %>/cartoframes/' + version + '/_includes/examples/imported_content'
   }, {
     expand: true,
     cwd: 'cartoframes-docs-repos/' + version + '/docs/developer-center/img',
