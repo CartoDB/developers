@@ -1,12 +1,10 @@
 var config = require('../config');
-var cwd = ''
+var cwd = '';
 
 if (config['cartoframes'].tag) {
-  cwd = 'cartoframes-docs-repos/' + config['cartoframes'].tag + '/docs/developer-center'
-  cwdExamples = 'cartoframes-docs-repos/' + config['cartoframes'].tag + '/examples/html'
+  cwd = 'cartoframes-docs-repos/' + config['cartoframes'].tag + '/docs/developer-center';
 } else {
-  cwd = 'cartoframes-repo/docs/developer-center'
-  cwdExamples = 'cartoframes-repo/examples/html'
+  cwd = 'cartoframes-repo/docs/developer-center';
 }
 
 var files = [{
