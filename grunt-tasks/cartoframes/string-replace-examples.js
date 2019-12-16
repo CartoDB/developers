@@ -1,11 +1,22 @@
 var config = require('../config');
 
-var files = [{
-  expand: true,
-  cwd: 'cartoframes-repo/examples/html',
-  src: '*.html',
-  dest: '<%= config.app %>/cartoframes/_includes/examples/imported_content'
-}];
+var files = [];
+
+if (config['cartoframes'].tag) {
+  files.push({
+    expand: true,
+    cwd: 'cartoframes-docs-repos/' + config['cartoframes'].tag +'/examples/html',
+    src: '*.html',
+    dest: '<%= config.app %>/cartoframes/_includes/examples/imported_content'
+  })
+} else {
+  files.push({
+    expand: true,
+    cwd: 'cartoframes-repo/examples/html',
+    src: '*.html',
+    dest: '<%= config.app %>/cartoframes/_includes/examples/imported_content'
+  })
+}
 
 config['cartoframes'].autodoc_releases.forEach(function (version) {
   files.push({
