@@ -34,7 +34,7 @@ var files = [{
     dest: '<%= config.app %>/cartoframes/_includes/examples/imported_content'
   }, {
     expand: true,
-    cwd: cwd + '/images',
+    cwd: cwd + '/img',
     src: '**/*.*',
     dest: '<%= config.app %>/cartoframes/img/'
 }];
