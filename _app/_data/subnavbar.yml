@@ -37,6 +37,8 @@
       url: /developers/auth-api/
     - name: "Import API"
       url: /developers/import-api/
+    - name: "Federated Tables API"
+      url: /developers/federated-tables-api/
     - name: "SQL API"
       url: /developers/sql-api/
     - name: "Data Services API"

@@ -59,7 +59,7 @@
         - Handling Geospatial Data: https://carto.com/docs/carto-engine/sql-api/handling-geospatial-data/
         - Query Optimizations: https://carto.com/docs/carto-engine/sql-api/query-optimizations/
         - Libraries: https://carto.com/docs/carto-engine/sql-api/libraries-support/
-        - Questions: https://carto.com/docs/carto-engine/sql-api/tips-and-tricks/ 
+        - Questions: https://carto.com/docs/carto-engine/sql-api/tips-and-tricks/
 
     - Repository: https://github.com/CartoDB/CartoDB-SQL-API
     - TO DO: PR (@dagaubert)
@@ -96,6 +96,19 @@
                 Related to: https://github.com/CartoDB/cartodb
 
     - TO DO: (@javitonino) about where content should be placed
+
+# Federated Tables API
+
+    - Current Contents:
+        - Intro: https://carto.com/docs/carto-engine/federated-tables-api/
+        - Quickstart: https://carto.com/docs/carto-engine/federated-tables-api/quickstart/
+        - General Concepts: https://carto.com/docs/carto-engine/federated-tables-api/general-concepts/
+        - Using Federated Tables: https://carto.com/docs/carto-engine/federated-tables-api/using-federated-tables/
+
+    - Repository: Content directly added to https://github.com/CartoDB/docs/ repository
+                Related to: https://github.com/CartoDB/cartodb
+
+    - TO DO: PR (@dgaubert)
 
 # Data Services API
 
@@ -157,6 +170,5 @@
 
 # Carto-Python (Libraries?)
 
-    - Repository: https://github.com/CartoDB/carto-python (Sphinx) 
+    - Repository: https://github.com/CartoDB/carto-python (Sphinx)
     - TO DO: Consider conversion to fit documentation structure
-

@@ -23,3 +23,8 @@
   title: Data Services API
   description: Geocode your data and perform other Location Intelligence analysis operations.
   permalink: '/developers/data-services-api/'
+-
+  image: '/developers/img/icons/import-api.svg'
+  title: Federated Tables API
+  description: Federated Table is a PostgreSQL Foreign Data Wrapper to a remote server, allowing us to perform live queries to a remote database.
+  permalink: '/developers/federated-tables-api/'

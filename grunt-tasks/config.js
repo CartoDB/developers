@@ -98,6 +98,16 @@ module.exports = {
     tag: '',
     version: '' // empty if current
   },
+  /* federated-tables-api config */
+  'federated-tables-api': {
+    repo: 'git://github.com/CartoDB/cartodb.git',
+    folder: 'federated-tables-api',
+    path: '/federated-tables-api',
+    data: '/_data',
+    branch: 'federated-tables',
+    tag: '',
+    version: '' // empty if current
+  },
   /* maps-api config */
   'maps-api': {
     repo: 'git://github.com/CartoDB/Windshaft-cartodb.git',
