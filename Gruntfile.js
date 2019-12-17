@@ -50,6 +50,8 @@ module.exports = function (grunt) {
       'importapi-preclone': require('./grunt-tasks/import-api/clean-preclone'),
 
       'federatedtablesapi-preclone': require('./grunt-tasks/federated-tables-api/clean-preclone'),
+      // TODO: remove when cartodb#federated-tables is merged into master
+      'federatedtablesapi-postclone': require('./grunt-tasks/federated-tables-api/clean-postclone'),
 
       'mapsapi-preclone': require('./grunt-tasks/maps-api/clean-preclone'),
       'mapsapi-postclone': require('./grunt-tasks/maps-api/clean-postclone'),
@@ -185,6 +187,9 @@ module.exports = function (grunt) {
       'cartojsv3-doc': require('./grunt-tasks/carto-js/v3/shell-doc'),
 
       'cartodb-gitclone': require('./grunt-tasks/main/shell-cartodb-gitclone'),
+
+      // TODO: remove when cartodb#federated-tables is merged into master
+      'cartodb-federated-tables-gitclone': require('./grunt-tasks/federated-tables-api/shell-gitclone'),
 
       'dataobservatory-gitclone': require('./grunt-tasks/data-observatory/shell-gitclone'),
 
