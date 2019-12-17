@@ -561,7 +561,7 @@
     - This API consists of several HTTP requests targeted at a set of CARTO endpoints that deal with remote databases, schemas, and tables. To understand the fundamentals of Federated Tables API, [read the guides]({{site.baseurl}}/federated-tables-api/guides/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/cartodb) in GitHub and [contribute]({{site.baseurl}}/import-api/support/contribute/). Otherwise, read the [full reference API]({{site.baseurl}}/import-api/reference/), or find different [support options]({{site.baseurl}}/import-api/support/).
   icon_path: '/img/icons/federated-tables-api.svg'
   header_title: Federated Tables API (Beta)
-  header_subtitle: Federated Table is a PostgreSQL Foreign Data Wrapper to a remote server, allowing us to perform live queries to a remote database.
+  header_subtitle: Create Foreign Data Wrappers to perform live queries to a remote database.
   sub_navbar: true
   overview: true
   guide: true
