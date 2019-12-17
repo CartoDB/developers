@@ -59,10 +59,10 @@
         - Handling Geospatial Data: https://carto.com/docs/carto-engine/sql-api/handling-geospatial-data/
         - Query Optimizations: https://carto.com/docs/carto-engine/sql-api/query-optimizations/
         - Libraries: https://carto.com/docs/carto-engine/sql-api/libraries-support/
-        - Questions: https://carto.com/docs/carto-engine/sql-api/tips-and-tricks/ 
+        - Questions: https://carto.com/docs/carto-engine/sql-api/tips-and-tricks/
 
     - Repository: https://github.com/CartoDB/CartoDB-SQL-API
-    - TO DO: PR (@dagaubert)
+    - TO DO: PR (@dgaubert)
 
 # Maps API
 
@@ -76,7 +76,7 @@
         - MapConfig: https://carto.com/docs/carto-engine/maps-api/mapconfig/
 
     - Repository: https://github.com/CartoDB/Windshaft-cartodb
-    - TO DO: PR (@dagaubert)
+    - TO DO: PR (@dgaubert)
 
 # Import API
 
@@ -110,7 +110,7 @@
         - Quota: https://carto.com/docs/carto-engine/dataservices-api/quota-information/
 
     - Repository: https://github.com/CartoDB/dataservices-api
-    - TO DO: PR @dagaubert
+    - TO DO: PR @rafatower
 
 
 # On-Premise
@@ -157,6 +157,5 @@
 
 # Carto-Python (Libraries?)
 
-    - Repository: https://github.com/CartoDB/carto-python (Sphinx) 
+    - Repository: https://github.com/CartoDB/carto-python (Sphinx)
     - TO DO: Consider conversion to fit documentation structure
-
