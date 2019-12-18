@@ -26,5 +26,5 @@
 -
   image: '/developers/img/icons/federated-tables-api.svg'
   title: Federated Tables API
-  description: A PostgreSQL Foreign Data Wrapper to a remote server, allowing us to perform live queries to a remote database.
+  description: The Federated Tables API allows you to perform live queries to a remote database.
   permalink: '/developers/federated-tables-api/'
