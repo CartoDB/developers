@@ -103,7 +103,6 @@
         - Intro: https://carto.com/docs/carto-engine/federated-tables-api/
         - Quickstart: https://carto.com/docs/carto-engine/federated-tables-api/quickstart/
         - General Concepts: https://carto.com/docs/carto-engine/federated-tables-api/general-concepts/
-        - Using Federated Tables: https://carto.com/docs/carto-engine/federated-tables-api/using-federated-tables/
 
     - Repository: Content directly added to https://github.com/CartoDB/docs/ repository
                 Related to: https://github.com/CartoDB/cartodb
