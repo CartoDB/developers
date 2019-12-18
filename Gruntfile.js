@@ -479,6 +479,7 @@ module.exports = function (grunt) {
     'dataservicesapidoc',
     'dataobservatorydoc',
     'importapidoc',
+    'federatedtablesapidoc',
     'mapsapidoc',
     'airshipdoc',
     'mobilesdkdoc',
