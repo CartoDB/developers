@@ -189,7 +189,7 @@ module.exports = function (grunt) {
       'cartodb-gitclone': require('./grunt-tasks/main/shell-cartodb-gitclone'),
 
       // TODO: remove when cartodb#federated-tables is merged into master
-      'cartodb-federated-tables-gitclone': require('./grunt-tasks/federated-tables-api/shell-gitclone'),
+      'federatedtablesapi-gitclone': require('./grunt-tasks/federated-tables-api/shell-gitclone'),
 
       'dataobservatory-gitclone': require('./grunt-tasks/data-observatory/shell-gitclone'),
 
@@ -356,6 +356,7 @@ module.exports = function (grunt) {
   /* FEDERATED TABLES API TASK ROUTINE */
   grunt.registerTask('federatedtablesapidoc', [
     'clean:federatedtablesapi-preclone',
+    'shell:federatedtablesapi-gitclone',
     'string-replace:federated-tables-api-reference',
     'copy:federatedtablesapi-copy'
   ])
