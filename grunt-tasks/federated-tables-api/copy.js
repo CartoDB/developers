@@ -12,11 +12,6 @@ module.exports = {
   }, {
     expand: true,
     cwd: 'cartodb-repo/doc/developer-center/federated-tables-api/reference',
-    src: '**/*.md',
-    dest: '<%= config.app %>/federated-tables-api/reference/imported_content/'
-  }, {
-    expand: true,
-    cwd: 'cartodb-repo/doc/developer-center/federated-tables-api/reference',
     src: '**/*.yaml',
     dest: '<%= config.app %>/federated-tables-api/reference/'
   }, {
