@@ -8,7 +8,8 @@ module.exports = {
   options: {
     replacements: [{
       pattern: '<script src="../../../dist/public/carto.js"></script>',
-      replacement: '<script src="https://libs.cartocdn.com/carto.js/<%= config["carto-js"].tag %>/carto.min.js"></script>'
+      // replacement: '<script src="https://libs.cartocdn.com/carto.js/<%= config["carto-js"].tag %>/carto.min.js"></script>'
+      replacement: '<script src="http://localhost:9001/dist/public/carto.js"></script>'
     }, {
       pattern: /https:\/\/unpkg\.com\/leaflet\/dist/g,
       replacement: 'https://unpkg.com/leaflet@<%= config["carto-js"].leafletVersion.trim() %>/dist'
