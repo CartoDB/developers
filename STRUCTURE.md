@@ -100,11 +100,11 @@
 # Federated Tables API
 
     - Current Contents:
-        - Intro: https://carto.com/docs/carto-engine/federated-tables-api/
-        - Quickstart: https://carto.com/docs/carto-engine/federated-tables-api/quickstart/
-        - General Concepts: https://carto.com/docs/carto-engine/federated-tables-api/general-concepts/
+        - Intro: https://carto.com/developers/federated-tables-api/
+        - Quickstart: https://carto.com/developers/federated-tables-api/quickstart/
+        - General Concepts: https://carto.com/developers/federated-tables-api/general-concepts/
 
-    - Repository: Content directly added to https://github.com/CartoDB/docs/ repository
+    - Repository: Content directly added to https://github.com/CartoDB/doc/developer-center/federated-tables-api repository
                 Related to: https://github.com/CartoDB/cartodb
 
     - TO DO: PR (@dgaubert)
