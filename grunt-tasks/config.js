@@ -104,7 +104,7 @@ module.exports = {
     folder: 'federated-tables-api',
     path: '/federated-tables-api',
     data: '/_data',
-    branch: 'federated-tables',
+    branch: 'master',
     tag: '',
     version: '' // empty if current
   },
