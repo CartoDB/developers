@@ -571,7 +571,7 @@
   examples_tab: false
   repository: https://github.com/CartoDB/cartodb/tree/master/doc/developer-center/federated-tables-api
   section: API
-  priority: 2
+  priority: 6
 -
   slug: maps-api
   overview_name: Maps API
