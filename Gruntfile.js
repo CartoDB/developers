@@ -351,7 +351,6 @@ module.exports = function (grunt) {
   /* FEDERATED TABLES API TASK ROUTINE */
   grunt.registerTask('federatedtablesapidoc', [
     'clean:federatedtablesapi-preclone',
-    'shell:federatedtablesapi-gitclone',
     'string-replace:federated-tables-api-reference',
     'copy:federatedtablesapi-copy'
   ])
