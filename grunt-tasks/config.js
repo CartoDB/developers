@@ -10,8 +10,8 @@ module.exports = {
     repo: 'git://github.com/CartoDB/carto.js.git',
     path: '/carto-js',
     data: '/_data',
-    branch: 'master',
-    tag: 'v4.1.11',
+    branch: 'feature/new-geom-filters',
+    // tag: 'v4.1.11',
     leafletVersion: '1.5.1'
   },
   /* carto-js v3 config */
