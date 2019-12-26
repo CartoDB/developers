@@ -557,7 +557,7 @@
   slug: federated-tables-api
   overview_name: Federated Tables API
   overview_text:
-    - Federated Tables is in **BETA** stage and the API might change or have limited support
+    - Federated Tables is in **BETA** stage and the API might change or have limited support.
     - This API consists of several HTTP requests targeted at a set of CARTO endpoints that deal with remote databases, schemas, and tables. To understand the fundamentals of Federated Tables API, [read the guides]({{site.baseurl}}/federated-tables-api/guides/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/cartodb) in GitHub and [contribute]({{site.baseurl}}/federated-tables-api/support/contribute/). Otherwise, read the [full reference API]({{site.baseurl}}/federated-tables-api/reference/), or find different [support options]({{site.baseurl}}/federated-tables-api/support/).
   icon_path: '/img/icons/federated-tables-api.svg'
   header_title: Federated Tables API (Beta)
