@@ -9,6 +9,7 @@ $authapi-c: #67BE57;
 $sqlapi-c: #4A97D0;
 $mapsapi-c: #D5AC3B;
 $importapi-c: #11A2B8;
+$federatedtablesapi-c: #CC7E85;
 $dataservicesapi-c: #A05DA6;
 $onpremise-c: #DB8611;
 $onpremiseprivate-c: #DB8611;
@@ -30,6 +31,7 @@ $dc-colors: (
 "sql-api":$sqlapi-c,
 "maps-api": $mapsapi-c,
 "import-api": $importapi-c,
+"federated-tables-api": $federatedtablesapi-c,
 "data-services-api": $dataservicesapi-c,
 "on-premises": $onpremise-c,
 "on-premises-private": $onpremiseprivate-c,
@@ -136,7 +138,7 @@ $dc-colors: (
 
   .docs-examples {
     min-height: 50vh;
-  
+
     .grid,
     .docs-examples--container,
     .example {
@@ -146,7 +148,7 @@ $dc-colors: (
     a.anchor-link {
       display: none;
     }
-  
+
     .docs-examples--container {
       width: 100%;
     }
@@ -224,7 +226,7 @@ $dc-colors: (
       }
     }
   }
-  
+
   &.docs-reference {
     #subpackages {
       display: none;

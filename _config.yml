@@ -51,6 +51,7 @@ dataobservatory_docs: '/developers/data-observatory'
 dataservicesapi_docs: '/developers/data-services-api'
 fundamental_docs: /developers/fundamentals
 importapi_docs: '/developers/import-api'
+federatedtablesapi_docs: '/developers/federated-tables-api'
 airship_docs: '/developers/airship'
 mapsapi_docs: '/developers/maps-api'
 mobilesdk_docs: '/developers/mobile-sdk'

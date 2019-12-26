@@ -23,3 +23,8 @@
   title: Data Services API
   description: Geocode your data and perform other Location Intelligence analysis operations.
   permalink: '/developers/data-services-api/'
+-
+  image: '/developers/img/icons/federated-tables-api.svg'
+  title: Federated Tables API
+  description: The Federated Tables API allows you to perform live queries to a remote database.
+  permalink: '/developers/federated-tables-api/'
