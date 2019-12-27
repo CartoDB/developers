@@ -11,7 +11,7 @@ module.exports = {
     path: '/carto-js',
     data: '/_data',
     branch: 'master',
-    tag: 'v4.1.11',
+    tag: 'v4.2.0',
     leafletVersion: '1.5.1'
   },
   /* carto-js v3 config */
