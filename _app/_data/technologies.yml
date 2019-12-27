@@ -436,7 +436,7 @@
   support: true
   reference_tab: true
   examples_tab: true
-  repository: https://github.com/CartoDB/carto.js/tree/master/docs
+  repository: https://github.com/CartoDB/carto.js/tree/v4.2.0/docs
   repository_examples: https://github.com/CartoDB/carto.js/blob/
   tag: 'v4.2.0'
   section: Libraries
