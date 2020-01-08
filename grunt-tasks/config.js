@@ -11,7 +11,7 @@ module.exports = {
     path: '/carto-js',
     data: '/_data',
     branch: 'master',
-    tag: 'v4.1.11',
+    tag: 'v4.2.0',
     leafletVersion: '1.5.1'
   },
   /* carto-js v3 config */
@@ -36,13 +36,15 @@ module.exports = {
   /* cartoframes config */
   'cartoframes': {
     repo: 'git://github.com/CartoDB/cartoframes.git',
+    repo_versions: 'https://api.github.com/repos/CartoDB/cartoframes/tarball',
+    docs_path: '/cartoframes-docs',
     folder: 'cartoframes',
     data: '/_data',
     path: '/cartoframes',
     tag: '',
     branch: 'develop',
-    autodoc_releases: ['v1.0b5', 'v1.0b4'],
-    releases: ['v1.0b6', 'v1.0b5', 'v1.0b4', 'v1.0b3', 'v1.0b2', 'v1.0b1', 'v0.10.1'],
+    autodoc_releases: ['v1.0b7', 'v1.0b6', 'v1.0b5', 'v1.0b4'],
+    releases: ['v1.0b7', 'v1.0b6', 'v1.0b5', 'v1.0b4', 'v1.0b3', 'v1.0b2', 'v1.0b1', 'v0.10.1'],
     version: '' // empty if current
   },
   /* carto-vl config */
@@ -54,8 +56,8 @@ module.exports = {
     branch: '',
     cdnURL: 'https://libs.cartocdn.com/carto-vl/%CDN%/carto-vl.min.js',
     cdn: '', // 'branches/my-branch-name' | 'v1.2.3' | leave empty
-    tag: 'v1.4.2', // 'vM.m.p'
-    releases: ['v1.4.2', 'v1.3.1', 'v1.2.6', 'v1.1.1', 'v1.0.0', 'v0.10.0', 'v0.9.1', 'v0.8.0']
+    tag: 'v1.4.4', // 'vM.m.p'
+    releases: ['v1.4.4', 'v1.3.1', 'v1.2.6', 'v1.1.1', 'v1.0.0', 'v0.10.0', 'v0.9.1', 'v0.8.0']
   },
   /* airship config */
   'airship': {
@@ -91,6 +93,16 @@ module.exports = {
     repo: 'git://github.com/CartoDB/cartodb.git',
     folder: 'import-api',
     path: '/import-api',
+    data: '/_data',
+    branch: 'master',
+    tag: '',
+    version: '' // empty if current
+  },
+  /* federated-tables-api config */
+  'federated-tables-api': {
+    repo: 'git://github.com/CartoDB/cartodb.git',
+    folder: 'federated-tables-api',
+    path: '/federated-tables-api',
     data: '/_data',
     branch: 'master',
     tag: '',

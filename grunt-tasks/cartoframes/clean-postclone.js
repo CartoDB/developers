@@ -3,7 +3,8 @@ module.exports = {
     dot: true,
     src: [
       'cartoframes-repo*',
-      'test-cartoframes*'
+      'test-cartoframes*',
+      'cartoframes-docs-repo*'
     ]
   }]
 }

@@ -43,6 +43,8 @@
       url: /developers/data-services-api/
     - name: "Maps API"
       url: /developers/maps-api/
+    - name: "Federated Tables API"
+      url: /developers/federated-tables-api/
 - name: Others
   dropdownElements:
     - name: "Data Observatory"

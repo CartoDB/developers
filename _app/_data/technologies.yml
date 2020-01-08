@@ -22,6 +22,31 @@
   slug: cartoframes
   parent_root: true
   versions: true
+  version: 'v1.0b7'
+  beta: true
+  overview_name: CARTOframes
+  overview_text:
+    - CARTOframes is a Python package for integrating CARTO maps, analysis, and data services into data science workflows.
+    - Python data analysis workflows often rely on the pandas and jupyter notebook de facto standards. Integrating CARTO into this workflow saves data scientists time and energy by not having to export datasets as files or retain multiple copies of the data. To understand the fundamentals of CARTOframes, [read the guides]({{site.baseurl}}/cartoframes/guides/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/cartoframes) in GitHub and [contribute](https://github.com/CartoDB/cartoframes/blob/develop/CONTRIBUTING.md). Otherwise, read the [full reference API]({{site.baseurl}}/cartoframes/reference/), or find different [support options]({{site.baseurl}}/cartoframes/support/).
+  icon_path: '/img/icons/cartoframes.svg'
+  header_title: CARTOframes
+  header_subtitle: A Python package for integrating CARTO maps, analysis, and data services into data science workflows.
+  sub_navbar: true
+  overview: true
+  overview_guides: ['02-Installation.md', '04-Quickstart.md']
+  guide: true
+  support: true
+  reference_tab: true
+  reference_embed: true
+  examples_tab: true
+  examples_embed: true
+  repository: https://github.com/CartoDB/cartoframes/tree/v1.0b7/docs/developer-center
+  section: Libraries
+  priority: 5
+-
+  parent_slug: cartoframes
+  slug: cartoframes/v1.0b6
+  versions: true
   version: 'v1.0b6'
   beta: true
   overview_name: CARTOframes
@@ -31,7 +56,7 @@
   icon_path: '/img/icons/cartoframes.svg'
   header_title: CARTOframes
   header_subtitle: A Python package for integrating CARTO maps, analysis, and data services into data science workflows.
-  header_warning: This version includes **breaking changes**, check the [CHANGELOG](https://github.com/CartoDB/cartoframes/blob/develop/CHANGELOG.md) for more information
+  header_warning: This version includes **breaking changes**, check the [CHANGELOG](https://github.com/CartoDB/cartoframes/blob/develop/CHANGELOG.md) for more information. Data Observatory 2.0 doesn't work with this version. Upgrade to a newer version if you want to use it.
   sub_navbar: true
   overview: true
   overview_guides: ['02-Installation.md', '04-Quickstart.md']
@@ -42,7 +67,7 @@
   examples_tab: true
   examples_embed: true
   repository: https://github.com/CartoDB/cartoframes/tree/v1.0b6/docs/developer-center
-  section: Libraries
+  section: none
   priority: 5
 -
   parent_slug: cartoframes
@@ -200,7 +225,7 @@
   slug: carto-vl
   parent_root: true
   versions: true
-  version: 'v1.4.2'
+  version: 'v1.4.4'
   overview_name: CARTO VL
   overview_text:
     - CARTO VL is a JavaScript library that interacts with different CARTO APIs to build custom apps leveraging vector rendering.
@@ -216,7 +241,7 @@
   reference_tab: true
   examples: true
   examples_tab: true
-  repository: https://github.com/CartoDB/carto-vl/tree/v1.4.2
+  repository: https://github.com/CartoDB/carto-vl/tree/v1.4.4
   section: Libraries
   priority: 0
 -
@@ -397,7 +422,7 @@
   parent_slug: carto-js
   slug: carto-js
   versions: true
-  version: 'v4.1.11'
+  version: 'v4.2.0'
   overview_name: CARTO.js
   overview_text:
     - CARTO.js is a JavaScript library that interacts with different CARTO APIs. It is part of the [CARTO Engine](https://carto.com/pricing/engine/) ecosystem.
@@ -411,9 +436,9 @@
   support: true
   reference_tab: true
   examples_tab: true
-  repository: https://github.com/CartoDB/carto.js/tree/master/docs
+  repository: https://github.com/CartoDB/carto.js/tree/v4.2.0/docs
   repository_examples: https://github.com/CartoDB/carto.js/blob/
-  tag: 'v4.1.11'
+  tag: 'v4.2.0'
   section: Libraries
   priority: 2
 -
@@ -529,6 +554,25 @@
   section: API
   priority: 2
 -
+  slug: federated-tables-api
+  overview_name: Federated Tables API
+  overview_text:
+    - Federated Tables is in **BETA** stage and the API might change or have limited support.
+    - This API consists of several HTTP requests targeted at a set of CARTO endpoints that deal with remote databases, schemas, and tables. To understand the fundamentals of Federated Tables API, [read the guides]({{site.baseurl}}/federated-tables-api/guides/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/cartodb) in GitHub and [contribute]({{site.baseurl}}/federated-tables-api/support/contribute/). Otherwise, read the [full reference API]({{site.baseurl}}/federated-tables-api/reference/), or find different [support options]({{site.baseurl}}/federated-tables-api/support/).
+  icon_path: '/img/icons/federated-tables-api.svg'
+  header_title: Federated Tables API (Beta)
+  header_subtitle: The Federated Tables API allows you to perform live queries to a remote database.
+  sub_navbar: true
+  overview: true
+  guide: true
+  support: true
+  reference_tab: true
+  examples: false
+  examples_tab: false
+  repository: https://github.com/CartoDB/cartodb/tree/master/doc/developer-center/federated-tables-api
+  section: API
+  priority: 6
+-
   slug: maps-api
   overview_name: Maps API
   overview_text:
@@ -554,7 +598,7 @@
     - Create custom maps for mobile applications by using CARTO API’s with our cross-platform SDK.
     - This Mobile SDK supports all major mobile development platforms and programming languages; including Java for Android, Objective-C and Swift for iOS, and C# (.Net) for Windows, Android (Xamarin), and iOS (Xamarin). To understand the fundamentals of Mobile SDK, [read the guides]({{site.baseurl}}/mobile-sdk/guides/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/mobile-sdk) in GitHub and [contribute]({{site.baseurl}}/mobile-sdk/support/contribute/). Otherwise, read the [full reference API]({{site.baseurl}}/mobile-sdk/reference/), or find different [support options]({{site.baseurl}}/mobile-sdk/support/).
   icon_path: '/img/icons/mobile-sdk.svg'
-  header_title: Mobile SDK v4.1.3
+  header_title: Mobile SDK v4.2.2
   header_subtitle: Mobile SDK allows you to create mobile apps over the CARTO platform.
   sub_navbar: true
   overview: true

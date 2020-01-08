@@ -49,6 +49,8 @@ module.exports = function (grunt) {
 
       'importapi-preclone': require('./grunt-tasks/import-api/clean-preclone'),
 
+      'federatedtablesapi-preclone': require('./grunt-tasks/federated-tables-api/clean-preclone'),
+
       'mapsapi-preclone': require('./grunt-tasks/maps-api/clean-preclone'),
       'mapsapi-postclone': require('./grunt-tasks/maps-api/clean-postclone'),
 
@@ -115,6 +117,8 @@ module.exports = function (grunt) {
 
       'importapi-copy': require('./grunt-tasks/import-api/copy'),
 
+      'federatedtablesapi-copy': require('./grunt-tasks/federated-tables-api/copy'),
+
       'mapsapi-copy': require('./grunt-tasks/maps-api/copy'),
 
       'airship-copy': require('./grunt-tasks/airship/copy'),
@@ -162,6 +166,7 @@ module.exports = function (grunt) {
 
       'cartoframes-gitclone': require('./grunt-tasks/cartoframes/shell-gitclone'),
       'cartoframes-gitclone-releases': require('./grunt-tasks/cartoframes/shell-gitclone-releases'),
+      'cartoframes-gitclone-docs-releases': require('./grunt-tasks/cartoframes/shell-gitclone-docs-releases'),
       'cartoframes-generate-doc': require('./grunt-tasks/cartoframes/shell-generate-doc'),
       'cartoframes-generate-examples': require('./grunt-tasks/cartoframes/shell-generate-examples'),
       'cartoframes-convertformat': require('./grunt-tasks/cartoframes/shell-convertformat'),
@@ -236,6 +241,7 @@ module.exports = function (grunt) {
 
       'auth-api-reference': require('./grunt-tasks/auth-api/string-replace-reference'),
       'import-api-reference': require('./grunt-tasks/import-api/string-replace-reference'),
+      'federated-tables-api-reference': require('./grunt-tasks/federated-tables-api/string-replace-reference'),
       'maps-api-reference': require('./grunt-tasks/maps-api/string-replace-reference'),
       'sql-api-reference': require('./grunt-tasks/sql-api/string-replace-reference')
     },
@@ -257,6 +263,7 @@ module.exports = function (grunt) {
     'clean:cartoframes-preclone',
     'shell:cartoframes-gitclone',
     'shell:cartoframes-gitclone-releases',
+    'shell:cartoframes-gitclone-docs-releases',
     'shell:cartoframes-generate-doc',
     'shell:cartoframes-convertformat',
     'shell:cartoframes-generate-examples',
@@ -339,6 +346,13 @@ module.exports = function (grunt) {
     'clean:importapi-preclone',
     'string-replace:import-api-reference',
     'copy:importapi-copy'
+  ])
+
+  /* FEDERATED TABLES API TASK ROUTINE */
+  grunt.registerTask('federatedtablesapidoc', [
+    'clean:federatedtablesapi-preclone',
+    'string-replace:federated-tables-api-reference',
+    'copy:federatedtablesapi-copy'
   ])
 
   /* MAPS API TASK ROUTINE */
@@ -459,6 +473,7 @@ module.exports = function (grunt) {
     'dataservicesapidoc',
     'dataobservatorydoc',
     'importapidoc',
+    'federatedtablesapidoc',
     'mapsapidoc',
     'airshipdoc',
     'mobilesdkdoc',
