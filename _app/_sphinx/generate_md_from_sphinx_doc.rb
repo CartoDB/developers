@@ -11,7 +11,7 @@ end
 
 FILTER_FILE = "_app/_sphinx/pandoc-sourcecode-remove-filter.py"
 JEKYLL_PROJECT_BASE_PATH = "_app/#{PROJECT_NAME}/_includes/#{CONTENT_TYPE}/imported_content"
-PANDOC_COMMAND = "pandoc -f rst -t gfm --shift-heading-level-by=2 --filter=#{FILTER_FILE} %s -o %s"
+PANDOC_COMMAND = "pandoc -f rst -t gfm --base-header-level=2 --filter=#{FILTER_FILE} %s -o %s"
 
 
 def create_file_entry(relative_path)
