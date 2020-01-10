@@ -41,8 +41,8 @@ module.exports = {
     folder: 'cartoframes',
     data: '/_data',
     path: '/cartoframes',
-    tag: 'v1.0b7',
-    branch: '',
+    tag: '',
+    branch: 'feature/1419-review-doc-rc1',
     autodoc_releases: ['v1.0b7', 'v1.0b6', 'v1.0b5', 'v1.0b4'],
     releases: ['v1.0b7', 'v1.0b6', 'v1.0b5', 'v1.0b4', 'v1.0b3', 'v1.0b2', 'v1.0b1', 'v0.10.1'],
     version: '' // empty if current
