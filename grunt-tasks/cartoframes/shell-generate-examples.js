@@ -9,5 +9,5 @@ var generateExamples = config['cartoframes']
   .join(' && ');
 
 module.exports = {
-  command: generateExamples
+  command: 'jupyter nbconvert --output-dir="cartoframes-repo/examples/html" --to html --template basic cartoframes-repo/examples/**/*.ipynb;' + generateExamples
 }
