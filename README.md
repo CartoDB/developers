@@ -132,11 +132,11 @@ cd developers
 6. Install [bundler](http://bundler.io)
 
 	`gem install bundler`
-		
+
 7. Set Ruby version to 2.3.0
 
 	`echo '2.3.0' > .ruby-version`
-		
+
 8. Install [RubyGems](https://rubygems.org/) dependencies which include [Jekyll](http://jekyllrb.com/)
 
 	`bundle install`
@@ -146,17 +146,17 @@ cd developers
     `brew install python`
 
 10. Install Python dependencies to generate the doc
-    
+
     ```sh
     pip install sphinx
     pip install sphinxcontrib-napoleon
     pip install geopandas
     ```
-		
+
 11. Install the [Grunt CLI](http://gruntjs.com/)
 
 	`npm install -g grunt-cli`
-		
+
 12. Install the [Documentation Generator](https://github.com/documentationjs/documentation/blob/master/docs/GETTING_STARTED.md)
 
 	`npm install -g documentation`
@@ -164,6 +164,12 @@ cd developers
 13. Install [npm](https://www.npmjs.org) dependencies
 
 	`npm install`
+
+14. Install Pandoc 2.1.2. Check the [documentation](https://pandoc.org/installing.html#compiling-from-source)
+
+15. Install the [pandoc filters](https://github.com/jgm/pandocfilters)
+
+    `pip install pandocfilters`
 
 ## Retrieve code documentation
 
