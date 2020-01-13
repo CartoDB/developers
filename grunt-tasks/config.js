@@ -134,7 +134,7 @@ module.exports = {
     folder: 'on-premises',
     path: '/on-premises',
     data: '/_data',
-    branch: '516-onpremises-docs',
+    branch: 'master',
     tag: '',
     version: '' // empty if current
   },
