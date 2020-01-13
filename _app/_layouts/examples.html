@@ -14,11 +14,12 @@
     <!-- End Google Tag Manager (noscript) -->
     {% include header.html %}
 
-    {% assign categories =  site_data._data.examples.categories | map: "title" %}
+    {% assign categories =  site_data._data.examples.categories %}
     <section class="docs-examples">
     <div class="grid">
         <!-- SIDEBAR -->
         {% assign examples = site_data._data.examples.categories %}
+        {% assign examples_main = site_data._data.examples.examples_main %}
         {% include sidebar_examples.html examples=examples tech=tech%}
         <!-- End SIDEBAR -->
         <!-- CONTENT -->

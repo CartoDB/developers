@@ -139,6 +139,11 @@ $dc-colors: (
   .docs-examples {
     min-height: 50vh;
 
+    h2 {
+      @include title();
+      @include is-subheader();
+    }
+
     .grid,
     .docs-examples--container,
     .example {
@@ -201,7 +206,7 @@ $dc-colors: (
       table.dataframe {
         display: block;
         overflow-x: auto;
-        border: 1px solid #cfcfcf;
+        border: 0;
         width: 100%;
         font-family: $font-family-code;
         font-size: 12px;
@@ -223,6 +228,43 @@ $dc-colors: (
 
       .output_html {
         margin: 16px 0;
+      }
+    }
+
+    .doc-examples__breadcrumbs {
+      display: flex;
+      align-items: center;
+      margin-bottom: 24px;
+
+      a {
+        margin-right: 4px;
+      }
+
+      p {
+        margin: 0;
+      }
+    }
+
+    .doc-examples__cartoframes-row {
+      display: grid;
+      grid-gap: 1rem;
+      grid-template-columns: repeat(2, 1fr);
+      margin: 32px 0;
+      max-width: 80%;
+    }
+
+    .doc-examples__cartoframes-block {
+      border: 1px solid #dbdbdb;
+      border-radius: 4px;
+      padding: 16px;
+
+      .doc-examples__title {
+        font-size: 16px;
+        font-family: 'Montserrat', Helvetica, Arial, sans-serif;
+      }
+
+      .doc-examples__description {
+        margin: 0;
       }
     }
   }
@@ -396,7 +438,7 @@ $dc-colors: (
     table.dataframe {
       display: block;
       overflow-x: auto;
-      border: 1px solid #cfcfcf;
+      border: 0;
       width: 100%;
       font-family: $font-family-code;
       font-size: 12px;

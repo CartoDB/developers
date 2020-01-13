@@ -169,6 +169,7 @@ module.exports = function (grunt) {
       'cartoframes-gitclone-docs-releases': require('./grunt-tasks/cartoframes/shell-gitclone-docs-releases'),
       'cartoframes-generate-doc': require('./grunt-tasks/cartoframes/shell-generate-doc'),
       'cartoframes-generate-examples': require('./grunt-tasks/cartoframes/shell-generate-examples'),
+      'cartoframes-generate-guides': require('./grunt-tasks/cartoframes/shell-generate-guides'),
       'cartoframes-convertformat': require('./grunt-tasks/cartoframes/shell-convertformat'),
 
       'cartovl-gitclone': require('./grunt-tasks/carto-vl/shell-gitclone'),
@@ -222,6 +223,7 @@ module.exports = function (grunt) {
 
       'cartoframes-examples': require('./grunt-tasks/cartoframes/string-replace-examples'),
       'cartoframes-guides': require('./grunt-tasks/cartoframes/string-replace-guides'),
+      'cartoframes-new-guides': require('./grunt-tasks/cartoframes/string-replace-new-guides'),
 
       'cartojs-guides': require('./grunt-tasks/carto-js/string-replace-guides'),
       'cartojs-examples': require('./grunt-tasks/carto-js/string-replace-examples'),
@@ -264,13 +266,15 @@ module.exports = function (grunt) {
     'shell:cartoframes-gitclone',
     'shell:cartoframes-gitclone-releases',
     'shell:cartoframes-gitclone-docs-releases',
+    'shell:cartoframes-generate-guides',
     'shell:cartoframes-generate-doc',
     'shell:cartoframes-convertformat',
     'shell:cartoframes-generate-examples',
     'string-replace:cartoframes-examples',
-    'string-replace:cartoframes-guides',
     'copy:cartoframes-copy',
-    'copy:cartoframes-copy-examples'
+    'copy:cartoframes-copy-examples',
+    'string-replace:cartoframes-guides',
+    'string-replace:cartoframes-new-guides'
   ])
 
   /* CARTOGL TASK ROUTINE */

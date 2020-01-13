@@ -17,6 +17,18 @@ module.exports = {
     replacements: [{
       pattern: /href\=\"\/developers\/cartoframes\/guides\//g,
       replacement: 'href="../'
+    }, {
+      pattern: /src\=\"img\//g,
+      replacement: 'src="../../img/'
+    }, {
+      pattern: /\<iframe/g,
+      replacement: '<iframe class="no-lazy-loader"'
+    }, {
+      pattern: /srcDoc/g,
+      replacement: 'data-srcDoc'
+    }, {
+      pattern: /srcdoc/g,
+      replacement: 'data-srcdoc'
     }]
   }
 };
