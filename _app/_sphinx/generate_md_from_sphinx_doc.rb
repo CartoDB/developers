@@ -18,7 +18,7 @@ def create_file_entry(relative_path)
   source_absolute_path = "#{SPHINX_SOURCES_PATH}/#{relative_path}"
   jekyll_absolute_path = "#{JEKYLL_PROJECT_BASE_PATH}/#{relative_path}"
   if File.directory?(source_absolute_path) and not File.basename(relative_path).start_with?('_')
-    
+
     Dir.entries(source_absolute_path).each do |e|
       if not ['.', '..'].include?(e)
         jekyll_absolute_path.squeeze!('/')
@@ -30,7 +30,8 @@ def create_file_entry(relative_path)
   else
     markdown_filename = "#{JEKYLL_PROJECT_BASE_PATH}/#{relative_path}".gsub(".rst", ".md")
     if File.extname(relative_path) == ".rst"
-      puts "Creating file #{jekyll_absolute_path}"
+      markdown_filename.squeeze!('/')
+      puts "Creating file #{markdown_filename}"
       @project_page = File.basename(relative_path, ".*")
       @full_project_page = "#{File.dirname(relative_path)}/#{@project_page}"
       @full_project_page.squeeze!('/')

@@ -638,15 +638,15 @@
   slug: on-premises
   overview_name: On-Premises
   overview_text:
-    - CARTO On-Premises allows you to run CARTO on your own infrastructure, including behind a firewall. This means that you can run the CARTO APIs and Builder on a specific server or virtual private cloud.
-    - CARTO On-Premises supports the latest CARTO vector map technology, including CARTO VL, for fast rendering and high customizability. CARTO's On-Premises Enterprise includes enterprise-level support from our engineers.
+    - CARTO On-Premises allows you to run CARTO on your own private infrastructure, even behind a firewall. This means that you can run the full CARTO stack on a specific server or virtual private cloud, scaling from one single instance up to several by splitting CARTO’s stack in different layers.
+    - Additionally CARTO On-Premises allows you to comply with data security and regulation requirements, while offering Enterprise Support from our engineers and managed regular software updates.
   icon_path: '/img/icons/on-premises.svg'
   header_title: On-Premises
-  header_subtitle: CARTO On-Premises allows you to run CARTO on your own infrastructure, including behind a firewall.
+  header_subtitle: CARTO On-Premises allows you to run CARTO on your own private infrastructure, even behind a firewall.
   sub_navbar: true
   overview: true
   guide: true
-  support: true
+  support: false
   reference: false
   examples: false
   examples_tab: false
