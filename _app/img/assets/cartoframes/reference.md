@@ -5,8 +5,8 @@ from cartoframes.data.observatory import Enrichment
 set_default_credentials('creds.json')
 enrichment = Enrichment()
 
-enriched_dataset_cdf = enrichment.enrich_points(
-    bikeshare_df,
-    variables=['no_cars_d19dfd10']
+enriched_df = enrichment.enrich_points(
+    df,
+    variables=['total_pop_3cf008b3']
 )
 ```

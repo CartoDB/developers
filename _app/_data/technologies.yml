@@ -25,8 +25,8 @@
   version: 'v1.0rc1'
   overview_name: CARTOframes
   overview_text:
-    - CARTOframes is a Python package for integrating CARTO maps, analysis, and data services into data science workflows.
-    - Python data analysis workflows often rely on the pandas and jupyter notebook de facto standards. Integrating CARTO into this workflow saves data scientists time and energy by not having to export datasets as files or retain multiple copies of the data. To understand the fundamentals of CARTOframes, [read the guides]({{site.baseurl}}/cartoframes/guides/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/cartoframes) in GitHub and [contribute](https://github.com/CartoDB/cartoframes/blob/develop/CONTRIBUTING.md). Otherwise, read the [full reference API]({{site.baseurl}}/cartoframes/reference/), or find different [support options]({{site.baseurl}}/cartoframes/support/).
+    - CARTOframes is a Python package for integrating CARTO maps, data observatory, data services and analyses into data science workflows. It also allows you to share your work from your work environment.
+    - To understand the fundamentals of CARTOframes, [read the guides]({{site.baseurl}}/cartoframes/guides/). To go deeper, read the [full reference API]({{site.baseurl}}/cartoframes/reference/). To check snippets that go straight to the point, [check the examples]({{site.baseurl}}/cartoframes/examples/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/cartoframes) and contribute. Also, if you see something is not working or you have any doubt, check the different [support options]({{site.baseurl}}/cartoframes/support/).
   icon_path: '/img/icons/cartoframes.svg'
   header_title: CARTOframes
   header_subtitle: A Python package for integrating CARTO maps, analysis, and data services into data science workflows.
@@ -50,8 +50,8 @@
   beta: true
   overview_name: CARTOframes
   overview_text:
-    - CARTOframes is a Python package for integrating CARTO maps, analysis, and data services into data science workflows.
-    - Python data analysis workflows often rely on the pandas and jupyter notebook de facto standards. Integrating CARTO into this workflow saves data scientists time and energy by not having to export datasets as files or retain multiple copies of the data. To understand the fundamentals of CARTOframes, [read the guides]({{site.baseurl}}/cartoframes/guides/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/cartoframes) in GitHub and [contribute](https://github.com/CartoDB/cartoframes/blob/develop/CONTRIBUTING.md). Otherwise, read the [full reference API]({{site.baseurl}}/cartoframes/reference/), or find different [support options]({{site.baseurl}}/cartoframes/support/).
+    - CARTOframes is a Python package for integrating CARTO maps, data observatory, data services and analyses into data science workflows. It also allows you to share your work from your work environment.
+    - To understand the fundamentals of CARTOframes, [read the guides]({{site.baseurl}}/cartoframes/v1.0b7/guides/). To go deeper, read the [full reference API]({{site.baseurl}}/cartoframes/v1.0b7/reference/). To check snippets that go straight to the point, [check the examples]({{site.baseurl}}/cartoframes/v1.0b7/examples/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/cartoframes) and contribute. Also, if you see something is not working or you have any doubt, check the different [support options]({{site.baseurl}}/cartoframes/v1.0b7/support/).
   icon_path: '/img/icons/cartoframes.svg'
   header_title: CARTOframes
   header_subtitle: A Python package for integrating CARTO maps, analysis, and data services into data science workflows.
@@ -75,8 +75,8 @@
   beta: true
   overview_name: CARTOframes
   overview_text:
-    - CARTOframes is a Python package for integrating CARTO maps, analysis, and data services into data science workflows.
-    - Python data analysis workflows often rely on the pandas and jupyter notebook de facto standards. Integrating CARTO into this workflow saves data scientists time and energy by not having to export datasets as files or retain multiple copies of the data. To understand the fundamentals of CARTOframes, [read the guides]({{site.baseurl}}/cartoframes/guides/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/cartoframes) in GitHub and [contribute](https://github.com/CartoDB/cartoframes/blob/develop/CONTRIBUTING.md). Otherwise, read the [full reference API]({{site.baseurl}}/cartoframes/reference/), or find different [support options]({{site.baseurl}}/cartoframes/support/).
+    - CARTOframes is a Python package for integrating CARTO maps, data observatory, data services and analyses into data science workflows. It also allows you to share your work from your work environment.
+    - To understand the fundamentals of CARTOframes, [read the guides]({{site.baseurl}}/cartoframes/v1.0b6/guides/). To go deeper, read the [full reference API]({{site.baseurl}}/cartoframes/v1.0b6/reference/). To check snippets that go straight to the point, [check the examples]({{site.baseurl}}/cartoframes/v1.0b6/examples/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/cartoframes) and contribute. Also, if you see something is not working or you have any doubt, check the different [support options]({{site.baseurl}}/cartoframes/v1.0b6/support/).
   icon_path: '/img/icons/cartoframes.svg'
   header_title: CARTOframes
   header_subtitle: A Python package for integrating CARTO maps, analysis, and data services into data science workflows.
@@ -101,8 +101,8 @@
   beta: true
   overview_name: CARTOframes
   overview_text:
-    - CARTOframes is a Python package for integrating CARTO maps, analysis, and data services into data science workflows.
-    - Python data analysis workflows often rely on the pandas and jupyter notebook de facto standards. Integrating CARTO into this workflow saves data scientists time and energy by not having to export datasets as files or retain multiple copies of the data. To understand the fundamentals of CARTOframes, [read the guides]({{site.baseurl}}/cartoframes/v1.0b5/guides/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/cartoframes) in GitHub and [contribute](https://github.com/CartoDB/cartoframes/blob/develop/CONTRIBUTING.md). Otherwise, read the [full reference API]({{site.baseurl}}/cartoframes/v1.0b5/reference/), or find different [support options]({{site.baseurl}}/cartoframes/v1.0b5/support/).
+    - CARTOframes is a Python package for integrating CARTO maps, data observatory, data services and analyses into data science workflows. It also allows you to share your work from your work environment.
+    - To understand the fundamentals of CARTOframes, [read the guides]({{site.baseurl}}/cartoframes/v1.0b5/guides/). To go deeper, read the [full reference API]({{site.baseurl}}/cartoframes/v1.0b5/reference/). To check snippets that go straight to the point, [check the examples]({{site.baseurl}}/cartoframes/v1.0b5/examples/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/cartoframes) and contribute. Also, if you see something is not working or you have any doubt, check the different [support options]({{site.baseurl}}/cartoframes/v1.0b5/support/).
   icon_path: '/img/icons/cartoframes.svg'
   header_title: CARTOframes
   header_subtitle: A Python package for integrating CARTO maps, analysis, and data services into data science workflows.
@@ -126,8 +126,8 @@
   beta: true
   overview_name: CARTOframes
   overview_text:
-    - CARTOframes is a Python package for integrating CARTO maps, analysis, and data services into data science workflows.
-    - Python data analysis workflows often rely on the pandas and jupyter notebook de facto standards. Integrating CARTO into this workflow saves data scientists time and energy by not having to export datasets as files or retain multiple copies of the data. To understand the fundamentals of CARTOframes, [read the guides]({{site.baseurl}}/cartoframes/v1.0b4/guides/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/cartoframes) in GitHub and [contribute](https://github.com/CartoDB/cartoframes/blob/develop/CONTRIBUTING.md). Otherwise, read the [full reference API]({{site.baseurl}}/cartoframes/v1.0b4/reference/), or find different [support options]({{site.baseurl}}/cartoframes/v1.0b4/support/).
+    - CARTOframes is a Python package for integrating CARTO maps, data observatory, data services and analyses into data science workflows. It also allows you to share your work from your work environment.
+    - To understand the fundamentals of CARTOframes, [read the guides]({{site.baseurl}}/cartoframes/v1.0b4/guides/). To go deeper, read the [full reference API]({{site.baseurl}}/cartoframes/v1.0b4/reference/). To check snippets that go straight to the point, [check the examples]({{site.baseurl}}/cartoframes/v1.0b4/examples/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/cartoframes) and contribute. Also, if you see something is not working or you have any doubt, check the different [support options]({{site.baseurl}}/cartoframes/v1.0b4/support/).
   icon_path: '/img/icons/cartoframes.svg'
   header_title: CARTOframes
   header_subtitle: A Python package for integrating CARTO maps, analysis, and data services into data science workflows.
@@ -151,8 +151,8 @@
   beta: true
   overview_name: CARTOframes
   overview_text:
-    - CARTOframes is a Python package for integrating CARTO maps, analysis, and data services into data science workflows.
-    - Python data analysis workflows often rely on the pandas and jupyter notebook de facto standards. Integrating CARTO into this workflow saves data scientists time and energy by not having to export datasets as files or retain multiple copies of the data. To understand the fundamentals of CARTOframes, [read the guides]({{site.baseurl}}/cartoframes/v1.0b3/guides/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/cartoframes) in GitHub and [contribute](https://github.com/CartoDB/cartoframes/blob/develop/CONTRIBUTING.md). Otherwise, read the [full reference API]({{site.baseurl}}/cartoframes/v1.0b3/reference/), or find different [support options]({{site.baseurl}}/cartoframes/v1.0b3/support/).
+    - CARTOframes is a Python package for integrating CARTO maps, data observatory, data services and analyses into data science workflows. It also allows you to share your work from your work environment.
+    - To understand the fundamentals of CARTOframes, [read the guides]({{site.baseurl}}/cartoframes/v1.0b3/guides/). To go deeper, read the [full reference API]({{site.baseurl}}/cartoframes/v1.0b3/reference/). To check snippets that go straight to the point, [check the examples]({{site.baseurl}}/cartoframes/v1.0b3/examples/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/cartoframes) and contribute. Also, if you see something is not working or you have any doubt, check the different [support options]({{site.baseurl}}/cartoframes/v1.0b3/support/).
   icon_path: '/img/icons/cartoframes.svg'
   header_title: CARTOframes
   header_subtitle: A Python package for integrating CARTO maps, analysis, and data services into data science workflows.
@@ -176,8 +176,8 @@
   beta: true
   overview_name: CARTOframes
   overview_text:
-    - CARTOframes is a Python package for integrating CARTO maps, analysis, and data services into data science workflows.
-    - Python data analysis workflows often rely on the pandas and jupyter notebook de facto standards. Integrating CARTO into this workflow saves data scientists time and energy by not having to export datasets as files or retain multiple copies of the data. To understand the fundamentals of CARTOframes, [read the guides]({{site.baseurl}}/cartoframes/v1.0b2/guides/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/cartoframes) in GitHub and [contribute](https://github.com/CartoDB/cartoframes/blob/develop/CONTRIBUTING.md). Otherwise, find different [support options]({{site.baseurl}}/cartoframes/v1.0b2/support/).
+    - CARTOframes is a Python package for integrating CARTO maps, data observatory, data services and analyses into data science workflows. It also allows you to share your work from your work environment.
+    - To understand the fundamentals of CARTOframes, [read the guides]({{site.baseurl}}/cartoframes/v1.0b2/guides/). To go deeper, read the [full reference API]({{site.baseurl}}/cartoframes/v1.0b2/reference/). To check snippets that go straight to the point, [check the examples]({{site.baseurl}}/cartoframes/v1.0b2/examples/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/cartoframes) and contribute. Also, if you see something is not working or you have any doubt, check the different [support options]({{site.baseurl}}/cartoframes/v1.0b2/support/).
     - Since this is an old beta version, the reference for this version can be found in [readthedocs](https://cartoframes.readthedocs.io/en/v1.0b2/). Find different [support options]({{site.baseurl}}/cartoframes/support/).
   icon_path: '/img/icons/cartoframes.svg'
   header_title: CARTOframes
@@ -202,8 +202,8 @@
   beta: true
   overview_name: CARTOframes
   overview_text:
-    - CARTOframes is a Python package for integrating CARTO maps, analysis, and data services into data science workflows.
-    - Python data analysis workflows often rely on the pandas and jupyter notebook de facto standards. Integrating CARTO into this workflow saves data scientists time and energy by not having to export datasets as files or retain multiple copies of the data. To understand the fundamentals of CARTOframes, [read the guides]({{site.baseurl}}/cartoframes/v1.0b1/guides/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/cartoframes) in GitHub and [contribute](https://github.com/CartoDB/cartoframes/blob/develop/CONTRIBUTING.md). Otherwise, find different [support options]({{site.baseurl}}/cartoframes/v1.0b1/support/).
+    - CARTOframes is a Python package for integrating CARTO maps, data observatory, data services and analyses into data science workflows. It also allows you to share your work from your work environment.
+    - To understand the fundamentals of CARTOframes, [read the guides]({{site.baseurl}}/cartoframes/v1.0b1/guides/). To go deeper, read the [full reference API]({{site.baseurl}}/cartoframes/v1.0b1/reference/). To check snippets that go straight to the point, [check the examples]({{site.baseurl}}/cartoframes/v1.0b1/examples/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/cartoframes) and contribute. Also, if you see something is not working or you have any doubt, check the different [support options]({{site.baseurl}}/cartoframes/v1.0b1/support/).
     - Since this is an old beta version, the reference for this version can be found in [readthedocs](https://cartoframes.readthedocs.io/en/v1.0b1/). Find different [support options]({{site.baseurl}}/cartoframes/support/).
   icon_path: '/img/icons/cartoframes.svg'
   header_title: CARTOframes
@@ -227,8 +227,8 @@
   version: 'v0.10.1'
   overview_name: CARTOframes
   overview_text:
-    - CARTOframes is a Python package for integrating CARTO maps, analysis, and data services into data science workflows.
-    - Python data analysis workflows often rely on the pandas and jupyter notebook de facto standards. Integrating CARTO into this workflow saves data scientists time and energy by not having to export datasets as files or retain multiple copies of the data. To understand the fundamentals of CARTOframes, [read the guides]({{site.baseurl}}/cartoframes/v0.10.1/guides/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/cartoframes) in GitHub and [contribute](https://github.com/CartoDB/cartoframes/blob/develop/CONTRIBUTING.md). Otherwise, find different [support options]({{site.baseurl}}/cartoframes/v0.10.1/support/).
+    - CARTOframes is a Python package for integrating CARTO maps, data observatory, data services and analyses into data science workflows. It also allows you to share your work from your work environment.
+    - To understand the fundamentals of CARTOframes, [read the guides]({{site.baseurl}}/cartoframes/v0.10.1/guides/). To go deeper, read the [full reference API]({{site.baseurl}}/cartoframes/v0.10.1/reference/). To check snippets that go straight to the point, [check the examples]({{site.baseurl}}/cartoframes/v0.10.1/examples/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/cartoframes) and contribute. Also, if you see something is not working or you have any doubt, check the different [support options]({{site.baseurl}}/cartoframes/v0.10.1/support/).
     - Since this is an old beta version, the reference for this version can be found in [readthedocs](https://cartoframes.readthedocs.io/en/v0.10.1/). Find different [support options]({{site.baseurl}}/cartoframes/support/).
   icon_path: '/img/icons/cartoframes.svg'
   header_title: CARTOframes
