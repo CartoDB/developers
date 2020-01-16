@@ -144,6 +144,12 @@ $dc-colors: (
       @include is-subheader();
     }
 
+    h3 {
+      font-size: 24px;
+      // border-bottom: 1px solid #e3e8ee;
+      padding: 24px 0 0 0;
+    }
+
     .grid,
     .docs-examples--container,
     .example {
