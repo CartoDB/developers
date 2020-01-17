@@ -41,7 +41,7 @@
   examples_embed: true
   repository: https://github.com/CartoDB/cartoframes/tree/v1.0rc1/docs/developer-center
   section: Libraries
-  priority: 5
+  priority: 0
 -
   parent_slug: cartoframes
   slug: cartoframes/v1.0b7
@@ -66,7 +66,7 @@
   examples_embed: true
   repository: https://github.com/CartoDB/cartoframes/tree/v1.0b7/docs/developer-center
   section: none
-  priority: 5
+  priority: ""
 -
   parent_slug: cartoframes
   slug: cartoframes/v1.0b6
@@ -92,7 +92,7 @@
   examples_embed: true
   repository: https://github.com/CartoDB/cartoframes/tree/v1.0b6/docs/developer-center
   section: none
-  priority: 5
+  priority: ""
 -
   parent_slug: cartoframes
   slug: cartoframes/v1.0b5
@@ -117,7 +117,7 @@
   examples_embed: true
   repository: https://github.com/CartoDB/cartoframes/tree/v1.0b5/docs/developer-center
   section: none
-  priority: 5
+  priority: ""
 -
   parent_slug: cartoframes
   slug: cartoframes/v1.0b4
@@ -142,7 +142,7 @@
   examples_embed: true
   repository: https://github.com/CartoDB/cartoframes/tree/v1.0b4/docs/developer-center
   section: none
-  priority: 5
+  priority: ""
 -
   parent_slug: cartoframes
   slug: cartoframes/v1.0b3
@@ -167,7 +167,7 @@
   examples_embed: false
   repository: https://github.com/CartoDB/cartoframes/tree/v1.0b3/docs/developer-center
   section: none
-  priority: 5
+  priority: ""
 -
   parent_slug: cartoframes
   slug: cartoframes/v1.0b2
@@ -193,7 +193,7 @@
   examples_embed: false
   repository: https://github.com/CartoDB/cartoframes/tree/v1.0b2/docs/developer-center
   section: none
-  priority: 5
+  priority: ""
 -
   parent_slug: cartoframes
   slug: cartoframes/v1.0b1
@@ -219,7 +219,7 @@
   examples_embed: false
   repository: https://github.com/CartoDB/cartoframes/tree/v1.0b1/docs/developer-center
   section: none
-  priority: 5
+  priority: ""
 -
   parent_slug: cartoframes
   slug: cartoframes/v0.10.1
@@ -243,7 +243,7 @@
   examples_embed: false
   repository: https://github.com/CartoDB/cartoframes/tree/v0.10.1/docs/developer-center
   section: none
-  priority: 5
+  priority: ""
 -
   parent_slug: carto-vl
   slug: carto-vl
@@ -267,7 +267,7 @@
   examples_tab: true
   repository: https://github.com/CartoDB/carto-vl/tree/v1.4.4
   section: Libraries
-  priority: 0
+  priority: 3
 -
   parent_slug: carto-vl
   slug: carto-vl/v1.3.1
@@ -291,7 +291,7 @@
   examples_tab: true
   repository: https://github.com/CartoDB/carto-vl/tree/v1.3.1
   section: none
-  priority: 0
+  priority: ""
 -
   parent_slug: carto-vl
   slug: carto-vl/v1.2.6
@@ -314,7 +314,7 @@
   examples_tab: true
   repository: https://github.com/CartoDB/carto-vl/tree/v1.2.6
   section: none
-  priority: 0
+  priority: ""
 -
   parent_slug: carto-vl
   slug: carto-vl/v1.1.1
@@ -337,7 +337,7 @@
   examples_tab: true
   repository: https://github.com/CartoDB/carto-vl/tree/v1.1.1
   section: none
-  priority: 0
+  priority: ""
   beta: false
   deprecated: false
 -
@@ -362,7 +362,7 @@
   examples_tab: true
   repository: https://github.com/CartoDB/carto-vl/tree/v1.0.0
   section: none
-  priority: 2
+  priority: ""
   beta: false
   deprecated: false
 -
@@ -387,7 +387,7 @@
   examples_tab: true
   repository: https://github.com/CartoDB/carto-vl/tree/v0.10.0
   section: none
-  priority: 1
+  priority: ""
   beta: true
   deprecated: true
 -
@@ -413,7 +413,7 @@
   repository: https://github.com/CartoDB/carto-vl/tree/v0.9.1
   tag: ''
   section: none
-  priority: 0
+  priority: ""
   beta: true
   deprecated: true
 -
@@ -439,7 +439,7 @@
   repository: https://github.com/CartoDB/carto-vl/tree/v0.8.0
   tag: ''
   section: none
-  priority: 0
+  priority: ""
   beta: true
   deprecated: true
 -
@@ -464,7 +464,7 @@
   repository_examples: https://github.com/CartoDB/carto.js/blob/
   tag: 'v4.2.0'
   section: Libraries
-  priority: 2
+  priority: 1
 -
   parent_slug: carto-js
   slug: carto-js/v3
@@ -504,7 +504,7 @@
   examples_tab: true
   repository: https://github.com/CartoDB/airship/tree/master/docs
   section: Libraries
-  priority: 3
+  priority: 2
 -
   slug: fundamentals
   overview_name: Fundamentals
@@ -633,7 +633,7 @@
   examples_tab: false
   repository: https://github.com/CartoDB/mobile-sdk/tree/master/docs
   section: Libraries
-  priority: 7
+  priority: 5
 -
   slug: on-premises
   overview_name: On-Premises
