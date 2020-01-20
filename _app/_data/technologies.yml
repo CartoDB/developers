@@ -45,7 +45,6 @@
 -
   parent_slug: cartoframes
   slug: cartoframes
-  parent_root: true
   version: 'v1.0rc1'
   overview_name: CARTOframes
   overview_text:
