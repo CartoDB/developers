@@ -44,7 +44,7 @@
   priority: 0
 -
   parent_slug: cartoframes
-  slug: cartoframes
+  slug: cartoframes/v1.0rc1
   version: 'v1.0rc1'
   overview_name: CARTOframes
   overview_text:
