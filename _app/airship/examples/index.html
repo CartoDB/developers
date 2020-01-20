@@ -5,8 +5,7 @@ title: Airship - Examples
 
 {% assign tech = site.data | get_tech: page.path %}
 {% assign site_data =  site.data | get_site_data: tech %}
-{% assign categories =  site_data._data.examples.categories | map: "title" %}
-{% assign categories = site.data.airship._data.examples.categories | map: "title" %}
+{% assign categories = site.data.airship._data.examples.categories %}
 <section class="docs-examples">
   <div class="grid">
     <!-- SIDEBAR -->

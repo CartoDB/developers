@@ -1,16 +1,35 @@
+<!-- Add link to intro if necessary -->
 <ul class="grid-cell grid-cell--col2 sidebar grid-cell--col12--tablet is-bgSoftGrey desktop" id="js-exampletabs">
+    {% if examples_main and examples_main.title %}
+    <li class="u-vspace--8 u-lspace--16 u-tspace--32 title is-small">
+        <a class="js-exampletab u-ellipsis" href="#example-{{ examples_main.title | format_hash }}">{{examples_main.title}}</a>
+    </li>
+    {% endif %}
+
     {% for category in categories %}
-        {% assign examples =  include.examples | where: 'title' , category | first %}
+        {% assign examples = include.examples | where: 'title' , category.title | first %}
         {% if examples.samples %}
-        <li class="u-vspace--8 u-lspace--16 u-tspace--32 title is-small">{{ category }}</li>
-        <li>
-            <ul class="u-lspace--28 circle-list js-exampletabs">
-                {% for example in examples.samples %}
-                <li class="u-vspace--12 line-height--0">
-                    <a class="text is-sidebar is-small is-regular js-exampletab is-txtBaseGrey u-ellipsis" href="#example-{{ example.title | format_hash }}">{{example.title}}</a>
-                </li>
-                {% endfor %}
-            </ul>
+
+        <!-- Add link if necessary -->
+        <li class="u-vspace--8 u-lspace--16 u-tspace--32 title is-small">
+            {% if category.file %}
+                <a class="js-exampletab u-ellipsis"
+                   href="#example-{{ category.title | format_hash }}"
+                   role="button">
+                   {{category.title}}
+                </a>
+            {% else %}
+                {{category.title}}
+            {% endif %}
+            {% unless category.hide_sidebar_samples %}
+                <ul class="u-lspace--28 u-tspace--16 circle-list">
+                    {% for example in examples.samples %}
+                    <li class="u-vspace--12 line-height--0">
+                        <a class="text is-sidebar is-small is-regular js-exampletab is-txtBaseGrey u-ellipsis" href="#example-{{ example.title | format_hash }}">{{example.title}}</a>
+                    </li>
+                    {% endfor %}
+                </ul>
+            {% endunless %}
         </li>
         {% endif %}
     {% endfor %}
@@ -18,7 +37,7 @@
 <div class="mobile menu-mobile">
     <select onchange="location = this.value;" class="menu-mobileSelect js-selectExampleTab title is-body is-regular">
         {% for category in categories %}
-            {% assign examples =  include.examples | where: 'title' , category | first %}
+            {% assign examples =  include.examples | where: 'title' , category.title | first %}
             {% if examples.samples %}
             <optgroup label="{{ category }}">
                 {% for example in examples.samples %}

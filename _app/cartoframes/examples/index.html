@@ -6,7 +6,7 @@ title: "CARTOframes - Example Workflows"
 {% assign tech = site.data | get_tech: page.path %}
 {% assign site_data =  site.data | get_site_data: tech %}
 {% assign tech_info = site.data._data.technologies | where_exp: "t", "t.slug == tech" | first %}
-{% assign categories = site_data._data.examples.categories | map: "title" %}
+{% assign categories = site_data._data.examples.categories %}
 
 <section class="docs-examples">
   <div class="grid">
@@ -14,19 +14,103 @@ title: "CARTOframes - Example Workflows"
     <!-- EMBED EXAMPLES -->
       <!-- SIDEBAR -->
       {% assign examples = site_data._data.examples.categories %}
-      {% include sidebar_examples.html examples=examples tech=tech categories=categories %}
+      {% assign examples_main = site_data._data.examples.main %}
+      {% include sidebar_examples.html examples=examples examples_main=examples_main tech=tech categories=categories %}
       <!-- End SIDEBAR -->
 
       <!-- CONTENT -->
       {% assign examples_list = site_data._data.examples.categories | map: "samples" %}
 
       <div class="grid-cell--col10 grid-cell--col12--tablet js-examples">
-        {% for examples in examples_list %}
-          {% if forloop.first %}{% assign first = true %}{% else %}{% assign first = false %}{% endif %}
-          {% for sample in examples %}
+        {% assign first_checked = true %}
+
+        <!-- Introduction Page and Links to Examples-->
+        {% if examples_main and examples_main.title %}
+          {% assign first_checked = false %}
+          <div id="example-{{examples_main.title | format_hash }}" class="example is-first">
+            <div class="menu-map grid grid-cell u-noPadding">
+              <div class="grid-cell--col12">
+
+                <h2>{{ examples_main.title }}</h2>
+
+                {% capture main_example %}{% include_absolute cartoframes/_includes/examples/imported_content/{{examples_main.file}} %}{% endcapture %}
+                {{ main_example | liquify | markdownify }}
+
+                <div class="doc-examples__cartoframes-row">
+                  {% for category in categories %}
+                  <div class="doc-examples__cartoframes-block">                      
+                    <div class="doc-examples__title">
+                      <a href="#example-{{ category.title | format_hash }}" class="js-exampletab">{{ category.title }}</a>
+                    </div>
+                    <p class="doc-examples__description">{{ category.desc }}</p>
+                  </div>
+                  {% endfor %}
+                </div>
+              </div>
+            </div>
+          </div>
+        {% endif %}
+
+        {% for category in categories %}
+          {% if forloop.first and first_checked %}{% assign first = true %}{% else %}{% assign first = false %}{% endif %}
+
+          <!-- Category Introduction Page -->
+          {% if category.title %}
+            <div id="example-{{ category.title | format_hash }}" class="example {% if forloop.first and first %}is-first{% endif %}">
+              <div class="menu-map grid grid-cell u-noPadding">
+                <div class="grid-cell--col12">
+                  <h2>{{ category.title }}</h2>
+
+                  {% if category.file %}
+                    {% capture category_file %}{% include_absolute cartoframes/_includes/examples/imported_content/{{category.file}} %}{% endcapture %}
+                    {{ category_file | liquify | markdownify }}
+                  {% endif %}
+
+                  {% assign group_samples = category.samples | group_by: "group" %}
+                  
+                  {% if group_samples != empty  %}
+                    {% for sample_group in group_samples %}
+                      <h3>{{ sample_group.name }}</h3>
+
+                      <div class="doc-examples__cartoframes-row">
+                        {% for sample in sample_group.items %}
+                          <div class="doc-examples__cartoframes-block">
+                            <div class="doc-examples__title">
+                              <a href="#example-{{ sample.title | format_hash }}" class="js-exampletab">{{ sample.title }}</a>
+                            </div>
+                            <p class="doc-examples__description">{{ sample.desc }}</p>
+                          </div>
+                        {% endfor %}
+                      </div>
+                    {% endfor %}
+                  {% else %}
+                    <div class="doc-examples__cartoframes-row">
+                      {% for sample in category.samples %}
+                        <div class="doc-examples__cartoframes-block">
+                          <div class="doc-examples__title">
+                            <a href="#example-{{ sample.title | format_hash }}" class="js-exampletab">{{ sample.title }}</a>
+                          </div>
+                          <p class="doc-examples__description">{{ sample.desc }}</p>
+                        </div>
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+          {% endif %}
+          
+          <!-- Examples -->
+          {% for sample in category.samples %}
             <div id="example-{{ sample.title | format_hash }}" class="example {% if forloop.first and first %}is-first{% endif %}">
               <div class="menu-map grid grid-cell u-noPadding">
                 <div class="grid-cell--col12">
+                  {% if category.title %}
+                    <div class="doc-examples__breadcrumbs">
+                      <a href="#example-{{ category.title | format_hash }}" class="js-exampletab">{{ category.title }}</a><p> > {{ sample.title }}</p>
+                    </div>
+                  {% endif %}
+
                   {% if tech_info.parent_root %}
                     {% capture item_section %}{% include_absolute cartoframes/_includes/examples/imported_content/{{sample.file}}.html %}{% endcapture %}
                     {{ item_section | liquify | markdownify }}

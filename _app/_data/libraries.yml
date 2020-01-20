@@ -1,8 +1,8 @@
 -
-  image: '/developers/img/icons/carto-vl.svg'
-  title: CARTO VL
-  description: Integrate vector tile maps and location data into your web applications and websites.
-  permalink: '/developers/carto-vl/'
+  image: '/developers/img/icons/cartoframes.svg'
+  title: CARTOframes
+  description: Integrate CARTO maps, analysis, and data services into data science workflows.
+  permalink: '/developers/cartoframes/'
 -
   image: '/developers/img/icons/carto-js.svg'
   title: CARTO.js
@@ -14,10 +14,10 @@
   description: Build responsive, mobile-first location intelligence apps with our front-end library.
   permalink: '/developers/airship/'
 -
-  image: '/developers/img/icons/cartoframes.svg'
-  title: CARTOframes
-  description: Integrate CARTO maps, analysis, and data services into data science workflows.
-  permalink: '/developers/cartoframes/'
+  image: '/developers/img/icons/carto-vl.svg'
+  title: CARTO VL
+  description: Integrate vector tile maps and location data into your web applications and websites.
+  permalink: '/developers/carto-vl/'
 -
   image: '/developers/img/icons/python-sdk.svg'
   title: Python SDK
