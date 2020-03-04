@@ -1,11 +1,6 @@
 var config = require('../config');
 
-var files = [{
-  expand: true,
-  cwd: 'cartoframes-repo/docs/developer-center/guides',
-  src: '**/*.md',
-  dest: '<%= config.app %>/cartoframes/_includes/guides/imported_content/'
-}];
+var files = [];
 
 config['cartoframes'].guides_releases.forEach(function (version) {
   files.push({
