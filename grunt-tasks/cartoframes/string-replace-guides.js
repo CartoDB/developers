@@ -9,7 +9,7 @@ config['cartoframes'].releases.forEach(function (version) {
     src: '**/*.md',
     dest: '<%= config.app %>/cartoframes/' + version + '/_includes/guides/imported_content/'
   });
-});
+})
 
 module.exports = {
   files: files,
