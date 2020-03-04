@@ -1,11 +1,20 @@
 var config = require('../config');
 
-var files = [{
-  expand: true,
-  cwd: 'cartoframes-repo/docs/developer-center/guides',
-  src: '**/*.md',
-  dest: '<%= config.app %>/cartoframes/_includes/guides/imported_content/'
-}];
+if (config['cartoframes'].tag) {
+  files.push({
+    expand: true,
+    cwd: 'cartoframes-docs-repos/' + config['cartoframes'].tag +'/docs/developer-center/guides',
+    src: '*.md',
+    dest: '<%= config.app %>/cartoframes/_includes/guides/imported_content/'
+  })
+} else {
+  files.push({
+    expand: true,
+    cwd: 'cartoframes-repo/docs/developer-center/guides',
+    src: '*.md',
+    dest: '<%= config.app %>/cartoframes/_includes/guides/imported_content'
+  })
+}
 
 config['cartoframes'].guides_releases.forEach(function (version) {
   files.push({
@@ -28,9 +37,6 @@ module.exports = {
     }, {
       pattern: /href\=\"\/developers\/cartoframes\/guides\//g,
       replacement: 'href="../'
-    }, {
-      pattern: /src\=\"img\//g,
-      replacement: 'src="../../img/'
     }, {
       pattern: /\<iframe/g,
       replacement: '<iframe class="no-lazy-loader"'
