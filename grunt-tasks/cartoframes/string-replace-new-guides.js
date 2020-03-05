@@ -36,9 +36,6 @@ module.exports = {
     }, {
       pattern: /\]\(img\//g,
       replacement: '](../../img/guides/'
-    }, {
-      pattern: /href\=\"\/developers\/cartoframes\/guides\//g,
-      replacement: 'href="../'
     }]
   }
 };
