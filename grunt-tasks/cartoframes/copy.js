@@ -9,11 +9,6 @@ if (config['cartoframes'].tag) {
 
 var files = [{
     expand: true,
-    cwd: cwd + '/guides',
-    src: '**/*.md',
-    dest: '<%= config.app %>/cartoframes/_includes/guides/imported_content/'
-  }, {
-    expand: true,
     cwd: cwd + '/support',
     src: '**/*.md',
     dest: '<%= config.app %>/cartoframes/_includes/support/imported_content/'
@@ -41,11 +36,6 @@ var files = [{
 
 config['cartoframes'].releases.forEach(function (version) {
   files.push({
-    expand: true,
-    cwd: 'cartoframes-docs-repos/' + version + 'docs/developer-center/guides',
-    src: '**/*.md',
-    dest: '<%= config.app %>/cartoframes/' + version + '/_includes/guides/imported_content/'
-  }, {
     expand: true,
     cwd: 'cartoframes-docs-repos/' + version + '/docs/developer-center/support',
     src: '**/*.md',
