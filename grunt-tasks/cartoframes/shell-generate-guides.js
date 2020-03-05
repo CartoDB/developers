@@ -8,6 +8,8 @@ var generateGuides = config['cartoframes']
   })
   .join(' && ');
 
+var generateMainGuides = 'jupyter nbconvert --output-dir="cartoframes-repo/docs/developer-center/guides" --to markdown cartoframes-repo/guides/*.ipynb;';
+
 module.exports = {
-  command: 'jupyter nbconvert --output-dir="cartoframes-repo/docs/developer-center/guides" --to markdown cartoframes-repo/guides/*.ipynb;' + generateGuides
+  command:  generateMainGuides + generateGuides
 }

@@ -266,15 +266,15 @@ module.exports = function (grunt) {
     'shell:cartoframes-gitclone',
     'shell:cartoframes-gitclone-releases',
     'shell:cartoframes-gitclone-docs-releases',
-    'shell:cartoframes-generate-guides',
     'shell:cartoframes-generate-doc',
     'shell:cartoframes-convertformat',
     'shell:cartoframes-generate-examples',
     'string-replace:cartoframes-examples',
-    'copy:cartoframes-copy',
-    'copy:cartoframes-copy-examples',
+    'shell:cartoframes-generate-guides',
     'string-replace:cartoframes-guides',
-    'string-replace:cartoframes-new-guides'
+    'string-replace:cartoframes-new-guides',
+    'copy:cartoframes-copy',
+    'copy:cartoframes-copy-examples'
   ])
 
   /* CARTOGL TASK ROUTINE */
