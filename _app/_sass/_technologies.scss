@@ -442,13 +442,23 @@ $dc-colors: (
       }
     }
 
+    .u-horizontal-scroll {
+      max-height: 450px;
+    }
+
+    iframe {
+      margin: 24px 0;
+    }
+
     table.dataframe {
-      display: block;
+      // display: table;
       overflow-x: auto;
       border: 0;
       width: 100%;
       font-family: $font-family-code;
       font-size: 12px;
+      max-height: 450px;
+      margin-top: 0;
 
       th, td {
         border: 1px solid #cfcfcf;
