@@ -3,7 +3,7 @@ module.exports = {
     dot: true,
     src: [
       'dataobservatory-repo',
-      'test-dataobservatory.tar.gz',
+      'test-dataobservatory*',
     ]
   }]
 }
