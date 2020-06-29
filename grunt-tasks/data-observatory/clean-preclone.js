@@ -2,6 +2,8 @@ module.exports = {
   files: [{
     dot: true,
     src: [
+      'dataobservatory-repo',
+      'test-dataobservatory*',
       '<%= config.app %><%= config["data-observatory"].path %>/v*',
       '<%= config.app %><%= config["data-observatory"].path %><%= config["data-observatory"].data %>/sidebar_*.yml',
       '<%= config.app %><%= config["data-observatory"].path %>/_includes/*/imported_content',

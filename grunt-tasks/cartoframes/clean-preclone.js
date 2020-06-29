@@ -2,6 +2,9 @@ module.exports = {
   files: [{
     dot: true,
     src: [
+      'cartoframes-repo*',
+      'test-cartoframes*',
+      'cartoframes-docs-repo*',
       '<%= config.app %><%= config["cartoframes"].path %>/v*',
       '<%= config.app %><%= config["cartoframes"].path %><%= config["cartoframes"].data %>/sidebar_*.yml',
       '<%= config.app %><%= config["cartoframes"].path %>/_includes/*/imported_content',

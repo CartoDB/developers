@@ -274,7 +274,8 @@ module.exports = function (grunt) {
     'string-replace:cartoframes-guides',
     'string-replace:cartoframes-new-guides',
     'copy:cartoframes-copy',
-    'copy:cartoframes-copy-examples'
+    'copy:cartoframes-copy-examples',
+    'clean:cartoframes-postclone'
   ])
 
   /* CARTOGL TASK ROUTINE */
