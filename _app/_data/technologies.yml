@@ -547,22 +547,50 @@
   section: none
   priority: 1
 -
+  parent_slug: data-observatory
   slug: data-observatory
+  parent_root: true
+  versions: true
+  version: 'v2'
+  overview_name: Data Observatory
+  overview_text:
+    - The Data Observatory, available for Enterprise accounts, provides access to a catalog of curated datasets, and enables you to enrich your data without worrying about which spatial operations are needed.
+    - Right now, the Data Observatory v2 is only accessible from our library for data scientists, [CARTOframes]({{site.baseurl}}/cartoframes/). Here you can check direct links to the documentation.
+  icon_path: '/img/icons/data-observatory.svg'
+  header_title: Data Observatory
+  header_subtitle: Gain access to a catalog of curated datasets, and apply the results to your own datasets.
+  sub_navbar: true
+  overview: true
+  guide: true
+  support: false
+  reference: true
+  reference_tab: true
+  examples: false
+  examples_tab: false
+  repository: https://github.com/CartoDB/observatory-extension/tree/doc-multi-version/docs/v2
+  priority: 0
+-
+  parent_slug: data-observatory
+  slug: data-observatory/v1
+  parent_root: true
+  versions: true
+  version: 'v1'
   overview_name: Data Observatory
   overview_text:
     - The Data Observatory, available for Enterprise accounts, provides access to a catalog of curated datasets, and enables you to apply the results to your own datasets.
     - Beyond making beautiful maps, understanding sophisticated location data enables you substantiate your message based on actual metrics. To understand the fundamentals of Data Observatory, [read the guides]({{site.baseurl}}/data-observatory/guides/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/observatory-extension) in GitHub and [contribute]({{site.baseurl}}/data-observatory/support/contribute/). Otherwise, browse the [reference]({{site.baseurl}}/data-observatory/reference/), or find different [support options]({{site.baseurl}}/data-observatory/support/).
   icon_path: '/img/icons/data-observatory.svg'
-  header_title: Data Observatory v1
+  header_title: Data Observatory
   header_subtitle: Gain access to a catalog of curated datasets, and apply the results to your own datasets.
   sub_navbar: true
   overview: true
   guide: true
   support: true
+  reference: true
   reference_tab: true
   examples: false
   examples_tab: false
-  repository: https://github.com/CartoDB/observatory-extension/tree/master/docs
+  repository: https://github.com/CartoDB/observatory-extension/tree/doc-multi-version/docs/v1
   priority: 1
 -
   slug: data-services-api
