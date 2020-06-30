@@ -2,15 +2,14 @@
 layout: reference
 title: "Data Observatory - Reference API"
 ---
+
+{% assign tech = site.data | get_tech: page.path %}
+{% assign tech_info = site.data._data.technologies | where_exp: "t", "t.slug == tech" | first %}
+{% assign site_data =  site.data | get_site_data: tech %}
+
 <div class="grid grid-wrapper js-data-observatory">
   <!-- SIDEBAR -->
-    {% assign tech = site.data | get_tech: page.path %}
-    {% assign tech_info = site.data._data.technologies | where_exp: "t", "t.slug == tech" | first %}
-    {% assign site_data =  site.data | get_site_data: tech %}
-    {% assign sidebar_data = site.data['data-observatory']._data.sidebar_reference %}
-    {% assign section = "reference"%}
-
-    {% include sidebar_reference.html sidebar_data=sidebar_data section=section tech=tech%}
+  {% include sidebar_reference.html sidebar_data=site_data._data.sidebar_reference section="reference" tech=tech %}
 
   <!-- CONTENT -->
   <div class="grid-cell grid-cell--noPadding grid-cell--col8 content-guide grid-cell--col12--tablet">

@@ -558,6 +558,7 @@
   icon_path: '/img/icons/data-observatory.svg'
   header_title: Data Observatory
   header_subtitle: Gain access to a catalog of curated datasets, and apply the results to your own datasets.
+  header_warning: You are seeing how to interact with the new Data Observatory v2. If you want to check the documentation of the old version, please click [here]({{site.baseurl}}/data-observatory/v1).
   sub_navbar: true
   overview: true
   guide: true
@@ -580,6 +581,7 @@
   icon_path: '/img/icons/data-observatory.svg'
   header_title: Data Observatory
   header_subtitle: Gain access to a catalog of curated datasets, and apply the results to your own datasets.
+  header_warning: You are seeing how to interact with the old Data Observatory v1. If you want to check the documentation of the newest version, please click [here]({{site.baseurl}}/data-observatory/).
   sub_navbar: true
   overview: true
   guide: true
