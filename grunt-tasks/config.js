@@ -60,6 +60,18 @@ module.exports = {
     tag: 'v1.4.4', // 'vM.m.p'
     releases: ['v1.4.4', 'v1.3.1', 'v1.2.6', 'v1.1.1', 'v1.0.0', 'v0.10.0', 'v0.9.1', 'v0.8.0']
   },
+  /* web-sdk config */
+  'web-sdk': {
+    repo: 'git://github.com/CartoDB/web-sdk.git',
+    folder: 'web-sdk',
+    path: '/web-sdk',
+    data: '/_data',
+    branch: '',
+    cdnURL: 'https://libs.cartocdn.com/web-sdk/%CDN%/web-sdk.min.js',
+    cdn: '', // 'branches/my-branch-name' | 'v1.2.3' | leave empty
+    tag: 'develop', // 'v1.4.4', // 'vM.m.p'
+    releases: ['develop'] //['v1.4.4']
+  },
   /* airship config */
   'airship': {
     repo: 'git://github.com/CartoDB/airship.git',

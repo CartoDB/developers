@@ -59,6 +59,7 @@ pythonsdk_docs: '/developers/python-sdk'
 sqlapi_docs: /developers/sql-api
 torque_docs: '/developers/torque-js'
 cartovl_docs: '/developers/carto-vl'
+web-sdk_docs: '/developers/web-sdk'
 cartoframes_docs: '/developers/cartoframes'
 styling_cartocss: '/developers/styling/cartocss'
 styling_turbocarto: '/developers/styling/turbocarto'
