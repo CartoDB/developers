@@ -9,19 +9,19 @@ function versionFromPath(filePath) {
   return null;
 }
 
-function replaceExamplesCSS() {
-  var fileName = arguments[9]; // <<
-  var version = versionFromPath(fileName) || config["web-sdk"].tag;
-  var versionPrefix = version ? version + "/" : "";
+// function replaceExamplesCSS() {
+//   var fileName = arguments[9]; // <<
+//   var version = versionFromPath(fileName) || config["web-sdk"].tag;
+//   var versionPrefix = version ? version + "/" : "";
 
-  return (
-    '<link href="https://carto.com/developers/web-sdk/' +
-    versionPrefix +
-    'examples/maps/style.css" rel="stylesheet">'
-  );
-}
+//   return (
+//     '<link href="https://carto.com/developers/web-sdk/' +
+//     versionPrefix +
+//     'examples/maps/style.css" rel="stylesheet">'
+//   );
+// }
 
 module.exports = {
   versionFromPath: versionFromPath,
-  replaceExamplesCSS: replaceExamplesCSS,
+  // replaceExamplesCSS: replaceExamplesCSS,
 };

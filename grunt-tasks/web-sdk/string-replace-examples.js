@@ -26,18 +26,16 @@ module.exports = {
   files: files,
   options: {
     replacements: [
+      // TODO: check proper replacement, considering cdn
+      // {
+      //   pattern: /<script src=("|')[\.\.\/]*dist\/web-sdk[\.min]*\.js("|')><\/script>/g,
+      //   replacement: _replaceJsVersion,
+      // }
       {
-        pattern: /<script src=("|')[\.\.\/]*dist\/web-sdk[\.min]*\.js("|')><\/script>/g,
-        replacement: _replaceJsVersion,
-      },
-      {
-        pattern: /<link\shref=("|')[\.\.\/]*style\.css("|')\srel=("|')stylesheet("|')>/g,
-        replacement: utilString.replaceExamplesCSS,
-      },
-      {
-        pattern: /<link\srel=("|')stylesheet("|')\stype=("|')text\/css("|')\shref=("|')[\.\.\/]*style\.css("|')>/g,
-        replacement: utilString.replaceExamplesCSS,
-      },
+        //  TODO TEMPORAL REPLACEMENT WITH 'DEVELOP' VERSION IN ALL CASES
+        pattern: /("|')\/dist\/umd\/index[\.min]*\.js("|')/g,
+        replacement: '"https://web-sdk-git-develop.carto-frontend.now.sh/umd"',
+      }
     ],
   },
 };

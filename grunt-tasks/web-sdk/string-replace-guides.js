@@ -5,7 +5,7 @@ var files = [
   {
     expand: true,
     cwd: "web-sdk-repo/docs/guides",
-    src: ["**/*.md", "!deprecated/*.md"],
+    src: ["**/*.md"],
     dest: "<%= config.app %>/web-sdk/_includes/guides/imported_content/",
   },
 ];
@@ -14,7 +14,7 @@ config["web-sdk"].releases.forEach(function (version) {
   files.push({
     expand: true,
     cwd: "web-sdk-repos/" + version + "/docs/guides",
-    src: ["**/*.md", "!deprecated/*.md"],
+    src: ["**/*.md"],
     dest:
       '<%= config.app %><%= config["web-sdk"].path %>/' +
       version +
@@ -54,14 +54,14 @@ module.exports = {
           return "/developers/web-sdk/" + versionPrefix + "reference";
         },
       },
-      {
-        pattern: /<link\shref=("|')[\.\.\/]*style\.css("|')\srel=("|')stylesheet("|')>/g,
-        replacement: utilString.replaceExamplesCSS,
-      },
-      {
-        pattern: /<link\srel=("|')stylesheet("|')\stype=("|')text\/css("|')\shref=("|')[\.\.\/]*style\.css("|')>/g,
-        replacement: utilString.replaceExamplesCSS,
-      },
+      // {
+      //   pattern: /<link\shref=("|')[\.\.\/]*style\.css("|')\srel=("|')stylesheet("|')>/g,
+      //   replacement: utilString.replaceExamplesCSS,
+      // },
+      // {
+      //   pattern: /<link\srel=("|')stylesheet("|')\stype=("|')text\/css("|')\shref=("|')[\.\.\/]*style\.css("|')>/g,
+      //   replacement: utilString.replaceExamplesCSS,
+      // },
     ],
   },
 };

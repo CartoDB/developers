@@ -468,7 +468,7 @@
   deprecated: true
 -
   parent_slug: web-sdk
-  slug: web-sdk/develop
+  slug: web-sdk
   parent_root: true
   versions: true
   version: 'develop' # v1.0.0-alpha.0
