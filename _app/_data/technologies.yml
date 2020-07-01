@@ -468,7 +468,7 @@
   deprecated: true
 -
   parent_slug: web-sdk
-  slug: web-sdk
+  slug: web-sdk/develop
   parent_root: true
   versions: true
   version: 'develop' # v1.0.0-alpha.0
@@ -481,10 +481,10 @@
   header_subtitle: Web SDK is a JavaScript library to create custom Location Intelligence applications over vector rendering.
   sub_navbar: true
   overview: true
-  guide: true
-  support: true
-  reference: true
-  reference_tab: true
+  guide: false #
+  support: false #
+  reference: false #
+  reference_tab: false #
   examples: true
   examples_tab: true
   repository: https://github.com/CartoDB/web-sdk/tree/develop
