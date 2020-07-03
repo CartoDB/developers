@@ -20,8 +20,8 @@
   permalink: '/developers/carto-vl/'
 -
   image: '/developers/img/icons/web-sdk.svg'
-  title: web-sdk
-  description: Use easily the CARTO Platform to build your web applications.
+  title: Web SDK
+  description: Use easily the CARTO Platform to build your web applications, on top of deck.gl
   permalink: '/developers/web-sdk/'
 -
   image: '/developers/img/icons/python-sdk.svg'
