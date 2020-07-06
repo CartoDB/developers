@@ -563,7 +563,6 @@
   overview: true
   guide: true
   support: false
-  reference: true
   reference_tab: true
   examples: false
   examples_tab: false
@@ -586,7 +585,6 @@
   overview: true
   guide: true
   support: true
-  reference: true
   reference_tab: true
   examples: false
   examples_tab: false
