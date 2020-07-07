@@ -481,8 +481,8 @@
   header_subtitle: Web SDK is a JavaScript library to create custom Location Intelligence applications over vector rendering.
   sub_navbar: true
   overview: true
-  guide: false #
-  support: false #
+  guide: true
+  support: true
   reference: false #
   reference_tab: false #
   examples: true
