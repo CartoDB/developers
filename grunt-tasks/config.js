@@ -76,8 +76,9 @@ module.exports = {
     folder: 'data-observatory',
     path: '/data-observatory',
     data: '/_data',
-    branch: 'master',
-    tag: ''
+    branch: 'doc-multi-version',
+    tag: '',
+    releases: ['v2', 'v1']
   },
   /* data-services-api config */
   'data-services-api': {
