@@ -76,7 +76,7 @@ module.exports = {
     folder: 'data-observatory',
     path: '/data-observatory',
     data: '/_data',
-    branch: 'doc-multi-version',
+    branch: 'develop',
     tag: '',
     releases: ['v2', 'v1']
   },

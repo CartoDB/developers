@@ -566,7 +566,7 @@
   reference_tab: true
   examples: false
   examples_tab: false
-  repository: https://github.com/CartoDB/observatory-extension/tree/doc-multi-version/docs/v2
+  repository: https://github.com/CartoDB/observatory-extension/tree/develop/docs
   priority: 1
 -
   parent_slug: data-observatory
@@ -588,7 +588,7 @@
   reference_tab: true
   examples: false
   examples_tab: false
-  repository: https://github.com/CartoDB/observatory-extension/tree/doc-multi-version/docs/v1
+  repository: https://github.com/CartoDB/observatory-extension/tree/develop/docs/v1
   section: none
   priority: ""
 -
