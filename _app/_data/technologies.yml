@@ -471,14 +471,38 @@
   slug: web-sdk
   parent_root: true
   versions: true
-  version: 'develop' # v1.0.0-alpha.0
+  version: 'v1.0.0-alpha.0'
   overview_name: Web SDK
   overview_text:
     - Web SDK is a JavaScript library that interacts with different CARTO APIs to build custom apps leveraging vector rendering, on top of deck.gl.
     - To understand the fundamentals of Web SDK, [read the guides]({{site.baseurl}}/web-sdk/guides/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/web-sdk) in GitHub and contribute. Otherwise, view [examples]({{site.baseurl}}/web-sdk/examples/), read the [full reference API]({{site.baseurl}}/web-sdk/reference/), or find different [support options]({{site.baseurl}}/web-sdk/support/).
   icon_path: '/img/icons/web-sdk.svg'
   header_title: Web SDK
-  header_subtitle: Web SDK is a JavaScript library to create custom Location Intelligence applications over vector rendering.
+  header_subtitle: Web SDK is a JavaScript library to create custom applications on top of CARTO, using deck.gl
+  sub_navbar: true
+  overview: true
+  guide: true
+  support: true
+  reference: false #
+  reference_tab: false #
+  examples: true
+  examples_tab: true
+  repository: https://github.com/CartoDB/web-sdk/tree/1.0.0-alpha.0
+  section: Libraries
+  priority: 3
+-
+  parent_slug: web-sdk
+  slug: web-sdk/develop
+  parent_root: true
+  versions: true
+  version: 'develop'
+  overview_name: Web SDK
+  overview_text:
+    - Web SDK is a JavaScript library that interacts with different CARTO APIs to build custom apps leveraging vector rendering, on top of deck.gl.
+    - To understand the fundamentals of Web SDK, [read the guides]({{site.baseurl}}/web-sdk/guides/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/web-sdk) in GitHub and contribute. Otherwise, view [examples]({{site.baseurl}}/web-sdk/examples/), read the [full reference API]({{site.baseurl}}/web-sdk/reference/), or find different [support options]({{site.baseurl}}/web-sdk/support/).
+  icon_path: '/img/icons/web-sdk.svg'
+  header_title: Web SDK
+  header_subtitle: Web SDK is a JavaScript library to create custom applications on top of CARTO, using deck.gl
   sub_navbar: true
   overview: true
   guide: true
@@ -488,8 +512,8 @@
   examples: true
   examples_tab: true
   repository: https://github.com/CartoDB/web-sdk/tree/develop
-  section: Libraries
-  priority: 3
+  section: none
+  priority: ""
 -
   parent_slug: carto-js
   slug: carto-js

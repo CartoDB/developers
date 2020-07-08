@@ -26,15 +26,9 @@ module.exports = {
   files: files,
   options: {
     replacements: [
-      // TODO: check proper replacement, considering cdn
-      // {
-      //   pattern: /<script src=("|')[\.\.\/]*dist\/web-sdk[\.min]*\.js("|')><\/script>/g,
-      //   replacement: _replaceJsVersion,
-      // }
       {
-        //  TODO TEMPORAL REPLACEMENT WITH 'DEVELOP' VERSION IN ALL CASES
         pattern: /("|')\/dist\/umd\/index[\.min]*\.js("|')/g,
-        replacement: '"https://web-sdk-git-develop.carto-frontend.now.sh/umd"',
+        replacement: _replaceJsVersion,
       }
     ],
   },
@@ -43,16 +37,18 @@ module.exports = {
 function _replaceJsVersion() {
   var cdnVersion = "";
 
+  // github tag is created by release-it with '1.0.0' naming, but CDN version gets deployed with 'v1.0.0'...
+  // thus, the 'v' preffix
+
   if (config["web-sdk"].cdn) {
     cdnVersion = config["web-sdk"].cdn;
   } else {
+
     var fileName = arguments[5]; // <<
-    cdnVersion = utilString.versionFromPath(fileName) || config["web-sdk"].tag;
+    cdnVersion = utilString.versionFromPath(fileName) || 'v' + config["web-sdk"].tag;
   }
 
   return (
-    '<script src="' +
-    config["web-sdk"].cdnURL.replace("%CDN%", cdnVersion) +
-    '"></script>'
+    config["web-sdk"].cdnURL.replace("%CDN%", cdnVersion) 
   );
 }
