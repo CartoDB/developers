@@ -66,7 +66,7 @@ module.exports = {
     folder: 'web-sdk',
     path: '/web-sdk',
     data: '/_data',
-    branch: '',
+    branch: 'develop',
     cdnURL: 'https://libs.cartocdn.com/web-sdk/%CDN%/index.min.js',
     cdn: '', // 'branches/my-branch-name' | 'v1.2.3' | leave empty
     tag: '1.0.0-alpha.0', // 'vM.m.p'
