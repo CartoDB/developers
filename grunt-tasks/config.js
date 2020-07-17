@@ -69,8 +69,8 @@ module.exports = {
     branch: '',
     cdnURL: 'https://libs.cartocdn.com/web-sdk/%CDN%/index.min.js',
     cdn: '', // 'branches/my-branch-name' | 'v1.2.3' | leave empty
-    tag: '1.0.0-alpha.0', // 'vM.m.p'
-    releases: ['1.0.0-alpha.0, develop']
+    tag: '1.0.0-alpha.1', // 'vM.m.p'
+    releases: ['1.0.0-alpha.1']
   },
   /* airship config */
   'airship': {
