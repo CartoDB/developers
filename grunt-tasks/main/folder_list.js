@@ -142,6 +142,14 @@ var files = [{
   cwd: '_app/carto-vl/_includes/guides/imported_content/'
 }, {
   src: ['**/*.md'],
+  dest: '_app/web-sdk/_data/sidebar_support.yml',
+  cwd: '_app/web-sdk/_includes/support/imported_content/'
+}, {
+  src: ['**/*.md'],
+  dest: '_app/web-sdk/_data/sidebar_guides.yml',
+  cwd: '_app/web-sdk/_includes/guides/imported_content/'
+}, {
+  src: ['**/*.md'],
   dest: '_app/cartoframes/_data/sidebar_support.yml',
   cwd: '_app/cartoframes/_includes/support/imported_content/'
 }, {
@@ -196,6 +204,10 @@ var files = [{
   src: ['**/*.svg'],
   dest: '_app/carto-vl/_data/icons.yml',
   cwd: '_app/carto-vl/img/icons/'
+}, {
+  src: ['**/*.svg'],
+  dest: '_app/web-sdk/_data/icons.yml',
+  cwd: '_app/web-sdk/img/icons/'
 }];
 
 config['carto-vl'].releases.forEach(function (version) {
@@ -211,6 +223,22 @@ config['carto-vl'].releases.forEach(function (version) {
     src: ['**/*.md'],
     dest: '_app/carto-vl/' + version + '/_data/sidebar_guides.yml',
     cwd: '_app/carto-vl/' + version + '/_includes/guides/imported_content/'
+  });
+});
+
+config['web-sdk'].releases.forEach(function (version) {
+  files.push({
+    src: ['**/*.svg'],
+    dest: '_app/web-sdk/' + version + '/_data/icons.yml',
+    cwd: '_app/web-sdk/' + version + '/img/icons/'
+  }, {
+    src: ['**/*.md'],
+    dest: '_app/web-sdk/' + version + '/_data/sidebar_support.yml',
+    cwd: '_app/web-sdk/' + version + '/_includes/support/imported_content/'
+  }, {
+    src: ['**/*.md'],
+    dest: '_app/web-sdk/' + version + '/_data/sidebar_guides.yml',
+    cwd: '_app/web-sdk/' + version + '/_includes/guides/imported_content/'
   });
 });
 

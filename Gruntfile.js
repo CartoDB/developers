@@ -1,16 +1,15 @@
-'use strict'
+'use strict';
 //testing deploy
 
 module.exports = function (grunt) {
-  require('time-grunt')(grunt)
+  require('time-grunt')(grunt);
   require('jit-grunt')(grunt, {
     useminPrepare: 'grunt-usemin'
-  })
+  });
 
   var env = grunt.option('target') || 'development';
 
   grunt.initConfig({
-
     /* General config */
     config: require('./grunt-tasks/config'),
 
@@ -20,7 +19,6 @@ module.exports = function (grunt) {
     browserSync: require('./grunt-tasks/main/browserSync'),
 
     clean: {
-
       dist: require('./grunt-tasks/main/clean-dist'),
 
       'cartocolors-postclone': require('./grunt-tasks/styling/cartocolors/clean-postclone'),
@@ -30,6 +28,9 @@ module.exports = function (grunt) {
 
       'cartovl-preclone': require('./grunt-tasks/carto-vl/clean-preclone'),
       'cartovl-postclone': require('./grunt-tasks/carto-vl/clean-postclone'),
+
+      'web-sdk-preclone': require('./grunt-tasks/web-sdk/clean-preclone'),
+      'web-sdk-postclone': require('./grunt-tasks/web-sdk/clean-postclone'),
 
       'cartojs-doc': require('./grunt-tasks/carto-js/clean-doc'),
       'cartojs-postclone': require('./grunt-tasks/carto-js/clean-postclone'),
@@ -101,6 +102,9 @@ module.exports = function (grunt) {
       'cartovl-copy': require('./grunt-tasks/carto-vl/copy'),
       'cartovl-copy-examples': require('./grunt-tasks/carto-vl/copy-examples'),
 
+      'web-sdk-copy': require('./grunt-tasks/web-sdk/copy'),
+      'web-sdk-copy-examples': require('./grunt-tasks/web-sdk/copy-examples'),
+
       'cartojs-maps': require('./grunt-tasks/carto-js/copy-maps'),
       'cartojs-copy': require('./grunt-tasks/carto-js/copy'),
 
@@ -133,7 +137,7 @@ module.exports = function (grunt) {
       'sqlapi-copy': require('./grunt-tasks/sql-api/copy'),
 
       'torquejs-copy': require('./grunt-tasks/torque-js/copy'),
-      'torquejs-copy-examples': require('./grunt-tasks/torque-js/copy-examples'),
+      'torquejs-copy-examples': require('./grunt-tasks/torque-js/copy-examples')
     },
 
     filerev: require('./grunt-tasks/main/filerev'),
@@ -149,7 +153,6 @@ module.exports = function (grunt) {
     sass: require('./grunt-tasks/main/sass'),
 
     shell: {
-
       npm: {
         command: 'npm install'
       },
@@ -159,7 +162,8 @@ module.exports = function (grunt) {
       },
 
       production: {
-        command: 'bundle exec jekyll build --config _config.yml, _config-prod.yml'
+        command:
+          'bundle exec jekyll build --config _config.yml, _config-prod.yml'
       },
 
       'cartocolors-gitclone': require('./grunt-tasks/styling/cartocolors/shell-gitclone'),
@@ -176,6 +180,11 @@ module.exports = function (grunt) {
       'cartovl-gitclone-releases': require('./grunt-tasks/carto-vl/shell-gitclone-releases'),
       'cartovl-doc': require('./grunt-tasks/carto-vl/shell-doc'),
       'cartovl-doc-releases': require('./grunt-tasks/carto-vl/shell-doc-releases'),
+
+      'web-sdk-gitclone': require('./grunt-tasks/web-sdk/shell-gitclone'),
+      'web-sdk-gitclone-releases': require('./grunt-tasks/web-sdk/shell-gitclone-releases'),
+      'web-sdk-doc': require('./grunt-tasks/web-sdk/shell-doc'),
+      'web-sdk-doc-releases': require('./grunt-tasks/web-sdk/shell-doc-releases'),
 
       'cartojs-gitclone': require('./grunt-tasks/carto-js/shell-gitclone'),
       'cartojs-gitcheckout': require('./grunt-tasks/carto-js/shell-gitcheckout'),
@@ -205,7 +214,6 @@ module.exports = function (grunt) {
       'onpremises-private-convertformat': require('./grunt-tasks/on-premises-private/shell-convertformat'),
       'onpremises-private-remove': require('./grunt-tasks/on-premises-private/shell-remove'),
 
-
       'pythonsdk-gitclone': require('./grunt-tasks/python-sdk/shell-gitclone'),
       //     'pythonsdk-convertformat': require('./grunt-tasks/python-sdk/shell-convertformat'),
 
@@ -213,13 +221,17 @@ module.exports = function (grunt) {
 
       'torquejs-gitclone': require('./grunt-tasks/torque-js/shell-gitclone'),
 
-      'turbocarto-gitclone': require('./grunt-tasks/styling/turbocarto/shell-gitclone'),
+      'turbocarto-gitclone': require('./grunt-tasks/styling/turbocarto/shell-gitclone')
     },
 
     'string-replace': {
       'cartovl-guides': require('./grunt-tasks/carto-vl/string-replace-guides'),
       'cartovl-examples': require('./grunt-tasks/carto-vl/string-replace-examples'),
       'cartovl-reference': require('./grunt-tasks/carto-vl/string-replace-reference'),
+
+      'web-sdk-guides': require('./grunt-tasks/web-sdk/string-replace-guides'),
+      'web-sdk-examples': require('./grunt-tasks/web-sdk/string-replace-examples'),
+      'web-sdk-reference': require('./grunt-tasks/web-sdk/string-replace-reference'),
 
       'cartoframes-examples': require('./grunt-tasks/cartoframes/string-replace-examples'),
       'cartoframes-guides': require('./grunt-tasks/cartoframes/string-replace-guides'),
@@ -257,8 +269,14 @@ module.exports = function (grunt) {
     folder_list: require('./grunt-tasks/main/folder_list')
   });
 
-  grunt.registerTask('cartoframes:xslt-transform', require('./grunt-tasks/cartoframes/xslt-transform'));
-  grunt.registerTask('cartoframes:xslt-pretransform', require('./grunt-tasks/cartoframes/xslt-pretransform'));
+  grunt.registerTask(
+    'cartoframes:xslt-transform',
+    require('./grunt-tasks/cartoframes/xslt-transform')
+  );
+  grunt.registerTask(
+    'cartoframes:xslt-pretransform',
+    require('./grunt-tasks/cartoframes/xslt-pretransform')
+  );
 
   /* CARTOFRAMES TASK ROUTINE */
   grunt.registerTask('cartoframesdoc', [
@@ -291,7 +309,22 @@ module.exports = function (grunt) {
     'string-replace:cartovl-examples',
     'copy:cartovl-copy-examples',
     'clean:cartovl-postclone'
-  ])
+  ]);
+
+  /* WEB-SDK TASK ROUTINE */
+  grunt.registerTask('web-sdk-doc', [
+    'clean:web-sdk-preclone',
+    'shell:web-sdk-gitclone',
+    'shell:web-sdk-gitclone-releases',
+    'copy:web-sdk-copy',
+    // 'shell:web-sdk-doc',
+    // 'shell:web-sdk-doc-releases',
+    'string-replace:web-sdk-guides',
+    // 'string-replace:web-sdk-reference',
+    'string-replace:web-sdk-examples',
+    'copy:web-sdk-copy-examples',
+    'clean:web-sdk-postclone'
+  ]);
 
   /* CARTOJS TASK ROUTINE */
   grunt.registerTask('cartojsdoc', [
@@ -304,7 +337,7 @@ module.exports = function (grunt) {
     'string-replace:cartojs-examples',
     'copy:cartojs-maps',
     'clean:cartojs-postclone'
-  ])
+  ]);
 
   /* CARTOJS V3 TASK ROUTINE */
   grunt.registerTask('cartojsv3doc', [
@@ -315,20 +348,17 @@ module.exports = function (grunt) {
     'string-replace:cartojsv3-dist',
     'string-replace:cartojsv3-examples',
     'clean:cartojsv3-postclone'
-  ])
+  ]);
 
   /* CARTOJS ALL VERSIONS */
-  grunt.registerTask('cartojsallldoc', [
-    'cartojsv3doc',
-    'cartojsdoc',
-  ]);
+  grunt.registerTask('cartojsallldoc', ['cartojsv3doc', 'cartojsdoc']);
 
   /* AUTHAPI TASK ROUTINE */
   grunt.registerTask('authapidoc', [
     'clean:authapi-preclone',
     'string-replace:auth-api-reference',
     'copy:authapi-copy'
-  ])
+  ]);
 
   /* DATA SERVICES API TASK ROUTINE */
   grunt.registerTask('dataservicesapidoc', [
@@ -336,7 +366,7 @@ module.exports = function (grunt) {
     'shell:dataservicesapi-gitclone',
     'copy:dataservicesapi-copy',
     'clean:dataservicesapi-postclone'
-  ])
+  ]);
 
   /* DATA OBSERVATORY TASK ROUTINE */
   grunt.registerTask('dataobservatorydoc', [
@@ -344,21 +374,21 @@ module.exports = function (grunt) {
     'shell:dataobservatory-gitclone',
     'copy:dataobservatory-copy',
     'clean:dataobservatory-postclone'
-  ])
+  ]);
 
   /* IMPORT API TASK ROUTINE */
   grunt.registerTask('importapidoc', [
     'clean:importapi-preclone',
     'string-replace:import-api-reference',
     'copy:importapi-copy'
-  ])
+  ]);
 
   /* FEDERATED TABLES API TASK ROUTINE */
   grunt.registerTask('federatedtablesapidoc', [
     'clean:federatedtablesapi-preclone',
     'string-replace:federated-tables-api-reference',
     'copy:federatedtablesapi-copy'
-  ])
+  ]);
 
   /* MAPS API TASK ROUTINE */
   grunt.registerTask('mapsapidoc', [
@@ -367,7 +397,7 @@ module.exports = function (grunt) {
     'string-replace:maps-api-reference',
     'copy:mapsapi-copy',
     'clean:mapsapi-postclone'
-  ])
+  ]);
 
   /* AIRSHIP TASK ROUTINE */
   grunt.registerTask('airshipdoc', [
@@ -378,7 +408,7 @@ module.exports = function (grunt) {
     'string-replace:airship-guides',
     'string-replace:airship-examples',
     'clean:airship-postclone'
-  ])
+  ]);
 
   /* MOBILE SDK TASK ROUTINE */
   grunt.registerTask('mobilesdkdoc', [
@@ -386,7 +416,7 @@ module.exports = function (grunt) {
     'shell:mobilesdk-gitclone',
     'copy:mobilesdk-copy',
     'clean:mobilesdk-postclone'
-  ])
+  ]);
 
   /* ONPREMISES TASK ROUTINE */
   grunt.registerTask('onpremisesdoc', function (target) {
@@ -406,7 +436,7 @@ module.exports = function (grunt) {
         'clean:onpremises-index',
         'clean:onpremises-private-index',
         'clean:onpremises-postclone'
-      ])
+      ]);
     } else {
       grunt.task.run([
         'clean:onpremises-preclone',
@@ -423,9 +453,9 @@ module.exports = function (grunt) {
         'clean:onpremises-index',
         'clean:onpremises-private-index',
         'clean:onpremises-postclone'
-      ])
+      ]);
     }
-  })
+  });
 
   /* PYTHON SDK TASK ROUTINE */
   grunt.registerTask('pythonsdkdoc', [
@@ -433,7 +463,7 @@ module.exports = function (grunt) {
     'shell:pythonsdk-gitclone',
     'copy:pythonsdk-copy',
     'clean:pythonsdk-postclone'
-  ])
+  ]);
 
   /* SQL API TASK ROUTINE */
   grunt.registerTask('sqlapidoc', [
@@ -442,7 +472,7 @@ module.exports = function (grunt) {
     'string-replace:sql-api-reference',
     'copy:sqlapi-copy',
     'clean:sqlapi-postclone'
-  ])
+  ]);
 
   /* STYLING TASK ROUTINE */
   grunt.registerTask('stylingdoc', [
@@ -454,8 +484,8 @@ module.exports = function (grunt) {
     'clean:cartocolors-postclone',
     'shell:turbocarto-gitclone',
     'concat:turbocarto-concat',
-    'clean:turbocarto-postclone',
-  ])
+    'clean:turbocarto-postclone'
+  ]);
 
   /* TORQUEJS TASK ROUTINE */
   grunt.registerTask('torquejsdoc', [
@@ -465,12 +495,12 @@ module.exports = function (grunt) {
     'string-replace:torquejs-examples',
     'copy:torquejs-copy-examples',
     'clean:torquejs-postclone'
-  ])
-
+  ]);
 
   /* DOCUMENTATION IMPORT TASK ROUTINE */
   grunt.registerTask('doc', [
     'cartovldoc',
+    'web-sdk-doc',
     'cartoframesdoc',
     'cartojsallldoc',
     'shell:cartodb-gitclone',
@@ -488,9 +518,8 @@ module.exports = function (grunt) {
     'torquejsdoc',
     'stylingdoc',
     'clean:cartodb-postclone',
-    'folder_list',
-  ])
-
+    'folder_list'
+  ]);
 
   /* DOCUMENTATION MAIN ROUTINE */
   grunt.registerTask('build', [
@@ -507,48 +536,44 @@ module.exports = function (grunt) {
     'uglify',
     'filerev',
     'usemin'
-  ])
+  ]);
 
-  grunt.registerTask('serve', 'start the server and preview your app', function (target) {
-    if (target === 'dist') {
-      return grunt.task.run(['build', 'browserSync:dist'])
-    }
+  grunt.registerTask(
+    'serve',
+    'start the server and preview your app',
+    function (target) {
+      if (target === 'dist') {
+        return grunt.task.run(['build', 'browserSync:dist']);
+      }
 
-    grunt.task.run([
-      'clean:dist',
-      'copy:hangar',
-      'copy:dist',
-      'folder_list',
-      'shell:development',
-      'concurrent:server',
-      'postcss'
-    ])
-
-    if (target !== 'dev') {
       grunt.task.run([
-        'browserSync:livereload',
-        'watch'
-      ])
+        'clean:dist',
+        'copy:hangar',
+        'copy:dist',
+        'folder_list',
+        'shell:development',
+        'concurrent:server',
+        'postcss'
+      ]);
+
+      if (target !== 'dev') {
+        grunt.task.run(['browserSync:livereload', 'watch']);
+      }
     }
-  })
+  );
 
   grunt.registerTask('server', function (target) {
-    grunt.log.warn('The `server` task has been deprecated. Use `grunt serve` to start a server.')
-    grunt.task.run([target ? ('serve:' + target) : 'serve'])
-  })
+    grunt.log.warn(
+      'The `server` task has been deprecated. Use `grunt serve` to start a server.'
+    );
+    grunt.task.run([target ? 'serve:' + target : 'serve']);
+  });
 
+  grunt.registerTask('dev', ['serve:dev']);
 
-  grunt.registerTask('dev', [
-    'serve:dev',
-  ])
-
-  grunt.registerTask('ghpages', [
-    'shell:npm',
-    'build',
-    'gh-pages'
-  ])
+  grunt.registerTask('ghpages', ['shell:npm', 'build', 'gh-pages']);
 
   grunt.loadNpmTasks('grunt-move');
-}
+};
 
 /* End of DOCUMENTATION MAIN ROUTINE */

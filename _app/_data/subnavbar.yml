@@ -21,6 +21,8 @@
       url: /developers/carto-js/
     - name: "CARTO VL"
       url: /developers/carto-vl/
+    - name: 'Web SDK'
+      url: /developers/web-sdk/
     - name: "Airship"
       url: /developers/airship/
     - name: "Python SDK"
