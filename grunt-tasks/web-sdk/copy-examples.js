@@ -16,7 +16,7 @@ var files = [
   {
     expand: true,
     cwd: "<%= config.app %>/web-sdk/_includes/examples",
-    src: "**/*.svg",
+    src: "**/*.png",
     dest: "<%= config.app %>/web-sdk/examples/maps",
   },
 ];
@@ -38,7 +38,7 @@ config["web-sdk"].releases.forEach(function (version) {
     {
       expand: true,
       cwd: "<%= config.app %>/web-sdk/" + version + "/_includes/examples",
-      src: "**/*.svg",
+      src: "**/*.png",
       dest: "<%= config.app %>/web-sdk/" + version + "/examples/maps",
     }
   );
