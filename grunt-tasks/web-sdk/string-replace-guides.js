@@ -30,7 +30,8 @@ module.exports = {
         pattern: /%VERSION%/g,
         replacement: function () {
           var fileName = arguments[3];
-          return utilString.versionFromPath(fileName) || config["web-sdk"].tag;
+          return utilString.versionFromPath(fileName) || 'v' + config["web-sdk"].tag;
+          
         },
       },
       {
