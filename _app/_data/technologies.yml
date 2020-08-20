@@ -43,6 +43,7 @@
   repository: https://github.com/CartoDB/cartoframes/tree/v1.0.4/docs/developer-center
   section: Libraries
   priority: 0
+  changelog: https://github.com/CartoDB/cartoframes/releases/tag/v1.0.4
 -
   parent_slug: cartoframes
   slug: cartoframes/v1.0rc1
@@ -269,6 +270,7 @@
   repository: https://github.com/CartoDB/cartoframes/tree/v0.10.1/docs/developer-center
   section: none
   priority: ""
+  changelog: https://github.com/CartoDB/cartoframes/releases/tag/v0.10.1
 -
   parent_slug: carto-vl
   slug: carto-vl

@@ -43,6 +43,10 @@
 
           {% endif %}
 
+          {% if tech_info.changelog %}
+          <a class="u-lspace--12 u-vspace--4 header-link" href="{{tech_info.changelog}}">View Changelog</a>
+          {% endif %}
+
           {% unless include.tech == 'on-premises' or include.tech == 'on-premises-private' or include.tech == 'fundamentals' or include.tech == 'styling' %}
           <a class="u-lspace--12 desktop u-tspace--4" href="{{tech_info.repository}}">{% include_absolute /img/icon-github.svg %}</a>
           {% endunless %}
