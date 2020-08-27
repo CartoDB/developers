@@ -89,7 +89,26 @@ Any user with feedback about the Developer Center is encouraged to follow these 
 * Once the content is agreed or immediately if this is just a simple fix, the contributor will tag the Github handle for the Developer Center managers [`@CartoDB/dc-managers`](https://github.com/orgs/CartoDB/teams/dc-managers). A member of the group will add herself as a reviewer and perform the final approval or rejection of the Pull Request.
 * If the PR is approved, the member of the Developer Center managers group will execute the merge and branch removal.
 
-## Develop :computer:
+## Clone repository
+
+```
+git clone git@github.com:CartoDB/developers.git
+cd developers
+```
+
+## Develop (docker :package:)
+
+### Requirements
+
+ - [docker](https://www.docker.com/)
+ - [docker-compose](https://docs.docker.com/compose/)
+
+### How to install
+
+ - Execute `docker-compose up`
+ - Grab a coffee, sit back and relax. This will do all the hard work for you but will take a while.
+
+## Develop (native :computer:)
 
 ### Requirements
 
@@ -102,14 +121,6 @@ Full API Reference of CARTO uses [Grunt](http://gruntjs.com/) tasks for developm
 * [Python](https://www.python.org/)
 
 ### How to install
-
-Clone repository
-
-```
-git clone git@github.com:CartoDB/developers.git
-cd developers
-```
-
 
 1. Install [XCode Command Line Tools](https://developer.apple.com/xcode/downloads/)
 
@@ -173,13 +184,43 @@ cd developers
 
 ## Retrieve code documentation
 
-Although still as a project in progress, and thus not finished yet, we fetch code documentation from CARTO.js, and we want to do the same for the rest of the projects. You can fetch that documentation by executing the following command:
+Although still as a project in progress, and thus not finished yet, we fetch code documentation from CARTO.js, and we want to do the same for the rest of the projects.
+
+### Docker installation
+
+You can fetch that documentation by executing the following command:
+
+```
+docker-compose run developers grunt doc
+```
+
+Run the documentation locally:
+
+```
+docker-compose run developers grunt serve
+```
+
+Open a tab in your browser and go to [http://EXTERNAL_ADDRESS:9000/developers/](http://EXTERNAL_ADDRESS:9000/developers), it will track changes to rebuild and reload your browser so you can see your modifications.
+
+To find the correct external address, keep an eye on the console. You will see something like this:
+
+```
+Running "browserSync:livereload" (browserSync) task
+[Browsersync] Access URLs:
+ -----------------------------------
+       Local: http://localhost:9000
+    External: http://172.19.0.2:9000
+```
+
+### Native installation
+
+You can fetch that documentation by executing the following command:
 
 ```
 grunt doc
 ```
 
-### Run locally
+Run the documentation locally:
 
 ```
 grunt serve

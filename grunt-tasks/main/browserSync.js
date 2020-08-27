@@ -21,6 +21,13 @@ module.exports = {
         routes: {
           '/bower_components': './bower_components'
         }
+      },
+      middleware: function (req, res, next) {
+        if (req.url === '/') {
+          res.writeHead(301, { Location: '/developers' });
+          res.end();
+        }
+        return next();
       }
     }
   },

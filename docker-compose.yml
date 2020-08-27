@@ -1,0 +1,13 @@
+version: '3.7'
+
+services:
+  developers:
+    image: carto/developers:0.1
+    build:
+      context: .
+    volumes:
+      - .:/developers/
+      - ~/.ssh:/tmp/.ssh
+    command: /bin/bash
+    ports:
+        - 9000:9000

@@ -7,5 +7,5 @@ config['cartoframes'].releases.forEach(function (version) {
 });
 
 module.exports = {
-	command: 'mkdir cartoframes-docs-repos && cd cartoframes-docs-repos && ' + docs.join(' && ') + ' && cd ..'
+	command: 'mkdir -p cartoframes-docs-repos && cd cartoframes-docs-repos && ' + docs.join(' && ') + ' && cd ..'
 }
