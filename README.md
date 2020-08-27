@@ -195,7 +195,6 @@ docker-compose run developers grunt doc
 ```
 
 **Troubleshooting**
-- You may find problems while connecting to GitHub for some repos (you will be prompted something like `Are you sure you want to continue connecting (yes/no)?`). To fix this you can try fixing the root problem or just comment the lines referring to that project in the `Gruntfile.js` if you don't need to test that repo in particular.
 - You may find problems like `mkdir: cannot create directory ‘cartodb-repo’: File exists`. The solution in this case is easy, just remove the directory (you will need to do `sudo` because the directory is created in the container)
 
 Run the documentation locally:
