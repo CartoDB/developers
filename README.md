@@ -194,9 +194,6 @@ You can fetch that documentation by executing the following command:
 docker-compose run developers grunt doc
 ```
 
-**Troubleshooting**
-- You may find problems like `mkdir: cannot create directory ‘cartodb-repo’: File exists`. The solution in this case is easy, just remove the directory (you will need to do `sudo` because the directory is created in the container)
-
 Run the documentation locally:
 
 ```
