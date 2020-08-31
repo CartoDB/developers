@@ -2,9 +2,9 @@ var config = require('../config');
 var cwd = '';
 
 if (config['cartoframes'].tag) {
-  cwd = 'cartoframes-docs-repos/' + config['cartoframes'].tag + '/docs/developer-center';
+  cwd = 'cartoframes-docs-repos/' + config['cartoframes'].tag + '/docs';
 } else {
-  cwd = 'cartoframes-repo/docs/developer-center';
+  cwd = 'cartoframes-repo/docs';
 }
 
 var files = [{
@@ -29,7 +29,7 @@ var files = [{
     dest: '<%= config.app %>/cartoframes/_includes/examples/imported_content'
   }, {
     expand: true,
-    cwd: cwd + '/img',
+    cwd: cwd + '/guides/img',
     src: '**/*.*',
     dest: '<%= config.app %>/cartoframes/img/'
 }];
@@ -37,27 +37,27 @@ var files = [{
 config['cartoframes'].releases.forEach(function (version) {
   files.push({
     expand: true,
-    cwd: 'cartoframes-docs-repos/' + version + '/docs/developer-center/support',
+    cwd: 'cartoframes-docs-repos/' + version + '/docs/support',
     src: '**/*.md',
     dest: '<%= config.app %>/cartoframes/' + version + '/_includes/support/imported_content/'
   }, {
     expand: true,
-    cwd: 'cartoframes-docs-repos/' + version + '/docs/developer-center/examples',
+    cwd: 'cartoframes-docs-repos/' + version + '/docs/examples',
     src: '**/*.md',
     dest: '<%= config.app %>/cartoframes/' + version + '/_includes/examples/'
   }, {
     expand: true,
-    cwd: 'cartoframes-docs-repos/' + version + '/docs/developer-center/examples',
+    cwd: 'cartoframes-docs-repos/' + version + '/docs/examples',
     src: '**/*.md',
     dest: '<%= config.app %>/cartoframes/' + version + '/_includes/examples/imported_content'
   }, {
     expand: true,
-    cwd: 'cartoframes-docs-repos/' + version + '/docs/developer-center/examples',
+    cwd: 'cartoframes-docs-repos/' + version + '/docs/examples',
     src: '*.json',
     dest: '<%= config.app %>/cartoframes/' + version + '/_data/'
   }, {
     expand: true,
-    cwd: 'cartoframes-docs-repos/' + version + '/docs/developer-center/img',
+    cwd: 'cartoframes-docs-repos/' + version + '/docs/guides/img',
     src: '**/*.*',
     dest: '<%= config.app %>/cartoframes/' + version + '/img/'
   })

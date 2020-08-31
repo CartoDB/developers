@@ -4,11 +4,11 @@ var generateGuides = config['cartoframes']
   .guides_releases
   .map(function (version) {
     var folder = 'cartoframes-docs-repos/' + version;
-    return 'jupyter nbconvert --output-dir="' + folder + '/docs/developer-center/guides" --to markdown ' + folder + '/guides/*.ipynb';
+    return 'jupyter nbconvert --output-dir="' + folder + '/guides" --to markdown ' + folder + '/docs/guides/*.ipynb';
   })
   .join(' && ');
 
-var generateMainGuides = 'jupyter nbconvert --output-dir="cartoframes-repo/docs/developer-center/guides" --to markdown cartoframes-repo/guides/*.ipynb;';
+var generateMainGuides = 'jupyter nbconvert --output-dir="cartoframes-repo/guides" --to markdown cartoframes-repo/docs/guides/*.ipynb;';
 
 module.exports = {
   command:  generateMainGuides + generateGuides
