@@ -69,8 +69,8 @@ module.exports = {
     branch: '',
     cdnURL: 'https://libs.cartocdn.com/web-sdk/%CDN%/index.min.js',
     cdn: '', // 'branches/my-branch-name' | 'v1.2.3' | leave empty
-    tag: '1.0.0-alpha.2', // 'vM.m.p'
-    releases: ['1.0.0-alpha.2']
+    tag: '1.0.0-alpha.3', // 'vM.m.p'
+    releases: ['1.0.0-alpha.3']
   },
   /* airship config */
   'airship': {
@@ -79,8 +79,8 @@ module.exports = {
     path: '/airship',
     data: '/_data',
     branch: 'master',
-    tag: 'v2.4.0',
-    libVersion: 'v2.4.0'
+    tag: 'v2.4.1',
+    libVersion: 'v2.4.1'
   },
   /* data-observatory config */
   'data-observatory': {
