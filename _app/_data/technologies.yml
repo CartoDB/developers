@@ -292,6 +292,7 @@
   section: Libraries
   priority: 3
   beta: true
+  deprecated: true
 -
   parent_slug: carto-js
   slug: carto-js
