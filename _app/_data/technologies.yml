@@ -289,7 +289,7 @@
   examples: true
   examples_tab: true
   repository: https://github.com/CartoDB/web-sdk/tree/1.0.0-alpha.3
-  section: Libraries
+  section: none
   priority: 3
   beta: true
   deprecated: true
