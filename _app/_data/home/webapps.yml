@@ -1,0 +1,21 @@
+-
+  image: '/developers/img/icons/carto-deck-gl.svg'
+  title: 'CARTO for deck.gl'
+  description: 'Build applications using deck.gl advanced framework for data visualization. This is our recommended library.'
+  permalink: '/developers/deckgl/'
+  recommended: true
+-
+  image: '/developers/img/icons/carto-google-maps.svg'
+  title: 'CARTO + Google Maps'
+  description: 'Integrate CARTO layers with Google Maps API and basemaps.'
+  permalink: '/developers/google-maps/'
+-
+  image: '/developers/img/icons/carto-mapbox-gl.svg'
+  title: 'CARTO + Mapbox GL'
+  description: 'Visualize our CARTO layers within your Mapbox GL applications.'
+  permalink: '/developers/mapboxgl/'
+-
+  image: '/developers/img/icons/airship.svg'
+  title: 'Airship'
+  description: 'Build responsive, mobile-first location intelligence apps on the web with our front-end component library.'
+  permalink: '/developers/airship/'
