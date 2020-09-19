@@ -306,19 +306,17 @@
   icon_path: '/img/icons/deck-gl.svg'
   header_title: CARTO for deck.gl
   header_subtitle: Build applications using deck.gl advanced framework for data visualization. This is our recommended library.
-  header_warning: ''
   sub_navbar: true
   overview: true
   guide: true
   support: false
-  reference: false #
-  reference_tab: false #
+  reference_tab: false
   examples: true
   examples_tab: true
   repository: https://github.com/CartoDB/viz-doc/tree/dev-center-integration
   section: none
   priority: 3
-  beta: true
+  beta: false
   deprecated: false
   full_deprecated: false
 -

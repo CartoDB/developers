@@ -193,7 +193,7 @@ module.exports = function (grunt) {
       'web-sdk-doc-releases': require('./grunt-tasks/web-sdk/shell-doc-releases'),
 
       'deck-gl-gitclone': require('./grunt-tasks/deck-gl/shell-gitclone'),
-      'deck-gl-gitclone-releases': require('./grunt-tasks/deck-gl/to-check/shell-gitclone-releases'),
+      'deck-gl-gitclone-releases': require('./grunt-tasks/deck-gl/shell-gitclone-releases'),
       'deck-gl-doc': require('./grunt-tasks/deck-gl/to-check/shell-doc'),
       'deck-gl-doc-releases': require('./grunt-tasks/deck-gl/to-check/shell-doc-releases'),
 
@@ -347,6 +347,7 @@ module.exports = function (grunt) {
     'shell:deck-gl-gitclone',
     'copy:deck-gl-copy',
     'string-replace:deck-gl-guides',
+    // 'string-replace:deck-gl-reference',
     'string-replace:deck-gl-examples',
     'copy:deck-gl-copy-examples'
     // 'clean:deck-gl-postclone'
@@ -525,25 +526,25 @@ module.exports = function (grunt) {
 
   /* DOCUMENTATION IMPORT TASK ROUTINE */
   grunt.registerTask('doc', [
-    'cartovldoc',
-    'web-sdk-doc',
-    // 'deck-gl-doc'
-    'cartoframesdoc',
-    'cartojsallldoc',
-    'shell:cartodb-gitclone',
-    'authapidoc',
-    'dataservicesapidoc',
-    'dataobservatorydoc',
-    'importapidoc',
-    'federatedtablesapidoc',
-    'mapsapidoc',
-    'airshipdoc',
-    'mobilesdkdoc',
+    // 'cartovldoc',
+    // 'web-sdk-doc',
+    'deck-gl-doc',
+    // 'cartoframesdoc',
+    // 'cartojsallldoc',
+    // 'shell:cartodb-gitclone',
+    // 'authapidoc',
+    // 'dataservicesapidoc',
+    // 'dataobservatorydoc',
+    // 'importapidoc',
+    // 'federatedtablesapidoc',
+    // 'mapsapidoc',
+    // 'airshipdoc',
+    // 'mobilesdkdoc',
     // 'onpremisesdoc',
-    'pythonsdkdoc',
-    'sqlapidoc',
-    'torquejsdoc',
-    'stylingdoc',
+    // 'pythonsdkdoc',
+    // 'sqlapidoc',
+    // 'torquejsdoc',
+    // 'stylingdoc',
     'clean:cartodb-postclone',
     'folder_list'
   ]);

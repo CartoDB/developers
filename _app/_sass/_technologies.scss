@@ -1,52 +1,53 @@
 //Colors for sections
 $cartovl-c: #1785fb;
 $web-sdk-c: #1785fb;
-$cartojs-c: #00B9BF;
-$pythonsdk-c: #FF990B;
-$mobilesdk-c: #8264C5;
-$cartoframes-c: #1FAC06;
-$torquejs-c: #D111A7;
-$authapi-c: #67BE57;
-$sqlapi-c: #4A97D0;
-$mapsapi-c: #D5AC3B;
-$importapi-c: #11A2B8;
-$federatedtablesapi-c: #CC7E85;
-$dataservicesapi-c: #A05DA6;
-$onpremise-c: #DB8611;
-$onpremiseprivate-c: #DB8611;
-$dataobservatory-c: #5300CC;
-$airship-c: #2D51E7;
-$fundamentals-c: #1FAC06;
-$styling-c: #1FAC06;
-$docs-grey: #747D82;
+$deck-gl-c: #353535;
+$cartojs-c: #00b9bf;
+$pythonsdk-c: #ff990b;
+$mobilesdk-c: #8264c5;
+$cartoframes-c: #1fac06;
+$torquejs-c: #d111a7;
+$authapi-c: #67be57;
+$sqlapi-c: #4a97d0;
+$mapsapi-c: #d5ac3b;
+$importapi-c: #11a2b8;
+$federatedtablesapi-c: #cc7e85;
+$dataservicesapi-c: #a05da6;
+$onpremise-c: #db8611;
+$onpremiseprivate-c: #db8611;
+$dataobservatory-c: #5300cc;
+$airship-c: #2d51e7;
+$fundamentals-c: #1fac06;
+$styling-c: #1fac06;
+$docs-grey: #747d82;
 
 // Array of colors
 $dc-colors: (
-"carto-vl": $cartovl-c,
-"carto-js": $cartojs-c,
-"web-sdk": $web-sdk-c,
-"python-sdk": $pythonsdk-c,
-"mobile-sdk": $mobilesdk-c,
-"cartoframes": $cartoframes-c,
-"torque-js": $torquejs-c,
-"auth-api": $authapi-c,
-"sql-api":$sqlapi-c,
-"maps-api": $mapsapi-c,
-"import-api": $importapi-c,
-"federated-tables-api": $federatedtablesapi-c,
-"data-services-api": $dataservicesapi-c,
-"on-premises": $onpremise-c,
-"on-premises-private": $onpremiseprivate-c,
-"data-observatory": $dataobservatory-c,
-"airship": $airship-c,
-"fundamentals":  $fundamentals-c,
-"styling": $styling-c,
-"DocsGrey": $docs-grey
+  'carto-vl': $cartovl-c,
+  'carto-js': $cartojs-c,
+  'web-sdk': $web-sdk-c,
+  'deck-gl': $deck-gl-c,
+  'python-sdk': $pythonsdk-c,
+  'mobile-sdk': $mobilesdk-c,
+  'cartoframes': $cartoframes-c,
+  'torque-js': $torquejs-c,
+  'auth-api': $authapi-c,
+  'sql-api': $sqlapi-c,
+  'maps-api': $mapsapi-c,
+  'import-api': $importapi-c,
+  'federated-tables-api': $federatedtablesapi-c,
+  'data-services-api': $dataservicesapi-c,
+  'on-premises': $onpremise-c,
+  'on-premises-private': $onpremiseprivate-c,
+  'data-observatory': $dataobservatory-c,
+  'airship': $airship-c,
+  'fundamentals': $fundamentals-c,
+  'styling': $styling-c,
+  'DocsGrey': $docs-grey
 );
 
 @each $name, $dc-color in $dc-colors {
   .dc-#{$name} {
-
     .is-colored {
       color: #{$dc-color};
     }
@@ -218,7 +219,8 @@ $dc-colors: (
         font-family: $font-family-code;
         font-size: 12px;
 
-        th, td {
+        th,
+        td {
           border: 1px solid #cfcfcf;
           text-align: left;
           padding: 8px;
@@ -319,7 +321,7 @@ $dc-colors: (
     .exception,
     .attribute,
     .class {
-      background-color: #F9F9F9;
+      background-color: #f9f9f9;
       font-size: 14px;
       padding: 16px;
       margin: 16px 0;
@@ -348,7 +350,7 @@ $dc-colors: (
           width: 100%;
           color: transparent;
           background-repeat: no-repeat;
-          content: "down"
+          content: 'down';
         }
       }
 
@@ -359,7 +361,7 @@ $dc-colors: (
           width: 100%;
           color: transparent;
           background-repeat: no-repeat;
-          content: "up"
+          content: 'up';
         }
       }
 
@@ -371,9 +373,10 @@ $dc-colors: (
         font-style: normal;
         font-size: 14px;
         color: #5300cc;
-        background: #F6F2FC;
+        background: #f6f2fc;
         line-height: 14px;
-        font-family: "Overpass Mono", "Helvetica Neue", Helvetica, Arial, sans-serif;
+        font-family: 'Overpass Mono', 'Helvetica Neue', Helvetica, Arial,
+          sans-serif;
       }
 
       em.property {
@@ -462,7 +465,8 @@ $dc-colors: (
       max-height: 450px;
       margin-top: 0;
 
-      th, td {
+      th,
+      td {
         border: 1px solid #cfcfcf;
         text-align: left;
         padding: 8px;

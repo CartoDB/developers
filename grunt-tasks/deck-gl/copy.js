@@ -1,32 +1,12 @@
 var config = require('../config');
 
 var files = [
-  // // reference
+  // reference
   // {
   //   expand: true,
-  //   cwd: "deck-gl-repo/docs/reference",
-  //   src: "**/*.md",
-  //   dest: "<%= config.app %>/deck-gl/_includes/reference/imported_content/",
-  // },
-  // {
-  //   expand: true,
-  //   cwd: "deck-gl-repo/docs/reference",
-  //   src: "**/*.yaml",
-  //   dest: "<%= config.app %>/deck-gl/reference/",
-  // },
-  // // support
-  // {
-  //   expand: true,
-  //   cwd: "deck-gl-repo/docs/support",
-  //   src: "**/*.md",
-  //   dest: "<%= config.app %>/deck-gl/_includes/support/imported_content/",
-  // },
-  // // media
-  // {
-  //   expand: true,
-  //   cwd: "deck-gl-repo/docs/media",
-  //   src: "**/*.*",
-  //   dest: "<%= config.app %>/deck-gl/img/",
+  //   cwd: 'deck-gl-repo/deck.gl/docs/reference',
+  //   src: '**/*.md',
+  //   dest: '<%= config.app %>/deck-gl/_includes/reference/imported_content/'
   // },
   // examples
   {
@@ -57,39 +37,39 @@ var files = [
 
 config['deck-gl'].releases.forEach(function (version) {
   files.push(
-    // // reference
-    // {
-    //   expand: true,
-    //   cwd: 'deck-gl-repos/' + version + '/docs/reference',
-    //   src: '**/*.md',
-    //   dest:
-    //     '<%= config.app %>/deck-gl/' +
-    //     version +
-    //     '/_includes/reference/imported_content/'
-    // },
-    // {
-    //   expand: true,
-    //   cwd: 'deck-gl-repos/' + version + '/docs/reference',
-    //   src: '**/*.yaml',
-    //   dest: '<%= config.app %>/deck-gl/' + version + '/reference/'
-    // },
-    // // support
-    // {
-    //   expand: true,
-    //   cwd: 'deck-gl-repos/' + version + '/docs/support',
-    //   src: '**/*.md',
-    //   dest:
-    //     '<%= config.app %>/deck-gl/' +
-    //     version +
-    //     '/_includes/support/imported_content/'
-    // },
-    // // media
-    // {
-    //   expand: true,
-    //   cwd: 'deck-gl-repos/' + version + '/docs/media',
-    //   src: '**/*.*',
-    //   dest: '<%= config.app %>/deck-gl/' + version + '/img/'
-    // },
+    // reference
+    {
+      expand: true,
+      cwd: 'deck-gl-repos/' + version + '/deck.gl/docs/reference',
+      src: '**/*.md',
+      dest:
+        '<%= config.app %>/deck-gl/' +
+        version +
+        '/_includes/reference/imported_content/'
+    },
+    {
+      expand: true,
+      cwd: 'deck-gl-repos/' + version + '/deck.gl/docs/reference',
+      src: '**/*.yaml',
+      dest: '<%= config.app %>/deck-gl/' + version + '/reference/'
+    },
+    // support
+    {
+      expand: true,
+      cwd: 'deck-gl-repos/' + version + '/deck.gl/docs/support',
+      src: '**/*.md',
+      dest:
+        '<%= config.app %>/deck-gl/' +
+        version +
+        '/_includes/support/imported_content/'
+    },
+    // media
+    {
+      expand: true,
+      cwd: 'deck-gl-repos/' + version + '/deck.gl/docs/media',
+      src: '**/*.*',
+      dest: '<%= config.app %>/deck-gl/' + version + '/img/'
+    },
     // examples
     {
       expand: true,

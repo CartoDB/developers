@@ -1,7 +1,7 @@
 /**
  * Get all the deck-gl releases
  */
-var config = require('../../config');
+var config = require('../config');
 var MAIN_DIR = 'deck-gl-repos';
 var TAG_API_URL = 'https://api.github.com/repos/CartoDB/viz-doc/tarball/$tag';
 var REPO_DIR_NAME = '$tag';
