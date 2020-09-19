@@ -295,6 +295,33 @@
   deprecated: true
   full_deprecated: true
 -
+  parent_slug: deck-gl
+  slug: deck-gl
+  parent_root: true
+  versions: false
+  version: ''
+  overview_name: CARTO for deck.gl
+  overview_text:
+    - You can build your own web application using deck.gl & CARTO module for deck.gl. You will have the power of CARTO backend and the best vector rendering options.
+  icon_path: '/img/icons/deck-gl.svg'
+  header_title: CARTO for deck.gl
+  header_subtitle: Build applications using deck.gl advanced framework for data visualization. This is our recommended library.
+  header_warning: ''
+  sub_navbar: true
+  overview: true
+  guide: true
+  support: false
+  reference: false #
+  reference_tab: false #
+  examples: true
+  examples_tab: true
+  repository: https://github.com/CartoDB/viz-doc/tree/dev-center-integration
+  section: none
+  priority: 3
+  beta: true
+  deprecated: false
+  full_deprecated: false
+-
   parent_slug: carto-js
   slug: carto-js
   versions: true

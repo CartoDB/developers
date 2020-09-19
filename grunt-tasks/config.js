@@ -34,7 +34,7 @@ module.exports = {
     version: '' // empty if current
   },
   /* cartoframes config */
-  'cartoframes': {
+  cartoframes: {
     repo: 'git://github.com/CartoDB/cartoframes.git',
     repo_versions: 'https://api.github.com/repos/CartoDB/cartoframes/tarball',
     docs_path: '/cartoframes-docs',
@@ -58,7 +58,16 @@ module.exports = {
     cdnURL: 'https://libs.cartocdn.com/carto-vl/%CDN%/carto-vl.min.js',
     cdn: '', // 'branches/my-branch-name' | 'v1.2.3' | leave empty
     tag: 'v1.4.4', // 'vM.m.p'
-    releases: ['v1.4.4', 'v1.3.1', 'v1.2.6', 'v1.1.1', 'v1.0.0', 'v0.10.0', 'v0.9.1', 'v0.8.0']
+    releases: [
+      'v1.4.4',
+      'v1.3.1',
+      'v1.2.6',
+      'v1.1.1',
+      'v1.0.0',
+      'v0.10.0',
+      'v0.9.1',
+      'v0.8.0'
+    ]
   },
   /* web-sdk config */
   'web-sdk': {
@@ -72,8 +81,18 @@ module.exports = {
     tag: '1.0.0-alpha.3', // 'vM.m.p'
     releases: ['1.0.0-alpha.3']
   },
+  /* deck-gl config */
+  'deck-gl': {
+    repo: 'git://github.com/CartoDB/viz-doc.git',
+    folder: 'deck-gl',
+    path: '/deck-gl',
+    data: '/_data',
+    branch: 'dev-center-integration',
+    tag: '', // 'vM.m.p'
+    releases: []
+  },
   /* airship config */
-  'airship': {
+  airship: {
     repo: 'git://github.com/CartoDB/airship.git',
     folder: 'airship',
     path: '/airship',
@@ -192,7 +211,7 @@ module.exports = {
     version: '' // empty if current
   },
   /* STYLING */
-  'cartocss': {
+  cartocss: {
     repo: 'git://github.com/CartoDB/cartodb.git',
     folder: 'styling',
     path: '/styling',
@@ -200,7 +219,7 @@ module.exports = {
     branch: 'master',
     version: '' // empty if current
   },
-  'turbocarto': {
+  turbocarto: {
     repo: 'git@github.com:CartoDB/turbo-carto.git',
     folder: 'styling',
     path: '/styling',
@@ -208,7 +227,7 @@ module.exports = {
     branch: 'master',
     version: '' // empty if current
   },
-  'cartocolors': {
+  cartocolors: {
     repo: 'https://github.com/CartoDB/CartoColor.wiki.git',
     folder: 'styling',
     path: '/styling',
@@ -216,7 +235,7 @@ module.exports = {
     branch: '',
     version: '' // empty if current
   },
-  'redoc': {
+  redoc: {
     branch: 'custom-carto'
   }
-}
+};

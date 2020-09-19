@@ -19,6 +19,11 @@
   description: Integrate vector tile maps and location data into your web applications and websites.
   permalink: '/developers/carto-vl/'
 -
+  image: '/developers/img/icons/deck-gl.svg'
+  title: CARTO for deck.gl
+  description: Build applications using deck.gl advanced framework for data visualization. This is our recommended library.
+  permalink: '/developers/deck-gl/'
+-
   image: '/developers/img/icons/python-sdk.svg'
   title: Python SDK
   description: Import datasets into CARTO, run SQL queries and much more with this Python library.
