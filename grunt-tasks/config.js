@@ -87,7 +87,7 @@ module.exports = {
     folder: 'deck-gl',
     path: '/deck-gl',
     data: '/_data',
-    branch: 'dev-center-integration',
+    branch: 'master',
     tag: '', // 'vM.m.p'
     releases: []
   },

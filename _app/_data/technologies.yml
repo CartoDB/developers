@@ -314,7 +314,7 @@
   reference_skip_at_overview: true
   examples: true
   examples_tab: true
-  repository: https://github.com/CartoDB/viz-doc/tree/dev-center-integration
+  repository: https://github.com/CartoDB/viz-doc/tree/master
   section: none
   priority: 3
   beta: false
