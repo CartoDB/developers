@@ -2,12 +2,18 @@ var config = require('../config');
 
 var files = [
   // reference
-  // {
-  //   expand: true,
-  //   cwd: 'deck-gl-repo/deck.gl/docs/reference',
-  //   src: '**/*.md',
-  //   dest: '<%= config.app %>/deck-gl/_includes/reference/imported_content/'
-  // },
+  {
+    expand: true,
+    cwd: 'deck-gl-repo/deck.gl/docs/reference',
+    src: '**/*.md',
+    dest: '<%= config.app %>/deck-gl/_includes/reference/imported_content/'
+  },
+  {
+    expand: true,
+    cwd: 'deck-gl-repo/deck.gl/docs/reference',
+    src: '**/*.yaml',
+    dest: '<%= config.app %>/deck-gl/reference/'
+  },
   // examples
   {
     expand: true,

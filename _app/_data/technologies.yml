@@ -310,7 +310,8 @@
   overview: true
   guide: true
   support: false
-  reference_tab: false
+  reference_tab: true
+  reference_skip_at_overview: true
   examples: true
   examples_tab: true
   repository: https://github.com/CartoDB/viz-doc/tree/dev-center-integration
