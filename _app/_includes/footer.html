@@ -1,17 +1,26 @@
 <section class="is-BorderTop">
     <footer class="Footer-container u-vspace--48">
         <div class="grid Footer mobile--flex container">
-            <div class="grid-cell grid-cell--col12 u-vspace--8">
-                <p class="title is-small"><a class="FooterLink js-Action--Footerlinks text is-small" href="{{site.baseurl}}/">Developers</a></p>
-            </div>
+            <ul class="grid-cell grid-cell--col6 u-vspace--8">
+                <li class="u-vspace--8 title is-small">Support</li>
+                {%for elem in site.data._data.footer.support%}
+                    <li class="u-vspace--4"><a class="footer-link js-Action--Footerlinks text is-small" href="{{elem.url}}">{{elem.name}}</a></li>
+                {%endfor%}
+            </ul>
 
-            <div class="grid-cell grid-cell--col12 u-tspace--32 u-vspace--8">
-                    <p class="title is-small"><a class="FooterLink js-Action--Footerlinks text is-small" href="https://carto.com/products/">Products</a></p>
-            </div>
+            <ul class="grid-cell grid-cell--col6 u-vspace--8">
+                <li class="u-vspace--8 title is-small">Products</li>
+                {%for elem in site.data._data.footer.products%}
+                    <li class="u-vspace--4"><a class="footer-link js-Action--Footerlinks text is-small" href="{{elem.url}}">{{elem.name}}</a></li>
+                {%endfor%}
+            </ul>
 
-            <div class="grid-cell grid-cell--col12 u-tspace--32 u-vspace--8 ">
-                    <p class="title is-small"><a class="FooterLink js-Action--Footerlinks text is-small" href="https://carto.com/team/">About Us</a></p>
-            </div>
+            <ul class="grid-cell grid-cell--col6 u-tspace--32 u-vspace--8">
+                <li class="u-vspace--8 title is-small">Resources</li>
+                {%for elem in site.data._data.footer.resources%}
+                    <li class="u-vspace--4"><a class="footer-link js-Action--Footerlinks text is-small" href="{{elem.url}}">{{elem.name}}</a></li>
+                {%endfor%}
+            </ul>
         </div>
         <div class="grid Footer desktop--flex container">
             <div class="Footer-logo grid-cell grid-cell--col6 grid-cell--col3--tablet">
@@ -19,43 +28,24 @@
             </div>
 
             <ul class="grid-cell grid-cell--col2 grid-cell--col3--tablet">
-                <li class="FooterElement title is-small">Developers</li>
-                <li class="FooterElement"><a class="FooterLink js-Action--Footerlinks text is-small" href="{{site.baseurl}}/fundamentals/">Fundamentals</a></li>
-                <li class="FooterElement"><a class="FooterLink js-Action--Footerlinks text is-small" href="{{site.baseurl}}/carto-js/">CARTO.js</a></li>
-                <li class="FooterElement"><a class="FooterLink js-Action--Footerlinks text is-small" href="{{site.baseurl}}/carto-vl/">CARTO VL</a></li>
-                <li class="FooterElement"><a class="FooterLink js-Action--Footerlinks text is-small" href="{{site.baseurl}}/web-sdk/">Web SDK</a></li>
-                <li class="FooterElement"><a class="FooterLink js-Action--Footerlinks text is-small" href="{{site.baseurl}}/cartoframes/">CARTOframes</a></li>
-                <li class="FooterElement"><a class="FooterLink js-Action--Footerlinks text is-small" href="{{site.baseurl}}/python-sdk/">Python SDK</a></li>
-                <li class="FooterElement"><a class="FooterLink js-Action--Footerlinks text is-small" href="{{site.baseurl}}/auth-api/">Auth API</a></li>
-                <li class="FooterElement"><a class="FooterLink js-Action--Footerlinks text is-small" href="{{site.baseurl}}/sql-api/">SQL API</a></li>
-                <li class="FooterElement"><a class="FooterLink js-Action--Footerlinks text is-small" href="{{site.baseurl}}/maps-api/">Maps API</a></li>
-                <li class="FooterElement"><a class="FooterLink js-Action--Footerlinks text is-small" href="{{site.baseurl}}/import-api/">Import API</a></li>
-                <li class="FooterElement"><a class="FooterLink js-Action--Footerlinks text is-small" href="{{site.baseurl}}/federated-tables-api/">Federated Tables API</a></li>
-                <li class="FooterElement"><a class="FooterLink js-Action--Footerlinks text is-small" href="{{site.baseurl}}/on-premises/">On-Premises</a></li>
-                <li class="FooterElement"><a class="FooterLink js-Action--Footerlinks text is-small" href="{{site.baseurl}}/data-observatory/">Data Observatory</a></li>
+                <li class="u-vspace--8 title is-small">Support</li>
+                {%for elem in site.data._data.footer.support%}
+                    <li class="u-vspace--4"><a class="footer-link js-Action--Footerlinks text is-small" href="{{elem.url}}">{{elem.name}}</a></li>
+                {%endfor%}
             </ul>
 
             <ul class="grid-cell grid-cell--col2 grid-cell--col3--tablet">
-                <li class="FooterElement title is-small">Products</li>
-                <li class="FooterElement"><a href="/builder/" class="FooterLink js-Action--Footerlinks text is-small">Builder</a></li>
-                <li class="FooterElement"><a href="/engine/" class="FooterLink js-Action--Footerlinks text is-small">Engine</a></li>
-                <li class="FooterElement"><a href="/engine/mobile/" class="FooterLink js-Action--Footerlinks text is-small">Mobile</a></li>
-                <li class="FooterElement"><a href="/location-data-services/" class="FooterLink js-Action--Footerlinks text is-small">Location Data Services</a></li>
-                <li class="FooterElement"><a href="/data-observatory/" class="FooterLink js-Action--Footerlinks text is-small">Data Observatory</a></li>
-                <li class="FooterElement"><a href="/integrations/" class="FooterLink js-Action--Footerlinks text is-small">Integrations</a></li>
-                <li class="FooterElement"><a href="/attribution/" class="FooterLink js-Action--Footerlinks text is-small">Attributions</a></li> <li class="FooterElement"><a href="/pricing/" class="FooterLink js-Action--Footerlinks text is-small">Pricing</a></li>
+                <li class="u-vspace--8 title is-small">Products</li>
+                {%for elem in site.data._data.footer.products%}
+                    <li class="u-vspace--4"><a href="{{elem.url}}" class="footer-link js-Action--Footerlinks text is-small">{{elem.name}}</a></li>
+                {%endfor%}
             </ul>
 
             <ul class="grid-cell grid-cell--col2 grid-cell--col3--tablet">
-                <li class="FooterElement title is-small">About Us</li>
-                <li class="FooterElement"><a href="/team/" class="FooterLink js-Action--Footerlinks text is-small">Team</a></li>
-                <li class="FooterElement"><a href="/careers/" class="FooterLink js-Action--Footerlinks text is-small">Careers</a></li>
-                <li class="FooterElement"><a href="/press/" class="FooterLink js-Action--Footerlinks text is-small">Press</a></li>
-                <li class="FooterElement"><a href="/partners/" class="FooterLink js-Action--Footerlinks text is-small">Partners</a></li>
-                <li class="FooterElement"><a href="/contributions/" class="FooterLink js-Action--Footerlinks text is-small">Contributions</a></li>
-                <li class="FooterElement"><a href="/request-live-demo/" class="FooterLink js-Action--Footerlinks text is-small">Request a Live Demo</a></li>
-                <li class="FooterElement"><a href="/legal/" class="FooterLink js-Action--Footerlinks text is-small">Terms of Service</a></li>
-                <li class="FooterElement"><a href="/privacy/" class="FooterLink js-Action--Footerlinks text is-small">Privacy Policy</a></li>
+                <li class="u-vspace--8 title is-small">Resources</li>
+                {%for elem in site.data._data.footer.resources%}
+                    <li class="u-vspace--4"><a href="{{elem.url}}" class="footer-link js-Action--Footerlinks text is-small">{{elem.name}}</a></li>
+                {%endfor%}
             </ul>
         </div>
     </footer>

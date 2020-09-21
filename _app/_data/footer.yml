@@ -1,0 +1,50 @@
+support:
+  -
+    name: "Help"
+    url: "/help/"
+  -
+    name: "Stackoverflow"
+    url: ""
+  -
+    name: "Github"
+    url: "https://github.com/cartodb/"
+  -
+    name: "Contribute"
+    url: "https://carto.com/contributions/"
+  -
+    name: "Send Feedback"
+    url: ""
+
+products:
+  -
+    name: "Builder"
+    url: "https://carto.com/builder/"
+  -
+    name: "Location Data Services"
+    url: "https://carto.com/location-data-services/"
+  -
+    name: "Data Observatory"
+    url: "https://carto.com/spatial-data-catalog/"
+  -
+    name: "Integrations"
+    url: "https://carto.com/connect/"
+  -
+    name: "Attributions"
+    url: "https://carto.com/attribution/"
+  -
+    name: "Pricing"
+    url: "https://carto.com/pricing/"
+
+resources:
+  -
+    name: "Webinars"
+    url: "https://carto.com/webinars/"
+  -
+    name: "Customer Stories"
+    url: "https://carto.com/customer-stories/"
+  -
+    name: "Blog"
+    url: "https://carto.com/blog/"
+  -
+    name: "Source Code"
+    url: "https://github.com/CartoDB/cartodb"
