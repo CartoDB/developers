@@ -61,6 +61,7 @@ $dc-colors: (
     section {
       a {
         color: #{$dc-color};
+        text-decoration: underline;
       }
 
       .buttonLink svg path {
