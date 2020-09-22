@@ -1,34 +1,27 @@
-- name: "Developers"
-  isLink: true
-  url: /developers/
 - name: Fundamentals
   dropdownElements:
     - name: "Getting started"
       url: /developers/fundamentals/getting-started/
-    - name: "Components"
-      url: /developers/fundamentals/components/
     - name: "Authorization"
       url: /developers/fundamentals/authorization/
-    - name: "OAuth apps"
-      url: /developers/fundamentals/oauth-apps/
-    - name: "Flavors"
-      url: /developers/fundamentals/flavors/
     - name: "Limits"
       url: /developers/fundamentals/limits/
-- name: Libraries
+- name: Web App Development
   dropdownElements:
-    - name: "CARTO.js"
-      url: /developers/carto-js/
-    - name: "CARTO VL"
-      url: /developers/carto-vl/
+    - name: "CARTO for Deck.GL"
+      url: /developers/deck-gl/
+    - name: "CARTO + Google Maps"
+      url: /developers/carto-google-maps/
+    - name: "CARTO + Mapbox GL"
+      url: /developers/carto-mapbox/
     - name: "Airship"
       url: /developers/airship/
+- name: Libraries
+  dropdownElements:
     - name: "Python SDK"
       url: /developers/python-sdk/
     - name: "CARTOframes"
       url: /developers/cartoframes/
-    - name: "Torque.js"
-      url: /developers/torque-js/
     - name: "Mobile SDK"
       url: /developers/mobile-sdk/
 - name: APIs
@@ -45,11 +38,18 @@
       url: /developers/maps-api/
     - name: "Federated Tables API"
       url: /developers/federated-tables-api/
-- name: Others
+- name: Previous
   dropdownElements:
-    - name: "Data Observatory"
-      url: /developers/data-observatory/
-    - name: "Styling"
-      url: /developers/styling/
-    - name: "On-Premises"
-      url: /developers/on-premises/
+    - name: "CARTO.js"
+      url: /developers/carto-js/
+    - name: "CARTO VL"
+      url: /developers/carto-vl/
+    - name: "Torque.js"
+      url: /developers/torque-js/
+    - name: "CartoCSS"
+      url: /developers/styling/cartocss/
+    - name: "TurboCARTO"
+      url: /developers/styling/turbocarto/
+- name: "Support"
+  isLink: true
+  url: /
