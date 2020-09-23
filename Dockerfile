@@ -27,6 +27,7 @@ ENV LC_ALL=en_US.UTF-8
 COPY Gemfile* /developers/
 WORKDIR /developers
 
+RUN python3.7 -m pip install 'nbconvert<6'
 RUN python3.7 -m pip install notebook
 
 # Install Grunt and the Grunt CLI
