@@ -7,13 +7,14 @@
     - name: "Limits"
       url: /developers/fundamentals/limits/
 - name: Web App Development
+  shortName: Web Apps
   dropdownElements:
     - name: "CARTO for Deck.GL"
       url: /developers/deck-gl/
     - name: "CARTO + Google Maps"
-      url: /developers/carto-google-maps/
+      url: /developers/gmaps/
     - name: "CARTO + Mapbox GL"
-      url: /developers/carto-mapbox/
+      url: /developers/mapbox/
     - name: "Airship"
       url: /developers/airship/
 - name: Libraries
@@ -39,6 +40,7 @@
     - name: "Federated Tables API"
       url: /developers/federated-tables-api/
 - name: Previous
+  hideNavbar: true
   dropdownElements:
     - name: "CARTO.js"
       url: /developers/carto-js/
@@ -50,6 +52,3 @@
       url: /developers/styling/cartocss/
     - name: "TurboCARTO"
       url: /developers/styling/turbocarto/
-- name: "Support"
-  isLink: true
-  url: /
