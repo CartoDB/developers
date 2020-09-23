@@ -24,6 +24,16 @@
   description: Build applications using deck.gl advanced framework for data visualization. This is our recommended library.
   permalink: '/developers/deck-gl/'
 -
+  image: '/developers/img/icons/gmaps.svg'
+  title: CARTO + Google Maps
+  description: Integrate CARTO layers with Google Maps API and basemaps.
+  permalink: '/developers/gmaps/'
+-
+  image: '/developers/img/icons/mapbox.svg'
+  title: CARTO + Mapbox GL
+  description: Visualize our CARTO layers within your Mapbox GL applications.
+  permalink: '/developers/mapbox/'
+-
   image: '/developers/img/icons/python-sdk.svg'
   title: Python SDK
   description: Import datasets into CARTO, run SQL queries and much more with this Python library.

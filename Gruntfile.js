@@ -35,6 +35,12 @@ module.exports = function (grunt) {
       'deck-gl-preclone': require('./grunt-tasks/deck-gl/clean-preclone'),
       'deck-gl-postclone': require('./grunt-tasks/deck-gl/clean-postclone'),
 
+      'gmaps-preclone': require('./grunt-tasks/gmaps/clean-preclone'),
+      'gmaps-postclone': require('./grunt-tasks/gmaps/clean-postclone'),
+
+      'mapbox-preclone': require('./grunt-tasks/mapbox/clean-preclone'),
+      'mapbox-postclone': require('./grunt-tasks/mapbox/clean-postclone'),
+
       'cartojs-doc': require('./grunt-tasks/carto-js/clean-doc'),
       'cartojs-postclone': require('./grunt-tasks/carto-js/clean-postclone'),
 
@@ -110,6 +116,12 @@ module.exports = function (grunt) {
 
       'deck-gl-copy': require('./grunt-tasks/deck-gl/copy'),
       'deck-gl-copy-examples': require('./grunt-tasks/deck-gl/copy-examples'),
+
+      'gmaps-copy': require('./grunt-tasks/gmaps/copy'),
+      'gmaps-copy-examples': require('./grunt-tasks/gmaps/copy-examples'),
+
+      'mapbox-copy': require('./grunt-tasks/mapbox/copy'),
+      'mapbox-copy-examples': require('./grunt-tasks/mapbox/copy-examples'),
 
       'cartojs-maps': require('./grunt-tasks/carto-js/copy-maps'),
       'cartojs-copy': require('./grunt-tasks/carto-js/copy'),
@@ -197,6 +209,10 @@ module.exports = function (grunt) {
       'deck-gl-doc': require('./grunt-tasks/deck-gl/to-check/shell-doc'),
       'deck-gl-doc-releases': require('./grunt-tasks/deck-gl/to-check/shell-doc-releases'),
 
+      'gmaps-gitclone': require('./grunt-tasks/gmaps/shell-gitclone'),
+
+      'mapbox-gitclone': require('./grunt-tasks/mapbox/shell-gitclone'),
+
       'cartojs-gitclone': require('./grunt-tasks/carto-js/shell-gitclone'),
       'cartojs-gitcheckout': require('./grunt-tasks/carto-js/shell-gitcheckout'),
       'cartojs-doc': require('./grunt-tasks/carto-js/shell-doc'),
@@ -247,6 +263,10 @@ module.exports = function (grunt) {
       'deck-gl-guides': require('./grunt-tasks/deck-gl/string-replace-guides'),
       'deck-gl-examples': require('./grunt-tasks/deck-gl/string-replace-examples'),
       'deck-gl-reference': require('./grunt-tasks/deck-gl/string-replace-reference'),
+
+      'gmaps-examples': require('./grunt-tasks/gmaps/string-replace-examples'),
+
+      'mapbox-examples': require('./grunt-tasks/mapbox/string-replace-examples'),
 
       'cartoframes-examples': require('./grunt-tasks/cartoframes/string-replace-examples'),
       'cartoframes-guides': require('./grunt-tasks/cartoframes/string-replace-guides'),
@@ -351,6 +371,26 @@ module.exports = function (grunt) {
     'string-replace:deck-gl-examples',
     'copy:deck-gl-copy-examples'
     // 'clean:deck-gl-postclone'
+  ]);
+
+  /* GOOGLE-MAPS TASK ROUTINE */
+  grunt.registerTask('gmaps-doc', [
+    'clean:gmaps-preclone',
+    'shell:gmaps-gitclone',
+    'copy:gmaps-copy',
+    'string-replace:gmaps-examples',
+    'copy:gmaps-copy-examples'
+    // 'clean:gmaps-postclone'
+  ]);
+
+  /* MAPBOX TASK ROUTINE */
+  grunt.registerTask('mapbox-doc', [
+    'clean:mapbox-preclone',
+    'shell:mapbox-gitclone',
+    'copy:mapbox-copy',
+    'string-replace:mapbox-examples',
+    'copy:mapbox-copy-examples'
+    // 'clean:mapbox-postclone'
   ]);
 
   /* CARTOJS TASK ROUTINE */
@@ -529,6 +569,8 @@ module.exports = function (grunt) {
     'cartovldoc',
     'web-sdk-doc',
     'deck-gl-doc',
+    'gmaps-doc',
+    'mapbox-doc',
     'cartoframesdoc',
     'cartojsallldoc',
     'shell:cartodb-gitclone',

@@ -321,6 +321,58 @@
   deprecated: false
   full_deprecated: false
 -
+  parent_slug: gmaps
+  slug: gmaps
+  parent_root: true
+  versions: false
+  version: ''
+  overview_name: CARTO + Google Maps
+  overview_text:
+    - Integrate interactive maps and location data into your web applications and websites.
+  icon_path: '/img/icons/gmaps.svg'
+  header_title: CARTO + Google Maps
+  header_subtitle: Build applications using CARTO & Google Maps.
+  sub_navbar: true
+  overview: true
+  guide: false
+  support: false
+  reference_tab: false
+  reference_skip_at_overview: true
+  examples: true
+  examples_tab: true
+  repository: https://github.com/CartoDB/viz-doc/tree/master
+  section: none
+  priority: 3
+  beta: false
+  deprecated: false
+  full_deprecated: false
+-
+  parent_slug: mapbox
+  slug: mapbox
+  parent_root: true
+  versions: false
+  version: ''
+  overview_name: CARTO + Mapbox GL
+  overview_text:
+    - Integrate interactive maps and location data into your web applications and websites.
+  icon_path: '/img/icons/mapbox.svg'
+  header_title: CARTO + Mapbox GL
+  header_subtitle: Build applications using CARTO & Mapbox GL.
+  sub_navbar: true
+  overview: true
+  guide: false
+  support: false
+  reference_tab: false
+  reference_skip_at_overview: true
+  examples: true
+  examples_tab: true
+  repository: https://github.com/CartoDB/viz-doc/tree/master
+  section: none
+  priority: 3
+  beta: false
+  deprecated: false
+  full_deprecated: false
+-
   parent_slug: carto-js
   slug: carto-js
   versions: true
