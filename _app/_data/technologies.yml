@@ -328,7 +328,7 @@
   version: ''
   overview_name: CARTO + Google Maps
   overview_text:
-    - Integrate interactive maps and location data into your web applications and websites.
+    - You can use CARTO with the Google Maps API by taking advantage of its support for deck.gl overlays. You just need to instantiate the map, create the GoogleMapsOverlay layer and then add it to the map by calling the setMap method on the layer.
   icon_path: '/img/icons/gmaps.svg'
   header_title: CARTO + Google Maps
   header_subtitle: Build applications using CARTO & Google Maps.
@@ -354,7 +354,7 @@
   version: ''
   overview_name: CARTO + Mapbox GL
   overview_text:
-    - Integrate interactive maps and location data into your web applications and websites.
+    - You can use CARTO with the Mapbox GL JS library by directly using the vector tiles generated from our Maps API as a new layer.
   icon_path: '/img/icons/mapbox.svg'
   header_title: CARTO + Mapbox GL
   header_subtitle: Build applications using CARTO & Mapbox GL.
