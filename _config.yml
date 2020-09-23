@@ -6,9 +6,9 @@ destination: '_site/developers'
 title: 'Documentation — CARTO'
 description: >
   Documentation - CARTO
-baseurl: "/developers"
-url: "https://carto.com"
-ghpages: "https://cartodb.github.io/developers"
+baseurl: '/developers'
+url: 'https://carto.com'
+ghpages: 'https://cartodb.github.io/developers'
 
 # Build settings
 markdown: kramdown
@@ -16,7 +16,7 @@ encoding: utf-8
 highlighter: rouge
 
 kramdown:
-  input:          GFM
+  input: GFM
   # https://github.com/jekyll/jekyll/pull/4090
   syntax_highlighter: rouge
 
@@ -60,6 +60,9 @@ sqlapi_docs: /developers/sql-api
 torque_docs: '/developers/torque-js'
 cartovl_docs: '/developers/carto-vl'
 web-sdk_docs: '/developers/web-sdk'
+deck-gl_docs: '/developers/deck-gl'
+gmaps_docs: '/developers/gmaps'
+mapbox_docs: '/developers/mapbox'
 cartoframes_docs: '/developers/cartoframes'
 styling_cartocss: '/developers/styling/cartocss'
 styling_turbocarto: '/developers/styling/turbocarto'

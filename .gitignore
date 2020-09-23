@@ -60,3 +60,7 @@ _app/*/*/examples/maps/
 _app/sql-api/reference/swagger.yaml
 _app/on-premises-private/guides/img/*
 _app/airship/reference/imported_content/*
+cartoframes-repo/
+cartoframes-repos/
+deck-gl-repo/
+test-*.tar.gz
