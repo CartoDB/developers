@@ -352,10 +352,7 @@ module.exports = function (grunt) {
     'shell:web-sdk-gitclone',
     'shell:web-sdk-gitclone-releases',
     'copy:web-sdk-copy',
-    // 'shell:web-sdk-doc',
-    // 'shell:web-sdk-doc-releases',
     'string-replace:web-sdk-guides',
-    // 'string-replace:web-sdk-reference',
     'string-replace:web-sdk-examples',
     'copy:web-sdk-copy-examples',
     'clean:web-sdk-postclone'
@@ -367,10 +364,9 @@ module.exports = function (grunt) {
     'shell:deck-gl-gitclone',
     'copy:deck-gl-copy',
     'string-replace:deck-gl-guides',
-    // 'string-replace:deck-gl-reference',
     'string-replace:deck-gl-examples',
-    'copy:deck-gl-copy-examples'
-    // 'clean:deck-gl-postclone'
+    'copy:deck-gl-copy-examples',
+    'clean:deck-gl-postclone'
   ]);
 
   /* GOOGLE-MAPS TASK ROUTINE */
@@ -379,8 +375,8 @@ module.exports = function (grunt) {
     'shell:gmaps-gitclone',
     'copy:gmaps-copy',
     'string-replace:gmaps-examples',
-    'copy:gmaps-copy-examples'
-    // 'clean:gmaps-postclone'
+    'copy:gmaps-copy-examples',
+    'clean:gmaps-postclone'
   ]);
 
   /* MAPBOX TASK ROUTINE */
@@ -389,8 +385,8 @@ module.exports = function (grunt) {
     'shell:mapbox-gitclone',
     'copy:mapbox-copy',
     'string-replace:mapbox-examples',
-    'copy:mapbox-copy-examples'
-    // 'clean:mapbox-postclone'
+    'copy:mapbox-copy-examples',
+    'clean:mapbox-postclone'
   ]);
 
   /* CARTOJS TASK ROUTINE */
