@@ -302,20 +302,20 @@
   version: ''
   overview_name: CARTO for deck.gl
   overview_text:
-    - Deck.gl is one of the most popular Open Source map visualization libraries and is the preferred library to use with CARTO.
-    - With deck.gl and CARTO you can create highly scalable applications that visualize location data in many different ways. 
-    - Since version 8.3 deck.gl includes a submodule @deck.gl/carto that you can use to work with CARTO datasets and tilesets in a very easy and straightforward way.
-    - Deck.gl is the preferred library for developing web applications with the CARTO platform and we recommend you to use deck.gl if you want to create custom apps faster and better using our our APIs.
-    - With deck.gl you can choose between different basemaps for your visualizations. CARTO provides a set of free basemaps from OpenStreetMap, but you can also use Google Maps, Mapbox or any other provider with MVT support.
-    - **Installation**
-    - You can work with CARTO for deck.gl with the NPM module for React or Pure JS applications:
-    - `npm install @deck.gl/carto`
-    - Or you can use the scripting API:
-    - `<script src="https://unpkg.com/deck.gl@latest/dist.min.js"></script>`
-    - You can learn more about deck.gl on the official [website](https://deck.gl), here you can find a dedicated section on the @deck.gl/carto [submodule](https://deck.gl/docs/api-reference/carto/overview).  
+    - "Deck.gl is one of the most popular Open Source map visualization libraries and is the preferred library to use with CARTO."
+    - "With deck.gl and CARTO you can create highly scalable applications that visualize location data in many different ways."
+    - "Since version 8.3 deck.gl includes a submodule @deck.gl/carto that you can use to work with CARTO datasets and tilesets in a very easy and straightforward way."
+    - "Deck.gl is the preferred library for developing web applications with the CARTO platform and we recommend you to use deck.gl if you want to create custom apps faster and better using our our APIs."
+    - "With deck.gl you can choose between different basemaps for your visualizations. CARTO provides a set of free basemaps from OpenStreetMap, but you can also use Google Maps, Mapbox or any other provider with MVT support."
+    - "**Installation**"
+    - "You can work with CARTO for deck.gl with the NPM module for React or Pure JS applications:"
+    - "`npm install @deck.gl/carto`"
+    - "Or you can use the scripting API:"
+    - '`<script src="https://unpkg.com/deck.gl@latest/dist.min.js"></script>`'
+    - "You can learn more about deck.gl on the official [website](https://deck.gl), here you can find a dedicated section on the @deck.gl/carto [submodule](https://deck.gl/docs/api-reference/carto/overview)."
   icon_path: '/img/icons/deck-gl.svg'
   header_title: CARTO for deck.gl
-  header_subtitle: Build applications using CARTO & deck.gl advanced framework for data visualization. This is our recommended library.
+  header_subtitle: "Build applications using CARTO & deck.gl advanced framework for data visualization. This is our recommended library."
   sub_navbar: true
   overview: true
   guide: true
