@@ -1,15 +1,7 @@
-- name: Fundamentals
-  dropdownElements:
-    - name: "Getting started"
-      url: /developers/fundamentals/getting-started/
-    - name: "Authorization"
-      url: /developers/fundamentals/authorization/
-    - name: "Limits"
-      url: /developers/fundamentals/limits/
 - name: Web App Development
   shortName: Web Apps
   dropdownElements:
-    - name: "CARTO for Deck.GL"
+    - name: "CARTO for deck.GL"
       url: /developers/deck-gl/
     - name: "CARTO + Google Maps"
       url: /developers/gmaps/
@@ -27,18 +19,26 @@
       url: /developers/mobile-sdk/
 - name: APIs
   dropdownElements:
-    - name: "Auth API"
-      url: /developers/auth-api/
-    - name: "Import API"
-      url: /developers/import-api/
     - name: "SQL API"
       url: /developers/sql-api/
-    - name: "Data Services API"
-      url: /developers/data-services-api/
     - name: "Maps API"
       url: /developers/maps-api/
+    - name: "Import API"
+      url: /developers/import-api/
+    - name: "Data Services API"
+      url: /developers/data-services-api/
+    - name: "Auth API"
+      url: /developers/auth-api/
     - name: "Federated Tables API"
       url: /developers/federated-tables-api/
+- name: Fundamentals
+  dropdownElements:
+    - name: "Getting started"
+      url: /developers/fundamentals/getting-started/
+    - name: "Authorization"
+      url: /developers/fundamentals/authorization/
+    - name: "Limits"
+      url: /developers/fundamentals/limits/
 - name: Previous
   hideNavbar: true
   dropdownElements:
