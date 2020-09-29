@@ -1,9 +1,4 @@
 -
-  image: '/developers/img/icons/auth-api.svg'
-  title: Auth API
-  description: Create and manage credentials that grant specific permissions to data and access to APIs for different projects and apps.
-  permalink: '/developers/auth-api/'
--
   image: '/developers/img/icons/sql-api.svg'
   title: SQL API
   description: Interact with your tables and data inside CARTO, as if you were running SQL statements on your own database.
@@ -23,6 +18,11 @@
   title: Data Services API
   description: Geocode your data and perform other Location Intelligence analysis operations.
   permalink: '/developers/data-services-api/'
+-
+  image: '/developers/img/icons/auth-api.svg'
+  title: Auth API
+  description: Create and manage credentials that grant specific permissions to data and access to APIs for different projects and apps.
+  permalink: '/developers/auth-api/'
 -
   image: '/developers/img/icons/federated-tables-api.svg'
   title: Federated Tables API
