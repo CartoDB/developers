@@ -1,7 +1,7 @@
 - name: Web App Development
   shortName: Web Apps
   dropdownElements:
-    - name: "CARTO for deck.GL"
+    - name: "CARTO for deck.gl"
       url: /developers/deck-gl/
     - name: "CARTO + Google Maps"
       url: /developers/gmaps/
