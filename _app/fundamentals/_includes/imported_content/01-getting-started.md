@@ -32,6 +32,21 @@ If you are working with notebooks, you should use CARTOframes which can be integ
 
 Check out the following data enrichment example. For further information, go to CARTOframes [docs]({{site.baseurl}}/cartoframes).
 
-<!--
-Include here the CARTO for deck.gl Hello World example. If possible with the same appearance of the examples page.
--->
+```python
+from cartoframes.auth import set_default_credentials
+from geopandas import read_file
+from cartoframes.data.observatory import Dataset, Enrichment, Variable
+from cartoframes.viz import Layer, size_continuous_style
+
+set_default_credentials('creds.json')
+bikeshare_gdf = read_file('http://libs.cartocdn.com/cartoframes/files/bikes.geojson')
+dataset = Dataset.get('carto-do-public-data.usa_acs.demographics_sociodemographics_usa_censustract_2015_5yrs_20132017')
+variable = Variable.get('no_cars_ded903e2')
+enrichment = Enrichment()
+enriched_dataset_gdf = enrichment.enrich_points(
+    bikeshare_gdf,
+    variables=[variable]
+)
+Layer(enriched_dataset_gdf, size_continuous_style('no_cars'))
+```
+
