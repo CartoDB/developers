@@ -22,9 +22,63 @@ Our recommendation is that you use deck.gl as it provides the most flexible visu
 
 Check out the following Hello World example. For further information, go to CARTO for deck.gl [docs]({{site.baseurl}}/deck-gl).
 
-<!--
-Include here the CARTO for deck.gl Hello World example. If possible with the same appearance of the examples page.
--->
+```html
+<html>
+  <head>
+    <script src="https://unpkg.com/deck.gl@^8.1.0/dist.min.js"></script>
+    <script src="https://unpkg.com/@deck.gl/carto@latest/dist.min.js"></script>
+    
+    <script src="https://api.tiles.mapbox.com/mapbox-gl-js/v1.4.0/mapbox-gl.js"></script>
+    <link href="https://api.tiles.mapbox.com/mapbox-gl-js/v1.4.0/mapbox-gl.css" rel="stylesheet" />
+
+    <style type="text/css">
+      body {
+        margin: 0;
+        padding: 0;
+      }
+      #map {
+        width: 100vw;
+        height: 100vh;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="map"></div>
+  </body>
+
+  <script type="text/javascript">
+
+    deck.carto.setDefaultCredentials({
+      username: "public",
+      apiKey: "default_public",
+    });
+
+    const deckgl = new deck.DeckGL({
+      container: "map",
+      mapStyle: "https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json",
+
+      initialViewState: {
+        latitude: 0,
+        longitude: 0,
+        zoom: 1,
+      },
+      controller: true,
+
+      layers: [
+        new deck.carto.CartoSQLLayer({
+          data: `SELECT * FROM populated_places`,
+          getLineColor: [255, 255, 255],
+          getFillColor: [238, 77, 90],
+          pointRadiusMinPixels: 6,
+          lineWidthMinPixels: 1,
+        }),
+      ]
+    });
+
+  </script>
+</html>
+```
 
 ### And If I am a data scientist looking to do spatial analysis?
 

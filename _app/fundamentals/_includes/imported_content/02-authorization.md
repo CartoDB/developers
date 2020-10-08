@@ -1,4 +1,62 @@
-## OAuth apps
+## API authorization
+
+Every call to CARTO's APIs must be authorized, the only exception to that rule being some API calls that retrieve public user data. Once an API call has proven to be legitimate, by confirming the API key is valid, it still needs to be authorized to actually perform the requested operations on the selected resources.
+
+**Tip:** The Authorization system works in a uniform way for any library, API, service, or tool of the CARTO platform in any of its versions.
+
+### API keys
+
+API keys are long strings of randomly generated characters. They are attached to API requests that require authorization, like most of the requests accepted by CARTO's APIs.
+
+API keys can be managed from your user profile in CARTO or from the [Auth API]({{site.baseurl}}/auth-api/). A variety of API keys can be created, each of them defining a different set of permissions around APIs and resources. You can see below an example of a real API key as it is displayed in a CARTO account.
+
+![Example of a regular API key]({{site.baseurl}}/img/capture-auth-apikey-fundamentals.png)
+
+There is also a master API key that governs API key management and provides unrestricted access to all the APIs and resources. Below you have an example of a master API key.
+
+![Example of a master API key]({{site.baseurl}}/img/capture-auth-apikey-master-fundamentals.png)
+
+API keys are sensitive. Please make sure you always transmit API keys over encrypted channels and never expose them to a different audience than the one they were designed for. Depending on the type of access grant an API key is authorized for, misuse can be dangerous and result in unauthorized access, modification, or deletion of data by a malicious user.
+
+**Warning:** In particular, your master API key should be kept as secure and safe as possible. Do not use it unless absolutely necessary, and _never_ in a client-side (JavaScript) context.
+
+### Managing your API keys
+
+If you are already a CARTO user, you can manage your API keys through the user interface after [logging in to your CARTO account](https://carto.com/login). If you are not, you can either [sign up for a 14-day Professional plan trial](https://carto.com/signup/) or [contact our sales team](https://carto.com/contact/) to get full access to our development platform.
+
+API keys are managed from your user profile.
+
+![How to get your API keys dashboard]({{site.baseurl}}/img/api-keys.png)
+
+This is an example of how the authorization dashboard looks like in Builder.
+
+![Example of the authorization dashboard]({{site.baseurl}}/img/capture-dashboard-auth-fundamentals.png)
+
+Creating a new API key is straightforward. Each API key has a name and defines permissions on a set of datasets for a given API.
+
+![How to create a new API key]({{site.baseurl}}/img/capture-auth-new-apikey-fundamentals.png)
+
+It is also possible to manage your API keys directly using the [Auth API]({{site.baseurl}}/auth-api/) itself. You can read about the [basics]({{site.baseurl}}/auth-api/guides/) of the Auth API, or browse the [Auth API Reference]({{site.baseurl}}/auth-api/reference/) in order to know its endpoints.
+
+**Warning:** Once an API key is generated, the set of permissions it defines cannot be changed.
+
+### Authentication
+
+API endpoints include the name of the user account where the resource to be accessed lives. API endpoints are similar to
+
+```python
+https://{user_name}.carto.com/api/...
+```
+or
+```python
+https://{organization_name}.carto.com/user/{user_name}/api/...
+```
+
+So API keys refer to the CARTO account that holds the resource to be used. API keys will not identify or authenticate the user who is actually requesting access to the resource.
+
+Currently, end user authentication and authorization needs to be performed outside CARTO, typically from the backend of the end user application. That backend will then communicate with CARTO using the appropriate API key or keys.
+
+### OAuth apps
 
 CARTO allows you to register external applications on your CARTO account, no matter if you have an individual or organizational plan.
 
@@ -11,7 +69,7 @@ You will be able to ask for specific permissions to access your users data such 
 
 Below you will find information about how to create an application and allow your users to sign up and use it.
 
-### Application management
+#### Application management
 
 If you are already a CARTO user, you can manage your OAuth apps through the user interface after [logging in to your CARTO account](https://carto.com/login). If you are not, you can either [sign up for a 14-day Professional plan trial](https://carto.com/signup/) or [contact our sales team](https://carto.com/contact/) to get full access to our development platform.
 
@@ -19,7 +77,7 @@ OAuth apps are managed from developer settings, under your profile settings, as 
 
 ![OAuth apps tab in Developer settings]({{site.baseurl}}/img/developer-settings.png)
 
-#### Create an app
+##### Create an app
 
 You can create a new OAuth app by clicking on the `NEW OAUTH APP` button. You will have to provide a name, website URL and at least one callback URL. Optionally, you can also add a description and a logo, which will be shown to your users when requesting access.
 
@@ -27,7 +85,7 @@ After that, you will see the client ID and client secret of your application, re
 
 ![App creation form]({{site.baseurl}}/img/create-app.png)
 
-#### Edit an app
+##### Edit an app
 
 By clicking on the `EDIT` button from any of the listed apps, you will be able to edit the information provided at creation.
 
@@ -35,11 +93,11 @@ Also, you could check the client ID and client secret of the application, requir
 
 ![App edition]({{site.baseurl}}/img/edit-app.png)
 
-#### Remove an app
+##### Remove an app
 
 At the bottom of the edition view, there is a button to `Delete my app`. This operation cannot be undone and will revoke the access from all the users, showing them a notification on their CARTO accounts. The datasets created by the app will not be deleted.
 
-#### Manage connected apps
+##### Manage connected apps
 
 You can manage apps you have granted permission at any time from the `Connected apps` section in your profile settings.
 
@@ -49,9 +107,9 @@ It will show a list, including name, description and icon, and access the websit
 
 Also, you will be able to revoke the access of any of them to your account by clicking on the `Revoke access` button. That way, the existing API keys will stop working inmediately, but the datasets created by the app will remain on your account.
 
-### OAuth flow
+#### OAuth flow
 
-#### 1. Redirect your users to the OAuth Flow
+##### 1. Redirect your users to the OAuth Flow
 
 Redirect your users to this URL:
 ```
@@ -88,7 +146,7 @@ The scope parameter will allow developers to specify what permissions will users
 | `datasets:metadata`                                                                                         | Allows to read metadata (like name or privacy) from user tables, views and materialized views on the user’s schema.                            |
 
 
-#### 2. Retrieve the API key
+##### 2. Retrieve the API key
 
 There are two different flows to get the API key (depending on the `response_type` from the previous request):
 - [Authorization Code Grant](https://oauth.net/2/grant-types/authorization-code/): used by confidential and public clients to exchange an authorization code for an access token.
@@ -153,7 +211,7 @@ There is a way to re-authenticate without redirecting the user. The trick is to 
 3. Once you can read the iframe URL, parse it. It can either include the new token or an error. In the first case, you can start using it. In the second, you should redirect the user to the full OAuth flow (without the prompt parameter).
 
 
-#### 3. Use the given API Key to communicate with CARTO
+##### 3. Use the given API Key to communicate with CARTO
 
 Your app should be able to use the provided API Key to communicate with CARTO’s APIs :)
 
@@ -167,7 +225,7 @@ The access token will be valid during 60 minutes. After that, you will have to r
 ***Tip:*** The response from the token endpoint includes the full URL for the `me` endpoint, so you do not have to hard-code the URLs.
 
 
-#### 4. Refresh the token
+##### 4. Refresh the token
 
 Specifying the `offline` scope will return a `refresh_token` that can be used to request a new `access_token`. Here is a sample response when using the Code Authorization Grant type with the `offline` scope:
 ```
