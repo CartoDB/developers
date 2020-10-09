@@ -512,11 +512,11 @@ module.exports = function (grunt) {
     'mapsapidoc',
     'airshipdoc',
     'mobilesdkdoc',
-    'onpremisesdoc',
     'pythonsdkdoc',
     'sqlapidoc',
     'torquejsdoc',
     'stylingdoc',
+    'onpremisesdoc',
     'clean:cartodb-postclone',
     'folder_list'
   ]);
