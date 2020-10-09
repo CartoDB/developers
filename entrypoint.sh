@@ -11,8 +11,4 @@ chown root /root/.ssh/*
 
 cd /developers
 
-apt-get update && apt-get install -y nodejs npm
-
-npm install
-
 exec "$@"

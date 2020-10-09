@@ -105,8 +105,39 @@ cd developers
 
 ### How to install
 
- - Execute `docker-compose up`
- - Grab a coffee, sit back and relax. This will do all the hard work for you but will take a while.
+Execute `docker-compose up`. It will take between 5-10 minutes.
+
+Install node dependencies (only once):
+
+```
+docker-compose run developers npm ci
+```
+
+### How to run
+
+You can fetch that documentation by executing the following command:
+
+```
+docker-compose run developers grunt doc
+```
+
+Run the documentation locally:
+
+```
+docker-compose run developers grunt serve
+```
+
+Open a tab in your browser and go to [http://EXTERNAL_ADDRESS:9000/developers/](http://EXTERNAL_ADDRESS:9000/developers), it will track changes to rebuild and reload your browser so you can see your modifications.
+
+To find the correct external address, keep an eye on the console. You will see something like this:
+
+```
+Running "browserSync:livereload" (browserSync) task
+[Browsersync] Access URLs:
+ -----------------------------------
+       Local: http://localhost:9000
+    External: http://172.19.0.2:9000
+```
 
 ## Develop (native :computer:)
 
@@ -182,37 +213,7 @@ Full API Reference of CARTO uses [Grunt](http://gruntjs.com/) tasks for developm
 
     `pip install pandocfilters`
 
-## Retrieve code documentation
-
-Although still as a project in progress, and thus not finished yet, we fetch code documentation from CARTO.js, and we want to do the same for the rest of the projects.
-
-### Docker installation
-
-You can fetch that documentation by executing the following command:
-
-```
-docker-compose run developers grunt doc
-```
-
-Run the documentation locally:
-
-```
-docker-compose run developers grunt serve
-```
-
-Open a tab in your browser and go to [http://EXTERNAL_ADDRESS:9000/developers/](http://EXTERNAL_ADDRESS:9000/developers), it will track changes to rebuild and reload your browser so you can see your modifications.
-
-To find the correct external address, keep an eye on the console. You will see something like this:
-
-```
-Running "browserSync:livereload" (browserSync) task
-[Browsersync] Access URLs:
- -----------------------------------
-       Local: http://localhost:9000
-    External: http://172.19.0.2:9000
-```
-
-### Native installation
+### How to run
 
 You can fetch that documentation by executing the following command:
 

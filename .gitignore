@@ -46,7 +46,8 @@ _app/auth-api/img/*
 _app/auth-api/guides/img/*
 _app/auth-api/_includes/guides/img/*
 _app/cartoframes/v*
-_app/cartoframes/img*
+_app/cartoframes/img/*
+_app/cartoframes/examples/notebooks/
 _app/on-premises/
 Pipfile
 .bundle

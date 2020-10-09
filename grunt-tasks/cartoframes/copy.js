@@ -32,7 +32,13 @@ var files = [{
     cwd: cwd + '/guides/img',
     src: '**/*.*',
     dest: '<%= config.app %>/cartoframes/img/'
-}];
+  }, {
+    expand: true,
+    cwd: cwd + '/img',
+    src: '**/*.*',
+    dest: '<%= config.app %>/cartoframes/img/'
+  }
+];
 
 config['cartoframes'].releases.forEach(function (version) {
   files.push({

@@ -1,11 +1,16 @@
 var config = require('../config');
-var docs = [];
+var cmd = [];
 var repo = config['cartoframes'].repo;
 
+cmd.push('mkdir -p cartoframes-docs-repos');
+cmd.push('cd cartoframes-docs-repos');
+
 config['cartoframes'].releases.forEach(function (version) {
-  docs.push('git clone ' + repo + ' ' + version + ' -b ' + 'docs/' + version);
+  cmd.push('git clone ' + repo + ' ' + version + ' -b ' + 'docs/' + version);
 });
 
+cmd.push('cd ..');
+
 module.exports = {
-	command: 'mkdir -p cartoframes-docs-repos && cd cartoframes-docs-repos && ' + docs.join(' && ') + ' && cd ..'
+  command: cmd.join(' && ')
 }
