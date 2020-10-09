@@ -19,11 +19,6 @@
   description: Integrate vector tile maps and location data into your web applications and websites.
   permalink: '/developers/carto-vl/'
 -
-  image: '/developers/img/icons/web-sdk.svg'
-  title: Web SDK
-  description: Use easily the CARTO Platform to build your web applications, on top of deck.gl
-  permalink: '/developers/web-sdk/'
--
   image: '/developers/img/icons/python-sdk.svg'
   title: Python SDK
   description: Import datasets into CARTO, run SQL queries and much more with this Python library.

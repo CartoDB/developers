@@ -38,7 +38,7 @@ RUN npm install -g grunt-cli documentation
 
 # Install Python dependencies 
 RUN python3 -m pip install --upgrade pip setuptools
-RUN python3 -m pip install geopandas sphinx sphinxcontrib-napoleon pandocfilters notebook
+RUN python3 -m pip install geopandas sphinx sphinxcontrib-napoleon pandocfilters 'nbconvert<6' notebook
 
 # Finish the setup
 COPY entrypoint.sh /usr/local/bin/
