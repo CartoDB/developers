@@ -18,7 +18,7 @@ if (config['cartoframes'].tag) {
   })
 }
 
-config['cartoframes'].autodoc_releases.forEach(function (version) {
+config['cartoframes'].releases.slice(0, -1).forEach(function (version) {
   files.push({
     expand: true,
     cwd: 'cartoframes-docs-repos/' + version +'/examples/html',

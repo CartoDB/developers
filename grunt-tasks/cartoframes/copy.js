@@ -66,6 +66,11 @@ config['cartoframes'].releases.forEach(function (version) {
     cwd: 'cartoframes-docs-repos/' + version + '/docs/guides/img',
     src: '**/*.*',
     dest: '<%= config.app %>/cartoframes/' + version + '/img/'
+  }, {
+    expand: true,
+    cwd: 'cartoframes-docs-repos/' + version + '/docs/img',
+    src: '**/*.*',
+    dest: '<%= config.app %>/cartoframes/' + version + '/img/'
   })
 });
 

@@ -18,7 +18,7 @@ if (config['cartoframes'].tag) {
   })
 }
 
-config['cartoframes'].guides_releases.forEach(function (version) {
+config['cartoframes'].releases.slice(0, -1).forEach(function (version) {
   files.push({
     expand: true,
     cwd: 'cartoframes-docs-repos/' + version + '/docs/guides',

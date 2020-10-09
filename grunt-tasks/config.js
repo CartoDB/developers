@@ -43,8 +43,6 @@ module.exports = {
     path: '/cartoframes',
     tag: '',
     branch: 'josema/ch93707/repo-clean-up-scripts-docs-makefiles',
-    guides_releases: ['v1.0.4'],
-    autodoc_releases: ['v1.0.4'],
     releases: ['v1.0.4', 'v0.10.1'],
     version: '' // empty if current
   },

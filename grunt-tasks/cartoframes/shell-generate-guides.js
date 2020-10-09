@@ -1,7 +1,7 @@
 var config = require('../config');
 
 var generateGuides = config['cartoframes']
-  .guides_releases
+  .releases.slice(0, -1)
   .map(function (version) {
     var folder = 'cartoframes-docs-repos/' + version;
     return 'jupyter nbconvert --output-dir="' + folder + '/docs/guides" --to markdown ' + folder + '/docs/guides/*.ipynb';

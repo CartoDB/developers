@@ -5,7 +5,7 @@ var files = [];
 config['cartoframes'].releases.forEach(function (version) {
   files.push({
     expand: true,
-    cwd: 'cartoframes-repos/' + version + '/docs/guides',
+    cwd: 'cartoframes-docs-repos/' + version + '/docs/guides',
     src: '**/*.md',
     dest: '<%= config.app %>/cartoframes/' + version + '/_includes/guides/imported_content/'
   });
