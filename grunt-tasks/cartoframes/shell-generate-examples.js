@@ -3,7 +3,7 @@ var config = require('../config');
 var generateExamples = config['cartoframes']
   .releases.slice(0, -1)
   .map(function (version) {
-    var folder = 'cartoframes-docs-repos/' + version;
+    var folder = 'cartoframes-repos/' + version;
     return 'jupyter nbconvert --output-dir="' + folder + '/examples/html" --to html --template basic ' + folder + '/docs/examples/**/*.ipynb';
   })
   .join(' && ');

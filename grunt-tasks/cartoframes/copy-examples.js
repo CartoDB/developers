@@ -4,7 +4,7 @@ var files = []
 config['cartoframes'].releases.forEach(function (version) {
   files.push({
     expand: true,
-    cwd: '<%= config.app %>/cartoframes/docs/examples/',
+    cwd: '<%= config.app %>/cartoframes/examples/',
     src: 'index.html',
     dest: '<%= config.app %>/cartoframes/' + version + '/examples/'
   }, {

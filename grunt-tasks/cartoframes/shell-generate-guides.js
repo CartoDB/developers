@@ -3,7 +3,7 @@ var config = require('../config');
 var generateGuides = config['cartoframes']
   .releases.slice(0, -1)
   .map(function (version) {
-    var folder = 'cartoframes-docs-repos/' + version;
+    var folder = 'cartoframes-repos/' + version;
     return 'jupyter nbconvert --output-dir="' + folder + '/docs/guides" --to markdown ' + folder + '/docs/guides/*.ipynb';
   })
   .join(' && ');

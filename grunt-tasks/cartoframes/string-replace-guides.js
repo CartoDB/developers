@@ -2,10 +2,17 @@ var config = require('../config');
 
 var files = [];
 
+files.push({
+  expand: true,
+  cwd: 'cartoframes-repo/docs/guides',
+  src: '**/*.md',
+  dest: '<%= config.app %>/cartoframes/_includes/guides/imported_content/'
+});
+
 config['cartoframes'].releases.forEach(function (version) {
   files.push({
     expand: true,
-    cwd: 'cartoframes-docs-repos/' + version + '/docs/guides',
+    cwd: 'cartoframes-repos/' + version + '/docs/guides',
     src: '**/*.md',
     dest: '<%= config.app %>/cartoframes/' + version + '/_includes/guides/imported_content/'
   });
