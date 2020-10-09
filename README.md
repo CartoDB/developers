@@ -110,7 +110,7 @@ Execute `docker-compose up`. It will take between 5-10 minutes.
 Install node dependencies (only once):
 
 ```
-docker-compose run developers npm ci
+docker-compose run developers npm install
 ```
 
 ### How to run
