@@ -1,3 +1,11 @@
+var config = require('../config');
+var cmd = [];
+var repo = config['cartoframes'].repo;
+var branch = config['cartoframes'].branch || ('docs/' + config['cartoframes'].tag);
+
+cmd.push('mkdir -p cartoframes-repo');
+cmd.push('git clone ' + repo + ' -b ' + branch + ' cartoframes-repo --depth 1');
+
 module.exports = {
-	command: 'curl -L https://api.github.com/repos/CartoDB/cartoframes/tarball/<%= config["cartoframes"].branch || config["cartoframes"].tag %> > test-cartoframes.tar.gz && mkdir -p cartoframes-repo && tar -xf test-cartoframes.tar.gz --strip-components=1 -C cartoframes-repo'
+	command: cmd.join(' && ')
 }

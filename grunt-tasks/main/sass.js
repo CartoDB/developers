@@ -1,9 +1,12 @@
+const sass = require('node-sass');
+
 module.exports = {
   options: {
     sourceMap: true,
     sourceMapEmbed: true,
     sourceMapContents: true,
-    includePaths: ['node_modules/hangar-alpha/src/scss']
+    includePaths: ['node_modules/hangar-alpha/src/scss'],
+    implementation: sass
   },
   dist: {
     files: [{

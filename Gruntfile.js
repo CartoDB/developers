@@ -169,7 +169,6 @@ module.exports = function (grunt) {
       'cartocolors-gitclone': require('./grunt-tasks/styling/cartocolors/shell-gitclone'),
 
       'cartoframes-gitclone': require('./grunt-tasks/cartoframes/shell-gitclone'),
-      'cartoframes-gitclone-releases': require('./grunt-tasks/cartoframes/shell-gitclone-releases'),
       'cartoframes-gitclone-docs-releases': require('./grunt-tasks/cartoframes/shell-gitclone-docs-releases'),
       'cartoframes-generate-doc': require('./grunt-tasks/cartoframes/shell-generate-doc'),
       'cartoframes-generate-examples': require('./grunt-tasks/cartoframes/shell-generate-examples'),
@@ -228,7 +227,6 @@ module.exports = function (grunt) {
       'cartovl-guides': require('./grunt-tasks/carto-vl/string-replace-guides'),
       'cartovl-examples': require('./grunt-tasks/carto-vl/string-replace-examples'),
       'cartovl-reference': require('./grunt-tasks/carto-vl/string-replace-reference'),
-
       'web-sdk-guides': require('./grunt-tasks/web-sdk/string-replace-guides'),
       'web-sdk-examples': require('./grunt-tasks/web-sdk/string-replace-examples'),
       'web-sdk-reference': require('./grunt-tasks/web-sdk/string-replace-reference'),
@@ -282,7 +280,6 @@ module.exports = function (grunt) {
   grunt.registerTask('cartoframesdoc', [
     'clean:cartoframes-preclone',
     'shell:cartoframes-gitclone',
-    'shell:cartoframes-gitclone-releases',
     'shell:cartoframes-gitclone-docs-releases',
     'shell:cartoframes-generate-doc',
     'shell:cartoframes-convertformat',
@@ -512,11 +509,11 @@ module.exports = function (grunt) {
     'mapsapidoc',
     'airshipdoc',
     'mobilesdkdoc',
-    'onpremisesdoc',
     'pythonsdkdoc',
     'sqlapidoc',
     'torquejsdoc',
     'stylingdoc',
+    'onpremisesdoc',
     'clean:cartodb-postclone',
     'folder_list'
   ]);
