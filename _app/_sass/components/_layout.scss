@@ -15,13 +15,6 @@ pre {
   font-size: 13px !important;
 }
 
-.Navbar-innerShadow {
-  background-color: $white;
-  position: relative;
-  border-top: 1px solid rgba(186,190,192,0.24);
-  border-bottom: 1px solid rgba(186,190,192,0.24);
-}
-
 .wrap-block {
   display: flex;
   @media (max-width: $layout-mobile) {
@@ -82,7 +75,21 @@ pre {
 
 .box-textLink {
   display: block;
+  height: 100%;
+
+  &.box-textLink--flex {
+    display: flex;
+  }
 }
+
+.box-recommended {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 48px;
+  width: 48px;
+}
+
 .box-textLink:hover {
   text-decoration: none;
   box-shadow: 0 0 8px rgba(0, 0, 0, 0.16);

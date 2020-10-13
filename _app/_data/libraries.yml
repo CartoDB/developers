@@ -1,35 +1,15 @@
 -
   image: '/developers/img/icons/cartoframes.svg'
   title: CARTOframes
-  description: Integrate CARTO maps, analysis, and data services into data science workflows.
+  description: Python library to use in Notebooks for data science workflows. It provides methods for data enrichment, visualization and more.
   permalink: '/developers/cartoframes/'
--
-  image: '/developers/img/icons/carto-js.svg'
-  title: CARTO.js
-  description: Integrate raster tile maps and location data into your web applications and websites.
-  permalink: '/developers/carto-js/'
--
-  image: '/developers/img/icons/airship.svg'
-  title: Airship
-  description: Build responsive, mobile-first location intelligence apps with our front-end library.
-  permalink: '/developers/airship/'
--
-  image: '/developers/img/icons/carto-vl.svg'
-  title: CARTO VL
-  description: Integrate vector tile maps and location data into your web applications and websites.
-  permalink: '/developers/carto-vl/'
 -
   image: '/developers/img/icons/python-sdk.svg'
   title: Python SDK
-  description: Import datasets into CARTO, run SQL queries and much more with this Python library.
+  description: A Python library to help using CARTO APIs in ETLs (Import/Export) and to run SQL queries easily.
   permalink: '/developers/python-sdk/'
 -
   image: '/developers/img/icons/mobile-sdk.svg'
   title: Mobile SDK
-  description: Create custom map applications on Android, iOS, and Windows mobile platforms.
+  description: Full Mobile SDK to develop applications for Android and iOS.
   permalink: '/developers/mobile-sdk/'
--
-  image: '/developers/img/icons/torque-js.svg'
-  title: Torque.js
-  description: Create dynamic visualizations from temporal datasets that are fully customizable.
-  permalink: '/developers/torque-js/'

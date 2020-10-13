@@ -85,6 +85,7 @@
 
 <!-- REFERENCE SECTION -->
 {% if tech_info.reference_tab or tech_info.reference %}
+{% unless tech_info.reference_skip_at_overview %}
 <section class="Section is-BorderTop">
    <div class="grid container u-wideMargin--big">
       <div class="grid-cell grid-cell--col5 grid-cell--col12--mobile">
@@ -107,6 +108,7 @@
       </div>
     </div>
 </section>
+{% endunless %}
 {% endif %}
 
 

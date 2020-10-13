@@ -1,0 +1,21 @@
+-
+  image: '/developers/img/icons/deck-gl.svg'
+  title: 'CARTO for deck.gl'
+  description: 'CARTO adds a spatial back-end to applications developed with deck.gl and you can choose from multiple basemaps.'
+  permalink: '/developers/deck-gl/'
+  recommended: true
+-
+  image: '/developers/img/icons/gmaps.svg'
+  title: 'CARTO + Google Maps'
+  description: 'If you are building your apps using Google Maps, checkout this example using our REST APIs to add CARTO layers.'
+  permalink: '/developers/gmaps/'
+-
+  image: '/developers/img/icons/mapbox.svg'
+  title: 'CARTO + Mapbox GL'
+  description: 'Examples using CARTO with the MapboxGL vector rendering library.'
+  permalink: '/developers/mapbox/'
+-
+  image: '/developers/img/icons/airship.svg'
+  title: 'Airship'
+  description: 'Think of bootstrap, but for geospatial applications. Airship provides a design system and components to help you build beautiful geospatial apps.'
+  permalink: '/developers/airship/'

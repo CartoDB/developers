@@ -150,6 +150,18 @@ var files = [{
   cwd: '_app/web-sdk/_includes/guides/imported_content/'
 }, {
   src: ['**/*.md'],
+  dest: '_app/deck-gl/_data/sidebar_support.yml',
+  cwd: '_app/deck-gl/_includes/support/imported_content/'
+}, {
+  src: ['**/*.md'],
+  dest: '_app/deck-gl/_data/sidebar_guides.yml',
+  cwd: '_app/deck-gl/_includes/guides/imported_content/'
+}, {
+  src: ['**/*.md'],
+  dest: '_app/deck-gl/_data/sidebar_reference.yml',
+  cwd: '_app/deck-gl/_includes/reference/imported_content/'
+}, {
+  src: ['**/*.md'],
   dest: '_app/cartoframes/_data/sidebar_support.yml',
   cwd: '_app/cartoframes/_includes/support/imported_content/'
 }, {
@@ -239,6 +251,22 @@ config['web-sdk'].releases.forEach(function (version) {
     src: ['**/*.md'],
     dest: '_app/web-sdk/' + version + '/_data/sidebar_guides.yml',
     cwd: '_app/web-sdk/' + version + '/_includes/guides/imported_content/'
+  });
+});
+
+config['deck-gl'].releases.forEach(function (version) {
+  files.push({
+    src: ['**/*.md'],
+    dest: '_app/deck-gl/' + version + '/_data/sidebar_support.yml',
+    cwd: '_app/deck-gl/' + version + '/_includes/support/imported_content/'
+  }, {
+    src: ['**/*.md'],
+    dest: '_app/deck-gl/' + version + '/_data/sidebar_guides.yml',
+    cwd: '_app/deck-gl/' + version + '/_includes/guides/imported_content/'
+  }, {
+    src: ['**/*.md'],
+    dest: '_app/deck-gl/' + version + '/_data/sidebar_reference.yml',
+    cwd: '_app/deck-gl/' + version + '/_includes/reference/imported_content/'
   });
 });
 

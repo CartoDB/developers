@@ -1,54 +1,106 @@
 ## Getting started with the CARTO platform
 
-CARTO provides you with everything you need to build web or mobile geospatial applications by adding geospatial capabilities to your development toolset. Geospatial applications range from simple visualizations of a few points on a map to fully-fledged decision-making frameworks. You can find lots of examples of geospatial applications in [our gallery](https://carto.com/gallery).
+CARTO is a location intelligence platform to help you build applications for spatial analysis using location data. CARTO connects to your database or data sources and exposes them as a set of APIs and libraries. On top of that we provide a catalog of common spatial datasets that can be used within your maps, spatial analysis or applications.
 
-Below, you’ll find tips to help you get up and running according to different needs and scenarios. You can also learn about the nature of the [CARTO platform's components]({{site.baseurl}}/fundamentals/components/), if you want to understand them better.
+### What are the main components of the CARTO platform?
 
-### The CARTO platform decision table
+Depending on your usage of CARTO platform, whether it's for visualization, analysis or application development, you will be using different components of the platform.
 
-|If you need to...|Consider using these APIs directly|or via these SDKs|
-|---|---|---|
-|Prepare and upload your data to CARTO|[Import API]({{site.baseurl}}/import-api/guides/quickstart/), [SQL API]({{site.baseurl}}/sql-api/)|[CARTOframes]({{site.baseurl}}/cartoframes/), [Python SDK]({{site.baseurl}}/python-sdk)|
-|Analyze your data|[SQL API]({{site.baseurl}}/sql-api/)|[CARTOframes]({{site.baseurl}}/cartoframes/), [Python SDK]({{site.baseurl}}/python-sdk/)|
-|Visualize your data|[Maps API]({{site.baseurl}}/maps-api/)|[CARTO.js]({{site.baseurl}}/carto-js/), [CARTOframes]({{site.baseurl}}/cartoframes/)|
-|Visualize your data with animations|[Maps API]({{site.baseurl}}/maps-api/)|[CARTO.js]({{site.baseurl}}/carto-js/), [Torque.js]({{site.baseurl}}/torque-js/)|
-|Build a mobile app|[Maps API]({{site.baseurl}}/maps-api/), [SQL API]({{site.baseurl}}/sql-api/)|[Mobile SDK]({{site.baseurl}}/mobile-sdk/)|
-|Manage your own infrastructure|[SQL API]({{site.baseurl}}/sql-api/), [Import API]({{site.baseurl}}/import-api/)|[On-Premises]({{site.baseurl}}/on-premises/)|
-|Enrich your data|[Data Observatory]({{site.baseurl}}/data-observatory/), [SQL API]({{site.baseurl}}/sql-api/), [Data Services API]({{site.baseurl}}/data-services-api/)|[CARTOframes]({{site.baseurl}}/cartoframes/), [Python SDK]({{site.baseurl}}/python-sdk/)|
+- **Dashboard**: A centralized place to see your connected data sources, maps, and to configure different aspects of the platform.
+- **Builder**: A visualization tool to create maps and dashboards and to easily share or prototype your spatial applications.
+- **Engine APIs and libraries**: If you are developing applications, we expose a set of APIs for maps creation and to perform spatial queries. These APIs are wrapped in convenient libraries and tools to accelerate development.
+- **Data Observatory**: We catalog and distribute more than 5,000 vetted public and premium spatial datasets, covering most global markets. These datasets are available on the different components of CARTO, so you can use them for data enrichments or as additional data layers for your spatial apps.
+- **CARTOframes**: A Python library for Data Scientists to maximize productivity and expose Data Observatory layers, carry out Spatial Analysis and much more.
 
-**Note:** The [Auth API]({{site.baseurl}}/auth-api/) is a fundamental component regardless of your needs. Learn the [basics about authorization]({{site.baseurl}}/fundamentals/authorization/) to understand how it works in the context of the CARTO platform.
+In this developer center you will find references to all of the available libraries.
 
+### What should I use if I am developing a web application?
 
-### Platform details
+If you are looking at developing your first spatial application using CARTO, you will need to decide which mapping library you want to use. CARTO supports several different libraries such as deck.gl, Google Maps API or Mapbox GL. But of course, if you are and advanced user, you can always go low level through our APIs.
 
-The different components of the CARTO platform are built with the purpose of helping developers cover each of their Location Intelligence app's needs.
+Our recommendation is that you use deck.gl as it provides the most flexible visualization and is the preferred library for CARTO. It also supports many basemaps that can be easily modified. We are also deck.gl contributors. If you want further information on the difference between the available libraries, check out this document.
 
-#### ETL
+Check out the following Hello World example. For further information, go to CARTO for deck.gl [docs]({{site.baseurl}}/deck-gl).
 
-Our [Import API]({{site.baseurl}}/import-api/) is the easiest way to get data uploaded to CARTO's PostgreSQL database. Connecting [local]({{site.baseurl}}/import-api/guides/standard-tables/) or [remote]({{site.baseurl}}/import-api/guides/sync-tables/) files, as well as other data sources, is trivial with this API. For more complex scenarios, our [SQL API]({{site.baseurl}}/sql-api/), normally used for data transformation and analysis, can be used instead for extra flexibility.
+```html
+<html>
+  <head>
+    <script src="https://unpkg.com/deck.gl@^8.1.0/dist.min.js"></script>
+    <script src="https://unpkg.com/@deck.gl/carto@latest/dist.min.js"></script>
+    
+    <script src="https://api.tiles.mapbox.com/mapbox-gl-js/v1.4.0/mapbox-gl.js"></script>
+    <link href="https://api.tiles.mapbox.com/mapbox-gl-js/v1.4.0/mapbox-gl.css" rel="stylesheet" />
 
-Other interesting, higher-level ways of uploading data to CARTO include using [CARTOframes]({{site.baseurl}}/cartoframes/), our [Python SDK]({{site.baseurl}}/python-sdk/guides/import_api/) or our [database connectors]({{site.baseurl}}/import-api/guides/database-connectors/).
+    <style type="text/css">
+      body {
+        margin: 0;
+        padding: 0;
+      }
+      #map {
+        width: 100vw;
+        height: 100vh;
+      }
+    </style>
+  </head>
 
-#### Data analysis
+  <body>
+    <div id="map"></div>
+  </body>
 
-SQL is a well-known, powerful language that is widely used to manage data in relational databases and more. Our [SQL API]({{site.baseurl}}/sql-api/) gives you the opportunity to write SQL queries to be executed on CARTO's PostgreSQL server. Apart from traditional SQL operations, including [PostGIS' geospatial ones](https://postgis.net/docs/reference.html), SQL is also the [entry point to external services like geocoding or routing]({{site.baseurl}}/data-services-api/guides/overview/) within CARTO from a developer's perspective.
+  <script type="text/javascript">
 
-This way, you can use the power of regular SQL to analyze your data, complement it with data from external sources, and enrich your analysis with data coming from our [Data Observatory]({{site.baseurl}}/data-observatory/), all in SQL.
+    deck.carto.setDefaultCredentials({
+      username: "public",
+      apiKey: "default_public",
+    });
 
-We also provide a [Python framework for data scientists]({{site.baseurl}}/cartoframes/) interested in using CARTO as part of their analysis workflows.
+    const deckgl = new deck.DeckGL({
+      container: "map",
+      mapStyle: "https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json",
 
-#### Data visualization
+      initialViewState: {
+        latitude: 0,
+        longitude: 0,
+        zoom: 1,
+      },
+      controller: true,
 
-A geospatial app will typically end up displaying data on a map at some point. Whether it is raw data or the result of a complex analysis flow, CARTO's client-side SDKs &mdash; [CARTO.js]({{site.baseurl}}/carto-js/) and the [Mobile SDK]({{site.baseurl}}/mobile-sdk/) &mdash; simplify the lives of developers who want to visualize geospatial information in a slick and interactive way. It is also possible to work with the underlying [Maps API]({{site.baseurl}}/maps-api/) directly for even greater flexibility or support from other programming languages.
+      layers: [
+        new deck.carto.CartoSQLLayer({
+          data: `SELECT * FROM populated_places`,
+          getLineColor: [255, 255, 255],
+          getFillColor: [238, 77, 90],
+          pointRadiusMinPixels: 6,
+          lineWidthMinPixels: 1,
+        }),
+      ]
+    });
 
-With these APIs and SDKs, developers have access to the building blocks of any geospatial application from a visualization standpoint: dataviews and tiles. Dataviews allow you to easily represent data on interactive filter widgets such as bar charts or time sliders, while tiles will typically be used to construct maps, from the basemap up to the data layers. CARTO supports both [raster and vector tiles]({{site.baseurl}}/maps-api/guides/anonymous-maps/#map-tile-rendering).
+  </script>
+</html>
+```
 
-The underlying data behind a visualization can also be retrieved as JSON and other formats directly via the [SQL API]({{site.baseurl}}/sql-api/), to power custom non-map visualizations like tables, charts, and graphs using the wide ecosystem of third-party charting libraries written for that purpose.
+### And If I am a data scientist looking to do spatial analysis?
 
-#### App management
+If you are working with notebooks, you should use CARTOframes which can be integrated with standard notebook environments such as Jupyter, Google Colab or Databricks notebooks.
 
-There is a lot of plumbing needed to make an application work, apart from what is strictly required from a functional standpoint. From security to performance optimization, developing an app is more than meets the eye.
+Check out the following data enrichment example. For further information, go to CARTOframes [docs]({{site.baseurl}}/cartoframes).
 
-CARTO's APIs use [API keys]({{site.baseurl}}/auth-api/) to enforce access control and authorization to the different APIs as well as to actual user data. Our APIs are [protected against abuse]({{site.baseurl}}/fundamentals/limits/), which also adds an extra layer of security to your own apps. Through our APIs, you can also engage in administrative tasks such as user management or database maintenance.
+```python
+from cartoframes.auth import set_default_credentials
+from geopandas import read_file
+from cartoframes.data.observatory import Dataset, Enrichment, Variable
+from cartoframes.viz import Layer, size_continuous_style
 
-We even provide a [Python SDK]({{site.baseurl}}/python-sdk/) that makes working with these APIs even easier for Python developers.
+set_default_credentials('creds.json')
+bikeshare_gdf = read_file('http://libs.cartocdn.com/cartoframes/files/bikes.geojson')
+dataset = Dataset.get('carto-do-public-data.usa_acs.demographics_sociodemographics_usa_censustract_2015_5yrs_20132017')
+variable = Variable.get('no_cars_ded903e2')
+enrichment = Enrichment()
+enriched_dataset_gdf = enrichment.enrich_points(
+    bikeshare_gdf,
+    variables=[variable]
+)
+Layer(enriched_dataset_gdf, size_continuous_style('no_cars'))
+```
+

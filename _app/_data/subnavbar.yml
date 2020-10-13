@@ -1,55 +1,54 @@
-- name: "Developers"
-  isLink: true
-  url: /developers/
+- name: Web App Development
+  shortName: Web Apps
+  dropdownElements:
+    - name: "CARTO for deck.gl"
+      url: /developers/deck-gl/
+    - name: "CARTO + Google Maps"
+      url: /developers/gmaps/
+    - name: "CARTO + Mapbox GL"
+      url: /developers/mapbox/
+    - name: "Airship"
+      url: /developers/airship/
+- name: Libraries
+  dropdownElements:
+    - name: "Python SDK"
+      url: /developers/python-sdk/
+    - name: "CARTOframes"
+      url: /developers/cartoframes/
+    - name: "Mobile SDK"
+      url: /developers/mobile-sdk/
+- name: APIs
+  dropdownElements:
+    - name: "SQL API"
+      url: /developers/sql-api/
+    - name: "Maps API"
+      url: /developers/maps-api/
+    - name: "Import API"
+      url: /developers/import-api/
+    - name: "Data Services API"
+      url: /developers/data-services-api/
+    - name: "Auth API"
+      url: /developers/auth-api/
+    - name: "Federated Tables API"
+      url: /developers/federated-tables-api/
 - name: Fundamentals
   dropdownElements:
     - name: "Getting started"
       url: /developers/fundamentals/getting-started/
-    - name: "Components"
-      url: /developers/fundamentals/components/
     - name: "Authorization"
       url: /developers/fundamentals/authorization/
-    - name: "OAuth apps"
-      url: /developers/fundamentals/oauth-apps/
-    - name: "Flavors"
-      url: /developers/fundamentals/flavors/
     - name: "Limits"
       url: /developers/fundamentals/limits/
-- name: Libraries
+- name: Previous
+  hideNavbar: true
   dropdownElements:
     - name: "CARTO.js"
       url: /developers/carto-js/
     - name: "CARTO VL"
       url: /developers/carto-vl/
-    - name: "Airship"
-      url: /developers/airship/
-    - name: "Python SDK"
-      url: /developers/python-sdk/
-    - name: "CARTOframes"
-      url: /developers/cartoframes/
     - name: "Torque.js"
       url: /developers/torque-js/
-    - name: "Mobile SDK"
-      url: /developers/mobile-sdk/
-- name: APIs
-  dropdownElements:
-    - name: "Auth API"
-      url: /developers/auth-api/
-    - name: "Import API"
-      url: /developers/import-api/
-    - name: "SQL API"
-      url: /developers/sql-api/
-    - name: "Data Services API"
-      url: /developers/data-services-api/
-    - name: "Maps API"
-      url: /developers/maps-api/
-    - name: "Federated Tables API"
-      url: /developers/federated-tables-api/
-- name: Others
-  dropdownElements:
-    - name: "Data Observatory"
-      url: /developers/data-observatory/
-    - name: "Styling"
-      url: /developers/styling/
-    - name: "On-Premises"
-      url: /developers/on-premises/
+    - name: "CartoCSS"
+      url: /developers/styling/cartocss/
+    - name: "TurboCARTO"
+      url: /developers/styling/turbocarto/
