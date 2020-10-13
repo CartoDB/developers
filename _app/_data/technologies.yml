@@ -309,9 +309,9 @@
     - "With deck.gl you can choose between different basemaps for your visualizations. CARTO provides a set of free basemaps from OpenStreetMap, but you can also use Google Maps, Mapbox or any other provider with MVT support."
     - "**Installation**"
     - "You can work with CARTO for deck.gl with the NPM module for React or Pure JS applications:"
-    - "`npm install deck.gl`"
+    - "```sh\nnpm install deck.gl\n```"
     - "Or you can use the scripting API:"
-    - '`<script src="https://unpkg.com/deck.gl@latest/dist.min.js"></script>`'
+    - "```html\n<script src='https://unpkg.com/deck.gl@latest/dist.min.js'></script>\n```"
     - "You can learn more about deck.gl on the official [website](https://deck.gl), here you can find a dedicated section on the @deck.gl/carto [submodule](https://deck.gl/docs/api-reference/carto/overview)."
   icon_path: '/img/icons/deck-gl.svg'
   header_title: CARTO for deck.gl
