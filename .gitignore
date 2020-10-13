@@ -45,6 +45,7 @@ _app/data-services-api/img/*
 _app/auth-api/img/*
 _app/auth-api/guides/img/*
 _app/auth-api/_includes/guides/img/*
+_app/cartoframes/v*
 _app/cartoframes/img/*
 _app/cartoframes/examples/notebooks/
 _app/on-premises/
@@ -60,7 +61,4 @@ _app/*/*/examples/maps/
 _app/sql-api/reference/swagger.yaml
 _app/on-premises-private/guides/img/*
 _app/airship/reference/imported_content/*
-cartoframes-repo/
-cartoframes-repos/
-deck-gl-repo/
-test-*.tar.gz
+package-lock.json
