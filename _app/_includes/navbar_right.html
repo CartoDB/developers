@@ -3,9 +3,9 @@
       <li class="Navbar-item js-hide-on-focus hide-fixed"><a class="title is-small Navbar-link is-regular" href="{{site.baseurl}}/"><span>Home</span></a></li>
       {%assign subnavbar = site.data._data.subnavbar | where_exp: "item", "item.hideNavbar != true" %}
       {% for section in subnavbar %}
-        {{if section.isLink}}
+        {%if section.isLink%}
           <li class="Navbar-item js-hide-on-focus"><a class="title is-small Navbar-link is-regular" href="{{section.url}}"><span>{{section.name}}</span></a></li>
-        {{else}}
+        {%else%}
           <li class="Navbar-item Dropdown js-Dropdown js-hide-on-focus">
             {% assign current_slugs = page.url | split: '/' %}
             {% assign current_slug = current_slugs[1] %}
@@ -24,7 +24,7 @@
               </ul>
             </div>
           </li>
-        {{endif}}
+        {%endif%}
       {% endfor %}
 
       <li class="u-relative">
