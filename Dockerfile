@@ -7,7 +7,7 @@ ARG DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y \
     software-properties-common curl
 RUN add-apt-repository ppa:deadsnakes/ppa
-RUN curl -sL https://deb.nodesource.com/setup_6.x | bash -
+RUN curl -sL https://deb.nodesource.com/setup_10.x | bash -
 RUN apt-get update && apt-get install -y \
     build-essential git-all ruby-full zlib1g-dev nodejs python3.6 python3-pip locales pandoc
 RUN ln -sf /usr/bin/python3.6 /usr/bin/python3
