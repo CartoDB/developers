@@ -103,10 +103,8 @@ const deckgl = new deck.DeckGL({
   layers: [
     new deck.carto.CartoSQLLayer({
       data: `SELECT the_geom_webmercator, name FROM populated_places`,
-      getLineColor: [255, 255, 255],
       getFillColor: [238, 77, 90],
-      pointRadiusMinPixels: 6,
-      lineWidthMinPixels: 1,
+      pointRadiusMinPixels: 2.5
     }),
   ]
 });
