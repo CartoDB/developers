@@ -92,7 +92,7 @@ module.exports = {
     folder: 'gmaps',
     path: '/gmaps',
     data: '/_data',
-    branch: 'examples_and_guides',
+    branch: 'master',
     tag: '', // 'vM.m.p'
     releases: []
   },
@@ -102,7 +102,7 @@ module.exports = {
     folder: 'mapbox',
     path: '/mapbox',
     data: '/_data',
-    branch: 'examples_and_guides',
+    branch: 'master',
     tag: '', // 'vM.m.p'
     releases: []
   },
