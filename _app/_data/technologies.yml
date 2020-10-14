@@ -316,7 +316,7 @@
   reference_skip_at_overview: true
   examples: true
   examples_tab: true
-  repository: https://github.com/CartoDB/viz-doc/tree/master
+  repository: https://github.com/visgl/deck.gl/tree/master/modules/carto
   section: none
   priority: 3
   beta: false
@@ -342,7 +342,7 @@
   reference_skip_at_overview: true
   examples: true
   examples_tab: false
-  repository: https://github.com/CartoDB/viz-doc/tree/master
+  repository: https://github.com/CartoDB/viz-doc/tree/master/gmaps
   section: none
   priority: 3
   beta: false
@@ -368,7 +368,7 @@
   reference_skip_at_overview: true
   examples: true
   examples_tab: false
-  repository: https://github.com/CartoDB/viz-doc/tree/master
+  repository: https://github.com/CartoDB/viz-doc/tree/master/mapbox
   section: none
   priority: 3
   beta: false
