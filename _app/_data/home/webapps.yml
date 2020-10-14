@@ -7,12 +7,12 @@
 -
   image: '/developers/img/icons/gmaps.svg'
   title: 'CARTO + Google Maps'
-  description: 'If you are building your apps using Google Maps, checkout this example using our REST APIs to add CARTO layers.'
+  description: 'If you are building your apps using Google Maps, checkout this guide to know how to add CARTO layers.'
   permalink: '/developers/gmaps/guides/getting-started/'
 -
   image: '/developers/img/icons/mapbox.svg'
   title: 'CARTO + Mapbox GL'
-  description: 'Examples using CARTO with the MapboxGL vector rendering library.'
+  description: 'Checkout this guide to know how to visualize CARTO datasets in a Mapbox GL application.'
   permalink: '/developers/mapbox/guides/getting-started/'
 -
   image: '/developers/img/icons/airship.svg'
