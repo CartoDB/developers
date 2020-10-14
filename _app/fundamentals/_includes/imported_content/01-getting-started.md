@@ -12,7 +12,7 @@ Depending on your usage of CARTO platform, whether it's for visualization, analy
       <img src="{{site.baseurl}}/img/assets/fundamentals/dashboard.png">
     </div>
     <div class="grid-cell--col8 grid-cell--col12--mobile components-info">
-      <h3 class="title">Dashboard</h3>
+      <h4 class="title">Dashboard</h4>
       <p class="text u-tspace--8">A centralized place to see your connected data sources, maps, and to configure different aspects of the platform.</p>
       <a href="/login/" class="buttonLink is-green">
       <svg width="8px" height="7px" viewBox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><path class="buttonLink-media" d="M1.52245273,3.04854764 L3.68776506,0.883235307 C3.88225492,0.688745449 3.88821988,0.353713791 3.68525771,0.15075162 C3.4882313,-0.0462747862 3.15435142,-0.053333131 2.95277402,0.148244267 L0.147793654,2.95322464 C0.0109867585,3.09003153 -0.0325396573,3.29637729 0.0243152648,3.47738142 C-0.0325396573,3.65838554 0.0109867585,3.8647313 0.147793654,4.00153819 L2.95277402,6.80651857 C3.15435142,7.00809596 3.4882313,7.00103762 3.68525771,6.80401121 C3.88821988,6.60104904 3.88225492,6.26601738 3.68776506,6.07152753 L1.70421948,4.08798194 L7.99996393,4.08798194 L7.99996393,3.04854764 L1.52245273,3.04854764 Z" id="Combined-Shape" fill="#1FAC06 " transform="translate(3.999982, 3.477381) scale(-1, 1) translate(-3.999982, -3.477381) "></path></g></svg>
@@ -25,7 +25,7 @@ Depending on your usage of CARTO platform, whether it's for visualization, analy
       <img src="{{site.baseurl}}/img/assets/fundamentals/builder.png">
     </div>
     <div class="grid-cell--col8 grid-cell--col12--mobile components-info">
-      <h3 class="title">Builder</h3>
+      <h4 class="title">Builder</h4>
       <p class="text u-tspace--8">A visualization tool to create maps and dashboards and to easily share or prototype your spatial applications.</p>
       <a href="/builder/" class="buttonLink is-green">
       <svg width="8px" height="7px" viewBox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><path class="buttonLink-media" d="M1.52245273,3.04854764 L3.68776506,0.883235307 C3.88225492,0.688745449 3.88821988,0.353713791 3.68525771,0.15075162 C3.4882313,-0.0462747862 3.15435142,-0.053333131 2.95277402,0.148244267 L0.147793654,2.95322464 C0.0109867585,3.09003153 -0.0325396573,3.29637729 0.0243152648,3.47738142 C-0.0325396573,3.65838554 0.0109867585,3.8647313 0.147793654,4.00153819 L2.95277402,6.80651857 C3.15435142,7.00809596 3.4882313,7.00103762 3.68525771,6.80401121 C3.88821988,6.60104904 3.88225492,6.26601738 3.68776506,6.07152753 L1.70421948,4.08798194 L7.99996393,4.08798194 L7.99996393,3.04854764 L1.52245273,3.04854764 Z" id="Combined-Shape" fill="#1FAC06 " transform="translate(3.999982, 3.477381) scale(-1, 1) translate(-3.999982, -3.477381) "></path></g></svg>
@@ -38,7 +38,7 @@ Depending on your usage of CARTO platform, whether it's for visualization, analy
       <img src="{{site.baseurl}}/img/assets/fundamentals/engine-api.png">
     </div>
     <div class="grid-cell--col8 grid-cell--col12--mobile components-info">
-      <h3 class="title">Engine APIs and libraries</h3>
+      <h4 class="title">Engine APIs and libraries</h4>
       <p class="text u-tspace--8">If you are developing applications, we expose a set of APIs for maps creation and to perform spatial queries. These APIs are wrapped in convenient libraries and tools to accelerate development.</p>
       <a href="{{site.baseurl}}/" class="buttonLink is-green">
       <svg width="8px" height="7px" viewBox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><path class="buttonLink-media" d="M1.52245273,3.04854764 L3.68776506,0.883235307 C3.88225492,0.688745449 3.88821988,0.353713791 3.68525771,0.15075162 C3.4882313,-0.0462747862 3.15435142,-0.053333131 2.95277402,0.148244267 L0.147793654,2.95322464 C0.0109867585,3.09003153 -0.0325396573,3.29637729 0.0243152648,3.47738142 C-0.0325396573,3.65838554 0.0109867585,3.8647313 0.147793654,4.00153819 L2.95277402,6.80651857 C3.15435142,7.00809596 3.4882313,7.00103762 3.68525771,6.80401121 C3.88821988,6.60104904 3.88225492,6.26601738 3.68776506,6.07152753 L1.70421948,4.08798194 L7.99996393,4.08798194 L7.99996393,3.04854764 L1.52245273,3.04854764 Z" id="Combined-Shape" fill="#1FAC06 " transform="translate(3.999982, 3.477381) scale(-1, 1) translate(-3.999982, -3.477381) "></path></g></svg>
@@ -51,7 +51,7 @@ Depending on your usage of CARTO platform, whether it's for visualization, analy
       <img src="{{site.baseurl}}/img/assets/fundamentals/data-observatory.png">
     </div>
     <div class="grid-cell--col8 grid-cell--col12--mobile components-info">
-      <h3 class="title">Data Observatory</h3>
+      <h4 class="title">Data Observatory</h4>
       <p class="text u-tspace--8">We catalog and distribute more than 5,000 vetted public and premium spatial datasets, covering most global markets. These datasets are available on the different components of CARTO, so you can use them for data enrichments or as additional data layers for your spatial apps.</p>
       <a href="/spatial-data-catalog/" class="buttonLink is-green">
       <svg width="8px" height="7px" viewBox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><path class="buttonLink-media" d="M1.52245273,3.04854764 L3.68776506,0.883235307 C3.88225492,0.688745449 3.88821988,0.353713791 3.68525771,0.15075162 C3.4882313,-0.0462747862 3.15435142,-0.053333131 2.95277402,0.148244267 L0.147793654,2.95322464 C0.0109867585,3.09003153 -0.0325396573,3.29637729 0.0243152648,3.47738142 C-0.0325396573,3.65838554 0.0109867585,3.8647313 0.147793654,4.00153819 L2.95277402,6.80651857 C3.15435142,7.00809596 3.4882313,7.00103762 3.68525771,6.80401121 C3.88821988,6.60104904 3.88225492,6.26601738 3.68776506,6.07152753 L1.70421948,4.08798194 L7.99996393,4.08798194 L7.99996393,3.04854764 L1.52245273,3.04854764 Z" id="Combined-Shape" fill="#1FAC06 " transform="translate(3.999982, 3.477381) scale(-1, 1) translate(-3.999982, -3.477381) "></path></g></svg>
@@ -64,7 +64,7 @@ Depending on your usage of CARTO platform, whether it's for visualization, analy
       <img src="{{site.baseurl}}/img/assets/fundamentals/cartoframes.png">
     </div>
     <div class="grid-cell--col8 grid-cell--col12--mobile components-info">
-      <h3 class="title">CARTOframes</h3>
+      <h4 class="title">CARTOframes</h4>
       <p class="text u-tspace--8">A Python library for Data Scientists to maximize productivity and expose Data Observatory layers, carry out Spatial Analysis and much more.</p>
       <a href="{{site.baseurl}}/cartoframes/" class="buttonLink is-green">
       <svg width="8px" height="7px" viewBox="0 0 8 7" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><path class="buttonLink-media" d="M1.52245273,3.04854764 L3.68776506,0.883235307 C3.88225492,0.688745449 3.88821988,0.353713791 3.68525771,0.15075162 C3.4882313,-0.0462747862 3.15435142,-0.053333131 2.95277402,0.148244267 L0.147793654,2.95322464 C0.0109867585,3.09003153 -0.0325396573,3.29637729 0.0243152648,3.47738142 C-0.0325396573,3.65838554 0.0109867585,3.8647313 0.147793654,4.00153819 L2.95277402,6.80651857 C3.15435142,7.00809596 3.4882313,7.00103762 3.68525771,6.80401121 C3.88821988,6.60104904 3.88225492,6.26601738 3.68776506,6.07152753 L1.70421948,4.08798194 L7.99996393,4.08798194 L7.99996393,3.04854764 L1.52245273,3.04854764 Z" id="Combined-Shape" fill="#1FAC06 " transform="translate(3.999982, 3.477381) scale(-1, 1) translate(-3.999982, -3.477381) "></path></g></svg>
