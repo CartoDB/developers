@@ -65,6 +65,9 @@ $dc-colors: (
     section {
       a {
         color: #{$dc-color};
+        @if $dc-color == $deck-gl-c {
+          text-decoration: underline;
+        }
       }
 
       .buttonLink svg path {
