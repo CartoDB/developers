@@ -19,7 +19,7 @@ module Jekyll
       self.data['description'] = content.gsub(regex, "").gsub(/^\n+/, "").lines.first
       if first
         add = File.join(site.baseurl, dir, '/')
-        r = (tech == 'fundamentals' or tech == 'styling') ? File.join('/', tech, '/') : File.join('/', tech, 'guides/')
+        r = (tech == 'fundamentals' or tech == 'styling' or tech == 'gmaps' or tech == 'mapbox') ? File.join('/', tech, '/') : File.join('/', tech, 'guides/')
           redirect = RedirectPage.new(site, site.source, r, add)
           redirect.render(site.layouts, site.site_payload)
           redirect.write(site.dest)

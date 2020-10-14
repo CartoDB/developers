@@ -162,6 +162,14 @@ var files = [{
   cwd: '_app/deck-gl/_includes/reference/imported_content/'
 }, {
   src: ['**/*.md'],
+  dest: '_app/gmaps/_data/sidebar_guides.yml',
+  cwd: '_app/gmaps/_includes/guides/imported_content/'
+}, {
+  src: ['**/*.md'],
+  dest: '_app/mapbox/_data/sidebar_guides.yml',
+  cwd: '_app/mapbox/_includes/guides/imported_content/'
+}, {
+  src: ['**/*.md'],
   dest: '_app/cartoframes/_data/sidebar_support.yml',
   cwd: '_app/cartoframes/_includes/support/imported_content/'
 }, {
