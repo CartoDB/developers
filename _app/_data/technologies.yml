@@ -343,13 +343,13 @@
   header_title: CARTO + Google Maps
   header_subtitle: Build applications using CARTO & Google Maps.
   sub_navbar: true
-  overview: true
-  guide: false
+  overview: false
+  guide: true
   support: false
   reference_tab: false
   reference_skip_at_overview: true
   examples: true
-  examples_tab: true
+  examples_tab: false
   repository: https://github.com/CartoDB/viz-doc/tree/master
   section: none
   priority: 3
@@ -369,13 +369,13 @@
   header_title: CARTO + Mapbox GL
   header_subtitle: Build applications using CARTO & Mapbox GL.
   sub_navbar: true
-  overview: true
-  guide: false
+  overview: false
+  guide: true
   support: false
   reference_tab: false
   reference_skip_at_overview: true
   examples: true
-  examples_tab: true
+  examples_tab: false
   repository: https://github.com/CartoDB/viz-doc/tree/master
   section: none
   priority: 3

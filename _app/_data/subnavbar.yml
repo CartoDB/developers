@@ -4,9 +4,9 @@
     - name: "CARTO for deck.gl"
       url: /developers/deck-gl/
     - name: "CARTO + Google Maps"
-      url: /developers/gmaps/
+      url: /developers/gmaps/guides/getting-started/
     - name: "CARTO + Mapbox GL"
-      url: /developers/mapbox/
+      url: /developers/mapbox/guides/getting-started/
     - name: "Airship"
       url: /developers/airship/
 - name: Libraries

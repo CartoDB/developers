@@ -9,9 +9,11 @@
     <ul class="tab-navigation is-colored">
         <!-- OVERVIEW TAB -->
         {% assign o_tag = include.tech | prepend: '/' | append: '/'%}
-        <li class="tab-navigationItem">
-            <a href="{{site.baseurl}}/{{include.tech}}/" class="tab-navigationAction title {{textSize}} is-regular {% if page.url == o_tag %}is-active{% endif %}">Overview</a>
-        </li>
+        {%if tech_info.overview%}
+            <li class="tab-navigationItem">
+                <a href="{{site.baseurl}}/{{include.tech}}/" class="tab-navigationAction title {{textSize}} is-regular {% if page.url == o_tag %}is-active{% endif %}">Overview</a>
+            </li>
+        {%endif%}
         <!-- GUIDES TAB -->
         {% if include.tech == 'on-premises' or include.tech == 'on-premises-private' %}
             {% assign guide_sidebars = site_data._data.sidebar_guides | filter_sidebar: 1 %}

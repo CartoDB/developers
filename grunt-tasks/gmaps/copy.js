@@ -19,6 +19,12 @@ var files = [
     cwd: 'gmaps-repo/gmaps/examples',
     src: '**/*.png',
     dest: '<%= config.app %>/gmaps/_includes/examples/'
+  },
+  {
+    expand: true,
+    cwd: 'gmaps-repo/gmaps/docs/guides',
+    src: '**/*.md',
+    dest: '<%= config.app %>/gmaps/_includes/guides/imported_content/'
   }
 ];
 
@@ -42,6 +48,12 @@ config['gmaps'].releases.forEach(function (version) {
       cwd: 'gmaps-repos/' + version + '/gmaps/examples',
       src: '**/*.png',
       dest: '<%= config.app %>/gmaps/' + version + '/_includes/examples/'
+    },
+    {
+      expand: true,
+      cwd: 'gmaps-repos/' + version + '/gmaps/docs/guides',
+      src: ['**/*.md'],
+      dest: '<%= config.app %>/gmaps/' + version + '/_includes/guides/imported_content/'
     }
   );
 });
