@@ -81,71 +81,44 @@ If you are looking at developing your first spatial application using CARTO, you
 
 Our recommendation is that you use deck.gl as it provides the most flexible visualization and is the preferred library for CARTO. It also supports many basemaps that can be easily modified. We are also deck.gl contributors. If you want further information on the difference between the available libraries, check out this document.
 
-Check out the following Hello World example. For further information, go to CARTO for deck.gl [docs]({{site.baseurl}}/deck-gl).
+Check out the following Javascript code from the [Hello World]({{site.baseurl}}/deck-gl/examples/#example-hello-world) example to see how easy it is to visualize a CARTO dataset. 
 
-```html
-<html>
-  <head>
-    <script src="https://unpkg.com/deck.gl@^8.1.0/dist.min.js"></script>
-    <script src="https://unpkg.com/@deck.gl/carto@latest/dist.min.js"></script>
-    
-    <script src="https://api.tiles.mapbox.com/mapbox-gl-js/v1.4.0/mapbox-gl.js"></script>
-    <link href="https://api.tiles.mapbox.com/mapbox-gl-js/v1.4.0/mapbox-gl.css" rel="stylesheet" />
+```js
+deck.carto.setDefaultCredentials({
+  username: "public",
+  apiKey: "default_public",
+});
 
-    <style type="text/css">
-      body {
-        margin: 0;
-        padding: 0;
-      }
-      #map {
-        width: 100vw;
-        height: 100vh;
-      }
-    </style>
-  </head>
+const deckgl = new deck.DeckGL({
+  container: "map",
+  mapStyle: "https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json",
 
-  <body>
-    <div id="map"></div>
-  </body>
+  initialViewState: {
+    latitude: 0,
+    longitude: 0,
+    zoom: 1,
+  },
+  controller: true,
 
-  <script type="text/javascript">
-
-    deck.carto.setDefaultCredentials({
-      username: "public",
-      apiKey: "default_public",
-    });
-
-    const deckgl = new deck.DeckGL({
-      container: "map",
-      mapStyle: "https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json",
-
-      initialViewState: {
-        latitude: 0,
-        longitude: 0,
-        zoom: 1,
-      },
-      controller: true,
-
-      layers: [
-        new deck.carto.CartoSQLLayer({
-          data: `SELECT * FROM populated_places`,
-          getLineColor: [255, 255, 255],
-          getFillColor: [238, 77, 90],
-          pointRadiusMinPixels: 6,
-          lineWidthMinPixels: 1,
-        }),
-      ]
-    });
-
-  </script>
-</html>
+  layers: [
+    new deck.carto.CartoSQLLayer({
+      data: `SELECT * FROM populated_places`,
+      getLineColor: [255, 255, 255],
+      getFillColor: [238, 77, 90],
+      pointRadiusMinPixels: 6,
+      lineWidthMinPixels: 1,
+    }),
+  ]
+});
 ```
+
+Continue by reading the CARTO for deck.gl getting started [guide]({{site.baseurl}}/deck-gl/guides/getting-started) or take a look at the [examples]({{site.baseurl}}/deck-gl/examples/).
 
 ### And If I am a data scientist looking to do spatial analysis?
 
 If you are working with notebooks, you should use CARTOframes which can be integrated with standard notebook environments such as Jupyter, Google Colab or Databricks notebooks.
 
-Check out the following data enrichment example. For further information, go to CARTOframes [docs]({{site.baseurl}}/cartoframes).
+Check out the following example to see how easy it is to enrich a dataset using the Data Observatory.
 
 ```python
 from cartoframes.auth import set_default_credentials
@@ -165,3 +138,4 @@ enriched_dataset_gdf = enrichment.enrich_points(
 Layer(enriched_dataset_gdf, size_continuous_style('no_cars'))
 ```
 
+Continue by reading the CARTOframes quickstart [guide]({{site.baseurl}}/cartoframes/guides/Quickstart) or take a look at the [examples]({{site.baseurl}}/cartoframes/examples/).
