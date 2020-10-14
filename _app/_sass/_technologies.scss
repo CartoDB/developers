@@ -481,3 +481,62 @@ $dc-colors: (
     }
   }
 }
+
+.dc-fundamentals {
+
+  p {
+    font-size: 20px;
+    line-height: 32px;
+  }
+  .components-list {
+    margin-left: 0;
+
+    h3 {
+      font-size: 20px;
+      line-height: 32px;
+      font-weight: 600 !important;
+      padding: 0;
+      margin: 0;
+      border-top: unset;
+    }
+
+    li {
+      padding: 24px 0;
+      border-bottom: 1px solid #E3E8EE;
+
+      &:last-of-type {
+        border-bottom: unset;
+      }
+    }
+
+    .components-image {
+      padding-right: 16px;
+
+      img {
+        margin: 0;
+        box-shadow: unset;
+        border: unset;
+      }
+    }
+
+    .components-info {
+      padding-left: 16px;
+    }
+
+    @media (max-width: $layout-mobile) {
+      .components-image {
+        padding-right: 0;
+        text-align: center;
+
+        img {
+          width: 300px;
+        }
+      }
+
+      .components-info {
+        padding-left: 0;
+        margin-top: 24px;
+      }
+    }
+  }
+}
