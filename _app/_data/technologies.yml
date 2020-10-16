@@ -30,7 +30,6 @@
   icon_path: '/img/icons/cartoframes.svg'
   header_title: CARTOframes
   header_subtitle: A Python package for integrating CARTO maps, analysis, and data services into data science workflows.
-  header_warning: CARTOframes v1.0.4 includes breaking changes from 0.10 version, [check the migration guide](https://github.com/CartoDB/cartoframes/blob/v1.0.4/docs/developers/migrations/1.0.0.md) to learn how to update your code.
   sub_navbar: true
   overview: true
   overview_guides: ['02-Installation.md', '04-Quickstart.md']
