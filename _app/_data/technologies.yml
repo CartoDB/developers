@@ -57,6 +57,7 @@
   icon_path: '/img/icons/cartoframes.svg'
   header_title: CARTOframes
   header_subtitle: A Python package for integrating CARTO maps, analysis, and data services into data science workflows.
+  header_warning: "We will no longer support Data Observatory within this version of CARTOframes from the 1st of January 2021. We strongly recommend using the latest version of CARTOframes for the best experience."
   sub_navbar: true
   overview: true
   guide: true
