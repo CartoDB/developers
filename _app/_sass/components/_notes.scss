@@ -187,16 +187,30 @@
   content: 'WARNING';
 }
 
-.Content-warning.warning-subtitle,
-.Content-alert.warning-subtitle,
-.warning.warning-subtitle {
-  &:before {
+/* End of content/tip notes */
+
+.header-warning {
+  display: block;
+  position: relative;
+  background-color: #FFFFC0;
+  background-image: url('/developers/img/icons/warning.svg');
+  background-repeat: no-repeat;
+  background-position: 20px center;
+  padding: 24px 24px 24px 84px;
+  width: 800px;
+  max-width: 100%;
+
+  &::after {
     content: '';
-    display: none;
+    position: absolute;
+    background-color: $docs-grey;
+    height: calc(100% - 32px);
+    width: 1px;
+    top: 16px;
+    left: 64px;
+  }
+
+  a {
+    text-decoration: underline;
   }
 }
-
-.admonition-title {
-  display: none;
-}
-/* End of content/tip notes */

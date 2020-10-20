@@ -30,7 +30,6 @@
   icon_path: '/img/icons/cartoframes.svg'
   header_title: CARTOframes
   header_subtitle: A Python package for integrating CARTO maps, analysis, and data services into data science workflows.
-  header_warning: CARTOframes v1.0.4 includes breaking changes from 0.10 version, [check the migration guide](https://github.com/CartoDB/cartoframes/blob/v1.0.4/docs/developers/migrations/1.0.0.md) to learn how to update your code.
   sub_navbar: true
   overview: true
   overview_guides: ['02-Installation.md', '04-Quickstart.md']
@@ -57,6 +56,7 @@
   icon_path: '/img/icons/cartoframes.svg'
   header_title: CARTOframes
   header_subtitle: A Python package for integrating CARTO maps, analysis, and data services into data science workflows.
+  header_warning: "We will no longer support Data Observatory within this version of CARTOframes from the 1st of January 2021. We strongly recommend using the latest version of CARTOframes for the best experience."
   sub_navbar: true
   overview: true
   guide: true
@@ -466,7 +466,6 @@
   icon_path: '/img/icons/data-observatory.svg'
   header_title: Data Observatory
   header_subtitle: Gain access to a catalog of curated datasets, and apply the results to your own datasets.
-  header_warning: You are seeing how to interact with the new Data Observatory v2. If you want to check the documentation of the old version, please click [here]({{site.baseurl}}/data-observatory/v1).
   sub_navbar: true
   overview: true
   guide: true
@@ -488,7 +487,7 @@
   icon_path: '/img/icons/data-observatory.svg'
   header_title: Data Observatory
   header_subtitle: Gain access to a catalog of curated datasets, and apply the results to your own datasets.
-  header_warning: You are seeing how to interact with the old Data Observatory v1. If you want to check the documentation of the newest version, please click [here]({{site.baseurl}}/data-observatory/).
+  header_warning: We will no longer support this version of Data Observatory from the 1st of January 2021. Please use the [latest version]({{site.baseurl}}/data-observatory/) to avoid disruption in the future.
   sub_navbar: true
   overview: true
   guide: true

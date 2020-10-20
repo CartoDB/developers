@@ -63,9 +63,9 @@
 
         {% if tech_info.header_warning %}
           <p class="is-caption is-caption--mobile is-txtSoftGrey u-vspace--28">{{ tech_info.header_subtitle }}</p>
-          <span class="is-caption is-caption--mobile Content-warning warning-subtitle is-semibold u-vspace--16">
+          <div class="is-caption is-caption--mobile header-warning is-semibold u-vspace--16">
             {{ tech_info.header_warning | liquify | markdownify }}
-          </span>
+          </div>
         {% else %}
           <p class="is-caption is-caption--mobile is-txtSoftGrey u-vspace--28 u-vspace--48">{{tech_info.header_subtitle}}</p>
         {% endif %}
