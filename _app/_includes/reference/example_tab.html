@@ -9,7 +9,7 @@
 <div class="js-tab-example js-tab-javascript tab-example">
 {% endif %}
 <code class="example-title">Example</code>
-<code class="example-title">{{ caption | remove: '(String)'}}</code>
+<code class="example-title">{{ caption | remove: '(String)' | escape}}</code>
 <div id="{{include.id}}-{{forloop.index}}">
 {% highlight javascript linenos %}
 {{ example.description }}

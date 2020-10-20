@@ -8,6 +8,7 @@ module.exports = function (grunt) {
   });
 
   var env = grunt.option('target') || 'development';
+  grunt.loadNpmTasks('grunt-contrib-htmlmin');
 
   grunt.initConfig({
     /* General config */

@@ -7,17 +7,18 @@ module.exports = {
       removeAttributeQuotes: true,
       removeCommentsFromCDATA: true,
       removeEmptyAttributes: true,
-      removeRedundantAttributes: false,
       removeOptionalTags: true,
+      removeRedundantAttributes: true,
       useShortDoctype: true,
-      minifyJS: true,
+      removeComments: true,
+      minifyJS: false,
       minifyCSS: true
     },
     files: [{
       expand: true,
-      cwd: '<%= config.dist %><%= config.baseurl %>',
-      src: '**/*.html',
-      dest: '<%= config.dist %><%= config.baseurl %>'
+      cwd: '<%= config.dist %><%= config.baseurl %>/cartoframes',
+      src: ['**/*.html'],
+      dest: '<%= config.dist %><%= config.baseurl %>/cartoframes'
     }]
   }
 }
