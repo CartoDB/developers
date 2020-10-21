@@ -12,17 +12,11 @@
 
         <!-- Add link if necessary -->
         <li class="u-vspace--8 u-lspace--16 u-tspace--32 title is-small">
-            {% if category.file %}
+            {% if category.file or include.cartoframes_sidebar %}
                 <a class="js-exampletab u-ellipsis"
                    href="#example-{{ category.title | format_hash }}"
                    role="button">
                    {{category.title}}
-                </a>
-            {% elsif include.cartoframes_sidebar%}
-                <a class="js-exampletab u-ellipsis"
-                    href="#example-{{category.title | format_hash}}"
-                    role="button">
-                    {{category.title}}
                 </a>
             {% else %}
                 {{category.title}}
