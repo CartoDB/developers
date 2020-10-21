@@ -42,9 +42,11 @@ $(document).ready(function () {
         var hash = this.hash.replace(/\./g, '-');
 
         if ($(hash)) {
-            window.scrollTo({
-                top: $(hash).offset().top - 150,
-            });
+            if ($(hash).offset()) {
+                window.scrollTo({
+                    top: $(hash).offset().top - 150,
+                });
+            }
             //If link has a collapsed block to be opened
             $(".wrap-block").removeClass("is-active");
             $(hash).closest('.wrap-block').addClass("is-active")
