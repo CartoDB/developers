@@ -32,7 +32,7 @@
   header_subtitle: A Python package for integrating CARTO maps, analysis, and data services into data science workflows.
   sub_navbar: true
   overview: true
-  overview_guides: ['02-Installation.md', '03-Data-Management.md']
+  overview_guides: ['02-Installation.md', '04-Data-Visualization.md']
   guide: true
   support: true
   reference_tab: true
