@@ -63,7 +63,7 @@ $(document).ready(function () {
         if (window.location.hash) {
             if ($(location.hash).length > 0) {
                 $(location.hash).addClass('is-active');
-                
+                loadExternalExamples(location.hash.split('#')[1]);
                 ///Lazy load for maps
                 var $iframes = $(location.hash + ' iframe');
                 $iframes.each(function (iframe) {
