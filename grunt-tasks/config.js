@@ -41,7 +41,7 @@ module.exports = {
     path: '/cartoframes',
     branch: 'feature/ch110203/restructure-guides-to-follow-similar-structure',
     tag: '',
-    releases: ['v1.0.4', 'v0.10.1']
+    releases: ['v0.10.1']
   },
   /* carto-vl config */
   'carto-vl': {
