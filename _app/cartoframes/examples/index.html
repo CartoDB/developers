@@ -112,8 +112,7 @@ title: "CARTOframes - Example Workflows"
                   {% endif %}
 
                   {% if tech_info.parent_root %}
-                    {% capture item_section %}{% include_absolute cartoframes/_includes/examples/imported_content/{{sample.file}}.html %}{% endcapture %}
-                    {{ item_section | liquify | markdownify }}
+                    <div class="js-load-external-sample" data-src="/developers/cartoframes/examples/cf-sample/{{sample.file}}.html"></div>
                   {% else %}
                     {% capture item_section %}{% include_absolute cartoframes/{{tech_info.version}}/_includes/examples/imported_content/{{sample.file}}.html %}{% endcapture %}
                     {{ item_section | liquify | markdownify }}

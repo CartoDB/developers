@@ -39,7 +39,7 @@
         {% for category in categories %}
             {% assign examples =  include.examples | where: 'title' , category.title | first %}
             {% if examples.samples %}
-            <optgroup label="{{ category }}">
+            <optgroup label="{{category.title}}">
                 {% for example in examples.samples %}
                 <option value="/developers/{{tech}}/examples/#example-{{ example.title | format_hash }}">{{example.title}}</option>
                 {% endfor %}
