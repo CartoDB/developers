@@ -18,6 +18,12 @@
                    role="button">
                    {{category.title}}
                 </a>
+            {% elsif include.cartoframes_sidebar%}
+                <a class="js-exampletab u-ellipsis"
+                    href="#example-{{category.title | format_hash}}"
+                    role="button">
+                    {{category.title}}
+                </a>
             {% else %}
                 {{category.title}}
             {% endif %}
