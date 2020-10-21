@@ -261,6 +261,16 @@ $dc-colors: (
       }
     }
 
+    .doc-examples__source-link {
+      position: absolute;
+      top: 0;
+      right: 0;
+      padding: 20px;
+      font-size: 14px;
+      line-height: 22px;
+      font-family: 'Montserrat', Helvetica, Arial, sans-serif;
+    }
+
     .doc-examples__cartoframes-row {
       display: -ms-grid;
       display: grid;
@@ -425,6 +435,16 @@ $dc-colors: (
 
     code.highlight-rouge {
       background-color: #daffd5;
+    }
+
+    .doc-guides__source-link {
+      position: absolute;
+      top: 0;
+      right: 0;
+      padding: 20px;
+      font-size: 14px;
+      line-height: 22px;
+      font-family: 'Montserrat', Helvetica, Arial, sans-serif;
     }
 
     // HTML elements generated in the Markdown Guides

@@ -109,8 +109,8 @@ title: "CARTOframes - Example Workflows"
                     <div class="doc-examples__breadcrumbs">
                       <a href="#example-{{ category.title | format_hash }}" class="js-exampletab">{{ category.title }}</a><p> > {{ sample.title }}</p>
                     </div>
-                    <a href="https://nbviewer.jupyter.org/github/CartoDB/cartoframes/blob/{{ tech_info.version }}/docs/examples/{{ sample.path }}/{{ sample.file }}.ipynb"
-                      target="_blank" style="position:absolute; top:0; right:0; padding:20px; font-size:14px;">
+                    <a class="doc-examples__source-link" target="_blank"
+                      href="https://nbviewer.jupyter.org/github/CartoDB/cartoframes/blob/{{ tech_info.version }}/docs/examples/{{ sample.path }}/{{ sample.file }}.ipynb">
                       View source
                     </a>
                   {% endif %}

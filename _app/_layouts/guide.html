@@ -29,8 +29,8 @@
             <div class="container container--dc">
               <div class="u-tspace--32 u-lspace--0--tablet u-lspace--32">
                   {% if tech == 'cartoframes' %}
-                  <a href="https://nbviewer.jupyter.org/github/CartoDB/cartoframes/blob/{{ tech_info.version }}/docs/guides/{{ page.guide | split: '.' | first }}.ipynb"
-                     target="_blank" style="position:absolute; top:0; right:0; padding:20px; font-size:14px;">
+                  <a class="doc-guides__source-link" target="_blank"
+                     href="https://nbviewer.jupyter.org/github/CartoDB/cartoframes/blob/{{ tech_info.version }}/docs/guides/{{ page.guide | split: '.' | first }}.ipynb">
                     View source
                   </a>
                   {% endif %}
