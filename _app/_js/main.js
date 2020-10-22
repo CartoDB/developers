@@ -42,9 +42,11 @@ $(document).ready(function () {
         var hash = this.hash.replace(/\./g, '-');
 
         if ($(hash)) {
-            window.scrollTo({
-                top: $(hash).offset().top - 150,
-            });
+            if ($(hash).offset()) {
+                window.scrollTo({
+                    top: $(hash).offset().top - 150,
+                });
+            }
             //If link has a collapsed block to be opened
             $(".wrap-block").removeClass("is-active");
             $(hash).closest('.wrap-block').addClass("is-active")
@@ -63,7 +65,7 @@ $(document).ready(function () {
         if (window.location.hash) {
             if ($(location.hash).length > 0) {
                 $(location.hash).addClass('is-active');
-                
+                loadExternalExamples(location.hash.split('#')[1]);
                 ///Lazy load for maps
                 var $iframes = $(location.hash + ' iframe');
                 $iframes.each(function (iframe) {

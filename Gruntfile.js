@@ -8,6 +8,7 @@ module.exports = function (grunt) {
   });
 
   var env = grunt.option('target') || 'development';
+  grunt.loadNpmTasks('grunt-contrib-htmlmin');
 
   grunt.initConfig({
     /* General config */
@@ -598,7 +599,8 @@ module.exports = function (grunt) {
     'cssmin',
     'uglify',
     'filerev',
-    'usemin'
+    'usemin',
+    'htmlmin'
   ]);
 
   grunt.registerTask(

@@ -6,6 +6,7 @@ $(document).ready(function () {
             e.preventDefault();
             var selectedId = $(this).attr('href').split('#')[1];
             $('.example').removeClass('is-active');
+            loadExternalExamples(selectedId);
             $('.js-examples').find('[id="' + selectedId + '"]').addClass('is-active')
             $('.example-missing-note').removeClass('is-active');
             window.location.hash = '#' + selectedId;
@@ -104,6 +105,12 @@ $(document).ready(function () {
     });
 });
 
+function loadExternalExamples(selectedId) {
+    var elem = $('.js-examples').find('[id="' + selectedId + '"] .js-load-external-sample');
+    var url = elem.data("src");
+    if (url)
+        elem.load(url);
+}
 
 function lazyLoadExamples(selectedId) {
     var $iframes = $('.js-examples').find('[id="' + selectedId + '"] iframe');

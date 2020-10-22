@@ -12,7 +12,7 @@
 
         <!-- Add link if necessary -->
         <li class="u-vspace--8 u-lspace--16 u-tspace--32 title is-small">
-            {% if category.file %}
+            {% if category.file or include.cartoframes_sidebar %}
                 <a class="js-exampletab u-ellipsis"
                    href="#example-{{ category.title | format_hash }}"
                    role="button">
@@ -39,7 +39,7 @@
         {% for category in categories %}
             {% assign examples =  include.examples | where: 'title' , category.title | first %}
             {% if examples.samples %}
-            <optgroup label="{{ category }}">
+            <optgroup label="{{category.title}}">
                 {% for example in examples.samples %}
                 <option value="/developers/{{tech}}/examples/#example-{{ example.title | format_hash }}">{{example.title}}</option>
                 {% endfor %}

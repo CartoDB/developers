@@ -48,6 +48,7 @@ _app/auth-api/_includes/guides/img/*
 _app/cartoframes/v*
 _app/cartoframes/img/*
 _app/cartoframes/examples/notebooks/
+_app/cartoframes/examples/cf-sample/*
 _app/on-premises/
 Pipfile
 .bundle
@@ -62,3 +63,4 @@ _app/sql-api/reference/swagger.yaml
 _app/on-premises-private/guides/img/*
 _app/airship/reference/imported_content/*
 package-lock.json
+node_modules
