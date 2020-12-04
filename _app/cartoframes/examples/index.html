@@ -102,13 +102,17 @@ title: "CARTOframes - Example Workflows"
           
           <!-- Examples -->
           {% for sample in category.samples %}
-            <div id="example-{{ sample.title | format_hash }}" class="example {% if forloop.first and first %}is-first{% endif %}">
+            <div id="example-{{ sample.title | format_hash }}" class="example {% if forloop.first and first %}is-first{% endif %}" style="position: relative;">
               <div class="menu-map grid grid-cell u-noPadding">
                 <div class="grid-cell--col12">
                   {% if category.title %}
                     <div class="doc-examples__breadcrumbs">
                       <a href="#example-{{ category.title | format_hash }}" class="js-exampletab">{{ category.title }}</a><p> > {{ sample.title }}</p>
                     </div>
+                    <a class="doc-examples__source-link" target="_blank"
+                      href="https://nbviewer.jupyter.org/github/CartoDB/cartoframes/blob/{{ tech_info.version }}/docs/examples/{{ sample.path }}/{{ sample.file }}.ipynb">
+                      View source
+                    </a>
                   {% endif %}
 
                   {% if tech_info.parent_root %}
