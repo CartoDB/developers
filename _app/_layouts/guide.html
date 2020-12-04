@@ -28,13 +28,13 @@
         <div class="grid-cell grid-cell--col8 content-guide grid-cell--col10--tablet grid-cell--col12--mobile is-borderLeft">
             <div class="container container--dc">
               <div class="u-tspace--32 u-lspace--0--tablet u-lspace--32">
-                  {% if tech == 'cartoframes' %}
+                  {% if tech == 'cartoframes' and page.guide != '00-Introduction.md' %}
                   <a class="doc-guides__source-link" target="_blank"
                      href="https://nbviewer.jupyter.org/github/CartoDB/cartoframes/blob/{{ tech_info.version }}/docs/guides/{{ page.guide | split: '.' | first }}.ipynb">
                     View source
                   </a>
                   {% endif %}
-                  {{ page.imported_content | liquify| markdownify }}
+                  {{ page.imported_content | liquify | markdownify }}
               </div>
             </div>
         </div>

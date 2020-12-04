@@ -39,7 +39,7 @@ module.exports = {
     folder: 'cartoframes',
     data: '/_data',
     path: '/cartoframes',
-    branch: 'feature/ch110203/restructure-guides-to-follow-similar-structure',
+    branch: 'release/1.1.0',
     tag: '',
     releases: ['v0.10.1']
   },

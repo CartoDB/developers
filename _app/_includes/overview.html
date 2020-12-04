@@ -142,7 +142,7 @@
     <div class="grid container u-wideMargin--big js-tabs-overviewExamples">
       <div class="grid-cell grid-cell--col9 grid-cell--col12--mobile only-code-example">
         {% assign examples_list =  site_data._data.examples.categories | first %}
-        {% for example in examples_list.samples | limit: 3 %}
+        {% for example in examples_list.samples | limit: 1 %}
           <div class="exampleNotebook-overview" id="tab-example-{{forloop.index}}">
               {% if tech_info.parent_root %}
                 {% capture example_block %}{% include_absolute {{tech}}/_includes/examples/imported_content/{{example.file}}.html %}{% endcapture %}
@@ -155,7 +155,7 @@
         {% endfor %}
       </div>
         <ul class="grid-cell grid-cell--col3 grid-cell--col12--mobile">
-          {% for example in examples_list.samples | limit: 3 %}
+          {% for example in examples_list.samples | limit: 1 %}
             <li class="u-vspace--12 tab-overviewExamples"><a class="title is-caption is-regular" href="#tab-example-{{forloop.index}}">{{example.title}}</a></li>
           {% endfor %}
         </ul>

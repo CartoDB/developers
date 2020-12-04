@@ -1,7 +1,7 @@
 <!-- Add link to intro if necessary -->
-<ul class="grid-cell grid-cell--col2 sidebar grid-cell--col12--tablet is-bgSoftGrey desktop" id="js-exampletabs">
+<ul class="grid-cell grid-cell--col2 sidebar grid-cell--col12--tablet is-bgSoftGrey desktop u-tspace--12" id="js-exampletabs">
     {% if examples_main and examples_main.title %}
-    <li class="u-vspace--8 u-lspace--16 u-tspace--32 title is-small">
+    <li class="u-tspace--20 u-lspace--28 title is-small is-regular">
         <a class="js-exampletab u-ellipsis" href="#example-{{ examples_main.title | format_hash }}">{{examples_main.title}}</a>
     </li>
     {% endif %}
@@ -11,7 +11,7 @@
         {% if examples.samples %}
 
         <!-- Add link if necessary -->
-        <li class="u-vspace--8 u-lspace--16 u-tspace--32 title is-small">
+        <li class="u-tspace--20 u-lspace--28 title is-small is-regular">
             {% if category.file or include.cartoframes_sidebar %}
                 <a class="js-exampletab u-ellipsis"
                    href="#example-{{ category.title | format_hash }}"
