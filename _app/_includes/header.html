@@ -1,5 +1,7 @@
 <header class="header js-Header is-bgBaseGrey">
   {% assign tech = site.data | get_tech: page.path %}
+  {% assign tech_info = site.data._data.technologies | where_exp: "t", "t.slug == tech" | first %}
+
   {% include navbar.html tech = tech%}
 
   {% if page.url == "/" %}
