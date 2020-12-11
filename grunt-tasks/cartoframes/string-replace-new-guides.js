@@ -27,6 +27,9 @@ module.exports = {
     }, {
       pattern: /\]\(img\//g,
       replacement: '](../../img/'
+    }, {
+      pattern: /!\[png\]\(/g,
+      replacement: '![png](../../img/'
     }]
   }
 };

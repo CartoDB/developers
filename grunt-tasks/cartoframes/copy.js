@@ -23,8 +23,8 @@ var files = [{
     dest: '<%= config.app %>/cartoframes/_includes/examples/imported_content'
   }, {
     expand: true,
-    cwd: cwd + '/guides/img',
-    src: '**/*.*',
+    cwd: cwd + '/guides',
+    src: '**/*.png',
     dest: '<%= config.app %>/cartoframes/img/'
   }, {
     expand: true,
@@ -57,8 +57,8 @@ config['cartoframes'].releases.forEach(function (version) {
     dest: '<%= config.app %>/cartoframes/' + version + '/_data/'
   }, {
     expand: true,
-    cwd: 'cartoframes-repos/' + version + '/docs/guides/img',
-    src: '**/*.*',
+    cwd: 'cartoframes-repos/' + version + '/docs/guides',
+    src: '**/*.png',
     dest: '<%= config.app %>/cartoframes/' + version + '/img/'
   }, {
     expand: true,
