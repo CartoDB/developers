@@ -57,12 +57,13 @@
   }
 
   img {
+    display: block;
+    margin: 10px auto;
     border: 1px solid #f3f3f3;
     box-shadow: 0 1px 5px 0 rgba(220, 220, 220, 0.14);
     background-clip: padding-box;
     max-width: 100%;
     height: auto!important;
-    margin: 10px 0 10px 0;
   }
 
   figcaption {
