@@ -29,7 +29,7 @@ module.exports = {
       replacement: '](../../img/'
     }, {
       pattern: /!\[png\]\(/g,
-      replacement: '![png](../../img/'
+      replacement: '![](../../img/'
     }]
   }
 };
