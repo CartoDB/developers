@@ -24,7 +24,12 @@ var files = [{
   }, {
     expand: true,
     cwd: cwd + '/guides',
-    src: '**/*.png',
+    src: ['**/*.png', '!img/**'],
+    dest: '<%= config.app %>/cartoframes/img/'
+  }, {
+    expand: true,
+    cwd: cwd + '/guides/img',
+    src: '**/*.*',
     dest: '<%= config.app %>/cartoframes/img/'
   }, {
     expand: true,
@@ -58,7 +63,12 @@ config['cartoframes'].releases.forEach(function (version) {
   }, {
     expand: true,
     cwd: 'cartoframes-repos/' + version + '/docs/guides',
-    src: '**/*.png',
+    src: ['**/*.png', '!img/**'],
+    dest: '<%= config.app %>/cartoframes/' + version + '/img/'
+  }, {
+    expand: true,
+    cwd: 'cartoframes-repos/' + version + '/docs/guides/img',
+    src: '**/*.*',
     dest: '<%= config.app %>/cartoframes/' + version + '/img/'
   }, {
     expand: true,
