@@ -101,7 +101,7 @@ module.exports = {
     folder: 'amazon-location',
     path: '/amazon-location',
     data: '/_data',
-    branch: 'amazon-location',
+    branch: 'master',
     tag: '', // 'vM.m.p'
     releases: []
   },
