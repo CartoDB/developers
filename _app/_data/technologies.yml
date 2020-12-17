@@ -349,6 +349,32 @@
   deprecated: false
   full_deprecated: false
 -
+  parent_slug: amazon-location
+  slug: amazon-location
+  parent_root: true
+  versions: false
+  version: ''
+  overview_name: CARTO + Amazon Location
+  overview_text:
+    - Take a look to this guide to know how to visualize CARTO layers in an application built using Amazon Location Service
+  icon_path: '/img/icons/aws.svg'
+  header_title: CARTO + Amazon Location
+  header_subtitle: Build applications using CARTO & Amazon Location.
+  sub_navbar: true
+  overview: false
+  guide: true
+  support: false
+  reference_tab: false
+  reference_skip_at_overview: true
+  examples: false
+  examples_tab: false
+  repository: https://github.com/CartoDB/viz-doc/tree/master/amazon-location
+  section: none
+  priority: 3
+  beta: false
+  deprecated: false
+  full_deprecated: false
+-
   parent_slug: mapbox
   slug: mapbox
   parent_root: true

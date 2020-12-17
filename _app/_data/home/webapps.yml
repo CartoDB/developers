@@ -15,7 +15,8 @@
   description: 'Checkout this guide to know how to visualize CARTO datasets in a Mapbox GL application.'
   permalink: '/developers/mapbox/guides/getting-started/'
 -
-  image: '/developers/img/icons/airship.svg'
-  title: 'Airship'
-  description: 'Think of bootstrap, but for geospatial applications. Airship provides a design system and components to help you build beautiful geospatial apps.'
-  permalink: '/developers/airship/'
+  image: '/developers/img/icons/aws.svg'
+  title: 'CARTO + Amazon Location'
+  description: 'Take a look to this guide to know how to visualize CARTO layers in an application built using Amazon Location Service'
+  permalink: '/developers/amazon-location/'
+

@@ -7,6 +7,10 @@
   title: CARTO VL
   permalink: '/developers/carto-vl/'
 -
+  image: '/developers/img/icons/airship.svg'
+  title: 'Airship'
+  permalink: '/developers/airship/'
+-
   image: '/developers/img/icons/torque-js.svg'
   title: Torque.js
   permalink: '/developers/torque-js/'

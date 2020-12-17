@@ -7,8 +7,8 @@
       url: /developers/gmaps/guides/getting-started/
     - name: "CARTO + Mapbox GL"
       url: /developers/mapbox/guides/getting-started/
-    - name: "Airship"
-      url: /developers/airship/
+    - name: "Amazon Location"
+      url: /developers/amazon-location/
 - name: Libraries
   dropdownElements:
     - name: "Python SDK"
@@ -46,6 +46,8 @@
       url: /developers/carto-js/
     - name: "CARTO VL"
       url: /developers/carto-vl/
+    - name: "Airship"
+      url: /developers/airship/
     - name: "Torque.js"
       url: /developers/torque-js/
     - name: "CartoCSS"

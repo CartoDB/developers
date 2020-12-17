@@ -39,6 +39,9 @@ module.exports = function (grunt) {
       'gmaps-preclone': require('./grunt-tasks/gmaps/clean-preclone'),
       'gmaps-postclone': require('./grunt-tasks/gmaps/clean-postclone'),
 
+      'amazon-location-preclone': require('./grunt-tasks/amazon-location/clean-preclone'),
+      'amazon-location-postclone': require('./grunt-tasks/amazon-location/clean-postclone'),
+
       'mapbox-preclone': require('./grunt-tasks/mapbox/clean-preclone'),
       'mapbox-postclone': require('./grunt-tasks/mapbox/clean-postclone'),
 
@@ -120,6 +123,9 @@ module.exports = function (grunt) {
 
       'gmaps-copy': require('./grunt-tasks/gmaps/copy'),
       'gmaps-copy-examples': require('./grunt-tasks/gmaps/copy-examples'),
+
+      'amazon-location-copy': require('./grunt-tasks/amazon-location/copy'),
+      'amazon-location-copy-examples': require('./grunt-tasks/amazon-location/copy-examples'),
 
       'mapbox-copy': require('./grunt-tasks/mapbox/copy'),
       'mapbox-copy-examples': require('./grunt-tasks/mapbox/copy-examples'),
@@ -211,6 +217,8 @@ module.exports = function (grunt) {
 
       'gmaps-gitclone': require('./grunt-tasks/gmaps/shell-gitclone'),
 
+      'amazon-location-gitclone': require('./grunt-tasks/amazon-location/shell-gitclone'),
+
       'mapbox-gitclone': require('./grunt-tasks/mapbox/shell-gitclone'),
 
       'cartojs-gitclone': require('./grunt-tasks/carto-js/shell-gitclone'),
@@ -264,6 +272,8 @@ module.exports = function (grunt) {
       'deck-gl-reference': require('./grunt-tasks/deck-gl/string-replace-reference'),
 
       'gmaps-examples': require('./grunt-tasks/gmaps/string-replace-examples'),
+
+      'amazon-location-examples': require('./grunt-tasks/amazon-location/string-replace-examples'),
 
       'mapbox-examples': require('./grunt-tasks/mapbox/string-replace-examples'),
 
@@ -375,6 +385,15 @@ module.exports = function (grunt) {
     'string-replace:gmaps-examples',
     'copy:gmaps-copy-examples',
     'clean:gmaps-postclone'
+  ]);
+
+  grunt.registerTask('amazon-location-doc', [
+    'clean:amazon-location-preclone',
+    'shell:amazon-location-gitclone',
+    'copy:amazon-location-copy',
+    'string-replace:amazon-location-examples',
+    'copy:amazon-location-copy-examples',
+    'clean:amazon-location-postclone'
   ]);
 
   /* MAPBOX TASK ROUTINE */
@@ -564,6 +583,7 @@ module.exports = function (grunt) {
     'web-sdk-doc',
     'deck-gl-doc',
     'gmaps-doc',
+    'amazon-location-doc',
     'mapbox-doc',
     'cartoframesdoc',
     'cartojsallldoc',

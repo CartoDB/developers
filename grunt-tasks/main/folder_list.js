@@ -166,6 +166,10 @@ var files = [{
   cwd: '_app/gmaps/_includes/guides/imported_content/'
 }, {
   src: ['**/*.md'],
+  dest: '_app/amazon-location/_data/sidebar_guides.yml',
+  cwd: '_app/amazon-location/_includes/guides/imported_content/'
+}, {
+  src: ['**/*.md'],
   dest: '_app/mapbox/_data/sidebar_guides.yml',
   cwd: '_app/mapbox/_includes/guides/imported_content/'
 }, {
