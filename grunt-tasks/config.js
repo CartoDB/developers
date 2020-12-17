@@ -96,6 +96,15 @@ module.exports = {
     tag: '', // 'vM.m.p'
     releases: []
   },
+  amazonLocation: {
+    repo: 'git://github.com/CartoDB/viz-doc.git',
+    folder: 'amazon-location',
+    path: '/amazon-location',
+    data: '/_data',
+    branch: 'master',
+    tag: '', // 'vM.m.p'
+    releases: []
+  },
   /* mapbox config */
   mapbox: {
     repo: 'git://github.com/CartoDB/viz-doc.git',

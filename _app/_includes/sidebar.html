@@ -29,7 +29,7 @@
                     {% else %}
                         {% capture url_target %}{{site.baseurl}}/{{include.tech}}/{{include.section}}/{{ item_slug }}/{% endcapture %}
                     {% endif %}
-                    <a class="title is-small {% if page.url contains item_slug %} is-current js-selectedElement{%else%} is-regular{%endif%}" href="{{url_target}}">
+                    <a class="title is-small u-uppercase {% if page.url contains item_slug %} is-current js-selectedElement{%else%} is-regular{%endif%}" href="{{url_target}}">
                         {{ item_name }}
                     </a>
                 </li>
