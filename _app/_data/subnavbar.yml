@@ -7,7 +7,7 @@
       url: /developers/gmaps/guides/getting-started/
     - name: "CARTO + Mapbox GL"
       url: /developers/mapbox/guides/getting-started/
-    - name: "Amazon Location"
+    - name: "CARTO + Amazon Location"
       url: /developers/amazon-location/
 - name: Libraries
   dropdownElements:
