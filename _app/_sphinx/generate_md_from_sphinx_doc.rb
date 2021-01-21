@@ -1,4 +1,5 @@
 require 'erb'
+require 'fileutils'
 
 PROJECT_NAME = ARGV[0]
 SPHINX_SOURCES_PATH = ARGV[1]
