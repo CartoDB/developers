@@ -1,4 +1,5 @@
 require 'json'
+require 'fileutils'
 
 PROJECT_PATH = ARGV[0]
 SOURCES_PATH = ARGV[1]
