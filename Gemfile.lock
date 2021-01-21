@@ -106,5 +106,5 @@ DEPENDENCIES
   jekyll-redirect-from
   kramdown
 
-BUNDLED WITH
-   1.17.2
+#BUNDLED WITH
+#   1.17.2
