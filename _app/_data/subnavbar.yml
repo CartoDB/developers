@@ -1,56 +1,42 @@
-- name: Web App Development
-  shortName: Web Apps
+- name: Dashboard
+  url: https://carto.com/help/tutorials/your-dashboard-overview
+  isLink: true
+- name: Builder
+  url: https://carto.com/help/tutorials/using-builder
+  isLink: true
+- name: CARTOframes
+  url: https://carto.com/developers/cartoframes
+  isLink: true
+- name: Data Observatory
+  url: https://carto.com/help/working-with-data/#data-observatory
+  isLink: true
+- name: Dev tools
   dropdownElements:
-    - name: "CARTO for deck.gl"
-      url: /developers/deck-gl/
-    - name: "CARTO + Google Maps"
-      url: /developers/gmaps/guides/getting-started/
-    - name: "CARTO + Mapbox GL"
-      url: /developers/mapbox/guides/getting-started/
-    - name: "CARTO + Amazon Location"
-      url: /developers/amazon-location/
-- name: Libraries
-  dropdownElements:
-    - name: "Python SDK"
-      url: /developers/python-sdk/
-    - name: "CARTOframes"
-      url: /developers/cartoframes/
-    - name: "Mobile SDK"
-      url: /developers/mobile-sdk/
+    - name: BigQuery Tiler
+      url: /documentation/bq-tiler/
+    - name: CARTO for React
+      url: /documentation/bq-tiler/
+    - name: CARTO for deck.gl
+      url: https://carto.com/developers/deck-gl
+    - name: CARTO + Google Maps
+      url: https://carto.com/developers/gmaps/guides/getting-started
+    - name: CARTO + Mapbox GL
+      url: https://carto.com/developers/mapbox/guides/getting-started
+    - name: CARTO + Amazon Location
+      url: https://carto.com/developers/amazon-location
+    - name: Mobile SDK
+      url: https://carto.com/developers/mobile-sdk
 - name: APIs
   dropdownElements:
-    - name: "SQL API"
-      url: /developers/sql-api/
-    - name: "Maps API"
-      url: /developers/maps-api/
-    - name: "Import API"
-      url: /developers/import-api/
-    - name: "Data Services API"
-      url: /developers/data-services-api/
-    - name: "Auth API"
-      url: /developers/auth-api/
-    - name: "Federated Tables API"
-      url: /developers/federated-tables-api/
-- name: Fundamentals
-  dropdownElements:
-    - name: "Getting started"
-      url: /developers/fundamentals/getting-started/
-    - name: "Authorization"
-      url: /developers/fundamentals/authorization/
-    - name: "Limits"
-      url: /developers/fundamentals/limits/
-- name: Previous
-  hideNavbar: true
-  dropdownElements:
-    - name: "CARTO.js"
-      url: /developers/carto-js/
-    - name: "CARTO VL"
-      url: /developers/carto-vl/
-    - name: "Airship"
-      url: /developers/airship/
-    - name: "Torque.js"
-      url: /developers/torque-js/
-    - name: "CartoCSS"
-      url: /developers/styling/cartocss/
-    - name: "TurboCARTO"
-      url: /developers/styling/turbocarto/
+    - name: SQL API
+      url: https://carto.com/developers/sql-api
+    - name: Maps API
+      url: https://carto.com/developers/maps-api
+    - name: Import API
+      url: https://carto.com/developers/import-api
+    - name: Data Services API
+      url: https://carto.com/developers/data-services-api
+    - name: Auth API
+      url: https://carto.com/developers/auth-api
+    - name: Federated Tables API
+      url: https://carto.com/developers/federated-tables-api
