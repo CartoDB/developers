@@ -12,10 +12,6 @@
   isLink: true
 - name: Dev tools
   dropdownElements:
-    - name: BigQuery Tiler
-      url: /documentation/bq-tiler/
-    - name: CARTO for React
-      url: /documentation/bq-tiler/
     - name: CARTO for deck.gl
       url: https://carto.com/developers/deck-gl
     - name: CARTO + Google Maps
