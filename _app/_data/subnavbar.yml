@@ -8,7 +8,7 @@
   url: https://carto.com/developers/cartoframes
   isLink: true
 - name: Data Observatory
-  url: https://carto.com/help/working-with-data/#data-observatory
+  url: https://carto.com/help/working-with-data/intro_data_observatory
   isLink: true
 - name: Dev tools
   dropdownElements:
