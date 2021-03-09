@@ -133,7 +133,7 @@ module.exports = {
     data: '/_data',
     branch: 'develop',
     tag: '',
-    releases: ['v2']
+    releases: ['v2', 'v1']
   },
   /* data-services-api config */
   'data-services-api': {
