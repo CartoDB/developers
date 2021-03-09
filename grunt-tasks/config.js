@@ -41,7 +41,7 @@ module.exports = {
     path: '/cartoframes',
     branch: '',
     tag: 'v1.1.0',
-    releases: ['v0.10.1']
+    releases: []
   },
   /* carto-vl config */
   'carto-vl': {
