@@ -131,9 +131,9 @@ module.exports = {
     folder: 'data-observatory',
     path: '/data-observatory',
     data: '/_data',
-    branch: 'develop',
+    branch: '',
     tag: '',
-    releases: ['v2', 'v1']
+    releases: []
   },
   /* data-services-api config */
   'data-services-api': {
