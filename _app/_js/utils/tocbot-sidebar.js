@@ -1,9 +1,14 @@
 if ($('.dc-cartoframes.docs-reference').length) {
+  $('.headerlink').each(function (index) {
+    var $el = $(this);
+    $el.text('');
+  });
+
   $('h2, h3').each(function (index) {
     var $el = $(this);
-    var text = $el.text().replace(/\s/g, '-');
+    var text = $el.text().replace(/\s/g, '-').replace(/\//g, '-');
 
-    $el.attr('id', 'heading-' + text);
+    $el.attr('id', 'heading-' + text + '¶');
   });
 
   $('.class, .function, .exception').each(function (index) {
@@ -55,6 +60,8 @@ if ($('.dc-cartoframes.docs-reference').length) {
     contentSelector: '.js-reference-toc-content',
     headingSelector: 'h2, h3',
     hasInnerContainers: true,
-    includeHtml: false
+    includeHtml: false,
+    headingsOffset: 100,
+    scrollSmoothOffset: -100
   });
 }
