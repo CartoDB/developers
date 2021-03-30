@@ -38,7 +38,6 @@ _app/data-observatory/img/*
 _app/data-observatory/_includes/guides/img/*
 _app/data-observatory/v*/_data
 _app/data-observatory/v*/_includes
-_app/data-observatory/v*/guides
 _app/data-observatory/v*/img
 _app/data-observatory/_data
 _app/data-services-api/img/*
