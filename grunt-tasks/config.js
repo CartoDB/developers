@@ -41,7 +41,7 @@ module.exports = {
     path: '/cartoframes',
     branch: '',
     tag: 'v1.2.0',
-    releases: ['v0.10.1']
+    releases: []
   },
   /* carto-vl config */
   'carto-vl': {
@@ -131,9 +131,9 @@ module.exports = {
     folder: 'data-observatory',
     path: '/data-observatory',
     data: '/_data',
-    branch: 'develop',
+    branch: '',
     tag: '',
-    releases: ['v2', 'v1']
+    releases: []
   },
   /* data-services-api config */
   'data-services-api': {
