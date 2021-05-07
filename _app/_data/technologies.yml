@@ -253,7 +253,7 @@
   icon_path: '/img/icons/web-sdk.svg'
   header_title: Web SDK
   header_subtitle: Web SDK is a JavaScript library to create custom applications on top of CARTO, using deck.gl
-  header_warning: DEPRECATION WARNING! This project won't be continued. Due to feedback received from the users and to bring a better integration with deck.gl, we're moving to a native deck.gl module. See [@deck.gl/carto](https://github.com/CartoDB/deck.gl/blob/carto-module/docs/api-reference/carto/overview.md)
+  header_warning: DEPRECATION WARNING! This project won't be continued. Due to feedback received from the users and to bring a better integration with deck.gl, we're moving to a native deck.gl module. See [@deck.gl/carto](https://deck.gl/docs/api-reference/carto/overview)
   sub_navbar: true
   overview: true
   guide: true
@@ -268,112 +268,6 @@
   beta: true
   deprecated: true
   full_deprecated: true
--
-  parent_slug: deck-gl
-  slug: deck-gl
-  parent_root: true
-  versions: false
-  version: ''
-  overview_name: CARTO for deck.gl
-  overview_text:
-    - "Deck.gl is one of the most popular Open Source map visualization libraries and is the preferred library to use with CARTO. With deck.gl and CARTO you can create highly scalable applications that visualize location data in many different ways. Since version 8.3, deck.gl includes a submodule @deck.gl/carto that you can use to work with CARTO datasets and tilesets in a very easy and straightforward way."
-    - "To understand how to install the library and run the examples, [read the guide]({{site.baseurl}}/deck-gl/guides/getting-started/)."
-    - "You can learn more about deck.gl on the official [website](https://deck.gl), where you can find a dedicated section on the @deck.gl/carto [submodule](https://deck.gl/docs/api-reference/carto/overview)."
-  icon_path: '/img/icons/deck-gl.svg'
-  header_title: CARTO for deck.gl
-  header_subtitle: "Build applications using CARTO & deck.gl advanced framework for data visualization. This is our recommended library."
-  sub_navbar: true
-  overview: true
-  guide: true
-  support: false
-  reference_tab: true
-  reference_skip_at_overview: true
-  examples: true
-  examples_tab: true
-  repository: https://github.com/visgl/deck.gl/tree/master/modules/carto
-  section: none
-  priority: 3
-  beta: false
-  deprecated: false
-  full_deprecated: false
--
-  parent_slug: gmaps
-  slug: gmaps
-  parent_root: true
-  versions: false
-  version: ''
-  overview_name: CARTO + Google Maps
-  overview_text:
-    - You can use CARTO with the Google Maps API by taking advantage of its support for deck.gl overlays. You just need to instantiate the map, create the GoogleMapsOverlay layer and then add it to the map by calling the setMap method on the layer.
-  icon_path: '/img/icons/gmaps.svg'
-  header_title: CARTO + Google Maps
-  header_subtitle: Build applications using CARTO & Google Maps.
-  sub_navbar: true
-  overview: false
-  guide: true
-  support: false
-  reference_tab: false
-  reference_skip_at_overview: true
-  examples: true
-  examples_tab: false
-  repository: https://github.com/CartoDB/viz-doc/tree/master/gmaps
-  section: none
-  priority: 3
-  beta: false
-  deprecated: false
-  full_deprecated: false
--
-  parent_slug: amazon-location
-  slug: amazon-location
-  parent_root: true
-  versions: false
-  version: ''
-  overview_name: CARTO + Amazon Location
-  overview_text:
-    - Take a look to this guide to know how to visualize CARTO layers in an application built using Amazon Location Service
-  icon_path: '/img/icons/aws.svg'
-  header_title: CARTO + Amazon Location
-  header_subtitle: Build applications using CARTO & Amazon Location.
-  sub_navbar: true
-  overview: false
-  guide: true
-  support: false
-  reference_tab: false
-  reference_skip_at_overview: true
-  examples: false
-  examples_tab: false
-  repository: https://github.com/CartoDB/viz-doc/tree/master/amazon-location
-  section: none
-  priority: 3
-  beta: false
-  deprecated: false
-  full_deprecated: false
--
-  parent_slug: mapbox
-  slug: mapbox
-  parent_root: true
-  versions: false
-  version: ''
-  overview_name: CARTO + Mapbox GL
-  overview_text:
-    - You can use CARTO with the Mapbox GL JS library by directly using the vector tiles generated from our Maps API as a new layer.
-  icon_path: '/img/icons/mapbox.svg'
-  header_title: CARTO + Mapbox GL
-  header_subtitle: Build applications using CARTO & Mapbox GL.
-  sub_navbar: true
-  overview: false
-  guide: true
-  support: false
-  reference_tab: false
-  reference_skip_at_overview: true
-  examples: true
-  examples_tab: false
-  repository: https://github.com/CartoDB/viz-doc/tree/master/mapbox
-  section: none
-  priority: 3
-  beta: false
-  deprecated: false
-  full_deprecated: false
 -
   parent_slug: carto-js
   slug: carto-js
