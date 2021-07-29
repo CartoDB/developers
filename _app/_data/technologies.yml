@@ -39,6 +39,7 @@
   reference_embed: true
   examples_tab: true
   examples_embed: true
+  eu_module: true
   repository: https://github.com/CartoDB/cartoframes/tree/v1.2.2
   section: Libraries
   priority: 0
