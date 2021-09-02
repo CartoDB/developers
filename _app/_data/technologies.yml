@@ -22,7 +22,7 @@
   slug: cartoframes
   parent_root: true
   versions: true
-  version: 'v1.2.3'
+  version: 'v1.2.4'
   overview_name: CARTOframes
   overview_text:
     - CARTOframes is a Python package for integrating CARTO maps, analysis, and data services into data science workflows.
@@ -39,10 +39,10 @@
   reference_embed: true
   examples_tab: true
   examples_embed: true
-  repository: https://github.com/CartoDB/cartoframes/tree/v1.2.3
+  repository: https://github.com/CartoDB/cartoframes/tree/v1.2.4
   section: Libraries
   priority: 0
-  changelog: https://github.com/CartoDB/cartoframes/releases/tag/v1.2.3
+  changelog: https://github.com/CartoDB/cartoframes/releases/tag/v1.2.4
 -
   parent_slug: carto-vl
   slug: carto-vl
