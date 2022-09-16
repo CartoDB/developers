@@ -7,6 +7,7 @@
   icon_path: '/img/icons/auth-api.svg'
   header_title: Auth API v1
   header_subtitle: Create your projects and apps using CARTO API keys credentials.
+  header_warning: This component is still under support but it will not be further developed. We don't recommend starting new projects with it as it will eventually become deprecated. Instead, learn more about our new APIs [here](https://api-docs.carto.com).
   sub_navbar: true
   overview: true
   guide: true
@@ -56,6 +57,7 @@
   icon_path: '/img/icons/carto-vl.svg'
   header_title: CARTO VL
   header_subtitle: CARTO VL is a JavaScript library to create custom Location Intelligence applications over vector rendering.
+  header_warning: This library is still under support but it will not be further developed. We don't recommend starting new projects with it as it will eventually become deprecated. Instead, learn more about our current CARTO for deck.gl library [here](https://docs.carto.com/deck-gl/getting-started/).
   sub_navbar: true
   overview: true
   guide: true
@@ -79,6 +81,7 @@
   icon_path: '/img/icons/carto-vl.svg'
   header_title: CARTO VL
   header_subtitle: CARTO VL is a JavaScript library to create custom Location Intelligence applications over vector rendering.
+  header_warning: This library is still under support but it will not be further developed. We don't recommend starting new projects with it as it will eventually become deprecated. Instead, learn more about our current CARTO for deck.gl library [here](https://docs.carto.com/deck-gl/getting-started/).
   sub_navbar: true
   overview: true
   guide: true
@@ -102,6 +105,7 @@
   icon_path: '/img/icons/carto-vl.svg'
   header_title: CARTO VL
   header_subtitle: CARTO VL is a JavaScript library to create custom Location Intelligence applications over vector rendering.
+  header_warning: This library is still under support but it will not be further developed. We don't recommend starting new projects with it as it will eventually become deprecated. Instead, learn more about our current CARTO for deck.gl library [here](https://docs.carto.com/deck-gl/getting-started/).
   sub_navbar: true
   overview: true
   guide: true
@@ -125,6 +129,7 @@
   icon_path: '/img/icons/carto-vl.svg'
   header_title: CARTO VL
   header_subtitle: CARTO VL is a JavaScript library to create custom Location Intelligence applications over vector rendering.
+  header_warning: This library is still under support but it will not be further developed. We don't recommend starting new projects with it as it will eventually become deprecated. Instead, learn more about our current CARTO for deck.gl library [here](https://docs.carto.com/deck-gl/getting-started/).
   sub_navbar: true
   overview: true
   guide: true
@@ -150,6 +155,7 @@
   icon_path: '/img/icons/carto-vl.svg'
   header_title: CARTO VL
   header_subtitle: CARTO VL is a JavaScript library to create custom Location Intelligence applications over vector rendering.
+  header_warning: This library is still under support but it will not be further developed. We don't recommend starting new projects with it as it will eventually become deprecated. Instead, learn more about our current CARTO for deck.gl library [here](https://docs.carto.com/deck-gl/getting-started/).
   sub_navbar: true
   overview: true
   guide: true
@@ -175,6 +181,7 @@
   icon_path: '/img/icons/carto-vl.svg'
   header_title: CARTO VL
   header_subtitle: CARTO VL is a JavaScript library to create custom Location Intelligence applications over vector rendering.
+  header_warning: This library is still under support but it will not be further developed. We don't recommend starting new projects with it as it will eventually become deprecated. Instead, learn more about our current CARTO for deck.gl library [here](https://docs.carto.com/deck-gl/getting-started/).
   sub_navbar: true
   overview: true
   guide: true
@@ -200,6 +207,7 @@
   icon_path: '/img/icons/carto-vl.svg'
   header_title: CARTO VL
   header_subtitle: CARTO VL is a JavaScript library to create custom Location Intelligence applications over vector rendering.
+  header_warning: This library is still under support but it will not be further developed. We don't recommend starting new projects with it as it will eventually become deprecated. Instead, learn more about our current CARTO for deck.gl library [here](https://docs.carto.com/deck-gl/getting-started/).
   sub_navbar: true
   overview: true
   guide: true
@@ -226,6 +234,7 @@
   icon_path: '/img/icons/carto-vl.svg'
   header_title: CARTO VL
   header_subtitle: CARTO VL is a JavaScript library to create custom Location Intelligence applications over vector rendering.
+  header_warning: This library is still under support but it will not be further developed. We don't recommend starting new projects with it as it will eventually become deprecated. Instead, learn more about our current CARTO for deck.gl library [here](https://docs.carto.com/deck-gl/getting-started/).
   sub_navbar: true
   overview: true
   guide: true
@@ -386,6 +395,7 @@
   icon_path: '/img/icons/carto-js.svg'
   header_title: CARTO.js
   header_subtitle: Integrate interactive maps and location data into your web applications and websites.
+  header_warning: This library is still under support but it will not be further developed. We don't recommend starting new projects with it as it will eventually become deprecated. Instead, learn more about our current CARTO for deck.gl library [here](https://docs.carto.com/deck-gl/getting-started/).
   sub_navbar: true
   overview: true
   guide: true
@@ -409,6 +419,7 @@
   icon_path: '/img/icons/carto-js.svg'
   header_title: CARTO.js
   header_subtitle: Integrate interactive maps and location data into your web applications and websites.
+  header_warning: This library is still under support but it will not be further developed. We don't recommend starting new projects with it as it will eventually become deprecated. Instead, learn more about our current CARTO for deck.gl library [here](https://docs.carto.com/deck-gl/getting-started/).
   sub_navbar: true
   overview: true
   guide: true
@@ -428,6 +439,7 @@
   icon_path: '/img/icons/airship.svg'
   header_title: Airship
   header_subtitle: Build responsive, mobile-first location intelligence apps on the web with our front-end component library.
+  header_warning: This library is still under support but it will not be further developed. We don't recommend starting new projects with it as it will eventually become deprecated. Instead, learn more about our current CARTO for React library [here](https://docs.carto.com/react/overview/).
   sub_navbar: true
   overview: true
   guide: true
@@ -462,6 +474,7 @@
   icon_path: '/img/icons/data-services-api.svg'
   header_title: Data Services API v0.0.2
   header_subtitle: Geocode your data and perform trade area analysis.
+  header_warning: This component is still under support but it will not be further developed. We don't recommend starting new projects with it as it will eventually become deprecated. Instead, learn more about our new APIs [here](https://api-docs.carto.com).
   sub_navbar: true
   overview: true
   guide: true
@@ -481,6 +494,7 @@
   icon_path: '/img/icons/import-api.svg'
   header_title: Import API v1
   header_subtitle: Upload files to your CARTO account and manipulate them by using a set of HTTP commands.
+  header_warning: This component is still under support but it will not be further developed. We don't recommend starting new projects with it as it will eventually become deprecated. Instead, learn more about our new APIs [here](https://api-docs.carto.com).
   sub_navbar: true
   overview: true
   guide: true
@@ -500,6 +514,7 @@
   icon_path: '/img/icons/federated-tables-api.svg'
   header_title: Federated Tables API (Beta)
   header_subtitle: The Federated Tables API allows you to perform live queries to a remote database.
+  header_warning: This component is still under support but it will not be further developed. We don't recommend starting new projects with it as it will eventually become deprecated. Instead, learn more about our new APIs [here](https://api-docs.carto.com).
   sub_navbar: true
   overview: true
   guide: true
@@ -519,6 +534,7 @@
   icon_path: '/img/icons/maps-api.svg'
   header_title: Maps API v1
   header_subtitle: The CARTO Maps API allows you to generate maps based on data hosted in your CARTO account.
+  header_warning: This component is still under support but it will not be further developed. We don't recommend starting new projects with it as it will eventually become deprecated. Instead, learn more about our new APIs [here](https://api-docs.carto.com).
   sub_navbar: true
   overview: true
   guide: true
@@ -538,6 +554,7 @@
   icon_path: '/img/icons/mobile-sdk.svg'
   header_title: Mobile SDK v4.3.4
   header_subtitle: Mobile SDK allows you to create mobile apps over the CARTO platform.
+  header_warning: This component is still under support but it will not be further developed. We don't recommend starting new projects with it.
   sub_navbar: true
   overview: true
   guide: true
@@ -595,6 +612,7 @@
   icon_path: '/img/icons/python-sdk.svg'
   header_title: Python SDK v1.6.0
   header_subtitle: Create custom map applications using our Python library.
+  header_warning: This component is still under support but it will not be further developed. We don't recommend starting new projects with it.
   sub_navbar: true
   overview: true
   guide: true
@@ -613,7 +631,7 @@
   icon_path: '/img/icons/sql-api.svg'
   header_title: SQL API v2
   header_subtitle: Interact with your tables and data inside CARTO, as if you were running SQL statements.
-  header_warning: Info! See [@deck.gl/carto](https://github.com/CartoDB/deck.gl/blob/carto-module/docs/api-reference/carto/overview.md)
+  header_warning: This component is still under support but it will not be further developed. We don't recommend starting new projects with it as it will eventually become deprecated. Instead, learn more about our new APIs [here](https://api-docs.carto.com).
   sub_navbar: true
   overview: true
   guide: true
@@ -630,6 +648,7 @@
   icon_path: ''
   header_title: Styling
   header_subtitle: Learn about styling on CARTO platform.
+  header_warning: This library is still under support but it will not be further developed. We don't recommend starting new projects with it as it will eventually become deprecated.
   sub_navbar: false
   overview: false
   guide: true
@@ -648,6 +667,7 @@
   icon_path: '/img/icons/torque-js.svg'
   header_title: Torque.js v2
   header_subtitle: Torque.js is an efficient and stylish rendering method to animate your data.
+  header_warning: This library is still under support but it will not be further developed. We don't recommend starting new projects with it as it will eventually become deprecated. Instead, learn more about our current CARTO for deck.gl library [here](https://docs.carto.com/deck-gl/getting-started/).
   sub_navbar: true
   overview: true
   guide: true
