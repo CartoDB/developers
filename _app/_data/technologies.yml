@@ -614,7 +614,7 @@
   header_title: SQL API v2
   header_subtitle: 
     Interact with your tables and data inside CARTO, as if you were running SQL statements.
-    > Hey you can now check the new doc at [this link](https://carto.com/whatever)
+    > :information_source: Hey you can now check the new doc at [this link](https://carto.com/whatever)
   sub_navbar: true
   overview: true
   guide: true
