@@ -612,9 +612,8 @@
     - You can use the SQL API to insert, update or delete data, or to select data from public tables in order to use it on your website or application. To understand the fundamentals of SQL API, [read the guides]({{site.baseurl}}/sql-api/guides/). To view the source code, browse the [open-source repository](https://github.com/CartoDB/cartoDB-SQL-API) in GitHub and [contribute]({{site.baseurl}}/sql-api/support/contribute/). Otherwise, read the [full reference API]({{site.baseurl}}/sql-api/reference/), or find different [support options]({{site.baseurl}}/sql-api/support/).
   icon_path: '/img/icons/sql-api.svg'
   header_title: SQL API v2
-  header_subtitle: 
-    Interact with your tables and data inside CARTO, as if you were running SQL statements.
-    > :information_source: Hey you can now check the new doc at [this link](https://carto.com/whatever)
+  header_subtitle: Interact with your tables and data inside CARTO, as if you were running SQL statements.
+  header_warning: Info! See [@deck.gl/carto](https://github.com/CartoDB/deck.gl/blob/carto-module/docs/api-reference/carto/overview.md)
   sub_navbar: true
   overview: true
   guide: true
