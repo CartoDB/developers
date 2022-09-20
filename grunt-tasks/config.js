@@ -35,7 +35,7 @@ module.exports = {
   },
   /* cartoframes config */
   cartoframes: {
-    repo: 'git://github.com/CartoDB/cartoframes.git',
+    repo: 'https://github.com/CartoDB/cartoframes.git',
     folder: 'cartoframes',
     data: '/_data',
     path: '/cartoframes',
