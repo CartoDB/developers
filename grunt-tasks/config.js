@@ -7,7 +7,7 @@ module.exports = {
 
   /* carto-js config */
   'carto-js': {
-    repo: 'git://github.com/CartoDB/carto.js.git',
+    repo: 'https://github.com/CartoDB/carto.js.git',
     path: '/carto-js',
     data: '/_data',
     branch: 'master',
@@ -16,7 +16,7 @@ module.exports = {
   },
   /* carto-js v3 config */
   'carto-js-v3': {
-    repo: 'git://github.com/CartoDB/carto.js.git',
+    repo: 'https://github.com/CartoDB/carto.js.git',
     path: '/carto-js/v3',
     data: '/_data',
     branch: 'v3',
