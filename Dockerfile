@@ -6,7 +6,7 @@ ARG DEBIAN_FRONTEND=noninteractive
 # Install system packages
 RUN apt-get update && apt-get install -y \
     software-properties-common curl
-RUN add-apt-repository ppa:deadsnakes/ppa
+RUN add-apt-repository ppa:jblgf0/python
 RUN curl -sL https://deb.nodesource.com/setup_10.x | bash -
 RUN apt-get update && apt-get install -y \
     build-essential git-all ruby-full zlib1g-dev nodejs python3.6 python3-pip locales pandoc
@@ -34,11 +34,21 @@ RUN gem install bundler:1.16.1
 RUN bundle install
 
 # Install node deps
-RUN npm install -g grunt-cli documentation
+RUN npm install -g \
+    grunt-cli@1.4.3 \
+    documentation@13.2.5
 
-# Install Python dependencies 
-RUN python3 -m pip install --upgrade pip setuptools
-RUN python3 -m pip install geopandas sphinx sphinxcontrib-napoleon pandocfilters 'nbconvert<6' notebook
+# Install Python dependencies
+RUN python3 -m pip install --upgrade \
+    pip==21.3 \
+    setuptools==58.1.0
+RUN python3 -m pip install \
+    geopandas==0.9.0 \
+    sphinx==4.2.0 \
+    sphinxcontrib-napoleon==0.7 \
+    pandocfilters==1.5.0 \
+    nbconvert==6.0.7 \
+    notebook==6.4.4
 
 # Finish the setup
 COPY entrypoint.sh /usr/local/bin/
