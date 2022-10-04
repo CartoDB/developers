@@ -1,4 +1,4 @@
-# Developer Center 
+# Developer Center
 
 This repository contains the new Developer Center of CARTO carto.com/developers. The developer center is built on top of Jekyll, a simple content management system for static sites.
 

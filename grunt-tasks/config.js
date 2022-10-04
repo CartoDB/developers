@@ -7,7 +7,7 @@ module.exports = {
 
   /* carto-js config */
   'carto-js': {
-    repo: 'https://github.com/CartoDB/carto.js.git',
+    repo: 'git://github.com/CartoDB/carto.js.git',
     path: '/carto-js',
     data: '/_data',
     branch: 'master',
@@ -16,7 +16,7 @@ module.exports = {
   },
   /* carto-js v3 config */
   'carto-js-v3': {
-    repo: 'https://github.com/CartoDB/carto.js.git',
+    repo: 'git://github.com/CartoDB/carto.js.git',
     path: '/carto-js/v3',
     data: '/_data',
     branch: 'v3',
@@ -35,7 +35,7 @@ module.exports = {
   },
   /* cartoframes config */
   cartoframes: {
-    repo: 'https://github.com/CartoDB/cartoframes.git',
+    repo: 'git://github.com/CartoDB/cartoframes.git',
     folder: 'cartoframes',
     data: '/_data',
     path: '/cartoframes',
