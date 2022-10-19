@@ -31,6 +31,7 @@
   icon_path: '/img/icons/cartoframes.svg'
   header_title: CARTOframes
   header_subtitle: A Python package for integrating CARTO maps, analysis, and data services into data science workflows.
+  header_warning: This component is still under support but it will not be further developed. We don’t recommend starting new projects with it as it will eventually become deprecated. Instead, learn more about our new Python packages [here](https://docs.carto.com/carto-python/overview/).
   sub_navbar: true
   overview: true
   overview_guides: ['01-Installation.md', '03-Quickstart.md']
