@@ -8,6 +8,6 @@ services:
     volumes:
       - .:/developers/
       - ~/.ssh:/tmp/.ssh
-    command: /bin/bash
+    command: tail -f /dev/null
     ports:
         - 9000:9000

@@ -38,17 +38,11 @@ RUN npm install -g \
     grunt-cli@1.4.3 \
     documentation@13.2.5
 
+COPY requirements.txt /developers/
+
 # Install Python dependencies
-RUN python3 -m pip install --upgrade \
-    pip==21.3 \
-    setuptools==58.1.0
-RUN python3 -m pip install \
-    geopandas==0.9.0 \
-    sphinx==4.2.0 \
-    sphinxcontrib-napoleon==0.7 \
-    pandocfilters==1.5.0 \
-    nbconvert==6.0.7 \
-    notebook==6.4.4
+RUN python3 -m pip install --upgrade pip==21.3
+RUN python3 -m pip install -r requirements.txt
 
 # Finish the setup
 COPY entrypoint.sh /usr/local/bin/
