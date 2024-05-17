@@ -33,18 +33,6 @@ module.exports = function (grunt) {
       'web-sdk-preclone': require('./grunt-tasks/web-sdk/clean-preclone'),
       'web-sdk-postclone': require('./grunt-tasks/web-sdk/clean-postclone'),
 
-      'deck-gl-preclone': require('./grunt-tasks/deck-gl/clean-preclone'),
-      'deck-gl-postclone': require('./grunt-tasks/deck-gl/clean-postclone'),
-
-      'gmaps-preclone': require('./grunt-tasks/gmaps/clean-preclone'),
-      'gmaps-postclone': require('./grunt-tasks/gmaps/clean-postclone'),
-
-      'amazon-location-preclone': require('./grunt-tasks/amazon-location/clean-preclone'),
-      'amazon-location-postclone': require('./grunt-tasks/amazon-location/clean-postclone'),
-
-      'mapbox-preclone': require('./grunt-tasks/mapbox/clean-preclone'),
-      'mapbox-postclone': require('./grunt-tasks/mapbox/clean-postclone'),
-
       'cartojs-doc': require('./grunt-tasks/carto-js/clean-doc'),
       'cartojs-postclone': require('./grunt-tasks/carto-js/clean-postclone'),
 
@@ -117,18 +105,6 @@ module.exports = function (grunt) {
 
       'web-sdk-copy': require('./grunt-tasks/web-sdk/copy'),
       'web-sdk-copy-examples': require('./grunt-tasks/web-sdk/copy-examples'),
-
-      'deck-gl-copy': require('./grunt-tasks/deck-gl/copy'),
-      'deck-gl-copy-examples': require('./grunt-tasks/deck-gl/copy-examples'),
-
-      'gmaps-copy': require('./grunt-tasks/gmaps/copy'),
-      'gmaps-copy-examples': require('./grunt-tasks/gmaps/copy-examples'),
-
-      'amazon-location-copy': require('./grunt-tasks/amazon-location/copy'),
-      'amazon-location-copy-examples': require('./grunt-tasks/amazon-location/copy-examples'),
-
-      'mapbox-copy': require('./grunt-tasks/mapbox/copy'),
-      'mapbox-copy-examples': require('./grunt-tasks/mapbox/copy-examples'),
 
       'cartojs-maps': require('./grunt-tasks/carto-js/copy-maps'),
       'cartojs-copy': require('./grunt-tasks/carto-js/copy'),
@@ -210,17 +186,6 @@ module.exports = function (grunt) {
       'web-sdk-doc': require('./grunt-tasks/web-sdk/shell-doc'),
       'web-sdk-doc-releases': require('./grunt-tasks/web-sdk/shell-doc-releases'),
 
-      'deck-gl-gitclone': require('./grunt-tasks/deck-gl/shell-gitclone'),
-      'deck-gl-gitclone-releases': require('./grunt-tasks/deck-gl/shell-gitclone-releases'),
-      'deck-gl-doc': require('./grunt-tasks/deck-gl/to-check/shell-doc'),
-      'deck-gl-doc-releases': require('./grunt-tasks/deck-gl/to-check/shell-doc-releases'),
-
-      'gmaps-gitclone': require('./grunt-tasks/gmaps/shell-gitclone'),
-
-      'amazon-location-gitclone': require('./grunt-tasks/amazon-location/shell-gitclone'),
-
-      'mapbox-gitclone': require('./grunt-tasks/mapbox/shell-gitclone'),
-
       'cartojs-gitclone': require('./grunt-tasks/carto-js/shell-gitclone'),
       'cartojs-gitcheckout': require('./grunt-tasks/carto-js/shell-gitcheckout'),
       'cartojs-doc': require('./grunt-tasks/carto-js/shell-doc'),
@@ -266,16 +231,6 @@ module.exports = function (grunt) {
       'web-sdk-guides': require('./grunt-tasks/web-sdk/string-replace-guides'),
       'web-sdk-examples': require('./grunt-tasks/web-sdk/string-replace-examples'),
       'web-sdk-reference': require('./grunt-tasks/web-sdk/string-replace-reference'),
-
-      'deck-gl-guides': require('./grunt-tasks/deck-gl/string-replace-guides'),
-      'deck-gl-examples': require('./grunt-tasks/deck-gl/string-replace-examples'),
-      'deck-gl-reference': require('./grunt-tasks/deck-gl/string-replace-reference'),
-
-      'gmaps-examples': require('./grunt-tasks/gmaps/string-replace-examples'),
-
-      'amazon-location-examples': require('./grunt-tasks/amazon-location/string-replace-examples'),
-
-      'mapbox-examples': require('./grunt-tasks/mapbox/string-replace-examples'),
 
       'cartoframes-examples': require('./grunt-tasks/cartoframes/string-replace-examples'),
       'cartoframes-guides': require('./grunt-tasks/cartoframes/string-replace-guides'),
@@ -364,46 +319,6 @@ module.exports = function (grunt) {
     'string-replace:web-sdk-examples',
     'copy:web-sdk-copy-examples',
     'clean:web-sdk-postclone'
-  ]);
-
-  /* DECK-GL TASK ROUTINE */
-  grunt.registerTask('deck-gl-doc', [
-    'clean:deck-gl-preclone',
-    'shell:deck-gl-gitclone',
-    'copy:deck-gl-copy',
-    'string-replace:deck-gl-guides',
-    'string-replace:deck-gl-examples',
-    'copy:deck-gl-copy-examples',
-    'clean:deck-gl-postclone'
-  ]);
-
-  /* GOOGLE-MAPS TASK ROUTINE */
-  grunt.registerTask('gmaps-doc', [
-    'clean:gmaps-preclone',
-    'shell:gmaps-gitclone',
-    'copy:gmaps-copy',
-    'string-replace:gmaps-examples',
-    'copy:gmaps-copy-examples',
-    'clean:gmaps-postclone'
-  ]);
-
-  grunt.registerTask('amazon-location-doc', [
-    'clean:amazon-location-preclone',
-    'shell:amazon-location-gitclone',
-    'copy:amazon-location-copy',
-    'string-replace:amazon-location-examples',
-    'copy:amazon-location-copy-examples',
-    'clean:amazon-location-postclone'
-  ]);
-
-  /* MAPBOX TASK ROUTINE */
-  grunt.registerTask('mapbox-doc', [
-    'clean:mapbox-preclone',
-    'shell:mapbox-gitclone',
-    'copy:mapbox-copy',
-    'string-replace:mapbox-examples',
-    'copy:mapbox-copy-examples',
-    'clean:mapbox-postclone'
   ]);
 
   /* CARTOJS TASK ROUTINE */
@@ -581,10 +496,6 @@ module.exports = function (grunt) {
   grunt.registerTask('doc', [
     'cartovldoc',
     'web-sdk-doc',
-    'deck-gl-doc',
-    'gmaps-doc',
-    'amazon-location-doc',
-    'mapbox-doc',
     'cartoframesdoc',
     'cartojsallldoc',
     'shell:cartodb-gitclone',

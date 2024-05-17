@@ -81,7 +81,7 @@ If you are looking at developing your first spatial application using CARTO, you
 
 Our recommendation is that you use deck.gl as it provides the most flexible visualization and is the preferred library for CARTO. It also supports many basemaps that can be easily modified. We are also deck.gl contributors. If you want further information on the difference between the available libraries, check out this document.
 
-Check out the following Javascript code from the [Hello World]({{site.baseurl}}/deck-gl/examples/#example-hello-world) example to see how easy it is to visualize a CARTO dataset. 
+Check out the following Javascript code from the [Hello World](https://docs.carto.com/deck-gl/examples/basic-examples/hello-world/) example to see how easy it is to visualize a CARTO dataset. 
 
 ```js
 deck.carto.setDefaultCredentials({
@@ -110,7 +110,7 @@ const deckgl = new deck.DeckGL({
 });
 ```
 
-Continue by reading the CARTO for deck.gl getting started [guide]({{site.baseurl}}/deck-gl/guides/getting-started) or take a look at the [examples]({{site.baseurl}}/deck-gl/examples/).
+Continue by reading the CARTO for deck.gl getting started [guide](https://docs.carto.com/deck-gl/guides/getting-started/) or take a look at the [examples](https://docs.carto.com/deck-gl/examples/basic-examples/hello-world/).
 
 ### And If I am a data scientist looking to do spatial analysis?
 

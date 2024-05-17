@@ -76,45 +76,6 @@ module.exports = {
     tag: '1.0.0-alpha.3', // 'vM.m.p'
     releases: ['1.0.0-alpha.3']
   },
-  /* deck-gl config */
-  'deck-gl': {
-    repo: 'git://github.com/CartoDB/viz-doc.git',
-    folder: 'deck-gl',
-    path: '/deck-gl',
-    data: '/_data',
-    branch: 'master',
-    tag: '', // 'vM.m.p'
-    releases: []
-  },
-  /* gmaps config */
-  gmaps: {
-    repo: 'git://github.com/CartoDB/viz-doc.git',
-    folder: 'gmaps',
-    path: '/gmaps',
-    data: '/_data',
-    branch: 'master',
-    tag: '', // 'vM.m.p'
-    releases: []
-  },
-  amazonLocation: {
-    repo: 'git://github.com/CartoDB/viz-doc.git',
-    folder: 'amazon-location',
-    path: '/amazon-location',
-    data: '/_data',
-    branch: 'master',
-    tag: '', // 'vM.m.p'
-    releases: []
-  },
-  /* mapbox config */
-  mapbox: {
-    repo: 'git://github.com/CartoDB/viz-doc.git',
-    folder: 'mapbox',
-    path: '/mapbox',
-    data: '/_data',
-    branch: 'master',
-    tag: '', // 'vM.m.p'
-    releases: []
-  },
   /* airship config */
   airship: {
     repo: 'git://github.com/CartoDB/airship.git',

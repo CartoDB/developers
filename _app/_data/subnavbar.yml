@@ -10,18 +10,6 @@
 - name: Data Observatory
   url: https://carto.com/help/working-with-data/intro_data_observatory
   isLink: true
-- name: Dev tools
-  dropdownElements:
-    - name: CARTO for deck.gl
-      url: https://carto.com/developers/deck-gl
-    - name: CARTO + Google Maps
-      url: https://carto.com/developers/gmaps/guides/getting-started
-    - name: CARTO + Mapbox GL
-      url: https://carto.com/developers/mapbox/guides/getting-started
-    - name: CARTO + Amazon Location
-      url: https://carto.com/developers/amazon-location
-    - name: Mobile SDK
-      url: https://carto.com/developers/mobile-sdk
 - name: APIs
   dropdownElements:
     - name: SQL API

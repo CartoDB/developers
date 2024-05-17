@@ -7,25 +7,9 @@ redirect_to: "https://docs.carto.com/"
   <div class="grid container">
      <div class="grid-cell grid-cell--col10 grid-cell--col12--mobile">
        <h2 class="title is-title u-vspace--16">Web App Development</h2>
-       <p class="text is-body is-body--mobile is-txtBaseGrey u-vspace--48">If you are starting to build web applications with CARTO, check out our <a href="{{site.baseurl}}/deck-gl/examples/#example-hello-world">Hello World</a> example with CARTO for deck.gl. Or use CARTO with other supported libraries. But if you are entirely new to the platform we recommend you check out our Getting started section.</p>
+       <p class="text is-body is-body--mobile is-txtBaseGrey u-vspace--48">If you are starting to build web applications with CARTO, check out our <a href="https://docs.carto.com/deck-gl/examples/basic-examples/hello-world/">Hello World</a> example with CARTO for deck.gl. Or use CARTO with other supported libraries. But if you are entirely new to the platform we recommend you check out our Getting started section.</p>
      </div>
    </div>
-   <ul class="grid container u-tspace--8">
-     {% for webApp in site.data._data.home.webapps %}
-       <li class="grid-cell grid-cell--col6 grid-cell--col12--mobile u-vspace--24">
-           <a href="{{ webApp.permalink }}" class="box-text box-textLink u-pr"> 
-             <img src="{{ webApp.image }}" alt="{{webApp.title}}" class="u-vspace--16"> 
-             <h3 class="title is-subtitle is-subtitle--mobile u-vspace--8 u-tspace--4">{{ webApp.title }}</h3> 
-             <p class="is-caption is-caption--mobile is-txtSoftGrey">{{ webApp.description }}</p>
-             {%if webApp.recommended%}
-              <div class="box-recommended">
-                <img src="/developers/img/icons/featured-icon.svg" alt="Recommended option"/>
-              </div>
-             {%endif%}
-           </a>
-       </li>
-     {% endfor %}
-   </ul>
  </div>
 </section>
 
