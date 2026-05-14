@@ -1,5 +1,5 @@
 setuptools==58.1.0
-geopandas==0.9.0
+geopandas==1.1.2
 sphinx==4.2.0
 sphinxcontrib-napoleon==0.7
 pandocfilters==1.5.0
